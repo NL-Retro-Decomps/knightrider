@@ -35,3 +35,4 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 - **`if (p) { n = strlen(p); }` and `p && (n = strlen(p))`** put the empty case in a different place. So does the order of `if` and `else` (`DaviString(const char*)`, 0x4da210).
 - **`return length > 0 ? true : false;`** compares in memory and uses `seta`. `return length > 0;` loads the value first (`NextLine`, 0x4e0d20).
 - **Helpers leave traces.** `IsBool(value)` as an inline function gives a different result than the same test written out (`ToBool`, 0x4d98c0).
+- **A value that is read again** shows a second use in the source. `strchr(text, '=') - text` keeps `text` in a register. With the result in a variable first, the text is looked up again and the registers fall into place (`CDaviIniFile::Write`, 0x4db420).

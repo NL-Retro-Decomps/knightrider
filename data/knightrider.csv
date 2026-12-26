@@ -5875,7 +5875,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004db2e0|13|game||||CDaviIniDiskFile-CDaviLanguage|0|||
 004db2f0|4|game||||CDaviIniDiskFile-CDaviLanguage|0|||
 004db300|47|game||||CDaviIniDiskFile-CDaviLanguage|2||CDaviIniDiskFile::Save|writes the file back to the disk
-004db330|229|game||||CDaviIniDiskFile-CDaviLanguage|5||WriteIniComments|writes lines that start with "// "
+004db330|229|game||||CDaviIniDiskFile-CDaviLanguage|5||CDaviIniFile::WriteComments|writes lines that start with "// "
 004db420|560|game||||CDaviIniDiskFile-CDaviLanguage|10|||
 004db650|1524|game||||CDaviIniDiskFile-CDaviLanguage|13||CDaviIniFile::Parse|reads the sections and entries from a reader
 004dbc50|45|game||||CDaviIniDiskFile-CDaviLanguage|3|||

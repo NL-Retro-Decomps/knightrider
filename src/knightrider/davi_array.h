@@ -1,6 +1,11 @@
 #ifndef DAVI_ARRAY_H
 #define DAVI_ARRAY_H
 
+inline void* operator new(unsigned int, void* p_where)
+{
+    return p_where;
+}
+
 template <class T>
 inline void DestroyItem(T* p_item)
 {
@@ -22,6 +27,22 @@ public:
     DaviArray() : m_items(0), m_count(0), m_capacity(0) {}
     ~DaviArray() { Clear(true); }
 
+    void Add(const T& p_item)
+    {
+        MakeRoom(1);
+        new (m_items + m_count) T(p_item);
+        m_count++;
+    }
+
+    void MakeRoom(int p_count)
+    {
+        if (m_count + p_count > m_capacity) {
+            Reserve(NextCapacity(m_count + p_count));
+        }
+    }
+
+    void Reserve(int p_capacity);
+    int NextCapacity(int p_needed) const;
     void Clear(bool p_free);
     void Remove(int p_index, int p_count);
 
@@ -34,6 +55,37 @@ private:
     int m_count;    // 0x04
     int m_capacity; // 0x08
 };
+
+// At least twice the current count.
+template <class T>
+int DaviArray<T>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    if (extra < m_count) {
+        extra = m_count;
+    }
+    int capacity = m_count + extra;
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
+template <class T>
+void DaviArray<T>::Reserve(int p_capacity)
+{
+    T* items = (T*) operator new(p_capacity * sizeof(T));
+    T* to = items;
+    T* end = m_items + m_count;
+    for (T* from = m_items; from != end; from++) {
+        new (to) T(*from);
+        DestroyItem(from);
+        to++;
+    }
+    operator delete(m_items);
+    m_items = items;
+    m_capacity = p_capacity;
+}
 
 template <class T>
 void DaviArray<T>::Clear(bool p_free)

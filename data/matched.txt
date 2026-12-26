@@ -1,6 +1,8 @@
 # Functions that match, written by tools/check.sh --update. Do not edit by hand.
 knightrider 0x0041e350 CompareToValue
 knightrider 0x00432a00 IsOverLimit
+knightrider 0x0043b990 DaviArray<DaviString>::Reserve
+knightrider 0x0043bd00 DaviArray<IniEntry *>::Reserve
 knightrider 0x004821e0 IntList::Get
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
 knightrider 0x004d9590 DaviStringData::Create
@@ -45,6 +47,8 @@ knightrider 0x004dacd0 CDaviIniFileSystem::FindFile
 knightrider 0x004dae90 CDaviIniFile::CDaviIniFile
 knightrider 0x004db2e0 CDaviIniFile::Section
 knightrider 0x004db2f0 CDaviIniFile::SectionCount
+knightrider 0x004db300 CDaviIniDiskFile::Save
+knightrider 0x004db330 CDaviIniFile::WriteComments
 knightrider 0x004dbc50 IniEntry::`scalar deleting destructor'
 knightrider 0x004dbc80 CDaviIniFile::FindSection
 knightrider 0x004dc360 IniSection::~IniSection
