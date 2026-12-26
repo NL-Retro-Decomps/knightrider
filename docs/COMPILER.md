@@ -16,11 +16,12 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 
 ## Options
 
-`cl /O2 /ML /GR`
+`cl /O2 /Ob2 /ML /GR`
 
 | Option | Evidence |
 |---|---|
 | `/O2` | CONFIRMED for the first 7 functions. With `/O1` 1 of them matches, with `/Od` none, with `/O2 /Oy-` 2, with `/O2 /Op` 6. `/Ox` gives the same as `/O2`, so it is not ruled out |
+| `/Ob2` | CONFIRMED: 78 functions match with it and 63 without. It lets the compiler put any small function of the same file inside its callers |
 | no `/G6` | CONFIRMED: with `/G6` 3 of the 7 match |
 | `/ML` | CONFIRMED: 264 pieces of `LIBC.LIB` are in the program, and 217 of the multithreaded `LIBCMT.LIB` |
 | `/GR` | CONFIRMED: Davilex's classes have run-time type information |
@@ -30,3 +31,7 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 
 - **`return a || b;` or an `if`.** In a function that returns `bool`, `return a || b;` loads all of `eax`. `if (a || b) { return true; } return false;` loads only `al` (`IsOverLimit`, 0x432a00).
 - **A `float` that is only copied** moves through an ordinary register, and is read again on every round of a loop. An `int` is read once, before the loop (`TimeController::SetAll`, 0x52dac0).
+- **A call that is not inlined** often means that the function was in another file. `DaviStringData::Create` (0x4d9590) had to move out of `davi_string.cpp`; the strings' functions matched after that.
+- **`if (p) { n = strlen(p); }` and `p && (n = strlen(p))`** put the empty case in a different place. So does the order of `if` and `else` (`DaviString(const char*)`, 0x4da210).
+- **`return length > 0 ? true : false;`** compares in memory and uses `seta`. `return length > 0;` loads the value first (`NextLine`, 0x4e0d20).
+- **Helpers leave traces.** `IsBool(value)` as an inline function gives a different result than the same test written out (`ToBool`, 0x4d98c0).

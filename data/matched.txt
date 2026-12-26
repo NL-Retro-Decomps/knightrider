@@ -2,7 +2,78 @@
 knightrider 0x0041e350 CompareToValue
 knightrider 0x00432a00 IsOverLimit
 knightrider 0x004821e0 IntList::Get
+knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
+knightrider 0x004d9590 DaviStringData::Create
+knightrider 0x004d9620 DaviString::Append
+knightrider 0x004d9700 DaviString::Format
+knightrider 0x004d97c0 DaviString::IsSpace
+knightrider 0x004d9810 DaviString::IsFloat
+knightrider 0x004d9860 DaviString::ToFloat
+knightrider 0x004d9870 DaviString::ToInt
+knightrider 0x004d9880 DaviString::IsInt
+knightrider 0x004d98c0 DaviString::ToBool(bool)
+knightrider 0x004d9900 DaviString::ToBool(void)
+knightrider 0x004d9930 DaviString::Find
+knightrider 0x004d9980 DaviString::FindNoCase
+knightrider 0x004d99d0 DaviString::TrimRight
+knightrider 0x004d9a90 DaviString::TrimLeft
+knightrider 0x004d9b40 DaviString::Mid
+knightrider 0x004d9bb0 DaviString::Remove
+knightrider 0x004d9c30 DaviString::operator+(class DaviString const &)
+knightrider 0x004d9cc0 DaviString::operator+(char const *)
+knightrider 0x004d9d50 DaviString::operator+(char)
+knightrider 0x004d9dd0 DaviString::SetAt
+knightrider 0x004d9e90 DaviString::MakeUpper
+knightrider 0x004d9fa0 DaviString::MakeLower
+knightrider 0x004da0b0 DaviString::DaviString(char, unsigned int)
+knightrider 0x004da130 operator+
+knightrider 0x004da1e0 DaviString::DaviString(void)
+knightrider 0x004da210 DaviString::DaviString(char const *)
+knightrider 0x004da270 DaviString::DaviString(char const *, unsigned int, unsigned int)
+knightrider 0x004da2e0 DaviString::DaviString(class DaviString const &, unsigned int, unsigned int)
+knightrider 0x004da350 DaviString::DaviString(class DaviString const &)
+knightrider 0x004da360 DaviString::~DaviString
+knightrider 0x004da3a0 DaviString::operator=(class DaviString const &)
+knightrider 0x004da3f0 DaviString::operator=(char const *)
+knightrider 0x004da480 DaviString::operator+=(class DaviString const &)
+knightrider 0x004da4a0 DaviString::operator+=(char)
+knightrider 0x004da4c0 DaviString::operator+=(char const *)
+knightrider 0x004da4f0 DaviString::operator==
+knightrider 0x004da550 DaviString::operator!=
+knightrider 0x004daca0 CDaviIniFileSystem::Open
+knightrider 0x004dacd0 CDaviIniFileSystem::FindFile
+knightrider 0x004dae90 CDaviIniFile::CDaviIniFile
+knightrider 0x004db2e0 CDaviIniFile::Section
+knightrider 0x004db2f0 CDaviIniFile::SectionCount
+knightrider 0x004dbc50 IniEntry::`scalar deleting destructor'
+knightrider 0x004dbc80 CDaviIniFile::FindSection
+knightrider 0x004dc360 IniSection::~IniSection
+knightrider 0x004ddd80 DaviMemory::Create
+knightrider 0x004dddf0 DaviMemory::Allocate(int, int *)
+knightrider 0x004dde20 DaviMemory::Allocate(int)
+knightrider 0x004dde40 DaviMemory::Free
+knightrider 0x004de730 FindTextNoCase
+knightrider 0x004de880 CompareText
+knightrider 0x004e0240 ParseBool
+knightrider 0x004e09e0 CDaviIniFileWriterInterface::`scalar deleting destructor'
+knightrider 0x004e0a10 CDaviIniFileReaderInterface::`scalar deleting destructor'
+knightrider 0x004e0a40 CDaviIniFileReader::CDaviIniFileReader
+knightrider 0x004e0a70 CDaviIniFileReader::`scalar deleting destructor'
+knightrider 0x004e0ab0 CDaviIniFileReader::~CDaviIniFileReader
+knightrider 0x004e0ae0 CDaviIniFileReader::Open
+knightrider 0x004e0ba0 CDaviIniFileWriter::Create
+knightrider 0x004e0be0 CDaviIniFileWriter::`scalar deleting destructor'
+knightrider 0x004e0c30 CDaviIniFileWriter::Close
+knightrider 0x004e0c50 CDaviIniFileWriter::Open
+knightrider 0x004e0c90 CDaviIniFileWriter::WriteLine
+knightrider 0x004e0cf0 CDaviIniStringReader::CDaviIniStringReader
+knightrider 0x004e0d20 CDaviIniFileReader::NextLine
+knightrider 0x004e0d90 MemoryBucket::AddBlock
+knightrider 0x004e0de0 MemoryPool::MemoryPool
+knightrider 0x004e0eb0 MemoryPool::Allocate(int)
+knightrider 0x004e1090 MemoryPool::Free
 knightrider 0x00507720 Settings0x00507720::Settings0x00507720
 knightrider 0x0050d4e0 Settings0x0050d4e0::Settings0x0050d4e0
+knightrider 0x005166b0 CDaviObjectVirtual::`scalar deleting destructor'
 knightrider 0x0051b510 CompareFloat
 knightrider 0x0052dac0 TimeController::SetAll

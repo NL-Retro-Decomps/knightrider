@@ -46,4 +46,14 @@ Small functions from NetImmerse's headers are also inside Davilex's part. The co
 - **The code is readable, except five pages.** 0x556000 to 0x55b000 (20,480 bytes) is scrambled: the bytes look random (7.6 to 7.75 bits per byte, against about 6.3 elsewhere) and do not decode as instructions. CONFIRMED that they are not plain code. They hold the end of the script compiler and the start of Microsoft's runtime.
 - **Calls to Windows do not say which function they call.** All 214 indirect calls of that kind go through one pointer, 0x6adec0, instead of the table of imports. CONFIRMED. 84 of them are in 38 of Davilex's functions, 6,581 bytes together.
 
+**The runtime functions in the scrambled pages have names, without their code.** STRONGLY SUPPORTED. The linker puts the objects of a library one after the other, so the sizes in `LIBC.LIB` must lead from each known call target to the next. For 24 functions they do, and for 11 of those the arguments in the calling code were also checked (`isspace` in a function that trims spaces). `operator new` and `tolower` are named only from their size and use. [`runtime_names.txt`](../../data/runtime_names.txt) gives the evidence for each. Nothing was unscrambled for this.
+
 This project only reads the program. It does not remove the protection, and nothing here helps to do that.
+
+## Strings, small blocks of memory and ini files
+
+CONFIRMED where the functions match. The class names with `CDavi` and `DaviString` are the game's, the other names are ours.
+
+- **`DaviString` (0x4d9590 to 0x4da5b0)** is one pointer to a shared text. The text has a header of 6 bytes: how many strings use it, its length, and how much fits. A string copies the text only when it changes it.
+- **Small blocks (0x4ddd80, 0x4e0d90 to 0x4e1100)** come from two pools: up to 24 bytes in steps of 4, and larger in steps of 16. Blocks above 80 bytes come from the normal allocator.
+- **Ini files (0x4da780 to 0x4e0d90).** A file is a list of sections, and a section is a name with a list of lines. `CDaviIniFileSystem` keeps the open files and counts who uses them. A reader takes the text from a file or from a string. The parser (0x4db650) is not decoded yet.

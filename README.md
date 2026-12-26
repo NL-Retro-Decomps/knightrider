@@ -3,7 +3,7 @@
 <!-- status -->
 | Matching | Port | Progress |
 |---|---|---|
-| 7 of 7,436 functions, 0.0% of the bytes | Not started | No website yet |
+| 78 of 7,435 functions, 0.6% of the bytes | Not started | No website yet |
 <!-- /status -->
 
 **The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.
@@ -22,7 +22,7 @@ There is no port yet: see [the plan](docs/PLAN.md).
 tools/check.sh      # build, compare every function with the original, print the progress
 ```
 
-What counts is Davilex's own code: 1,127,066 bytes in 7,436 functions. NetImmerse, Ipion and Microsoft's runtime do not count. Neither do 20 KB that the disc's copy protection scrambled, because nobody can compare those with this disc. [docs/research/discoveries.md](docs/research/discoveries.md) has the borders and the evidence.
+What counts is Davilex's own code: 1,127,055 bytes in 7,435 functions. NetImmerse, Ipion and Microsoft's runtime do not count. Neither do 20 KB that the disc's copy protection scrambled, because nobody can compare those with this disc. [docs/research/discoveries.md](docs/research/discoveries.md) has the borders and the evidence.
 
 ## Setup
 

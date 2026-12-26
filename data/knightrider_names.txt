@@ -1,3 +1,15 @@
 # What is known about functions of the game. Written by hand; tools/inventory.py puts it in data/knightrider.csv.
 # address|name|origin|purpose
 #   origin  game = the program prints this name, in the function or just before it calls it; ours = we made it up from what the function does
+004da780|CDaviIniFileSystem::Destroy|ours|removes the unused files and frees the default file system
+004da860|CDaviIniFileSystem::OpenDefault|ours|opens an ini file in the default file system; returns a counted pointer
+004da900|CDaviIniFileSystem::OpenDefaultRaw|ours|the same, but returns a plain pointer
+004da990|CDaviIniFileSystem::CDaviIniFileSystem|ours|an empty file system called "Default system"
+004daa70|CDaviIniFileSystem::Open|ours|finds a file that is open, or opens it
+004dad30|CDaviIniFileSystem::Close|ours|closes the file with this name
+004dafe0|CDaviIniFakeFile::CDaviIniFakeFile|ours|an ini file made from a text in memory
+004db300|CDaviIniDiskFile::Save|ours|writes the file back to the disk
+004db330|WriteIniComments|ours|writes lines that start with "// "
+004db650|CDaviIniFile::Parse|ours|reads the sections and entries from a reader
+004de540|DefaultAllocate|ours|memory from the current allocator
+004de660|DefaultFree|ours|gives memory back to the current allocator

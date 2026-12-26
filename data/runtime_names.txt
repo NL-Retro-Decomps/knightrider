@@ -1,0 +1,32 @@
+# Functions of Microsoft's runtime that comparing with LIBC.LIB cannot find, because the copy protection
+# scrambled their code (all but the first). Written by hand; tools/inventory.py reads it.
+# address|size|symbol|evidence
+#   layout = the sizes in LIBC.LIB lead exactly from one known call target to the next, in the library's own
+#            order; use = the arguments and the result fit in the code that calls it
+00552e50|11|??3@YAXPAX@Z|the same code as delete.obj: it calls free
+0055753e|14|??2@YAPAXI@Z|use: every "new" calls it. Not confirmed by the layout
+00557ade|9|__purecall|layout; the abstract functions in virtual tables point to it
+00557dd4|39|__ftol|layout
+00557dfb|10|_srand|layout
+00557e05|30|_rand|layout
+00557e23|47|_free|layout; delete calls it
+00558a60|254|_strncpy|layout
+00558b60|47|__chkstk|layout, use (0x4e0ae0 passes the size of its variables in eax)
+00558cef|204|_toupper|layout, use (MakeUpper, 0x4d9e90)
+00558e0c|139|_atol|layout
+00558e97|11|_atoi|layout, use
+00558ea2|77|_atof|layout, use
+00559180|58|_strpbrk|layout
+005591f0|128|_strstr|layout, use (0x4d9930)
+00559270|821|_memmove|layout, use (0x4d9bb0)
+00559900|232|_fread|layout
+00559a74|344|_ftell|layout
+00559bcc|52|_sscanf|layout, use (0x4d9810)
+00559c00|46|_isalpha|layout
+00559c2e|40|_isupper|layout, use (MakeLower, 0x4d9fa0)
+00559c56|40|_islower|layout, use (MakeUpper, 0x4d9e90)
+00559c7e|40|_isdigit|layout
+00559ca6|40|_isspace|layout, use (TrimLeft, 0x4d9a90)
+00559cce|46|_isalnum|layout
+00559da0|80|__vsnprintf|layout, use (Format, 0x4d9700)
+00559df0|203|_tolower|use: MakeLower (0x4d9fa0) and __strcmpi call it. The size fits before the next call target
