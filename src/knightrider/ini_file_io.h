@@ -59,10 +59,12 @@ private:
 // VTABLE: KNIGHTRIDER 0x00613bb4
 class CDaviIniFileReaderInterface {
 public:
-    virtual ~CDaviIniFileReaderInterface() {} // vtable+0x00
+    virtual ~CDaviIniFileReaderInterface(); // vtable+0x00
     virtual bool Open() = 0;                  // vtable+0x04
     virtual bool NextLine(const char** p_line) = 0; // vtable+0x08
     virtual void Close() = 0;                 // vtable+0x0c
+
+    const DaviString& Text() const { return m_text; }
 
 protected:
     bool MoveToNextLine(const char** p_line) const;

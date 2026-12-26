@@ -2,6 +2,36 @@
 
 #include <string.h>
 
+// GLOBAL: KNIGHTRIDER 0x0065b610
+CDaviIniFileSystem* CDaviIniFileSystem::s_default;
+
+// FUNCTION: KNIGHTRIDER 0x004da780
+void CDaviIniFileSystem::DestroyDefault()
+{
+    if (s_default) {
+        delete s_default;
+        s_default = 0;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004da860
+CDaviRCPtr<CDaviIniFile> CDaviIniFileSystem::OpenDefault(const DaviString& p_name)
+{
+    return Default()->Open(p_name, true);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004da900
+CDaviIniFile* CDaviIniFileSystem::OpenDefaultRaw(const DaviString& p_name)
+{
+    return Default()->Open(p_name, true);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004da990
+CDaviIniFileSystem::CDaviIniFileSystem()
+    : m_texts(CompareRawText), m_statistics(new CDaviIniStatistics), m_name("Default system")
+{
+}
+
 // FUNCTION: KNIGHTRIDER 0x004da9f0
 void CDaviIniFileSystem::RemoveUnused()
 {
@@ -18,8 +48,64 @@ void CDaviIniFileSystem::RemoveUnused()
     }
 }
 
+inline bool ReadFile(CDaviIniFile* p_file, DaviString& p_text)
+{
+    CDaviIniFileReader reader(p_file->Name());
+    if (!p_file->Parse(&reader)) {
+        p_text = "";
+        return false;
+    }
+    p_text = reader.Text();
+    return true;
+}
+
+// Does not match yet: the compiler puts more functions in place here than in the game.
+// A file that does not exist gives an empty one, unless p_create is false.
+// FUNCTION: KNIGHTRIDER 0x004daa70
+CDaviIniFile* CDaviIniFileSystem::Open(const DaviString& p_name, bool p_create)
+{
+    int index;
+    if (FindFile(p_name, index)) {
+        CDaviIniFile* open = m_files[index];
+        if (open) {
+            m_statistics->Find(open->Name())->m_asked++;
+            return open;
+        }
+    }
+    CDaviIniFile* file = new CDaviIniDiskFile(p_name);
+    bool found;
+    int kept = m_texts.Search(p_name, found);
+    if (found && kept >= 0) {
+        CDaviIniStringReader reader(m_texts[kept]->Text());
+        file->Parse(&reader);
+    }
+    else {
+        DaviString text;
+        if (!ReadFile(file, text) && !p_create) {
+            delete file;
+            return 0;
+        }
+        IniSection* section = file->FindSection("CDaviIniFileSystem");
+        if (section && section->GetBool("Keep", false)) {
+            m_texts.Add(p_name, new CDaviIniRawTextEntry(p_name, text));
+        }
+    }
+    m_files.Add(file);
+    file->SetSystem(this);
+    IniUse* use = m_statistics->FindOrAdd(file->Name());
+    use->m_read++;
+    use->m_asked++;
+    return file;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004daca0
 CDaviIniFile* CDaviIniFileSystem::Open(const DaviString& p_name)
+{
+    return Open(p_name, true);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dacb0
+CDaviRCPtr<CDaviIniFile> CDaviIniFileSystem::OpenCounted(const DaviString& p_name)
 {
     return Open(p_name, true);
 }
@@ -37,6 +123,28 @@ bool CDaviIniFileSystem::FindFile(const DaviString& p_name, int& p_index) const
     return false;
 }
 
+// A file that is still in use only leaves the list.
+// FUNCTION: KNIGHTRIDER 0x004dad30
+bool CDaviIniFileSystem::Close(const char* p_name)
+{
+    CDaviIniFile* file = FindFile(p_name);
+    if (!file) {
+        return false;
+    }
+    if (file->Refs() > 0) {
+        return Forget(file);
+    }
+    bool found = Forget(file);
+    delete file;
+    return found;
+}
+
 // The linker kept one copy of equal functions, so this also serves other classes.
+// TEMPLATE: KNIGHTRIDER 0x004d9280
+// DaviSortedArray<CDaviRCPtr<CDaviIniRawTextEntry>,DaviString>::Search
+
+// TEMPLATE: KNIGHTRIDER 0x00517fb0
+// DaviArray<CDaviIniFile *>::Add
+
 // TEMPLATE: KNIGHTRIDER 0x004a88d0
 // DaviArray<CDaviIniFile *>::Remove

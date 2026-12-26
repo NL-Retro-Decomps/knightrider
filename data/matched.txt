@@ -1,8 +1,10 @@
 # Functions that match, written by tools/check.sh --update. Do not edit by hand.
 knightrider 0x0041e350 CompareToValue
 knightrider 0x00432a00 IsOverLimit
+knightrider 0x0043b220 DaviArray<DaviString>::Clear
 knightrider 0x0043b990 DaviArray<DaviString>::Reserve
 knightrider 0x0043bd00 DaviArray<IniEntry *>::Reserve
+knightrider 0x0043c2d0 DaviString::`scalar deleting destructor'
 knightrider 0x004821e0 IntList::Get
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
 knightrider 0x004d9590 DaviStringData::Create
@@ -42,9 +44,14 @@ knightrider 0x004da4a0 DaviString::operator+=(char)
 knightrider 0x004da4c0 DaviString::operator+=(char const *)
 knightrider 0x004da4f0 DaviString::operator==
 knightrider 0x004da550 DaviString::operator!=
-knightrider 0x004daca0 CDaviIniFileSystem::Open
+knightrider 0x004da860 CDaviIniFileSystem::OpenDefault
+knightrider 0x004da900 CDaviIniFileSystem::OpenDefaultRaw
+knightrider 0x004da990 CDaviIniFileSystem::CDaviIniFileSystem
+knightrider 0x004daca0 CDaviIniFileSystem::Open(class DaviString const &)
+knightrider 0x004dacb0 CDaviIniFileSystem::OpenCounted
 knightrider 0x004dacd0 CDaviIniFileSystem::FindFile
 knightrider 0x004dae90 CDaviIniFile::CDaviIniFile
+knightrider 0x004dafe0 CDaviIniFakeFile::CDaviIniFakeFile
 knightrider 0x004db2e0 CDaviIniFile::Section
 knightrider 0x004db2f0 CDaviIniFile::SectionCount
 knightrider 0x004db300 CDaviIniDiskFile::Save
@@ -52,6 +59,7 @@ knightrider 0x004db330 CDaviIniFile::WriteComments
 knightrider 0x004dbc50 IniEntry::`scalar deleting destructor'
 knightrider 0x004dbc80 CDaviIniFile::FindSection
 knightrider 0x004dc360 IniSection::~IniSection
+knightrider 0x004dcc10 IniSection::GetBool
 knightrider 0x004ddd80 DaviMemory::Create
 knightrider 0x004dddf0 DaviMemory::Allocate(int, int *)
 knightrider 0x004dde20 DaviMemory::Allocate(int)
@@ -59,7 +67,14 @@ knightrider 0x004dde40 DaviMemory::Free
 knightrider 0x004de730 FindTextNoCase
 knightrider 0x004de880 CompareText
 knightrider 0x004e0240 ParseBool
+knightrider 0x004e0310 CDaviIniStatistics::CDaviIniStatistics
+knightrider 0x004e0440 CDaviIniStatistics::Find
+knightrider 0x004e0890 CDaviIniRawTextEntry::CDaviIniRawTextEntry
+knightrider 0x004e0900 CDaviIniRawTextEntry::`scalar deleting destructor'
+knightrider 0x004e0950 CompareRawText
+knightrider 0x004e09a0 CDaviIniRawTextEntry::Text
 knightrider 0x004e09e0 CDaviIniFileWriterInterface::`scalar deleting destructor'
+knightrider 0x004e0a00 CDaviIniFileReaderInterface::~CDaviIniFileReaderInterface
 knightrider 0x004e0a10 CDaviIniFileReaderInterface::`scalar deleting destructor'
 knightrider 0x004e0a40 CDaviIniFileReader::CDaviIniFileReader
 knightrider 0x004e0a70 CDaviIniFileReader::`scalar deleting destructor'

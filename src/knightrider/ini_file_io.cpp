@@ -1,5 +1,10 @@
 #include "ini_file_io.h"
 
+// FUNCTION: KNIGHTRIDER 0x004e0a00
+CDaviIniFileReaderInterface::~CDaviIniFileReaderInterface()
+{
+}
+
 // FUNCTION: KNIGHTRIDER 0x004e0a40
 CDaviIniFileReader::CDaviIniFileReader(const DaviString& p_name) : m_name(p_name)
 {

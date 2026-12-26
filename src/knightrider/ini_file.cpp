@@ -3,10 +3,22 @@
 #include <ctype.h>
 #include <string.h>
 
+int CompareMemory(const void* p_a, unsigned int p_sizeA, const void* p_b, unsigned int p_sizeB, int p_exact);
+
 // FUNCTION: KNIGHTRIDER 0x004dae90
 CDaviIniFile::CDaviIniFile(const DaviString& p_name) : m_system(0), m_name(p_name)
 {
 }
+
+// FUNCTION: KNIGHTRIDER 0x004dafe0
+CDaviIniFakeFile::CDaviIniFakeFile(const DaviString& p_name, const DaviString& p_text) : CDaviIniFile(p_name)
+{
+    CDaviIniStringReader reader(p_text);
+    Parse(&reader);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004db050
+// CDaviIniFakeFile::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004db110
 CDaviIniFile::~CDaviIniFile()
@@ -16,6 +28,16 @@ CDaviIniFile::~CDaviIniFile()
     }
     m_sections.Clear(false);
 }
+
+CDaviIniDiskFile::~CDaviIniDiskFile()
+{
+    if (m_system) {
+        m_system->Forget(this);
+    }
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004db200
+// CDaviIniDiskFile::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004db2e0
 IniSection* CDaviIniFile::Section(int p_index) const
@@ -205,6 +227,30 @@ IniSection::~IniSection()
         delete m_entries[i];
     }
     m_entries.Clear(false);
+}
+
+inline IniEntry* IniSection::FindEntry(const char* p_key) const
+{
+    unsigned int length = strlen(p_key);
+    for (int i = 0; i < m_entries.Count(); i++) {
+        const char* text = m_entries[i]->m_text.Text();
+        int size = strchr(text, '=') - text;
+        if (CompareMemory(text, size, p_key, length, 0) == 0) {
+            return m_entries[i];
+        }
+    }
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dcc10
+bool IniSection::GetBool(const char* p_key, bool p_default) const
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (entry) {
+        DaviString value(strchr(entry->m_text.Text(), '=') + 1);
+        return value.ToBool();
+    }
+    return p_default;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004dbc50

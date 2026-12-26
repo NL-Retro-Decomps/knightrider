@@ -5,7 +5,11 @@
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "davi_rc_ptr.h"
+#include "davi_sorted_array.h"
 #include "ini_file_io.h"
+#include "ini_raw_text.h"
+#include "ini_statistics.h"
 
 #include <string.h>
 
@@ -43,6 +47,9 @@ struct IniSection {
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
+    IniEntry* FindEntry(const char* p_key) const;
+    bool GetBool(const char* p_key, bool p_default) const;
+
     DaviString m_name;             // 0x00
     DaviArray<IniEntry*> m_entries; // 0x04
 };
@@ -71,26 +78,83 @@ protected:
 };
 
 // An ini file on the disk.
+// VTABLE: KNIGHTRIDER 0x00613b38
 class CDaviIniDiskFile : public CDaviIniFile {
 public:
     CDaviIniDiskFile(const DaviString& p_name) : CDaviIniFile(p_name) {}
+    ~CDaviIniDiskFile();
+
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
     bool Save();
 };
 
+// An ini file made from a text.
+// VTABLE: KNIGHTRIDER 0x00613b48
+class CDaviIniFakeFile : public CDaviIniFile {
+public:
+    CDaviIniFakeFile(const DaviString& p_name, const DaviString& p_text);
+
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+};
+
+// The files that are open. Files with "Keep" in their section "CDaviIniFileSystem" also stay in memory as text.
 // SIZE 0x2c
 class CDaviIniFileSystem {
 public:
+    CDaviIniFileSystem();
+    ~CDaviIniFileSystem() { RemoveUnused(); }
+
+    static void DestroyDefault();
+    static CDaviRCPtr<CDaviIniFile> OpenDefault(const DaviString& p_name);
+    static CDaviIniFile* OpenDefaultRaw(const DaviString& p_name);
+
     CDaviIniFile* Open(const DaviString& p_name);
+    CDaviRCPtr<CDaviIniFile> OpenCounted(const DaviString& p_name);
     CDaviIniFile* Open(const DaviString& p_name, bool p_create);
+    bool Close(const char* p_name);
     void RemoveUnused();
     bool FindFile(const DaviString& p_name, int& p_index) const;
 
+    bool Forget(CDaviIniFile* p_file)
+    {
+        for (int i = 0; i < m_files.Count(); i++) {
+            if (m_files[i] == p_file) {
+                m_files[i]->SetSystem(0);
+                m_files.Remove(i, 1);
+                return true;
+            }
+        }
+        return false;
+    }
+
 private:
-    char m_unknown0x00[0x18];
-    DaviArray<CDaviIniFile*> m_files; // 0x18
-    CDaviRC* m_statistics;            // 0x24
-    DaviString m_name;                // 0x28
+    static CDaviIniFileSystem* Default()
+    {
+        if (!s_default) {
+            s_default = new CDaviIniFileSystem;
+        }
+        return s_default;
+    }
+
+    CDaviIniFile* FindFile(const DaviString& p_name) const
+    {
+        for (int i = 0; i < m_files.Count(); i++) {
+            if (strcmpi(m_files[i]->Name().Text(), p_name.Text()) == 0) {
+                return m_files[i];
+            }
+        }
+        return 0;
+    }
+
+    static CDaviIniFileSystem* s_default;
+
+    DaviSortedArray<CDaviRCPtr<CDaviIniRawTextEntry>, DaviString> m_texts; // 0x00
+    DaviArray<CDaviIniFile*> m_files;                                      // 0x18
+    CDaviRCPtr<CDaviIniStatistics> m_statistics;                           // 0x24
+    DaviString m_name;                                                     // 0x28
 };
 
 #endif
