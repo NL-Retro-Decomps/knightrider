@@ -2,19 +2,22 @@
 
 int CompareRead(IniUse* p_use, const int& p_read);
 
-// Sorts the files by how often they were read. LIKELY the rest of a report that was taken out of the game:
-// nothing uses the sorted list.
+// Sorts the files by how often they were read. Nothing uses the sorted list: LIKELY the rest of a report that
+// was taken out of the game.
+inline void CDaviIniStatistics::Report() const
+{
+    DaviSortedArray<IniUse*, int> sorted(CompareRead, false);
+    for (int i = 0; i < m_uses.Count(); i++) {
+        IniUse* use = m_uses[i];
+        sorted.Add(use, use->m_read);
+    }
+}
+
 inline CDaviIniStatistics::~CDaviIniStatistics()
 {
-    {
-        DaviSortedArray<IniUse*, int> sorted(CompareRead, false);
-        for (int i = 0; i < m_uses.Count(); i++) {
-            IniUse* use = m_uses[i];
-            sorted.Add(use, use->m_read);
-        }
-    }
-    for (int j = 0; j < m_uses.Count(); j++) {
-        delete m_uses[j];
+    Report();
+    for (int i = 0; i < m_uses.Count(); i++) {
+        delete m_uses[i];
     }
     m_uses.Clear(false);
 }
@@ -61,14 +64,9 @@ IniUse* CDaviIniStatistics::FindOrAdd(const DaviString& p_name)
     return use;
 }
 
+// TEMPLATE: KNIGHTRIDER 0x004a8570
+// DaviArray<IniUse *>::DaviArray<IniUse *>
+
+// Does not match yet.
 // TEMPLATE: KNIGHTRIDER 0x004e06c0
 // DaviSortedArray<IniUse *,int>::Add
-
-// TEMPLATE: KNIGHTRIDER 0x0060a2f0
-// CopyItems<IniUse *>
-
-// TEMPLATE: KNIGHTRIDER 0x004d26b0
-// FillItems<IniUse *>
-
-// TEMPLATE: KNIGHTRIDER 0x004d26e0
-// AssignItems<IniUse *>

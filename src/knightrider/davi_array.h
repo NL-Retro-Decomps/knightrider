@@ -67,6 +67,7 @@ public:
     ~DaviArray() { Clear(true); }
 
     void Insert(T* p_where, int p_count, const T& p_item);
+    void InsertAt(int p_index, const T& p_item) { Insert(m_items + p_index, 1, p_item); }
     void Add(const T& p_item)
     {
         MakeRoom(1);

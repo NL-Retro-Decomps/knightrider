@@ -105,7 +105,14 @@ public:
 class CDaviIniFileSystem {
 public:
     CDaviIniFileSystem();
-    ~CDaviIniFileSystem() { RemoveUnused(); }
+    // The game has an empty loop over the files that are still in use. LIKELY it warned about them in a debug build.
+    ~CDaviIniFileSystem()
+    {
+        RemoveUnused();
+        int count = m_files.Count();
+        for (int i = 0; i < count; i++) {
+        }
+    }
 
     static void DestroyDefault();
     static CDaviRCPtr<CDaviIniFile> OpenDefault(const DaviString& p_name);
@@ -143,6 +150,13 @@ public:
     }
 
 private:
+    void CloseAt(int p_index)
+    {
+        m_files[p_index]->SetSystem(0);
+        delete m_files[p_index];
+        m_files.Remove(p_index, 1);
+    }
+
     static CDaviIniFileSystem* Default()
     {
         if (!s_default) {

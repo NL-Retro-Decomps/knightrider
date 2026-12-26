@@ -41,9 +41,7 @@ void CDaviIniFileSystem::RemoveUnused()
             i++;
         }
         else {
-            m_files[i]->SetSystem(0);
-            delete m_files[i];
-            m_files.Remove(i, 1);
+            CloseAt(i);
         }
     }
 }
@@ -143,6 +141,10 @@ bool CDaviIniFileSystem::Close(const char* p_name)
 // TEMPLATE: KNIGHTRIDER 0x004d9280
 // DaviSortedArray<CDaviRCPtr<CDaviIniRawTextEntry>,DaviString>::Search
 
+// TEMPLATE: KNIGHTRIDER 0x00401c40
+// CDaviRC::Release
+
+// Does not match yet.
 // TEMPLATE: KNIGHTRIDER 0x004ddb50
 // DaviArray<CDaviRCPtr<CDaviIniRawTextEntry> >::Insert
 

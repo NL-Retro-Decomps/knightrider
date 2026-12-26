@@ -29,6 +29,8 @@ public:
     IniUse* FindOrAdd(const DaviString& p_name);
 
 private:
+    void Report() const;
+
     DaviSortedArray<IniUse*, DaviString> m_uses; // 0x08
 };
 
