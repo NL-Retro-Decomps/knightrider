@@ -16,7 +16,46 @@ template <class T>
 inline void DestroyItems(T* p_from, T* p_end)
 {
     for (; p_from != p_end; p_from++) {
-        DestroyItem(p_from);
+        p_from->~T();
+    }
+}
+
+// Copies to memory that holds no items yet, and gives the end of the copy.
+template <class T>
+inline T* CopyItems(const T* p_from, const T* p_end, T* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) T(*p_from);
+        p_to++;
+    }
+    return p_to;
+}
+
+// The same, with one value.
+template <class T>
+inline T* FillItems(const T& p_item, int p_count, T* p_to)
+{
+    while (p_count-- > 0) {
+        new (p_to) T(p_item);
+        p_to++;
+    }
+    return p_to;
+}
+
+template <class T>
+inline void AssignItems(const T& p_item, int p_count, T* p_to)
+{
+    while (p_count-- > 0) {
+        *p_to = p_item;
+        p_to++;
+    }
+}
+
+template <class T>
+inline void MoveItemsUp(T* p_from, T* p_end, T* p_to)
+{
+    while (p_from != p_end) {
+        *--p_to = *--p_end;
     }
 }
 
@@ -27,7 +66,6 @@ public:
     DaviArray() : m_items(0), m_count(0), m_capacity(0) {}
     ~DaviArray() { Clear(true); }
 
-    // Not written yet (0x4ddb50 is one).
     void Insert(T* p_where, int p_count, const T& p_item);
     void Add(const T& p_item)
     {
@@ -51,6 +89,7 @@ public:
     T& operator[](int p_index) { return m_items[p_index]; }
     const T& operator[](int p_index) const { return m_items[p_index]; }
     int Count() const { return m_count; }
+    T* End() { return m_items + m_count; }
 
 protected:
     T* m_items;     // 0x00
@@ -90,6 +129,34 @@ void DaviArray<T>::Reserve(int p_capacity)
 }
 
 template <class T>
+void DaviArray<T>::Insert(T* p_where, int p_count, const T& p_item)
+{
+    T* end = m_items + m_count;
+    if (m_count + p_count > m_capacity) {
+        int capacity = NextCapacity(m_count + p_count);
+        T* items = (T*) operator new(capacity * sizeof(T));
+        T* to = CopyItems(m_items, p_where, items);
+        to = FillItems(p_item, p_count, to);
+        CopyItems(p_where, end, to);
+        DestroyItems(m_items, end);
+        operator delete(m_items);
+        m_items = items;
+        m_capacity = capacity;
+    }
+    else if (end - p_where < p_count) {
+        CopyItems(p_where, end, p_where + p_count);
+        FillItems(p_item, p_count - (end - p_where), end);
+        AssignItems(p_item, end - p_where, p_where);
+    }
+    else if (p_count > 0) {
+        CopyItems(end - p_count, end, end);
+        MoveItemsUp(p_where, end - p_count, end);
+        AssignItems(p_item, p_count, p_where);
+    }
+    m_count += p_count;
+}
+
+template <class T>
 void DaviArray<T>::Clear(bool p_free)
 {
     DestroyItems(m_items, m_items + m_count);
@@ -114,7 +181,7 @@ void DaviArray<T>::Remove(int p_index, int p_count)
             *to = *from;
             to++;
         }
-        DestroyItems(m_items + m_count - p_count, end);
+        DestroyItems(End() - p_count, End());
         m_count -= p_count;
     }
 }

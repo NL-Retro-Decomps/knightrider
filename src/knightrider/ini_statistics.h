@@ -23,6 +23,7 @@ int CompareIniUse(IniUse* p_use, const DaviString& p_name);
 class CDaviIniStatistics : public CDaviRC {
 public:
     CDaviIniStatistics();
+    ~CDaviIniStatistics();
 
     IniUse* Find(const DaviString& p_name) const;
     IniUse* FindOrAdd(const DaviString& p_name);
