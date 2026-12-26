@@ -1,0 +1,6 @@
+# These can run code in CI or change what counts as a match, so the maintainer always reviews them.
+/.github/   @berobloom
+/docker/    @berobloom
+/tools/     @berobloom
+/data/      @berobloom
+/reccmp-project.yml  @berobloom

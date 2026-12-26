@@ -1,0 +1,49 @@
+# What has been established
+
+Labels: CONFIRMED, STRONGLY SUPPORTED, LIKELY, SPECULATIVE. Addresses are in `Knight Rider.exe` of the American disc (sha256 in `data/original.sha256`).
+
+## The disc
+
+- The image has 2,341 files. `Knight Rider.exe` (3,280,339 bytes) reads its files from `Data/`; `autorun.exe` and `setup.exe` start and install the game. CONFIRMED (listing of the disc).
+- `Data/` holds the models as NetImmerse files (1,245 `.nif`), 668 `.wav`, 288 `.ini`, 49 mission scripts (`.ms`) and 16 videos (`.avi`). CONFIRMED.
+- The program was linked on 23 October 2002, by its own header. CONFIRMED that the header says so.
+
+## The program
+
+- **Compiler: Visual C++ 6.0 with Service Pack 3.** CONFIRMED: functions match. See [COMPILER.md](../COMPILER.md).
+- **Graphics: NetImmerse 4.2.2**, by Numerical Design. CONFIRMED: the text `NiSystem NetImmerse Version 4.2.2.0`.
+- **Physics: Ipion**, with qhull inside. CONFIRMED: class names `IVP_*`, the text `ipion 99/07/10` and qhull's messages.
+- **Sound: Miles**, in a file of its own, `mss32.dll`. CONFIRMED: the program imports 51 functions from it.
+- **Mission scripts** have their own compiler in the program, in the namespace `Daemon`. CONFIRMED: class names such as `Daemon::CExpression`.
+- **The names of the classes survive.** The program has run-time type information: 794 virtual tables of 793 classes with their base classes, in `data/classes.tsv`. Names of ordinary functions, variables and source files do not survive. CONFIRMED.
+- Functions with the same code were merged by the linker: 0x43f120 is a virtual function of eight classes. STRONGLY SUPPORTED.
+
+## Whose code is it
+
+The linker kept the libraries together, so a few borders divide the program. `tools/inventory.py` has them in `REGIONS`.
+
+| From | Owner | Evidence |
+|---|---|---|
+| 0x401000 | Davilex | classes `CApp*`, `CDavi*`, `CKitt*` |
+| 0x43ffa0 | Ipion | everything from here is called by Ipion's code; its messages |
+| 0x469e90 | NetImmerse | the names `NiAlphaController` to `NiVisData`; then `NiApplication` and `NiAppWindow` |
+| 0x47fa10 | Davilex | the menus, the vehicles, the effects, the AI, the mission scripts |
+| 0x556000 | scrambled | see below |
+| 0x55b000 | Microsoft's runtime | 264 functions are the same as in `LIBC.LIB` |
+| 0x568a50 | NetImmerse | `NiAccumulator` to the Direct3D 7 renderer |
+| 0x5cdd20 | Ipion | qhull's messages |
+| 0x5fed70 | Davilex | `CDaviNiCorona`, the shadows, `CDaviLZSSState` |
+| 0x60ad90 | Microsoft's runtime | the same comparison |
+| 0x60bac0 | | exception handling code that belongs to other functions |
+
+The parts are STRONGLY SUPPORTED. The exact address of a border is LIKELY: it follows from the classes, the texts and who calls whom, and can be a few functions off. [Open questions](open-questions.md) lists the doubtful pieces.
+
+Small functions from NetImmerse's headers are also inside Davilex's part. The compiler put them there with the code that uses them, so they count.
+
+## The copy protection
+
+- It is SecuROM 4.84.64. STRONGLY SUPPORTED: behind the program is a block that starts with `AddD` and `4.84.64` and names `SIntf16`, `SIntf32` and `SIntfNT.dll`; the sections are called `.cms_t` and `.cms_d`; the program starts in `.cms_t` (0x69ff8a).
+- **The code is readable, except five pages.** 0x556000 to 0x55b000 (20,480 bytes) is scrambled: the bytes look random (7.6 to 7.75 bits per byte, against about 6.3 elsewhere) and do not decode as instructions. CONFIRMED that they are not plain code. They hold the end of the script compiler and the start of Microsoft's runtime.
+- **Calls to Windows do not say which function they call.** All 214 indirect calls of that kind go through one pointer, 0x6adec0, instead of the table of imports. CONFIRMED. 84 of them are in 38 of Davilex's functions, 6,581 bytes together.
+
+This project only reads the program. It does not remove the protection, and nothing here helps to do that.

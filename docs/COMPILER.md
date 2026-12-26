@@ -1,0 +1,32 @@
+# The compiler
+
+Visual C++ 6.0 with Service Pack 3. CONFIRMED: functions match. It is not included here.
+
+The Rich header of a program lists the build number of the compiler behind each object. Here 190 C++ objects have 8447, and the runtime, the assembler and the linker have 8168, 7299 and 8034. Those are the numbers of Service Pack 3, the same as in [Vakantie Racer](https://github.com/NL-Retro-Decomps/vakantieracer/blob/main/docs/COMPILER.md).
+
+## Set-up
+
+You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition cannot optimize) and the Visual Studio 6.0 Service Pack 3 CD, the English one. No installation is needed:
+
+1. Copy `VC98` and `COMMON` from the Visual C++ CD to `toolchain/vs6sp3/`.
+2. Copy the service pack's `VC98` over it: `python3 -I tools/build/overlay.py <SP3>/enu/vc98 toolchain/vs6sp3/VC98`.
+3. Copy the service pack's `enu/os/system/msvcep.dll` to `toolchain/vs6sp3/VC98/BIN/C2.DLL`. That is the optimizing back end.
+
+`tools/setup.sh` checks the result. `tools/build/msvc.sh CL ...` runs the compiler under Wine.
+
+## Options
+
+`cl /O2 /ML /GR`
+
+| Option | Evidence |
+|---|---|
+| `/O2` | CONFIRMED for the first 7 functions. With `/O1` 1 of them matches, with `/Od` none, with `/O2 /Oy-` 2, with `/O2 /Op` 6. `/Ox` gives the same as `/O2`, so it is not ruled out |
+| no `/G6` | CONFIRMED: with `/G6` 3 of the 7 match |
+| `/ML` | CONFIRMED: 264 pieces of `LIBC.LIB` are in the program, and 217 of the multithreaded `LIBCMT.LIB` |
+| `/GR` | CONFIRMED: Davilex's classes have run-time type information |
+| no `/GX` | STRONGLY SUPPORTED: none of Davilex's functions sets up exception handling, while Ipion's do in 146 places. Vakantie Racer did use it |
+
+## What we learned about its output
+
+- **`return a || b;` or an `if`.** In a function that returns `bool`, `return a || b;` loads all of `eax`. `if (a || b) { return true; } return false;` loads only `al` (`IsOverLimit`, 0x432a00).
+- **A `float` that is only copied** moves through an ordinary register, and is read again on every round of a loop. An `int` is read once, before the loop (`TimeController::SetAll`, 0x52dac0).

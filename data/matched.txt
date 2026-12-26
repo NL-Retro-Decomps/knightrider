@@ -1,0 +1,8 @@
+# Functions that match, written by tools/check.sh --update. Do not edit by hand.
+knightrider 0x0041e350 CompareToValue
+knightrider 0x00432a00 IsOverLimit
+knightrider 0x004821e0 IntList::Get
+knightrider 0x00507720 Settings0x00507720::Settings0x00507720
+knightrider 0x0050d4e0 Settings0x0050d4e0::Settings0x0050d4e0
+knightrider 0x0051b510 CompareFloat
+knightrider 0x0052dac0 TimeController::SetAll

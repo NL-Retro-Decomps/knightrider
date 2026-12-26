@@ -1,0 +1,8 @@
+targets:
+  KNIGHTRIDER:
+    filename: Knight Rider.exe
+    source_root: src/knightrider
+    hash:
+      sha256: 0f03d0979827708c24f4d4e97ba1677b7b610170e6ed7c9e9a132c7f9e94961d
+    data_sources:
+      - data/knightrider.csv

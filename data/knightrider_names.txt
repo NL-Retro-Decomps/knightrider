@@ -1,0 +1,3 @@
+# What is known about functions of the game. Written by hand; tools/inventory.py puts it in data/knightrider.csv.
+# address|name|origin|purpose
+#   origin  game = the program prints this name, in the function or just before it calls it; ours = we made it up from what the function does

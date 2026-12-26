@@ -1,0 +1,51 @@
+# Matching a function
+
+[How matching works](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/HOW-MATCHING-WORKS.md) explains the idea.
+
+## The list of functions
+
+`data/knightrider.csv` lists every function: address, size, region, and the class of a virtual function. Only region `game` counts. `tools/inventory.py` writes it. The other columns:
+
+- `near`: for a function without a class, the classes before and after it. The linker kept each source file together, so it often belongs to one of the two.
+- `calls`: how many other functions of the game it calls.
+- `twin`: an earlier function with the same code, apart from addresses. Match one and the others follow.
+- `suggested` and `purpose`: from `data/knightrider_names.txt`, which is written by hand. When you learn what a function does, add it there.
+
+`data/classes.tsv` has every virtual table with its class, its base classes and its functions in order.
+
+If you find a function that is missing or has the wrong size, fix the tool, not the list.
+
+## Annotations
+
+`reccmp` reads the address from the line above a function or a variable:
+
+```cpp
+// GLOBAL: KNIGHTRIDER 0x00631e48
+unsigned int g_unk0x00631e48 = 4096;
+
+// FUNCTION: KNIGHTRIDER 0x004821e0
+int IntList::Get(int p_index)
+```
+
+- Class names come from the program. Names of functions, members and files are ours: say so at the top of the file.
+- Unknown members are called `m_unk0x<offset>` and unknown globals `g_unk0x<address>`.
+- Define a variable instead of declaring it `extern`: `reccmp` only knows variables that exist in our build.
+- Do not paste declarations from the NetImmerse or Ipion SDK.
+
+## Compare
+
+```sh
+.venv/bin/python -I tools/analysis/disasm.py "orig/Knight Rider.exe" 0x4821e0     # read the original
+.venv/bin/python -I tools/build/build.py                                          # tools/check.sh runs it for you
+tools/reccmp.sh --verbose 0x4821e0                                                # where ours differs
+```
+
+A line with `-` is the original, a line with `+` is ours. Our build links with `/FORCE:UNRESOLVED`, so code that calls functions nobody has written yet still compares.
+
+- `effective` means that only registers or the order differ. It does not count as a match.
+- When the instructions are right but the shape is not, try another form of the same source. [COMPILER.md](COMPILER.md) lists what helped.
+- A function that calls Windows cannot reach 100% yet ([open questions](research/open-questions.md)).
+
+## Finish
+
+`tools/check.sh` prints `NEW` for each new match and fails with `LOST` when an old one broke. `tools/check.sh --update` records the new ones in `data/matched.txt` and the README.
