@@ -9,7 +9,7 @@
 004dad30|CDaviIniFileSystem::Close|ours|closes the file with this name
 004dafe0|CDaviIniFakeFile::CDaviIniFakeFile|ours|an ini file made from a text in memory
 004db300|CDaviIniDiskFile::Save|ours|writes the file back to the disk
-004db330|WriteIniComments|ours|writes lines that start with "// "
+004db330|CDaviIniFile::WriteComments|ours|writes lines that start with "// "
 004db650|CDaviIniFile::Parse|ours|reads the sections and entries from a reader
 004de540|DefaultAllocate|ours|memory from the current allocator
 004de660|DefaultFree|ours|gives memory back to the current allocator

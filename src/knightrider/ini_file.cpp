@@ -1,5 +1,6 @@
 #include "ini_file.h"
 
+#include <ctype.h>
 #include <string.h>
 
 // FUNCTION: KNIGHTRIDER 0x004dae90
@@ -26,6 +27,164 @@ IniSection* CDaviIniFile::Section(int p_index) const
 int CDaviIniFile::SectionCount() const
 {
     return m_sections.Count();
+}
+
+// FUNCTION: KNIGHTRIDER 0x004db300
+bool CDaviIniDiskFile::Save()
+{
+    CDaviIniFileWriter* writer = CDaviIniFileWriter::Create(m_name);
+    bool written = Write(writer);
+    delete writer;
+    return written;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004db330
+void CDaviIniFile::WriteComments(CDaviIniFileWriterInterface* p_writer, const DaviString& p_text)
+{
+    // STRING: KNIGHTRIDER 0x00659468
+    DaviString line("");
+    if (p_text.Length() > 0) {
+        p_writer->WriteLine("");
+        for (unsigned int i = 0; i < p_text.Length(); i++) {
+            if (p_text.Text()[i] == '\n') {
+                p_writer->WriteLine("// " + line);
+                line = "";
+            }
+            else {
+                line += p_text.Text()[i];
+            }
+        }
+        p_writer->WriteLine("// " + line);
+    }
+}
+
+// Does not match yet: two registers are swapped.
+// FUNCTION: KNIGHTRIDER 0x004db420
+bool CDaviIniFile::Write(CDaviIniFileWriterInterface* p_writer)
+{
+    if (!p_writer->Open()) {
+        m_errors.Add(DaviString::Format("Cannot open file '%s'", m_name.Text()));
+        return false;
+    }
+    for (int i = 0; i < m_sections.Count(); i++) {
+        IniSection* section = m_sections[i];
+        WriteComments(p_writer, "");
+        DaviString line;
+        line = DaviString::Format("[%s]", section->m_name.Text());
+        p_writer->WriteLine(line);
+        for (int j = 0; j < section->m_entries.Count(); j++) {
+            IniEntry* entry = section->m_entries[j];
+            WriteComments(p_writer, "");
+            line = DaviString::Format("%s=%s", entry->Key().Text(), entry->Value().Text());
+            p_writer->WriteLine(line);
+        }
+        p_writer->WriteLine("");
+    }
+    p_writer->Close();
+    return true;
+}
+
+inline bool IsBlank(char p_char)
+{
+    return p_char == ' ' || p_char == '\t';
+}
+
+inline bool IsLineEnd(char p_char)
+{
+    return p_char == 0 || p_char == '\r' || p_char == '\n';
+}
+
+inline int TrimmedLength(const char* p_text, int p_length)
+{
+    while (p_length > 0 && IsBlank(p_text[p_length - 1])) {
+        p_length--;
+    }
+    return p_length;
+}
+
+// Does not match yet: the arrays grow through a call where the game has the code in place, and the reverse.
+// A line with an error is skipped. The result is only false when the file cannot be opened.
+// FUNCTION: KNIGHTRIDER 0x004db650
+bool CDaviIniFile::Parse(CDaviIniFileReaderInterface* p_reader)
+{
+    // The game makes these four and never uses them.
+    DaviString unused1;
+    DaviString unused2;
+    DaviString unused3;
+    DaviString unused4;
+    bool result = true;
+    if (!p_reader->Open()) {
+        m_errors.Add(DaviString::Format("File not found '%s'", m_name.Text()));
+        result = false;
+    }
+    else {
+        int number = 0;
+        IniSection* section = 0;
+        const char* text = 0;
+        while (p_reader->NextLine(&text)) {
+            number++;
+            while (IsBlank(*text)) {
+                text++;
+            }
+            switch (*text) {
+            case 0:
+            case '\r':
+            case '\n':
+                break;
+            case '/':
+                while (*text == '/' || *text == ' ') {
+                    text++;
+                }
+                while (!IsLineEnd(*text)) {
+                    text++;
+                }
+                break;
+            case '[': {
+                text++;
+                const char* start = text;
+                while (*text != ']' && !IsLineEnd(*text)) {
+                    text++;
+                }
+                DaviString name(start, 0, TrimmedLength(start, text - start));
+                if (*text != ']') {
+                    m_errors.Add(DaviString::Format("Syntax error at line %d; expected ']'", number));
+                    break;
+                }
+                section = new IniSection(name);
+                m_sections.Add(section);
+                break;
+            }
+            default:
+                if (isalnum((unsigned char) *text)) {
+                    if (!section) {
+                        m_errors.Add(DaviString::Format("Syntax error at line %d; setting without section", number));
+                        break;
+                    }
+                    const char* start = text;
+                    while (*text != '=' && !IsLineEnd(*text)) {
+                        text++;
+                    }
+                    DaviString key(start, 0, TrimmedLength(start, text - start));
+                    if (*text != '=') {
+                        m_errors.Add(DaviString::Format("Syntax error at line %d; expected '='", number));
+                        break;
+                    }
+                    do {
+                        text++;
+                    } while (IsBlank(*text) && !IsLineEnd(*text));
+                    start = text;
+                    while (!IsLineEnd(*text)) {
+                        text++;
+                    }
+                    DaviString value(start, 0, TrimmedLength(start, text - start));
+                    section->m_entries.Add(new IniEntry(key, value));
+                }
+                break;
+            }
+        }
+        p_reader->Close();
+    }
+    return result;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dbc80
@@ -61,6 +220,15 @@ IniSection::~IniSection()
 
 // TEMPLATE: KNIGHTRIDER 0x004b3c10
 // DaviArray<IniEntry *>::Clear
+
+// TEMPLATE: KNIGHTRIDER 0x0043bd00
+// DaviArray<IniEntry *>::Reserve
+
+// TEMPLATE: KNIGHTRIDER 0x0043b990
+// DaviArray<DaviString>::Reserve
+
+// TEMPLATE: KNIGHTRIDER 0x0052ef10
+// DaviArray<IniSection *>::NextCapacity
 
 // TEMPLATE: KNIGHTRIDER 0x0043b220
 // DaviArray<DaviString>::Clear
