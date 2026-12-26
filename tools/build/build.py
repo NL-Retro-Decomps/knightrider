@@ -19,7 +19,7 @@ BUILD = ROOT / 'build'
 MSVC = ROOT / 'tools' / 'build' / 'msvc.sh'
 
 # docs/COMPILER.md has the evidence for each option.
-CFLAGS = ['/O2', '/ML', '/W3', '/Zi', '/DWIN32', '/DNDEBUG', '/D_WINDOWS']
+CFLAGS = ['/O2', '/Ob2', '/ML', '/W3', '/Zi', '/DWIN32', '/DNDEBUG', '/D_WINDOWS']
 LIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib', 'advapi32.lib',
         'ole32.lib', 'version.lib', 'comctl32.lib', 'ddraw.lib', 'dinput.lib', 'dxguid.lib']
 TARGETS = {

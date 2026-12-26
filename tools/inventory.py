@@ -6,7 +6,8 @@ Columns: address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
   region   whose code it is, by the borders in REGIONS. Only "game" (Davilex) counts
   hint     the class, for a virtual function. Empty when unrelated classes share it: the linker
            merged functions with the same code
-  symbol, type   the name of a function of Microsoft's runtime (tools/analysis/libmatch.py)
+  symbol, type   the name of a function of Microsoft's runtime, found by tools/analysis/libmatch.py
+           or written in data/runtime_names.txt
   near     without a hint: the classes of the virtual functions before and after it
   calls    how many different functions of the game it calls
   twin     the first function with the same code, apart from the addresses in it
@@ -54,6 +55,12 @@ def known_names():
     lines = path.read_text().splitlines() if path.exists() else []
     return {int(address, 16): (suggested, purpose)
             for address, suggested, _, purpose in (line.split('|') for line in lines if line[:1] not in ('', '#'))}
+
+
+def runtime_names():
+    """[(address, size, symbol)] from data/runtime_names.txt"""
+    lines = (ROOT / 'data' / 'runtime_names.txt').read_text().splitlines()
+    return [(int(a, 16), int(size), symbol) for a, size, symbol, _ in (x.split('|') for x in lines if x[:1] != '#')]
 
 
 def shape(analyzer, start, size):
@@ -107,6 +114,8 @@ def main():
         for lib in libs:
             for a, size, name in lib.result():
                 symbols.setdefault(a, (size, name))
+    by_hand = {a: (size, name) for a, size, name in runtime_names()}
+    symbols.update(by_hand)
     # The library's sizes and starts are exact, so they replace what following the code found.
     exact = sorted(symbols)
     for a in list(funcs):
@@ -133,14 +142,14 @@ def main():
     first, count = {}, {}
     rows = [(SCRAMBLED[0], f'{SCRAMBLED[0]:08x}|{SCRAMBLED[1] - SCRAMBLED[0]}|scrambled||||||||')]
     for a in order:
-        region, size = region_of(a), funcs[a]
+        region, size = 'microsoft' if a in by_hand else region_of(a), funcs[a]
         hint, symbol = owner.get(a, ''), symbols.get(a, (0, ''))[1]
         extra = '||||'
         if region == 'game':
             code, calls = shape(analyzer, a, size)
             twin = first.setdefault(code, a)
             near = '' if hint else f'{before[a]}-{after[a]}'
-            extra = '|'.join([near, str(sum(region_of(c) == 'game' for c in calls if c in funcs)),
+            extra = '|'.join([near, str(sum(region_of(c) == 'game' and c not in by_hand for c in calls if c in funcs)),
                               f'{twin:08x}' if twin != a else '', *known.get(a, ('', ''))])
         rows.append((a, f'{a:08x}|{size}|{region}|{hint}|{symbol}|{"library" if symbol else ""}|{extra}'))
         n = count.setdefault(region, [0, 0])
