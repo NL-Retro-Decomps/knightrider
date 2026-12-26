@@ -118,14 +118,26 @@ public:
     void RemoveUnused();
     bool FindFile(const DaviString& p_name, int& p_index) const;
 
-    bool Forget(CDaviIniFile* p_file)
+    bool FindFile(CDaviIniFile* p_file, int& p_index) const
     {
         for (int i = 0; i < m_files.Count(); i++) {
             if (m_files[i] == p_file) {
-                m_files[i]->SetSystem(0);
-                m_files.Remove(i, 1);
+                p_index = i;
                 return true;
             }
+        }
+        p_index = -1;
+        return false;
+    }
+
+    // Takes a file out of the list, but does not delete it.
+    bool Forget(CDaviIniFile* p_file)
+    {
+        int index;
+        if (FindFile(p_file, index)) {
+            m_files[index]->SetSystem(0);
+            m_files.Remove(index, 1);
+            return true;
         }
         return false;
     }

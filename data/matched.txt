@@ -6,6 +6,7 @@ knightrider 0x0043b990 DaviArray<DaviString>::Reserve
 knightrider 0x0043bd00 DaviArray<IniEntry *>::Reserve
 knightrider 0x0043c2d0 DaviString::`scalar deleting destructor'
 knightrider 0x004821e0 IntList::Get
+knightrider 0x004a88d0 DaviArray<CDaviIniFile *>::Remove
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
 knightrider 0x004d9590 DaviStringData::Create
 knightrider 0x004d9620 DaviString::Append
@@ -55,6 +56,7 @@ knightrider 0x004dad30 CDaviIniFileSystem::Close
 knightrider 0x004dae90 CDaviIniFile::CDaviIniFile
 knightrider 0x004daed0 CDaviIniFile::`scalar deleting destructor'
 knightrider 0x004dafe0 CDaviIniFakeFile::CDaviIniFakeFile
+knightrider 0x004db200 CDaviIniDiskFile::`scalar deleting destructor'
 knightrider 0x004db2e0 CDaviIniFile::Section
 knightrider 0x004db2f0 CDaviIniFile::SectionCount
 knightrider 0x004db300 CDaviIniDiskFile::Save
