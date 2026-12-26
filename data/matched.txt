@@ -47,10 +47,13 @@ knightrider 0x004da550 DaviString::operator!=
 knightrider 0x004da860 CDaviIniFileSystem::OpenDefault
 knightrider 0x004da900 CDaviIniFileSystem::OpenDefaultRaw
 knightrider 0x004da990 CDaviIniFileSystem::CDaviIniFileSystem
+knightrider 0x004da9f0 CDaviIniFileSystem::RemoveUnused
 knightrider 0x004daca0 CDaviIniFileSystem::Open(class DaviString const &)
 knightrider 0x004dacb0 CDaviIniFileSystem::OpenCounted
 knightrider 0x004dacd0 CDaviIniFileSystem::FindFile
+knightrider 0x004dad30 CDaviIniFileSystem::Close
 knightrider 0x004dae90 CDaviIniFile::CDaviIniFile
+knightrider 0x004daed0 CDaviIniFile::`scalar deleting destructor'
 knightrider 0x004dafe0 CDaviIniFakeFile::CDaviIniFakeFile
 knightrider 0x004db2e0 CDaviIniFile::Section
 knightrider 0x004db2f0 CDaviIniFile::SectionCount
@@ -68,6 +71,7 @@ knightrider 0x004de730 FindTextNoCase
 knightrider 0x004de880 CompareText
 knightrider 0x004e0240 ParseBool
 knightrider 0x004e0310 CDaviIniStatistics::CDaviIniStatistics
+knightrider 0x004e0410 CompareRead
 knightrider 0x004e0440 CDaviIniStatistics::Find
 knightrider 0x004e0890 CDaviIniRawTextEntry::CDaviIniRawTextEntry
 knightrider 0x004e0900 CDaviIniRawTextEntry::`scalar deleting destructor'

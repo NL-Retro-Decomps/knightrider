@@ -9,7 +9,10 @@ class DaviSortedArray : public DaviArray<T> {
 public:
     typedef int (*Compare)(T p_item, const K& p_key);
 
-    DaviSortedArray(Compare p_compare) : m_descending(0), m_compare(p_compare), m_unique(true) {}
+    DaviSortedArray(Compare p_compare, bool p_unique = true)
+        : m_descending(0), m_compare(p_compare), m_unique(p_unique)
+    {
+    }
 
     // The item with this key, or where to put it.
     int Search(const K& p_key, bool& p_found) const;
@@ -21,13 +24,16 @@ public:
         return found ? index : -1;
     }
 
-    void Add(const K& p_key, const T& p_item)
+    // Gives the place, or -1 when the key is there already.
+    int Add(const T& p_item, const K& p_key)
     {
         bool found;
         int index = Search(p_key, found);
-        if (!m_unique || !found) {
-            Insert(m_items + index, 1, p_item);
+        if (m_unique && found) {
+            return -1;
         }
+        Insert(m_items + index, 1, p_item);
+        return index;
     }
 
 private:

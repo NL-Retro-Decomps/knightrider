@@ -37,3 +37,5 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 - **Helpers leave traces.** `IsBool(value)` as an inline function gives a different result than the same test written out (`ToBool`, 0x4d98c0).
 - **A value that is read again** shows a second use in the source. `strchr(text, '=') - text` keeps `text` in a register. With the result in a variable first, the text is looked up again and the registers fall into place (`CDaviIniFile::Write`, 0x4db420).
 - **The order of the first lines matters.** In the binary search of `CDaviIniStatistics::Find` (0x4e0440), `last = count - 1` has to come after the test of `m_descending`.
+- **`if (file) { ... } return false;` and `if (!file) return false;` differ.** The first puts the failing path at the end of the function, as in `CDaviIniFileSystem::Close` (0x4dad30).
+- **`end - n` and `items + count - n` differ.** `DaviArray::Remove` takes the end from a function first, then subtracts. That made `RemoveUnused` (0x4da9f0) match.

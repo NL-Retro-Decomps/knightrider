@@ -87,7 +87,7 @@ CDaviIniFile* CDaviIniFileSystem::Open(const DaviString& p_name, bool p_create)
         }
         IniSection* section = file->FindSection("CDaviIniFileSystem");
         if (section && section->GetBool("Keep", false)) {
-            m_texts.Add(p_name, new CDaviIniRawTextEntry(p_name, text));
+            m_texts.Add(new CDaviIniRawTextEntry(p_name, text), p_name);
         }
     }
     m_files.Add(file);
@@ -128,20 +128,23 @@ bool CDaviIniFileSystem::FindFile(const DaviString& p_name, int& p_index) const
 bool CDaviIniFileSystem::Close(const char* p_name)
 {
     CDaviIniFile* file = FindFile(p_name);
-    if (!file) {
-        return false;
+    if (file) {
+        if (file->Refs() > 0) {
+            return Forget(file);
+        }
+        bool found = Forget(file);
+        delete file;
+        return found;
     }
-    if (file->Refs() > 0) {
-        return Forget(file);
-    }
-    bool found = Forget(file);
-    delete file;
-    return found;
+    return false;
 }
 
 // The linker kept one copy of equal functions, so this also serves other classes.
 // TEMPLATE: KNIGHTRIDER 0x004d9280
 // DaviSortedArray<CDaviRCPtr<CDaviIniRawTextEntry>,DaviString>::Search
+
+// TEMPLATE: KNIGHTRIDER 0x004ddb50
+// DaviArray<CDaviRCPtr<CDaviIniRawTextEntry> >::Insert
 
 // TEMPLATE: KNIGHTRIDER 0x00517fb0
 // DaviArray<CDaviIniFile *>::Add

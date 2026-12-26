@@ -3,7 +3,7 @@
 <!-- status -->
 | Matching | Port | Progress |
 |---|---|---|
-| 97 of 7,435 functions, 0.7% of the bytes | Not started | No website yet |
+| 101 of 7,435 functions, 0.8% of the bytes | Not started | No website yet |
 <!-- /status -->
 
 **The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.
