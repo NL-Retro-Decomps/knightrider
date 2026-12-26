@@ -36,3 +36,4 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 - **`return length > 0 ? true : false;`** compares in memory and uses `seta`. `return length > 0;` loads the value first (`NextLine`, 0x4e0d20).
 - **Helpers leave traces.** `IsBool(value)` as an inline function gives a different result than the same test written out (`ToBool`, 0x4d98c0).
 - **A value that is read again** shows a second use in the source. `strchr(text, '=') - text` keeps `text` in a register. With the result in a variable first, the text is looked up again and the registers fall into place (`CDaviIniFile::Write`, 0x4db420).
+- **The order of the first lines matters.** In the binary search of `CDaviIniStatistics::Find` (0x4e0440), `last = count - 1` has to come after the test of `m_descending`.

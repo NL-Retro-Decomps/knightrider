@@ -27,6 +27,8 @@ public:
     DaviArray() : m_items(0), m_count(0), m_capacity(0) {}
     ~DaviArray() { Clear(true); }
 
+    // Not written yet (0x4ddb50 is one).
+    void Insert(T* p_where, int p_count, const T& p_item);
     void Add(const T& p_item)
     {
         MakeRoom(1);
@@ -50,7 +52,7 @@ public:
     const T& operator[](int p_index) const { return m_items[p_index]; }
     int Count() const { return m_count; }
 
-private:
+protected:
     T* m_items;     // 0x00
     int m_count;    // 0x04
     int m_capacity; // 0x08

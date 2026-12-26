@@ -8981,6 +8981,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00559180|58|microsoft||_strpbrk|library|||||
 005591f0|128|microsoft||_strstr|library|||||
 00559270|821|microsoft||_memmove|library|||||
+005595c0|188|microsoft||_strchr|library|||||
 00559900|232|microsoft||_fread|library|||||
 00559a74|344|microsoft||_ftell|library|||||
 00559bcc|52|microsoft||_sscanf|library|||||

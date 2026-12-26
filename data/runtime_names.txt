@@ -19,6 +19,7 @@
 00559180|58|_strpbrk|layout
 005591f0|128|_strstr|layout, use (0x4d9930)
 00559270|821|_memmove|layout, use (0x4d9bb0)
+005595c0|188|_strchr|layout (with the part that strstr shares), use (0x4dcc10)
 00559900|232|_fread|layout
 00559a74|344|_ftell|layout
 00559bcc|52|_sscanf|layout, use (0x4d9810)
