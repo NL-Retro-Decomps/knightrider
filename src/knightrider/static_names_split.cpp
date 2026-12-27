@@ -54,3 +54,27 @@ DaviString g_unk0x00659294("KITT_Data.ini");
 // GLOBAL: KNIGHTRIDER 0x006591c8
 // g_unk0x006591c8
 DaviString g_unk0x006591c8("GV_Data.ini");
+
+// GLOBAL: KNIGHTRIDER 0x0065939c
+// g_unk0x0065939c
+DaviString g_unk0x0065939c("DOWNFORCE");
+
+// GLOBAL: KNIGHTRIDER 0x006591e0
+// g_unk0x006591e0
+DaviString g_unk0x006591e0("OnGroundCenterDF");
+
+// GLOBAL: KNIGHTRIDER 0x00659378
+// g_unk0x00659378
+DaviString g_unk0x00659378("OnGroundWheelDF");
+
+// GLOBAL: KNIGHTRIDER 0x00659154
+// g_unk0x00659154
+DaviString g_unk0x00659154("OnGroundStretchDF");
+
+// GLOBAL: KNIGHTRIDER 0x006591bc
+// g_unk0x006591bc
+DaviString g_unk0x006591bc("OffGroundCenterDF");
+
+// GLOBAL: KNIGHTRIDER 0x0065929c
+// g_unk0x0065929c
+DaviString g_unk0x0065929c("OffGroundWheelDF");

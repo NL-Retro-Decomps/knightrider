@@ -10,3 +10,7 @@ DaviString g_unk0x0065ac1c("GENERAL");
 // GLOBAL: KNIGHTRIDER 0x0065ab50
 // g_unk0x0065ab50
 DaviString g_unk0x0065ab50("ENGINEDATA");
+
+// GLOBAL: KNIGHTRIDER 0x0065abfc
+// g_unk0x0065abfc
+DaviString g_unk0x0065abfc("GEARBOXDATA");
