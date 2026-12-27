@@ -1,0 +1,986 @@
+// The deleting destructors that the compiler writes for classes with a virtual destructor. The class names
+// are the game's (from its RTTI, data/classes.tsv). The classes are declared only as far as needed here:
+// their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
+// body only carries the address.
+
+#pragma auto_inline(off)
+
+class CDaviObjectNoCopy {
+public:
+    virtual ~CDaviObjectNoCopy();
+};
+
+// STUB: KNIGHTRIDER 0x004cbac0
+CDaviObjectNoCopy::~CDaviObjectNoCopy()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00615128
+class CVehicleDamageRegistration : public CDaviObjectNoCopy {
+public:
+    virtual ~CVehicleDamageRegistration();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050c490
+CVehicleDamageRegistration::~CVehicleDamageRegistration()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0050c470
+// CVehicleDamageRegistration::`scalar deleting destructor'
+
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+};
+
+// STUB: KNIGHTRIDER 0x004be810
+CDaviGameState::~CDaviGameState()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061570c
+class CRaceMenuStateBase : public CDaviGameState {
+public:
+    virtual ~CRaceMenuStateBase();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051d1a0
+CRaceMenuStateBase::~CRaceMenuStateBase()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051d180
+// CRaceMenuStateBase::`scalar deleting destructor'
+
+class CDaviMenuWindow {
+public:
+    virtual ~CDaviMenuWindow();
+};
+
+// STUB: KNIGHTRIDER 0x004a5760
+CDaviMenuWindow::~CDaviMenuWindow()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061596c
+class CRaceMenuWindowBase : public CDaviMenuWindow {
+public:
+    virtual ~CRaceMenuWindowBase();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051df10
+CRaceMenuWindowBase::~CRaceMenuWindowBase()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051def0
+// CRaceMenuWindowBase::`scalar deleting destructor'
+
+class CAppCameraPropertyFollowVehicle {
+public:
+    virtual ~CAppCameraPropertyFollowVehicle();
+};
+
+// STUB: KNIGHTRIDER 0x00401b80
+CAppCameraPropertyFollowVehicle::~CAppCameraPropertyFollowVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00401b60
+// CAppCameraPropertyFollowVehicle::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticEventView {
+public:
+    virtual ~CAppCameraPropertyStaticEventView();
+};
+
+// STUB: KNIGHTRIDER 0x004035b0
+CAppCameraPropertyStaticEventView::~CAppCameraPropertyStaticEventView()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00403590
+// CAppCameraPropertyStaticEventView::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticKnightVision {
+public:
+    virtual ~CAppCameraPropertyStaticKnightVision();
+};
+
+// STUB: KNIGHTRIDER 0x00404b80
+CAppCameraPropertyStaticKnightVision::~CAppCameraPropertyStaticKnightVision()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00404b60
+// CAppCameraPropertyStaticKnightVision::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticSuperPursuitMode {
+public:
+    virtual ~CAppCameraPropertyStaticSuperPursuitMode();
+};
+
+// STUB: KNIGHTRIDER 0x004057b0
+CAppCameraPropertyStaticSuperPursuitMode::~CAppCameraPropertyStaticSuperPursuitMode()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00405790
+// CAppCameraPropertyStaticSuperPursuitMode::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticTargetInspect {
+public:
+    virtual ~CAppCameraPropertyStaticTargetInspect();
+};
+
+// STUB: KNIGHTRIDER 0x00405ef0
+CAppCameraPropertyStaticTargetInspect::~CAppCameraPropertyStaticTargetInspect()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00405ed0
+// CAppCameraPropertyStaticTargetInspect::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticTargetView {
+public:
+    virtual ~CAppCameraPropertyStaticTargetView();
+};
+
+// STUB: KNIGHTRIDER 0x00407560
+CAppCameraPropertyStaticTargetView::~CAppCameraPropertyStaticTargetView()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00407540
+// CAppCameraPropertyStaticTargetView::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticSubtitles {
+public:
+    virtual ~CAppCameraPropertyStaticSubtitles();
+};
+
+// STUB: KNIGHTRIDER 0x004097f0
+CAppCameraPropertyStaticSubtitles::~CAppCameraPropertyStaticSubtitles()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004097d0
+// CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
+
+class CAppGameLevel {
+public:
+    virtual ~CAppGameLevel();
+};
+
+// STUB: KNIGHTRIDER 0x0040b540
+CAppGameLevel::~CAppGameLevel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040b520
+// CAppGameLevel::`scalar deleting destructor'
+
+class CAppGameStateBriefing {
+public:
+    virtual ~CAppGameStateBriefing();
+};
+
+// STUB: KNIGHTRIDER 0x0040b8e0
+CAppGameStateBriefing::~CAppGameStateBriefing()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040b8c0
+// CAppGameStateBriefing::`scalar deleting destructor'
+
+class CAppGameStateGame {
+public:
+    virtual ~CAppGameStateGame();
+};
+
+// STUB: KNIGHTRIDER 0x0040db80
+CAppGameStateGame::~CAppGameStateGame()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040db60
+// CAppGameStateGame::`scalar deleting destructor'
+
+class CAppGameStateLegalText {
+public:
+    virtual ~CAppGameStateLegalText();
+};
+
+// STUB: KNIGHTRIDER 0x0040e450
+CAppGameStateLegalText::~CAppGameStateLegalText()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040e430
+// CAppGameStateLegalText::`scalar deleting destructor'
+
+class CAppGameStateLoading {
+public:
+    virtual ~CAppGameStateLoading();
+};
+
+// STUB: KNIGHTRIDER 0x0040e850
+CAppGameStateLoading::~CAppGameStateLoading()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040e830
+// CAppGameStateLoading::`scalar deleting destructor'
+
+class CAppGameStateMain {
+public:
+    virtual ~CAppGameStateMain();
+};
+
+// STUB: KNIGHTRIDER 0x00413eb0
+CAppGameStateMain::~CAppGameStateMain()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00413e90
+// CAppGameStateMain::`scalar deleting destructor'
+
+class CAppGameStatePlaying {
+public:
+    virtual ~CAppGameStatePlaying();
+};
+
+// STUB: KNIGHTRIDER 0x00415c60
+CAppGameStatePlaying::~CAppGameStatePlaying()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00415c40
+// CAppGameStatePlaying::`scalar deleting destructor'
+
+class CAppGameStateSimGame {
+public:
+    virtual ~CAppGameStateSimGame();
+};
+
+// STUB: KNIGHTRIDER 0x004178d0
+CAppGameStateSimGame::~CAppGameStateSimGame()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004178b0
+// CAppGameStateSimGame::`scalar deleting destructor'
+
+class CApplication {
+public:
+    virtual ~CApplication();
+};
+
+// STUB: KNIGHTRIDER 0x00419c40
+CApplication::~CApplication()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00419c20
+// CApplication::`scalar deleting destructor'
+
+class CAppOverlayController {
+public:
+    virtual ~CAppOverlayController();
+};
+
+// STUB: KNIGHTRIDER 0x0041c1b0
+CAppOverlayController::~CAppOverlayController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041c190
+// CAppOverlayController::`scalar deleting destructor'
+
+class CAppOverlayControllerKittInfo {
+public:
+    virtual ~CAppOverlayControllerKittInfo();
+};
+
+// STUB: KNIGHTRIDER 0x0041c530
+CAppOverlayControllerKittInfo::~CAppOverlayControllerKittInfo()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041c510
+// CAppOverlayControllerKittInfo::`scalar deleting destructor'
+
+class CDaviCameraController {
+public:
+    virtual ~CDaviCameraController();
+};
+
+// STUB: KNIGHTRIDER 0x0041dd80
+CDaviCameraController::~CDaviCameraController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041dd60
+// CDaviCameraController::`scalar deleting destructor'
+
+class CDaviCameraPropertyDynamicFollowRotate {
+public:
+    virtual ~CDaviCameraPropertyDynamicFollowRotate();
+};
+
+// STUB: KNIGHTRIDER 0x0041f030
+CDaviCameraPropertyDynamicFollowRotate::~CDaviCameraPropertyDynamicFollowRotate()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041f010
+// CDaviCameraPropertyDynamicFollowRotate::`scalar deleting destructor'
+
+class CDaviCameraPropertyDynamicFollowSide {
+public:
+    virtual ~CDaviCameraPropertyDynamicFollowSide();
+};
+
+// STUB: KNIGHTRIDER 0x0041f260
+CDaviCameraPropertyDynamicFollowSide::~CDaviCameraPropertyDynamicFollowSide()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041f240
+// CDaviCameraPropertyDynamicFollowSide::`scalar deleting destructor'
+
+class CDaviCameraPropertyDynamicFollowStatic {
+public:
+    virtual ~CDaviCameraPropertyDynamicFollowStatic();
+};
+
+// STUB: KNIGHTRIDER 0x0041f4f0
+CDaviCameraPropertyDynamicFollowStatic::~CDaviCameraPropertyDynamicFollowStatic()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041f4d0
+// CDaviCameraPropertyDynamicFollowStatic::`scalar deleting destructor'
+
+class CDaviGameObjectCinematicDirector {
+public:
+    virtual ~CDaviGameObjectCinematicDirector();
+};
+
+// STUB: KNIGHTRIDER 0x00420190
+CDaviGameObjectCinematicDirector::~CDaviGameObjectCinematicDirector()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00420170
+// CDaviGameObjectCinematicDirector::`scalar deleting destructor'
+
+class CDebugMenuItem {
+public:
+    virtual ~CDebugMenuItem();
+};
+
+// STUB: KNIGHTRIDER 0x004209e0
+CDebugMenuItem::~CDebugMenuItem()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004209c0
+// CDebugMenuItem::`scalar deleting destructor'
+
+class CGOSpawner {
+public:
+    virtual ~CGOSpawner();
+};
+
+// STUB: KNIGHTRIDER 0x00425fc0
+CGOSpawner::~CGOSpawner()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00425fa0
+// CGOSpawner::`scalar deleting destructor'
+
+class CKITTTurboBoostSystem {
+public:
+    virtual ~CKITTTurboBoostSystem();
+};
+
+// STUB: KNIGHTRIDER 0x0042b400
+CKITTTurboBoostSystem::~CKITTTurboBoostSystem()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0042b3e0
+// CKITTTurboBoostSystem::`scalar deleting destructor'
+
+class CVehicleController {
+public:
+    virtual ~CVehicleController();
+};
+
+// STUB: KNIGHTRIDER 0x0050b810
+CVehicleController::~CVehicleController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0050b7f0
+// CVehicleController::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x0060f8cc
+class CKRVehicleController : public CVehicleController {
+public:
+    virtual ~CKRVehicleController();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00432e30
+CKRVehicleController::~CKRVehicleController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00432e10
+// CKRVehicleController::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticMiniMap {
+public:
+    virtual ~CAppCameraPropertyStaticMiniMap();
+};
+
+// STUB: KNIGHTRIDER 0x004336e0
+CAppCameraPropertyStaticMiniMap::~CAppCameraPropertyStaticMiniMap()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004336c0
+// CAppCameraPropertyStaticMiniMap::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticTimeAndLapView {
+public:
+    virtual ~CAppCameraPropertyStaticTimeAndLapView();
+};
+
+// STUB: KNIGHTRIDER 0x004349f0
+CAppCameraPropertyStaticTimeAndLapView::~CAppCameraPropertyStaticTimeAndLapView()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004349d0
+// CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
+
+class CAppMissionCompiler {
+public:
+    virtual ~CAppMissionCompiler();
+};
+
+// STUB: KNIGHTRIDER 0x004374a0
+CAppMissionCompiler::~CAppMissionCompiler()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00437480
+// CAppMissionCompiler::`scalar deleting destructor'
+
+class CAppCameraPropertyStaticFadeOut {
+public:
+    virtual ~CAppCameraPropertyStaticFadeOut();
+};
+
+// STUB: KNIGHTRIDER 0x00438ef0
+CAppCameraPropertyStaticFadeOut::~CAppCameraPropertyStaticFadeOut()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00438ed0
+// CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
+
+class CVehicleMotionRecorder {
+public:
+    virtual ~CVehicleMotionRecorder();
+};
+
+// STUB: KNIGHTRIDER 0x00439420
+CVehicleMotionRecorder::~CVehicleMotionRecorder()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00439400
+// CVehicleMotionRecorder::`scalar deleting destructor'
+
+class CVehicleMotionBuffer {
+public:
+    virtual ~CVehicleMotionBuffer();
+};
+
+// STUB: KNIGHTRIDER 0x00439b30
+CVehicleMotionBuffer::~CVehicleMotionBuffer()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00439b10
+// CVehicleMotionBuffer::`scalar deleting destructor'
+
+class CAppCameraPropertyAnimation {
+public:
+    virtual ~CAppCameraPropertyAnimation();
+};
+
+// STUB: KNIGHTRIDER 0x0043afa0
+CAppCameraPropertyAnimation::~CAppCameraPropertyAnimation()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043af80
+// CAppCameraPropertyAnimation::`scalar deleting destructor'
+
+class CDaviNiApplication {
+public:
+    virtual ~CDaviNiApplication();
+};
+
+// STUB: KNIGHTRIDER 0x004838c0
+CDaviNiApplication::~CDaviNiApplication()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004838a0
+// CDaviNiApplication::`scalar deleting destructor'
+
+class CDaviMenuLevel {
+public:
+    virtual ~CDaviMenuLevel();
+};
+
+// STUB: KNIGHTRIDER 0x0049e9f0
+CDaviMenuLevel::~CDaviMenuLevel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0049e9d0
+// CDaviMenuLevel::`scalar deleting destructor'
+
+class CDaviMenuTextGenerator {
+public:
+    virtual ~CDaviMenuTextGenerator();
+};
+
+// STUB: KNIGHTRIDER 0x004a36f0
+CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a36d0
+// CDaviMenuTextGenerator::`scalar deleting destructor'
+
+class NiDynamicEffectState {
+public:
+    virtual ~NiDynamicEffectState();
+};
+
+// LIBRARY: KNIGHTRIDER 0x005792b0
+// NiDynamicEffectState::~NiDynamicEffectState
+
+NiDynamicEffectState::~NiDynamicEffectState()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a9a50
+// NiDynamicEffectState::`scalar deleting destructor'
+
+class CDaviRaceChunk {
+public:
+    virtual ~CDaviRaceChunk();
+};
+
+// STUB: KNIGHTRIDER 0x004ad120
+CDaviRaceChunk::~CDaviRaceChunk()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004ad100
+// CDaviRaceChunk::`scalar deleting destructor'
+
+class CDaviRaceChunkSystem {
+public:
+    virtual ~CDaviRaceChunkSystem();
+};
+
+// STUB: KNIGHTRIDER 0x004ad900
+CDaviRaceChunkSystem::~CDaviRaceChunkSystem()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004ad8e0
+// CDaviRaceChunkSystem::`scalar deleting destructor'
+
+class CDaviGameLevel {
+public:
+    virtual ~CDaviGameLevel();
+};
+
+// STUB: KNIGHTRIDER 0x004b47b0
+CDaviGameLevel::~CDaviGameLevel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b4790
+// CDaviGameLevel::`scalar deleting destructor'
+
+class CDaviGameObjectNiNodeExtraData {
+public:
+    virtual ~CDaviGameObjectNiNodeExtraData();
+};
+
+// LIBRARY: KNIGHTRIDER 0x00579780
+// CDaviGameObjectNiNodeExtraData::~CDaviGameObjectNiNodeExtraData
+
+CDaviGameObjectNiNodeExtraData::~CDaviGameObjectNiNodeExtraData()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b79e0
+// CDaviGameObjectNiNodeExtraData::`scalar deleting destructor'
+
+class CDaviInputDevice {
+public:
+    virtual ~CDaviInputDevice();
+};
+
+// STUB: KNIGHTRIDER 0x004c6490
+CDaviInputDevice::~CDaviInputDevice()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c6470
+// CDaviInputDevice::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00613440
+class CDaviDirectInputDevice : public CDaviInputDevice {
+public:
+    virtual ~CDaviDirectInputDevice();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c61a0
+CDaviDirectInputDevice::~CDaviDirectInputDevice()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c6180
+// CDaviDirectInputDevice::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006134b4
+class CDaviJoystickDevice : public CDaviDirectInputDevice {
+public:
+    virtual ~CDaviJoystickDevice();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c7950
+CDaviJoystickDevice::~CDaviJoystickDevice()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c7930
+// CDaviJoystickDevice::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006134cc
+class CDaviKeyboardDevice : public CDaviDirectInputDevice {
+public:
+    virtual ~CDaviKeyboardDevice();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c8810
+CDaviKeyboardDevice::~CDaviKeyboardDevice()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c87f0
+// CDaviKeyboardDevice::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006134e4
+class CDaviMouseDevice : public CDaviDirectInputDevice {
+public:
+    virtual ~CDaviMouseDevice();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c8d00
+CDaviMouseDevice::~CDaviMouseDevice()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c8ce0
+// CDaviMouseDevice::`scalar deleting destructor'
+
+class CDaviInputManager {
+public:
+    virtual ~CDaviInputManager();
+};
+
+// STUB: KNIGHTRIDER 0x004c6ad0
+CDaviInputManager::~CDaviInputManager()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c6ab0
+// CDaviInputManager::`scalar deleting destructor'
+
+class CDaviIOAction {
+public:
+    virtual ~CDaviIOAction();
+};
+
+// STUB: KNIGHTRIDER 0x004c7840
+CDaviIOAction::~CDaviIOAction()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c7820
+// CDaviIOAction::`scalar deleting destructor'
+
+class CDaviIOProperty {
+public:
+    virtual ~CDaviIOProperty();
+};
+
+// STUB: KNIGHTRIDER 0x0050a050
+CDaviIOProperty::~CDaviIOProperty()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004c7880
+// CDaviIOProperty::`scalar deleting destructor'
+
+class CPhysicalRayController {
+public:
+    virtual ~CPhysicalRayController();
+};
+
+// STUB: KNIGHTRIDER 0x004cd5c0
+CPhysicalRayController::~CPhysicalRayController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004cd620
+// CPhysicalRayController::`scalar deleting destructor'
+
+class NiDaviPhysicsStreamable {
+public:
+    virtual ~NiDaviPhysicsStreamable();
+};
+
+// STUB: KNIGHTRIDER 0x004d1e50
+NiDaviPhysicsStreamable::~NiDaviPhysicsStreamable()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d1e30
+// NiDaviPhysicsStreamable::`scalar deleting destructor'
+
+class CForceSystemActuators {
+public:
+    virtual ~CForceSystemActuators();
+};
+
+// STUB: KNIGHTRIDER 0x004d2210
+CForceSystemActuators::~CForceSystemActuators()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d21f0
+// CForceSystemActuators::`scalar deleting destructor'
+
+class CSndEngine {
+public:
+    virtual ~CSndEngine();
+};
+
+// STUB: KNIGHTRIDER 0x004d2780
+CSndEngine::~CSndEngine()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d2760
+// CSndEngine::`scalar deleting destructor'
+
+class CVoiceManager {
+public:
+    virtual ~CVoiceManager();
+};
+
+// STUB: KNIGHTRIDER 0x004d7470
+CVoiceManager::~CVoiceManager()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d7450
+// CVoiceManager::`scalar deleting destructor'
+
+class CSoundDef {
+public:
+    virtual ~CSoundDef();
+};
+
+// STUB: KNIGHTRIDER 0x004d8e70
+CSoundDef::~CSoundDef()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d8e50
+// CSoundDef::`scalar deleting destructor'
+
+class CSoundDef2d {
+public:
+    virtual ~CSoundDef2d();
+};
+
+// STUB: KNIGHTRIDER 0x004d8f90
+CSoundDef2d::~CSoundDef2d()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d8f70
+// CSoundDef2d::`scalar deleting destructor'
+
+class CSoundDefMusic {
+public:
+    virtual ~CSoundDefMusic();
+};
+
+// STUB: KNIGHTRIDER 0x004d9000
+CSoundDefMusic::~CSoundDefMusic()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d8fe0
+// CSoundDefMusic::`scalar deleting destructor'
+
+class CSoundDef3d {
+public:
+    virtual ~CSoundDef3d();
+};
+
+// STUB: KNIGHTRIDER 0x004d9090
+CSoundDef3d::~CSoundDef3d()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004d9070
+// CSoundDef3d::`scalar deleting destructor'
+
+class CNiDirectedTriangles {
+public:
+    virtual ~CNiDirectedTriangles();
+};
+
+// STUB: KNIGHTRIDER 0x004e2a60
+CNiDirectedTriangles::~CNiDirectedTriangles()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e2a40
+// CNiDirectedTriangles::`scalar deleting destructor'
+
+class NiParticleSystemNode {
+public:
+    virtual ~NiParticleSystemNode();
+};
+
+// LIBRARY: KNIGHTRIDER 0x005809c0
+// NiParticleSystemNode::~NiParticleSystemNode
+
+NiParticleSystemNode::~NiParticleSystemNode()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e32d0
+// NiParticleSystemNode::`scalar deleting destructor'
+
+class CRaceGameLevel {
+public:
+    virtual ~CRaceGameLevel();
+};
+
+// STUB: KNIGHTRIDER 0x004e7c90
+CRaceGameLevel::~CRaceGameLevel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e7c70
+// CRaceGameLevel::`scalar deleting destructor'
+
+class CEffectDeformer {
+public:
+    virtual ~CEffectDeformer();
+};
+
+// STUB: KNIGHTRIDER 0x004ef460
+CEffectDeformer::~CEffectDeformer()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004ef440
+// CEffectDeformer::`scalar deleting destructor'
+
+class CEffectParticleNiCache {
+public:
+    virtual ~CEffectParticleNiCache();
+};
+
+// STUB: KNIGHTRIDER 0x004f20d0
+CEffectParticleNiCache::~CEffectParticleNiCache()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004f20b0
+// CEffectParticleNiCache::`scalar deleting destructor'
+
+class CEffectParticle {
+public:
+    virtual ~CEffectParticle();
+};
+
+// STUB: KNIGHTRIDER 0x004f2ed0
+CEffectParticle::~CEffectParticle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004f2eb0
+// CEffectParticle::`scalar deleting destructor'
+
+class CEffectParticleSystemEvent {
+public:
+    virtual ~CEffectParticleSystemEvent();
+};
+
+// STUB: KNIGHTRIDER 0x004f59a0
+CEffectParticleSystemEvent::~CEffectParticleSystemEvent()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004f5980
+// CEffectParticleSystemEvent::`scalar deleting destructor'
+
+class CEffectParticleTrailSettings {
+public:
+    virtual ~CEffectParticleTrailSettings();
+};
+
+// STUB: KNIGHTRIDER 0x004f7910
+CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004f78f0
+// CEffectParticleTrailSettings::`scalar deleting destructor'
+
+class CAudibleVehicleEngine {
+public:
+    virtual ~CAudibleVehicleEngine();
+};
+
+// STUB: KNIGHTRIDER 0x004fd2b0
+CAudibleVehicleEngine::~CAudibleVehicleEngine()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004fd290
+// CAudibleVehicleEngine::`scalar deleting destructor'
