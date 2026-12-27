@@ -2,10 +2,10 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "object_types.h"
+
 // LIBRARY: KNIGHTRIDER 0x0055753e
 // operator new
-
-class CAppLegalTextWindowType;
 
 class CAppLegalTextWindow {
 public:
@@ -15,18 +15,11 @@ private:
     char m_unk0x00[0x2c0];
 };
 
-class CAppLegalTextWindowType {
-public:
-    CAppLegalTextWindow* Unk0x00419410(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x00419410
 CAppLegalTextWindow* CAppLegalTextWindowType::Unk0x00419410(void* p_unk)
 {
     return new CAppLegalTextWindow(p_unk, this);
 }
-
-class CAppMenuWindowInGameType;
 
 class CAppMenuWindowInGame {
 public:
@@ -36,18 +29,11 @@ private:
     char m_unk0x00[0x30c];
 };
 
-class CAppMenuWindowInGameType {
-public:
-    CAppMenuWindowInGame* Unk0x0041afe0(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x0041afe0
 CAppMenuWindowInGame* CAppMenuWindowInGameType::Unk0x0041afe0(void* p_unk)
 {
     return new CAppMenuWindowInGame(p_unk, this);
 }
-
-class CAppMenuWindowLoadingScreenType;
 
 class CAppMenuWindowLoadingScreen {
 public:
@@ -55,11 +41,6 @@ public:
 
 private:
     char m_unk0x00[0x364];
-};
-
-class CAppMenuWindowLoadingScreenType {
-public:
-    CAppMenuWindowLoadingScreen* Unk0x0041b600(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041b600
@@ -89,8 +70,6 @@ CGeneralVehicle* CGeneralVehicleType::Unk0x00421f50(void* p_unk)
     return new CGeneralVehicle(p_unk, this);
 }
 
-class CGOSafepointTriggerType;
-
 class CGOSafepointTrigger {
 public:
     CGOSafepointTrigger(void* p_unk, CGOSafepointTriggerType* p_type);
@@ -99,18 +78,11 @@ private:
     char m_unk0x00[0x11c];
 };
 
-class CGOSafepointTriggerType {
-public:
-    CGOSafepointTrigger* Unk0x00426620(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x00426620
 CGOSafepointTrigger* CGOSafepointTriggerType::Unk0x00426620(void* p_unk)
 {
     return new CGOSafepointTrigger(p_unk, this);
 }
-
-class CGOSoundTriggerType;
 
 class CGOSoundTrigger {
 public:
@@ -120,18 +92,11 @@ private:
     char m_unk0x00[0x130];
 };
 
-class CGOSoundTriggerType {
-public:
-    CGOSoundTrigger* Unk0x004268a0(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x004268a0
 CGOSoundTrigger* CGOSoundTriggerType::Unk0x004268a0(void* p_unk)
 {
     return new CGOSoundTrigger(p_unk, this);
 }
-
-class CGOSpecialZoneTriggerType;
 
 class CGOSpecialZoneTrigger {
 public:
@@ -139,11 +104,6 @@ public:
 
 private:
     char m_unk0x00[0x144];
-};
-
-class CGOSpecialZoneTriggerType {
-public:
-    CGOSpecialZoneTrigger* Unk0x00426c30(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00426c30
@@ -194,8 +154,6 @@ CMovieCameraTrigger* CMovieCameraTriggerType::Unk0x004317c0(void* p_unk)
     return new CMovieCameraTrigger(p_unk, this);
 }
 
-class CStaticCameraType;
-
 class CStaticCamera {
 public:
     CStaticCamera(void* p_unk, CStaticCameraType* p_type);
@@ -204,18 +162,11 @@ private:
     char m_unk0x00[0xd0];
 };
 
-class CStaticCameraType {
-public:
-    CStaticCamera* Unk0x00432480(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x00432480
 CStaticCamera* CStaticCameraType::Unk0x00432480(void* p_unk)
 {
     return new CStaticCamera(p_unk, this);
 }
-
-class CStaticCameraTargetType;
 
 class CStaticCameraTarget {
 public:
@@ -223,11 +174,6 @@ public:
 
 private:
     char m_unk0x00[0xc8];
-};
-
-class CStaticCameraTargetType {
-public:
-    CStaticCameraTarget* Unk0x00432770(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00432770

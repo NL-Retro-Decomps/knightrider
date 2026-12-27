@@ -2,10 +2,10 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "object_types.h"
+
 // LIBRARY: KNIGHTRIDER 0x0055753e
 // operator new
-
-class CGOTargetType;
 
 class CGOTarget {
 public:
@@ -15,18 +15,11 @@ private:
     char m_unk0x00[0xd0];
 };
 
-class CGOTargetType {
-public:
-    CGOTarget* Unk0x00433370(void* p_unk);
-};
-
 // FUNCTION: KNIGHTRIDER 0x00433370
 CGOTarget* CGOTargetType::Unk0x00433370(void* p_unk)
 {
     return new CGOTarget(p_unk, this);
 }
-
-class CGOControllerChopperType;
 
 class CGOControllerChopper {
 public:
@@ -34,11 +27,6 @@ public:
 
 private:
     char m_unk0x00[0xe4];
-};
-
-class CGOControllerChopperType {
-public:
-    CGOControllerChopper* Unk0x00435ab0(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00435ab0
@@ -68,19 +56,12 @@ CGOTogglePresence* CGOTogglePresenceType::Unk0x00436230(void* p_unk)
     return new CGOTogglePresence(p_unk, this);
 }
 
-class CGOHullType;
-
 class CGOHull {
 public:
     CGOHull(void* p_unk, CGOHullType* p_type);
 
 private:
     char m_unk0x00[0xf0];
-};
-
-class CGOHullType {
-public:
-    CGOHull* Unk0x00436480(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00436480
