@@ -1,0 +1,306 @@
+// Small methods that pass work on. All names are ours; the functions they call are stubs.
+
+#pragma auto_inline(off)
+
+class CUnk0x004c6270 {
+public:
+    void Unk0x004c6270();
+    int Unk0x004c6210();
+    int Unk0x004c6240();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c6270
+void CUnk0x004c6270::Unk0x004c6270()
+{
+    Unk0x004c6210();
+    Unk0x004c6240();
+}
+
+class CUnk0x004c6ce0 {
+public:
+    void Unk0x004c6ce0();
+    int Unk0x004c6bb0();
+    int Unk0x004c6c40();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c6ce0
+void CUnk0x004c6ce0::Unk0x004c6ce0()
+{
+    Unk0x004c6bb0();
+    Unk0x004c6c40();
+}
+
+class CUnk0x004ee8e0 {
+public:
+    void Unk0x004ee8e0();
+    int Unk0x004ee740();
+
+private:
+    char m_unk0x00[8];
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ee8e0
+void CUnk0x004ee8e0::Unk0x004ee8e0()
+{
+    Unk0x004ee740();
+    m_unk0x0c = 0;
+    m_unk0x10 = 0;
+    m_unk0x08 = 0;
+}
+
+class CUnk0x004f99e0 {
+public:
+    void Unk0x004f99e0();
+    int Unk0x004f98e0();
+
+private:
+    char m_unk0x00[8];
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f99e0
+void CUnk0x004f99e0::Unk0x004f99e0()
+{
+    Unk0x004f98e0();
+    m_unk0x0c = 0;
+    m_unk0x10 = 0;
+    m_unk0x08 = 0;
+}
+
+class CUnkTarget0x004bb4f0 {
+public:
+    int Unk0x004bb4f0();
+};
+
+class CUnk0x00510320 {
+public:
+    int Unk0x00510320();
+
+private:
+    char m_unk0x00[0xc4];
+    CUnkTarget0x004bb4f0* m_unk0xc4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00510320
+int CUnk0x00510320::Unk0x00510320()
+{
+    return m_unk0xc4->Unk0x004bb4f0();
+}
+
+class CUnkTarget0x004bc0c0 {
+public:
+    int Unk0x004bc0c0();
+};
+
+class CUnk0x005216c0 {
+public:
+    int Unk0x005216c0();
+
+private:
+    char m_unk0x00[0xc4];
+    CUnkTarget0x004bc0c0* m_unk0xc4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005216c0
+int CUnk0x005216c0::Unk0x005216c0()
+{
+    return m_unk0xc4->Unk0x004bc0c0();
+}
+
+class CUnkWheelTarget {
+public:
+    int Unk0x0044af80();
+    int Unk0x00449c90();
+};
+
+struct UnkWheelItem {
+    char m_unk0x00[0xc];
+    CUnkWheelTarget* m_unk0x0c;
+};
+
+struct UnkWheelList {
+    char m_unk0x00[0xc8];
+    UnkWheelItem* m_unk0xc8[1];
+};
+
+class CUnk0x004d1c20 {
+public:
+    int Unk0x004d1c20();
+
+private:
+    int m_unk0x00;
+    UnkWheelList* m_unk0x04;
+    int m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d1c20
+int CUnk0x004d1c20::Unk0x004d1c20()
+{
+    return m_unk0x04->m_unk0xc8[m_unk0x08]->m_unk0x0c->Unk0x0044af80();
+}
+
+class CUnk0x004d1d00 {
+public:
+    int Unk0x004d1d00();
+
+private:
+    int m_unk0x00;
+    UnkWheelList* m_unk0x04;
+    int m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d1d00
+int CUnk0x004d1d00::Unk0x004d1d00()
+{
+    return m_unk0x04->m_unk0xc8[m_unk0x08]->m_unk0x0c->Unk0x00449c90();
+}
+
+class CUnk0x004e5240 {
+public:
+    void Unk0x004e5240(int p_unk);
+    int Unk0x004e5250();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e5240
+void CUnk0x004e5240::Unk0x004e5240(int p_unk)
+{
+    Unk0x004e5250();
+}
+
+class CUnk0x004e99b0 {
+public:
+    void Unk0x004e99b0(int p_unk);
+    int Unk0x004e99a0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e99b0
+void CUnk0x004e99b0::Unk0x004e99b0(int p_unk)
+{
+    Unk0x004e99a0();
+}
+
+class CUnk0x004cbcd0 {
+public:
+    CUnk0x004cbcd0* Unk0x004cbcd0();
+    int Unk0x0045b120();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cbcd0
+CUnk0x004cbcd0* CUnk0x004cbcd0::Unk0x004cbcd0()
+{
+    Unk0x0045b120();
+    return this;
+}
+
+int Unk0x0048df10(void* p_to, void* p_from);
+
+// FUNCTION: KNIGHTRIDER 0x004a3060
+void* Unk0x004a3060(void* p_to, void* p_from)
+{
+    Unk0x0048df10(p_to, p_from);
+    return p_to;
+}
+
+int Unk0x0048dda0(void* p_to, void* p_from);
+
+// FUNCTION: KNIGHTRIDER 0x004bdf70
+void* Unk0x004bdf70(void* p_to, void* p_from)
+{
+    Unk0x0048dda0(p_to, p_from);
+    return p_to;
+}
+
+// STUB: KNIGHTRIDER 0x004c6210
+int CUnk0x004c6270::Unk0x004c6210()
+{
+    return 0x4c6210;
+}
+
+// STUB: KNIGHTRIDER 0x004c6240
+int CUnk0x004c6270::Unk0x004c6240()
+{
+    return 0x4c6240;
+}
+
+// STUB: KNIGHTRIDER 0x004c6bb0
+int CUnk0x004c6ce0::Unk0x004c6bb0()
+{
+    return 0x4c6bb0;
+}
+
+// STUB: KNIGHTRIDER 0x004c6c40
+int CUnk0x004c6ce0::Unk0x004c6c40()
+{
+    return 0x4c6c40;
+}
+
+// STUB: KNIGHTRIDER 0x004ee740
+int CUnk0x004ee8e0::Unk0x004ee740()
+{
+    return 0x4ee740;
+}
+
+// STUB: KNIGHTRIDER 0x004f98e0
+int CUnk0x004f99e0::Unk0x004f98e0()
+{
+    return 0x4f98e0;
+}
+
+// STUB: KNIGHTRIDER 0x004bb4f0
+int CUnkTarget0x004bb4f0::Unk0x004bb4f0()
+{
+    return 0x4bb4f0;
+}
+
+// STUB: KNIGHTRIDER 0x004bc0c0
+int CUnkTarget0x004bc0c0::Unk0x004bc0c0()
+{
+    return 0x4bc0c0;
+}
+
+// STUB: KNIGHTRIDER 0x0044af80
+int CUnkWheelTarget::Unk0x0044af80()
+{
+    return 0x44af80;
+}
+
+// STUB: KNIGHTRIDER 0x00449c90
+int CUnkWheelTarget::Unk0x00449c90()
+{
+    return 0x449c90;
+}
+
+// STUB: KNIGHTRIDER 0x004e5250
+int CUnk0x004e5240::Unk0x004e5250()
+{
+    return 0x4e5250;
+}
+
+// STUB: KNIGHTRIDER 0x004e99a0
+int CUnk0x004e99b0::Unk0x004e99a0()
+{
+    return 0x4e99a0;
+}
+
+// STUB: KNIGHTRIDER 0x0045b120
+int CUnk0x004cbcd0::Unk0x0045b120()
+{
+    return 0x45b120;
+}
+
+// STUB: KNIGHTRIDER 0x0048df10
+int Unk0x0048df10(void* p_to, void* p_from)
+{
+    return 0x48df10;
+}
+
+// STUB: KNIGHTRIDER 0x0048dda0
+int Unk0x0048dda0(void* p_to, void* p_from)
+{
+    return 0x48dda0;
+}

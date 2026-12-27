@@ -10,6 +10,7 @@ class CAppLegalTextWindow;
 class CAppMenuWindowInGame;
 class CAppMenuWindowLoadingScreen;
 class CDaviGameObjectSPOSimWait;
+class CDaviGameObjectTrigger;
 class CDaviSettingList;
 class CDGOTriggerVehicle;
 class CEffectAnimatedCorona;
@@ -31,34 +32,6 @@ class CGOSpecialZoneTrigger;
 class CGOTarget;
 class CStaticCamera;
 class CStaticCameraTarget;
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviMenuWindowType {
-public:
-    CDaviMenuWindowType(const DaviString& p_name);
-    virtual ~CDaviMenuWindowType();
-};
-
-// VTABLE: KNIGHTRIDER 0x0060ea04
-class CAppLegalTextWindowType : public CDaviMenuWindowType {
-public:
-    CAppLegalTextWindowType();
-    CAppLegalTextWindow* Unk0x00419410(void* p_unk);
-};
-
-// VTABLE: KNIGHTRIDER 0x0060ebf8
-class CAppMenuWindowInGameType : public CDaviMenuWindowType {
-public:
-    CAppMenuWindowInGameType();
-    CAppMenuWindowInGame* Unk0x0041afe0(void* p_unk);
-};
-
-// VTABLE: KNIGHTRIDER 0x0060ecd8
-class CAppMenuWindowLoadingScreenType : public CDaviMenuWindowType {
-public:
-    CAppMenuWindowLoadingScreenType();
-    CAppMenuWindowLoadingScreen* Unk0x0041b600(void* p_unk);
-};
 
 // Declared only as far as needed here: its constructor is not matched yet.
 class CDaviGameObjectWithPhysicsType {
@@ -87,6 +60,7 @@ class CDaviGameObjectType {
 public:
     CDaviGameObjectType(const DaviString& p_name);
     virtual ~CDaviGameObjectType();
+    int Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3); // name guessed
 
     int m_unk0x04;            // 0x04
     DaviString m_name;        // 0x08
@@ -96,6 +70,61 @@ public:
     bool m_unk0x15;           // 0x15
     CUnk0x004dd960 m_unk0x18; // 0x18
     int m_unk0x30;            // 0x30
+};
+
+// Declared only as far as needed here. The classes between these and CDaviGameObjectType are left out,
+// except where the RTTI name is used below.
+// VTABLE: KNIGHTRIDER 0x00612528
+class CDaviMenuWindowType : public CDaviGameObjectType {
+public:
+    CDaviMenuWindowType(const DaviString& p_name);
+};
+
+// VTABLE: KNIGHTRIDER 0x00612fb4
+class CDaviGameObjectPhantomType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectPhantomType(const DaviString& p_name);
+};
+
+// VTABLE: KNIGHTRIDER 0x006163cc
+class CDGOTriggerVehicleType : public CDaviGameObjectPhantomType {
+public:
+    CDGOTriggerVehicleType(const DaviString& p_name);
+    CDGOTriggerVehicle* Unk0x0052e280(void* p_unk); // name guessed
+};
+
+// VTABLE: KNIGHTRIDER 0x00616128
+class CDaviGameObjectTriggerType : public CDaviGameObjectPhantomType {
+public:
+    CDaviGameObjectTriggerType(const DaviString& p_name);
+    CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
+};
+
+// VTABLE: KNIGHTRIDER 0x00616508
+class CDaviGameObjectPlayerTriggerType : public CDaviGameObjectTriggerType {
+public:
+    CDaviGameObjectPlayerTriggerType(const DaviString& p_name);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ea04
+class CAppLegalTextWindowType : public CDaviMenuWindowType {
+public:
+    CAppLegalTextWindowType();
+    CAppLegalTextWindow* Unk0x00419410(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ebf8
+class CAppMenuWindowInGameType : public CDaviMenuWindowType {
+public:
+    CAppMenuWindowInGameType();
+    CAppMenuWindowInGame* Unk0x0041afe0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ecd8
+class CAppMenuWindowLoadingScreenType : public CDaviMenuWindowType {
+public:
+    CAppMenuWindowLoadingScreenType();
+    CAppMenuWindowLoadingScreen* Unk0x0041b600(void* p_unk);
 };
 
 // VTABLE: KNIGHTRIDER 0x006140f8
@@ -201,14 +230,6 @@ public:
     CGOHull* Unk0x00436480(void* p_unk);
 };
 
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDGOTriggerVehicleType {
-public:
-    CDGOTriggerVehicleType(const DaviString& p_name);
-    virtual ~CDGOTriggerVehicleType();
-    CDGOTriggerVehicle* Unk0x0052e280(void* p_unk); // name guessed
-};
-
 // VTABLE: KNIGHTRIDER 0x0060f2d8
 class CGOSafepointTriggerType : public CDGOTriggerVehicleType {
 public:
@@ -217,13 +238,6 @@ public:
 
 public:
     virtual ~CGOSafepointTriggerType();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviGameObjectPlayerTriggerType {
-public:
-    CDaviGameObjectPlayerTriggerType(const DaviString& p_name);
-    virtual ~CDaviGameObjectPlayerTriggerType();
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f3c8

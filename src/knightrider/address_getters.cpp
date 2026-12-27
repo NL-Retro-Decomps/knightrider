@@ -1,3 +1,4 @@
+#include "menu_control_field.h"
 #include "davi_string.h"
 
 // Small functions that return the address of a global. The class names are the game's (from its RTTI), where
@@ -156,10 +157,7 @@ void* NiFogProperty::Unk0x0041fcf0()
     return &g_unk0x0065cad8;
 }
 
-class CFixedProperty {
-public:
-    void* Unk0x0043f070();
-};
+#include "fixed_record.h"
 
 // FUNCTION: KNIGHTRIDER 0x0043f070
 void* CFixedProperty::Unk0x0043f070()
@@ -167,79 +165,44 @@ void* CFixedProperty::Unk0x0043f070()
     return &g_unk0x00659640;
 }
 
-class CFixedPropInt {
-public:
-    void* Unk0x0043f0a0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f0a0
-void* CFixedPropInt::Unk0x0043f0a0()
+void* CFixedPropInt::Unk0x0043f070()
 {
     return &g_unk0x0065962c;
 }
 
-class CFixedPropFloat {
-public:
-    void* Unk0x0043f150();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f150
-void* CFixedPropFloat::Unk0x0043f150()
+void* CFixedPropFloat::Unk0x0043f070()
 {
     return &g_unk0x00659638;
 }
 
-class CFixedPropString {
-public:
-    void* Unk0x0043f1e0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f1e0
-void* CFixedPropString::Unk0x0043f1e0()
+void* CFixedPropString::Unk0x0043f070()
 {
     return &g_unk0x00659644;
 }
 
-class CFixedPropIntList {
-public:
-    void* Unk0x0043f270();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f270
-void* CFixedPropIntList::Unk0x0043f270()
+void* CFixedPropIntList::Unk0x0043f070()
 {
     return &g_unk0x00659630;
 }
 
-class CFixedPropFloatList {
-public:
-    void* Unk0x0043f4c0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f4c0
-void* CFixedPropFloatList::Unk0x0043f4c0()
+void* CFixedPropFloatList::Unk0x0043f070()
 {
     return &g_unk0x00659634;
 }
 
-class CFixedPropFK {
-public:
-    void* Unk0x0043f700();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f700
-void* CFixedPropFK::Unk0x0043f700()
+void* CFixedPropFK::Unk0x0043f070()
 {
     return &g_unk0x00659648;
 }
 
-class CFixedPropFKList {
-public:
-    void* Unk0x0043f7c0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0043f7c0
-void* CFixedPropFKList::Unk0x0043f7c0()
+void* CFixedPropFKList::Unk0x0043f070()
 {
     return &g_unk0x0065963c;
 }
@@ -254,11 +217,6 @@ void* NiWireframeProperty::Unk0x0048a130()
 {
     return &g_unk0x0065cb28;
 }
-
-class CDaviMenuObject {
-public:
-    void* Unk0x00490a70();
-};
 
 // FUNCTION: KNIGHTRIDER 0x00490a70
 void* CDaviMenuObject::Unk0x00490a70()
@@ -333,13 +291,8 @@ void* CDaviMenuControlCheckBox::Unk0x00495f10()
     return &g_unk0x0065a958;
 }
 
-class CDaviMenuControlField {
-public:
-    void* Unk0x00499630();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00499630
-void* CDaviMenuControlField::Unk0x00499630()
+void* CDaviMenuControlField::Unk0x00490a70()
 {
     return &g_unk0x0065a928;
 }

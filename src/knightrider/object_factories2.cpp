@@ -5,6 +5,7 @@
 #include "unk_bases.h"
 #include "object_types.h"
 #include "shared_bases.h"
+#include "menu_properties.h"
 
 class CGOTarget {
 public:
@@ -23,12 +24,25 @@ CGOTarget* CGOTargetType::Unk0x00433370(void* p_unk)
     return new CGOTarget(p_unk, this);
 }
 
-class CGOControllerChopper {
+// As far as the destructor of CGOControllerChopper shows it.
+class CGOController {
+public:
+    virtual ~CGOController();
+
+    char m_unk0x04[0xd0];
+};
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+// VTABLE: KNIGHTRIDER 0x0060fa14
+class CGOControllerChopper : public CGOController {
 public:
     CGOControllerChopper(void* p_unk, CGOControllerChopperType* p_type);
 
 private:
-    char m_unk0x04[0xe0];
+    CDaviRCPtr<CDaviRC> m_unk0xd4; // 0xd4
+    char m_unk0xd8[0xc];           // 0xd8
 
 public:
     virtual ~CGOControllerChopper();
@@ -64,6 +78,12 @@ CGOTogglePresence* CGOTogglePresenceType::Unk0x00436230(void* p_unk)
     return new CGOTogglePresence(p_unk, this);
 }
 
+// method of CUnk0x004b9730; the class is declared as in trivial_methods.cpp.
+class CUnk0x004b9730 {
+public:
+    bool Unk0x004b9730(int p_unk0, int p_unk1);
+};
+
 class CGOHull {
 public:
     CGOHull(void* p_unk, CGOHullType* p_type);
@@ -79,6 +99,21 @@ public:
 CGOHull* CGOHullType::Unk0x00436480(void* p_unk)
 {
     return new CGOHull(p_unk, this);
+}
+
+class CUnk0x00436cc0 : public CUnk0x004b9730 {  // name guessed
+public:
+    bool Unk0x00436cc0(int p_unk0, int p_unk1);  // name guessed
+
+    char m_unk0x00[0xc8];
+    bool m_unk0xc8;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00436cc0
+bool CUnk0x00436cc0::Unk0x00436cc0(int p_unk0, int p_unk1)
+{
+    bool result = Unk0x004b9730(p_unk0, p_unk1);
+    return m_unk0xc8 ? result : false;
 }
 
 class CBattleVehicleType;
@@ -282,18 +317,6 @@ CDaviMenuControlCarouselSimple* CDaviMenuControlCarouselSimpleType::Unk0x0049389
 
 class CDaviMenuControlCarouselTextType;
 
-class CDaviMenuControlCarouselText {
-public:
-    CDaviMenuControlCarouselText(void* p_unk, CDaviMenuControlCarouselTextType* p_type);
-
-private:
-    char m_unk0x04[0x954];
-
-public:
-    void* Unk0x00495100();
-    virtual ~CDaviMenuControlCarouselText();
-};
-
 class CDaviMenuControlCarouselTextType {
 public:
     CDaviMenuControlCarouselText* Unk0x004948b0(void* p_unk);
@@ -366,12 +389,40 @@ CDaviMenuControlEditGrid* CDaviMenuControlEditGridType::Unk0x004978f0(void* p_un
 
 class CDaviMenuControlLabelType;
 
-class CDaviMenuControlLabel {
+// VTABLE: KNIGHTRIDER 0x00611c2c
+class CDaviMenuControlLabel : public CUnkBase0x00491e40 {
 public:
     CDaviMenuControlLabel(void* p_unk, CDaviMenuControlLabelType* p_type);
 
 private:
-    char m_unk0x04[0x6f4];
+    char m_unk0x004[0x218];
+    CDaviMenuTextGenerator m_unk0x21c;
+    char m_unk0x220[0x94];
+    CUnkMenuPairTwo m_unk0x2b4;
+    char m_unk0x2e0[0xc];
+    CUnkMenuPropertyFour m_unk0x2ec;
+    CUnkMenuProperty m_unk0x34c;
+    char m_unk0x37c[0x14];
+    CUnkMenuPropertyFour m_unk0x390;
+    CUnkMenuPairTwo m_unk0x3f0;
+    char m_unk0x41c[0x30];
+    CUnkMenuPairTwo m_unk0x44c;
+    char m_unk0x478[0x4];
+    CUnkMenuPairTwo m_unk0x47c;
+    char m_unk0x4a8[0x18];
+    CUnkMenuPropertyFour m_unk0x4c0;
+    CUnkMenuPropertyFour m_unk0x520;
+    CUnkProperty0x00495380 m_unk0x580;
+    char m_unk0x5b0[0x8];
+    CUnkMenuPairTwo m_unk0x5b8;
+    char m_unk0x5e4[0xc];
+    CUnkMenuPairTwo m_unk0x5f0;
+    char m_unk0x61c[0xc];
+    CUnkProperty0x0049ade0 m_unk0x628;
+    char m_unk0x658[0x8];
+    CUnkMenuProperty m_unk0x660;
+    char m_unk0x690[0x8];
+    CUnkMenuPropertyFour m_unk0x698;
 
 public:
     void* Unk0x0049ab90();
@@ -699,7 +750,7 @@ CGOTarget::~CGOTarget()
 // SYNTHETIC: KNIGHTRIDER 0x00433540
 // CGOTarget::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00435e10
+// FUNCTION: KNIGHTRIDER 0x00435e10
 CGOControllerChopper::~CGOControllerChopper()
 {
 }
@@ -723,7 +774,7 @@ CGOHull::~CGOHull()
 // SYNTHETIC: KNIGHTRIDER 0x00436ba0
 // CGOHull::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00439f80
+// FUNCTION: KNIGHTRIDER 0x00439f80
 CBattleVehicleType::~CBattleVehicleType()
 {
 }
@@ -739,7 +790,7 @@ CBattleVehicle::~CBattleVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x0043a050
 // CBattleVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a180
+// FUNCTION: KNIGHTRIDER 0x0043a180
 CRecordedVehicleType::~CRecordedVehicleType()
 {
 }
@@ -755,7 +806,7 @@ CRecordedVehicle::~CRecordedVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x0043a270
 // CRecordedVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a370
+// FUNCTION: KNIGHTRIDER 0x0043a370
 CPlayedBackVehicleType::~CPlayedBackVehicleType()
 {
 }
@@ -779,11 +830,6 @@ CDaviGameObjectIntroCameraAnimation::~CDaviGameObjectIntroCameraAnimation()
 // SYNTHETIC: KNIGHTRIDER 0x0043ae00
 // CDaviGameObjectIntroCameraAnimation::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00495130
-CDaviMenuControlCarouselText::~CDaviMenuControlCarouselText()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00495110
 // CDaviMenuControlCarouselText::`scalar deleting destructor'
 
@@ -803,7 +849,7 @@ CDaviMenuControlEditGrid::~CDaviMenuControlEditGrid()
 // SYNTHETIC: KNIGHTRIDER 0x004981d0
 // CDaviMenuControlEditGrid::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0049abc0
+// FUNCTION: KNIGHTRIDER 0x0049abc0
 CDaviMenuControlLabel::~CDaviMenuControlLabel()
 {
 }

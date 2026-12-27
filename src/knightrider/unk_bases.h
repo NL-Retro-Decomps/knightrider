@@ -5,14 +5,9 @@
 #define UNK_BASES_H
 
 class CGeneralVehicle;
+class DaviString;
 class CKittVehicle;
 class CPlayerVehicle;
-
-class CUnkBase0x004bad90 {
-public:
-    CUnkBase0x004bad90(void* p_unk);
-    virtual ~CUnkBase0x004bad90();
-};
 
 class CUnkBase0x004d8d50 {
 public:
@@ -26,11 +21,8 @@ public:
     virtual ~CUnkBase0x0050ed30();
 };
 
-class CUnkBase0x0052e1d0 {
-public:
-    CUnkBase0x0052e1d0(void* p_unk);
-    virtual ~CUnkBase0x0052e1d0();
-};
+// The base of the respawn trigger's type (0x52e1d0) is a class of the program.
+#include "object_types.h"
 
 // VTABLE: KNIGHTRIDER 0x00614f0c
 class CPlayerVehicleType : public CUnkBase0x0050ed30 {

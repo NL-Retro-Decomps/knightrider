@@ -1,5 +1,6 @@
 // Constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "shared_bases.h"
 #include "unk_bases.h"
 #include "object_types.h"
 
@@ -16,6 +17,28 @@ CAppMenuWindowInGameType::CAppMenuWindowInGameType() : CDaviMenuWindowType("WinR
 // FUNCTION: KNIGHTRIDER 0x0041b5c0
 CAppMenuWindowLoadingScreenType::CAppMenuWindowLoadingScreenType() : CDaviMenuWindowType("M_LoadScreen")
 {
+}
+
+// The first matched method of CGOMine. All names are ours. It calls the matched
+// method of CUnk0x004b9730; the class is declared as in trivial_methods.cpp.
+class CUnk0x004b9730 {
+public:
+    bool Unk0x004b9730(int p_unk0, int p_unk1);
+};
+
+class CGOMine : public CUnk0x004b9730 {  // name guessed
+public:
+    bool Unk0x00424d90(int p_unk0, int p_unk1);  // name guessed
+
+    char m_unk0x00[0x100];
+    bool m_unk0x100;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00424d90
+bool CGOMine::Unk0x00424d90(int p_unk0, int p_unk1)
+{
+    bool result = Unk0x004b9730(p_unk0, p_unk1);
+    return m_unk0x100 ? result : false;
 }
 
 // VTABLE: KNIGHTRIDER 0x0060f1e4
@@ -141,6 +164,19 @@ CDaviRaceChunkDelimiterType::CDaviRaceChunkDelimiterType() : CDaviGameObjectType
 {
 }
 
+// The reference count at 0x04 drops by one; at zero the object deletes itself through its vtable.
+// The three trailing arguments are never read; the name and arguments are guessed.
+// FUNCTION: KNIGHTRIDER 0x004ad690
+int CDaviGameObjectType::Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3)
+{
+    if (p_obj) {
+        if (--p_obj->m_unk0x04 == 0) {
+            delete p_obj;
+        }
+    }
+    return 0;
+}
+
 // FUNCTION: KNIGHTRIDER 0x0052a6a0
 CDaviGameObjectSPOSimWaitType::CDaviGameObjectSPOSimWaitType() : CDaviGameObjectWithPhysicsType("SPOSimWait")
 {
@@ -193,8 +229,10 @@ CDaviGameObjectSPOStartEnd* CDaviGameObjectSPOStartEndType::Unk0x0052b080(void* 
 // FUNCTION: KNIGHTRIDER 0x0052b0b0
 CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
     : CDaviGameObjectWithPhysics(p_unk, p_type),
-      m_unk0x100(0), m_unk0x104(0), m_unk0x15c(0), m_unk0x160(1), m_unk0x164(0), m_unk0x168(1)
+      m_unk0x100(0), m_unk0x104(0), m_unk0x15c(0), m_unk0x164(0)
 {
+    m_unk0x160 = 1;
+    m_unk0x168 = 1;
     // The original puts its vtable store between this store and the 1s (0x160/0x168);
     // no source shape tried so far moved it there.
     m_unk0x118 = 0;
@@ -202,17 +240,6 @@ CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObj
 #pragma auto_inline(on)
 
 class CDaviGameObjectTrigger;
-class CDaviGameObjectTriggerType;
-
-// name guessed
-// VTABLE: KNIGHTRIDER 0x00616128
-class CDaviGameObjectTriggerType : public CUnkBase0x004bad90 {
-public:
-    CDaviGameObjectTriggerType(void* p_unk);
-public:
-    CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
-};
-
 // The constructor of CDaviGameObjectTrigger (0x0052b830) is not matched yet, so it stays a stub
 // and the new in the factory below pairs with it. auto_inline is off for the stub so the new
 // keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
@@ -368,7 +395,7 @@ CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0052b5a0
-CDaviGameObjectTriggerType::CDaviGameObjectTriggerType(void* p_unk) : CUnkBase0x004bad90(p_unk)
+CDaviGameObjectTriggerType::CDaviGameObjectTriggerType(const DaviString& p_name) : CDaviGameObjectPhantomType(p_name)
 {
 }
 #pragma auto_inline(on)

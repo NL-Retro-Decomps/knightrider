@@ -1,23 +1,8 @@
 // The settings that effect types with a target describe. The effect class names are the game's (from its
 // RTTI); the names of the other classes and of all functions are ours.
 
+#include "davi_setting.h"
 #include "object_types.h"
-
-// 0x004b9a60: takes the help text of a setting and does nothing with it.
-class CDaviSettingInfo {
-public:
-    void Unk0x004b9a60(const DaviString& p_help);
-};
-
-class CDaviSettingCategory {
-public:
-    CDaviSettingInfo* Unk0x004dca10(const char* p_name, const char* p_default);
-};
-
-class CDaviSettingList {
-public:
-    CDaviSettingCategory* Unk0x004dc210(const char* p_name);
-};
 
 // FUNCTION: KNIGHTRIDER 0x004eaab0
 void CEffectAnimatedCoronaType::Unk0x004eaab0(CDaviSettingList* p_settings)

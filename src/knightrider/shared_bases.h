@@ -49,12 +49,6 @@ public:
     void* Unk0x00491350();
 };
 
-// VTABLE: KNIGHTRIDER 0x00612fb4
-class CDaviGameObjectPhantomType : public CDaviGameObjectType {
-public:
-    CDaviGameObjectPhantomType(const DaviString& p_name);
-};
-
 // VTABLE: KNIGHTRIDER 0x00611218
 class CDaviMenuControlInteractiveType : public CDaviMenuControlType {
 public:

@@ -322,13 +322,14 @@ CGOController::~CGOController()
 // SYNTHETIC: KNIGHTRIDER 0x0052ded0
 // CGOController::`scalar deleting destructor'
 
-class CEnvironmentalSoundTrigger {
-public:
-    virtual ~CEnvironmentalSoundTrigger();
-};
+#include "environmental_sound_trigger.h"
 
 // STUB: KNIGHTRIDER 0x004bb160
-CEnvironmentalSoundTrigger::~CEnvironmentalSoundTrigger()
+CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
+{
+}
+
+CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger()
 {
 }
 
@@ -428,19 +429,6 @@ NiProperty::~NiProperty()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053c570
 // NiProperty::`scalar deleting destructor'
-
-class CFormOptionsControls {
-public:
-    virtual ~CFormOptionsControls();
-};
-
-// STUB: KNIGHTRIDER 0x0054e740
-CFormOptionsControls::~CFormOptionsControls()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0054e720
-// CFormOptionsControls::`scalar deleting destructor'
 
 class CDaviNiCorona {
 public:
@@ -656,4 +644,3 @@ CAppMenuNavigateNone::CAppMenuNavigateNone()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b500
 // CAppMenuNavigateNone::`scalar deleting destructor'
-

@@ -3,18 +3,29 @@
 
 // The class names are the game's (from its RTTI). Members and functions are ours.
 
-// VTABLE: KNIGHTRIDER 0x0060e610
-class CDaviObjectVirtual {
+// The classes below CDaviRC are those of the RTTI. That CDaviObject has an empty destructor is ours: without
+// it, or without these classes, the compiler puts one destructor more in place than the original does.
+class CDaviObject {
 public:
+    ~CDaviObject() {}
+};
+
+// VTABLE: KNIGHTRIDER 0x0060e610
+class CDaviObjectVirtual : public CDaviObject {
+public:
+    // FUNCTION: KNIGHTRIDER 0x00419d50
     virtual ~CDaviObjectVirtual() {} // vtable+0x00
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x005166b0
 // CDaviObjectVirtual::`scalar deleting destructor'
 
+class CDaviObjectVirtualNoCopy : public CDaviObjectVirtual {
+};
+
 // An object that counts the pointers to it.
 // VTABLE: KNIGHTRIDER 0x0060e608
-class CDaviRC : public CDaviObjectVirtual {
+class CDaviRC : public CDaviObjectVirtualNoCopy {
 public:
     CDaviRC() : m_refs(0) {}
 

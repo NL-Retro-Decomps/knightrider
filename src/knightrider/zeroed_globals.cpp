@@ -16,18 +16,6 @@ struct CUnkFour {
     float m_unk0x0c;
 };
 
-// GLOBAL: KNIGHTRIDER 0x00659114
-// g_unk0x00659114
-CUnkOne g_unk0x00659114;
-
-// GLOBAL: KNIGHTRIDER 0x006590ec
-// g_unk0x006590ec
-CUnkOne g_unk0x006590ec;
-
-// GLOBAL: KNIGHTRIDER 0x006590cc
-// g_unk0x006590cc
-CUnkOne g_unk0x006590cc;
-
 // GLOBAL: KNIGHTRIDER 0x006591e4
 // g_unk0x006591e4
 CUnkOne g_unk0x006591e4;
@@ -35,10 +23,6 @@ CUnkOne g_unk0x006591e4;
 // GLOBAL: KNIGHTRIDER 0x0065ad58
 // g_unk0x0065ad58
 CUnkOne g_unk0x0065ad58;
-
-// GLOBAL: KNIGHTRIDER 0x0065bc80
-// g_unk0x0065bc80
-CUnkOne g_unk0x0065bc80;
 
 // GLOBAL: KNIGHTRIDER 0x006590d0
 // g_unk0x006590d0

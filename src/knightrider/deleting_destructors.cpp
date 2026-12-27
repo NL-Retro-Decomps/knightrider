@@ -3,7 +3,11 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "menu_properties.h"
 #include "unk_bases.h"
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 #pragma auto_inline(off)
 
@@ -55,24 +59,12 @@ CRaceMenuStateBase::~CRaceMenuStateBase()
 // SYNTHETIC: KNIGHTRIDER 0x0051d180
 // CRaceMenuStateBase::`scalar deleting destructor'
 
-class CDaviMenuWindow {
-public:
-    virtual ~CDaviMenuWindow();
-
-public:
-    void* Unk0x00419550();
-};
+#include "race_menu_window_base.h"
 
 // STUB: KNIGHTRIDER 0x004a5760
 CDaviMenuWindow::~CDaviMenuWindow()
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x0061596c
-class CRaceMenuWindowBase : public CDaviMenuWindow {
-public:
-    virtual ~CRaceMenuWindowBase();
-};
 
 // FUNCTION: KNIGHTRIDER 0x0051df10
 CRaceMenuWindowBase::~CRaceMenuWindowBase()
@@ -256,12 +248,23 @@ CAppGameStateMain::~CAppGameStateMain()
 // SYNTHETIC: KNIGHTRIDER 0x00413e90
 // CAppGameStateMain::`scalar deleting destructor'
 
-class CAppGameStatePlaying {
+// As far as the destructor below shows it; derived_classes.cpp has its own destructor.
+class CAppGameState {
 public:
-    virtual ~CAppGameStatePlaying();
+    virtual ~CAppGameState();
+
+    char m_unk0x04[0x30];
 };
 
-// STUB: KNIGHTRIDER 0x00415c60
+// VTABLE: KNIGHTRIDER 0x0060e908
+class CAppGameStatePlaying : public CAppGameState {
+public:
+    virtual ~CAppGameStatePlaying();
+
+    CDaviRCPtr<CDaviRC> m_unk0x34; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x00415c60
 CAppGameStatePlaying::~CAppGameStatePlaying()
 {
 }
@@ -483,10 +486,7 @@ CAppCameraPropertyStaticTimeAndLapView::~CAppCameraPropertyStaticTimeAndLapView(
 // SYNTHETIC: KNIGHTRIDER 0x004349d0
 // CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
 
-class CAppMissionCompiler {
-public:
-    virtual ~CAppMissionCompiler();
-};
+#include "mission_compiler.h"
 
 // STUB: KNIGHTRIDER 0x004374a0
 CAppMissionCompiler::~CAppMissionCompiler()
@@ -573,14 +573,6 @@ CDaviMenuLevel::~CDaviMenuLevel()
 
 // SYNTHETIC: KNIGHTRIDER 0x0049e9d0
 // CDaviMenuLevel::`scalar deleting destructor'
-
-class CDaviMenuTextGenerator {
-public:
-    virtual ~CDaviMenuTextGenerator();
-
-public:
-    void* Unk0x004a36c0();
-};
 
 // STUB: KNIGHTRIDER 0x004a36f0
 CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
@@ -757,10 +749,6 @@ CDaviIOAction::~CDaviIOAction()
 // SYNTHETIC: KNIGHTRIDER 0x004c7820
 // CDaviIOAction::`scalar deleting destructor'
 
-class CDaviIOProperty {
-public:
-    virtual ~CDaviIOProperty();
-};
 
 // STUB: KNIGHTRIDER 0x0050a050
 CDaviIOProperty::~CDaviIOProperty()

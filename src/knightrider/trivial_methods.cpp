@@ -1,3 +1,5 @@
+#include "button_form.h"
+
 // Small functions that return a constant, a global or a member, or store one. A class that is not called CUnk has its name from the game's RTTI: the function is in its virtual table.
 // The other names are ours, and the
 // types are only as exact as the instructions show (a 4 byte value is written as int).
@@ -173,14 +175,6 @@ public:
 
     char m_unk0x00[0xd8];
     int m_unk0xd8;
-};
-
-class CUnk0x0043fcb0 {
-public:
-    void* Unk0x0043fcb0();
-
-    char m_unk0x00[0x8];
-    char m_unk0x08;
 };
 
 class CUnk0x0043fcc0 {
@@ -786,25 +780,9 @@ public:
     int m_unk0xb8;
 };
 
-class CUnk0x0053e5c0 {
-public:
-    void Unk0x0053e5c0(char p_unk);
-
-    char m_unk0x00[0x290];
-    char m_unk0x290;
-};
-
 class CUnk0x0053e650 {
 public:
     void Unk0x0053e650(int p_unk);
-
-    char m_unk0x00[0x2b0];
-    int m_unk0x2b0;
-};
-
-class CUnk0x0053e660 {
-public:
-    int Unk0x0053e660();
 
     char m_unk0x00[0x2b0];
     int m_unk0x2b0;
@@ -1058,17 +1036,13 @@ public:
     int m_unk0x170;
 };
 
-// GLOBAL: KNIGHTRIDER 0x0060e3cc
-// g_unk0x0060e3cc
-float g_unk0x0060e3cc;
-
 // GLOBAL: KNIGHTRIDER 0x00616620
 // g_unk0x00616620
-float g_unk0x00616620;
+float g_unk0x00616620 = 0.01f;
 
 // GLOBAL: KNIGHTRIDER 0x00616a3c
 // g_unk0x00616a3c
-float g_unk0x00616a3c;
+float g_unk0x00616a3c = 0.2f;
 
 // GLOBAL: KNIGHTRIDER 0x0065a51c
 // g_unk0x0065a51c
@@ -1239,12 +1213,6 @@ int CUnk0x0043af40::Unk0x0043af40()
 int CUnk0x0043af50::Unk0x0043af50()
 {
     return m_unk0xd8;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0043fcb0
-void* CUnk0x0043fcb0::Unk0x0043fcb0()
-{
-    return &m_unk0x08;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043fcc0
@@ -1800,9 +1768,9 @@ int CUnk0x0053de50::Unk0x0053de50()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e5c0
-void CUnk0x0053e5c0::Unk0x0053e5c0(char p_unk)
+void CUnkButtonForm::Unk0x0053e5c0(char p_unk)
 {
-    m_unk0x290 = p_unk;
+    *(reinterpret_cast<char*>(this) + 0x290) = p_unk;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e650
@@ -1812,9 +1780,9 @@ void CUnk0x0053e650::Unk0x0053e650(int p_unk)
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e660
-int CUnk0x0053e660::Unk0x0053e660()
+CUnkButtonForm* CUnkButtonForm::Unk0x0053e660()
 {
-    return m_unk0x2b0;
+    return reinterpret_cast<CUnkButtonForm*>(Int(0x2b0));
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053ea20
@@ -1844,7 +1812,7 @@ float CUnk0x00540020::Unk0x00540020()
 // FUNCTION: KNIGHTRIDER 0x005432b0
 float Unk0x005432b0()
 {
-    return g_unk0x0060e3cc;
+    return 0.0f;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0054d990
