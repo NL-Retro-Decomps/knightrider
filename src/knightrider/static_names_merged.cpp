@@ -30,3 +30,7 @@ DaviString g_unk0x0065ac48("CLIPPING");
 // GLOBAL: KNIGHTRIDER 0x0065aca0
 // g_unk0x0065aca0
 DaviString g_unk0x0065aca0("Mass");
+
+// GLOBAL: KNIGHTRIDER 0x0065ac68
+// g_unk0x0065ac68
+DaviString g_unk0x0065ac68("CenterMassX");
