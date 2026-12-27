@@ -1085,10 +1085,6 @@ int g_unk0x0065a88c;
 // g_unk0x0065b51c
 int g_unk0x0065b51c;
 
-// GLOBAL: KNIGHTRIDER 0x0065b5f4
-// g_unk0x0065b5f4
-int g_unk0x0065b5f4;
-
 // FUNCTION: KNIGHTRIDER 0x00403ee0
 int Unk0x00403ee0()
 {
@@ -1516,12 +1512,6 @@ void CUnk0x004d18b0::Unk0x004d18b0(int p_unk)
 // FUNCTION: KNIGHTRIDER 0x004d37e0
 void CUnk0x004d37e0::Unk0x004d37e0(int p_unk0, int p_unk1, int p_unk2, int p_unk3, int p_unk4, int p_unk5, int p_unk6, int p_unk7)
 {
-}
-
-// FUNCTION: KNIGHTRIDER 0x004d3fa0
-int Unk0x004d3fa0()
-{
-    return g_unk0x0065b5f4;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d4400
