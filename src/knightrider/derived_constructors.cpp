@@ -21,6 +21,12 @@ CDaviMenuControlType::CDaviMenuControlType(void* p_unk) : CDaviMenuNodeType(p_un
 {
 }
 
+class CDaviGameObjectEntityType {
+public:
+    CDaviGameObjectEntityType(void* p_unk);
+    virtual ~CDaviGameObjectEntityType();
+};
+
 // VTABLE: KNIGHTRIDER 0x00613f9c
 class CRaceGameObjectEntityType : public CDaviGameObjectEntityType {
 public:
