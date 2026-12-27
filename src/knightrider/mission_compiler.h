@@ -14,12 +14,14 @@ public:
     virtual ~CUnkScriptCompiler();
 };
 
-// holds the members, which are zeroed before the virtual table is set; the class is assumed
-class CUnkMissionMembers : public CUnkScriptCompiler {
+// VTABLE: KNIGHTRIDER 0x0060fb4c
+class CAppMissionCompiler : public CUnkScriptCompiler {
 public:
-    CUnkMissionMembers() : m_unk0x78(0), m_unk0x7c(0), m_unk0x80(0), m_unk0x84(0), m_unk0x88(0), m_unk0x8c(0), m_unk0x90(0), m_unk0x94(0), m_unk0x98(0), m_unk0x9c(0), m_unk0xa0(0), m_unk0xa4(0), m_unk0xa8(0), m_unk0xac(0), m_unk0xb0(0), m_unk0xb4(0), m_unk0xbc(0) {}
+    CAppMissionCompiler();
+    virtual ~CAppMissionCompiler();
 
-protected:
+
+private:
     char m_unk0x04[0x74];
     int m_unk0x78;
     int m_unk0x7c;
@@ -39,14 +41,6 @@ protected:
     int m_unk0xb4;
     char m_unk0xb8[0x4];
     int m_unk0xbc;
-};
-
-// VTABLE: KNIGHTRIDER 0x0060fb4c
-class CAppMissionCompiler : public CUnkMissionMembers {
-public:
-    CAppMissionCompiler();
-    virtual ~CAppMissionCompiler();
-
 };
 
 extern CAppMissionCompiler* g_unk0x00659464;
