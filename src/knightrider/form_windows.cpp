@@ -862,6 +862,25 @@ private:
     CDaviMenuControlField m_unk0x2c4;
 };
 
+// name guessed
+// VTABLE: KNIGHTRIDER 0x0061703c
+class CFormButtonRequesterType {
+public:
+    CFormButtonRequester* Unk0x0053ecf0(void* p_unk); // name guessed
+
+private:
+    char m_unk0x000[0x4c];
+    int m_unk0x4c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053ecf0
+CFormButtonRequester* CFormButtonRequesterType::Unk0x0053ecf0(void* p_unk)
+{
+    return new CFormButtonRequester((int) p_unk, (int) this, m_unk0x4c);
+}
+
+// The pragma keeps this constructor out of line, so the factory at 0x0053ecf0 calls it as the program does.
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0053ed20
 CFormButtonRequester::CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2)
     : CFormBaseRequester(p_unk0, p_unk1, p_unk2)
@@ -869,6 +888,7 @@ CFormButtonRequester::CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2)
     m_unk0x2c4.m_unk0x10 = "LblRequesterText";
     Unk0x004a5bf0(&m_unk0x2c4);
 }
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x00617260
 class CFormTwoButtonRequester : public CFormBaseRequester {
