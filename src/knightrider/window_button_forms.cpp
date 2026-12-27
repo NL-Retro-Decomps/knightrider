@@ -14,10 +14,6 @@ extern CUnk0x0051e0a0 g_unk0x0065aa78;
 // argument and ignores it (LIKELY: the linker kept one of the two).
 #define NO_HANDLER reinterpret_cast<ButtonHandler>(&CDaviSettingInfo::Unk0x004b9a60)
 
-// GLOBAL: KNIGHTRIDER 0x0065aa78
-// g_unk0x0065aa78
-CUnkTypeRecord g_unk0x0065aa78;
-
 // STUB: KNIGHTRIDER 0x0041b210
 void CUnkButtonForm::Unk0x0041b210()
 {
