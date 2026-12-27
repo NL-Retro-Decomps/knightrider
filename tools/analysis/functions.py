@@ -208,9 +208,11 @@ class Analyzer:
                 g = e
                 while g < nxt and self.code[g - self.tva] in PAD:
                     g += 1
-                # A switch table can end right where the next function starts, without padding.
-                after_code = g > e or a in tabled
-                if g < nxt and g not in funcs and g % 16 == 0 and after_code and self.insn(g) is not None:
+                if g < nxt and g not in funcs and g % 16 == 0 and self.insn(g) is not None:
+                    # A switch table can end right where the next function starts, without padding, and
+                    # so can code that ends with a return at a 16-byte boundary.
+                    if not (a in tabled or self.boundary(g)):
+                        continue
                     starts.add(g)
                     _, calls, end = self.trace(g, starts)
                     funcs[g] = end
