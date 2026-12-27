@@ -149,6 +149,11 @@ CAppCameraPropertyStaticTargetInspect::~CAppCameraPropertyStaticTargetInspect()
 
 class CAppCameraPropertyStaticTargetView {
 public:
+    class CLocator {
+    public:
+        virtual ~CLocator();
+    };
+
     virtual ~CAppCameraPropertyStaticTargetView();
 };
 
@@ -449,6 +454,11 @@ CKRVehicleController::~CKRVehicleController()
 
 class CAppCameraPropertyStaticMiniMap {
 public:
+    class CTargetVisual {
+    public:
+        virtual ~CTargetVisual();
+    };
+
     virtual ~CAppCameraPropertyStaticMiniMap();
 };
 
@@ -1000,6 +1010,16 @@ CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
 
 class CAudibleVehicleEngine {
 public:
+    class CGearAudioSource {
+    public:
+        virtual ~CGearAudioSource();
+    };
+
+    class CGearAudio {
+    public:
+        virtual ~CGearAudio();
+    };
+
     virtual ~CAudibleVehicleEngine();
 };
 
@@ -1071,4 +1091,37 @@ CSoundDefMusic::CSoundDefMusic(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(
 CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
 {
 }
+
+// STUB: KNIGHTRIDER 0x00408bb0
+CAppCameraPropertyStaticTargetView::CLocator::~CLocator()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00408b90
+// CAppCameraPropertyStaticTargetView::CLocator::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00434830
+CAppCameraPropertyStaticMiniMap::CTargetVisual::~CTargetVisual()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00434810
+// CAppCameraPropertyStaticMiniMap::CTargetVisual::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004fe780
+CAudibleVehicleEngine::CGearAudioSource::~CGearAudioSource()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004fe760
+// CAudibleVehicleEngine::CGearAudioSource::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004fe830
+CAudibleVehicleEngine::CGearAudio::~CGearAudio()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004fe810
+// CAudibleVehicleEngine::CGearAudio::`scalar deleting destructor'
+
 #pragma auto_inline(on)

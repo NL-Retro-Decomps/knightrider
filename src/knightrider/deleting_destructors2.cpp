@@ -555,3 +555,105 @@ void* MasterPropertyAccumulator::Unk0x0060a0e0()
 {
     return &g_unk0x00668b28;
 }
+
+// The destructors of these navigators are empty and put in place. Their constructors have no address: they are
+// only here so that the compiler writes the virtual tables.
+
+// VTABLE: KNIGHTRIDER 0x00615588
+class CRaceMenuNavigateTo : public CRaceMenuNavigator {
+public:
+    CRaceMenuNavigateTo();
+    virtual ~CRaceMenuNavigateTo() { }
+};
+
+CRaceMenuNavigateTo::CRaceMenuNavigateTo()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051c0a0
+// CRaceMenuNavigateTo::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x0061557c
+class CRaceMenuNavigateNext : public CRaceMenuNavigator {
+public:
+    CRaceMenuNavigateNext();
+    virtual ~CRaceMenuNavigateNext() { }
+};
+
+CRaceMenuNavigateNext::CRaceMenuNavigateNext()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051c0d0
+// CRaceMenuNavigateNext::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00615570
+class CRaceMenuNavigateBack : public CRaceMenuNavigator {
+public:
+    CRaceMenuNavigateBack();
+    virtual ~CRaceMenuNavigateBack() { }
+};
+
+CRaceMenuNavigateBack::CRaceMenuNavigateBack()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051c100
+// CRaceMenuNavigateBack::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00616a88
+class CAppMenuNavigateGame : public CRaceMenuNavigator {
+public:
+    CAppMenuNavigateGame();
+    virtual ~CAppMenuNavigateGame() { }
+};
+
+CAppMenuNavigateGame::CAppMenuNavigateGame()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0053b470
+// CAppMenuNavigateGame::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00616a7c
+class CAppMenuNavigateExit : public CRaceMenuNavigator {
+public:
+    CAppMenuNavigateExit();
+    virtual ~CAppMenuNavigateExit() { }
+};
+
+CAppMenuNavigateExit::CAppMenuNavigateExit()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0053b4a0
+// CAppMenuNavigateExit::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00616a70
+class CAppMenuNavigateIntro : public CRaceMenuNavigator {
+public:
+    CAppMenuNavigateIntro();
+    virtual ~CAppMenuNavigateIntro() { }
+};
+
+CAppMenuNavigateIntro::CAppMenuNavigateIntro()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0053b4d0
+// CAppMenuNavigateIntro::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00616a64
+class CAppMenuNavigateNone : public CRaceMenuNavigator {
+public:
+    CAppMenuNavigateNone();
+    virtual ~CAppMenuNavigateNone() { }
+};
+
+CAppMenuNavigateNone::CAppMenuNavigateNone()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0053b500
+// CAppMenuNavigateNone::`scalar deleting destructor'
+
