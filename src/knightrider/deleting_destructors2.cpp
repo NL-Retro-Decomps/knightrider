@@ -455,6 +455,9 @@ CFormOptionsControls::~CFormOptionsControls()
 class CDaviNiCorona {
 public:
     virtual ~CDaviNiCorona();
+
+public:
+    void* Unk0x005ff140();
 };
 
 // STUB: KNIGHTRIDER 0x005ff170
@@ -533,6 +536,9 @@ CDaviNiDynamicShadowVolume::~CDaviNiDynamicShadowVolume()
 class MasterPropertyAccumulator {
 public:
     virtual ~MasterPropertyAccumulator();
+
+public:
+    void* Unk0x0060a0e0();
 };
 
 // STUB: KNIGHTRIDER 0x0060a110
@@ -542,3 +548,20 @@ MasterPropertyAccumulator::~MasterPropertyAccumulator()
 
 // SYNTHETIC: KNIGHTRIDER 0x0060a0f0
 // MasterPropertyAccumulator::`scalar deleting destructor'
+
+class CUnk0x0051e0a0;
+extern CUnk0x0051e0a0 g_unk0x00660b18;
+
+// FUNCTION: KNIGHTRIDER 0x005ff140
+void* CDaviNiCorona::Unk0x005ff140()
+{
+    return &g_unk0x00660b18;
+}
+
+extern CUnk0x0051e0a0 g_unk0x00668b28;
+
+// FUNCTION: KNIGHTRIDER 0x0060a0e0
+void* MasterPropertyAccumulator::Unk0x0060a0e0()
+{
+    return &g_unk0x00668b28;
+}
