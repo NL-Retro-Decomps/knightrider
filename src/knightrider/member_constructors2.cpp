@@ -1,0 +1,268 @@
+// Constructors and destructors that only set members and the virtual table. The class names are the game's
+// (from its RTTI). The member names are ours, a 4 byte value is written as int, and bases are left out where
+// the function does not show them.
+
+#pragma auto_inline(off)
+
+// VTABLE: KNIGHTRIDER 0x00610e94
+class CDaviNiFontMgr {
+public:
+    CDaviNiFontMgr();
+    virtual ~CDaviNiFontMgr();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486ed0
+CDaviNiFontMgr::CDaviNiFontMgr() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00610fb4
+class CDaviMenuAnimationManager {
+public:
+    CDaviMenuAnimationManager();
+    virtual ~CDaviMenuAnimationManager();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00490a40
+CDaviMenuAnimationManager::CDaviMenuAnimationManager() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0), m_unk0x20(0x0), m_unk0x24(0x0), m_unk0x28(0x0), m_unk0x2c(0x0), m_unk0x30(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612a14
+class CChunkColorList {
+public:
+    CChunkColorList();
+    virtual ~CChunkColorList();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004aca70
+CChunkColorList::CChunkColorList() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612a70
+class CDaviNiTextureCache {
+public:
+    CDaviNiTextureCache();
+    virtual ~CDaviNiTextureCache();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ada80
+CDaviNiTextureCache::CDaviNiTextureCache() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612988
+class CShadowSkinTriangles {
+public:
+    CShadowSkinTriangles();
+    virtual ~CShadowSkinTriangles();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004afb40
+CShadowSkinTriangles::CShadowSkinTriangles() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612af4
+class CDaviWaypointSystem {
+public:
+    CDaviWaypointSystem();
+    virtual ~CDaviWaypointSystem();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    char m_unk0x14;
+    char m_unk0x15[0x3];
+    int m_unk0x18;
+    char m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b1200
+CDaviWaypointSystem::CDaviWaypointSystem() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x1), m_unk0x1c(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061331c
+class CDaviMemoryCard {
+public:
+    CDaviMemoryCard();
+    virtual ~CDaviMemoryCard();
+
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bfa30
+CDaviMemoryCard::CDaviMemoryCard() : m_unk0x04(0x0), m_unk0x08(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614024
+class CTimeOfDaySettings {
+public:
+    CTimeOfDaySettings();
+    virtual ~CTimeOfDaySettings();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    char m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e8ae0
+CTimeOfDaySettings::CTimeOfDaySettings() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0), m_unk0x20(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x006145fc
+class CEffectParticleSkinSettings {
+public:
+    CEffectParticleSkinSettings();
+    virtual ~CEffectParticleSkinSettings();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2a60
+CEffectParticleSkinSettings::CEffectParticleSkinSettings() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0xbf800000), m_unk0x1c(0x3f800000), m_unk0x20(0x0), m_unk0x24(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614858
+class CEffectTextureJitter {
+public:
+    CEffectTextureJitter();
+    virtual ~CEffectTextureJitter();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f9870
+CEffectTextureJitter::CEffectTextureJitter() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x3dcccccd), m_unk0x10(0x3e4ccccd), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614bf4
+class CBrakingStrategy {
+public:
+    CBrakingStrategy(int p_unk0);
+    virtual ~CBrakingStrategy();
+
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff7d0
+CBrakingStrategy::CBrakingStrategy(int p_unk0) : m_unk0x04(0x0), m_unk0x08(p_unk0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614ddc
+class CGlowableObject {
+public:
+    CGlowableObject();
+    virtual ~CGlowableObject();
+
+    int m_unk0x04;
+    char m_unk0x08;
+    char m_unk0x09[0x3];
+    int m_unk0x0c;
+    char m_unk0x10;
+    char m_unk0x11[0x3];
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502cb0
+CGlowableObject::CGlowableObject() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x11)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00616640
+class CGameDataVisitor {
+public:
+    CGameDataVisitor();
+    virtual ~CGameDataVisitor();
+
+    char m_unk0x04;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052f3c0
+CGameDataVisitor::CGameDataVisitor() : m_unk0x04(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00616724
+class CMissionResults {
+public:
+    CMissionResults();
+    virtual ~CMissionResults();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    char m_unk0x0c[0x4];
+    char m_unk0x10;
+    char m_unk0x11;
+    char m_unk0x12;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00532120
+CMissionResults::CMissionResults() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x10(0x0), m_unk0x11(0x0), m_unk0x12(0x0)
+{
+}
