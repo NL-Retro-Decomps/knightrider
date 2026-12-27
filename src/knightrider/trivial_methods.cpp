@@ -175,14 +175,6 @@ public:
     int m_unk0xd8;
 };
 
-class CUnk0x0043fcb0 {
-public:
-    void* Unk0x0043fcb0();
-
-    char m_unk0x00[0x8];
-    char m_unk0x08;
-};
-
 class CUnk0x0043fcc0 {
 public:
     void* Unk0x0043fcc0();
@@ -1239,12 +1231,6 @@ int CUnk0x0043af40::Unk0x0043af40()
 int CUnk0x0043af50::Unk0x0043af50()
 {
     return m_unk0xd8;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0043fcb0
-void* CUnk0x0043fcb0::Unk0x0043fcb0()
-{
-    return &m_unk0x08;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043fcc0

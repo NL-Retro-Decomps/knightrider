@@ -4,11 +4,6 @@
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0043f080
-CFixedPropInt::CFixedPropInt(const DaviString& p_name)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0043eef0
 CDaviRCPtr<CFixedProperty> CFixedPropIntType::Create(const DaviString& p_name) const
 {
@@ -49,16 +44,6 @@ CDaviRCPtr<CFixedProperty> CFixedPropFKType::Create(const DaviString& p_name) co
 CDaviRCPtr<CFixedProperty> CFixedPropFKListType::Create(const DaviString& p_name) const
 {
     return new CFixedPropFKList(p_name);
-}
-
-// STUB: KNIGHTRIDER 0x0043f6f0
-void CFixedPropFK::SetTarget(const DaviString& p_name)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0043f7d0
-void CFixedPropFKList::SetTarget(const DaviString& p_name)
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f8e0

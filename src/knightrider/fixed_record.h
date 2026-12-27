@@ -7,71 +7,117 @@
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_setting.h"
 #include "davi_string.h"
 
+// VTABLE: KNIGHTRIDER 0x0060ff98
 class CFixedProperty : public CDaviRC {
 public:
-    void* Unk0x0043f070();
+    CFixedProperty(const DaviString& p_name);
 
-private:
-    int m_unk0x08; // 0x08
-    int m_unk0x0c; // 0x0c
+    virtual void* Unk0x0043f070();                          // vtable+0x04
+    virtual void Load(CDaviSettingCategory* p_category) = 0; // vtable+0x08
+
+    DaviString* Unk0x0043fcb0();
+
+protected:
+    DaviString m_name; // 0x08
 };
 
+// VTABLE: KNIGHTRIDER 0x0060ffa8
 class CFixedPropInt : public CFixedProperty {
 public:
     CFixedPropInt(const DaviString& p_name);
-    void* Unk0x0043f0a0();
+
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
+protected:
+    int m_unk0x0c; // 0x0c
 };
 
+// VTABLE: KNIGHTRIDER 0x0060ffd8
 class CFixedPropIntList : public CFixedProperty {
 public:
     CFixedPropIntList(const DaviString& p_name);
-    void* Unk0x0043f270();
 
-private:
-    int m_unk0x10[2]; // 0x10
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
+    int Unk0x0043f280(int p_index);
+    unsigned int Unk0x00556ea0();
+
+protected:
+    DaviArray<int> m_unk0x0c; // 0x0c
 };
 
+// VTABLE: KNIGHTRIDER 0x0060ffb8
 class CFixedPropFloat : public CFixedProperty {
 public:
     CFixedPropFloat(const DaviString& p_name);
-    void* Unk0x0043f150();
+
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
+protected:
+    float m_unk0x0c; // 0x0c
 };
 
+// VTABLE: KNIGHTRIDER 0x0060ffe8
 class CFixedPropFloatList : public CFixedProperty {
 public:
     CFixedPropFloatList(const DaviString& p_name);
-    void* Unk0x0043f4c0();
 
-private:
-    int m_unk0x10[2]; // 0x10
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
+    float Unk0x0043f4d0(int p_index);
+
+protected:
+    DaviArray<float> m_unk0x0c; // 0x0c
 };
 
+// VTABLE: KNIGHTRIDER 0x0060ffc8
 class CFixedPropString : public CFixedProperty {
 public:
     CFixedPropString(const DaviString& p_name);
-    void* Unk0x0043f1e0();
+
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
+protected:
+    DaviString m_unk0x0c; // 0x0c
 };
 
-class CFixedPropFK : public CFixedProperty {
+// VTABLE: KNIGHTRIDER 0x0060fff8
+class CFixedPropFK : public CFixedPropInt {
 public:
     CFixedPropFK(const DaviString& p_name);
-    void* Unk0x0043f700();
+
+    virtual void* Unk0x0043f070();
+
     void SetTarget(const DaviString& p_name);
 
 private:
-    int m_unk0x10[2]; // 0x10
+    DaviString m_unk0x10; // 0x10
+    int m_unk0x14;        // 0x14
 };
 
-class CFixedPropFKList : public CFixedProperty {
+// VTABLE: KNIGHTRIDER 0x00610008
+class CFixedPropFKList : public CFixedPropIntList {
 public:
     CFixedPropFKList(const DaviString& p_name);
-    void* Unk0x0043f7c0();
+
+    virtual void* Unk0x0043f070();
+    virtual void Load(CDaviSettingCategory* p_category);
+
     void SetTarget(const DaviString& p_name);
+    int Unk0x0043f7e0(int p_index);
+    void Unk0x0043f7f0(int p_value, int p_index);
 
 private:
-    int m_unk0x10[6]; // 0x10
+    DaviString m_unk0x18;     // 0x18
+    DaviArray<int> m_unk0x1c; // 0x1c
 };
 
 // Makes a property of one kind.
