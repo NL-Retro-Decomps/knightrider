@@ -2,6 +2,7 @@
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "camera_property_static_base.h"
 
 class CameraStaticEffect : public CDaviRC {
 public:
@@ -28,20 +29,13 @@ void CAppCameraPropertyStaticDebugInfo::Unk0x004043e0(int p_unused, int p_value)
     }
 }
 
-// As far as the destructor below shows it: it calls the destructor of this class (0x40af7c).
-class CAppCameraPropertyStaticDummy {
-public:
-    virtual ~CAppCameraPropertyStaticDummy();
-
-    char m_unk0x04[0x8];
-};
-
 // VTABLE: KNIGHTRIDER 0x0060e674
-class CAppCameraPropertyStaticMissionResultView : public CAppCameraPropertyStaticDummy {
+class CAppCameraPropertyStaticMissionResultView : public CDaviCameraPropertyStatic {
 public:
     void Unk0x0040b460(int p_unused, int p_value);
 
 private:
+    char m_unk0x04[0x8]; // members of the bases
     CDaviRCPtr<CDaviRC> m_unk0x0c; // 0x0c: a CameraStaticEffect
 
 public:

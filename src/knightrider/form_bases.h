@@ -7,11 +7,6 @@
 #include "menu_control_field.h"
 #include "race_menu_window_base.h"
 
-class CAppMenuWindowBase : public CRaceMenuWindowBase {
-public:
-    CAppMenuWindowBase(void* p_unk, void* p_type);
-};
-
 struct RaceMenuResult;
 
 class CRaceMenuWindow : public CRaceMenuWindowBase {

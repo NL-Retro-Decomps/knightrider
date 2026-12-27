@@ -208,7 +208,7 @@ CAppMCMessageWindowType::CAppMCMessageWindowType() : CDaviMenuWindowType("M_Memo
 #pragma auto_inline(off)
 // name guessed
 // VTABLE: KNIGHTRIDER 0x00618148
-class CAppMCMessageWindow : public CAppMenuWindowBase {
+class CAppMCMessageWindow : public CDaviMenuWindow {
 public:
     CAppMCMessageWindow(void* p_unk, CAppMCMessageWindowType* p_type);
 
@@ -221,7 +221,7 @@ private:
 
 // FUNCTION: KNIGHTRIDER 0x005498b0
 CAppMCMessageWindow::CAppMCMessageWindow(void* p_unk, CAppMCMessageWindowType* p_type)
-    : CAppMenuWindowBase(p_unk, p_type)
+    : CDaviMenuWindow(p_unk, p_type)
 {
     m_unk0x284.m_unk0x10 = "LblMemoryMenu";
     Unk0x004a5bf0(&m_unk0x284);
