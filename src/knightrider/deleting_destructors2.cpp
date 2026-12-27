@@ -322,10 +322,7 @@ CGOController::~CGOController()
 // SYNTHETIC: KNIGHTRIDER 0x0052ded0
 // CGOController::`scalar deleting destructor'
 
-class CEnvironmentalSoundTrigger {
-public:
-    virtual ~CEnvironmentalSoundTrigger();
-};
+#include "environmental_sound_trigger.h"
 
 // STUB: KNIGHTRIDER 0x004bb160
 CEnvironmentalSoundTrigger::~CEnvironmentalSoundTrigger()
