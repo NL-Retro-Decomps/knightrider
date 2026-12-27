@@ -18,18 +18,6 @@ CUnk0x0051e0a0::CUnk0x0051e0a0(const char* p_name, void* p_unk0x04)
 }
 #pragma auto_inline(on)
 
-// GLOBAL: KNIGHTRIDER 0x0065a8b8
-// g_unk0x0065a8b8
-int g_unk0x0065a8b8;
-
-// GLOBAL: KNIGHTRIDER 0x0065a8e8
-// g_unk0x0065a8e8
-int g_unk0x0065a8e8;
-
-// GLOBAL: KNIGHTRIDER 0x0065a960
-// g_unk0x0065a960
-int g_unk0x0065a960;
-
 // GLOBAL: KNIGHTRIDER 0x0065a9d8
 // g_unk0x0065a9d8
 int g_unk0x0065a9d8;
@@ -42,16 +30,30 @@ int g_unk0x0065a9f0;
 // g_unk0x0065aa68
 int g_unk0x0065aa68;
 
-// GLOBAL: KNIGHTRIDER 0x0065aaa0
-// g_unk0x0065aaa0
-int g_unk0x0065aaa0;
+// GLOBAL: KNIGHTRIDER 0x0065c928
+// g_unk0x0065c928
+int g_unk0x0065c928;
+
+// GLOBAL: KNIGHTRIDER 0x0065cdb0
+// g_unk0x0065cdb0
+int g_unk0x0065cdb0;
+
+// GLOBAL: KNIGHTRIDER 0x0065cdf0
+// g_unk0x0065cdf0
+int g_unk0x0065cdf0;
+
+// GLOBAL: KNIGHTRIDER 0x0065cea8
+// g_unk0x0065cea8
+int g_unk0x0065cea8;
 
 extern CUnk0x0051e0a0 g_unk0x0065a898;
 extern CUnk0x0051e0a0 g_unk0x0065a8a0;
 extern CUnk0x0051e0a0 g_unk0x0065a8a8;
 extern CUnk0x0051e0a0 g_unk0x0065a8b0;
+extern CUnk0x0051e0a0 g_unk0x0065a8b8;
 extern CUnk0x0051e0a0 g_unk0x0065a8c8;
 extern CUnk0x0051e0a0 g_unk0x0065a8d8;
+extern CUnk0x0051e0a0 g_unk0x0065a8e8;
 extern CUnk0x0051e0a0 g_unk0x0065a8f8;
 extern CUnk0x0051e0a0 g_unk0x0065a908;
 extern CUnk0x0051e0a0 g_unk0x0065a918;
@@ -61,6 +63,7 @@ extern CUnk0x0051e0a0 g_unk0x0065a938;
 extern CUnk0x0051e0a0 g_unk0x0065a948;
 extern CUnk0x0051e0a0 g_unk0x0065a950;
 extern CUnk0x0051e0a0 g_unk0x0065a958;
+extern CUnk0x0051e0a0 g_unk0x0065a960;
 extern CUnk0x0051e0a0 g_unk0x0065a968;
 extern CUnk0x0051e0a0 g_unk0x0065a970;
 extern CUnk0x0051e0a0 g_unk0x0065a980;
@@ -89,6 +92,23 @@ extern CUnk0x0051e0a0 g_unk0x0065aa78;
 extern CUnk0x0051e0a0 g_unk0x0065aa80;
 extern CUnk0x0051e0a0 g_unk0x0065aa88;
 extern CUnk0x0051e0a0 g_unk0x0065aa90;
+extern CUnk0x0051e0a0 g_unk0x0065aaa0;
+extern CUnk0x0051e0a0 g_unk0x0065aab0;
+extern CUnk0x0051e0a0 g_unk0x0065aab8;
+extern CUnk0x0051e0a0 g_unk0x0065ab18;
+extern CUnk0x0051e0a0 g_unk0x0065ad38;
+extern CUnk0x0051e0a0 g_unk0x0065b5d8;
+extern CUnk0x0051e0a0 g_unk0x0065bc00;
+extern CUnk0x0051e0a0 g_unk0x00660b18;
+extern CUnk0x0051e0a0 g_unk0x00668b28;
+
+// GLOBAL: KNIGHTRIDER 0x0065a960
+// g_unk0x0065a960
+CUnk0x0051e0a0 g_unk0x0065a960("CDaviMenuControlType", &g_unk0x0065a9d8);
+
+// GLOBAL: KNIGHTRIDER 0x0065a8b8
+// g_unk0x0065a8b8
+CUnk0x0051e0a0 g_unk0x0065a8b8("CDaviMenuControl", &g_unk0x0065a9f0);
 
 // GLOBAL: KNIGHTRIDER 0x0065a930
 // g_unk0x0065a930
@@ -157,6 +177,14 @@ CUnk0x0051e0a0 g_unk0x0065aa90("CDaviMenuControlFormType", &g_unk0x0065a960);
 // GLOBAL: KNIGHTRIDER 0x0065a8a0
 // g_unk0x0065a8a0
 CUnk0x0051e0a0 g_unk0x0065a8a0("CDaviMenuControlForm", &g_unk0x0065a8b8);
+
+// GLOBAL: KNIGHTRIDER 0x0065a8e8
+// g_unk0x0065a8e8
+CUnk0x0051e0a0 g_unk0x0065a8e8("CDaviMenuControlInteractiveType", &g_unk0x0065a960);
+
+// GLOBAL: KNIGHTRIDER 0x0065aaa0
+// g_unk0x0065aaa0
+CUnk0x0051e0a0 g_unk0x0065aaa0("CDaviMenuControlInteractive", &g_unk0x0065a8b8);
 
 // GLOBAL: KNIGHTRIDER 0x0065aa88
 // g_unk0x0065aa88
@@ -261,3 +289,35 @@ CUnk0x0051e0a0 g_unk0x0065a908("CDaviMenuWindowType", &g_unk0x0065a960);
 // GLOBAL: KNIGHTRIDER 0x0065aa18
 // g_unk0x0065aa18
 CUnk0x0051e0a0 g_unk0x0065aa18("CDaviMenuWindow", &g_unk0x0065aa68);
+
+// GLOBAL: KNIGHTRIDER 0x0065ab18
+// g_unk0x0065ab18
+CUnk0x0051e0a0 g_unk0x0065ab18("NiDaviShadowSkinStreamable", &g_unk0x0065cea8);
+
+// GLOBAL: KNIGHTRIDER 0x0065aab0
+// g_unk0x0065aab0
+CUnk0x0051e0a0 g_unk0x0065aab0("NiDaviChunkListStreamable", &g_unk0x0065cea8);
+
+// GLOBAL: KNIGHTRIDER 0x0065aab8
+// g_unk0x0065aab8
+CUnk0x0051e0a0 g_unk0x0065aab8("NiDaviWaypointsStreamable", &g_unk0x0065cea8);
+
+// GLOBAL: KNIGHTRIDER 0x0065ad38
+// g_unk0x0065ad38
+CUnk0x0051e0a0 g_unk0x0065ad38("CDaviGameObjectNiNodeExtraData", &g_unk0x0065c928);
+
+// GLOBAL: KNIGHTRIDER 0x0065b5d8
+// g_unk0x0065b5d8
+CUnk0x0051e0a0 g_unk0x0065b5d8("NiDaviPhysicsStreamable", &g_unk0x0065cea8);
+
+// GLOBAL: KNIGHTRIDER 0x0065bc00
+// g_unk0x0065bc00
+CUnk0x0051e0a0 g_unk0x0065bc00("NiParticleSystemNode", &g_unk0x0065cdb0);
+
+// GLOBAL: KNIGHTRIDER 0x00660b18
+// g_unk0x00660b18
+CUnk0x0051e0a0 g_unk0x00660b18("CDaviNiCorona", &g_unk0x0065cea8);
+
+// GLOBAL: KNIGHTRIDER 0x00668b28
+// g_unk0x00668b28
+CUnk0x0051e0a0 g_unk0x00668b28("MasterPropertyAccumulator", &g_unk0x0065cdf0);
