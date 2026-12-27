@@ -330,7 +330,7 @@ void* CDaviMenuControlCheckBox::Unk0x00495f10()
 }
 
 // FUNCTION: KNIGHTRIDER 0x00499630
-void* CDaviMenuControlField::Unk0x00499630()
+void* CDaviMenuControlField::Unk0x00490a70()
 {
     return &g_unk0x0065a928;
 }

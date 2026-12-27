@@ -17,7 +17,7 @@ public:
     int m_unk0x0c;        // 0x0c
     DaviString m_unk0x10; // 0x10
 
-    void* Unk0x00490a70();
+    virtual void* Unk0x00490a70();
 };
 
 // VTABLE: KNIGHTRIDER 0x00611acc
@@ -25,7 +25,7 @@ class CDaviMenuControlField : public CDaviMenuObject {
 public:
     CDaviMenuControlField();
     virtual ~CDaviMenuControlField();
-    void* Unk0x00499630();
+    virtual void* Unk0x00490a70(); // at 0x00499630
 };
 
 #endif
