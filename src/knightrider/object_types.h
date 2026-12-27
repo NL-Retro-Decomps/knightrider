@@ -73,11 +73,28 @@ public:
     CDaviGameObjectSPOSimWait* Unk0x0052a9d0(void* p_unk);
 };
 
-// Declared only as far as needed here: its constructor is not matched yet.
+// The member at 0x18 has a constructor of its own, at 0x004dd960. Its class is not known.
+class CUnk0x004dd960 {
+public:
+    CUnk0x004dd960();
+
+    int m_unk0x00[6];
+};
+
+// VTABLE: KNIGHTRIDER 0x00612e68
 class CDaviGameObjectType {
 public:
     CDaviGameObjectType(const DaviString& p_name);
     virtual ~CDaviGameObjectType();
+
+    int m_unk0x04;            // 0x04
+    DaviString m_name;        // 0x08
+    int m_unk0x0c;            // 0x0c
+    int m_unk0x10;            // 0x10
+    bool m_unk0x14;           // 0x14
+    bool m_unk0x15;           // 0x15
+    CUnk0x004dd960 m_unk0x18; // 0x18
+    int m_unk0x30;            // 0x30
 };
 
 // VTABLE: KNIGHTRIDER 0x006140f8

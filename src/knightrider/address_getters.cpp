@@ -294,11 +294,6 @@ void* CDaviMenuControl::Unk0x00491bf0()
     return &g_unk0x0065a8b8;
 }
 
-class CDaviMenuControlInteractiveType {
-public:
-    void* Unk0x00492540();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00492540
 void* CDaviMenuControlInteractiveType::Unk0x00492540()
 {
@@ -426,11 +421,6 @@ void* CDaviMenuEvent::Unk0x0049dc60()
     return &g_unk0x0065aa40;
 }
 
-class CDaviMenuFocusFollowerType {
-public:
-    void* Unk0x0049ddf0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0049ddf0
 void* CDaviMenuFocusFollowerType::Unk0x0049ddf0()
 {
@@ -476,11 +466,6 @@ void* CDaviMenuMouse::Unk0x004a0410()
     return &g_unk0x0065a9b8;
 }
 
-class CDaviMenuRotatorType {
-public:
-    void* Unk0x004a20f0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x004a20f0
 void* CDaviMenuRotatorType::Unk0x004a20f0()
 {
@@ -497,11 +482,6 @@ void* CDaviMenuRotator::Unk0x004a22c0()
 {
     return &g_unk0x0065a8b0;
 }
-
-class CDaviMenuTextType {
-public:
-    void* Unk0x004a32e0();
-};
 
 // FUNCTION: KNIGHTRIDER 0x004a32e0
 void* CDaviMenuTextType::Unk0x004a32e0()
