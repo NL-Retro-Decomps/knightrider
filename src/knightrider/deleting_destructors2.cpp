@@ -345,19 +345,6 @@ CDaviGameObjectCollisionFilter::~CDaviGameObjectCollisionFilter()
 // SYNTHETIC: KNIGHTRIDER 0x0052e630
 // CDaviGameObjectCollisionFilter::`scalar deleting destructor'
 
-class CDaviGameObjectTrigger {
-public:
-    virtual ~CDaviGameObjectTrigger();
-};
-
-// STUB: KNIGHTRIDER 0x0052b8f0
-CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0052ea20
-// CDaviGameObjectTrigger::`scalar deleting destructor'
-
 class CGameScore {
 public:
     virtual ~CGameScore();

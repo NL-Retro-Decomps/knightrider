@@ -218,7 +218,7 @@ public:
 class CDaviGameObjectTrigger {
 public:
     CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type);
-    virtual ~CDaviGameObjectTrigger() { }
+    virtual ~CDaviGameObjectTrigger();
 
 private:
     char m_unk0x04[0xe4];
@@ -324,4 +324,14 @@ CGOSpawnerType::~CGOSpawnerType()
 // SYNTHETIC: KNIGHTRIDER 0x00425d20
 // CGOSpawnerType::`scalar deleting destructor'
 
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052b8f0
+CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0052ea20
+// CDaviGameObjectTrigger::`scalar deleting destructor'
 #pragma auto_inline(on)

@@ -3,6 +3,8 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "shared_bases.h"
+
 #pragma auto_inline(off)
 
 class IVP_SurfaceManager {
@@ -83,21 +85,10 @@ CPhysicalCollisionFilter::~CPhysicalCollisionFilter()
 // SYNTHETIC: KNIGHTRIDER 0x004cc100
 // CPhysicalCollisionFilter::`scalar deleting destructor'
 
-class CRaceGameObjectEntityType {
-public:
-    virtual ~CRaceGameObjectEntityType();
-};
-
 // STUB: KNIGHTRIDER 0x004bde50
 CRaceGameObjectEntityType::~CRaceGameObjectEntityType()
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x00615028
-class CVehicleBaseType : public CRaceGameObjectEntityType {
-public:
-    virtual ~CVehicleBaseType();
-};
 
 // FUNCTION: KNIGHTRIDER 0x0050ad90
 CVehicleBaseType::~CVehicleBaseType()
@@ -407,11 +398,6 @@ CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 
 // SYNTHETIC: KNIGHTRIDER 0x005266d0
 // CAITrafficGeneratorBase::`scalar deleting destructor'
-
-class CRaceMenuRequesterType {
-public:
-    virtual ~CRaceMenuRequesterType();
-};
 
 // STUB: KNIGHTRIDER 0x0051c890
 CRaceMenuRequesterType::~CRaceMenuRequesterType()
