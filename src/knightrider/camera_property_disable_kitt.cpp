@@ -1,15 +1,10 @@
 // The class names are the game's (from its RTTI). The other names are ours.
 
+#include "camera_property_static_base.h"
+
 struct CameraTargetState {
     char m_unk0x000[0x3b0];
     char m_unk0x3b0;
-};
-
-// The run-time type information makes CDaviCameraPropertyStatic the base of the class below. That the
-// function at 0x004076e0 belongs to it is our inference: it is called with the same this pointer.
-class CDaviCameraPropertyStatic {
-public:
-    CameraTargetState* Unk0x004076e0(void* p_unk);
 };
 
 class CAppCameraPropertyStaticDisableKitt : public CDaviCameraPropertyStatic {

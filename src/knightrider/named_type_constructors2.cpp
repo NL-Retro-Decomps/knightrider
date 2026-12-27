@@ -1,5 +1,6 @@
 // More constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "camera_property_static_base.h"
 #include "object_types.h"
 
 // Declared only as far as needed here: its constructor is not matched yet.
@@ -14,13 +15,6 @@ class CDaviCameraProperty {
 public:
     CDaviCameraProperty(const DaviString& p_name);
     virtual ~CDaviCameraProperty();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviCameraPropertyStatic {
-public:
-    CDaviCameraPropertyStatic(const DaviString& p_name);
-    virtual ~CDaviCameraPropertyStatic();
 };
 
 // Declared only as far as needed here: its constructor is not matched yet.
