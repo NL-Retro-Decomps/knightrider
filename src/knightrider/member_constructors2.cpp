@@ -5,6 +5,8 @@
 #pragma auto_inline(off)
 
 // VTABLE: KNIGHTRIDER 0x00610e94
+#include "davi_rc.h"
+
 class CDaviNiFontMgr {
 public:
     CDaviNiFontMgr();
@@ -120,17 +122,15 @@ CDaviWaypointSystem::CDaviWaypointSystem() : m_unk0x04(0x0), m_unk0x08(0x0), m_u
 }
 
 // VTABLE: KNIGHTRIDER 0x0061331c
-class CDaviMemoryCard {
+class CDaviMemoryCard : public CDaviRC {
 public:
     CDaviMemoryCard();
-    virtual ~CDaviMemoryCard();
 
-    int m_unk0x04;
     int m_unk0x08;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004bfa30
-CDaviMemoryCard::CDaviMemoryCard() : m_unk0x04(0x0), m_unk0x08(0x0)
+CDaviMemoryCard::CDaviMemoryCard() : m_unk0x08(0x0)
 {
 }
 
@@ -156,12 +156,10 @@ CTimeOfDaySettings::CTimeOfDaySettings() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk
 }
 
 // VTABLE: KNIGHTRIDER 0x006145fc
-class CEffectParticleSkinSettings {
+class CEffectParticleSkinSettings : public CDaviRC {
 public:
     CEffectParticleSkinSettings();
-    virtual ~CEffectParticleSkinSettings();
 
-    int m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
     int m_unk0x10;
@@ -173,7 +171,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f2a60
-CEffectParticleSkinSettings::CEffectParticleSkinSettings() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0xbf800000), m_unk0x1c(0x3f800000), m_unk0x20(0x0), m_unk0x24(0x0)
+CEffectParticleSkinSettings::CEffectParticleSkinSettings() : m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0xbf800000), m_unk0x1c(0x3f800000), m_unk0x20(0x0), m_unk0x24(0x0)
 {
 }
 
@@ -249,12 +247,10 @@ CGameDataVisitor::CGameDataVisitor() : m_unk0x04(0x0)
 }
 
 // VTABLE: KNIGHTRIDER 0x00616724
-class CMissionResults {
+class CMissionResults : public CDaviRC {
 public:
     CMissionResults();
-    virtual ~CMissionResults();
 
-    int m_unk0x04;
     int m_unk0x08;
     char m_unk0x0c[0x4];
     char m_unk0x10;
@@ -263,6 +259,6 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00532120
-CMissionResults::CMissionResults() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x10(0x0), m_unk0x11(0x0), m_unk0x12(0x0)
+CMissionResults::CMissionResults() : m_unk0x08(0x0), m_unk0x10(0x0), m_unk0x11(0x0), m_unk0x12(0x0)
 {
 }
