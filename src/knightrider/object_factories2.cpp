@@ -289,7 +289,6 @@ public:
     CDaviMenuControlCarouselText(void* p_unk, CDaviMenuControlCarouselTextType* p_type);
 
 private:
-    char m_unk0x004[0x3c8];
     CDaviMenuTextGenerator m_unk0x3cc;
     char m_unk0x3d0[0x94];
     CUnkMenuPairTwo m_unk0x464;
