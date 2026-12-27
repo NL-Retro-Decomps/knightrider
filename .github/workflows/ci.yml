@@ -1,11 +1,12 @@
 name: CI
 
-# Lints, and needs no game files. build.yml builds and compares on our own server.
+# Lints main, and needs no game files. Not for pull requests: a run from a fork waits for a
+# maintainer's approval, and when the pull request merges first GitHub mails its author a failure.
+# build.yml runs the same lint for every pull request that changes the sources.
 
 on:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
   contents: read
