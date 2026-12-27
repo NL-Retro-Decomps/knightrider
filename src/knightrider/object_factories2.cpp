@@ -92,6 +92,10 @@ private:
 
 public:
     virtual ~CBattleVehicle();
+
+public:
+    void* Unk0x004225f0(void* p_unk);
+    void* Unk0x0043a130(void* p_unk);
 };
 
 // VTABLE: KNIGHTRIDER 0x0060fba8
@@ -845,3 +849,9 @@ CPlayedBackVehicleType::CPlayedBackVehicleType(void* p_unk) : CGeneralVehicleTyp
 {
 }
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043a130
+void* CBattleVehicle::Unk0x0043a130(void* p_unk)
+{
+    return Unk0x004225f0(p_unk);
+}

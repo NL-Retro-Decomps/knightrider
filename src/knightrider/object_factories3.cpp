@@ -212,6 +212,10 @@ private:
 
 public:
     virtual ~CDaviGameObjectGraphicalVehicle();
+
+public:
+    void* Unk0x004b74a0(void* p_unk);
+    void* Unk0x004ffba0(void* p_unk);
 };
 
 class CDaviGameObjectGraphicalVehicleType {
@@ -345,6 +349,10 @@ private:
 
 public:
     virtual ~CDaviGameObjectSPOSimWait();
+
+public:
+    void* Unk0x004be470(void* p_unk);
+    void* Unk0x0052aaa0(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052a9d0
@@ -459,3 +467,15 @@ CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(void* p_unk) : CUnk
 {
 }
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004ffba0
+void* CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
+{
+    return Unk0x004b74a0(p_unk);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052aaa0
+void* CDaviGameObjectSPOSimWait::Unk0x0052aaa0(void* p_unk)
+{
+    return Unk0x004be470(p_unk);
+}
