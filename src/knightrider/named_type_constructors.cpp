@@ -240,17 +240,6 @@ CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObj
 #pragma auto_inline(on)
 
 class CDaviGameObjectTrigger;
-class CDaviGameObjectTriggerType;
-
-// name guessed
-// VTABLE: KNIGHTRIDER 0x00616128
-class CDaviGameObjectTriggerType : public CDaviGameObjectPhantomType {
-public:
-    CDaviGameObjectTriggerType(const DaviString& p_name);
-public:
-    CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
-};
-
 // The constructor of CDaviGameObjectTrigger (0x0052b830) is not matched yet, so it stays a stub
 // and the new in the factory below pairs with it. auto_inline is off for the stub so the new
 // keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
