@@ -1,0 +1,13 @@
+// Addresses in the C runtime that reccmp needs to pair the functions that build global objects: the two
+// ends of the table of C++ initializers, and atexit. The names are those of Microsoft's runtime.
+// That these are the ends of the table is STRONGLY SUPPORTED: between them are 839 function pointers,
+// with a zero on both sides.
+
+// GLOBAL: KNIGHTRIDER 0x00631000
+// ___xc_a
+
+// GLOBAL: KNIGHTRIDER 0x00631d20
+// ___xc_z
+
+// LIBRARY: KNIGHTRIDER 0x005574fd
+// _atexit
