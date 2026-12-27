@@ -56,6 +56,9 @@ CRaceMenuStateBase::~CRaceMenuStateBase()
 class CDaviMenuWindow {
 public:
     virtual ~CDaviMenuWindow();
+
+public:
+    void* Unk0x00419550();
 };
 
 // STUB: KNIGHTRIDER 0x004a5760
@@ -562,6 +565,9 @@ CDaviMenuLevel::~CDaviMenuLevel()
 class CDaviMenuTextGenerator {
 public:
     virtual ~CDaviMenuTextGenerator();
+
+public:
+    void* Unk0x004a36c0();
 };
 
 // STUB: KNIGHTRIDER 0x004a36f0
@@ -629,6 +635,9 @@ CDaviGameLevel::~CDaviGameLevel()
 class CDaviGameObjectNiNodeExtraData {
 public:
     virtual ~CDaviGameObjectNiNodeExtraData();
+
+public:
+    void* Unk0x004b79b0();
 };
 
 // LIBRARY: KNIGHTRIDER 0x00579780
@@ -765,6 +774,9 @@ CPhysicalRayController::~CPhysicalRayController()
 class NiDaviPhysicsStreamable {
 public:
     virtual ~NiDaviPhysicsStreamable();
+
+public:
+    void* Unk0x004d1e20();
 };
 
 // STUB: KNIGHTRIDER 0x004d1e50
@@ -882,6 +894,9 @@ CNiDirectedTriangles::~CNiDirectedTriangles()
 class NiParticleSystemNode {
 public:
     virtual ~NiParticleSystemNode();
+
+public:
+    void* Unk0x004e32c0();
 };
 
 // LIBRARY: KNIGHTRIDER 0x005809c0
@@ -984,3 +999,44 @@ CAudibleVehicleEngine::~CAudibleVehicleEngine()
 
 // SYNTHETIC: KNIGHTRIDER 0x004fd290
 // CAudibleVehicleEngine::`scalar deleting destructor'
+
+class CUnk0x0051e0a0;
+extern CUnk0x0051e0a0 g_unk0x0065ad38;
+
+// FUNCTION: KNIGHTRIDER 0x004b79b0
+void* CDaviGameObjectNiNodeExtraData::Unk0x004b79b0()
+{
+    return &g_unk0x0065ad38;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065a970;
+
+// FUNCTION: KNIGHTRIDER 0x004a36c0
+void* CDaviMenuTextGenerator::Unk0x004a36c0()
+{
+    return &g_unk0x0065a970;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065aa18;
+
+// FUNCTION: KNIGHTRIDER 0x00419550
+void* CDaviMenuWindow::Unk0x00419550()
+{
+    return &g_unk0x0065aa18;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065b5d8;
+
+// FUNCTION: KNIGHTRIDER 0x004d1e20
+void* NiDaviPhysicsStreamable::Unk0x004d1e20()
+{
+    return &g_unk0x0065b5d8;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065bc00;
+
+// FUNCTION: KNIGHTRIDER 0x004e32c0
+void* NiParticleSystemNode::Unk0x004e32c0()
+{
+    return &g_unk0x0065bc00;
+}
