@@ -174,3 +174,27 @@ DaviString g_unk0x006592fc("MaxSkiSpeedRatio");
 // GLOBAL: KNIGHTRIDER 0x006593e4
 // g_unk0x006593e4
 DaviString g_unk0x006593e4("MaxStrafeSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659360
+// g_unk0x00659360
+DaviString g_unk0x00659360("MaxOffGroundTime");
+
+// GLOBAL: KNIGHTRIDER 0x006593fc
+// g_unk0x006593fc
+DaviString g_unk0x006593fc("STEERING");
+
+// GLOBAL: KNIGHTRIDER 0x00659160
+// g_unk0x00659160
+DaviString g_unk0x00659160("MaxSteerSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x0065934c
+// g_unk0x0065934c
+DaviString g_unk0x0065934c("SteerDeadZone");
+
+// GLOBAL: KNIGHTRIDER 0x006592f4
+// g_unk0x006592f4
+DaviString g_unk0x006592f4("PosDiffEpsilon");
+
+// GLOBAL: KNIGHTRIDER 0x006593d4
+// g_unk0x006593d4
+DaviString g_unk0x006593d4("SteerBackFactor");
