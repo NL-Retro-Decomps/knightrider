@@ -858,3 +858,232 @@ CUnkObject0x00552c90* CUnk0x00552bb0::Unk0x00552bb0(int p_unk)
 {
     return new CUnkObject0x00552c90(p_unk, this);
 }
+
+// The menus of the options select an entry in a carousel. The class name CDaviMenuControlCarouselSimple is the
+// game's: the type record at 0x0065aa20 holds it. The other names are ours.
+
+struct CUnkCarouselView {
+    char m_unk0x00[0x8c];
+    char m_unk0x8c;
+};
+
+struct CUnkCarouselOwner {
+    char m_unk0x00[0x34];
+    CUnkCarouselView* m_unk0x34;
+};
+
+// The part of the carousel at 0x408 that keeps which entry is selected.
+class CUnkCarouselList {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual bool V05(int p_index); // vtable+0x14
+    virtual void V06(int p_index); // vtable+0x18
+    virtual void V07(int p_index); // vtable+0x1c
+
+    void Select(int p_index)
+    {
+        if (p_index != m_current) {
+            if (m_unk0x10 && !m_unk0x08->m_unk0x34->m_unk0x8c) {
+                V07(p_index);
+                V06(p_index);
+                m_current = p_index;
+            }
+            else {
+                if (V05(p_index)) {
+                    m_previous = m_last;
+                    m_last = p_index;
+                }
+                V06(p_index);
+                m_current = p_index;
+            }
+        }
+    }
+
+    char m_unk0x04[0x4];
+    CUnkCarouselOwner* m_unk0x08; // 0x08
+    char m_unk0x0c[0x4];
+    char m_unk0x10; // 0x10
+    char m_unk0x11[0x1b];
+    int m_previous; // 0x2c
+    int m_last;     // 0x30
+    int m_current;  // 0x34
+    char m_unk0x38[0x6c];
+    int m_count; // 0xa4
+};
+
+class CUnkCarousel : public CUnkControl {
+public:
+    char m_unk0x004[0x404];
+    CUnkCarouselList m_list; // 0x408
+};
+
+class CUnk0x0054ba70 {
+public:
+    void Select(int p_value);
+    int Unk0x0054b1e0(int p_value);
+
+    char m_unk0x000[0x2fc];
+    CUnkControl* m_unk0x2fc;
+};
+
+class CUnk0x0054bb30 {
+public:
+    void Select(int p_value);
+    int Unk0x0054b240(int p_value);
+
+    char m_unk0x000[0x310];
+    CUnkControl* m_unk0x310;
+};
+
+class CUnk0x0054d670 {
+public:
+    void Select(int p_value);
+    int Unk0x0054ce60(int p_value);
+
+    char m_unk0x000[0x324];
+    CUnkControl* m_unk0x324;
+};
+
+class CUnk0x0054d730 {
+public:
+    void Select(int p_value);
+    int Unk0x0054ce30(int p_value);
+
+    char m_unk0x000[0x338];
+    CUnkControl* m_unk0x338;
+};
+
+class CUnk0x0054d8b0 {
+public:
+    void Select(int p_value);
+    int Unk0x0054ce10(int p_value);
+
+    char m_unk0x000[0x360];
+    CUnkControl* m_unk0x360;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054b1e0
+int CUnk0x0054ba70::Unk0x0054b1e0(int p_value)
+{
+    switch (p_value) {
+    case 2:
+        return 2;
+    case 1:
+        return 1;
+    case 0:
+        return 0;
+    default:
+        return 0;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054b240
+int CUnk0x0054bb30::Unk0x0054b240(int p_value)
+{
+    switch (p_value) {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    case 0:
+        return 2;
+    default:
+        return 0;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054ce10
+int CUnk0x0054d8b0::Unk0x0054ce10(int p_value)
+{
+    int result = 0;
+    if (p_value == 1) {
+        result = 1;
+    }
+    return result;
+}
+
+extern int g_unk0x00618478[5];
+extern int g_unk0x0061848c[4];
+
+// FUNCTION: KNIGHTRIDER 0x0054ce30
+int CUnk0x0054d730::Unk0x0054ce30(int p_value)
+{
+    for (int i = 0; i < 5; i++) {
+        if (g_unk0x00618478[i] == p_value) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054ce60
+int CUnk0x0054d670::Unk0x0054ce60(int p_value)
+{
+    for (int i = 0; i < 4; i++) {
+        if (g_unk0x0061848c[i] == p_value) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065aa20;
+
+// FUNCTION: KNIGHTRIDER 0x0054ba70
+void CUnk0x0054ba70::Select(int p_value)
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x2fc));
+    int index = Unk0x0054b1e0(p_value);
+    if (index >= 0 && index < carousel->m_list.m_count) {
+        carousel->m_list.Select(index);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054bb30
+void CUnk0x0054bb30::Select(int p_value)
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x310));
+    int index = Unk0x0054b240(p_value);
+    if (index >= 0 && index < carousel->m_list.m_count) {
+        carousel->m_list.Select(index);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054d670
+void CUnk0x0054d670::Select(int p_value)
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x324));
+    int index = Unk0x0054ce60(p_value);
+    if (index >= 0 && index < carousel->m_list.m_count) {
+        carousel->m_list.Select(index);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054d730
+void CUnk0x0054d730::Select(int p_value)
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x338));
+    int index = Unk0x0054ce30(p_value);
+    if (index >= 0 && index < carousel->m_list.m_count) {
+        carousel->m_list.Select(index);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054d8b0
+void CUnk0x0054d8b0::Select(int p_value)
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x360));
+    int index = Unk0x0054ce10(p_value);
+    if (index >= 0 && index < carousel->m_list.m_count) {
+        carousel->m_list.Select(index);
+    }
+}
