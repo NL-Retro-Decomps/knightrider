@@ -8,6 +8,8 @@
 // -1.0, kept in memory. The constant is defined in form_constants.cpp so that the compiler reads it from there.
 extern const float g_unk0x00613b5c;
 
+#include "form_range.h"
+
 // Between CRaceMenuWindowBase and the form, with the classes in between left out. The class name is the
 // game's (from its RTTI). It has no destructor of its own: the form's destroys its strings.
 class CAppDbMenuWindowBase : public CRaceMenuWindowBase {
@@ -522,19 +524,6 @@ CFormDebriefMission::CFormDebriefMission(int p_unk0, int p_unk1, int p_unk2, int
 // SYNTHETIC: KNIGHTRIDER 0x00540f50
 // CFormDebriefMission::`scalar deleting destructor'
 
-// Four values that the constructor writes together. That one comes in as a value and one straight from the
-// constant follows from the two ways they are copied (0x545383; LIKELY, this form is the one that matches).
-struct CUnkMissionRange {
-    CUnkMissionRange(float p_first) : m_unk0x45c(p_first), m_unk0x460(g_unk0x00613b5c), m_unk0x464(1.0f), m_unk0x468(true)
-    {
-    }
-
-    float m_unk0x45c;
-    float m_unk0x460;
-    float m_unk0x464;
-    bool m_unk0x468;
-};
-
 // VTABLE: KNIGHTRIDER 0x00617c38
 class CFormMissionInfo : public CAppDbMenuWindowBase {
 public:
@@ -561,7 +550,7 @@ private:
     CDaviMenuControlField m_unk0x420;
     CDaviMenuControlField m_unk0x434;
     CDaviMenuControlField m_unk0x448;
-    CUnkMissionRange m_unk0x45c; // 0x45c
+    CUnkFormRange m_unk0x45c; // 0x45c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00545280
