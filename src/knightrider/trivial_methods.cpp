@@ -1,4 +1,5 @@
-// Small functions that return a constant, a global or a member, or store one. Every name here is ours, and the
+// Small functions that return a constant, a global or a member, or store one. A class that is not called CUnk has its name from the game's RTTI: the function is in its virtual table.
+// The other names are ours, and the
 // types are only as exact as the instructions show (a 4 byte value is written as int).
 
 class CUnk0x00406bf0 {
@@ -289,7 +290,7 @@ public:
     bool Unk0x004b9730(int p_unk0, int p_unk1);
 };
 
-class CUnk0x004b9c90 {
+class CDaviSoundProperty {
 public:
     char Unk0x004b9c90();
 
@@ -317,7 +318,7 @@ public:
     bool Unk0x004bfa90(int p_unk0, int p_unk1, int p_unk2);
 };
 
-class CUnk0x004c5890 {
+class CDaviGameObjectAnimationPropertyFloatData {
 public:
     int Unk0x004c5890();
 
@@ -452,7 +453,7 @@ public:
     int m_unk0x7c;
 };
 
-class CUnk0x004e2930 {
+class CDaviVideoPlayerPC {
 public:
     char Unk0x004e2930();
 
@@ -492,7 +493,7 @@ public:
     int m_unk0xbc;
 };
 
-class CUnk0x004f1eb0 {
+class CEffectParticleLaunchPadParticle {
 public:
     int Unk0x004f1eb0();
 
@@ -500,7 +501,7 @@ public:
     int m_unk0x88;
 };
 
-class CUnk0x004fb7d0 {
+class CABSBrakingStrategy {
 public:
     char Unk0x004fb7d0();
 
@@ -545,7 +546,7 @@ public:
     char m_unk0x390;
 };
 
-class CUnk0x0050a090 {
+class CTCSDriveSystemStrategy {
 public:
     char Unk0x0050a090();
 
@@ -1384,7 +1385,7 @@ int Unk0x004b9ac0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004b9c90
-char CUnk0x004b9c90::Unk0x004b9c90()
+char CDaviSoundProperty::Unk0x004b9c90()
 {
     return m_unk0x0a;
 }
@@ -1413,7 +1414,7 @@ bool CUnk0x004bfa90::Unk0x004bfa90(int p_unk0, int p_unk1, int p_unk2)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c5890
-int CUnk0x004c5890::Unk0x004c5890()
+int CDaviGameObjectAnimationPropertyFloatData::Unk0x004c5890()
 {
     return m_unk0x24;
 }
@@ -1536,7 +1537,7 @@ bool Unk0x004d6df0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e2930
-char CUnk0x004e2930::Unk0x004e2930()
+char CDaviVideoPlayerPC::Unk0x004e2930()
 {
     return m_unk0x08;
 }
@@ -1566,13 +1567,13 @@ int CUnk0x004f1d20::Unk0x004f1d20()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f1eb0
-int CUnk0x004f1eb0::Unk0x004f1eb0()
+int CEffectParticleLaunchPadParticle::Unk0x004f1eb0()
 {
     return m_unk0x88;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004fb7d0
-char CUnk0x004fb7d0::Unk0x004fb7d0()
+char CABSBrakingStrategy::Unk0x004fb7d0()
 {
     return m_unk0x0d;
 }
@@ -1608,7 +1609,7 @@ char CUnk0x00509980::Unk0x00509980()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0050a090
-char CUnk0x0050a090::Unk0x0050a090()
+char CTCSDriveSystemStrategy::Unk0x0050a090()
 {
     return m_unk0x10;
 }
