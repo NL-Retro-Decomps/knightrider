@@ -69,6 +69,45 @@ CGOTargetType::CGOTargetType() : CDaviGameObjectType("Target")
 {
 }
 
+class CDaviGameObjectSPOStartEndType;
+
+// The base class of CDaviGameObjectSPOStartEnd. Declared only as far as needed here: its
+// constructor (0x004be3b0) is not matched yet; the destructor only makes the class polymorphic.
+class CDaviGameObjectWithPhysics {
+public:
+    CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type);
+    virtual ~CDaviGameObjectWithPhysics() { }
+
+private:
+    char m_unk0x04[0xd8];
+};
+
+// The member at 0x00dc of CDaviGameObjectSPOStartEnd: its constructor is 0x00441270, in the
+// ipion region; it is not matched yet.
+class CUnkIpionMember {
+public:
+    CUnkIpionMember();
+
+private:
+    char m_unk0x00[0x24];
+};
+
+// The CDaviGameObjectSPOStartEnd constructor (0x0052b0b0, below) calls these two constructors
+// (0x004be3b0 and 0x00441270); neither callee is matched yet, so both stay stubs and the two
+// calls pair with them. auto_inline is off for the stubs so they stay calls. The stubs sit here,
+// in address order, before the 0x52xxxx functions of this file.
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00441270
+CUnkIpionMember::CUnkIpionMember()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004be3b0
+CDaviGameObjectWithPhysics::CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
+{
+}
+#pragma auto_inline(on)
+
 // FUNCTION: KNIGHTRIDER 0x0052daf0
 CGOControllerType::CGOControllerType() : CDaviGameObjectType("GOController")
 {
@@ -100,16 +139,60 @@ CDaviGameObjectSPOSimWaitType::CDaviGameObjectSPOSimWaitType() : CDaviGameObject
 {
 }
 
+class CDaviGameObjectSPOStartEnd;
+
 // VTABLE: KNIGHTRIDER 0x006160b0
 class CDaviGameObjectSPOStartEndType : public CDaviGameObjectWithPhysicsType {
 public:
     CDaviGameObjectSPOStartEndType();
+    CDaviGameObjectSPOStartEnd* Unk0x0052b080(void* p_unk); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052ace0
 CDaviGameObjectSPOStartEndType::CDaviGameObjectSPOStartEndType() : CDaviGameObjectWithPhysicsType("SPOStartEnd")
 {
 }
+
+// The CDaviGameObjectSPOStartEnd constructor (0x0052b0b0) calls the base constructor
+// (0x004be3b0) and the member constructor (0x00441270), the stubs above; auto_inline is off here
+// so the constructor stays out of line, letting the new in the factory pair with it.
+#pragma auto_inline(off)
+// VTABLE: KNIGHTRIDER 0x006160e8
+class CDaviGameObjectSPOStartEnd : public CDaviGameObjectWithPhysics {
+public:
+    CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObjectSPOStartEndType* p_type);
+    virtual ~CDaviGameObjectSPOStartEnd() { }
+
+private:
+    CUnkIpionMember m_unk0x00dc;
+    void* m_unk0x100;
+    int m_unk0x104;
+    char m_unk0x108[0x10];
+    char m_unk0x118;
+    char m_unk0x119[0x43];
+    int m_unk0x15c;
+    int m_unk0x160;
+    int m_unk0x164;
+    char m_unk0x168;
+    char m_unk0x169[0x3];
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052b080
+CDaviGameObjectSPOStartEnd* CDaviGameObjectSPOStartEndType::Unk0x0052b080(void* p_unk)
+{
+    return new CDaviGameObjectSPOStartEnd(p_unk, this);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052b0b0
+CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
+    : CDaviGameObjectWithPhysics(p_unk, p_type),
+      m_unk0x100(0), m_unk0x104(0), m_unk0x15c(0), m_unk0x160(1), m_unk0x164(0), m_unk0x168(1)
+{
+    // The original puts its vtable store between this store and the 1s (0x160/0x168);
+    // no source shape tried so far moved it there.
+    m_unk0x118 = 0;
+}
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x006161b4
 class CDaviGameObjectWaterType : public CDaviGameObjectType {
