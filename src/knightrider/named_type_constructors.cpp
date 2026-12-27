@@ -19,6 +19,28 @@ CAppMenuWindowLoadingScreenType::CAppMenuWindowLoadingScreenType() : CDaviMenuWi
 {
 }
 
+// The first matched method of CGOMine. All names are ours. It calls the matched
+// method of CUnk0x004b9730; the class is declared as in trivial_methods.cpp.
+class CUnk0x004b9730 {
+public:
+    bool Unk0x004b9730(int p_unk0, int p_unk1);
+};
+
+class CGOMine : public CUnk0x004b9730 {  // name guessed
+public:
+    bool Unk0x00424d90(int p_unk0, int p_unk1);  // name guessed
+
+    char m_unk0x00[0x100];
+    bool m_unk0x100;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00424d90
+bool CGOMine::Unk0x00424d90(int p_unk0, int p_unk1)
+{
+    bool result = Unk0x004b9730(p_unk0, p_unk1);
+    return m_unk0x100 ? result : false;
+}
+
 // VTABLE: KNIGHTRIDER 0x0060f1e4
 class CGOPopUpMarkerType : public CDaviGameObjectType {
 public:
