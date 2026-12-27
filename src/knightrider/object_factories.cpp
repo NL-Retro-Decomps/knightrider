@@ -2,6 +2,7 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "unk_bases.h"
 #include "object_types.h"
 
 // LIBRARY: KNIGHTRIDER 0x0055753e
@@ -60,14 +61,6 @@ private:
 
 public:
     virtual ~CGeneralVehicle();
-};
-
-class CGeneralVehicleType {
-public:
-    CGeneralVehicle* Unk0x00421f50(void* p_unk);
-
-public:
-    virtual ~CGeneralVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00421f50
@@ -129,14 +122,6 @@ private:
 
 public:
     virtual ~CKittVehicle();
-};
-
-class CKittVehicleType {
-public:
-    CKittVehicle* Unk0x0042c660(void* p_unk);
-
-public:
-    virtual ~CKittVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0042c660
@@ -262,4 +247,18 @@ CStaticCameraTarget::~CStaticCameraTarget()
 // SYNTHETIC: KNIGHTRIDER 0x004329b0
 // CStaticCameraTarget::`scalar deleting destructor'
 
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00421f00
+CGeneralVehicleType::CGeneralVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0042c610
+CKittVehicleType::CKittVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
+{
+}
 #pragma auto_inline(on)

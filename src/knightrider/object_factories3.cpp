@@ -2,6 +2,7 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "unk_bases.h"
 #include "app_game_object_dedicated.h"
 #include "effect_animation_controller.h"
 #include "object_types.h"
@@ -237,14 +238,6 @@ public:
     virtual ~CPlayerVehicle();
 };
 
-class CPlayerVehicleType {
-public:
-    CPlayerVehicle* Unk0x00509700(void* p_unk);
-
-public:
-    virtual ~CPlayerVehicleType();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00509700
 CPlayerVehicle* CPlayerVehicleType::Unk0x00509700(void* p_unk)
 {
@@ -315,7 +308,10 @@ private:
     char m_unk0x00[0xf4];
 };
 
-class CDGOTriggerVehicleRespawnType {
+// VTABLE: KNIGHTRIDER 0x00615ec4
+class CDGOTriggerVehicleRespawnType : public CUnkBase0x0052e1d0 {
+public:
+    CDGOTriggerVehicleRespawnType(void* p_unk);
 public:
     CDGOTriggerVehicleRespawn* Unk0x00527e80(void* p_unk);
 
@@ -448,4 +444,18 @@ CDaviGameObjectSPOSimWait::~CDaviGameObjectSPOSimWait()
 // SYNTHETIC: KNIGHTRIDER 0x0052aa50
 // CDaviGameObjectSPOSimWait::`scalar deleting destructor'
 
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x005096b0
+CPlayerVehicleType::CPlayerVehicleType(void* p_unk) : CUnkBase0x0050ed30(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00527d50
+CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(void* p_unk) : CUnkBase0x0052e1d0(p_unk)
+{
+}
 #pragma auto_inline(on)

@@ -2,6 +2,7 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "unk_bases.h"
 #include "object_types.h"
 #include "shared_bases.h"
 
@@ -93,7 +94,10 @@ public:
     virtual ~CBattleVehicle();
 };
 
-class CBattleVehicleType {
+// VTABLE: KNIGHTRIDER 0x0060fba8
+class CBattleVehicleType : public CGeneralVehicleType {
+public:
+    CBattleVehicleType(void* p_unk);
 public:
     CBattleVehicle* Unk0x00439f90(void* p_unk);
 
@@ -120,7 +124,10 @@ public:
     virtual ~CRecordedVehicle();
 };
 
-class CRecordedVehicleType {
+// VTABLE: KNIGHTRIDER 0x0060fc68
+class CRecordedVehicleType : public CKittVehicleType {
+public:
+    CRecordedVehicleType(void* p_unk);
 public:
     CRecordedVehicle* Unk0x0043a190(void* p_unk);
 
@@ -147,7 +154,10 @@ public:
     virtual ~CPlayedBackVehicle();
 };
 
-class CPlayedBackVehicleType {
+// VTABLE: KNIGHTRIDER 0x0060fd28
+class CPlayedBackVehicleType : public CGeneralVehicleType {
+public:
+    CPlayedBackVehicleType(void* p_unk);
 public:
     CPlayedBackVehicle* Unk0x0043a380(void* p_unk);
 
@@ -813,4 +823,25 @@ CParticleSystem::~CParticleSystem()
 // SYNTHETIC: KNIGHTRIDER 0x004e5860
 // CParticleSystem::`scalar deleting destructor'
 
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00439f40
+CBattleVehicleType::CBattleVehicleType(void* p_unk) : CGeneralVehicleType(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0043a140
+CRecordedVehicleType::CRecordedVehicleType(void* p_unk) : CKittVehicleType(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0043a330
+CPlayedBackVehicleType::CPlayedBackVehicleType(void* p_unk) : CGeneralVehicleType(p_unk)
+{
+}
 #pragma auto_inline(on)

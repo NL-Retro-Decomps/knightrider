@@ -1,5 +1,6 @@
 // Constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "unk_bases.h"
 #include "object_types.h"
 
 // FUNCTION: KNIGHTRIDER 0x004193c0
@@ -204,7 +205,10 @@ class CDaviGameObjectTrigger;
 class CDaviGameObjectTriggerType;
 
 // name guessed
-class CDaviGameObjectTriggerType {
+// VTABLE: KNIGHTRIDER 0x00616128
+class CDaviGameObjectTriggerType : public CUnkBase0x004bad90 {
+public:
+    CDaviGameObjectTriggerType(void* p_unk);
 public:
     CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
 };
@@ -360,4 +364,11 @@ CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
 
 // SYNTHETIC: KNIGHTRIDER 0x0052ea20
 // CDaviGameObjectTrigger::`scalar deleting destructor'
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0052b5a0
+CDaviGameObjectTriggerType::CDaviGameObjectTriggerType(void* p_unk) : CUnkBase0x004bad90(p_unk)
+{
+}
 #pragma auto_inline(on)

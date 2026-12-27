@@ -3,6 +3,8 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "unk_bases.h"
+
 #pragma auto_inline(off)
 
 class CDaviObjectNoCopy {
@@ -839,7 +841,10 @@ CSoundDef::~CSoundDef()
 // SYNTHETIC: KNIGHTRIDER 0x004d8e50
 // CSoundDef::`scalar deleting destructor'
 
-class CSoundDef2d {
+// VTABLE: KNIGHTRIDER 0x00613b04
+class CSoundDef2d : public CUnkBase0x004d8d50 {
+public:
+    CSoundDef2d(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDef2d();
 };
@@ -852,7 +857,10 @@ CSoundDef2d::~CSoundDef2d()
 // SYNTHETIC: KNIGHTRIDER 0x004d8f70
 // CSoundDef2d::`scalar deleting destructor'
 
-class CSoundDefMusic {
+// VTABLE: KNIGHTRIDER 0x00613b10
+class CSoundDefMusic : public CUnkBase0x004d8d50 {
+public:
+    CSoundDefMusic(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDefMusic();
 };
@@ -865,7 +873,10 @@ CSoundDefMusic::~CSoundDefMusic()
 // SYNTHETIC: KNIGHTRIDER 0x004d8fe0
 // CSoundDefMusic::`scalar deleting destructor'
 
-class CSoundDef3d {
+// VTABLE: KNIGHTRIDER 0x00613b1c
+class CSoundDef3d : public CUnkBase0x004d8d50 {
+public:
+    CSoundDef3d(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDef3d();
 };
@@ -1040,3 +1051,24 @@ void* NiParticleSystemNode::Unk0x004e32c0()
 {
     return &g_unk0x0065bc00;
 }
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d8f50
+CSoundDef2d::CSoundDef2d(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d8fc0
+CSoundDefMusic::CSoundDefMusic(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d9050
+CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+{
+}
+#pragma auto_inline(on)
