@@ -194,6 +194,51 @@ CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObj
 }
 #pragma auto_inline(on)
 
+class CDaviGameObjectTrigger;
+class CDaviGameObjectTriggerType;
+
+// name guessed
+class CDaviGameObjectTriggerType {
+public:
+    CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
+};
+
+// The constructor of CDaviGameObjectTrigger (0x0052b830) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
+// base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
+#pragma auto_inline(off)
+// VTABLE: KNIGHTRIDER 0x00616160
+class CDaviGameObjectTrigger {
+public:
+    CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type);
+    virtual ~CDaviGameObjectTrigger() { }
+
+private:
+    char m_unk0x04[0xe4];
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    DaviString m_unk0xf8;
+    int m_unk0xfc;
+    int m_unk0x100;
+    int m_unk0x104;
+    DaviString m_unk0x108;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052b800
+CDaviGameObjectTrigger* CDaviGameObjectTriggerType::Unk0x0052b800(void* p_unk)
+{
+    return new CDaviGameObjectTrigger(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x0052b830
+CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
+{
+}
+#pragma auto_inline(on)
+
 // VTABLE: KNIGHTRIDER 0x006161b4
 class CDaviGameObjectWaterType : public CDaviGameObjectType {
 public:
