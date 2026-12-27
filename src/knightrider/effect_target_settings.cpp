@@ -107,3 +107,16 @@ CDaviSettingInfo* CDaviSettingCategory::Unk0x004dca10(const char* p_name, const 
 }
 
 #pragma auto_inline(on)
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00426650
+CGOSafepointTriggerType::~CGOSafepointTriggerType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00426520
+// CGOSafepointTriggerType::`scalar deleting destructor'
+
+#pragma auto_inline(on)

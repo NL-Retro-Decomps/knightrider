@@ -9,7 +9,10 @@ public:
     CGOTarget(void* p_unk, CGOTargetType* p_type);
 
 private:
-    char m_unk0x00[0xd0];
+    char m_unk0x04[0xcc];
+
+public:
+    virtual ~CGOTarget();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00433370
@@ -23,7 +26,10 @@ public:
     CGOControllerChopper(void* p_unk, CGOControllerChopperType* p_type);
 
 private:
-    char m_unk0x00[0xe4];
+    char m_unk0x04[0xe0];
+
+public:
+    virtual ~CGOControllerChopper();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00435ab0
@@ -39,7 +45,10 @@ public:
     CGOTogglePresence(void* p_unk, CGOTogglePresenceType* p_type);
 
 private:
-    char m_unk0x00[0x13c];
+    char m_unk0x04[0x138];
+
+public:
+    virtual ~CGOTogglePresence();
 };
 
 class CGOTogglePresenceType {
@@ -58,7 +67,10 @@ public:
     CGOHull(void* p_unk, CGOHullType* p_type);
 
 private:
-    char m_unk0x00[0xf0];
+    char m_unk0x04[0xec];
+
+public:
+    virtual ~CGOHull();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00436480
@@ -74,12 +86,18 @@ public:
     CBattleVehicle(void* p_unk, CBattleVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x3c8];
+    char m_unk0x04[0x3c4];
+
+public:
+    virtual ~CBattleVehicle();
 };
 
 class CBattleVehicleType {
 public:
     CBattleVehicle* Unk0x00439f90(void* p_unk);
+
+public:
+    virtual ~CBattleVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00439f90
@@ -95,12 +113,18 @@ public:
     CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x5d4];
+    char m_unk0x04[0x5d0];
+
+public:
+    virtual ~CRecordedVehicle();
 };
 
 class CRecordedVehicleType {
 public:
     CRecordedVehicle* Unk0x0043a190(void* p_unk);
+
+public:
+    virtual ~CRecordedVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043a190
@@ -116,12 +140,18 @@ public:
     CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x418];
+    char m_unk0x04[0x414];
+
+public:
+    virtual ~CPlayedBackVehicle();
 };
 
 class CPlayedBackVehicleType {
 public:
     CPlayedBackVehicle* Unk0x0043a380(void* p_unk);
+
+public:
+    virtual ~CPlayedBackVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043a380
@@ -137,7 +167,10 @@ public:
     CDaviGameObjectIntroCameraAnimation(void* p_unk, CDaviGameObjectIntroCameraAnimationType* p_type);
 
 private:
-    char m_unk0x00[0xdc];
+    char m_unk0x04[0xd8];
+
+public:
+    virtual ~CDaviGameObjectIntroCameraAnimation();
 };
 
 class CDaviGameObjectIntroCameraAnimationType {
@@ -221,7 +254,10 @@ public:
     CDaviMenuControlCarouselText(void* p_unk, CDaviMenuControlCarouselTextType* p_type);
 
 private:
-    char m_unk0x00[0x958];
+    char m_unk0x04[0x954];
+
+public:
+    virtual ~CDaviMenuControlCarouselText();
 };
 
 class CDaviMenuControlCarouselTextType {
@@ -242,7 +278,10 @@ public:
     CDaviMenuControlEdit(void* p_unk, CDaviMenuControlEditType* p_type);
 
 private:
-    char m_unk0x00[0x58c];
+    char m_unk0x04[0x588];
+
+public:
+    virtual ~CDaviMenuControlEdit();
 };
 
 class CDaviMenuControlEditType {
@@ -263,7 +302,10 @@ public:
     CDaviMenuControlEditGrid(void* p_unk, CDaviMenuControlEditGridType* p_type);
 
 private:
-    char m_unk0x00[0x52c];
+    char m_unk0x04[0x528];
+
+public:
+    virtual ~CDaviMenuControlEditGrid();
 };
 
 class CDaviMenuControlEditGridType {
@@ -284,7 +326,10 @@ public:
     CDaviMenuControlLabel(void* p_unk, CDaviMenuControlLabelType* p_type);
 
 private:
-    char m_unk0x00[0x6f8];
+    char m_unk0x04[0x6f4];
+
+public:
+    virtual ~CDaviMenuControlLabel();
 };
 
 class CDaviMenuControlLabelType {
@@ -389,12 +434,18 @@ public:
     CParticleSystem(void* p_unk, CParticleSystemType* p_type);
 
 private:
-    char m_unk0x00[0x3ec];
+    char m_unk0x04[0x3e8];
+
+public:
+    virtual ~CParticleSystem();
 };
 
 class CParticleSystemType {
 public:
     CParticleSystem* Unk0x004e3660(void* p_unk);
+
+public:
+    virtual ~CParticleSystemType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004e3660
@@ -402,3 +453,144 @@ CParticleSystem* CParticleSystemType::Unk0x004e3660(void* p_unk)
 {
     return new CParticleSystem(p_unk, this);
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00433560
+CGOTarget::~CGOTarget()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00433540
+// CGOTarget::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00435e10
+CGOControllerChopper::~CGOControllerChopper()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00435df0
+// CGOControllerChopper::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004363a0
+CGOTogglePresence::~CGOTogglePresence()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00436380
+// CGOTogglePresence::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00436bc0
+CGOHull::~CGOHull()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00436ba0
+// CGOHull::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00439f80
+CBattleVehicleType::~CBattleVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00439f60
+// CBattleVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043a070
+CBattleVehicle::~CBattleVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043a050
+// CBattleVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043a180
+CRecordedVehicleType::~CRecordedVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043a160
+// CRecordedVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043a290
+CRecordedVehicle::~CRecordedVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043a270
+// CRecordedVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043a370
+CPlayedBackVehicleType::~CPlayedBackVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043a350
+// CPlayedBackVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043a5b0
+CPlayedBackVehicle::~CPlayedBackVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043a590
+// CPlayedBackVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0043ae20
+CDaviGameObjectIntroCameraAnimation::~CDaviGameObjectIntroCameraAnimation()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0043ae00
+// CDaviGameObjectIntroCameraAnimation::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00495130
+CDaviMenuControlCarouselText::~CDaviMenuControlCarouselText()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00495110
+// CDaviMenuControlCarouselText::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00496de0
+CDaviMenuControlEdit::~CDaviMenuControlEdit()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00496dc0
+// CDaviMenuControlEdit::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004981f0
+CDaviMenuControlEditGrid::~CDaviMenuControlEditGrid()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004981d0
+// CDaviMenuControlEditGrid::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0049abc0
+CDaviMenuControlLabel::~CDaviMenuControlLabel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0049aba0
+// CDaviMenuControlLabel::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004e34d0
+CParticleSystemType::~CParticleSystemType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e34b0
+// CParticleSystemType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004e5880
+CParticleSystem::~CParticleSystem()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e5860
+// CParticleSystem::`scalar deleting destructor'
+
+#pragma auto_inline(on)

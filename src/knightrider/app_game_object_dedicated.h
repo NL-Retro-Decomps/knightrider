@@ -33,6 +33,9 @@ private:
     void Unk0x004b7b40(int p_value);
 
     char m_unk0x04[0x134];
+
+public:
+    virtual ~CAppGameObjectDedicated();
 };
 
 #endif

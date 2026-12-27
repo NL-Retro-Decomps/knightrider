@@ -21,6 +21,9 @@ CAppMenuWindowLoadingScreenType::CAppMenuWindowLoadingScreenType() : CDaviMenuWi
 class CGOPopUpMarkerType : public CDaviGameObjectType {
 public:
     CGOPopUpMarkerType();
+
+public:
+    virtual ~CGOPopUpMarkerType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00424dc0
@@ -32,6 +35,9 @@ CGOPopUpMarkerType::CGOPopUpMarkerType() : CDaviGameObjectType("PopUpMarker")
 class CGOSpawnerType : public CDaviGameObjectType {
 public:
     CGOSpawnerType();
+
+public:
+    virtual ~CGOSpawnerType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00425ce0
@@ -226,3 +232,24 @@ public:
 CGOTimeControllerAnimationType::CGOTimeControllerAnimationType() : CDaviGameObjectType("GOTimeControllerAnimation")
 {
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00424e20
+CGOPopUpMarkerType::~CGOPopUpMarkerType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00424e00
+// CGOPopUpMarkerType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00425d40
+CGOSpawnerType::~CGOSpawnerType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00425d20
+// CGOSpawnerType::`scalar deleting destructor'
+
+#pragma auto_inline(on)

@@ -27,6 +27,9 @@ public:
 private:
     char m_unk0x04[0x0c];
     int m_unk0x10;
+
+public:
+    virtual ~CRaceMenuStateWindowLoader();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051da20
@@ -41,3 +44,16 @@ void CRaceMenuStateWindowLoader::Unk0x0051da20(void* p_unk)
         break;
     }
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x0051d9e0
+CRaceMenuStateWindowLoader::~CRaceMenuStateWindowLoader()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051d9c0
+// CRaceMenuStateWindowLoader::`scalar deleting destructor'
+
+#pragma auto_inline(on)
