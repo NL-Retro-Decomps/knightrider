@@ -195,7 +195,7 @@ CStaticCameraTarget* CStaticCameraTargetType::Unk0x00432770(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00421f40
+// FUNCTION: KNIGHTRIDER 0x00421f40
 CGeneralVehicleType::~CGeneralVehicleType()
 {
 }
@@ -211,7 +211,7 @@ CGeneralVehicle::~CGeneralVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x004224a0
 // CGeneralVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0042c650
+// FUNCTION: KNIGHTRIDER 0x0042c650
 CKittVehicleType::~CKittVehicleType()
 {
 }
