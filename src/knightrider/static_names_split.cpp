@@ -30,3 +30,27 @@ DaviString g_unk0x00659188("CFixedPropFloatList");
 // GLOBAL: KNIGHTRIDER 0x006593ec
 // g_unk0x006593ec
 DaviString g_unk0x006593ec("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065940c
+// g_unk0x0065940c
+DaviString g_unk0x0065940c("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x006592a0
+// g_unk0x006592a0
+DaviString g_unk0x006592a0("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065910c
+// g_unk0x0065910c
+DaviString g_unk0x0065910c("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x00659380
+// g_unk0x00659380
+DaviString g_unk0x00659380("MovieEffect");
+
+// GLOBAL: KNIGHTRIDER 0x00659294
+// g_unk0x00659294
+DaviString g_unk0x00659294("KITT_Data.ini");
+
+// GLOBAL: KNIGHTRIDER 0x006591c8
+// g_unk0x006591c8
+DaviString g_unk0x006591c8("GV_Data.ini");
