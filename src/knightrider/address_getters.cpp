@@ -492,6 +492,10 @@ void* CDaviMenuTextType::Unk0x004a32e0()
 class NiDaviShadowSkinStreamable {
 public:
     void* Unk0x004a92b0();
+
+public:
+    void* Unk0x00598590(void* p_unk);
+    void* Unk0x004d2040(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a92b0
@@ -542,4 +546,10 @@ public:
 void* NiDitherProperty::Unk0x0053c560()
 {
     return &g_unk0x0065d0a8;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d2040
+void* NiDaviShadowSkinStreamable::Unk0x004d2040(void* p_unk)
+{
+    return Unk0x00598590(p_unk);
 }

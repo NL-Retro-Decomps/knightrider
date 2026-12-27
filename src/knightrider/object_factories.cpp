@@ -28,6 +28,10 @@ public:
 
 private:
     char m_unk0x00[0x30c];
+
+public:
+    void* Unk0x004a5d60(void* p_unk);
+    void* Unk0x0041b570(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041afe0
@@ -262,3 +266,9 @@ CKittVehicleType::CKittVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
 {
 }
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0041b570
+void* CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
+{
+    return Unk0x004a5d60(p_unk);
+}

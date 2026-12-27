@@ -789,6 +789,10 @@ public:
 
 public:
     void* Unk0x004d1e20();
+
+public:
+    void* Unk0x004d2150(void* p_unk);
+    void* Unk0x004d2140(void* p_unk);
 };
 
 // STUB: KNIGHTRIDER 0x004d1e50
@@ -1125,3 +1129,9 @@ CAudibleVehicleEngine::CGearAudio::~CGearAudio()
 // CAudibleVehicleEngine::CGearAudio::`scalar deleting destructor'
 
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004d2140
+void* NiDaviPhysicsStreamable::Unk0x004d2140(void* p_unk)
+{
+    return Unk0x004d2150(p_unk);
+}
