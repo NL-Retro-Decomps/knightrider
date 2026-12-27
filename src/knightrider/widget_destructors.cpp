@@ -1,4 +1,4 @@
-// A destructor of a menu control. It has its own file for the pragma: with a greater depth the compiler puts
+// Destructors of menu controls. They have their own file for the pragma: with a greater depth the compiler puts
 // Clear in place, which the original calls for every array. The name sorts after object_factories2.cpp, whose
 // Clear the linker then takes.
 
@@ -8,5 +8,10 @@
 
 // FUNCTION: KNIGHTRIDER 0x00499ed0
 CUnkBase0x00499ed0::~CUnkBase0x00499ed0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00495130
+CDaviMenuControlCarouselText::~CDaviMenuControlCarouselText()
 {
 }
