@@ -342,3 +342,27 @@ DaviString g_unk0x006593b8("RotAccelColClippingX");
 // GLOBAL: KNIGHTRIDER 0x006593b4
 // g_unk0x006593b4
 DaviString g_unk0x006593b4("RotAccelColClippingY");
+
+// GLOBAL: KNIGHTRIDER 0x006593bc
+// g_unk0x006593bc
+DaviString g_unk0x006593bc("RotAccelColClippingZ");
+
+// GLOBAL: KNIGHTRIDER 0x0065942c
+// g_unk0x0065942c
+DaviString g_unk0x0065942c("BURN_OUT");
+
+// GLOBAL: KNIGHTRIDER 0x00659358
+// g_unk0x00659358
+DaviString g_unk0x00659358("SpeedRatioStartChange");
+
+// GLOBAL: KNIGHTRIDER 0x0065936c
+// g_unk0x0065936c
+DaviString g_unk0x0065936c("SpeedRatioStopChange");
+
+// GLOBAL: KNIGHTRIDER 0x006591b0
+// g_unk0x006591b0
+DaviString g_unk0x006591b0("PowerRatioAtLowSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x006590f0
+// g_unk0x006590f0
+DaviString g_unk0x006590f0("PowerRatioAtHighSpeed");
