@@ -1,0 +1,8 @@
+// Global strings that the program builds before main: the names of classes. The original has a copy in
+// each code file that uses one. The names of the variables are ours, and so is collecting them here.
+
+#include "davi_string.h"
+
+// GLOBAL: KNIGHTRIDER 0x0065ac1c
+// g_unk0x0065ac1c
+DaviString g_unk0x0065ac1c("GENERAL");
