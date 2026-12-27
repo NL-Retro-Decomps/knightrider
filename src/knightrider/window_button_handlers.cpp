@@ -478,3 +478,23 @@ int CUnkButtonForm::Unk0x0054b8d0()
 {
     return 0;
 }
+
+// STUB: KNIGHTRIDER 0x00543b40
+void CUnkButtonForm::On0x00543b40()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00543b70
+void CUnkButtonForm::On0x00543b70()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00543c80
+void CUnkButtonForm::On0x00543c80()
+{
+}
+
+// STUB: KNIGHTRIDER 0x005499c0
+void CUnkButtonForm::On0x005499c0()
+{
+}

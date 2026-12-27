@@ -245,3 +245,23 @@ void CUnkButtonForm::Unk0x0054c330()
     Unk0x0053e5c0(1);
     Unk0x8c(0);
 }
+
+// FUNCTION: KNIGHTRIDER 0x005439f0
+void CUnkButtonForm::Unk0x005439f0()
+{
+    CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543b70));
+    CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543b40));
+    CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543b70));
+    CallList(0x184)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
+    reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(&g_unk0x0065aa20, Control(0x4b4))) + 0x428)
+        ->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543c80));
+    Unk0x0053e5c0(0);
+    Unk0x8c(0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00549980
+void CUnkButtonForm::Unk0x00549980()
+{
+    CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x005499c0));
+    Int(0x2ac) = 1;
+}

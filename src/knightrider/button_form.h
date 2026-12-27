@@ -160,6 +160,12 @@ public:
     virtual void Unk0x10c();
 
     void Unk0x0053e5c0(char p_unk);
+    void Unk0x005439f0();
+    void Unk0x00549980();
+    void On0x00543b40();
+    void On0x00543b70();
+    void On0x00543c80();
+    void On0x005499c0();
     CUnkButtonForm* Unk0x0053e660();
     void Unk0x0053e730(int p_unk1, int p_unk2);
     void Unk0x00540820(int p_unk);
