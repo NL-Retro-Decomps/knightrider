@@ -598,6 +598,251 @@ CFormMissionInfo::CFormMissionInfo(int p_unk0, int p_unk1, int p_unk2, int p_unk
 // SYNTHETIC: KNIGHTRIDER 0x00545610
 // CFormMissionInfo::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x006175ec
+class CFormDifficulty : public CAppDbMenuWindowBase {
+public:
+    CFormDifficulty(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00542080
+CFormDifficulty::CFormDifficulty(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3)
+{
+    m_unk0x2cc.m_unk0x10 = "BtnSelect1";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "BtnSelect2";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "BtnSelect3";
+    Unk0x004a5bf0(&m_unk0x2f4);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00542120
+// CFormDifficulty::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006179b8
+class CFormMainMenu : public CAppDbMenuWindowBase {
+public:
+    CFormMainMenu(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    CDaviMenuControlField m_unk0x344;
+    CDaviMenuControlField m_unk0x358;
+    CDaviMenuControlField m_unk0x36c;
+    CDaviMenuControlField m_unk0x380;
+    CDaviMenuControlField m_unk0x394;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00544130
+CFormMainMenu::CFormMainMenu(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3)
+{
+    m_unk0x2cc.m_unk0x10 = "FrmMainMenu";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "BtnSelect1";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "BtnSelect2";
+    Unk0x004a5bf0(&m_unk0x2f4);
+    m_unk0x308.m_unk0x10 = "BtnSelect3";
+    Unk0x004a5bf0(&m_unk0x308);
+    m_unk0x31c.m_unk0x10 = "BtnSelect4";
+    Unk0x004a5bf0(&m_unk0x31c);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00544270
+// CFormMainMenu::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00617af4
+class CFormMissionCompleted : public CAppDbMenuWindowBase {
+public:
+    CFormMissionCompleted(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00544ab0
+CFormMissionCompleted::CFormMissionCompleted(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3)
+{
+    m_unk0x2cc.m_unk0x10 = "Lbl_Info";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "Lbl_MissionNumber";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "Lbl_ScoreTitle";
+    Unk0x004a5bf0(&m_unk0x2f4);
+    m_unk0x308.m_unk0x10 = "Lbl_Score";
+    Unk0x004a5bf0(&m_unk0x308);
+    m_unk0x31c.m_unk0x10 = "FrmMCompleted";
+    Unk0x004a5bf0(&m_unk0x31c);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00544bb0
+// CFormMissionCompleted::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00617d90
+class CFormOptions : public CAppDbMenuWindowBase {
+public:
+    CFormOptions(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    int m_unk0x344;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00546b50
+CFormOptions::CFormOptions(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x344(-1)
+{
+    m_unk0x2cc.m_unk0x10 = "BtnSelect1";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "BtnSelect2";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "BtnSelect3";
+    Unk0x004a5bf0(&m_unk0x2f4);
+}
+
+// The deleting destructor of CFormOptions is the same code as CFormOptionsSound's, at 0x0054aa30 below.
+
+// VTABLE: KNIGHTRIDER 0x0061800c
+class CFormSelectPlayer : public CAppDbMenuWindowBase {
+public:
+    CFormSelectPlayer(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    CDaviMenuControlField m_unk0x344;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005487a0
+CFormSelectPlayer::CFormSelectPlayer(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3)
+{
+    m_unk0x2cc.m_unk0x10 = "Lbl_Title";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "LblCar01";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "Lbl_MissionNumber";
+    Unk0x004a5bf0(&m_unk0x2f4);
+    m_unk0x308.m_unk0x10 = "Lbl_Info";
+    Unk0x004a5bf0(&m_unk0x308);
+    m_unk0x31c.m_unk0x10 = "DummyCarousel";
+    Unk0x004a5bf0(&m_unk0x31c);
+    m_unk0x330.m_unk0x10 = "Carousel";
+    Unk0x004a5bf0(&m_unk0x330);
+    m_unk0x344.m_unk0x10 = "FrmSelectPlayer";
+    Unk0x004a5bf0(&m_unk0x344);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x005488f0
+// CFormSelectPlayer::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x00618378
+class CFormOptionsSound : public CAppDbMenuWindowBase {
+public:
+    CFormOptionsSound(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    int m_unk0x344;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a900
+CFormOptionsSound::CFormOptionsSound(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x344(-1)
+{
+    m_unk0x2cc.m_unk0x10 = "BtnSlider1";
+    Unk0x004a5bf0(&m_unk0x2cc);
+    m_unk0x2e0.m_unk0x10 = "BtnSlider2";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "Carousel01";
+    Unk0x004a5bf0(&m_unk0x2f4);
+    m_unk0x308.m_unk0x10 = "Carousel02";
+    Unk0x004a5bf0(&m_unk0x308);
+    m_unk0x31c.m_unk0x10 = "LblCar01";
+    Unk0x004a5bf0(&m_unk0x31c);
+    m_unk0x330.m_unk0x10 = "LblCar02";
+    Unk0x004a5bf0(&m_unk0x330);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0054aa30
+// CFormOptionsSound::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006184dc
+class CFormOptionsGraphics : public CAppDbMenuWindowBase {
+public:
+    CFormOptionsGraphics(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    CDaviMenuControlField m_unk0x344;
+    CDaviMenuControlField m_unk0x358;
+    CDaviMenuControlField m_unk0x36c;
+    CDaviMenuControlField m_unk0x380;
+    CDaviMenuControlField m_unk0x394;
+    CDaviMenuControlField m_unk0x3a8;
+    int m_unk0x3bc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054c0a0
+CFormOptionsGraphics::CFormOptionsGraphics(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x3bc(-1)
+{
+    m_unk0x31c.m_unk0x10 = "Carousel01";
+    Unk0x004a5bf0(&m_unk0x31c);
+    m_unk0x330.m_unk0x10 = "Carousel02";
+    Unk0x004a5bf0(&m_unk0x330);
+    m_unk0x344.m_unk0x10 = "Carousel03";
+    Unk0x004a5bf0(&m_unk0x344);
+    m_unk0x358.m_unk0x10 = "Carousel04";
+    Unk0x004a5bf0(&m_unk0x358);
+    m_unk0x36c.m_unk0x10 = "LblCar01";
+    Unk0x004a5bf0(&m_unk0x36c);
+    m_unk0x380.m_unk0x10 = "LblCar02";
+    Unk0x004a5bf0(&m_unk0x380);
+    m_unk0x394.m_unk0x10 = "LblCar03";
+    Unk0x004a5bf0(&m_unk0x394);
+    m_unk0x3a8.m_unk0x10 = "LblCar04";
+    Unk0x004a5bf0(&m_unk0x3a8);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0054c250
+// CFormOptionsGraphics::`scalar deleting destructor'
+
 // not written yet, named so that the constructor of the form can be compared
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x0053ded0
