@@ -3,28 +3,16 @@
 // not known. A destructor marked STUB is not matched yet. The constructors without an address are only here so
 // that the compiler writes the virtual table.
 
+#include "camera_property_static_base.h"
 #include "davi_rc.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
 
-// VTABLE: KNIGHTRIDER 0x0060ee0c
-class CDaviCameraProperty : public CDaviRC {
-public:
-    virtual ~CDaviCameraProperty();
-
-    DaviString m_unk0x08; // 0x08
-};
-
 // FUNCTION: KNIGHTRIDER 0x0041e440
 CDaviCameraProperty::~CDaviCameraProperty()
 {
 }
-
-class CDaviCameraPropertyStatic : public CDaviCameraProperty {
-public:
-    virtual ~CDaviCameraPropertyStatic();
-};
 
 // FUNCTION: KNIGHTRIDER 0x0041f940
 CDaviCameraPropertyStatic::~CDaviCameraPropertyStatic()

@@ -2,6 +2,7 @@
 // compiler writes the table, and with it the destructor. The class names are the game's (from its RTTI); the
 // members are only those that the destructors show, and classes between a class and its base are left out.
 
+#include "camera_property_static_base.h"
 #include "davi_string.h"
 
 class CDaviGameObjectTrigger {
@@ -87,11 +88,6 @@ CDGOOverlayElementAnimableText::CDGOOverlayElementAnimableText()
 // SYNTHETIC: KNIGHTRIDER 0x005527b0
 // CDGOOverlayElementAnimableText::`scalar deleting destructor'
 
-class CDaviCameraProperty {
-public:
-    CDaviCameraProperty();
-    virtual ~CDaviCameraProperty();
-};
 CDaviCameraProperty::CDaviCameraProperty()
 {
 }

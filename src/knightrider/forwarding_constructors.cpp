@@ -1,22 +1,11 @@
 // Constructors that only pass their argument on to the base. The class names are the game's (from its RTTI);
 // the argument is LIKELY the name of the type, and classes between a class and the named base are left out.
 
+#include "camera_property_static_base.h"
 #include "object_types.h"
 
 // Kept apart: the constructors call each other in the program.
 #pragma auto_inline(off)
-
-class CDaviCameraProperty {
-public:
-    CDaviCameraProperty(const DaviString& p_name);
-    virtual ~CDaviCameraProperty();
-};
-
-// VTABLE: KNIGHTRIDER 0x0060eef8
-class CDaviCameraPropertyStatic : public CDaviCameraProperty {
-public:
-    CDaviCameraPropertyStatic(const DaviString& p_name);
-};
 
 // FUNCTION: KNIGHTRIDER 0x0041f920
 CDaviCameraPropertyStatic::CDaviCameraPropertyStatic(const DaviString& p_name) : CDaviCameraProperty(p_name)
