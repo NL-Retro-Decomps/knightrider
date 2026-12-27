@@ -48,7 +48,7 @@ A line with `-` is the original, a line with `+` is ours. Our build links with `
 
 ## What the build and the other checks report
 
-- **`7 unresolved externals`.** The linker found calls to functions that nobody has written yet, such as `WinMain` and the constructors of `NiFile` and `PackedText`. The number goes up and down as the work goes on. It is not an error.
+- **`N unresolved externals`.** The linker found calls to functions that nobody has written yet, such as `WinMain` and the constructors of `NiFile` and `PackedText`. The number goes up and down as the work goes on. It is not an error.
 - **A function you wrote is not reported as `NEW`.** It may still differ. Also check the address above it: one that is not in `data/knightrider.csv` is left out of the progress without a message.
 - **The build says `up to date` after a change.** It looks at the `.cpp` files and the headers they include with quotes. After a change to a header included with `<>`, or to the libraries or link options in `tools/build/build.py`, remove `build/`.
 - **`tools/reccmp.sh vtable` reports tables that do not match.** In the original, identical functions share one copy: the empty function at 0x4cbac0 is in 190 tables (CONFIRMED, `data/classes.tsv`). Our build keeps every copy, so such a slot can differ although the source is right (STRONGLY SUPPORTED: `CDaviIniStringReader`, whose table at 0x613bf0 has that name in the program's type information, is reported this way).

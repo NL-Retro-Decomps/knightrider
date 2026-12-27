@@ -50,6 +50,11 @@ Small functions from NetImmerse's headers are also inside Davilex's part. The co
 
 This project only reads the program. It does not remove the protection, and nothing here helps to do that.
 
+## What runs before `main`
+
+- **The table of C++ initializers is at 0x631000 to 0x631d20:** 839 function pointers between a zero on each side. CONFIRMED that the table reads so; STRONGLY SUPPORTED that these are its ends (`__xc_a` and `__xc_z` of Microsoft's runtime).
+- **Class names are built once for each copy.** Many global `DaviString`s hold the name of a class, and the same name is built at several addresses: `CFixedProperty` and `CFixedPropInt` at ten or more. CONFIRMED where the functions match (`static_names_split.cpp`, `static_names_merged.cpp`). LIKELY each copy comes from a code file that includes the header that defines the string, so the copies count the files.
+
 ## Strings, small blocks of memory and ini files
 
 CONFIRMED where the functions match. The class names with `CDavi` and `DaviString` are the game's, the other names are ours.
