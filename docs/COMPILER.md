@@ -43,3 +43,6 @@ Without `COMMON` the program still builds and the functions that match still mat
 - **`end - n` and `items + count - n` differ.** `DaviArray::Remove` takes the end from a function first, then subtracts. That made `RemoveUnused` (0x4da9f0) match.
 - **`inline` makes no difference with `/Ob2`.** What counts is how many small functions are nested in each other. A helper that takes an index (`InsertAt`, `CloseAt`) can decide whether the rest is put in place or called.
 - **An empty loop can leave a store.** `CDaviIniFileSystem::DestroyDefault` (0x4da780) saves the number of open files and never uses it. An empty loop over that count gives the same code.
+- **`test al, al; setne al` for a `bool` result.** `return Call() ? true : false;` with a `bool` callee gives it. With a `char` callee, `return Call();` gave `neg al; sbb eax, eax; neg eax` (`CAppGameStatePause`, 0x415730).
+- **`setne al` without `xor eax, eax` first.** `return m_x ? true : false;` reuses `eax`; `return m_x != 0;` clears a register first (0x4cd380).
+- **A tail `jmp` needs its target.** A `call` to a function nobody has written compares as equal, a tail `jmp` to one does not. Write the target too (`CRealWheelInfo`, 0x4d1be0 and 0x4cd380).
