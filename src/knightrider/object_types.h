@@ -1,0 +1,242 @@
+// The object and effect types that more than one source file uses. The class names are the game's (from its
+// RTTI); the names of all functions are ours. A class holds only what a matched function needs.
+
+#ifndef OBJECT_TYPES_H
+#define OBJECT_TYPES_H
+
+#include "davi_string.h"
+
+class CAppLegalTextWindow;
+class CAppMenuWindowInGame;
+class CAppMenuWindowLoadingScreen;
+class CDaviGameObjectSPOSimWait;
+class CDaviSettingList;
+class CEffectAnimatedCorona;
+class CEffectAnimatedLight;
+class CEffectAnimatedSound;
+class CEffectAnimationController;
+class CEffectBolt;
+class CEffectDeformerBend;
+class CEffectDummy;
+class CEffectGlowableTexture;
+class CEffectPhysics;
+class CEffectPlanetoid;
+class CEffectTrail;
+class CGOControllerChopper;
+class CGOHull;
+class CGOSafepointTrigger;
+class CGOSoundTrigger;
+class CGOSpecialZoneTrigger;
+class CGOTarget;
+class CStaticCamera;
+class CStaticCameraTarget;
+
+// Declared only as far as needed here: its constructor is not matched yet.
+class CDaviMenuWindowType {
+public:
+    CDaviMenuWindowType(const DaviString& p_name);
+    virtual ~CDaviMenuWindowType();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ea04
+class CAppLegalTextWindowType : public CDaviMenuWindowType {
+public:
+    CAppLegalTextWindowType();
+    CAppLegalTextWindow* Unk0x00419410(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ebf8
+class CAppMenuWindowInGameType : public CDaviMenuWindowType {
+public:
+    CAppMenuWindowInGameType();
+    CAppMenuWindowInGame* Unk0x0041afe0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ecd8
+class CAppMenuWindowLoadingScreenType : public CDaviMenuWindowType {
+public:
+    CAppMenuWindowLoadingScreenType();
+    CAppMenuWindowLoadingScreen* Unk0x0041b600(void* p_unk);
+};
+
+// Declared only as far as needed here: its constructor is not matched yet.
+class CDaviGameObjectWithPhysicsType {
+public:
+    CDaviGameObjectWithPhysicsType(const DaviString& p_name);
+    virtual ~CDaviGameObjectWithPhysicsType();
+};
+
+// VTABLE: KNIGHTRIDER 0x00616038
+class CDaviGameObjectSPOSimWaitType : public CDaviGameObjectWithPhysicsType {
+public:
+    CDaviGameObjectSPOSimWaitType();
+    CDaviGameObjectSPOSimWait* Unk0x0052a9d0(void* p_unk);
+};
+
+// Declared only as far as needed here: its constructor is not matched yet.
+class CDaviGameObjectType {
+public:
+    CDaviGameObjectType(const DaviString& p_name);
+    virtual ~CDaviGameObjectType();
+};
+
+// VTABLE: KNIGHTRIDER 0x006140f8
+class CEffectAnimatedCoronaType : public CDaviGameObjectType {
+public:
+    CEffectAnimatedCoronaType();
+    void Unk0x004eaab0(CDaviSettingList* p_settings);
+    CEffectAnimatedCorona* Unk0x004eab30(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614178
+class CEffectAnimatedLightType : public CDaviGameObjectType {
+public:
+    CEffectAnimatedLightType();
+    void Unk0x004eaf70(CDaviSettingList* p_settings);
+    CEffectAnimatedLight* Unk0x004eaff0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x006141fc
+class CEffectAnimatedSoundType : public CDaviGameObjectType {
+public:
+    CEffectAnimatedSoundType();
+    CEffectAnimatedSound* Unk0x004eb9a0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614078
+class CEffectAnimationControllerType : public CDaviGameObjectType {
+public:
+    CEffectAnimationControllerType();
+    CEffectAnimationController* Unk0x004e9b30(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614280
+class CEffectBoltType : public CDaviGameObjectType {
+public:
+    CEffectBoltType();
+    CEffectBolt* Unk0x004ebe70(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614324
+class CEffectDeformerBendType : public CDaviGameObjectType {
+public:
+    CEffectDeformerBendType();
+    CEffectDeformerBend* Unk0x004eef10(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614414
+class CEffectDummyType : public CDaviGameObjectType {
+public:
+    CEffectDummyType();
+    CEffectDummy* Unk0x004ef9d0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x006144a4
+class CEffectGlowableTextureType : public CDaviGameObjectType {
+public:
+    CEffectGlowableTextureType();
+    void Unk0x004f08d0(CDaviSettingList* p_settings);
+    CEffectGlowableTexture* Unk0x004f0950(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x006146d0
+class CEffectPhysicsType : public CDaviGameObjectWithPhysicsType {
+public:
+    CEffectPhysicsType();
+    CEffectPhysics* Unk0x004f8c60(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0061474c
+class CEffectPlanetoidType : public CDaviGameObjectType {
+public:
+    CEffectPlanetoidType();
+    void Unk0x004f9020(CDaviSettingList* p_settings);
+    CEffectPlanetoid* Unk0x004f90a0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614868
+class CEffectTrailType : public CDaviGameObjectType {
+public:
+    CEffectTrailType();
+    void Unk0x004eee90(CDaviSettingList* p_settings);
+    CEffectTrail* Unk0x004f9f10(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00616350
+class CGOControllerType : public CDaviGameObjectType {
+public:
+    CGOControllerType();
+    CGOControllerType(const DaviString& p_name);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f9dc
+class CGOControllerChopperType : public CGOControllerType {
+public:
+    CGOControllerChopperType();
+    CGOControllerChopper* Unk0x00435ab0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060fad8
+class CGOHullType : public CDaviGameObjectType {
+public:
+    CGOHullType();
+    CGOHull* Unk0x00436480(void* p_unk);
+};
+
+// Declared only as far as needed here: its constructor is not matched yet.
+class CDGOTriggerVehicleType {
+public:
+    CDGOTriggerVehicleType(const DaviString& p_name);
+    virtual ~CDGOTriggerVehicleType();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f2d8
+class CGOSafepointTriggerType : public CDGOTriggerVehicleType {
+public:
+    CGOSafepointTriggerType();
+    CGOSafepointTrigger* Unk0x00426620(void* p_unk);
+};
+
+// Declared only as far as needed here: its constructor is not matched yet.
+class CDaviGameObjectPlayerTriggerType {
+public:
+    CDaviGameObjectPlayerTriggerType(const DaviString& p_name);
+    virtual ~CDaviGameObjectPlayerTriggerType();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f3c8
+class CGOSoundTriggerType : public CDaviGameObjectPlayerTriggerType {
+public:
+    CGOSoundTriggerType();
+    CGOSoundTrigger* Unk0x004268a0(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f454
+class CGOSpecialZoneTriggerType : public CDaviGameObjectPlayerTriggerType {
+public:
+    CGOSpecialZoneTriggerType();
+    CGOSpecialZoneTrigger* Unk0x00426c30(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f914
+class CGOTargetType : public CDaviGameObjectType {
+public:
+    CGOTargetType();
+    CGOTarget* Unk0x00433370(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f858
+class CStaticCameraTargetType : public CDaviGameObjectType {
+public:
+    CStaticCameraTargetType();
+    CStaticCameraTarget* Unk0x00432770(void* p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f7e4
+class CStaticCameraType : public CDaviGameObjectType {
+public:
+    CStaticCameraType();
+    CStaticCamera* Unk0x00432480(void* p_unk);
+};
+
+#endif

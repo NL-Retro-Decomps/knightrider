@@ -1,7 +1,7 @@
 // More constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
 #include "camera_property_static_base.h"
-#include "davi_string.h"
+#include "object_types.h"
 
 // Declared only as far as needed here: its constructor is not matched yet.
 class CDGOOverlayElementType {
@@ -22,27 +22,6 @@ class CDaviGameObjectPhantomType {
 public:
     CDaviGameObjectPhantomType(const DaviString& p_name);
     virtual ~CDaviGameObjectPhantomType();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviGameObjectType {
-public:
-    CDaviGameObjectType(const DaviString& p_name);
-    virtual ~CDaviGameObjectType();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviGameObjectWithPhysicsType {
-public:
-    CDaviGameObjectWithPhysicsType(const DaviString& p_name);
-    virtual ~CDaviGameObjectWithPhysicsType();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviMenuWindowType {
-public:
-    CDaviMenuWindowType(const DaviString& p_name);
-    virtual ~CDaviMenuWindowType();
 };
 
 // Declared only as far as needed here: its constructor is not matched yet.
@@ -74,66 +53,30 @@ CDaviCameraPropertyStaticSkyBox::CDaviCameraPropertyStaticSkyBox() : CDaviCamera
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00614078
-class CEffectAnimationControllerType : public CDaviGameObjectType {
-public:
-    CEffectAnimationControllerType();
-};
-
 // FUNCTION: KNIGHTRIDER 0x004e9a20
 CEffectAnimationControllerType::CEffectAnimationControllerType() : CDaviGameObjectType("EffectAnimationController")
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x006141fc
-class CEffectAnimatedSoundType : public CDaviGameObjectType {
-public:
-    CEffectAnimatedSoundType();
-};
 
 // FUNCTION: KNIGHTRIDER 0x004eb960
 CEffectAnimatedSoundType::CEffectAnimatedSoundType() : CDaviGameObjectType("EffectAnimatedSound")
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00614280
-class CEffectBoltType : public CDaviGameObjectType {
-public:
-    CEffectBoltType();
-};
-
 // FUNCTION: KNIGHTRIDER 0x004ebd60
 CEffectBoltType::CEffectBoltType() : CDaviGameObjectType("EffectBolt")
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x00614324
-class CEffectDeformerBendType : public CDaviGameObjectType {
-public:
-    CEffectDeformerBendType();
-};
 
 // FUNCTION: KNIGHTRIDER 0x004eee50
 CEffectDeformerBendType::CEffectDeformerBendType() : CDaviGameObjectType("EffectDeformerBend")
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00614414
-class CEffectDummyType : public CDaviGameObjectType {
-public:
-    CEffectDummyType();
-};
-
 // FUNCTION: KNIGHTRIDER 0x004ef990
 CEffectDummyType::CEffectDummyType() : CDaviGameObjectType("EffectDummy")
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x006146d0
-class CEffectPhysicsType : public CDaviGameObjectWithPhysicsType {
-public:
-    CEffectPhysicsType();
-};
 
 // FUNCTION: KNIGHTRIDER 0x004f8b70
 CEffectPhysicsType::CEffectPhysicsType() : CDaviGameObjectWithPhysicsType("EffectPhysics")
