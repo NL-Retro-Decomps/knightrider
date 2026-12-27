@@ -14,15 +14,16 @@ public:
     virtual ~CUnkScriptCompiler();
 };
 
-// VTABLE: KNIGHTRIDER 0x0060fb4c
-class CAppMissionCompiler : public CUnkScriptCompiler {
-public:
-    CAppMissionCompiler();
-    virtual ~CAppMissionCompiler();
+// Numbers that start at 0. That they are one object of their own follows from the order of the constructor:
+// it writes them before the table of the class (0x436d90; LIKELY, this form is the one that matches).
+struct CUnkMissionState {
+    CUnkMissionState()
+        : m_unk0x78(0), m_unk0x7c(0), m_unk0x80(0), m_unk0x84(0), m_unk0x88(0), m_unk0x8c(0), m_unk0x90(0),
+          m_unk0x94(0), m_unk0x98(0), m_unk0x9c(0), m_unk0xa0(0), m_unk0xa4(0), m_unk0xa8(0), m_unk0xac(0),
+          m_unk0xb0(0), m_unk0xb4(0), m_unk0xbc(0)
+    {
+    }
 
-
-private:
-    char m_unk0x04[0x74];
     int m_unk0x78;
     int m_unk0x7c;
     int m_unk0x80;
@@ -41,6 +42,17 @@ private:
     int m_unk0xb4;
     char m_unk0xb8[0x4];
     int m_unk0xbc;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060fb4c
+class CAppMissionCompiler : public CUnkScriptCompiler {
+public:
+    CAppMissionCompiler();
+    virtual ~CAppMissionCompiler();
+
+private:
+    char m_unk0x04[0x74];
+    CUnkMissionState m_unk0x78; // 0x78
 };
 
 extern CAppMissionCompiler* g_unk0x00659464;

@@ -522,6 +522,19 @@ CFormDebriefMission::CFormDebriefMission(int p_unk0, int p_unk1, int p_unk2, int
 // SYNTHETIC: KNIGHTRIDER 0x00540f50
 // CFormDebriefMission::`scalar deleting destructor'
 
+// Four values that the constructor writes together. That one comes in as a value and one straight from the
+// constant follows from the two ways they are copied (0x545383; LIKELY, this form is the one that matches).
+struct CUnkMissionRange {
+    CUnkMissionRange(float p_first) : m_unk0x45c(p_first), m_unk0x460(g_unk0x00613b5c), m_unk0x464(1.0f), m_unk0x468(true)
+    {
+    }
+
+    float m_unk0x45c;
+    float m_unk0x460;
+    float m_unk0x464;
+    bool m_unk0x468;
+};
+
 // VTABLE: KNIGHTRIDER 0x00617c38
 class CFormMissionInfo : public CAppDbMenuWindowBase {
 public:
@@ -548,15 +561,12 @@ private:
     CDaviMenuControlField m_unk0x420;
     CDaviMenuControlField m_unk0x434;
     CDaviMenuControlField m_unk0x448;
-    float m_unk0x45c;
-    float m_unk0x460;
-    float m_unk0x464;
-    bool m_unk0x468;
+    CUnkMissionRange m_unk0x45c; // 0x45c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00545280
 CFormMissionInfo::CFormMissionInfo(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
-    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x45c(g_unk0x00613b5c), m_unk0x460(g_unk0x00613b5c), m_unk0x464(1.0f), m_unk0x468(true)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x45c(g_unk0x00613b5c)
 {
     m_unk0x2cc.m_unk0x10 = "Lbl_Title";
     Unk0x004a5bf0(&m_unk0x2cc);
