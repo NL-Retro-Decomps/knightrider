@@ -4,6 +4,7 @@
 // body only carries the address.
 
 #include "menu_control_field.h"
+#include "menu_properties.h"
 #include "unk_bases.h"
 
 #pragma auto_inline(off)
@@ -574,14 +575,6 @@ CDaviMenuLevel::~CDaviMenuLevel()
 
 // SYNTHETIC: KNIGHTRIDER 0x0049e9d0
 // CDaviMenuLevel::`scalar deleting destructor'
-
-class CDaviMenuTextGenerator {
-public:
-    virtual ~CDaviMenuTextGenerator();
-
-public:
-    void* Unk0x004a36c0();
-};
 
 // STUB: KNIGHTRIDER 0x004a36f0
 CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
