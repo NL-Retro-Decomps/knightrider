@@ -2,6 +2,7 @@
 // (from its RTTI) and so are the names of the fields; the names of functions and members are ours.
 
 #include "menu_control_field.h"
+#include "form_bases.h"
 #include "race_menu_window_base.h"
 
 // -1.0, kept in memory. The constant is defined in form_constants.cpp so that the compiler reads it from there.
@@ -25,12 +26,6 @@ public:
 class CFormBaseRequester : public CRaceMenuWindowBase {
 public:
     CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2);
-};
-
-// The class name is the game's (from its RTTI); the classes in between are left out.
-class CRaceMenuWindow : public CRaceMenuWindowBase {
-public:
-    CRaceMenuWindow(int p_unk0, int p_unk1);
 };
 
 // The form of the options for the controls: 73 fields.
@@ -897,7 +892,7 @@ public:
     CFormBackground(int p_unk0, int p_unk1, int p_unk2);
 
 private:
-    char m_unk0x004[0x28c];
+    char m_unk0x288[0x8];
     CDaviMenuControlField m_unk0x290;
     CDaviMenuControlField m_unk0x2a4;
     CDaviMenuControlField m_unk0x2b8;
@@ -906,7 +901,7 @@ private:
 
 // FUNCTION: KNIGHTRIDER 0x005404b0
 CFormBackground::CFormBackground(int p_unk0, int p_unk1, int p_unk2)
-    : CRaceMenuWindow(p_unk0, p_unk1), m_unk0x2cc(p_unk2)
+    : CRaceMenuWindow((void*) p_unk0, (void*) p_unk1), m_unk0x2cc(p_unk2)
 {
     m_unk0x290.m_unk0x10 = "StateControl04";
     Unk0x004a5bf0(&m_unk0x290);
@@ -932,7 +927,12 @@ CFormBaseRequester::CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2)
 }
 
 // STUB: KNIGHTRIDER 0x0051dd50
-CRaceMenuWindow::CRaceMenuWindow(int p_unk0, int p_unk1)
+CRaceMenuWindow::CRaceMenuWindow(void* p_unk, void* p_type)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004a5480
+CAppMenuWindowBase::CAppMenuWindowBase(void* p_unk, void* p_type)
 {
 }
 
