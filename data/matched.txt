@@ -1,4 +1,5 @@
 # Functions that match, written by tools/check.sh --update. Do not edit by hand.
+knightrider 0x00401c40 CDaviRC::Release
 knightrider 0x0041e350 CompareToValue
 knightrider 0x00432a00 IsOverLimit
 knightrider 0x0043b220 DaviArray<DaviString>::Clear
@@ -6,6 +7,7 @@ knightrider 0x0043b990 DaviArray<DaviString>::Reserve
 knightrider 0x0043bd00 DaviArray<IniEntry *>::Reserve
 knightrider 0x0043c2d0 DaviString::`scalar deleting destructor'
 knightrider 0x004821e0 IntList::Get
+knightrider 0x004a8570 DaviArray<IniUse *>::DaviArray<IniUse *>
 knightrider 0x004a88d0 DaviArray<CDaviIniFile *>::Remove
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
 knightrider 0x004d9590 DaviStringData::Create
@@ -45,6 +47,7 @@ knightrider 0x004da4a0 DaviString::operator+=(char)
 knightrider 0x004da4c0 DaviString::operator+=(char const *)
 knightrider 0x004da4f0 DaviString::operator==
 knightrider 0x004da550 DaviString::operator!=
+knightrider 0x004da780 CDaviIniFileSystem::DestroyDefault
 knightrider 0x004da860 CDaviIniFileSystem::OpenDefault
 knightrider 0x004da900 CDaviIniFileSystem::OpenDefaultRaw
 knightrider 0x004da990 CDaviIniFileSystem::CDaviIniFileSystem
@@ -73,6 +76,7 @@ knightrider 0x004de730 FindTextNoCase
 knightrider 0x004de880 CompareText
 knightrider 0x004e0240 ParseBool
 knightrider 0x004e0310 CDaviIniStatistics::CDaviIniStatistics
+knightrider 0x004e0340 CDaviIniStatistics::`scalar deleting destructor'
 knightrider 0x004e0410 CompareRead
 knightrider 0x004e0440 CDaviIniStatistics::Find
 knightrider 0x004e0890 CDaviIniRawTextEntry::CDaviIniRawTextEntry

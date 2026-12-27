@@ -32,7 +32,7 @@ public:
         if (m_unique && found) {
             return -1;
         }
-        Insert(m_items + index, 1, p_item);
+        InsertAt(index, p_item);
         return index;
     }
 

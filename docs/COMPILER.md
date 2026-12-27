@@ -39,3 +39,5 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 - **The order of the first lines matters.** In the binary search of `CDaviIniStatistics::Find` (0x4e0440), `last = count - 1` has to come after the test of `m_descending`.
 - **`if (file) { ... } return false;` and `if (!file) return false;` differ.** The first puts the failing path at the end of the function, as in `CDaviIniFileSystem::Close` (0x4dad30).
 - **`end - n` and `items + count - n` differ.** `DaviArray::Remove` takes the end from a function first, then subtracts. That made `RemoveUnused` (0x4da9f0) match.
+- **`inline` makes no difference with `/Ob2`.** What counts is how many small functions are nested in each other. A helper that takes an index (`InsertAt`, `CloseAt`) can decide whether the rest is put in place or called.
+- **An empty loop can leave a store.** `CDaviIniFileSystem::DestroyDefault` (0x4da780) saves the number of open files and never uses it. An empty loop over that count gives the same code.
