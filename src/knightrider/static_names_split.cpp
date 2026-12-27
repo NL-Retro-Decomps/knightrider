@@ -818,3 +818,71 @@ DaviString g_unk0x0065c488("CFixedPropFKList");
 // GLOBAL: KNIGHTRIDER 0x0065c470
 // g_unk0x0065c470
 DaviString g_unk0x0065c470("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x00659370
+// g_unk0x00659370
+DaviString g_unk0x00659370("FollowVehicleCameraDefault");
+
+// GLOBAL: KNIGHTRIDER 0x0065935c
+// g_unk0x0065935c
+DaviString g_unk0x0065935c("RelativePosition");
+
+// GLOBAL: KNIGHTRIDER 0x00659430
+// g_unk0x00659430
+DaviString g_unk0x00659430("RelativeTarget");
+
+// GLOBAL: KNIGHTRIDER 0x00659290
+// g_unk0x00659290
+DaviString g_unk0x00659290("RotationSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659410
+// g_unk0x00659410
+DaviString g_unk0x00659410("VerticalDeviationSpeedFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006593dc
+// g_unk0x006593dc
+DaviString g_unk0x006593dc("DisplacementSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x0065915c
+// g_unk0x0065915c
+DaviString g_unk0x0065915c("TakeEvasiveAction");
+
+// GLOBAL: KNIGHTRIDER 0x006590c0
+// g_unk0x006590c0
+DaviString g_unk0x006590c0("EvasiveActionRadius");
+
+// GLOBAL: KNIGHTRIDER 0x00659130
+// g_unk0x00659130
+DaviString g_unk0x00659130("EvasiveActionSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659398
+// g_unk0x00659398
+DaviString g_unk0x00659398("Spawner");
+
+// GLOBAL: KNIGHTRIDER 0x0065b5f0
+// g_unk0x0065b5f0
+DaviString g_unk0x0065b5f0("");
+
+// GLOBAL: KNIGHTRIDER 0x0065bd14
+// g_unk0x0065bd14
+DaviString g_unk0x0065bd14("CurveData.INI");
+
+// GLOBAL: KNIGHTRIDER 0x0065c37c
+// g_unk0x0065c37c
+DaviString g_unk0x0065c37c("Water");
+
+// GLOBAL: KNIGHTRIDER 0x0065c384
+// g_unk0x0065c384
+DaviString g_unk0x0065c384("WaveAmp");
+
+// GLOBAL: KNIGHTRIDER 0x0065c398
+// g_unk0x0065c398
+DaviString g_unk0x0065c398("WaveTime");
+
+// GLOBAL: KNIGHTRIDER 0x0065c368
+// g_unk0x0065c368
+DaviString g_unk0x0065c368("waveperiodX");
+
+// GLOBAL: KNIGHTRIDER 0x0065c378
+// g_unk0x0065c378
+DaviString g_unk0x0065c378("waveperiodY");
