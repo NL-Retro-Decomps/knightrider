@@ -30,6 +30,7 @@ int IntList::Get(int p_index)
 - Class names come from the program. Names of functions, members and files are ours: say so at the top of the file.
 - Unknown members are called `m_unk0x<offset>` and unknown globals `g_unk0x<address>`.
 - Define a variable instead of declaring it `extern`: `reccmp` only knows variables that exist in our build.
+- A guard byte has no name of ours, but `reccmp` needs one. Annotate its address with the name the compiler gives it (`// GLOBAL:` and then `// $S14`, as in `static_members_401760.cpp`). `objdump -d -r` on the object file shows the name. It changes when the file changes, and `tools/check.sh` then reports `LOST`.
 - Do not paste declarations from the NetImmerse or Ipion SDK.
 
 ## Compare
