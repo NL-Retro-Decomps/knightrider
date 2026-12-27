@@ -5,6 +5,42 @@
 // LIBRARY: KNIGHTRIDER 0x0059a580
 // RegisterLoader0x0059a580
 
+// LIBRARY: KNIGHTRIDER 0x0046a460
+// CreateObject0x0046a460
+
+// LIBRARY: KNIGHTRIDER 0x0046c120
+// CreateObject0x0046c120
+
+// LIBRARY: KNIGHTRIDER 0x0046d080
+// CreateObject0x0046d080
+
+// LIBRARY: KNIGHTRIDER 0x0046d840
+// CreateObject0x0046d840
+
+// LIBRARY: KNIGHTRIDER 0x0046e090
+// CreateObject0x0046e090
+
+// LIBRARY: KNIGHTRIDER 0x004722e0
+// CreateObject0x004722e0
+
+// LIBRARY: KNIGHTRIDER 0x00474860
+// CreateObject0x00474860
+
+// LIBRARY: KNIGHTRIDER 0x00474e30
+// CreateObject0x00474e30
+
+// LIBRARY: KNIGHTRIDER 0x004a97c0
+// CreateObject0x004a97c0
+
+// LIBRARY: KNIGHTRIDER 0x004b1f30
+// CreateObject0x004b1f30
+
+// LIBRARY: KNIGHTRIDER 0x004b25e0
+// CreateObject0x004b25e0
+
+// LIBRARY: KNIGHTRIDER 0x004d2120
+// CreateObject0x004d2120
+
 // LIBRARY: KNIGHTRIDER 0x00569b10
 // CreateObject0x00569b10
 
@@ -125,6 +161,30 @@
 // LIBRARY: KNIGHTRIDER 0x005ae2b0
 // CreateObject0x005ae2b0
 
+// LIBRARY: KNIGHTRIDER 0x005aed70
+// CreateObject0x005aed70
+
+// LIBRARY: KNIGHTRIDER 0x005af530
+// CreateObject0x005af530
+
+// LIBRARY: KNIGHTRIDER 0x005afe60
+// CreateObject0x005afe60
+
+// LIBRARY: KNIGHTRIDER 0x005b03a0
+// CreateObject0x005b03a0
+
+// LIBRARY: KNIGHTRIDER 0x005b09f0
+// CreateObject0x005b09f0
+
+// LIBRARY: KNIGHTRIDER 0x005b0fd0
+// CreateObject0x005b0fd0
+
+// LIBRARY: KNIGHTRIDER 0x005b1c10
+// CreateObject0x005b1c10
+
+// LIBRARY: KNIGHTRIDER 0x005b1ff0
+// CreateObject0x005b1ff0
+
 extern "C" int g_registerSink;
 extern "C" int g_registerSink = 0;
 
@@ -134,204 +194,304 @@ extern "C" int RegisterLoader0x0059a580(const char* p_name, void (*p_create)())
     return p_name != 0 && p_create != 0;
 }
 
-extern "C" void CreateObject0x00569b10()
+extern "C" void CreateObject0x0046a460()
 {
     g_registerSink = 1;
 }
 
-extern "C" void CreateObject0x00569f80()
+extern "C" void CreateObject0x0046c120()
 {
     g_registerSink = 2;
 }
 
-extern "C" void CreateObject0x0056a790()
+extern "C" void CreateObject0x0046d080()
 {
     g_registerSink = 3;
 }
 
-extern "C" void CreateObject0x0056cfe0()
+extern "C" void CreateObject0x0046d840()
 {
     g_registerSink = 4;
 }
 
-extern "C" void CreateObject0x005717b0()
+extern "C" void CreateObject0x0046e090()
 {
     g_registerSink = 5;
 }
 
-extern "C" void CreateObject0x00572a00()
+extern "C" void CreateObject0x004722e0()
 {
     g_registerSink = 6;
 }
 
-extern "C" void CreateObject0x00578060()
+extern "C" void CreateObject0x00474860()
 {
     g_registerSink = 7;
 }
 
-extern "C" void CreateObject0x00578560()
+extern "C" void CreateObject0x00474e30()
 {
     g_registerSink = 8;
 }
 
-extern "C" void CreateObject0x00579920()
+extern "C" void CreateObject0x004a97c0()
 {
     g_registerSink = 9;
 }
 
-extern "C" void CreateObject0x0057a530()
+extern "C" void CreateObject0x004b1f30()
 {
     g_registerSink = 10;
 }
 
-extern "C" void CreateObject0x0057ac30()
+extern "C" void CreateObject0x004b25e0()
 {
     g_registerSink = 11;
 }
 
-extern "C" void CreateObject0x0057e4e0()
+extern "C" void CreateObject0x004d2120()
 {
     g_registerSink = 12;
 }
 
-extern "C" void CreateObject0x0057e870()
+extern "C" void CreateObject0x00569b10()
 {
     g_registerSink = 13;
 }
 
-extern "C" void CreateObject0x0057f4d0()
+extern "C" void CreateObject0x00569f80()
 {
     g_registerSink = 14;
 }
 
-extern "C" void CreateObject0x0057feb0()
+extern "C" void CreateObject0x0056a790()
 {
     g_registerSink = 15;
 }
 
-extern "C" void CreateObject0x00582fb0()
+extern "C" void CreateObject0x0056cfe0()
 {
     g_registerSink = 16;
 }
 
-extern "C" void CreateObject0x0058cef0()
+extern "C" void CreateObject0x005717b0()
 {
     g_registerSink = 17;
 }
 
-extern "C" void CreateObject0x0058dd00()
+extern "C" void CreateObject0x00572a00()
 {
     g_registerSink = 18;
 }
 
-extern "C" void CreateObject0x0058f680()
+extern "C" void CreateObject0x00578060()
 {
     g_registerSink = 19;
 }
 
-extern "C" void CreateObject0x00591590()
+extern "C" void CreateObject0x00578560()
 {
     g_registerSink = 20;
 }
 
-extern "C" void CreateObject0x00591e10()
+extern "C" void CreateObject0x00579920()
 {
     g_registerSink = 21;
 }
 
-extern "C" void CreateObject0x00592ca0()
+extern "C" void CreateObject0x0057a530()
 {
     g_registerSink = 22;
 }
 
-extern "C" void CreateObject0x00593fe0()
+extern "C" void CreateObject0x0057ac30()
 {
     g_registerSink = 23;
 }
 
-extern "C" void CreateObject0x00594450()
+extern "C" void CreateObject0x0057e4e0()
 {
     g_registerSink = 24;
 }
 
-extern "C" void CreateObject0x00595190()
+extern "C" void CreateObject0x0057e870()
 {
     g_registerSink = 25;
 }
 
-extern "C" void CreateObject0x00595f20()
+extern "C" void CreateObject0x0057f4d0()
 {
     g_registerSink = 26;
 }
 
-extern "C" void CreateObject0x00596670()
+extern "C" void CreateObject0x0057feb0()
 {
     g_registerSink = 27;
 }
 
-extern "C" void CreateObject0x00597190()
+extern "C" void CreateObject0x00582fb0()
 {
     g_registerSink = 28;
 }
 
-extern "C" void CreateObject0x00597ea0()
+extern "C" void CreateObject0x0058cef0()
 {
     g_registerSink = 29;
 }
 
-extern "C" void CreateObject0x00598450()
+extern "C" void CreateObject0x0058dd00()
 {
     g_registerSink = 30;
 }
 
-extern "C" void CreateObject0x00598cf0()
+extern "C" void CreateObject0x0058f680()
 {
     g_registerSink = 31;
 }
 
-extern "C" void CreateObject0x0059b470()
+extern "C" void CreateObject0x00591590()
 {
     g_registerSink = 32;
 }
 
-extern "C" void CreateObject0x0059cb40()
+extern "C" void CreateObject0x00591e10()
 {
     g_registerSink = 33;
 }
 
-extern "C" void CreateObject0x0059e850()
+extern "C" void CreateObject0x00592ca0()
 {
     g_registerSink = 34;
 }
 
-extern "C" void CreateObject0x0059fc80()
+extern "C" void CreateObject0x00593fe0()
 {
     g_registerSink = 35;
 }
 
-extern "C" void CreateObject0x005a2f40()
+extern "C" void CreateObject0x00594450()
 {
     g_registerSink = 36;
 }
 
-extern "C" void CreateObject0x005a3440()
+extern "C" void CreateObject0x00595190()
 {
     g_registerSink = 37;
 }
 
-extern "C" void CreateObject0x005ad680()
+extern "C" void CreateObject0x00595f20()
 {
     g_registerSink = 38;
 }
 
-extern "C" void CreateObject0x005adbd0()
+extern "C" void CreateObject0x00596670()
 {
     g_registerSink = 39;
 }
 
-extern "C" void CreateObject0x005ae2b0()
+extern "C" void CreateObject0x00597190()
 {
     g_registerSink = 40;
+}
+
+extern "C" void CreateObject0x00597ea0()
+{
+    g_registerSink = 41;
+}
+
+extern "C" void CreateObject0x00598450()
+{
+    g_registerSink = 42;
+}
+
+extern "C" void CreateObject0x00598cf0()
+{
+    g_registerSink = 43;
+}
+
+extern "C" void CreateObject0x0059b470()
+{
+    g_registerSink = 44;
+}
+
+extern "C" void CreateObject0x0059cb40()
+{
+    g_registerSink = 45;
+}
+
+extern "C" void CreateObject0x0059e850()
+{
+    g_registerSink = 46;
+}
+
+extern "C" void CreateObject0x0059fc80()
+{
+    g_registerSink = 47;
+}
+
+extern "C" void CreateObject0x005a2f40()
+{
+    g_registerSink = 48;
+}
+
+extern "C" void CreateObject0x005a3440()
+{
+    g_registerSink = 49;
+}
+
+extern "C" void CreateObject0x005ad680()
+{
+    g_registerSink = 50;
+}
+
+extern "C" void CreateObject0x005adbd0()
+{
+    g_registerSink = 51;
+}
+
+extern "C" void CreateObject0x005ae2b0()
+{
+    g_registerSink = 52;
+}
+
+extern "C" void CreateObject0x005aed70()
+{
+    g_registerSink = 53;
+}
+
+extern "C" void CreateObject0x005af530()
+{
+    g_registerSink = 54;
+}
+
+extern "C" void CreateObject0x005afe60()
+{
+    g_registerSink = 55;
+}
+
+extern "C" void CreateObject0x005b03a0()
+{
+    g_registerSink = 56;
+}
+
+extern "C" void CreateObject0x005b09f0()
+{
+    g_registerSink = 57;
+}
+
+extern "C" void CreateObject0x005b0fd0()
+{
+    g_registerSink = 58;
+}
+
+extern "C" void CreateObject0x005b1c10()
+{
+    g_registerSink = 59;
+}
+
+extern "C" void CreateObject0x005b1ff0()
+{
+    g_registerSink = 60;
 }
 #pragma auto_inline(on)
 
@@ -494,3 +654,83 @@ int g_unk0x00659624 = RegisterLoader0x0059a580("NiTriShape", CreateObject0x005ad
 // GLOBAL: KNIGHTRIDER 0x00659618
 // g_unk0x00659618
 int g_unk0x00659618 = RegisterLoader0x0059a580("NiTriShapeDynamicData", CreateObject0x005ae2b0);
+
+// GLOBAL: KNIGHTRIDER 0x006595c8
+// g_unk0x006595c8
+int g_unk0x006595c8 = RegisterLoader0x0059a580("NiTriStripData", CreateObject0x005af530);
+
+// GLOBAL: KNIGHTRIDER 0x006594f0
+// g_unk0x006594f0
+int g_unk0x006594f0 = RegisterLoader0x0059a580("NiTriStrip", CreateObject0x005aed70);
+
+// GLOBAL: KNIGHTRIDER 0x006594ec
+// g_unk0x006594ec
+int g_unk0x006594ec = RegisterLoader0x0059a580("NiTriStripsData", CreateObject0x005b03a0);
+
+// GLOBAL: KNIGHTRIDER 0x00659504
+// g_unk0x00659504
+int g_unk0x00659504 = RegisterLoader0x0059a580("NiTriStrips", CreateObject0x005afe60);
+
+// GLOBAL: KNIGHTRIDER 0x006595f8
+// g_unk0x006595f8
+int g_unk0x006595f8 = RegisterLoader0x0059a580("NiVertexColorProperty", CreateObject0x005b09f0);
+
+// GLOBAL: KNIGHTRIDER 0x0065952c
+// g_unk0x0065952c
+int g_unk0x0065952c = RegisterLoader0x0059a580("NiVertWeightsExtraData", CreateObject0x005b0fd0);
+
+// GLOBAL: KNIGHTRIDER 0x006595dc
+// g_unk0x006595dc
+int g_unk0x006595dc = RegisterLoader0x0059a580("NiWireframeProperty", CreateObject0x005b1c10);
+
+// GLOBAL: KNIGHTRIDER 0x00659530
+// g_unk0x00659530
+int g_unk0x00659530 = RegisterLoader0x0059a580("NiZBufferProperty", CreateObject0x005b1ff0);
+
+// GLOBAL: KNIGHTRIDER 0x0065958c
+// g_unk0x0065958c
+int g_unk0x0065958c = RegisterLoader0x0059a580("NiDaviShadowSkinStreamable", CreateObject0x004a97c0);
+
+// GLOBAL: KNIGHTRIDER 0x00659604
+// g_unk0x00659604
+int g_unk0x00659604 = RegisterLoader0x0059a580("NiDaviWaypointsStreamable", CreateObject0x004b25e0);
+
+// GLOBAL: KNIGHTRIDER 0x00659534
+// g_unk0x00659534
+int g_unk0x00659534 = RegisterLoader0x0059a580("NiDaviChunkListStreamable", CreateObject0x004b1f30);
+
+// GLOBAL: KNIGHTRIDER 0x006595fc
+// g_unk0x006595fc
+int g_unk0x006595fc = RegisterLoader0x0059a580("NiDaviPhysicsStreamable", CreateObject0x004d2120);
+
+// GLOBAL: KNIGHTRIDER 0x006594fc
+// g_unk0x006594fc
+int g_unk0x006594fc = RegisterLoader0x0059a580("NiPosData", CreateObject0x00474e30);
+
+// GLOBAL: KNIGHTRIDER 0x006595b4
+// g_unk0x006595b4
+int g_unk0x006595b4 = RegisterLoader0x0059a580("NiFloatData", CreateObject0x0046d840);
+
+// GLOBAL: KNIGHTRIDER 0x00659580
+// g_unk0x00659580
+int g_unk0x00659580 = RegisterLoader0x0059a580("NiPathController", CreateObject0x00474860);
+
+// GLOBAL: KNIGHTRIDER 0x0065955c
+// g_unk0x0065955c
+int g_unk0x0065955c = RegisterLoader0x0059a580("NiAlphaController", CreateObject0x0046a460);
+
+// GLOBAL: KNIGHTRIDER 0x00659614
+// g_unk0x00659614
+int g_unk0x00659614 = RegisterLoader0x0059a580("NiColorData", CreateObject0x0046c120);
+
+// GLOBAL: KNIGHTRIDER 0x00659560
+// g_unk0x00659560
+int g_unk0x00659560 = RegisterLoader0x0059a580("NiFlipController", CreateObject0x0046d080);
+
+// GLOBAL: KNIGHTRIDER 0x00659558
+// g_unk0x00659558
+int g_unk0x00659558 = RegisterLoader0x0059a580("NiMorphData", CreateObject0x004722e0);
+
+// GLOBAL: KNIGHTRIDER 0x006595e4
+// g_unk0x006595e4
+int g_unk0x006595e4 = RegisterLoader0x0059a580("NiGeomMorpherController", CreateObject0x0046e090);
