@@ -294,3 +294,27 @@ DaviString g_unk0x006591b8("RayOffsetUp");
 // GLOBAL: KNIGHTRIDER 0x00659298
 // g_unk0x00659298
 DaviString g_unk0x00659298("StablePosRayLength");
+
+// GLOBAL: KNIGHTRIDER 0x006592e4
+// g_unk0x006592e4
+DaviString g_unk0x006592e4("SpeedReductionFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006593c4
+// g_unk0x006593c4
+DaviString g_unk0x006593c4("TURBOBOOST");
+
+// GLOBAL: KNIGHTRIDER 0x00659340
+// g_unk0x00659340
+DaviString g_unk0x00659340("SKIMODE");
+
+// GLOBAL: KNIGHTRIDER 0x00659104
+// g_unk0x00659104
+DaviString g_unk0x00659104("DOWNFORCE");
+
+// GLOBAL: KNIGHTRIDER 0x00659384
+// g_unk0x00659384
+DaviString g_unk0x00659384("ROT_COL_CLIPPING");
+
+// GLOBAL: KNIGHTRIDER 0x00659408
+// g_unk0x00659408
+DaviString g_unk0x00659408("UseRotVelColClipping");
