@@ -35,6 +35,9 @@ public:
 class CDaviCameraPropertyDynamic : public CDaviCameraProperty {
 public:
     CDaviCameraPropertyDynamic();
+
+public:
+    virtual ~CDaviCameraPropertyDynamic();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041e460
@@ -46,6 +49,9 @@ CDaviCameraPropertyDynamic::CDaviCameraPropertyDynamic() : CDaviCameraProperty("
 class CDaviCameraPropertyStaticSkyBox : public CDaviCameraPropertyStatic {
 public:
     CDaviCameraPropertyStaticSkyBox();
+
+public:
+    virtual ~CDaviCameraPropertyStaticSkyBox();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041f9f0
@@ -98,6 +104,9 @@ CEnvironmentalSoundTriggerType::CEnvironmentalSoundTriggerType() : CDaviGameObje
 class CDaviGameObjectCollisionFilterType : public CDaviGameObjectWithPhysicsType {
 public:
     CDaviGameObjectCollisionFilterType();
+
+public:
+    virtual ~CDaviGameObjectCollisionFilterType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052e670
@@ -149,3 +158,32 @@ public:
 CDGOOverlayElementAnimableTextType::CDGOOverlayElementAnimableTextType() : CDGOOverlayElementAnimableType("OverlayElementAnimableText")
 {
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x0041e4c0
+CDaviCameraPropertyDynamic::~CDaviCameraPropertyDynamic()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041e4a0
+// CDaviCameraPropertyDynamic::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0041fa50
+CDaviCameraPropertyStaticSkyBox::~CDaviCameraPropertyStaticSkyBox()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041fa30
+// CDaviCameraPropertyStaticSkyBox::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0052e6d0
+CDaviGameObjectCollisionFilterType::~CDaviGameObjectCollisionFilterType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0052e6b0
+// CDaviGameObjectCollisionFilterType::`scalar deleting destructor'
+
+#pragma auto_inline(on)

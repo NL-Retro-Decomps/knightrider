@@ -10,8 +10,11 @@ public:
     void Unk0x004043e0(int p_unused, int p_value);
 
 private:
-    char m_unk0x00[0x10];
+    char m_unk0x04[0xc];
     CameraStaticEffect* m_unk0x10;
+
+public:
+    virtual ~CAppCameraPropertyStaticDebugInfo();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004043e0
@@ -27,8 +30,11 @@ public:
     void Unk0x0040b460(int p_unused, int p_value);
 
 private:
-    char m_unk0x00[0x0c];
+    char m_unk0x04[0x8];
     CameraStaticEffect* m_unk0x0c;
+
+public:
+    virtual ~CAppCameraPropertyStaticMissionResultView();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0040b460
@@ -46,8 +52,11 @@ public:
 private:
     void Unk0x00404510(int p_unk);
 
-    char m_unk0x00[0x0c];
+    char m_unk0x04[0x8];
     bool m_unk0x0c;
+
+public:
+    virtual ~CAppCameraPropertyStaticKittInfo();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00404aa0
@@ -57,3 +66,32 @@ void CAppCameraPropertyStaticKittInfo::Unk0x00404aa0(int p_unk)
         Unk0x00404510(p_unk);
     }
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00404060
+CAppCameraPropertyStaticDebugInfo::~CAppCameraPropertyStaticDebugInfo()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00404040
+// CAppCameraPropertyStaticDebugInfo::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00404470
+CAppCameraPropertyStaticKittInfo::~CAppCameraPropertyStaticKittInfo()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00404450
+// CAppCameraPropertyStaticKittInfo::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0040af50
+CAppCameraPropertyStaticMissionResultView::~CAppCameraPropertyStaticMissionResultView()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0040af30
+// CAppCameraPropertyStaticMissionResultView::`scalar deleting destructor'
+
+#pragma auto_inline(on)
