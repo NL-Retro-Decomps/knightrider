@@ -438,3 +438,383 @@ DaviString g_unk0x00659248("IntroCamera");
 // GLOBAL: KNIGHTRIDER 0x00659350
 // g_unk0x00659350
 DaviString g_unk0x00659350("IntroCamera.Target");
+
+// GLOBAL: KNIGHTRIDER 0x0065949c
+// g_unk0x0065949c
+DaviString g_unk0x0065949c("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x00659474
+// g_unk0x00659474
+DaviString g_unk0x00659474("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065947c
+// g_unk0x0065947c
+DaviString g_unk0x0065947c("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x00659488
+// g_unk0x00659488
+DaviString g_unk0x00659488("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x00659480
+// g_unk0x00659480
+DaviString g_unk0x00659480("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x006594a4
+// g_unk0x006594a4
+DaviString g_unk0x006594a4("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x006594a8
+// g_unk0x006594a8
+DaviString g_unk0x006594a8("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x00659490
+// g_unk0x00659490
+DaviString g_unk0x00659490("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065946c
+// g_unk0x0065946c
+DaviString g_unk0x0065946c("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x006594a0
+// g_unk0x006594a0
+DaviString g_unk0x006594a0("MovieEffect");
+
+// GLOBAL: KNIGHTRIDER 0x0065948c
+// g_unk0x0065948c
+DaviString g_unk0x0065948c("KITT_Data.ini");
+
+// GLOBAL: KNIGHTRIDER 0x006594dc
+// g_unk0x006594dc
+DaviString g_unk0x006594dc("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x006594b4
+// g_unk0x006594b4
+DaviString g_unk0x006594b4("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x006594bc
+// g_unk0x006594bc
+DaviString g_unk0x006594bc("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x006594c8
+// g_unk0x006594c8
+DaviString g_unk0x006594c8("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x006594c0
+// g_unk0x006594c0
+DaviString g_unk0x006594c0("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x006594e4
+// g_unk0x006594e4
+DaviString g_unk0x006594e4("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x006594e8
+// g_unk0x006594e8
+DaviString g_unk0x006594e8("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x006594d0
+// g_unk0x006594d0
+DaviString g_unk0x006594d0("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x006594ac
+// g_unk0x006594ac
+DaviString g_unk0x006594ac("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x006594e0
+// g_unk0x006594e0
+DaviString g_unk0x006594e0("MovieEffect");
+
+// GLOBAL: KNIGHTRIDER 0x006594cc
+// g_unk0x006594cc
+DaviString g_unk0x006594cc("KITT_Data.ini");
+
+// GLOBAL: KNIGHTRIDER 0x00659640
+// g_unk0x00659640
+DaviString g_unk0x00659640("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065962c
+// g_unk0x0065962c
+DaviString g_unk0x0065962c("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x00659630
+// g_unk0x00659630
+DaviString g_unk0x00659630("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x00659638
+// g_unk0x00659638
+DaviString g_unk0x00659638("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x00659634
+// g_unk0x00659634
+DaviString g_unk0x00659634("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x00659644
+// g_unk0x00659644
+DaviString g_unk0x00659644("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x00659648
+// g_unk0x00659648
+DaviString g_unk0x00659648("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065963c
+// g_unk0x0065963c
+DaviString g_unk0x0065963c("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x00659628
+// g_unk0x00659628
+DaviString g_unk0x00659628("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc08
+// g_unk0x0065bc08
+DaviString g_unk0x0065bc08("Smoke.tga");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc8c
+// g_unk0x0065bc8c
+DaviString g_unk0x0065bc8c("General");
+
+// GLOBAL: KNIGHTRIDER 0x0065bcb0
+// g_unk0x0065bcb0
+DaviString g_unk0x0065bcb0("Route");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc60
+// g_unk0x0065bc60
+DaviString g_unk0x0065bc60("normalrace");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc78
+// g_unk0x0065bc78
+DaviString g_unk0x0065bc78("None");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc40
+// g_unk0x0065bc40
+DaviString g_unk0x0065bc40("function");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc74
+// g_unk0x0065bc74
+DaviString g_unk0x0065bc74("0");
+
+// GLOBAL: KNIGHTRIDER 0x0065bca8
+// g_unk0x0065bca8
+DaviString g_unk0x0065bca8("1");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc84
+// g_unk0x0065bc84
+DaviString g_unk0x0065bc84("Physics");
+
+// GLOBAL: KNIGHTRIDER 0x0065bc90
+// g_unk0x0065bc90
+DaviString g_unk0x0065bc90("RemoveGraphics");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3bc
+// g_unk0x0065c3bc
+DaviString g_unk0x0065c3bc("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3a4
+// g_unk0x0065c3a4
+DaviString g_unk0x0065c3a4("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3ac
+// g_unk0x0065c3ac
+DaviString g_unk0x0065c3ac("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3b4
+// g_unk0x0065c3b4
+DaviString g_unk0x0065c3b4("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3b0
+// g_unk0x0065c3b0
+DaviString g_unk0x0065c3b0("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3c0
+// g_unk0x0065c3c0
+DaviString g_unk0x0065c3c0("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3c4
+// g_unk0x0065c3c4
+DaviString g_unk0x0065c3c4("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3b8
+// g_unk0x0065c3b8
+DaviString g_unk0x0065c3b8("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3a0
+// g_unk0x0065c3a0
+DaviString g_unk0x0065c3a0("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3ec
+// g_unk0x0065c3ec
+DaviString g_unk0x0065c3ec("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3d0
+// g_unk0x0065c3d0
+DaviString g_unk0x0065c3d0("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3d8
+// g_unk0x0065c3d8
+DaviString g_unk0x0065c3d8("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3e0
+// g_unk0x0065c3e0
+DaviString g_unk0x0065c3e0("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3dc
+// g_unk0x0065c3dc
+DaviString g_unk0x0065c3dc("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3f0
+// g_unk0x0065c3f0
+DaviString g_unk0x0065c3f0("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3f4
+// g_unk0x0065c3f4
+DaviString g_unk0x0065c3f4("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3e8
+// g_unk0x0065c3e8
+DaviString g_unk0x0065c3e8("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3cc
+// g_unk0x0065c3cc
+DaviString g_unk0x0065c3cc("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065c414
+// g_unk0x0065c414
+DaviString g_unk0x0065c414("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3fc
+// g_unk0x0065c3fc
+DaviString g_unk0x0065c3fc("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c404
+// g_unk0x0065c404
+DaviString g_unk0x0065c404("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c40c
+// g_unk0x0065c40c
+DaviString g_unk0x0065c40c("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c408
+// g_unk0x0065c408
+DaviString g_unk0x0065c408("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c418
+// g_unk0x0065c418
+DaviString g_unk0x0065c418("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c41c
+// g_unk0x0065c41c
+DaviString g_unk0x0065c41c("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c410
+// g_unk0x0065c410
+DaviString g_unk0x0065c410("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c3f8
+// g_unk0x0065c3f8
+DaviString g_unk0x0065c3f8("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065c43c
+// g_unk0x0065c43c
+DaviString g_unk0x0065c43c("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c424
+// g_unk0x0065c424
+DaviString g_unk0x0065c424("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c42c
+// g_unk0x0065c42c
+DaviString g_unk0x0065c42c("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c434
+// g_unk0x0065c434
+DaviString g_unk0x0065c434("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c430
+// g_unk0x0065c430
+DaviString g_unk0x0065c430("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c440
+// g_unk0x0065c440
+DaviString g_unk0x0065c440("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c444
+// g_unk0x0065c444
+DaviString g_unk0x0065c444("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c438
+// g_unk0x0065c438
+DaviString g_unk0x0065c438("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c420
+// g_unk0x0065c420
+DaviString g_unk0x0065c420("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065c464
+// g_unk0x0065c464
+DaviString g_unk0x0065c464("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c44c
+// g_unk0x0065c44c
+DaviString g_unk0x0065c44c("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c454
+// g_unk0x0065c454
+DaviString g_unk0x0065c454("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c45c
+// g_unk0x0065c45c
+DaviString g_unk0x0065c45c("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c458
+// g_unk0x0065c458
+DaviString g_unk0x0065c458("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c468
+// g_unk0x0065c468
+DaviString g_unk0x0065c468("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c46c
+// g_unk0x0065c46c
+DaviString g_unk0x0065c46c("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c460
+// g_unk0x0065c460
+DaviString g_unk0x0065c460("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c448
+// g_unk0x0065c448
+DaviString g_unk0x0065c448("<no value>");
+
+// GLOBAL: KNIGHTRIDER 0x0065c48c
+// g_unk0x0065c48c
+DaviString g_unk0x0065c48c("CFixedProperty");
+
+// GLOBAL: KNIGHTRIDER 0x0065c474
+// g_unk0x0065c474
+DaviString g_unk0x0065c474("CFixedPropInt");
+
+// GLOBAL: KNIGHTRIDER 0x0065c47c
+// g_unk0x0065c47c
+DaviString g_unk0x0065c47c("CFixedPropIntList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c484
+// g_unk0x0065c484
+DaviString g_unk0x0065c484("CFixedPropFloat");
+
+// GLOBAL: KNIGHTRIDER 0x0065c480
+// g_unk0x0065c480
+DaviString g_unk0x0065c480("CFixedPropFloatList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c490
+// g_unk0x0065c490
+DaviString g_unk0x0065c490("CFixedPropString");
+
+// GLOBAL: KNIGHTRIDER 0x0065c494
+// g_unk0x0065c494
+DaviString g_unk0x0065c494("CFixedPropFK");
+
+// GLOBAL: KNIGHTRIDER 0x0065c488
+// g_unk0x0065c488
+DaviString g_unk0x0065c488("CFixedPropFKList");
+
+// GLOBAL: KNIGHTRIDER 0x0065c470
+// g_unk0x0065c470
+DaviString g_unk0x0065c470("<no value>");
