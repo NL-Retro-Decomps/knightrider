@@ -366,3 +366,27 @@ DaviString g_unk0x006591b0("PowerRatioAtLowSpeed");
 // GLOBAL: KNIGHTRIDER 0x006590f0
 // g_unk0x006590f0
 DaviString g_unk0x006590f0("PowerRatioAtHighSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x0065932c
+// g_unk0x0065932c
+DaviString g_unk0x0065932c("LowestFrictionRatio");
+
+// GLOBAL: KNIGHTRIDER 0x006590f4
+// g_unk0x006590f4
+DaviString g_unk0x006590f4("ExtraBrakeFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006593d0
+// g_unk0x006593d0
+DaviString g_unk0x006593d0("EXTRA");
+
+// GLOBAL: KNIGHTRIDER 0x006593e0
+// g_unk0x006593e0
+DaviString g_unk0x006593e0("RearFricFactor");
+
+// GLOBAL: KNIGHTRIDER 0x0065924c
+// g_unk0x0065924c
+DaviString g_unk0x0065924c("FrontFricFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006593b0
+// g_unk0x006593b0
+DaviString g_unk0x006593b0("EnginePower");
