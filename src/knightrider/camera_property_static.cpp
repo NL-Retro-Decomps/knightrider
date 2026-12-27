@@ -35,7 +35,6 @@ public:
     void Unk0x0040b460(int p_unused, int p_value);
 
 private:
-    char m_unk0x04[0x8]; // members of the bases
     CDaviRCPtr<CDaviRC> m_unk0x0c; // 0x0c: a CameraStaticEffect
 
 public:

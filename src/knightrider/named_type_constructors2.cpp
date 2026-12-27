@@ -6,17 +6,10 @@
 #include "form_bases.h"
 
 // Declared only as far as needed here: its constructor is not matched yet.
-class CDGOOverlayElementType {
+class CDGOOverlayElementType : public CDaviMenuNodeType {
 public:
     CDGOOverlayElementType(const DaviString& p_name);
     virtual ~CDGOOverlayElementType();
-};
-
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviCameraProperty {
-public:
-    CDaviCameraProperty(const DaviString& p_name);
-    virtual ~CDaviCameraProperty();
 };
 
 // Declared only as far as needed here: its constructor is not matched yet.
