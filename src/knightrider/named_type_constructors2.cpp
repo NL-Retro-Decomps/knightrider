@@ -243,16 +243,44 @@ CDGOOverlayElementAnimableType::CDGOOverlayElementAnimableType() : CDGOOverlayEl
 {
 }
 
+class CDGOOverlayElementAnimableText;
+
 // VTABLE: KNIGHTRIDER 0x00618764
 class CDGOOverlayElementAnimableTextType : public CDGOOverlayElementAnimableType {
 public:
     CDGOOverlayElementAnimableTextType();
+    CDGOOverlayElementAnimableText* Unk0x00552680(void* p_unk); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x00552640
 CDGOOverlayElementAnimableTextType::CDGOOverlayElementAnimableTextType() : CDGOOverlayElementAnimableType("OverlayElementAnimableText")
 {
 }
+
+// The constructor of CDGOOverlayElementAnimableText (0x00552760) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line. The size is what the program passes to operator new.
+#pragma auto_inline(off)
+// name guessed
+class CDGOOverlayElementAnimableText {
+public:
+    CDGOOverlayElementAnimableText(void* p_unk, CDGOOverlayElementAnimableTextType* p_type);
+
+private:
+    char m_unk0x00[0x194];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00552680
+CDGOOverlayElementAnimableText* CDGOOverlayElementAnimableTextType::Unk0x00552680(void* p_unk)
+{
+    return new CDGOOverlayElementAnimableText(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x00552760
+CDGOOverlayElementAnimableText::CDGOOverlayElementAnimableText(void* p_unk, CDGOOverlayElementAnimableTextType* p_type)
+{
+}
+#pragma auto_inline(on)
 
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
