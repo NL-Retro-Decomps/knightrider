@@ -78,3 +78,27 @@ DaviString g_unk0x006591bc("OffGroundCenterDF");
 // GLOBAL: KNIGHTRIDER 0x0065929c
 // g_unk0x0065929c
 DaviString g_unk0x0065929c("OffGroundWheelDF");
+
+// GLOBAL: KNIGHTRIDER 0x006592b0
+// g_unk0x006592b0
+DaviString g_unk0x006592b0("OnGroundCenterDF");
+
+// GLOBAL: KNIGHTRIDER 0x0065914c
+// g_unk0x0065914c
+DaviString g_unk0x0065914c("OnGroundWheelDF");
+
+// GLOBAL: KNIGHTRIDER 0x00659388
+// g_unk0x00659388
+DaviString g_unk0x00659388("OnGroundStretchDF");
+
+// GLOBAL: KNIGHTRIDER 0x00659100
+// g_unk0x00659100
+DaviString g_unk0x00659100("OffGroundCenterDF");
+
+// GLOBAL: KNIGHTRIDER 0x006592ac
+// g_unk0x006592ac
+DaviString g_unk0x006592ac("OffGroundWheelDF");
+
+// GLOBAL: KNIGHTRIDER 0x0065923c
+// g_unk0x0065923c
+DaviString g_unk0x0065923c("PowerSlideForce");
