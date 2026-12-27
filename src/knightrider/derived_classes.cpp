@@ -2,10 +2,24 @@
 // game's (from its RTTI). The parameter's type and the order of the classes are ours, and the classes are
 // declared only as far as needed here.
 
-class CAppGameState {
+// As far as the destructor of CAppGameState shows it.
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    char m_unk0x04[0x24];
+};
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+// VTABLE: KNIGHTRIDER 0x0060e6a8
+class CAppGameState : public CDaviGameState {
 public:
     CAppGameState(int p_unk0x04);
     virtual ~CAppGameState();
+
+    CDaviRCPtr<CDaviRC> m_unk0x28; // 0x28
 };
 
 // VTABLE: KNIGHTRIDER 0x0060e9b8
@@ -164,7 +178,7 @@ CPhysicalControllerMotion::~CPhysicalControllerMotion()
 // The destructors of the bases are not matched yet; these stubs only carry their addresses.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0040b640
+// FUNCTION: KNIGHTRIDER 0x0040b640
 CAppGameState::~CAppGameState()
 {
 }
