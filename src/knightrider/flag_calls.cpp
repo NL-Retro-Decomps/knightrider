@@ -1,6 +1,20 @@
 // Methods that call another method of the same object when a flag is set. All names are ours. The methods
 // that are called are not matched yet; their empty bodies only carry the addresses.
 
+#include "davi_rc_ptr.h"
+
+class CUnkHeld {
+public:
+    void AddRef();
+    void Release();
+};
+
+// As in small_methods2.cpp and menu_state_changes.cpp.
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held);
+};
+
 struct CUnk0x00532ff0Sub {
     char m_unk0x00[0x14];
     bool m_unk0x14;
@@ -18,7 +32,7 @@ public:
     virtual bool Unk0x24();
 };
 
-class CUnk0x00532ff0 {
+class CUnk0x00532ff0 : public CUnkCallee0x004be8a0 {
 public:
     void Unk0x00532ff0();
     void Unk0x005332e0();
@@ -88,9 +102,10 @@ void CUnk0x00532ff0::Unk0x00533770()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00533810
+// FUNCTION: KNIGHTRIDER 0x00533810
 void CUnk0x00532ff0::Unk0x00533810()
 {
+    Unk0x004be8a0(2, 0);
 }
 
 // STUB: KNIGHTRIDER 0x00533830
