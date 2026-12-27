@@ -73,7 +73,10 @@ public:
     CEffectDeformerBend(void* p_unk, CEffectDeformerBendType* p_type);
 
 private:
-    char m_unk0x00[0x118];
+    char m_unk0x04[0x114];
+
+public:
+    virtual ~CEffectDeformerBend();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004eef10
@@ -185,7 +188,10 @@ public:
     CEffectTrail(void* p_unk, CEffectTrailType* p_type);
 
 private:
-    char m_unk0x00[0x11c];
+    char m_unk0x04[0x118];
+
+public:
+    virtual ~CEffectTrail();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f9f10
@@ -201,7 +207,10 @@ public:
     CDaviGameObjectGraphicalVehicle(void* p_unk, CDaviGameObjectGraphicalVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x274];
+    char m_unk0x04[0x270];
+
+public:
+    virtual ~CDaviGameObjectGraphicalVehicle();
 };
 
 class CDaviGameObjectGraphicalVehicleType {
@@ -222,12 +231,18 @@ public:
     CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x3b0];
+    char m_unk0x04[0x3ac];
+
+public:
+    virtual ~CPlayerVehicle();
 };
 
 class CPlayerVehicleType {
 public:
     CPlayerVehicle* Unk0x00509700(void* p_unk);
+
+public:
+    virtual ~CPlayerVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00509700
@@ -243,12 +258,18 @@ public:
     CVehicle(void* p_unk, CVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x318];
+    char m_unk0x04[0x314];
+
+public:
+    virtual ~CVehicle();
 };
 
 class CVehicleType {
 public:
     CVehicle* Unk0x0050ed60(void* p_unk);
+
+public:
+    virtual ~CVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050ed60
@@ -264,12 +285,18 @@ public:
     CAICheapTrafficVehicle(void* p_unk, CAICheapTrafficVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x2f0];
+    char m_unk0x04[0x2ec];
+
+public:
+    virtual ~CAICheapTrafficVehicle();
 };
 
 class CAICheapTrafficVehicleType {
 public:
     CAICheapTrafficVehicle* Unk0x0051fac0(void* p_unk);
+
+public:
+    virtual ~CAICheapTrafficVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051fac0
@@ -291,6 +318,9 @@ private:
 class CDGOTriggerVehicleRespawnType {
 public:
     CDGOTriggerVehicleRespawn* Unk0x00527e80(void* p_unk);
+
+public:
+    virtual ~CDGOTriggerVehicleRespawnType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00527e80
@@ -315,7 +345,10 @@ public:
     CDaviGameObjectSPOSimWait(void* p_unk, CDaviGameObjectSPOSimWaitType* p_type);
 
 private:
-    char m_unk0x00[0x100];
+    char m_unk0x04[0xfc];
+
+public:
+    virtual ~CDaviGameObjectSPOSimWait();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052a9d0
@@ -323,3 +356,96 @@ CDaviGameObjectSPOSimWait* CDaviGameObjectSPOSimWaitType::Unk0x0052a9d0(void* p_
 {
     return new CDaviGameObjectSPOSimWait(p_unk, this);
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x004ef010
+CEffectDeformerBend::~CEffectDeformerBend()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004eeff0
+// CEffectDeformerBend::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004fa120
+CEffectTrail::~CEffectTrail()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004fa100
+// CEffectTrail::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00503320
+CDaviGameObjectGraphicalVehicle::~CDaviGameObjectGraphicalVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00503300
+// CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x005096f0
+CPlayerVehicleType::~CPlayerVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x005096d0
+// CPlayerVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x005097b0
+CPlayerVehicle::~CPlayerVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00509790
+// CPlayerVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0050edb0
+CVehicleType::~CVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0050ed90
+// CVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0050f690
+CVehicle::~CVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0050f670
+// CVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0051f990
+CAICheapTrafficVehicleType::~CAICheapTrafficVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0051f970
+// CAICheapTrafficVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00520330
+CAICheapTrafficVehicle::~CAICheapTrafficVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00520310
+// CAICheapTrafficVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00527eb0
+CDGOTriggerVehicleRespawnType::~CDGOTriggerVehicleRespawnType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00527d70
+// CDGOTriggerVehicleRespawnType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0052aa70
+CDaviGameObjectSPOSimWait::~CDaviGameObjectSPOSimWait()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0052aa50
+// CDaviGameObjectSPOSimWait::`scalar deleting destructor'
+
+#pragma auto_inline(on)

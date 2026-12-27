@@ -108,6 +108,9 @@ public:
     virtual ~CPhysicalControllerMotion();
 };
 
+// The original does not put these destructors inside the deleting destructors.
+#pragma auto_inline(off)
+
 // FUNCTION: KNIGHTRIDER 0x004181b0
 CAppGameStateSubmission::~CAppGameStateSubmission()
 {
@@ -185,5 +188,49 @@ CForceSystemType::~CForceSystemType()
 IVP_Controller_Motion::~IVP_Controller_Motion()
 {
 }
+
+#pragma auto_inline(on)
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// SYNTHETIC: KNIGHTRIDER 0x0040b620
+// CAppGameState::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x00418190
+// CAppGameStateSubmission::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x0041e4f0
+// CDaviCameraPropertyDynamicFollow::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x0041e680
+// CDaviCameraPropertyDynamicFollowInside::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x0041e860
+// CDaviCameraPropertyDynamicFollowOutside::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x00427150
+// CGVDownForceSystemType::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x00427240
+// CGVDownForceSystem::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x004279b0
+// CKITTDownForceSystemType::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x00427ab0
+// CKITTDownForceSystem::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x0042b270
+// CKITTTurboBoostSystemType::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x004caaa0
+// CForceSystemType::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x004cab50
+// CForceSystem::`scalar deleting destructor'
+
+// SYNTHETIC: KNIGHTRIDER 0x004cc1a0
+// CPhysicalControllerMotion::`scalar deleting destructor'
 
 #pragma auto_inline(on)

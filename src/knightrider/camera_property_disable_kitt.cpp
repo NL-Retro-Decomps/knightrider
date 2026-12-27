@@ -11,6 +11,9 @@ class CAppCameraPropertyStaticDisableKitt : public CDaviCameraPropertyStatic {
 public:
     void Unk0x00438e50(void* p_unk);
     void Unk0x00438e70(void* p_unk);
+
+public:
+    virtual ~CAppCameraPropertyStaticDisableKitt();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00438e50
@@ -26,3 +29,16 @@ void CAppCameraPropertyStaticDisableKitt::Unk0x00438e70(void* p_unk)
     CameraTargetState* state = CDaviCameraPropertyStatic::Unk0x004076e0(p_unk);
     state->m_unk0x3b0 = 1;
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00438df0
+CAppCameraPropertyStaticDisableKitt::~CAppCameraPropertyStaticDisableKitt()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00438dd0
+// CAppCameraPropertyStaticDisableKitt::`scalar deleting destructor'
+
+#pragma auto_inline(on)

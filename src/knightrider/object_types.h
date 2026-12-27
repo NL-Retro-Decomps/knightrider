@@ -195,6 +195,9 @@ class CGOSafepointTriggerType : public CDGOTriggerVehicleType {
 public:
     CGOSafepointTriggerType();
     CGOSafepointTrigger* Unk0x00426620(void* p_unk);
+
+public:
+    virtual ~CGOSafepointTriggerType();
 };
 
 // Declared only as far as needed here: its constructor is not matched yet.

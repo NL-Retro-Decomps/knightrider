@@ -56,12 +56,18 @@ public:
     CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x3c8];
+    char m_unk0x04[0x3c4];
+
+public:
+    virtual ~CGeneralVehicle();
 };
 
 class CGeneralVehicleType {
 public:
     CGeneralVehicle* Unk0x00421f50(void* p_unk);
+
+public:
+    virtual ~CGeneralVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00421f50
@@ -119,12 +125,18 @@ public:
     CKittVehicle(void* p_unk, CKittVehicleType* p_type);
 
 private:
-    char m_unk0x00[0x594];
+    char m_unk0x04[0x590];
+
+public:
+    virtual ~CKittVehicle();
 };
 
 class CKittVehicleType {
 public:
     CKittVehicle* Unk0x0042c660(void* p_unk);
+
+public:
+    virtual ~CKittVehicleType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0042c660
@@ -146,6 +158,9 @@ private:
 class CMovieCameraTriggerType {
 public:
     CMovieCameraTrigger* Unk0x004317c0(void* p_unk);
+
+public:
+    virtual ~CMovieCameraTriggerType();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004317c0
@@ -159,7 +174,10 @@ public:
     CStaticCamera(void* p_unk, CStaticCameraType* p_type);
 
 private:
-    char m_unk0x00[0xd0];
+    char m_unk0x04[0xcc];
+
+public:
+    virtual ~CStaticCamera();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00432480
@@ -173,7 +191,10 @@ public:
     CStaticCameraTarget(void* p_unk, CStaticCameraTargetType* p_type);
 
 private:
-    char m_unk0x00[0xc8];
+    char m_unk0x04[0xc4];
+
+public:
+    virtual ~CStaticCameraTarget();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00432770
@@ -181,3 +202,64 @@ CStaticCameraTarget* CStaticCameraTargetType::Unk0x00432770(void* p_unk)
 {
     return new CStaticCameraTarget(p_unk, this);
 }
+
+// Deleting destructors. A destructor marked STUB is not matched yet.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00421f40
+CGeneralVehicleType::~CGeneralVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00421f20
+// CGeneralVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004224c0
+CGeneralVehicle::~CGeneralVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004224a0
+// CGeneralVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0042c650
+CKittVehicleType::~CKittVehicleType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0042c630
+// CKittVehicleType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x0042d540
+CKittVehicle::~CKittVehicle()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0042d520
+// CKittVehicle::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004313a0
+CMovieCameraTriggerType::~CMovieCameraTriggerType()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00431380
+// CMovieCameraTriggerType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x00432690
+CStaticCamera::~CStaticCamera()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00432670
+// CStaticCamera::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004329d0
+CStaticCameraTarget::~CStaticCameraTarget()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004329b0
+// CStaticCameraTarget::`scalar deleting destructor'
+
+#pragma auto_inline(on)
