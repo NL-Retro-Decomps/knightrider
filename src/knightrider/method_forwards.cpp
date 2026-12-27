@@ -1,4 +1,6 @@
-// Methods that only hand their argument to another method of the same object. The class names are the
+// Methods that only hand their argument to another method of the same object. The #pragma auto_inline(off)
+
+class names are the
 // game's (from its RTTI). The other names and the types are ours, and so are the CUnk classes that stand
 // for whoever has the method that is called.
 
