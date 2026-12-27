@@ -1,7 +1,5 @@
 # CI
 
-There is no website yet, so the parts of this page about it describe how it will work.
-
 Every pull request is built and compared with the original game. That happens on the project's own server, because the compiler and the game are copyrighted and cannot be downloaded in GitHub's CI.
 
 ## What runs on your pull request

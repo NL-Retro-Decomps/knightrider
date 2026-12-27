@@ -12,7 +12,9 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 2. Copy the service pack's `VC98` over it: `python3 -I tools/build/overlay.py <SP3>/enu/vc98 toolchain/vs6sp3/VC98`.
 3. Copy the service pack's `enu/os/system/msvcep.dll` to `toolchain/vs6sp3/VC98/BIN/C2.DLL`. That is the optimizing back end.
 
-`tools/setup.sh` checks the result. `tools/build/msvc.sh CL ...` runs the compiler under Wine.
+`tools/setup.sh` checks the result, except `COMMON`. `tools/build/msvc.sh CL ...` runs the compiler under Wine.
+
+Without `COMMON` the program still builds and the functions that match still match (CONFIRMED on 2026-12-27: a clean build without it, with all 110 matches). `msvc.sh` then prints `cd: .../COMMON/MSDEV98/BIN: No such file or directory` for every file it compiles.
 
 ## Options
 
