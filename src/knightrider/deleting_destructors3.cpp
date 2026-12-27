@@ -311,6 +311,11 @@ CVoiceMusic::~CVoiceMusic()
 
 class CAudibleVehicle {
 public:
+    class CMaterialBasedDamageSndHandleGroup {
+    public:
+        virtual ~CMaterialBasedDamageSndHandleGroup();
+    };
+
     virtual ~CAudibleVehicle();
 };
 
@@ -408,3 +413,12 @@ CRaceMenuRequesterType::~CRaceMenuRequesterType()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053e0f0
 // CRaceMenuRequesterType::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004fcf30
+CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::~CMaterialBasedDamageSndHandleGroup()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004fcf10
+// CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::`scalar deleting destructor'
+
