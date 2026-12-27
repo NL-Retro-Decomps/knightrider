@@ -1,0 +1,65 @@
+// The constructors of the types of some game objects. The class names are the game's (from its RTTI), the
+// names of the parameters and members are ours. The first constructor is small enough for the compiler to
+// put it in place in the others, as the original does.
+
+#include "shared_bases.h"
+
+// FUNCTION: KNIGHTRIDER 0x004bdda0
+CDaviGameObjectType::CDaviGameObjectType(const DaviString& p_name)
+    : m_unk0x04(0), m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(false), m_unk0x15(false), m_unk0x30(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004b9a20
+CDaviGameObjectEntityType::CDaviGameObjectEntityType(const DaviString& p_name) : CDaviGameObjectType(p_name)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004bad90
+CDaviGameObjectPhantomType::CDaviGameObjectPhantomType(const DaviString& p_name) : CDaviGameObjectType(p_name)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612f80
+class CDaviGameObjectDummyType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectDummyType(const DaviString& p_name);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b9960
+CDaviGameObjectDummyType::CDaviGameObjectDummyType(const DaviString& p_name) : CDaviGameObjectType(p_name)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612f4c
+class CDaviGameObjectCoronaType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectCoronaType();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b8e50
+CDaviGameObjectCoronaType::CDaviGameObjectCoronaType() : CDaviGameObjectType("Corona")
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x006131f8
+class CDaviGameObjectSunType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectSunType();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bdc80
+CDaviGameObjectSunType::CDaviGameObjectSunType() : CDaviGameObjectType("Sun")
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x006132a4
+class CDaviGameObjectWithVehiclePhysicsWheelType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectWithVehiclePhysicsWheelType();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004be5a0
+CDaviGameObjectWithVehiclePhysicsWheelType::CDaviGameObjectWithVehiclePhysicsWheelType() : CDaviGameObjectType("VEHICLEwheel")
+{
+}

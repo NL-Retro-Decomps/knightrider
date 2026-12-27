@@ -3,6 +3,7 @@
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
 #include "object_types.h"
+#include "shared_bases.h"
 
 class CGOTarget {
 public:
@@ -444,14 +445,6 @@ public:
     void* Unk0x0049d320();
 };
 
-class CDaviMenuControlSliderType {
-public:
-    CDaviMenuControlSlider* Unk0x0049cab0(void* p_unk);
-
-public:
-    void* Unk0x0049caa0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x0049cab0
 CDaviMenuControlSlider* CDaviMenuControlSliderType::Unk0x0049cab0(void* p_unk)
 {
@@ -469,14 +462,6 @@ private:
 
 public:
     void* Unk0x0049da70();
-};
-
-class CDaviMenuControlStateType {
-public:
-    CDaviMenuControlState* Unk0x0049d8b0(void* p_unk);
-
-public:
-    void* Unk0x0049d8a0();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0049d8b0
