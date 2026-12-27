@@ -13,14 +13,24 @@ class CAppDbMenuWindowBase : public CRaceMenuWindowBase {
 public:
     CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
-    void Unk0x004a5bf0(CDaviMenuControlField* p_field);
-
     char m_unk0x004[0x29c];
     DaviString m_unk0x2a0;
     DaviString m_unk0x2a4;
     char m_unk0x2a8[0xc];
     DaviString m_unk0x2b4[3];
     char m_unk0x2c0[0xc];
+};
+
+// The class name is the game's (from its RTTI); the classes in between are left out.
+class CFormBaseRequester : public CRaceMenuWindowBase {
+public:
+    CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2);
+};
+
+// The class name is the game's (from its RTTI); the classes in between are left out.
+class CRaceMenuWindow : public CRaceMenuWindowBase {
+public:
+    CRaceMenuWindow(int p_unk0, int p_unk1);
 };
 
 // The form of the options for the controls: 73 fields.
@@ -843,6 +853,72 @@ CFormOptionsGraphics::CFormOptionsGraphics(int p_unk0, int p_unk1, int p_unk2, i
 // SYNTHETIC: KNIGHTRIDER 0x0054c250
 // CFormOptionsGraphics::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00617078
+class CFormButtonRequester : public CFormBaseRequester {
+public:
+    CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2);
+
+private:
+    char m_unk0x004[0x2ac];
+    CDaviMenuControlField m_unk0x2b0;
+    CDaviMenuControlField m_unk0x2c4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053ed20
+CFormButtonRequester::CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2)
+    : CFormBaseRequester(p_unk0, p_unk1, p_unk2)
+{
+    m_unk0x2c4.m_unk0x10 = "LblRequesterText";
+    Unk0x004a5bf0(&m_unk0x2c4);
+}
+
+// VTABLE: KNIGHTRIDER 0x00617260
+class CFormTwoButtonRequester : public CFormBaseRequester {
+public:
+    CFormTwoButtonRequester(int p_unk0, int p_unk1, int p_unk2);
+
+private:
+    char m_unk0x004[0x2ac];
+    CDaviMenuControlField m_unk0x2b0;
+    CDaviMenuControlField m_unk0x2c4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053f2d0
+CFormTwoButtonRequester::CFormTwoButtonRequester(int p_unk0, int p_unk1, int p_unk2)
+    : CFormBaseRequester(p_unk0, p_unk1, p_unk2)
+{
+    m_unk0x2c4.m_unk0x10 = "LblRequesterText";
+    Unk0x004a5bf0(&m_unk0x2c4);
+}
+
+// VTABLE: KNIGHTRIDER 0x006173c4
+class CFormBackground : public CRaceMenuWindow {
+public:
+    CFormBackground(int p_unk0, int p_unk1, int p_unk2);
+
+private:
+    char m_unk0x004[0x28c];
+    CDaviMenuControlField m_unk0x290;
+    CDaviMenuControlField m_unk0x2a4;
+    CDaviMenuControlField m_unk0x2b8;
+    int m_unk0x2cc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005404b0
+CFormBackground::CFormBackground(int p_unk0, int p_unk1, int p_unk2)
+    : CRaceMenuWindow(p_unk0, p_unk1), m_unk0x2cc(p_unk2)
+{
+    m_unk0x290.m_unk0x10 = "StateControl04";
+    Unk0x004a5bf0(&m_unk0x290);
+    m_unk0x2a4.m_unk0x10 = "Frm_Kitt";
+    Unk0x004a5bf0(&m_unk0x2a4);
+    m_unk0x2b8.m_unk0x10 = "FrmBackground";
+    Unk0x004a5bf0(&m_unk0x2b8);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00540550
+// CFormBackground::`scalar deleting destructor'
+
 // not written yet, named so that the constructor of the form can be compared
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x0053ded0
@@ -850,8 +926,18 @@ CAppDbMenuWindowBase::CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, i
 {
 }
 
+// STUB: KNIGHTRIDER 0x0053e130
+CFormBaseRequester::CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0051dd50
+CRaceMenuWindow::CRaceMenuWindow(int p_unk0, int p_unk1)
+{
+}
+
 // STUB: KNIGHTRIDER 0x004a5bf0
-void CAppDbMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+void CRaceMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
 {
 }
 #pragma auto_inline(on)

@@ -3,6 +3,8 @@
 #ifndef RACE_MENU_WINDOW_BASE_H
 #define RACE_MENU_WINDOW_BASE_H
 
+class CDaviMenuControlField;
+
 class CDaviMenuWindow {
 public:
     virtual ~CDaviMenuWindow();
@@ -15,6 +17,7 @@ public:
 class CRaceMenuWindowBase : public CDaviMenuWindow {
 public:
     virtual ~CRaceMenuWindowBase();
+    void Unk0x004a5bf0(CDaviMenuControlField* p_field);
 };
 
 #endif
