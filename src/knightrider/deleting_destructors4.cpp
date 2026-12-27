@@ -28,9 +28,11 @@ CDaviCodec::~CDaviCodec()
 {
 }
 
+// VTABLE: KNIGHTRIDER 0x00613c2c
 class CDaviLzssCodec : public CDaviCodec {
 public:
     CDaviLzssCodec();
+    virtual ~CDaviLzssCodec() { }
 };
 
 CDaviLzssCodec::CDaviLzssCodec()
