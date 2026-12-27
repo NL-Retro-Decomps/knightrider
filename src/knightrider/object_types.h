@@ -55,12 +55,35 @@ public:
     int m_unk0x00[6];
 };
 
+// What CDaviGameObjectType::Unk0x004ad690 releases. Its destructor is the first virtual function and its count is
+// at 0x04; which class it is, is not known.
+class CUnkReleased0x004ad690 {
+public:
+    virtual ~CUnkReleased0x004ad690();
+
+    int m_refs; // 0x04
+};
+
+// The virtual functions stand in the order of the table at 0x00612e68. Four slots hold the same empty function
+// (0x004b9a60) and two the same `return true` (0x0052a690): the original linker merged equal functions. A slot
+// whose function has its address on another function of ours is named after its offset in the table.
 // VTABLE: KNIGHTRIDER 0x00612e68
 class CDaviGameObjectType {
 public:
     CDaviGameObjectType(const DaviString& p_name);
-    virtual ~CDaviGameObjectType();
-    int Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3); // name guessed
+
+    virtual int Unk0x004ad690(CUnkReleased0x004ad690* p_obj, int p_unk1, int p_unk2, int p_unk3); // 0x00
+    virtual void VUnk0x04(void* p_unk);                                                           // 0x04
+    virtual void VUnk0x08(void* p_unk);                                                           // 0x08
+    virtual void VUnk0x0c(CDaviSettingList* p_settings);                                          // 0x0c
+    virtual void VUnk0x10(void* p_unk);                                                           // 0x10
+    virtual void* Unk0x004bdec0(void* p_unk);                                                     // 0x14
+    virtual ~CDaviGameObjectType();                                                               // 0x18
+    virtual bool Unk0x0052a690(int p_unk0, int p_unk1, int p_unk2, int p_unk3);                   // 0x1c
+    virtual bool Unk0x0052a680(int p_unk0, int p_unk1, int p_unk2, int p_unk3, int p_unk4);       // 0x20
+    virtual bool VUnk0x24(int p_unk0, int p_unk1, int p_unk2, int p_unk3);                        // 0x24
+    virtual bool VUnk0x28(int p_unk0, int p_unk1);                                                // 0x28
+    virtual bool VUnk0x2c(int p_unk0);                                                            // 0x2c
 
     int m_unk0x04;            // 0x04
     DaviString m_name;        // 0x08

@@ -167,14 +167,65 @@ CDaviRaceChunkDelimiterType::CDaviRaceChunkDelimiterType() : CDaviGameObjectType
 // The reference count at 0x04 drops by one; at zero the object deletes itself through its vtable.
 // The three trailing arguments are never read; the name and arguments are guessed.
 // FUNCTION: KNIGHTRIDER 0x004ad690
-int CDaviGameObjectType::Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3)
+int CDaviGameObjectType::Unk0x004ad690(CUnkReleased0x004ad690* p_obj, int p_unk1, int p_unk2, int p_unk3)
 {
     if (p_obj) {
-        if (--p_obj->m_unk0x04 == 0) {
+        if (--p_obj->m_refs == 0) {
             delete p_obj;
         }
     }
     return 0;
+}
+
+// The functions of CDaviGameObjectType that do nothing. Those without an address have the same code as another
+// function, and the original has one copy of the two: 0x004b9a60 (four times), 0x0052a690, 0x0040d690 and 0x004a9830.
+void CDaviGameObjectType::VUnk0x04(void* p_unk)
+{
+}
+
+void CDaviGameObjectType::VUnk0x08(void* p_unk)
+{
+}
+
+void CDaviGameObjectType::VUnk0x0c(CDaviSettingList* p_settings)
+{
+}
+
+void CDaviGameObjectType::VUnk0x10(void* p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004bdec0
+void* CDaviGameObjectType::Unk0x004bdec0(void* p_unk)
+{
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052a680
+bool CDaviGameObjectType::Unk0x0052a680(int p_unk0, int p_unk1, int p_unk2, int p_unk3, int p_unk4)
+{
+    return true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052a690
+bool CDaviGameObjectType::Unk0x0052a690(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+{
+    return true;
+}
+
+bool CDaviGameObjectType::VUnk0x24(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+{
+    return true;
+}
+
+bool CDaviGameObjectType::VUnk0x28(int p_unk0, int p_unk1)
+{
+    return false;
+}
+
+bool CDaviGameObjectType::VUnk0x2c(int p_unk0)
+{
+    return false;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052a6a0
