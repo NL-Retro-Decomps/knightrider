@@ -96,9 +96,3 @@ CUnk0x004d2870* Unk0x004d3fa0()
 {
     return g_unk0x0065b5f4;
 }
-
-// FUNCTION: KNIGHTRIDER 0x004d3fa0
-CUnk0x004d2870* Unk0x004d3fa0()
-{
-    return g_unk0x0065b5f4;
-}
