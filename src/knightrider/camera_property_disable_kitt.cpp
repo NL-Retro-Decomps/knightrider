@@ -1,0 +1,31 @@
+// The class names are the game's (from its RTTI). The other names are ours.
+
+struct CameraTargetState {
+    char m_unk0x000[0x3b0];
+    char m_unk0x3b0;
+};
+
+class CAppCameraPropertyStaticTargetView {
+public:
+    CameraTargetState* Unk0x004076e0(void* p_unk);
+};
+
+class CAppCameraPropertyStaticDisableKitt : public CAppCameraPropertyStaticTargetView {
+public:
+    void Unk0x00438e50(void* p_unk);
+    void Unk0x00438e70(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00438e50
+void CAppCameraPropertyStaticDisableKitt::Unk0x00438e50(void* p_unk)
+{
+    CameraTargetState* state = CAppCameraPropertyStaticTargetView::Unk0x004076e0(p_unk);
+    state->m_unk0x3b0 = 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00438e70
+void CAppCameraPropertyStaticDisableKitt::Unk0x00438e70(void* p_unk)
+{
+    CameraTargetState* state = CAppCameraPropertyStaticTargetView::Unk0x004076e0(p_unk);
+    state->m_unk0x3b0 = 1;
+}
