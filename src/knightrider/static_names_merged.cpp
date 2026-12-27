@@ -58,3 +58,7 @@ DaviString g_unk0x0065aba0("MaxSteerAngleLo");
 // GLOBAL: KNIGHTRIDER 0x0065ab7c
 // g_unk0x0065ab7c
 DaviString g_unk0x0065ab7c("MaxSteerAngleHi");
+
+// GLOBAL: KNIGHTRIDER 0x0065ab3c
+// g_unk0x0065ab3c
+DaviString g_unk0x0065ab3c("MinSteerAngleLo");
