@@ -1,0 +1,94 @@
+// Updates of the dynamic shadows that mark their object as changed. The class names are the game's (from its
+// RTTI). The names of the members and functions are ours.
+
+// The object of the shadow. LIKELY a NetImmerse object, of which these are the flags that ask for an update.
+struct CUnkShadowObject {
+    char m_unk0x00[0x14];   // 0x00
+    unsigned short m_flags; // 0x14
+
+    void Unk0xSet(bool p_clear)
+    {
+        if (!p_clear) {
+            m_flags |= 1;
+        }
+        else {
+            m_flags &= ~1;
+        }
+    }
+};
+
+struct CUnkShadowTarget {
+    char m_unk0x00[0xe0]; // 0x00
+    bool m_unk0xe0;       // 0xe0
+};
+
+class CDaviNiDynamicProjectedShadowQuad {
+public:
+    void Unk0x00602020();
+
+    char m_unk0x00[0x54];        // 0x00
+    int m_unk0x54;               // 0x54
+    char m_unk0x58[0x38];        // 0x58
+    CUnkShadowObject* m_unk0x90; // 0x90
+};
+
+class CDaviNiDynamicShadowMap {
+public:
+    virtual ~CDaviNiDynamicShadowMap();          // vtable+0x00
+    virtual void Unk0x00602a60(int p_unused);    // vtable+0x04
+    virtual void Unk0x00602a00(bool p_hidden);   // vtable+0x08
+    virtual void Unk0x00602a40();                // vtable+0x0c
+    virtual void UnkVirtual0x10() = 0;           // vtable+0x10
+    virtual void UnkVirtual0x14() = 0;           // vtable+0x14
+
+    void Unk0x006029c0();
+
+    bool m_unk0x04;              // 0x04
+    char m_unk0x05[0x2f];        // 0x05
+    int m_unk0x34;               // 0x34
+    char m_unk0x38[0x14];        // 0x38
+    CUnkShadowTarget* m_unk0x4c; // 0x4c
+    char m_unk0x50[0x04];        // 0x50
+    CUnkShadowObject* m_unk0x54; // 0x54
+};
+
+// FUNCTION: KNIGHTRIDER 0x00602020
+void CDaviNiDynamicProjectedShadowQuad::Unk0x00602020()
+{
+    m_unk0x90->m_flags |= 1;
+    m_unk0x54 = 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00602a00
+void CDaviNiDynamicShadowMap::Unk0x00602a00(bool p_hidden)
+{
+    if (m_unk0x34 == 1) {
+        m_unk0x54->Unk0xSet(p_hidden);
+    }
+    else {
+        m_unk0x4c->m_unk0xe0 = p_hidden;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00602a40
+void CDaviNiDynamicShadowMap::Unk0x00602a40()
+{
+    Unk0x006029c0();
+    m_unk0x54->m_flags |= 1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00602a60
+void CDaviNiDynamicShadowMap::Unk0x00602a60(int p_unused)
+{
+    Unk0x006029c0();
+    m_unk0x54->m_flags |= 1;
+    if (m_unk0x04) {
+        if (!m_unk0x34) {
+            UnkVirtual0x10();
+        }
+        else {
+            m_unk0x54->m_flags &= ~1;
+            UnkVirtual0x14();
+        }
+    }
+}
