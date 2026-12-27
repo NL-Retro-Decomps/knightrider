@@ -78,6 +78,9 @@ private:
         return index;
     }
 
+    void* TakeFrom(int p_index) { return m_buckets[p_index]->Take(); }
+    int ItemSizeOf(int p_index) const { return m_buckets[p_index]->ItemSize(); }
+
     MemoryBucket** m_buckets; // 0x00
     int m_count;              // 0x04
     int m_smallest;           // 0x08
