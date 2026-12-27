@@ -1,5 +1,6 @@
 // Constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "shared_bases.h"
 #include "unk_bases.h"
 #include "object_types.h"
 
@@ -206,9 +207,9 @@ class CDaviGameObjectTriggerType;
 
 // name guessed
 // VTABLE: KNIGHTRIDER 0x00616128
-class CDaviGameObjectTriggerType : public CUnkBase0x004bad90 {
+class CDaviGameObjectTriggerType : public CDaviGameObjectPhantomType {
 public:
-    CDaviGameObjectTriggerType(void* p_unk);
+    CDaviGameObjectTriggerType(const DaviString& p_name);
 public:
     CDaviGameObjectTrigger* Unk0x0052b800(void* p_unk); // name guessed
 };
@@ -368,7 +369,7 @@ CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0052b5a0
-CDaviGameObjectTriggerType::CDaviGameObjectTriggerType(void* p_unk) : CUnkBase0x004bad90(p_unk)
+CDaviGameObjectTriggerType::CDaviGameObjectTriggerType(const DaviString& p_name) : CDaviGameObjectPhantomType(p_name)
 {
 }
 #pragma auto_inline(on)
