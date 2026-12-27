@@ -20,6 +20,8 @@ extern DaviString g_unk0x00659644;
 
 extern DaviString g_unk0x00659648;
 
+#include "shared_bases.h"
+
 class CUnk0x0051e0a0;
 extern CUnk0x0051e0a0 g_unk0x0065a8a0;
 
@@ -264,11 +266,6 @@ void* CDaviMenuObject::Unk0x00490a70()
     return &g_unk0x0065aa68;
 }
 
-class CDaviMenuControlType {
-public:
-    void* Unk0x00491350();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00491350
 void* CDaviMenuControlType::Unk0x00491350()
 {
@@ -439,11 +436,6 @@ void* CDaviMenuFocusFollowerType::Unk0x0049ddf0()
 {
     return &g_unk0x0065a9c8;
 }
-
-class CDaviMenuNodeType {
-public:
-    void* Unk0x0049de40();
-};
 
 // FUNCTION: KNIGHTRIDER 0x0049de40
 void* CDaviMenuNodeType::Unk0x0049de40()
