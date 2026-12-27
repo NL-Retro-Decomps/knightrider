@@ -1113,11 +1113,13 @@ void CUnk0x0040b610::Unk0x0040b610(int p_unk0, int p_unk1, int p_unk2)
 {
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0040d690
 bool CUnk0x0040d690::Unk0x0040d690(int p_unk0, int p_unk1)
 {
     return false;
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00411040
 int CUnk0x00411040::Unk0x00411040()
