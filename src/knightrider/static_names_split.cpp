@@ -414,3 +414,27 @@ DaviString g_unk0x006591e8("0");
 // GLOBAL: KNIGHTRIDER 0x006590e8
 // g_unk0x006590e8
 DaviString g_unk0x006590e8("StaticCamera01");
+
+// GLOBAL: KNIGHTRIDER 0x00659344
+// g_unk0x00659344
+DaviString g_unk0x00659344("100");
+
+// GLOBAL: KNIGHTRIDER 0x006591b4
+// g_unk0x006591b4
+DaviString g_unk0x006591b4("90.0");
+
+// GLOBAL: KNIGHTRIDER 0x00659330
+// g_unk0x00659330
+DaviString g_unk0x00659330("NoName");
+
+// GLOBAL: KNIGHTRIDER 0x00659348
+// g_unk0x00659348
+DaviString g_unk0x00659348("Kitt");
+
+// GLOBAL: KNIGHTRIDER 0x00659248
+// g_unk0x00659248
+DaviString g_unk0x00659248("IntroCamera");
+
+// GLOBAL: KNIGHTRIDER 0x00659350
+// g_unk0x00659350
+DaviString g_unk0x00659350("IntroCamera.Target");

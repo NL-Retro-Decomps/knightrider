@@ -70,3 +70,7 @@ DaviString g_unk0x0065ac90("MinSteerAngleHi");
 // GLOBAL: KNIGHTRIDER 0x0065ab34
 // g_unk0x0065ab34
 DaviString g_unk0x0065ab34("BodyExtraG");
+
+// GLOBAL: KNIGHTRIDER 0x0065abc0
+// g_unk0x0065abc0
+DaviString g_unk0x0065abc0("FrontBrake");
