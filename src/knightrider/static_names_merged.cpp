@@ -66,3 +66,7 @@ DaviString g_unk0x0065ab3c("MinSteerAngleLo");
 // GLOBAL: KNIGHTRIDER 0x0065ac90
 // g_unk0x0065ac90
 DaviString g_unk0x0065ac90("MinSteerAngleHi");
+
+// GLOBAL: KNIGHTRIDER 0x0065ab34
+// g_unk0x0065ab34
+DaviString g_unk0x0065ab34("BodyExtraG");

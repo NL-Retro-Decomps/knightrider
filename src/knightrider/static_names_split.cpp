@@ -390,3 +390,27 @@ DaviString g_unk0x0065924c("FrontFricFactor");
 // GLOBAL: KNIGHTRIDER 0x006593b0
 // g_unk0x006593b0
 DaviString g_unk0x006593b0("EnginePower");
+
+// GLOBAL: KNIGHTRIDER 0x00659428
+// g_unk0x00659428
+DaviString g_unk0x00659428("ExtraSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659354
+// g_unk0x00659354
+DaviString g_unk0x00659354("0");
+
+// GLOBAL: KNIGHTRIDER 0x006591c0
+// g_unk0x006591c0
+DaviString g_unk0x006591c0("1.0");
+
+// GLOBAL: KNIGHTRIDER 0x0065916c
+// g_unk0x0065916c
+DaviString g_unk0x0065916c("1.0");
+
+// GLOBAL: KNIGHTRIDER 0x006591e8
+// g_unk0x006591e8
+DaviString g_unk0x006591e8("0");
+
+// GLOBAL: KNIGHTRIDER 0x006590e8
+// g_unk0x006590e8
+DaviString g_unk0x006590e8("StaticCamera01");
