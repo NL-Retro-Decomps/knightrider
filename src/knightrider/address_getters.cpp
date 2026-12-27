@@ -166,43 +166,43 @@ void* CFixedProperty::Unk0x0043f070()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f0a0
-void* CFixedPropInt::Unk0x0043f0a0()
+void* CFixedPropInt::Unk0x0043f070()
 {
     return &g_unk0x0065962c;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f150
-void* CFixedPropFloat::Unk0x0043f150()
+void* CFixedPropFloat::Unk0x0043f070()
 {
     return &g_unk0x00659638;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f1e0
-void* CFixedPropString::Unk0x0043f1e0()
+void* CFixedPropString::Unk0x0043f070()
 {
     return &g_unk0x00659644;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f270
-void* CFixedPropIntList::Unk0x0043f270()
+void* CFixedPropIntList::Unk0x0043f070()
 {
     return &g_unk0x00659630;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f4c0
-void* CFixedPropFloatList::Unk0x0043f4c0()
+void* CFixedPropFloatList::Unk0x0043f070()
 {
     return &g_unk0x00659634;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f700
-void* CFixedPropFK::Unk0x0043f700()
+void* CFixedPropFK::Unk0x0043f070()
 {
     return &g_unk0x00659648;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f7c0
-void* CFixedPropFKList::Unk0x0043f7c0()
+void* CFixedPropFKList::Unk0x0043f070()
 {
     return &g_unk0x0065963c;
 }
