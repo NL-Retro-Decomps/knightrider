@@ -1,5 +1,6 @@
 // The methods that connect the buttons of menu forms. The names are ours.
 
+#include "davi_setting.h"
 #include "button_form.h"
 
 // GLOBAL: KNIGHTRIDER 0x0065a898
@@ -13,6 +14,10 @@ CUnkTypeRecord g_unk0x0065a938;
 // GLOBAL: KNIGHTRIDER 0x0065aa20
 // g_unk0x0065aa20
 CUnkTypeRecord g_unk0x0065aa20;
+
+// The handler that does nothing is the same code as CDaviSettingInfo's function at 0x4b9a60, which takes one
+// argument and ignores it (LIKELY: the linker kept one of the two).
+#define NO_HANDLER reinterpret_cast<ButtonHandler>(&CDaviSettingInfo::Unk0x004b9a60)
 
 // GLOBAL: KNIGHTRIDER 0x0065aa78
 // g_unk0x0065aa78
@@ -185,13 +190,13 @@ void CUnkButtonForm::Unk0x00548120()
     Unk0x8c(0);
 }
 
-// STUB: KNIGHTRIDER 0x00549f40
+// FUNCTION: KNIGHTRIDER 0x00549f40
 void CUnkButtonForm::Unk0x00549f40()
 {
     CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x0054a090));
     CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x0054a020));
-    CallList(0x19c)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x004b9a60));
-    CallList(0x184)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x004b9a60));
+    CallList(0x19c)->Add(new CUnkButtonCall(this, NO_HANDLER));
+    CallList(0x184)->Add(new CUnkButtonCall(this, NO_HANDLER));
     Unk0x0053e5c0(0);
     Unk0x8c(0);
 }

@@ -207,8 +207,10 @@ CDaviGameObjectSPOStartEnd* CDaviGameObjectSPOStartEndType::Unk0x0052b080(void* 
 // FUNCTION: KNIGHTRIDER 0x0052b0b0
 CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
     : CDaviGameObjectWithPhysics(p_unk, p_type),
-      m_unk0x100(0), m_unk0x104(0), m_unk0x15c(0), m_unk0x160(1), m_unk0x164(0), m_unk0x168(1)
+      m_unk0x100(0), m_unk0x104(0), m_unk0x15c(0), m_unk0x164(0)
 {
+    m_unk0x160 = 1;
+    m_unk0x168 = 1;
     // The original puts its vtable store between this store and the 1s (0x160/0x168);
     // no source shape tried so far moved it there.
     m_unk0x118 = 0;
