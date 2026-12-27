@@ -87,6 +87,7 @@ class CDaviGameObjectType {
 public:
     CDaviGameObjectType(const DaviString& p_name);
     virtual ~CDaviGameObjectType();
+    int Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3); // name guessed
 
     int m_unk0x04;            // 0x04
     DaviString m_name;        // 0x08

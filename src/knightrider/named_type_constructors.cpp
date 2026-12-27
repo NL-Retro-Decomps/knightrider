@@ -142,6 +142,19 @@ CDaviRaceChunkDelimiterType::CDaviRaceChunkDelimiterType() : CDaviGameObjectType
 {
 }
 
+// The reference count at 0x04 drops by one; at zero the object deletes itself through its vtable.
+// The three trailing arguments are never read; the name and arguments are guessed.
+// FUNCTION: KNIGHTRIDER 0x004ad690
+int CDaviGameObjectType::Unk0x004ad690(CDaviGameObjectType* p_obj, int p_unk1, int p_unk2, int p_unk3)
+{
+    if (p_obj) {
+        if (--p_obj->m_unk0x04 == 0) {
+            delete p_obj;
+        }
+    }
+    return 0;
+}
+
 // FUNCTION: KNIGHTRIDER 0x0052a6a0
 CDaviGameObjectSPOSimWaitType::CDaviGameObjectSPOSimWaitType() : CDaviGameObjectWithPhysicsType("SPOSimWait")
 {
