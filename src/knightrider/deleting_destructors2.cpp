@@ -31,12 +31,13 @@ CAudibleVehicleHorn::~CAudibleVehicleHorn()
 // SYNTHETIC: KNIGHTRIDER 0x004fed80
 // CAudibleVehicleHorn::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00614bb4
 class CAudibleVehicleSkid {
 public:
     virtual ~CAudibleVehicleSkid();
 };
 
-// STUB: KNIGHTRIDER 0x004fefd0
+// FUNCTION: KNIGHTRIDER 0x004fefd0
 CAudibleVehicleSkid::~CAudibleVehicleSkid()
 {
 }
@@ -176,12 +177,13 @@ CAnimatableVehiclePartManager::~CAnimatableVehiclePartManager()
 // SYNTHETIC: KNIGHTRIDER 0x005175f0
 // CAnimatableVehiclePartManager::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00615460
 class CAIGoalComponent {
 public:
     virtual ~CAIGoalComponent();
 };
 
-// STUB: KNIGHTRIDER 0x00519340
+// FUNCTION: KNIGHTRIDER 0x00519340
 CAIGoalComponent::~CAIGoalComponent()
 {
 }
@@ -202,12 +204,13 @@ CAIGoalComposite::~CAIGoalComposite()
 // SYNTHETIC: KNIGHTRIDER 0x00519380
 // CAIGoalComposite::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x006154b8
 class CAIGoalManagerBase {
 public:
     virtual ~CAIGoalManagerBase();
 };
 
-// STUB: KNIGHTRIDER 0x00519ac0
+// FUNCTION: KNIGHTRIDER 0x00519ac0
 CAIGoalManagerBase::~CAIGoalManagerBase()
 {
 }
