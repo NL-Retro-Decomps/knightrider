@@ -148,12 +148,13 @@ CSkiModeController::~CSkiModeController()
 // SYNTHETIC: KNIGHTRIDER 0x004288b0
 // CSkiModeController::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x0060e42c
 class CFixedTable {
 public:
     virtual ~CFixedTable();
 };
 
-// STUB: KNIGHTRIDER 0x00402970
+// FUNCTION: KNIGHTRIDER 0x00402970
 CFixedTable::~CFixedTable()
 {
 }
@@ -161,12 +162,13 @@ CFixedTable::~CFixedTable()
 // SYNTHETIC: KNIGHTRIDER 0x0043ff80
 // CFixedTable::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x006135e4
 class CListenerObject {
 public:
     virtual ~CListenerObject();
 };
 
-// STUB: KNIGHTRIDER 0x004cbb30
+// FUNCTION: KNIGHTRIDER 0x004cbb30
 CListenerObject::~CListenerObject()
 {
 }
