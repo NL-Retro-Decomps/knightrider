@@ -429,19 +429,6 @@ NiProperty::~NiProperty()
 // SYNTHETIC: KNIGHTRIDER 0x0053c570
 // NiProperty::`scalar deleting destructor'
 
-class CFormOptionsControls {
-public:
-    virtual ~CFormOptionsControls();
-};
-
-// STUB: KNIGHTRIDER 0x0054e740
-CFormOptionsControls::~CFormOptionsControls()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0054e720
-// CFormOptionsControls::`scalar deleting destructor'
-
 class CDaviNiCorona {
 public:
     virtual ~CDaviNiCorona();
@@ -656,4 +643,3 @@ CAppMenuNavigateNone::CAppMenuNavigateNone()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b500
 // CAppMenuNavigateNone::`scalar deleting destructor'
-
