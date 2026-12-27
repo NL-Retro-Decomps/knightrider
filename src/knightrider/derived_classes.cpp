@@ -2,8 +2,6 @@
 // game's (from its RTTI). The parameter's type and the order of the classes are ours, and the classes are
 // declared only as far as needed here.
 
-#include "davi_string.h"
-
 class CAppGameState {
 public:
     CAppGameState(int p_unk0x04);
@@ -40,7 +38,6 @@ public:
 class CForceSystemType {
 public:
     CForceSystemType(int p_unk0x04);
-    CForceSystemType(const DaviString& p_name);
     virtual ~CForceSystemType();
 };
 
@@ -48,7 +45,6 @@ public:
 class CGVDownForceSystemType : public CForceSystemType {
 public:
     CGVDownForceSystemType(int p_unk0x04);
-    CGVDownForceSystemType();
     virtual ~CGVDownForceSystemType();
 };
 
@@ -69,7 +65,6 @@ public:
 class CKITTDownForceSystemType : public CForceSystemType {
 public:
     CKITTDownForceSystemType(int p_unk0x04);
-    CKITTDownForceSystemType();
     virtual ~CKITTDownForceSystemType();
 };
 
@@ -97,7 +92,6 @@ public:
 class CKITTTurboBoostSystemType : public CForceSystemType {
 public:
     CKITTTurboBoostSystemType(int p_unk0x04);
-    CKITTTurboBoostSystemType();
     virtual ~CKITTTurboBoostSystemType();
 };
 
@@ -240,18 +234,3 @@ IVP_Controller_Motion::~IVP_Controller_Motion()
 // CPhysicalControllerMotion::`scalar deleting destructor'
 
 #pragma auto_inline(on)
-
-// FUNCTION: KNIGHTRIDER 0x00427120
-CGVDownForceSystemType::CGVDownForceSystemType() : CForceSystemType("GVDownForce")
-{
-}
-
-// FUNCTION: KNIGHTRIDER 0x00427980
-CKITTDownForceSystemType::CKITTDownForceSystemType() : CForceSystemType("KITTDownForce")
-{
-}
-
-// FUNCTION: KNIGHTRIDER 0x0042b240
-CKITTTurboBoostSystemType::CKITTTurboBoostSystemType() : CForceSystemType("KITTTurboBoost")
-{
-}
