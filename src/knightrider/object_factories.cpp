@@ -5,6 +5,7 @@
 #include "unk_bases.h"
 #include "object_types.h"
 #include "form_bases.h"
+#include "form_range.h"
 
 // LIBRARY: KNIGHTRIDER 0x0055753e
 // operator new
@@ -19,16 +20,12 @@ private:
     CDaviMenuControlField m_unk0x284;
     CDaviMenuControlField m_unk0x298;
     int m_unk0x2ac;
-    float m_unk0x2b0;
-    float m_unk0x2b4;
-    float m_unk0x2b8;
-    char m_unk0x2bc;
-    char m_unk0x2bd[0x3];
+    CUnkFormRange m_unk0x2b0; // 0x2b0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004194a0
 CAppLegalTextWindow::CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type)
-    : CAppMenuWindowBase(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c), m_unk0x2b4(g_unk0x00613b5c), m_unk0x2b8(1.0f), m_unk0x2bc(1)
+    : CAppMenuWindowBase(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c)
 {
     m_unk0x284.m_unk0x10 = "LblMemoryMenu";
     Unk0x004a5bf0(&m_unk0x284);
