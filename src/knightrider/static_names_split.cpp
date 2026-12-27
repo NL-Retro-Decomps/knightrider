@@ -102,3 +102,27 @@ DaviString g_unk0x006592ac("OffGroundWheelDF");
 // GLOBAL: KNIGHTRIDER 0x0065923c
 // g_unk0x0065923c
 DaviString g_unk0x0065923c("PowerSlideForce");
+
+// GLOBAL: KNIGHTRIDER 0x00659178
+// g_unk0x00659178
+DaviString g_unk0x00659178("PSSteerInfluenceFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006591ec
+// g_unk0x006591ec
+DaviString g_unk0x006591ec("PSFrontRearBalance");
+
+// GLOBAL: KNIGHTRIDER 0x00659280
+// g_unk0x00659280
+DaviString g_unk0x00659280("PSRatioOfForceForwardDir");
+
+// GLOBAL: KNIGHTRIDER 0x006593c0
+// g_unk0x006593c0
+DaviString g_unk0x006593c0("SPMCutOffRatio");
+
+// GLOBAL: KNIGHTRIDER 0x006590fc
+// g_unk0x006590fc
+DaviString g_unk0x006590fc("SPMForce");
+
+// GLOBAL: KNIGHTRIDER 0x0065937c
+// g_unk0x0065937c
+DaviString g_unk0x0065937c("MaxLeanAngle");
