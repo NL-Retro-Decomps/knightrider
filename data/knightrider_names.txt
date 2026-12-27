@@ -13,3 +13,7 @@
 004db650|CDaviIniFile::Parse|ours|reads the sections and entries from a reader
 004de540|DefaultAllocate|ours|memory from the current allocator
 004de660|DefaultFree|ours|gives memory back to the current allocator
+004c26a0|CPhysicsDataSet::ReadUpgradeDataFromFile|game|reads the upgrade data of a physics data set from a file
+004c36e0|CPhysicsDataSet::GetValue|game|looks up a number and logs it
+00511120|CVehicleLighting::CreateSun|game|makes the sun of a vehicle's lighting
+0051ca80|CRaceMenuState::SetStateError|game|reports an error of the race menu that stops the game
