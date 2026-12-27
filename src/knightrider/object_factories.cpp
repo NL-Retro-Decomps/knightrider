@@ -4,17 +4,38 @@
 
 #include "unk_bases.h"
 #include "object_types.h"
+#include "form_bases.h"
 
 // LIBRARY: KNIGHTRIDER 0x0055753e
 // operator new
 
-class CAppLegalTextWindow {
+// VTABLE: KNIGHTRIDER 0x0060ea40
+class CAppLegalTextWindow : public CAppMenuWindowBase {
 public:
     CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type);
 
 private:
-    char m_unk0x00[0x2c0];
+    char m_unk0x004[0x280];
+    CDaviMenuControlField m_unk0x284;
+    CDaviMenuControlField m_unk0x298;
+    int m_unk0x2ac;
+    float m_unk0x2b0;
+    float m_unk0x2b4;
+    float m_unk0x2b8;
+    char m_unk0x2bc;
+    char m_unk0x2bd[0x3];
 };
+
+// FUNCTION: KNIGHTRIDER 0x004194a0
+CAppLegalTextWindow::CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type)
+    : CAppMenuWindowBase(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c), m_unk0x2b4(g_unk0x00613b5c), m_unk0x2b8(1.0f), m_unk0x2bc(1)
+{
+    m_unk0x284.m_unk0x10 = "LblMemoryMenu";
+    Unk0x004a5bf0(&m_unk0x284);
+    m_unk0x298.m_unk0x10 = "LblMemoryComments";
+    Unk0x004a5bf0(&m_unk0x298);
+    m_unk0x2ac = 0;
+}
 
 // FUNCTION: KNIGHTRIDER 0x00419410
 CAppLegalTextWindow* CAppLegalTextWindowType::Unk0x00419410(void* p_unk)
@@ -28,6 +49,10 @@ public:
 
 private:
     char m_unk0x00[0x30c];
+
+public:
+    void* Unk0x004a5d60(void* p_unk);
+    void* Unk0x0041b570(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041afe0
@@ -36,13 +61,54 @@ CAppMenuWindowInGame* CAppMenuWindowInGameType::Unk0x0041afe0(void* p_unk)
     return new CAppMenuWindowInGame(p_unk, this);
 }
 
-class CAppMenuWindowLoadingScreen {
+// VTABLE: KNIGHTRIDER 0x0060ed14
+class CAppMenuWindowLoadingScreen : public CAppMenuWindowBase {
 public:
     CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type);
 
 private:
-    char m_unk0x00[0x364];
+    char m_unk0x004[0x280];
+    CDaviMenuControlField m_unk0x284;
+    CDaviMenuControlField m_unk0x298;
+    CDaviMenuControlField m_unk0x2ac;
+    CDaviMenuControlField m_unk0x2c0;
+    CDaviMenuControlField m_unk0x2d4;
+    CDaviMenuControlField m_unk0x2e8;
+    CDaviMenuControlField m_unk0x2fc;
+    CDaviMenuControlField m_unk0x310;
+    CDaviMenuControlField m_unk0x324;
+    CDaviMenuControlField m_unk0x338;
+    CDaviMenuControlField m_unk0x34c;
+    int m_unk0x360;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0041b690
+CAppMenuWindowLoadingScreen::CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type)
+    : CAppMenuWindowBase(p_unk, p_type), m_unk0x360(0)
+{
+    m_unk0x284.m_unk0x10 = "StateControl04";
+    Unk0x004a5bf0(&m_unk0x284);
+    m_unk0x298.m_unk0x10 = "Lbl_Title";
+    Unk0x004a5bf0(&m_unk0x298);
+    m_unk0x2c0.m_unk0x10 = "Lbl_Briefing";
+    Unk0x004a5bf0(&m_unk0x2c0);
+    m_unk0x2ac.m_unk0x10 = "Lbl_BriefingLabel";
+    Unk0x004a5bf0(&m_unk0x2ac);
+    m_unk0x2d4.m_unk0x10 = "Lbl_BriefingGoals";
+    Unk0x004a5bf0(&m_unk0x2d4);
+    m_unk0x2e8.m_unk0x10 = "Lbl_BriefingGoalTitle";
+    Unk0x004a5bf0(&m_unk0x2e8);
+    m_unk0x2fc.m_unk0x10 = "Lbl_Loading";
+    Unk0x004a5bf0(&m_unk0x2fc);
+    m_unk0x310.m_unk0x10 = "SldProgress";
+    Unk0x004a5bf0(&m_unk0x310);
+    m_unk0x324.m_unk0x10 = "BtnContinu";
+    Unk0x004a5bf0(&m_unk0x324);
+    m_unk0x338.m_unk0x10 = "LblContinu";
+    Unk0x004a5bf0(&m_unk0x338);
+    m_unk0x34c.m_unk0x10 = "LblContinuGlow";
+    Unk0x004a5bf0(&m_unk0x34c);
+}
 
 // FUNCTION: KNIGHTRIDER 0x0041b600
 CAppMenuWindowLoadingScreen* CAppMenuWindowLoadingScreenType::Unk0x0041b600(void* p_unk)
@@ -191,7 +257,7 @@ CStaticCameraTarget* CStaticCameraTargetType::Unk0x00432770(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00421f40
+// FUNCTION: KNIGHTRIDER 0x00421f40
 CGeneralVehicleType::~CGeneralVehicleType()
 {
 }
@@ -207,7 +273,7 @@ CGeneralVehicle::~CGeneralVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x004224a0
 // CGeneralVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0042c650
+// FUNCTION: KNIGHTRIDER 0x0042c650
 CKittVehicleType::~CKittVehicleType()
 {
 }
@@ -262,3 +328,9 @@ CKittVehicleType::CKittVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
 {
 }
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0041b570
+void* CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
+{
+    return Unk0x004a5d60(p_unk);
+}
