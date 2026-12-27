@@ -3,6 +3,7 @@
 
 #include "menu_control_field.h"
 #include "form_bases.h"
+#include "form_window_types.h"
 #include "race_menu_window_base.h"
 
 // -1.0, kept in memory. The constant is defined in form_constants.cpp so that the compiler reads it from there.
@@ -934,12 +935,12 @@ CRaceMenuWindow::CRaceMenuWindow(void* p_unk, void* p_type)
 }
 
 // STUB: KNIGHTRIDER 0x004a5480
-CAppMenuWindowBase::CAppMenuWindowBase(void* p_unk, void* p_type)
+CDaviMenuWindow::CDaviMenuWindow(void* p_unk, void* p_type)
 {
 }
 
 // STUB: KNIGHTRIDER 0x004a5bf0
-void CRaceMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+void CDaviMenuWindow::Unk0x004a5bf0(CDaviMenuControlField* p_field)
 {
 }
 #pragma auto_inline(on)
@@ -947,29 +948,11 @@ void CRaceMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
 // The function of each window type that makes a window of its kind. The types are declared again here, only as
 // far as these functions use them; form_window_types.cpp has their constructors.
 
-class CFormDebriefMissionType {
-public:
-	CFormDebriefMission* Unk0x00540b10(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x00540b10
 CFormDebriefMission* CFormDebriefMissionType::Unk0x00540b10(int p_unk)
 {
 	return new CFormDebriefMission(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormDifficultyType {
-public:
-	CFormDifficulty* Unk0x00542040(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x00542040
 CFormDifficulty* CFormDifficultyType::Unk0x00542040(int p_unk)
@@ -977,29 +960,11 @@ CFormDifficulty* CFormDifficultyType::Unk0x00542040(int p_unk)
 	return new CFormDifficulty(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
 
-class CFormHighScoreType {
-public:
-	CFormHighScore* Unk0x005433f0(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x005433f0
 CFormHighScore* CFormHighScoreType::Unk0x005433f0(int p_unk)
 {
 	return new CFormHighScore(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormMainMenuType {
-public:
-	CFormMainMenu* Unk0x005440f0(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x005440f0
 CFormMainMenu* CFormMainMenuType::Unk0x005440f0(int p_unk)
@@ -1007,29 +972,11 @@ CFormMainMenu* CFormMainMenuType::Unk0x005440f0(int p_unk)
 	return new CFormMainMenu(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
 
-class CFormMissionCompletedType {
-public:
-	CFormMissionCompleted* Unk0x00544a70(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x00544a70
 CFormMissionCompleted* CFormMissionCompletedType::Unk0x00544a70(int p_unk)
 {
 	return new CFormMissionCompleted(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormMissionInfoType {
-public:
-	CFormMissionInfo* Unk0x00545240(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x00545240
 CFormMissionInfo* CFormMissionInfoType::Unk0x00545240(int p_unk)
@@ -1037,29 +984,11 @@ CFormMissionInfo* CFormMissionInfoType::Unk0x00545240(int p_unk)
 	return new CFormMissionInfo(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
 
-class CFormOptionsType {
-public:
-	CFormOptions* Unk0x00546b10(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x00546b10
 CFormOptions* CFormOptionsType::Unk0x00546b10(int p_unk)
 {
 	return new CFormOptions(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormSelectMissionType {
-public:
-	CFormSelectMission* Unk0x00547280(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x00547280
 CFormSelectMission* CFormSelectMissionType::Unk0x00547280(int p_unk)
@@ -1067,29 +996,11 @@ CFormSelectMission* CFormSelectMissionType::Unk0x00547280(int p_unk)
 	return new CFormSelectMission(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
 
-class CFormSelectPlayerType {
-public:
-	CFormSelectPlayer* Unk0x00548760(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x00548760
 CFormSelectPlayer* CFormSelectPlayerType::Unk0x00548760(int p_unk)
 {
 	return new CFormSelectPlayer(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormOptionsSoundType {
-public:
-	CFormOptionsSound* Unk0x0054a8c0(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x0054a8c0
 CFormOptionsSound* CFormOptionsSoundType::Unk0x0054a8c0(int p_unk)
@@ -1097,29 +1008,11 @@ CFormOptionsSound* CFormOptionsSoundType::Unk0x0054a8c0(int p_unk)
 	return new CFormOptionsSound(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
 
-class CFormOptionsGraphicsType {
-public:
-	CFormOptionsGraphics* Unk0x0054c060(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
-
 // FUNCTION: KNIGHTRIDER 0x0054c060
 CFormOptionsGraphics* CFormOptionsGraphicsType::Unk0x0054c060(int p_unk)
 {
 	return new CFormOptionsGraphics(p_unk, reinterpret_cast<int>(this), m_unk0x4c, m_unk0x50);
 }
-
-class CFormOptionsControlsType {
-public:
-	CFormOptionsControls* Unk0x0054dc80(int p_unk);
-
-	char m_unk0x00[0x4c]; // 0x00
-	int m_unk0x4c;       // 0x4c
-	int m_unk0x50;       // 0x50
-};
 
 // FUNCTION: KNIGHTRIDER 0x0054dc80
 CFormOptionsControls* CFormOptionsControlsType::Unk0x0054dc80(int p_unk)

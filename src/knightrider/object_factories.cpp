@@ -11,7 +11,7 @@
 // operator new
 
 // VTABLE: KNIGHTRIDER 0x0060ea40
-class CAppLegalTextWindow : public CAppMenuWindowBase {
+class CAppLegalTextWindow : public CDaviMenuWindow {
 public:
     CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type);
 
@@ -25,7 +25,7 @@ private:
 
 // FUNCTION: KNIGHTRIDER 0x004194a0
 CAppLegalTextWindow::CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type)
-    : CAppMenuWindowBase(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c)
+    : CDaviMenuWindow(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c)
 {
     m_unk0x284.m_unk0x10 = "LblMemoryMenu";
     Unk0x004a5bf0(&m_unk0x284);
@@ -59,7 +59,7 @@ CAppMenuWindowInGame* CAppMenuWindowInGameType::Unk0x0041afe0(void* p_unk)
 }
 
 // VTABLE: KNIGHTRIDER 0x0060ed14
-class CAppMenuWindowLoadingScreen : public CAppMenuWindowBase {
+class CAppMenuWindowLoadingScreen : public CDaviMenuWindow {
 public:
     CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type);
 
@@ -81,7 +81,7 @@ private:
 
 // FUNCTION: KNIGHTRIDER 0x0041b690
 CAppMenuWindowLoadingScreen::CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type)
-    : CAppMenuWindowBase(p_unk, p_type), m_unk0x360(0)
+    : CDaviMenuWindow(p_unk, p_type), m_unk0x360(0)
 {
     m_unk0x284.m_unk0x10 = "StateControl04";
     Unk0x004a5bf0(&m_unk0x284);

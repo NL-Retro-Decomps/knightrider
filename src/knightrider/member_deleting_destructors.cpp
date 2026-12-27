@@ -177,15 +177,15 @@ CGOSpecialZoneTrigger::CGOSpecialZoneTrigger()
 // SYNTHETIC: KNIGHTRIDER 0x00426cc0
 // CGOSpecialZoneTrigger::`scalar deleting destructor'
 
-class CEnvironmentalSoundTrigger {
+class CDaviGameObjectPhantom {
 public:
-    CEnvironmentalSoundTrigger();
-    virtual ~CEnvironmentalSoundTrigger();
+    CDaviGameObjectPhantom();
+    virtual ~CDaviGameObjectPhantom();
 
     char m_unk0x04[0xec];
 };
 
-class CVehicleDetectionPhantomObject : public CEnvironmentalSoundTrigger {
+class CVehicleDetectionPhantomObject : public CDaviGameObjectPhantom {
 public:
     CVehicleDetectionPhantomObject();
 

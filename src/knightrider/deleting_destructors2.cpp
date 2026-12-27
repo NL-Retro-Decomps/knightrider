@@ -325,7 +325,11 @@ CGOController::~CGOController()
 #include "environmental_sound_trigger.h"
 
 // STUB: KNIGHTRIDER 0x004bb160
-CEnvironmentalSoundTrigger::~CEnvironmentalSoundTrigger()
+CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
+{
+}
+
+CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger()
 {
 }
 

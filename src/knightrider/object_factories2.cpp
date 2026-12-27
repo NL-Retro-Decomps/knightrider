@@ -78,6 +78,12 @@ CGOTogglePresence* CGOTogglePresenceType::Unk0x00436230(void* p_unk)
     return new CGOTogglePresence(p_unk, this);
 }
 
+// method of CUnk0x004b9730; the class is declared as in trivial_methods.cpp.
+class CUnk0x004b9730 {
+public:
+    bool Unk0x004b9730(int p_unk0, int p_unk1);
+};
+
 class CGOHull {
 public:
     CGOHull(void* p_unk, CGOHullType* p_type);
@@ -93,6 +99,21 @@ public:
 CGOHull* CGOHullType::Unk0x00436480(void* p_unk)
 {
     return new CGOHull(p_unk, this);
+}
+
+class CUnk0x00436cc0 : public CUnk0x004b9730 {  // name guessed
+public:
+    bool Unk0x00436cc0(int p_unk0, int p_unk1);  // name guessed
+
+    char m_unk0x00[0xc8];
+    bool m_unk0xc8;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00436cc0
+bool CUnk0x00436cc0::Unk0x00436cc0(int p_unk0, int p_unk1)
+{
+    bool result = Unk0x004b9730(p_unk0, p_unk1);
+    return m_unk0xc8 ? result : false;
 }
 
 class CBattleVehicleType;
