@@ -9,3 +9,4 @@
 - **0x60a960 to 0x60ad90.** Two functions that only 0x568f20 uses. They count for now: SPECULATIVE.
 - **What were the source files called?** The program has only `.inl` files of NetImmerse by name.
 - **Other releases.** Only the American disc was looked at. Whether the European one has the same program is unknown.
+- **How can a function with a `static` object of its own be compared?** The functions around 0x519200 (54 bytes, one for each goal name) build a `static DaviString` on the first call, behind a guard bit. Ours stop at about 64%: LIKELY because the PDB of Visual C++ 6 gives the static no name that the comparison can pair with the original's address. Seen on 2026-12-27; the code was not kept.
