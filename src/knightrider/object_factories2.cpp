@@ -24,12 +24,25 @@ CGOTarget* CGOTargetType::Unk0x00433370(void* p_unk)
     return new CGOTarget(p_unk, this);
 }
 
-class CGOControllerChopper {
+// As far as the destructor of CGOControllerChopper shows it.
+class CGOController {
+public:
+    virtual ~CGOController();
+
+    char m_unk0x04[0xd0];
+};
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+// VTABLE: KNIGHTRIDER 0x0060fa14
+class CGOControllerChopper : public CGOController {
 public:
     CGOControllerChopper(void* p_unk, CGOControllerChopperType* p_type);
 
 private:
-    char m_unk0x04[0xe0];
+    CDaviRCPtr<CDaviRC> m_unk0xd4; // 0xd4
+    char m_unk0xd8[0xc];           // 0xd8
 
 public:
     virtual ~CGOControllerChopper();
@@ -760,7 +773,7 @@ CGOTarget::~CGOTarget()
 // SYNTHETIC: KNIGHTRIDER 0x00433540
 // CGOTarget::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00435e10
+// FUNCTION: KNIGHTRIDER 0x00435e10
 CGOControllerChopper::~CGOControllerChopper()
 {
 }

@@ -313,9 +313,9 @@ private:
 };
 
 // VTABLE: KNIGHTRIDER 0x00615ec4
-class CDGOTriggerVehicleRespawnType : public CUnkBase0x0052e1d0 {
+class CDGOTriggerVehicleRespawnType : public CDGOTriggerVehicleType {
 public:
-    CDGOTriggerVehicleRespawnType(void* p_unk);
+    CDGOTriggerVehicleRespawnType(const DaviString& p_name);
 public:
     CDGOTriggerVehicleRespawn* Unk0x00527e80(void* p_unk);
 
@@ -463,7 +463,8 @@ CPlayerVehicleType::CPlayerVehicleType(void* p_unk) : CUnkBase0x0050ed30(p_unk)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00527d50
-CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(void* p_unk) : CUnkBase0x0052e1d0(p_unk)
+CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(const DaviString& p_name)
+    : CDGOTriggerVehicleType(p_name)
 {
 }
 #pragma auto_inline(on)
