@@ -222,3 +222,27 @@ DaviString g_unk0x006593e8("SpeedRatioStopChange");
 // GLOBAL: KNIGHTRIDER 0x006590c4
 // g_unk0x006590c4
 DaviString g_unk0x006590c4("MinBoostStrength");
+
+// GLOBAL: KNIGHTRIDER 0x006590f8
+// g_unk0x006590f8
+DaviString g_unk0x006590f8("MaxBuildStrengthTime");
+
+// GLOBAL: KNIGHTRIDER 0x006591dc
+// g_unk0x006591dc
+DaviString g_unk0x006591dc("DirectionRatio");
+
+// GLOBAL: KNIGHTRIDER 0x00659170
+// g_unk0x00659170
+DaviString g_unk0x00659170("TurboDuration");
+
+// GLOBAL: KNIGHTRIDER 0x006590c8
+// g_unk0x006590c8
+DaviString g_unk0x006590c8("LevelOutTime");
+
+// GLOBAL: KNIGHTRIDER 0x00659304
+// g_unk0x00659304
+DaviString g_unk0x00659304("MaxBoostSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659238
+// g_unk0x00659238
+DaviString g_unk0x00659238("KeyTapTimeRatio");
