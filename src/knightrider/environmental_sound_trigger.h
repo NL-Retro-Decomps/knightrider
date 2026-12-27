@@ -6,10 +6,16 @@
 
 class CEnvironmentalSoundTriggerType;
 
-class CEnvironmentalSoundTrigger {
+class CDaviGameObjectPhantom {
 public:
+    virtual ~CDaviGameObjectPhantom();
+};
+
+// VTABLE: KNIGHTRIDER 0x0061643c
+class CEnvironmentalSoundTrigger : public CDaviGameObjectPhantom {
+public:
+    CEnvironmentalSoundTrigger(); // only so that the compiler writes the table
     CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type);
-    virtual ~CEnvironmentalSoundTrigger();
 
 private:
     char m_unk0x04[0xe8];

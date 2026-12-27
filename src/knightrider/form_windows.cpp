@@ -934,12 +934,12 @@ CRaceMenuWindow::CRaceMenuWindow(void* p_unk, void* p_type)
 }
 
 // STUB: KNIGHTRIDER 0x004a5480
-CAppMenuWindowBase::CAppMenuWindowBase(void* p_unk, void* p_type)
+CDaviMenuWindow::CDaviMenuWindow(void* p_unk, void* p_type)
 {
 }
 
 // STUB: KNIGHTRIDER 0x004a5bf0
-void CRaceMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+void CDaviMenuWindow::Unk0x004a5bf0(CDaviMenuControlField* p_field)
 {
 }
 #pragma auto_inline(on)
