@@ -1,6 +1,4 @@
-// Methods that only hand their argument to another method of the same object. The #pragma auto_inline(off)
-
-class names are the
+// Methods that only hand their argument to another method of the same object. The class names are the
 // game's (from its RTTI). The other names and the types are ours, and so are the CUnk classes that stand
 // for whoever has the method that is called.
 
@@ -17,7 +15,6 @@ public:
 class CUnk0x00527700 {
 public:
     void* Unk0x00527700(void* p_unk);
-    void* Unk0x0051e610(void* p_unk);
 };
 
 class CUnk0x0052eab0 {
@@ -87,10 +84,4 @@ public:
 void* CDaviGameObjectDestinationTrigger::Unk0x0052ed60(void* p_unk)
 {
     return Unk0x0052eab0(p_unk);
-}
-
-// FUNCTION: KNIGHTRIDER 0x00527700
-void* CUnk0x00527700::Unk0x00527700(void* p_unk)
-{
-    return Unk0x0051e610(p_unk);
 }
