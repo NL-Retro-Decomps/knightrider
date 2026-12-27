@@ -1042,11 +1042,11 @@ float g_unk0x0060e3cc;
 
 // GLOBAL: KNIGHTRIDER 0x00616620
 // g_unk0x00616620
-float g_unk0x00616620;
+float g_unk0x00616620 = 0.01f;
 
 // GLOBAL: KNIGHTRIDER 0x00616a3c
 // g_unk0x00616a3c
-float g_unk0x00616a3c;
+float g_unk0x00616a3c = 0.2f;
 
 // GLOBAL: KNIGHTRIDER 0x0065a51c
 // g_unk0x0065a51c
