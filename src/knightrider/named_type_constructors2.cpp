@@ -85,16 +85,45 @@ CEffectPhysicsType::CEffectPhysicsType() : CDaviGameObjectWithPhysicsType("Effec
 {
 }
 
+class CEnvironmentalSoundTrigger;
+
 // VTABLE: KNIGHTRIDER 0x00616404
 class CEnvironmentalSoundTriggerType : public CDaviGameObjectPhantomType {
 public:
     CEnvironmentalSoundTriggerType();
+    CEnvironmentalSoundTrigger* Unk0x0052e3b0(void* p_unk); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052e370
 CEnvironmentalSoundTriggerType::CEnvironmentalSoundTriggerType() : CDaviGameObjectPhantomType("EnvironmentalSoundTrigger")
 {
 }
+
+// name guessed
+// The constructor of CEnvironmentalSoundTrigger (0x0052e580) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
+// base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
+#pragma auto_inline(off)
+class CEnvironmentalSoundTrigger {
+public:
+    CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type);
+
+private:
+    char m_unk0x00[0xec];
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052e3b0
+CEnvironmentalSoundTrigger* CEnvironmentalSoundTriggerType::Unk0x0052e3b0(void* p_unk)
+{
+    return new CEnvironmentalSoundTrigger(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x0052e580
+CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type)
+{
+}
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x006164cc
 class CDaviGameObjectCollisionFilterType : public CDaviGameObjectWithPhysicsType {
