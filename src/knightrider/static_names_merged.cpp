@@ -26,3 +26,7 @@ DaviString g_unk0x0065abe8("SUSPENSION");
 // GLOBAL: KNIGHTRIDER 0x0065ac48
 // g_unk0x0065ac48
 DaviString g_unk0x0065ac48("CLIPPING");
+
+// GLOBAL: KNIGHTRIDER 0x0065aca0
+// g_unk0x0065aca0
+DaviString g_unk0x0065aca0("Mass");
