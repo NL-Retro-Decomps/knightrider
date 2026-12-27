@@ -8,6 +8,8 @@
 
 **The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.
 
+<img src="docs/media/cover.jpg" align="right" width="200" alt="Box cover of Knight Rider: The Game: a black car with its headlights on, against a background that goes from black to red">
+
 A matching decompilation of **Knight Rider: The Game** (Davilex, 2002, Windows, the American release): its source code, written again until it compiles to exactly the same machine code as the program on the CD.
 
 The game is one program, `Knight Rider.exe`, written in C++ and compiled with Visual C++ 6.0. Besides Davilex's code it holds two libraries that Davilex bought: NetImmerse 4.2.2 for the graphics and Ipion for the physics.
@@ -53,6 +55,7 @@ tools/setup.sh      # says what is still missing, and checks that your version o
 ## Credits
 
 - The game: Davilex Games, 2002, under license from Universal.
+- The box cover belongs to its rights holders and is shown to identify the game. The picture comes from the web shop bol.com.
 - [reccmp](https://github.com/isledecomp/reccmp), from the LEGO Island decompilation, compares our build with the original. We use [our fork](https://github.com/NL-Retro-Decomps/reccmp).
 - The build, the function finder and the library matching come from [Vakantie Racer](https://github.com/NL-Retro-Decomps/vakantieracer), [Grachten Racer](https://github.com/NL-Retro-Decomps/grachtenracer) and [A2 Racer II](https://github.com/NL-Retro-Decomps/a2racer2).
 - [Capstone](https://www.capstone-engine.org) disassembles, and [Wine](https://www.winehq.org) runs the compiler.
