@@ -1,3 +1,5 @@
+#include "button_form.h"
+
 // Small functions that return a constant, a global or a member, or store one. A class that is not called CUnk has its name from the game's RTTI: the function is in its virtual table.
 // The other names are ours, and the
 // types are only as exact as the instructions show (a 4 byte value is written as int).
@@ -776,14 +778,6 @@ public:
 
     char m_unk0x00[0xb8];
     int m_unk0xb8;
-};
-
-class CUnk0x0053e5c0 {
-public:
-    void Unk0x0053e5c0(char p_unk);
-
-    char m_unk0x00[0x290];
-    char m_unk0x290;
 };
 
 class CUnk0x0053e650 {
@@ -1786,9 +1780,9 @@ int CUnk0x0053de50::Unk0x0053de50()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e5c0
-void CUnk0x0053e5c0::Unk0x0053e5c0(char p_unk)
+void CUnkButtonForm::Unk0x0053e5c0(char p_unk)
 {
-    m_unk0x290 = p_unk;
+    *(reinterpret_cast<char*>(this) + 0x290) = p_unk;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e650
