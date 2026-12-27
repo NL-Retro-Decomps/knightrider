@@ -1036,10 +1036,6 @@ public:
     int m_unk0x170;
 };
 
-// GLOBAL: KNIGHTRIDER 0x0060e3cc
-// g_unk0x0060e3cc
-float g_unk0x0060e3cc;
-
 // GLOBAL: KNIGHTRIDER 0x00616620
 // g_unk0x00616620
 float g_unk0x00616620 = 0.01f;
@@ -1816,7 +1812,7 @@ float CUnk0x00540020::Unk0x00540020()
 // FUNCTION: KNIGHTRIDER 0x005432b0
 float Unk0x005432b0()
 {
-    return g_unk0x0060e3cc;
+    return 0.0f;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0054d990
