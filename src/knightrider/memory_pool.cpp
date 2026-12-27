@@ -16,13 +16,17 @@ void MemoryBucket::AddBlock(MemoryBlock* p_block)
     }
 }
 
+inline MemoryBlock* NewBlock(int p_size)
+{
+    MemoryBlock* block = new MemoryBlock;
+    block->m_memory = DefaultAllocate(p_size);
+    block->m_size = p_size;
+    return block;
+}
+
 inline void MemoryBucket::Grow()
 {
-    int size = m_blockSize;
-    MemoryBlock* block = new MemoryBlock;
-    block->m_memory = DefaultAllocate(size);
-    block->m_size = size;
-    AddBlock(block);
+    AddBlock(NewBlock(m_blockSize));
     if (m_maxBlocks > 0) {
         m_maxBlocks--;
     }
@@ -39,6 +43,9 @@ inline void* MemoryBucket::Take()
     }
     return item;
 }
+
+// TEMPLATE: KNIGHTRIDER 0x004ca640
+// MemoryBlock::MemoryBlock
 
 // FUNCTION: KNIGHTRIDER 0x004e0de0
 MemoryPool::MemoryPool(int p_smallest, int p_count, int p_step)
@@ -73,9 +80,9 @@ void* MemoryPool::Allocate(int p_size, int* p_given)
     int index = BucketOf(p_size);
     void* block;
     if (index < m_count) {
-        block = m_buckets[index]->Take();
+        block = TakeFrom(index);
         if (block) {
-            *p_given = m_buckets[index]->ItemSize();
+            *p_given = ItemSizeOf(index);
         }
     }
     else {

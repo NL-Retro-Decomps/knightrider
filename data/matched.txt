@@ -10,6 +10,7 @@ knightrider 0x004821e0 IntList::Get
 knightrider 0x004a8570 DaviArray<IniUse *>::DaviArray<IniUse *>
 knightrider 0x004a88d0 DaviArray<CDaviIniFile *>::Remove
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
+knightrider 0x004ca640 MemoryBlock::MemoryBlock
 knightrider 0x004d9590 DaviStringData::Create
 knightrider 0x004d9620 DaviString::Append
 knightrider 0x004d9700 DaviString::Format
@@ -74,6 +75,7 @@ knightrider 0x004dde20 DaviMemory::Allocate(int)
 knightrider 0x004dde40 DaviMemory::Free
 knightrider 0x004de730 FindTextNoCase
 knightrider 0x004de880 CompareText
+knightrider 0x004de8f0 ComparePath
 knightrider 0x004e0240 ParseBool
 knightrider 0x004e0310 CDaviIniStatistics::CDaviIniStatistics
 knightrider 0x004e0340 CDaviIniStatistics::`scalar deleting destructor'
@@ -100,6 +102,7 @@ knightrider 0x004e0d20 CDaviIniFileReader::NextLine
 knightrider 0x004e0d90 MemoryBucket::AddBlock
 knightrider 0x004e0de0 MemoryPool::MemoryPool
 knightrider 0x004e0eb0 MemoryPool::Allocate(int)
+knightrider 0x004e0fa0 MemoryPool::Allocate(int, int *)
 knightrider 0x004e1090 MemoryPool::Free
 knightrider 0x00507720 Settings0x00507720::Settings0x00507720
 knightrider 0x0050d4e0 Settings0x0050d4e0::Settings0x0050d4e0

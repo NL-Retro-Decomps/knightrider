@@ -81,7 +81,6 @@ int CompareText(const char* p_a, const char* p_b, int p_exact)
 }
 
 // Compares two paths without regard to case. '/' and '\\' are the same.
-// Does not match yet: one jump goes to the other of two equal pieces of code.
 // FUNCTION: KNIGHTRIDER 0x004de8f0
 int ComparePath(const char* p_a, const char* p_b)
 {
@@ -100,13 +99,10 @@ int ComparePath(const char* p_a, const char* p_b)
             if (!IsSlash(a) || !IsSlash(b)) {
                 return a < b ? -1 : 1;
             }
-            text++;
         }
-        else {
-            if (!a) {
-                return 0;
-            }
-            text++;
+        else if (!a) {
+            return 0;
         }
+        text++;
     }
 }
