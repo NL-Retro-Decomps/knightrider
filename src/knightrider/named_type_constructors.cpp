@@ -305,6 +305,32 @@ CGOTimeControllerAnimation::CGOTimeControllerAnimation(void* p_unk, CGOTimeContr
 {
 }
 
+// name guessed
+// The constructor of CDGOTriggerVehicle (0x0052e2c0) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
+// base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
+#pragma auto_inline(off)
+class CDGOTriggerVehicle {
+public:
+    CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type);
+
+private:
+    char m_unk0x00[0xe8];
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052e280
+CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e280(void* p_unk)
+{
+    return new CDGOTriggerVehicle(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x0052e2c0
+CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
+{
+}
+#pragma auto_inline(on)
+
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
