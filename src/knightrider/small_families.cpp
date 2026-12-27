@@ -30,18 +30,31 @@ void __stdcall Unk0x00433320(CDaviSettingList* p_list)
 class CUnk0x00506a20 {
 public:
     void Unk0x00506a20(int p_unk);
-    void Unk0x00506a40(int p_unk, int p_index);
+    void Unk0x00506a40(char p_value, int p_index);
     void Unk0x00506a70(int p_unk);
-    void Unk0x00506a90(int p_unk, int p_index);
+    void Unk0x00506a90(char p_value, int p_index);
     void Unk0x00506ac0(int p_unk);
-    void Unk0x00506ae0(int p_unk, int p_index);
+    void Unk0x00506ae0(char p_value, int p_index);
     void Unk0x00506b10(int p_unk);
-    void Unk0x00506b30(int p_unk, int p_index);
+    void Unk0x00506b30(char p_value, int p_index);
+    void Unk0x00506b60(char p_value, int p_index);
+
+    char m_unk0x000[0x1d4];
+    char m_changed;     // 0x1d4
+    char m_unk0x1d5[4]; // 0x1d5
+    char m_unk0x1d9[4]; // 0x1d9
+    char m_unk0x1dd[4]; // 0x1dd
+    char m_unk0x1e1[4]; // 0x1e1
+    char m_unk0x1e5[4]; // 0x1e5
 };
 
-// STUB: KNIGHTRIDER 0x00506a40
-void CUnk0x00506a20::Unk0x00506a40(int p_unk, int p_index)
+// FUNCTION: KNIGHTRIDER 0x00506a40
+void CUnk0x00506a20::Unk0x00506a40(char p_value, int p_index)
 {
+    if (m_unk0x1d5[p_index] != p_value) {
+        m_unk0x1d5[p_index] = p_value;
+        m_changed = 1;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00506a20
@@ -52,9 +65,13 @@ void CUnk0x00506a20::Unk0x00506a20(int p_unk)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00506a90
-void CUnk0x00506a20::Unk0x00506a90(int p_unk, int p_index)
+// FUNCTION: KNIGHTRIDER 0x00506a90
+void CUnk0x00506a20::Unk0x00506a90(char p_value, int p_index)
 {
+    if (m_unk0x1d9[p_index] != p_value) {
+        m_unk0x1d9[p_index] = p_value;
+        m_changed = 1;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00506a70
@@ -65,9 +82,13 @@ void CUnk0x00506a20::Unk0x00506a70(int p_unk)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00506ae0
-void CUnk0x00506a20::Unk0x00506ae0(int p_unk, int p_index)
+// FUNCTION: KNIGHTRIDER 0x00506ae0
+void CUnk0x00506a20::Unk0x00506ae0(char p_value, int p_index)
 {
+    if (m_unk0x1e1[p_index] != p_value) {
+        m_unk0x1e1[p_index] = p_value;
+        m_changed = 1;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00506ac0
@@ -78,9 +99,13 @@ void CUnk0x00506a20::Unk0x00506ac0(int p_unk)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00506b30
-void CUnk0x00506a20::Unk0x00506b30(int p_unk, int p_index)
+// FUNCTION: KNIGHTRIDER 0x00506b30
+void CUnk0x00506a20::Unk0x00506b30(char p_value, int p_index)
 {
+    if (m_unk0x1e5[p_index] != p_value) {
+        m_unk0x1e5[p_index] = p_value;
+        m_changed = 1;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00506b10
@@ -88,6 +113,15 @@ void CUnk0x00506a20::Unk0x00506b10(int p_unk)
 {
     for (int i = 0; i < 4; i++) {
         Unk0x00506b30(p_unk, i);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00506b60
+void CUnk0x00506a20::Unk0x00506b60(char p_value, int p_index)
+{
+    if (m_unk0x1dd[p_index] != p_value) {
+        m_unk0x1dd[p_index] = p_value;
+        m_changed = 1;
     }
 }
 
