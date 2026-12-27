@@ -785,7 +785,7 @@ CGOHull::~CGOHull()
 // SYNTHETIC: KNIGHTRIDER 0x00436ba0
 // CGOHull::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00439f80
+// FUNCTION: KNIGHTRIDER 0x00439f80
 CBattleVehicleType::~CBattleVehicleType()
 {
 }
@@ -801,7 +801,7 @@ CBattleVehicle::~CBattleVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x0043a050
 // CBattleVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a180
+// FUNCTION: KNIGHTRIDER 0x0043a180
 CRecordedVehicleType::~CRecordedVehicleType()
 {
 }
@@ -817,7 +817,7 @@ CRecordedVehicle::~CRecordedVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x0043a270
 // CRecordedVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a370
+// FUNCTION: KNIGHTRIDER 0x0043a370
 CPlayedBackVehicleType::~CPlayedBackVehicleType()
 {
 }
