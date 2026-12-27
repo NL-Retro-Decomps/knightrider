@@ -6,3 +6,7 @@
 // GLOBAL: KNIGHTRIDER 0x0065ac1c
 // g_unk0x0065ac1c
 DaviString g_unk0x0065ac1c("GENERAL");
+
+// GLOBAL: KNIGHTRIDER 0x0065ab50
+// g_unk0x0065ab50
+DaviString g_unk0x0065ab50("ENGINEDATA");
