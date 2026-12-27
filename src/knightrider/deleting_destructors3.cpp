@@ -149,32 +149,32 @@ CSkiModeController::~CSkiModeController()
 // CSkiModeController::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0060e42c
-class CFixedTable {
+class IVP_Ray_Hit_Listener {
 public:
-    virtual ~CFixedTable();
+    virtual ~IVP_Ray_Hit_Listener();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00402970
-CFixedTable::~CFixedTable()
+IVP_Ray_Hit_Listener::~IVP_Ray_Hit_Listener()
 {
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0043ff80
-// CFixedTable::`scalar deleting destructor'
+// IVP_Ray_Hit_Listener::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x006135e4
-class CListenerObject {
+class IVP_Listener_Object {
 public:
-    virtual ~CListenerObject();
+    virtual ~IVP_Listener_Object();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004cbb30
-CListenerObject::~CListenerObject()
+IVP_Listener_Object::~IVP_Listener_Object()
 {
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004cbb10
-// CListenerObject::`scalar deleting destructor'
+// IVP_Listener_Object::`scalar deleting destructor'
 
 class CPhysicalObject {
 public:

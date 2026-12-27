@@ -8,12 +8,6 @@ class CGeneralVehicle;
 class CKittVehicle;
 class CPlayerVehicle;
 
-class CUnkBase0x004bad90 {
-public:
-    CUnkBase0x004bad90(void* p_unk);
-    virtual ~CUnkBase0x004bad90();
-};
-
 class CUnkBase0x004d8d50 {
 public:
     CUnkBase0x004d8d50(void* p_unk1, void* p_unk2);

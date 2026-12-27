@@ -106,13 +106,7 @@ CEnvironmentalSoundTriggerType::CEnvironmentalSoundTriggerType() : CDaviGameObje
 // keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
 // base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
 #pragma auto_inline(off)
-class CEnvironmentalSoundTrigger {
-public:
-    CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type);
-
-private:
-    char m_unk0x00[0xec];
-};
+#include "environmental_sound_trigger.h"
 
 // FUNCTION: KNIGHTRIDER 0x0052e3b0
 CEnvironmentalSoundTrigger* CEnvironmentalSoundTriggerType::Unk0x0052e3b0(void* p_unk)
