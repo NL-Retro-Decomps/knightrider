@@ -17,7 +17,10 @@ class CArgument : public CDaviRC {
 public:
     CArgument(bool p_value) : m_unk0x08(1) { m_unk0x10 = p_value; }
 
+    virtual ~CArgument();
+
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
     static CDaviRCPtr<CArgument> s_unk0x0065c4ac;
     static CDaviRCPtr<CArgument> s_unk0x0065c4a8;
@@ -28,6 +31,9 @@ public:
 };
 
 } // namespace Daemon
+
+// SYNTHETIC: KNIGHTRIDER 0x00422340
+// Daemon::CArgument::`scalar deleting destructor'
 
 // GLOBAL: KNIGHTRIDER 0x0065c4ac
 // Daemon::CArgument::s_unk0x0065c4ac

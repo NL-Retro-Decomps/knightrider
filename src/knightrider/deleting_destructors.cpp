@@ -6,6 +6,9 @@
 #include "menu_properties.h"
 #include "unk_bases.h"
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 #pragma auto_inline(off)
 
 class CDaviObjectNoCopy {
@@ -245,12 +248,23 @@ CAppGameStateMain::~CAppGameStateMain()
 // SYNTHETIC: KNIGHTRIDER 0x00413e90
 // CAppGameStateMain::`scalar deleting destructor'
 
-class CAppGameStatePlaying {
+// As far as the destructor below shows it; derived_classes.cpp has its own destructor.
+class CAppGameState {
 public:
-    virtual ~CAppGameStatePlaying();
+    virtual ~CAppGameState();
+
+    char m_unk0x04[0x30];
 };
 
-// STUB: KNIGHTRIDER 0x00415c60
+// VTABLE: KNIGHTRIDER 0x0060e908
+class CAppGameStatePlaying : public CAppGameState {
+public:
+    virtual ~CAppGameStatePlaying();
+
+    CDaviRCPtr<CDaviRC> m_unk0x34; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x00415c60
 CAppGameStatePlaying::~CAppGameStatePlaying()
 {
 }
