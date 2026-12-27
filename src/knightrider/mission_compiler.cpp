@@ -267,7 +267,6 @@ CAppMissionCompiler* g_unk0x00659464;
 
 // FUNCTION: KNIGHTRIDER 0x00436d90
 CAppMissionCompiler::CAppMissionCompiler()
-    : m_unk0x78(0), m_unk0x7c(0), m_unk0x80(0), m_unk0x84(0), m_unk0x88(0), m_unk0x8c(0), m_unk0x90(0), m_unk0x94(0), m_unk0x98(0), m_unk0x9c(0), m_unk0xa0(0), m_unk0xa4(0), m_unk0xa8(0), m_unk0xac(0), m_unk0xb0(0), m_unk0xb4(0), m_unk0xbc(0)
 {
     g_unk0x00659464 = this;
     Unk0x005563b0("submission_success", MissionCommand0x00437ac0);
