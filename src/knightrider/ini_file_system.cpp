@@ -141,6 +141,15 @@ bool CDaviIniFileSystem::Close(const char* p_name)
 // TEMPLATE: KNIGHTRIDER 0x004d9280
 // DaviSortedArray<CDaviRCPtr<CDaviIniRawTextEntry>,DaviString>::Search
 
+// TEMPLATE: KNIGHTRIDER 0x00401c20
+// CDaviRC::DeleteThis
+
+// TEMPLATE: KNIGHTRIDER 0x0043b5a0
+// CDaviRCPtr<CFixedProperty>::operator=
+
+// TEMPLATE: KNIGHTRIDER 0x0043b940
+// CDaviRCPtr<CFixedProperty>::~CDaviRCPtr<CFixedProperty>
+
 // TEMPLATE: KNIGHTRIDER 0x00401c40
 // CDaviRC::Release
 
