@@ -721,8 +721,7 @@ CFormOptions::CFormOptions(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
     Unk0x004a5bf0(&m_unk0x2f4);
 }
 
-// SYNTHETIC: KNIGHTRIDER 0x0054aa30
-// CFormOptions::`scalar deleting destructor'
+// The deleting destructor of CFormOptions is the same code as CFormOptionsSound's, at 0x0054aa30 below.
 
 // VTABLE: KNIGHTRIDER 0x0061800c
 class CFormSelectPlayer : public CAppDbMenuWindowBase {
