@@ -472,10 +472,7 @@ CAppCameraPropertyStaticTimeAndLapView::~CAppCameraPropertyStaticTimeAndLapView(
 // SYNTHETIC: KNIGHTRIDER 0x004349d0
 // CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
 
-class CAppMissionCompiler {
-public:
-    virtual ~CAppMissionCompiler();
-};
+#include "mission_compiler.h"
 
 // STUB: KNIGHTRIDER 0x004374a0
 CAppMissionCompiler::~CAppMissionCompiler()
