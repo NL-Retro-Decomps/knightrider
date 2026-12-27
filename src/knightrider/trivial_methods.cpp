@@ -788,14 +788,6 @@ public:
     int m_unk0x2b0;
 };
 
-class CUnk0x0053e660 {
-public:
-    int Unk0x0053e660();
-
-    char m_unk0x00[0x2b0];
-    int m_unk0x2b0;
-};
-
 class CUnk0x0053ebc0 {
 public:
     int Unk0x0053ebc0();
@@ -1792,9 +1784,9 @@ void CUnk0x0053e650::Unk0x0053e650(int p_unk)
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053e660
-int CUnk0x0053e660::Unk0x0053e660()
+CUnkButtonForm* CUnkButtonForm::Unk0x0053e660()
 {
-    return m_unk0x2b0;
+    return reinterpret_cast<CUnkButtonForm*>(Int(0x2b0));
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053ea20
