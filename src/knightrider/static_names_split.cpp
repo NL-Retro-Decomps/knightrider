@@ -126,3 +126,27 @@ DaviString g_unk0x006590fc("SPMForce");
 // GLOBAL: KNIGHTRIDER 0x0065937c
 // g_unk0x0065937c
 DaviString g_unk0x0065937c("MaxLeanAngle");
+
+// GLOBAL: KNIGHTRIDER 0x006592b4
+// g_unk0x006592b4
+DaviString g_unk0x006592b4("MaxSkiAngleTorque");
+
+// GLOBAL: KNIGHTRIDER 0x00659390
+// g_unk0x00659390
+DaviString g_unk0x00659390("MaxSteerTorque");
+
+// GLOBAL: KNIGHTRIDER 0x0065911c
+// g_unk0x0065911c
+DaviString g_unk0x0065911c("MaxTimeActive");
+
+// GLOBAL: KNIGHTRIDER 0x006592e0
+// g_unk0x006592e0
+DaviString g_unk0x006592e0("ActiveStableNum");
+
+// GLOBAL: KNIGHTRIDER 0x006593ac
+// g_unk0x006593ac
+DaviString g_unk0x006593ac("SideForce");
+
+// GLOBAL: KNIGHTRIDER 0x00659368
+// g_unk0x00659368
+DaviString g_unk0x00659368("ForwardForce");
