@@ -22,3 +22,7 @@ DaviString g_unk0x0065ac30("WHEELDATA");
 // GLOBAL: KNIGHTRIDER 0x0065abe8
 // g_unk0x0065abe8
 DaviString g_unk0x0065abe8("SUSPENSION");
+
+// GLOBAL: KNIGHTRIDER 0x0065ac48
+// g_unk0x0065ac48
+DaviString g_unk0x0065ac48("CLIPPING");
