@@ -4,30 +4,9 @@
 
 #include "fixed_record.h"
 
-// VTABLE: KNIGHTRIDER 0x00616928
-class CAdventure : public CFixedRecord {
-public:
-    CAdventure()
-    {
-        {
-            CFixedPropFKListType type;
-            m_unk0x18 = Add("MissionIds", type);
-        }
-        static_cast<CFixedPropFKList*>(m_unk0x18.Get())->SetTarget("Mission");
-    }
-
-private:
-    CDaviRCPtr<CFixedProperty> m_unk0x18; // 0x18
-};
-
-// FUNCTION: KNIGHTRIDER 0x00535910
-CFixedRecord* NewCAdventure()
-{
-    return new CAdventure;
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00535a00
-// CAdventure::`scalar deleting destructor'
+// With this depth the compiler puts as much of the arrays in place in the deleting destructors as the
+// original does (0x005385b0). That the original was built with it is SPECULATIVE.
+#pragma inline_depth(5)
 
 // VTABLE: KNIGHTRIDER 0x00616938
 class CMission : public CFixedRecord {
