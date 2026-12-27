@@ -15,6 +15,7 @@ public:
 class CUnk0x00527700 {
 public:
     void* Unk0x00527700(void* p_unk);
+    void* Unk0x0051e610(void* p_unk);
 };
 
 class CUnk0x0052eab0 {
@@ -84,4 +85,10 @@ public:
 void* CDaviGameObjectDestinationTrigger::Unk0x0052ed60(void* p_unk)
 {
     return Unk0x0052eab0(p_unk);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00527700
+void* CUnk0x00527700::Unk0x00527700(void* p_unk)
+{
+    return Unk0x0051e610(p_unk);
 }

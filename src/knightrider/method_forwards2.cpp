@@ -25,17 +25,6 @@ void* CUnk0x0050c4d0::Unk0x0050c4d0(void* p_unk)
     return Unk0x0050c4a0(p_unk);
 }
 
-class CUnk0x00527700 {
-public:
-    void* Unk0x0051e610(void* p_unk);
-    void* Unk0x00527700(void* p_unk);
-};
-
-// FUNCTION: KNIGHTRIDER 0x00527700
-void* CUnk0x00527700::Unk0x00527700(void* p_unk)
-{
-    return Unk0x0051e610(p_unk);
-}
 
 class CUnk0x0053b9f0 {
 public:
