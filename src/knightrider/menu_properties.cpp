@@ -35,8 +35,3 @@ CUnkProperty0x0049ade0::~CUnkProperty0x0049ade0()
 CUnkBase0x00491e40::~CUnkBase0x00491e40()
 {
 }
-
-// STUB: KNIGHTRIDER 0x00499ed0
-CUnkBase0x00499ed0::~CUnkBase0x00499ed0()
-{
-}

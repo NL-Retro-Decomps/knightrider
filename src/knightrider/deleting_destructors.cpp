@@ -735,10 +735,6 @@ CDaviIOAction::~CDaviIOAction()
 // SYNTHETIC: KNIGHTRIDER 0x004c7820
 // CDaviIOAction::`scalar deleting destructor'
 
-class CDaviIOProperty {
-public:
-    virtual ~CDaviIOProperty();
-};
 
 // STUB: KNIGHTRIDER 0x0050a050
 CDaviIOProperty::~CDaviIOProperty()
