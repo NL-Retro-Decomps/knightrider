@@ -6,9 +6,6 @@
 #include "effect_animation_controller.h"
 #include "object_types.h"
 
-// LIBRARY: KNIGHTRIDER 0x0055753e
-// operator new
-
 // FUNCTION: KNIGHTRIDER 0x004e9b30
 CEffectAnimationController* CEffectAnimationControllerType::Unk0x004e9b30(void* p_unk)
 {

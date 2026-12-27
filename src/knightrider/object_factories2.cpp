@@ -4,9 +4,6 @@
 
 #include "object_types.h"
 
-// LIBRARY: KNIGHTRIDER 0x0055753e
-// operator new
-
 class CGOTarget {
 public:
     CGOTarget(void* p_unk, CGOTargetType* p_type);
