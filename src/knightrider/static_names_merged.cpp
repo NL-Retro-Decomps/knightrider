@@ -42,3 +42,7 @@ DaviString g_unk0x0065ac6c("CenterMassY");
 // GLOBAL: KNIGHTRIDER 0x0065ac60
 // g_unk0x0065ac60
 DaviString g_unk0x0065ac60("CenterMassZ");
+
+// GLOBAL: KNIGHTRIDER 0x0065ac50
+// g_unk0x0065ac50
+DaviString g_unk0x0065ac50("MaxSteerLo");

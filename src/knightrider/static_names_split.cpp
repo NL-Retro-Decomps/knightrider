@@ -246,3 +246,27 @@ DaviString g_unk0x00659304("MaxBoostSpeed");
 // GLOBAL: KNIGHTRIDER 0x00659238
 // g_unk0x00659238
 DaviString g_unk0x00659238("KeyTapTimeRatio");
+
+// GLOBAL: KNIGHTRIDER 0x006591f0
+// g_unk0x006591f0
+DaviString g_unk0x006591f0("KeyTapBoostRatio");
+
+// GLOBAL: KNIGHTRIDER 0x00659120
+// g_unk0x00659120
+DaviString g_unk0x00659120("StableWheelNum");
+
+// GLOBAL: KNIGHTRIDER 0x006593d8
+// g_unk0x006593d8
+DaviString g_unk0x006593d8("MinTimeBetweenBoost");
+
+// GLOBAL: KNIGHTRIDER 0x006592f8
+// g_unk0x006592f8
+DaviString g_unk0x006592f8("ReduceBoostDuration");
+
+// GLOBAL: KNIGHTRIDER 0x00659364
+// g_unk0x00659364
+DaviString g_unk0x00659364("ReduceBoostRayLength");
+
+// GLOBAL: KNIGHTRIDER 0x00659240
+// g_unk0x00659240
+DaviString g_unk0x00659240("ReduceBoostSpeed");
