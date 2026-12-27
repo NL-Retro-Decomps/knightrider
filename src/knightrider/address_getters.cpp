@@ -1,3 +1,4 @@
+#include "menu_control_field.h"
 #include "davi_string.h"
 
 // Small functions that return the address of a global. The class names are the game's (from its RTTI), where
@@ -332,11 +333,6 @@ void* CDaviMenuControlCheckBox::Unk0x00495f10()
 {
     return &g_unk0x0065a958;
 }
-
-class CDaviMenuControlField {
-public:
-    void* Unk0x00499630();
-};
 
 // FUNCTION: KNIGHTRIDER 0x00499630
 void* CDaviMenuControlField::Unk0x00499630()

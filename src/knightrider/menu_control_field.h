@@ -11,6 +11,7 @@
 class CDaviMenuControlField : public CDaviObjectVirtual {
 public:
     virtual ~CDaviMenuControlField();
+    void* Unk0x00499630();
 
     int m_unk0x04;       // 0x04
     int m_unk0x08;       // 0x08
