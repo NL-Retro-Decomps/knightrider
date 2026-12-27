@@ -3,6 +3,7 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "menu_control_field.h"
 #include "unk_bases.h"
 
 #pragma auto_inline(off)
@@ -1135,3 +1136,104 @@ void* NiDaviPhysicsStreamable::Unk0x004d2140(void* p_unk)
 {
     return Unk0x004d2150(p_unk);
 }
+
+// The form of the options for the controls: 73 fields. The classes between it and CRaceMenuWindowBase are
+// left out.
+// VTABLE: KNIGHTRIDER 0x0061865c
+class CFormOptionsControls : public CRaceMenuWindowBase {
+public:
+    CFormOptionsControls();
+
+private:
+    char m_unk0x004[0x29c];
+    DaviString m_unk0x2a0;
+    DaviString m_unk0x2a4;
+    char m_unk0x2a8[0xc];
+    DaviString m_unk0x2b4[3];
+    char m_unk0x2c0[0xc];
+    CDaviMenuControlField m_unk0x2cc;
+    CDaviMenuControlField m_unk0x2e0;
+    CDaviMenuControlField m_unk0x2f4;
+    CDaviMenuControlField m_unk0x308;
+    CDaviMenuControlField m_unk0x31c;
+    CDaviMenuControlField m_unk0x330;
+    CDaviMenuControlField m_unk0x344;
+    CDaviMenuControlField m_unk0x358;
+    CDaviMenuControlField m_unk0x36c;
+    CDaviMenuControlField m_unk0x380;
+    CDaviMenuControlField m_unk0x394;
+    CDaviMenuControlField m_unk0x3a8;
+    CDaviMenuControlField m_unk0x3bc;
+    CDaviMenuControlField m_unk0x3d0;
+    CDaviMenuControlField m_unk0x3e4;
+    CDaviMenuControlField m_unk0x3f8;
+    CDaviMenuControlField m_unk0x40c;
+    CDaviMenuControlField m_unk0x420;
+    CDaviMenuControlField m_unk0x434;
+    CDaviMenuControlField m_unk0x448;
+    CDaviMenuControlField m_unk0x45c;
+    CDaviMenuControlField m_unk0x470;
+    CDaviMenuControlField m_unk0x484;
+    CDaviMenuControlField m_unk0x498;
+    CDaviMenuControlField m_unk0x4ac;
+    CDaviMenuControlField m_unk0x4c0;
+    CDaviMenuControlField m_unk0x4d4;
+    CDaviMenuControlField m_unk0x4e8;
+    CDaviMenuControlField m_unk0x4fc;
+    CDaviMenuControlField m_unk0x510;
+    CDaviMenuControlField m_unk0x524;
+    CDaviMenuControlField m_unk0x538;
+    CDaviMenuControlField m_unk0x54c;
+    CDaviMenuControlField m_unk0x560;
+    CDaviMenuControlField m_unk0x574;
+    CDaviMenuControlField m_unk0x588;
+    CDaviMenuControlField m_unk0x59c;
+    CDaviMenuControlField m_unk0x5b0;
+    CDaviMenuControlField m_unk0x5c4;
+    CDaviMenuControlField m_unk0x5d8;
+    CDaviMenuControlField m_unk0x5ec;
+    CDaviMenuControlField m_unk0x600;
+    CDaviMenuControlField m_unk0x614;
+    CDaviMenuControlField m_unk0x628;
+    CDaviMenuControlField m_unk0x63c;
+    CDaviMenuControlField m_unk0x650;
+    CDaviMenuControlField m_unk0x664;
+    CDaviMenuControlField m_unk0x678;
+    CDaviMenuControlField m_unk0x68c;
+    CDaviMenuControlField m_unk0x6a0;
+    CDaviMenuControlField m_unk0x6b4;
+    CDaviMenuControlField m_unk0x6c8;
+    CDaviMenuControlField m_unk0x6dc;
+    CDaviMenuControlField m_unk0x6f0;
+    CDaviMenuControlField m_unk0x704;
+    CDaviMenuControlField m_unk0x718;
+    CDaviMenuControlField m_unk0x72c;
+    CDaviMenuControlField m_unk0x740;
+    CDaviMenuControlField m_unk0x754;
+    CDaviMenuControlField m_unk0x768;
+    CDaviMenuControlField m_unk0x77c;
+    CDaviMenuControlField m_unk0x790;
+    CDaviMenuControlField m_unk0x7a4;
+    CDaviMenuControlField m_unk0x7b8;
+    CDaviMenuControlField m_unk0x7cc;
+    CDaviMenuControlField m_unk0x7e0;
+    CDaviMenuControlField m_unk0x7f4;
+    CDaviMenuControlField m_unk0x808;
+    CDaviMenuControlField m_unk0x81c;
+    CDaviMenuControlField m_unk0x830;
+    CDaviMenuControlField m_unk0x844;
+    CDaviMenuControlField m_unk0x858;
+    CDaviMenuControlField m_unk0x86c;
+};
+
+// only here so that the compiler writes the virtual table and, with it, the destructor
+CFormOptionsControls::CFormOptionsControls()
+{
+}
+
+// The class has no destructor of its own: the one the compiler writes does not store the table.
+// SYNTHETIC: KNIGHTRIDER 0x0054e740
+// CFormOptionsControls::~CFormOptionsControls
+
+// SYNTHETIC: KNIGHTRIDER 0x0054e720
+// CFormOptionsControls::`scalar deleting destructor'
