@@ -187,7 +187,6 @@ public:
     void On0x0041b9c0();
     void On0x0041bdd0();
     void On0x0041bf00();
-    void On0x004b9a60();
     void On0x00540660();
     void On0x00540770();
     void On0x00541570();
