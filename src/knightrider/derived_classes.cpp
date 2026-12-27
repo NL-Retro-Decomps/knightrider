@@ -1,8 +1,8 @@
-/#include "davi_string.h"
-
-/ Constructors and destructors of derived classes that only hand over to their base. The class names are the
+// Constructors and destructors of derived classes that only hand over to their base. The class names are the
 // game's (from its RTTI). The parameter's type and the order of the classes are ours, and the classes are
 // declared only as far as needed here.
+
+#include "davi_string.h"
 
 class CAppGameState {
 public:
