@@ -198,3 +198,27 @@ DaviString g_unk0x006592f4("PosDiffEpsilon");
 // GLOBAL: KNIGHTRIDER 0x006593d4
 // g_unk0x006593d4
 DaviString g_unk0x006593d4("SteerBackFactor");
+
+// GLOBAL: KNIGHTRIDER 0x006592c8
+// g_unk0x006592c8
+DaviString g_unk0x006592c8("CurrentConversionPower");
+
+// GLOBAL: KNIGHTRIDER 0x006593f0
+// g_unk0x006593f0
+DaviString g_unk0x006593f0("MaxSteerAngleRatioHighSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x006593f4
+// g_unk0x006593f4
+DaviString g_unk0x006593f4("MaxSteerAngleRatioLowSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x0065912c
+// g_unk0x0065912c
+DaviString g_unk0x0065912c("SpeedRatioStartChange");
+
+// GLOBAL: KNIGHTRIDER 0x006593e8
+// g_unk0x006593e8
+DaviString g_unk0x006593e8("SpeedRatioStopChange");
+
+// GLOBAL: KNIGHTRIDER 0x006590c4
+// g_unk0x006590c4
+DaviString g_unk0x006590c4("MinBoostStrength");

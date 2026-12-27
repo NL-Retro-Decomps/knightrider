@@ -34,3 +34,7 @@ DaviString g_unk0x0065aca0("Mass");
 // GLOBAL: KNIGHTRIDER 0x0065ac68
 // g_unk0x0065ac68
 DaviString g_unk0x0065ac68("CenterMassX");
+
+// GLOBAL: KNIGHTRIDER 0x0065ac6c
+// g_unk0x0065ac6c
+DaviString g_unk0x0065ac6c("CenterMassY");
