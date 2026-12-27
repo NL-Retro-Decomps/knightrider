@@ -20,4 +20,9 @@ public:
     CDaviSettingInfo* Unk0x004dca10(const char* p_name, const char* p_default);
 };
 
+class CDaviSettingList {
+public:
+    CDaviSettingCategory* Unk0x004dc210(const char* p_name);
+};
+
 #endif
