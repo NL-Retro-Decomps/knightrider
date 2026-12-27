@@ -67,3 +67,21 @@ CONFIRMED where the functions match. The class names with `CDavi` and `DaviStrin
 - **What the parser accepts (0x4db650).** `[name]` starts a section, `key=value` is a setting, and a line that starts with `/` is a comment. A setting starts with a letter or a digit. Any other line is ignored. A mistake is added to a list with its line number, and reading goes on. Comments are not kept, so saving a file loses them. STRONGLY SUPPORTED: read from the code, which is in C++ now but does not match yet.
 - **The file system keeps three things (0x4da780 to 0x4db050).** The open files, the texts of files that ask for it, and statistics: how often each file was read and asked for. A file asks to be kept with the setting `Keep` in a section `[CDaviIniFileSystem]`. Its text then stays in memory through 0x4e1630, next to `CDaviLzssCodec`, so it is LIKELY compressed. A file that does not exist opens as an empty one.
 - **The statistics lead nowhere (0x4e0340).** When the game cleans up the ini statistics, it sorts the files by how often they were read, and then throws the list away. The file system does something similar when it shuts down (0x4da780): it counts the files that are still open and does nothing with the number. Both are LIKELY the rest of messages that only a debug build showed.
+
+## What the other checks report
+
+Measured on 2026-12-27 with 2526 matched functions.
+
+- **151 of 238 virtual tables are reported.** CONFIRMED by comparing every differing slot with the original function, instruction for instruction:
+
+  | Tables | Why |
+  |---:|---|
+  | 29 | our function has the same code; the original linker merged the two, ours does not |
+  | 25 | our function is in the original table, at a later slot: the class misses virtual functions before it |
+  | 51 | the original function is not written yet |
+  | 44 | the slot holds another function, with other code than ours |
+  | 2 | the original slot is `__purecall` |
+
+- **`reccmp vtable` does not check the length of a table.** 170 of our tables are shorter than the original. Those are placeholder classes that only declare a destructor: 1 slot where the original has up to 70. CONFIRMED (the slots of both programs against `data/classes.tsv`).
+- **Six of the `datacmp` issues are guard bytes, and the comparison pairs them wrongly.** `$S6` and `$S14` are not unique names: our PDB also has them for entries of the table of initializers. CONFIRMED: the code that tests a guard byte reads another address in our build than the one `datacmp` pairs with it. A function that tests the wrong guard byte of the same name would therefore still match.
+- **36 classes are declared more than once, 33 of them differently.** No declared base contradicts the RTTI apart from placeholders named `CUnk...`. The risk is in the object files: 251 symbols are in more than one, 15 of them with different content, and the linker takes one without a message. CONFIRMED (comparing the COMDAT sections of the object files).

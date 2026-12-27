@@ -1,0 +1,122 @@
+# Compiler problems
+
+Small examples that stand on their own: no header of this project, one command each. Compile with `cl /c /O2 /Ob2 /ML /GR` of [the compiler](../COMPILER.md) and compare the function with the original, leaving out the bytes that the linker fills in. The names are ours.
+
+## Open: the registers of `strcmpi` on two strings (0x4b4770)
+
+The code has the right length and the same instructions, with other registers. `reccmp` calls it effective.
+
+```cpp
+#include <string.h>
+
+struct StringData { int m_refs; short m_length; char m_text[1]; };
+struct String {
+    StringData* m_data;
+    const char* Text() const { return m_data->m_text; }
+};
+struct Use { int m_unk0x00; int m_unk0x04; String m_name; };
+
+int CompareUse(Use* p_use, const String& p_name)
+{
+    return strcmpi(p_use->m_name.Text(), p_name.Text());
+}
+```
+
+Tried without a match: both texts in locals in either order, a reference to the member, an inline helper with strings or texts, and `&m_data->m_text[0]`.
+
+## Open: the end of a three way comparison (0x4de7f0)
+
+Ours is 138 bytes, the original 129. The original tests `result == 0` first, compares the two sizes, and shares its `return` blocks with the test of the sign.
+
+```cpp
+#include <string.h>
+
+inline const unsigned int& Min(const unsigned int& p_a, const unsigned int& p_b)
+{
+    return p_a < p_b ? p_a : p_b;
+}
+
+int CompareMemory(const void* p_a, unsigned int p_sizeA, const void* p_b, unsigned int p_sizeB, int p_exact)
+{
+    if (!p_a) {
+        return p_b ? -1 : 0;
+    }
+    if (!p_b) {
+        return 1;
+    }
+    unsigned int size = Min(p_sizeA, p_sizeB);
+    int result;
+    if (p_exact == 1) {
+        result = memcmp(p_a, p_b, size);
+    }
+    else {
+        result = _memicmp(p_a, p_b, size);
+    }
+    return result ? (result < 0 ? -1 : 1) : (p_sizeA < p_sizeB ? -1 : (p_sizeA > p_sizeB ? 1 : result));
+}
+```
+
+CONFIRMED: with `if` statements instead of the one `return`, `ebx` and `ebp` are saved at the start of the function, which the original does not do. So the source is LIKELY one expression. More than ten forms of it gave no match.
+
+## Partly solved: the maximum in `NextCapacity` (0x52ef10)
+
+This form has other registers than the original:
+
+```cpp
+class Row {
+public:
+    int NextCapacity(int p_needed) const;
+    void* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+int Row::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    if (extra < m_count) {
+        extra = m_count;
+    }
+    int capacity = m_count + extra;
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+```
+
+CONFIRMED: with `int capacity = m_count + (extra < m_count ? m_count : extra);` instead of the `if` and the sum, it matches.
+
+It is not in `davi_array.h` yet. The template is put in place in other functions that do not match yet, and there the change lowers `CDaviIniStatistics::FindOrAdd` (0x4e04d0) from 63.7% to 43.3%, while `DaviArray::Insert` (0x4ddb50) rises from 49.9% to 67.6%.
+
+## Open: one inline depth for two destructors (0x4db110)
+
+`CDaviIniFile::~CDaviIniFile` matches with `#pragma inline_depth(3)`. In `ini_file.cpp` the deleting destructor of `CDaviIniDiskFile` (0x4db200), which matches now, then drops to 90.9%. No standalone example yet: it takes the classes of the file.
+
+## Open: `CCommonDifficultySettings` (0x539e80)
+
+Its deleting destructor calls `DaviArray::Clear`, ours calls what `Clear` calls: 223 bytes against 192. No inline depth from 2 to 8 gives it, while its two neighbours match with one ([COMPILER.md](../COMPILER.md)).
+
+## Solved: a store between `push` and `call` (0x50b200)
+
+The original pushes `this`, stores a member and then calls. No special form is needed: the compiler orders two plain statements this way.
+
+```cpp
+class Owner;
+class Target {
+public:
+    void Register(Owner* p_owner);
+};
+class Owner {
+public:
+    void Set(Target* p_target, int p_unused);
+    char m_unk0x00[0xd0];
+    Target* m_target; // 0xd0
+};
+
+void Owner::Set(Target* p_target, int p_unused)
+{
+    m_target = p_target;
+    p_target->Register(this);
+}
+```
