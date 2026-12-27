@@ -261,13 +261,41 @@ CDaviRaceGameObjectAnimationType::CDaviRaceGameObjectAnimationType() : CDaviGame
 {
 }
 
+class CGOTimeControllerAnimation;
+
 // VTABLE: KNIGHTRIDER 0x006162dc
 class CGOTimeControllerAnimationType : public CDaviGameObjectType {
 public:
     CGOTimeControllerAnimationType();
+    CGOTimeControllerAnimation* Unk0x0052d170(void* p_unk); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052d0a0
 CGOTimeControllerAnimationType::CGOTimeControllerAnimationType() : CDaviGameObjectType("GOTimeControllerAnimation")
 {
 }
+
+// The constructor of CGOTimeControllerAnimation (0x0052d1a0) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line.
+#pragma auto_inline(off)
+// name guessed
+class CGOTimeControllerAnimation {
+public:
+    CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type);
+
+private:
+    char m_unk0x00[0xf8];
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052d170
+CGOTimeControllerAnimation* CGOTimeControllerAnimationType::Unk0x0052d170(void* p_unk)
+{
+    return new CGOTimeControllerAnimation(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x0052d1a0
+CGOTimeControllerAnimation::CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type)
+{
+}
+#pragma auto_inline(on)
