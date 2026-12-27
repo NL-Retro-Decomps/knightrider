@@ -61,18 +61,6 @@ void CUnk0x004e7e80::Unk0x004e7e80(int p_unk0, int p_unk1)
     Unk0x004b5060(p_unk0, p_unk1);
 }
 
-class CUnk0x0053c130 {
-public:
-    void Unk0x0053c130(int p_unk0, int p_unk1);
-    void Unk0x0040d690(int p_unk0, int p_unk1);
-};
-
-// FUNCTION: KNIGHTRIDER 0x0053c130
-void CUnk0x0053c130::Unk0x0053c130(int p_unk0, int p_unk1)
-{
-    Unk0x0040d690(p_unk0, p_unk1);
-}
-
 // FUNCTION: KNIGHTRIDER 0x004d2870
 void Unk0x004d2870()
 {

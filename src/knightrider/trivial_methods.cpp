@@ -18,6 +18,7 @@ public:
 class CUnk0x0040d690 {
 public:
     bool Unk0x0040d690(int p_unk0, int p_unk1);
+    bool Unk0x0053c130(int p_unk0, int p_unk1);
 };
 
 class CUnk0x00411040 {
@@ -2021,4 +2022,11 @@ void CUnk0x005ff1e0::Unk0x005ff1e0(int p_unk)
 // FUNCTION: KNIGHTRIDER 0x00602b40
 void Unk0x00602b40()
 {
+}
+
+// passes its arguments on to the method above
+// FUNCTION: KNIGHTRIDER 0x0053c130
+bool CUnk0x0040d690::Unk0x0053c130(int p_unk0, int p_unk1)
+{
+    return Unk0x0040d690(p_unk0, p_unk1);
 }
