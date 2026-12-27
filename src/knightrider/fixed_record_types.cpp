@@ -26,6 +26,9 @@ CFixedRecord* NewCAdventure()
     return new CAdventure;
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x00535a00
+// CAdventure::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x00616938
 class CMission : public CFixedRecord {
 public:
@@ -57,6 +60,9 @@ CFixedRecord* NewCMission()
 {
     return new CMission;
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00535c70
+// CMission::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00616968
 class CTarget : public CFixedRecord {
@@ -156,6 +162,9 @@ CFixedRecord* NewCTargetKind()
     return new CTargetKind;
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x00537890
+// CTargetKind::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x00616978
 class CTrack : public CFixedRecord {
 public:
@@ -202,6 +211,9 @@ CFixedRecord* NewCTrack()
     return new CTrack;
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x00538340
+// CTrack::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x00616980
 class CExteriorCamera : public CFixedRecord {
 public:
@@ -227,6 +239,9 @@ CFixedRecord* NewCExteriorCamera()
 {
     return new CExteriorCamera;
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x005385b0
+// CExteriorCamera::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00616988
 class CSpeech : public CFixedRecord {
@@ -562,6 +577,9 @@ CFixedRecord* NewCCommonDifficultySettings()
 {
     return new CCommonDifficultySettings;
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00539e80
+// CCommonDifficultySettings::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x006169f0
 class CSubMissionKind : public CFixedRecord {

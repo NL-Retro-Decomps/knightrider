@@ -150,6 +150,9 @@ bool CDaviIniFileSystem::Close(const char* p_name)
 // TEMPLATE: KNIGHTRIDER 0x0043b940
 // CDaviRCPtr<CFixedProperty>::~CDaviRCPtr<CFixedProperty>
 
+// SYNTHETIC: KNIGHTRIDER 0x0043c3d0
+// CDaviRCPtr<CFixedProperty>::`scalar deleting destructor'
+
 // TEMPLATE: KNIGHTRIDER 0x00401c40
 // CDaviRC::Release
 
