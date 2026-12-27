@@ -178,16 +178,44 @@ CFormNavigation::CFormNavigation(void* p_unk, CFormNavigationType* p_type)
 }
 #pragma auto_inline(on)
 
+class CAppMCMessageWindow;
+
 // VTABLE: KNIGHTRIDER 0x0061810c
 class CAppMCMessageWindowType : public CDaviMenuWindowType {
 public:
     CAppMCMessageWindowType();
+    CAppMCMessageWindow* Unk0x00549880(void* p_unk); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x00549840
 CAppMCMessageWindowType::CAppMCMessageWindowType() : CDaviMenuWindowType("M_MemoryMenu")
 {
 }
+
+// The constructor of CAppMCMessageWindow (0x005498b0) is not matched yet, so it stays a stub
+// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
+// keeps the constructor out of line. The size is what the program passes to operator new.
+#pragma auto_inline(off)
+// name guessed
+class CAppMCMessageWindow {
+public:
+    CAppMCMessageWindow(void* p_unk, CAppMCMessageWindowType* p_type);
+
+private:
+    char m_unk0x00[0x2b0];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00549880
+CAppMCMessageWindow* CAppMCMessageWindowType::Unk0x00549880(void* p_unk)
+{
+    return new CAppMCMessageWindow(p_unk, this);
+}
+
+// STUB: KNIGHTRIDER 0x005498b0
+CAppMCMessageWindow::CAppMCMessageWindow(void* p_unk, CAppMCMessageWindowType* p_type)
+{
+}
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x006187f0
 class CDGOOverlayElementAnimableType : public CDGOOverlayElementType {
