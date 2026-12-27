@@ -318,3 +318,27 @@ DaviString g_unk0x00659384("ROT_COL_CLIPPING");
 // GLOBAL: KNIGHTRIDER 0x00659408
 // g_unk0x00659408
 DaviString g_unk0x00659408("UseRotVelColClipping");
+
+// GLOBAL: KNIGHTRIDER 0x006592f0
+// g_unk0x006592f0
+DaviString g_unk0x006592f0("RotVelColClippingX");
+
+// GLOBAL: KNIGHTRIDER 0x006592ec
+// g_unk0x006592ec
+DaviString g_unk0x006592ec("RotVelColClippingY");
+
+// GLOBAL: KNIGHTRIDER 0x006592e8
+// g_unk0x006592e8
+DaviString g_unk0x006592e8("RotVelColClippingZ");
+
+// GLOBAL: KNIGHTRIDER 0x006592a8
+// g_unk0x006592a8
+DaviString g_unk0x006592a8("UseRotAccelColClipping");
+
+// GLOBAL: KNIGHTRIDER 0x006593b8
+// g_unk0x006593b8
+DaviString g_unk0x006593b8("RotAccelColClippingX");
+
+// GLOBAL: KNIGHTRIDER 0x006593b4
+// g_unk0x006593b4
+DaviString g_unk0x006593b4("RotAccelColClippingY");
