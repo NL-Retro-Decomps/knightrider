@@ -4,11 +4,6 @@
 #include "davi_setting.h"
 #include "object_types.h"
 
-class CDaviSettingList {
-public:
-    CDaviSettingCategory* Unk0x004dc210(const char* p_name);
-};
-
 // FUNCTION: KNIGHTRIDER 0x004eaab0
 void CEffectAnimatedCoronaType::Unk0x004eaab0(CDaviSettingList* p_settings)
 {

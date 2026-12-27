@@ -15,6 +15,7 @@ public:
 class CUnk0x00527700 {
 public:
     void* Unk0x00527700(void* p_unk);
+    void* Unk0x0051e610(void* p_unk);
 };
 
 class CUnk0x0052eab0 {
@@ -57,6 +58,22 @@ class CAIVehicleDriverOpponent : public CUnk0x00527700 {
 public:
     void* Unk0x00527710(void* p_unk);
 };
+
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x0051e610
+void* CUnk0x00527700::Unk0x0051e610(void* p_unk)
+{
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00527700
+void* CUnk0x00527700::Unk0x00527700(void* p_unk)
+{
+    return Unk0x0051e610(p_unk);
+}
+
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00527710
 void* CAIVehicleDriverOpponent::Unk0x00527710(void* p_unk)
