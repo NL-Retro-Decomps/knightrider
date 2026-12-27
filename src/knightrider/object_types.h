@@ -11,6 +11,7 @@ class CAppMenuWindowInGame;
 class CAppMenuWindowLoadingScreen;
 class CDaviGameObjectSPOSimWait;
 class CDaviSettingList;
+class CDGOTriggerVehicle;
 class CEffectAnimatedCorona;
 class CEffectAnimatedLight;
 class CEffectAnimatedSound;
@@ -188,6 +189,7 @@ class CDGOTriggerVehicleType {
 public:
     CDGOTriggerVehicleType(const DaviString& p_name);
     virtual ~CDGOTriggerVehicleType();
+    CDGOTriggerVehicle* Unk0x0052e280(void* p_unk); // name guessed
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f2d8
