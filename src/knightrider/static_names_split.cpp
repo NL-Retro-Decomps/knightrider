@@ -150,3 +150,27 @@ DaviString g_unk0x006593ac("SideForce");
 // GLOBAL: KNIGHTRIDER 0x00659368
 // g_unk0x00659368
 DaviString g_unk0x00659368("ForwardForce");
+
+// GLOBAL: KNIGHTRIDER 0x00659110
+// g_unk0x00659110
+DaviString g_unk0x00659110("LevelPosAngleRatio");
+
+// GLOBAL: KNIGHTRIDER 0x00659374
+// g_unk0x00659374
+DaviString g_unk0x00659374("MaxTimeStrafing");
+
+// GLOBAL: KNIGHTRIDER 0x0065918c
+// g_unk0x0065918c
+DaviString g_unk0x0065918c("MinTimeBetweenSki");
+
+// GLOBAL: KNIGHTRIDER 0x00659164
+// g_unk0x00659164
+DaviString g_unk0x00659164("StartStableNum");
+
+// GLOBAL: KNIGHTRIDER 0x006592fc
+// g_unk0x006592fc
+DaviString g_unk0x006592fc("MaxSkiSpeedRatio");
+
+// GLOBAL: KNIGHTRIDER 0x006593e4
+// g_unk0x006593e4
+DaviString g_unk0x006593e4("MaxStrafeSpeed");
