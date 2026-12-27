@@ -270,3 +270,27 @@ DaviString g_unk0x00659364("ReduceBoostRayLength");
 // GLOBAL: KNIGHTRIDER 0x00659240
 // g_unk0x00659240
 DaviString g_unk0x00659240("ReduceBoostSpeed");
+
+// GLOBAL: KNIGHTRIDER 0x00659174
+// g_unk0x00659174
+DaviString g_unk0x00659174("LandingWheelNum");
+
+// GLOBAL: KNIGHTRIDER 0x006591c4
+// g_unk0x006591c4
+DaviString g_unk0x006591c4("OnGroundStableTime");
+
+// GLOBAL: KNIGHTRIDER 0x00659124
+// g_unk0x00659124
+DaviString g_unk0x00659124("ZeroSpeedLengthRatio");
+
+// GLOBAL: KNIGHTRIDER 0x0065938c
+// g_unk0x0065938c
+DaviString g_unk0x0065938c("SpeedRatioPower");
+
+// GLOBAL: KNIGHTRIDER 0x006591b8
+// g_unk0x006591b8
+DaviString g_unk0x006591b8("RayOffsetUp");
+
+// GLOBAL: KNIGHTRIDER 0x00659298
+// g_unk0x00659298
+DaviString g_unk0x00659298("StablePosRayLength");
