@@ -2,6 +2,7 @@
 
 #include "camera_property_static_base.h"
 #include "object_types.h"
+#include "shared_bases.h"
 
 // Declared only as far as needed here: its constructor is not matched yet.
 class CDGOOverlayElementType {
@@ -18,11 +19,6 @@ public:
 };
 
 // Declared only as far as needed here: its constructor is not matched yet.
-class CDaviGameObjectPhantomType {
-public:
-    CDaviGameObjectPhantomType(const DaviString& p_name);
-    virtual ~CDaviGameObjectPhantomType();
-};
 
 // Declared only as far as needed here: its constructor is not matched yet.
 class CRaceMenuWindowType {

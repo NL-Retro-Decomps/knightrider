@@ -6,13 +6,8 @@
 
 #pragma auto_inline(off)
 
-// FUNCTION: KNIGHTRIDER 0x00491330
-CDaviMenuControlType::CDaviMenuControlType(void* p_unk) : CDaviMenuNodeType(p_unk)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004e7ea0
-CRaceGameObjectEntityType::CRaceGameObjectEntityType(void* p_unk) : CDaviGameObjectEntityType(p_unk)
+CRaceGameObjectEntityType::CRaceGameObjectEntityType(const DaviString& p_name) : CDaviGameObjectEntityType(p_name)
 {
 }
 
@@ -34,7 +29,7 @@ CManualGearboxStrategy::CManualGearboxStrategy(void* p_unk) : CGearboxStrategy(p
 }
 
 // FUNCTION: KNIGHTRIDER 0x0050ad50
-CVehicleBaseType::CVehicleBaseType(void* p_unk) : CRaceGameObjectEntityType(p_unk)
+CVehicleBaseType::CVehicleBaseType(const DaviString& p_name) : CRaceGameObjectEntityType(p_name)
 {
 }
 
