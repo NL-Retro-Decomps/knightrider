@@ -256,11 +256,6 @@ void* NiWireframeProperty::Unk0x0048a130()
     return &g_unk0x0065cb28;
 }
 
-class CDaviMenuObject {
-public:
-    void* Unk0x00490a70();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00490a70
 void* CDaviMenuObject::Unk0x00490a70()
 {
@@ -335,7 +330,7 @@ void* CDaviMenuControlCheckBox::Unk0x00495f10()
 }
 
 // FUNCTION: KNIGHTRIDER 0x00499630
-void* CDaviMenuControlField::Unk0x00499630()
+void* CDaviMenuControlField::Unk0x00490a70()
 {
     return &g_unk0x0065a928;
 }

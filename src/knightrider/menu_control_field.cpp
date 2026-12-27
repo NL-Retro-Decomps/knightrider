@@ -1,5 +1,10 @@
 #include "menu_control_field.h"
 
+// FUNCTION: KNIGHTRIDER 0x00499600
+CDaviMenuControlField::CDaviMenuControlField()
+{
+}
+
 // FUNCTION: KNIGHTRIDER 0x00499690
 CDaviMenuControlField::~CDaviMenuControlField()
 {
