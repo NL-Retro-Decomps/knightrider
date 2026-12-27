@@ -7,16 +7,25 @@
 #include "davi_rc.h"
 #include "davi_string.h"
 
-// VTABLE: KNIGHTRIDER 0x00611acc
-class CDaviMenuControlField : public CDaviObjectVirtual {
+// The base of the field. LIKELY CDaviMenuObject, the first class the RTTI lists above it.
+// VTABLE: KNIGHTRIDER 0x00610fd0
+class CDaviMenuObject : public CDaviRC {
 public:
+    CDaviMenuObject() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10("") {}
+
+    int m_unk0x08;        // 0x08
+    int m_unk0x0c;        // 0x0c
+    DaviString m_unk0x10; // 0x10
+
+    void* Unk0x00490a70();
+};
+
+// VTABLE: KNIGHTRIDER 0x00611acc
+class CDaviMenuControlField : public CDaviMenuObject {
+public:
+    CDaviMenuControlField();
     virtual ~CDaviMenuControlField();
     void* Unk0x00499630();
-
-    int m_unk0x04;       // 0x04
-    int m_unk0x08;       // 0x08
-    int m_unk0x0c;       // 0x0c
-    DaviString m_unk0x10; // 0x10
 };
 
 #endif

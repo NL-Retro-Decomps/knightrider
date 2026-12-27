@@ -1137,20 +1137,29 @@ void* NiDaviPhysicsStreamable::Unk0x004d2140(void* p_unk)
     return Unk0x004d2150(p_unk);
 }
 
-// The form of the options for the controls: 73 fields. The classes between it and CRaceMenuWindowBase are
-// left out.
-// VTABLE: KNIGHTRIDER 0x0061865c
-class CFormOptionsControls : public CRaceMenuWindowBase {
+// Between CRaceMenuWindowBase and the form, with the classes in between left out. The class name is the
+// game's (from its RTTI). It has no destructor of its own: the form's destroys its strings.
+class CAppDbMenuWindowBase : public CRaceMenuWindowBase {
 public:
-    CFormOptionsControls();
+    CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
-private:
+    void Unk0x004a5bf0(CDaviMenuControlField* p_field);
+
     char m_unk0x004[0x29c];
     DaviString m_unk0x2a0;
     DaviString m_unk0x2a4;
     char m_unk0x2a8[0xc];
     DaviString m_unk0x2b4[3];
     char m_unk0x2c0[0xc];
+};
+
+// The form of the options for the controls: 73 fields.
+// VTABLE: KNIGHTRIDER 0x0061865c
+class CFormOptionsControls : public CAppDbMenuWindowBase {
+public:
+    CFormOptionsControls(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+private:
     CDaviMenuControlField m_unk0x2cc;
     CDaviMenuControlField m_unk0x2e0;
     CDaviMenuControlField m_unk0x2f4;
@@ -1224,11 +1233,137 @@ private:
     CDaviMenuControlField m_unk0x844;
     CDaviMenuControlField m_unk0x858;
     CDaviMenuControlField m_unk0x86c;
+    int m_unk0x880;
+    int m_unk0x884;
+    int m_unk0x888;
+    char m_unk0x88c;
+    char m_unk0x88d;
+    int m_unk0x890;
 };
 
-// only here so that the compiler writes the virtual table and, with it, the destructor
-CFormOptionsControls::CFormOptionsControls()
+// FUNCTION: KNIGHTRIDER 0x0054dcc0
+CFormOptionsControls::CFormOptionsControls(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppDbMenuWindowBase(p_unk0, p_unk1, p_unk2, p_unk3), m_unk0x880(-1), m_unk0x884(0), m_unk0x888(0),
+      m_unk0x88c(0), m_unk0x88d(0), m_unk0x890(0)
 {
+    m_unk0x2e0.m_unk0x10 = "BtnFunction01";
+    Unk0x004a5bf0(&m_unk0x2e0);
+    m_unk0x2f4.m_unk0x10 = "BtnFunction02";
+    Unk0x004a5bf0(&m_unk0x2f4);
+    m_unk0x308.m_unk0x10 = "BtnFunction03";
+    Unk0x004a5bf0(&m_unk0x308);
+    m_unk0x31c.m_unk0x10 = "BtnFunction04";
+    Unk0x004a5bf0(&m_unk0x31c);
+    m_unk0x330.m_unk0x10 = "BtnFunction05";
+    Unk0x004a5bf0(&m_unk0x330);
+    m_unk0x344.m_unk0x10 = "BtnFunction06";
+    Unk0x004a5bf0(&m_unk0x344);
+    m_unk0x358.m_unk0x10 = "BtnFunction07";
+    Unk0x004a5bf0(&m_unk0x358);
+    m_unk0x36c.m_unk0x10 = "BtnFunction08";
+    Unk0x004a5bf0(&m_unk0x36c);
+    m_unk0x380.m_unk0x10 = "BtnFunction09";
+    Unk0x004a5bf0(&m_unk0x380);
+    m_unk0x394.m_unk0x10 = "BtnFunction10";
+    Unk0x004a5bf0(&m_unk0x394);
+    m_unk0x3a8.m_unk0x10 = "BtnFunction11";
+    Unk0x004a5bf0(&m_unk0x3a8);
+    m_unk0x3bc.m_unk0x10 = "BtnFunction12";
+    Unk0x004a5bf0(&m_unk0x3bc);
+    m_unk0x3d0.m_unk0x10 = "BtnFunction13";
+    Unk0x004a5bf0(&m_unk0x3d0);
+    m_unk0x3e4.m_unk0x10 = "BtnFunction14";
+    Unk0x004a5bf0(&m_unk0x3e4);
+    m_unk0x510.m_unk0x10 = "LblKey01";
+    Unk0x004a5bf0(&m_unk0x510);
+    m_unk0x524.m_unk0x10 = "LblKey02";
+    Unk0x004a5bf0(&m_unk0x524);
+    m_unk0x538.m_unk0x10 = "LblKey03";
+    Unk0x004a5bf0(&m_unk0x538);
+    m_unk0x54c.m_unk0x10 = "LblKey04";
+    Unk0x004a5bf0(&m_unk0x54c);
+    m_unk0x560.m_unk0x10 = "LblKey05";
+    Unk0x004a5bf0(&m_unk0x560);
+    m_unk0x574.m_unk0x10 = "LblKey06";
+    Unk0x004a5bf0(&m_unk0x574);
+    m_unk0x588.m_unk0x10 = "LblKey07";
+    Unk0x004a5bf0(&m_unk0x588);
+    m_unk0x59c.m_unk0x10 = "LblKey08";
+    Unk0x004a5bf0(&m_unk0x59c);
+    m_unk0x5b0.m_unk0x10 = "LblKey09";
+    Unk0x004a5bf0(&m_unk0x5b0);
+    m_unk0x5c4.m_unk0x10 = "LblKey10";
+    Unk0x004a5bf0(&m_unk0x5c4);
+    m_unk0x5d8.m_unk0x10 = "LblKey11";
+    Unk0x004a5bf0(&m_unk0x5d8);
+    m_unk0x5ec.m_unk0x10 = "LblKey12";
+    Unk0x004a5bf0(&m_unk0x5ec);
+    m_unk0x600.m_unk0x10 = "LblKey13";
+    Unk0x004a5bf0(&m_unk0x600);
+    m_unk0x614.m_unk0x10 = "LblKey14";
+    Unk0x004a5bf0(&m_unk0x614);
+    m_unk0x628.m_unk0x10 = "LblKeyGlow01";
+    Unk0x004a5bf0(&m_unk0x628);
+    m_unk0x63c.m_unk0x10 = "LblKeyGlow02";
+    Unk0x004a5bf0(&m_unk0x63c);
+    m_unk0x650.m_unk0x10 = "LblKeyGlow03";
+    Unk0x004a5bf0(&m_unk0x650);
+    m_unk0x664.m_unk0x10 = "LblKeyGlow04";
+    Unk0x004a5bf0(&m_unk0x664);
+    m_unk0x678.m_unk0x10 = "LblKeyGlow05";
+    Unk0x004a5bf0(&m_unk0x678);
+    m_unk0x68c.m_unk0x10 = "LblKeyGlow06";
+    Unk0x004a5bf0(&m_unk0x68c);
+    m_unk0x6a0.m_unk0x10 = "LblKeyGlow07";
+    Unk0x004a5bf0(&m_unk0x6a0);
+    m_unk0x6b4.m_unk0x10 = "LblKeyGlow08";
+    Unk0x004a5bf0(&m_unk0x6b4);
+    m_unk0x6c8.m_unk0x10 = "LblKeyGlow09";
+    Unk0x004a5bf0(&m_unk0x6c8);
+    m_unk0x6dc.m_unk0x10 = "LblKeyGlow10";
+    Unk0x004a5bf0(&m_unk0x6dc);
+    m_unk0x6f0.m_unk0x10 = "LblKeyGlow11";
+    Unk0x004a5bf0(&m_unk0x6f0);
+    m_unk0x704.m_unk0x10 = "LblKeyGlow12";
+    Unk0x004a5bf0(&m_unk0x704);
+    m_unk0x718.m_unk0x10 = "LblKeyGlow13";
+    Unk0x004a5bf0(&m_unk0x718);
+    m_unk0x72c.m_unk0x10 = "LblKeyGlow14";
+    Unk0x004a5bf0(&m_unk0x72c);
+    m_unk0x740.m_unk0x10 = "FrmLbl01";
+    Unk0x004a5bf0(&m_unk0x740);
+    m_unk0x754.m_unk0x10 = "FrmLbl02";
+    Unk0x004a5bf0(&m_unk0x754);
+    m_unk0x768.m_unk0x10 = "FrmLbl03";
+    Unk0x004a5bf0(&m_unk0x768);
+    m_unk0x77c.m_unk0x10 = "FrmLbl04";
+    Unk0x004a5bf0(&m_unk0x77c);
+    m_unk0x790.m_unk0x10 = "FrmLbl05";
+    Unk0x004a5bf0(&m_unk0x790);
+    m_unk0x7a4.m_unk0x10 = "FrmLbl06";
+    Unk0x004a5bf0(&m_unk0x7a4);
+    m_unk0x7b8.m_unk0x10 = "FrmLbl07";
+    Unk0x004a5bf0(&m_unk0x7b8);
+    m_unk0x7cc.m_unk0x10 = "FrmLbl08";
+    Unk0x004a5bf0(&m_unk0x7cc);
+    m_unk0x7e0.m_unk0x10 = "FrmLbl09";
+    Unk0x004a5bf0(&m_unk0x7e0);
+    m_unk0x7f4.m_unk0x10 = "FrmLbl10";
+    Unk0x004a5bf0(&m_unk0x7f4);
+    m_unk0x808.m_unk0x10 = "FrmLbl11";
+    Unk0x004a5bf0(&m_unk0x808);
+    m_unk0x81c.m_unk0x10 = "FrmLbl12";
+    Unk0x004a5bf0(&m_unk0x81c);
+    m_unk0x830.m_unk0x10 = "FrmLbl13";
+    Unk0x004a5bf0(&m_unk0x830);
+    m_unk0x844.m_unk0x10 = "FrmLbl14";
+    Unk0x004a5bf0(&m_unk0x844);
+    m_unk0x858.m_unk0x10 = "LblSelectKey";
+    Unk0x004a5bf0(&m_unk0x858);
+    m_unk0x86c.m_unk0x10 = "LblSelectKeyGlow";
+    Unk0x004a5bf0(&m_unk0x86c);
+    m_unk0x2cc.m_unk0x10 = "BtnSlider1";
+    Unk0x004a5bf0(&m_unk0x2cc);
 }
 
 // The class has no destructor of its own: the one the compiler writes does not store the table.
@@ -1237,3 +1372,16 @@ CFormOptionsControls::CFormOptionsControls()
 
 // SYNTHETIC: KNIGHTRIDER 0x0054e720
 // CFormOptionsControls::`scalar deleting destructor'
+
+// not written yet, named so that the constructor of the form can be compared
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0053ded0
+CAppDbMenuWindowBase::CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004a5bf0
+void CAppDbMenuWindowBase::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+{
+}
+#pragma auto_inline(on)
