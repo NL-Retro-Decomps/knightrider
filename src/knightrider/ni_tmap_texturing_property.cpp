@@ -39,9 +39,8 @@ void CUnkPair0x004fafb0::VTable0x0c(CUnkPair0x004fafb0* p_pair, void* p_thing,
     if (p_object) {
         p_object->AddRef();
     }
-    CNiCounted0x004fafb0* old = p_pair->m_unk0x04;
-    if (old) {
-        old->Release();
+    if (p_pair->m_unk0x04) {
+        p_pair->m_unk0x04->Release();
     }
     p_pair->m_unk0x04 = p_object;
     if (p_object) {
