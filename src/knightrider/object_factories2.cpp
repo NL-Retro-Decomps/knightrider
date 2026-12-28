@@ -686,8 +686,11 @@ public:
 
     char m_unk0x04[0xe4];    // 0x04; the vtable pointer is at 0x00
     CUnkByteList m_unk0xe8;  // 0xe8
+    char m_unk0x118[0x30];   // 0x118
+    CUnkByteList m_unk0x148; // 0x148
 
     void Unk0x0049a340(char p_index); // name guessed: vtable slot 34 (0x88)
+    void Unk0x0049a3c0(char p_index); // name guessed: vtable slot 35 (0x8c)
 };
 
 // When the index is 0 the control resets its first slot, then selects in the list at 0xe8.
@@ -698,6 +701,16 @@ void CDaviMenuControlInteractive::Unk0x0049a340(char p_index) // name guessed
         V94(0);
     }
     m_unk0xe8.Select(p_index);
+}
+
+// When the index is 0 the control resets its first slot, then selects in the list at 0x148.
+// FUNCTION: KNIGHTRIDER 0x0049a3c0
+void CDaviMenuControlInteractive::Unk0x0049a3c0(char p_index) // name guessed
+{
+    if (p_index == 0) {
+        V94(0);
+    }
+    m_unk0x148.Select(p_index);
 }
 
 extern CUnk0x0051e0a0 g_unk0x0065a930;
