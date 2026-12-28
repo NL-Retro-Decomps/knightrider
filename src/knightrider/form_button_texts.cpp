@@ -103,6 +103,30 @@ void CFormSplash::Unk0x0054a1f0()
     Unk0x0053e730(2, 0);
 }
 
+// Keep Unk0x0054a2f0 out of line: 0x0054a3d0 calls it.
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0054a2f0
+void CFormSplash::Unk0x0054a2f0()
+{
+    m_unk0x284 = 0;
+    CUnkMessage message = Unk0x0053e390();
+    message.m_id = 0x384;
+    message.m_unk0x14 = 2;
+    Unk0x0053e420(message);
+    m_unk0x305 = true;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0054a3d0
+bool CFormSplash::Unk0x0054a3d0()
+{
+    if (m_unk0x304) {
+        reinterpret_cast<CUnkViewAt0xf4*>(this)->Unk0xec(0);
+        Unk0x0054a2f0();
+    }
+    return false;
+}
+
 // FUNCTION: KNIGHTRIDER 0x00544d60
 void CFormMissionCompleted::Unk0x00544d60()
 {

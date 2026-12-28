@@ -14,7 +14,44 @@ extern CUnk0x0051e0a0 g_unk0x0065aa78;
 // argument and ignores it (LIKELY: the linker kept one of the two).
 #define NO_HANDLER reinterpret_cast<ButtonHandler>(&CDaviSettingInfo::Unk0x004b9a60)
 
-// STUB: KNIGHTRIDER 0x0041b210
+class CUnkMissionSlider {
+public:
+    float Value() const { return m_unk0x544; }
+
+    char m_unk0x00[0x544];
+    float m_unk0x544; // 0x544
+};
+
+struct CUnkMissionChoice {
+    char m_unk0x00[0x2cc];
+    float m_unk0x2cc; // 0x2cc
+};
+
+class CUnkShownControl : public CUnkControl {
+public:
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V1a();
+    virtual void V1b();
+    virtual void V1c();
+    virtual void V1d();
+    virtual void V1e();
+    virtual void V1f();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void Unk0x8c(int p_shown); // vtable+0x8c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041b210
 void CUnkButtonForm::Unk0x0041b210()
 {
     CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x0041b390));
@@ -23,7 +60,6 @@ void CUnkButtonForm::Unk0x0041b210()
         ->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0041b500));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065a898), Control(0x2b4))) + 0x430)
         ->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0041b530));
-    CallList(0x19c)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0041b560));
     CallList(0x19c)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0041b560));
 }
 
@@ -133,7 +169,7 @@ void CUnkButtonForm::Unk0x00544c40()
     Unk0x8c(0);
 }
 
-// STUB: KNIGHTRIDER 0x00545740
+// FUNCTION: KNIGHTRIDER 0x00545740
 void CUnkButtonForm::Unk0x00545740()
 {
     CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00545910));
@@ -144,7 +180,8 @@ void CUnkButtonForm::Unk0x00545740()
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c))) + 0x41c)
         ->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00545bf0));
     Unk0x0053e5c0(0);
-    Unk0x8c(0);
+    reinterpret_cast<CUnkShownControl*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))
+        ->Unk0x8c(0);
     Unk0x8c(0);
 }
 
@@ -170,7 +207,7 @@ void CUnkButtonForm::Unk0x00546c20()
     Unk0x8c(0);
 }
 
-// STUB: KNIGHTRIDER 0x00548120
+// FUNCTION: KNIGHTRIDER 0x00548120
 void CUnkButtonForm::Unk0x00548120()
 {
     CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00548280));
@@ -178,6 +215,9 @@ void CUnkButtonForm::Unk0x00548120()
     CallList(0x184)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4))) + 0x428)
         ->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x005483b0));
+    reinterpret_cast<CUnkMissionChoice*>(this)->m_unk0x2cc =
+        reinterpret_cast<CUnkMissionSlider*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4)))
+            ->Value();
     Unk0x8c(0);
 }
 
