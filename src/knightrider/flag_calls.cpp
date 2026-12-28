@@ -115,8 +115,6 @@ public:
     void Unk0x00533fa0();
     void Unk0x00534060();
     void Unk0x005340c0();
-    void Unk0x005337d0();
-    void Unk0x005337f0();
 
     char m_unk0x00[0x14];
     bool m_unk0x14;
@@ -545,16 +543,4 @@ void CUnk0x00532ff0::Unk0x00534060()
 // STUB: KNIGHTRIDER 0x005340c0
 void CUnk0x00532ff0::Unk0x005340c0()
 {
-}
-
-// FUNCTION: KNIGHTRIDER 0x005337d0
-void CUnk0x00532ff0::Unk0x005337d0()
-{
-    Unk0x004be8a0(25, 0);
-}
-
-// FUNCTION: KNIGHTRIDER 0x005337f0
-void CUnk0x00532ff0::Unk0x005337f0()
-{
-    Unk0x004be8a0(8, 0);
 }
