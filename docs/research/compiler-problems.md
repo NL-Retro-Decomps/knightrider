@@ -97,6 +97,12 @@ It is not in `davi_array.h` yet. The template is put in place in other functions
 
 Its deleting destructor calls `DaviArray::Clear`, ours calls what `Clear` calls: 223 bytes against 192. No inline depth from 2 to 8 gives it, while its two neighbours match with one ([COMPILER.md](../COMPILER.md)).
 
+## Open: two registers in the focus walk of `CDaviMenuWindow` (0x4a5ed0 and five like it)
+
+`menu_window_focus.cpp` holds the closest form. The original loads the focused control as `mov edx, [ecx + 8]`, `mov eax, [edx + 0x2b0]`, ours as `mov eax, [ecx + 8]` with the address added first; the last virtual call takes its table in `eax`, ours in `edx`. With a getter written out in the class of the controls `reccmp` reports an effective match, which does not count, and then 0x4a1f80 needs another getter. Six functions of 415 bytes follow from one solution: they differ only in the link (0x2b0, 0x2e8, 0x320, 0x358, 0x390).
+
+What did bring it there, in order of effect: the branch without a focus as a member function of its own that is put in place; `IsAvailable` as an inline loop over `GetParent`, which returns a counted pointer by value; the destructor of the pointer to an object written out; `return` when the walk comes round and `break` when it finds a control.
+
 ## Solved: a store between `push` and `call` (0x50b200)
 
 The original pushes `this`, stores a member and then calls. No special form is needed: the compiler orders two plain statements this way.
