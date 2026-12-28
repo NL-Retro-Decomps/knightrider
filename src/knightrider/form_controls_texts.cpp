@@ -490,6 +490,8 @@ public:
     void Unk0x00551280(void* p_keys);
     void Unk0x00550860(CUnkRowControl* p_control, bool p_on);
     void Unk0x0054f9c0(int p_row);
+    void Unk0x005508b0();
+    void Unk0x00551260();
 
     char m_unk0x00[0x2c4];
     CUnkControlSettings* m_settings; // 0x2c4
@@ -880,4 +882,35 @@ void CUnkControlsForm::Unk0x0054f9c0(int p_row)
     }
     m_row = p_row;
     m_changing = 1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x005508b0
+void CUnkControlsForm::Unk0x005508b0()
+{
+    Unk0x00550860(CastRow(m_rows[0].m_control), false);
+    Unk0x00550860(CastRow(m_rows[1].m_control), false);
+    Unk0x00550860(CastRow(m_rows[2].m_control), false);
+    Unk0x00550860(CastRow(m_rows[3].m_control), false);
+    Unk0x00550860(CastRow(m_rows[4].m_control), false);
+    Unk0x00550860(CastRow(m_rows[5].m_control), false);
+    Unk0x00550860(CastRow(m_rows[6].m_control), false);
+    Unk0x00550860(CastRow(m_rows[7].m_control), false);
+    Unk0x00550860(CastRow(m_rows[8].m_control), false);
+    Unk0x00550860(CastRow(m_rows[9].m_control), false);
+    Unk0x00550860(CastRow(m_rows[10].m_control), false);
+    Unk0x00550860(CastRow(m_rows[11].m_control), false);
+    Unk0x00550860(CastRow(m_rows[12].m_control), false);
+    Unk0x00550860(CastRow(m_rows[13].m_control), false);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00551260
+void CUnkControlsForm::Unk0x00551260()
+{
+    Unk0x00551280(reinterpret_cast<char*>(m_settings) + 0xe0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053e5f0
+void CUnkButtonForm::Unk0x0053e5f0(CUnkControl* p_control, int p_id)
+{
+    Unk0x0053ebe0(p_control, Unk0x0053e620()->Unk0x004de250(p_id));
 }

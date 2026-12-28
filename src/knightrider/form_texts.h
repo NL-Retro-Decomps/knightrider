@@ -56,6 +56,7 @@ public:
     void Unk0x0053e730(int p_unk1, bool p_unk2);
     void Unk0x0053e920(int p_button, const DaviString& p_text);
     void Unk0x0053ebe0(CUnkControl* p_control, DaviString p_text);
+    void Unk0x0053e5f0(CUnkControl* p_control, int p_id);
     CUnkButtonForm* Unk0x0053e660();
     void Unk0x00540820(int p_unk);
     CUnkMessage Unk0x0053e390();
