@@ -1,0 +1,154 @@
+// Making a vehicle of one kind through a function that makes any kind, and a trigger taking in the player. The
+// class names in the casts are the game's (from its RTTI); what is declared of the classes, and all other
+// names, are ours.
+
+#include "davi_rc_ptr.h"
+
+// GLOBAL: KNIGHTRIDER 0x00636550
+// ??_R0?AVCBattleVehicle@@@8
+
+// GLOBAL: KNIGHTRIDER 0x00633140
+// ??_R0?AVCRecordedVehicle@@@8
+
+// GLOBAL: KNIGHTRIDER 0x00634ba0
+// ??_R0?AVCDGOTriggerVehicle@@@8
+
+// What the last argument points to. It goes when the last pointer goes.
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// The linker kept one copy of equal copy constructors, the one of game_state_tree.cpp: it is declared here.
+template <>
+CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other);
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+};
+
+class CDGOTriggerVehicle : public CDaviGameObject {};
+
+class CVehicle {
+public:
+    virtual ~CVehicle();
+};
+
+class CBattleVehicle : public CVehicle {};
+class CRecordedVehicle : public CVehicle {};
+
+class CBattleVehicleType {
+public:
+    CBattleVehicle* Unk0x00439fc0(int p_first, int p_second, const CDaviRCPtr<CDaviGameState> p_state, int p_last);
+    CVehicle* Unk0x00421f80(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last);
+};
+
+class CRecordedVehicleType {
+public:
+    CRecordedVehicle* Unk0x0043a1c0(int p_first, int p_second, const CDaviRCPtr<CDaviGameState> p_state, int p_last);
+    CVehicle* Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last);
+};
+
+class CDGOTriggerVehicleType {
+public:
+    CDGOTriggerVehicle* Unk0x0052e210(const CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
+    CDaviGameObject* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00421f80
+CVehicle* CBattleVehicleType::Unk0x00421f80(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x0042c690
+CVehicle* CRecordedVehicleType::Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x004baf30
+CDaviGameObject* CDGOTriggerVehicleType::Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second,
+    int p_last)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00439fc0
+CBattleVehicle* CBattleVehicleType::Unk0x00439fc0(int p_first, int p_second,
+    const CDaviRCPtr<CDaviGameState> p_state, int p_last)
+{
+    return dynamic_cast<CBattleVehicle*>(Unk0x00421f80(p_first, p_second, p_state, p_last));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0043a1c0
+CRecordedVehicle* CRecordedVehicleType::Unk0x0043a1c0(int p_first, int p_second,
+    const CDaviRCPtr<CDaviGameState> p_state, int p_last)
+{
+    return dynamic_cast<CRecordedVehicle*>(Unk0x0042c690(p_first, p_second, p_state, p_last));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e210
+CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e210(const CDaviRCPtr<CDaviGameState> p_state, int p_first,
+    int p_second, int p_last)
+{
+    return dynamic_cast<CDGOTriggerVehicle*>(Unk0x004baf30(p_state, p_first, p_second, p_last));
+}
+
+class CPlayerVehicle : public CDaviGameObject {};
+
+class CUnkVehicleContact {
+public:
+    char m_unk0x00[0x30];
+    CDaviGameObject* m_unk0x30; // 0x30
+};
+
+class CGOSpecialZoneTrigger {
+public:
+    void Unk0x00426cf0(CUnkVehicleContact* p_contact, int p_unk);
+    void Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk);
+
+    char m_unk0x00[0x11c];
+    bool m_unk0x11c; // 0x11c
+    bool m_unk0x11d; // 0x11d
+    char m_unk0x11e[0x120 - 0x11e];
+    int m_unk0x120;             // 0x120
+    int m_unk0x124;             // 0x124
+    CPlayerVehicle* m_unk0x128; // 0x128
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052eaf0
+void CGOSpecialZoneTrigger::Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the arguments of the call go through other registers.
+// FUNCTION: KNIGHTRIDER 0x00426cf0
+void CGOSpecialZoneTrigger::Unk0x00426cf0(CUnkVehicleContact* p_contact, int p_unk)
+{
+    if (m_unk0x11c && p_contact) {
+        CPlayerVehicle* vehicle = dynamic_cast<CPlayerVehicle*>(p_contact->m_unk0x30);
+        if (vehicle) {
+            Unk0x0052eaf0(p_contact, p_unk);
+            m_unk0x11d = true;
+            m_unk0x120 = 0;
+            m_unk0x124 = 0;
+            m_unk0x128 = vehicle;
+        }
+    }
+}
