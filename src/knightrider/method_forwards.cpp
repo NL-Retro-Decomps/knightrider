@@ -18,9 +18,11 @@ public:
     void* Unk0x0051e610(void* p_unk);
 };
 
-class CUnk0x0052eab0 {
+class CUnkVehicleContact;
+
+class CDaviGameObjectPlayerTrigger {
 public:
-    void* Unk0x0052eab0(void* p_unk);
+    bool Unk0x0052eab0(CUnkVehicleContact* p_contact);
 };
 
 class CUnk0x0053df70 {
@@ -92,13 +94,13 @@ void* CDaviGameObjectDestinationTriggerType::Unk0x0052ebc0(void* p_unk)
     return Unk0x00472480(p_unk);
 }
 
-class CDaviGameObjectDestinationTrigger : public CUnk0x0052eab0 {
+class CDaviGameObjectDestinationTrigger : public CDaviGameObjectPlayerTrigger {
 public:
-    void* Unk0x0052ed60(void* p_unk);
+    bool Unk0x0052ed60(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052ed60
-void* CDaviGameObjectDestinationTrigger::Unk0x0052ed60(void* p_unk)
+bool CDaviGameObjectDestinationTrigger::Unk0x0052ed60(void* p_unk)
 {
-    return Unk0x0052eab0(p_unk);
+    return Unk0x0052eab0(static_cast<CUnkVehicleContact*>(p_unk));
 }
