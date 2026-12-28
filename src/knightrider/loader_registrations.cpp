@@ -575,6 +575,9 @@ extern "C" void CreateObject0x005b1ff0()
 }
 #pragma auto_inline(on)
 
+// The original reaches these initializers through a jump of their own, as with this pragma.
+#pragma inline_depth(0)
+
 // GLOBAL: KNIGHTRIDER 0x00659574
 // g_unk0x00659574
 int g_unk0x00659574 = RegisterLoader0x0059a580("NiExtraData", CreateObject0x00579920);
