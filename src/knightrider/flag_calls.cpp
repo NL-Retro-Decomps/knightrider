@@ -5,8 +5,11 @@
 
 class CUnkHeld {
 public:
-    void AddRef();
+    void AddRef() { m_refs++; }
     void Release();
+
+    int m_unk0x00;
+    int m_refs; // 0x04
 };
 
 // As in small_methods2.cpp and menu_state_changes.cpp.
@@ -24,12 +27,40 @@ struct CUnk0x00532ff0Sub {
     int m_unk0x2c;
 };
 
+// Declared as in menu_state_changes.cpp. CUnk0x004a6b10::Unk0x004a6b10 gives the object of the pointer at 0x34,
+// which the original does not put in place.
+class CUnkDatabase {
+public:
+    void Unk0x005324b0(int p_unk);
+    void Unk0x00532810(int p_unk);
+};
+
+class CUnk0x004a6b10 {
+public:
+    int Unk0x004a6b10();
+
+    int m_unk0x00;
+};
+
+// The counted pointer at 0x34.
+class CUnk0x00532ff0SubPtr {
+public:
+    CUnk0x00532ff0Sub* operator->() const { return m_object; }
+
+    CUnk0x00532ff0Sub* m_object;
+};
+
 // What a menu state keeps.
 class CUnk0x00532ff0Device {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
+    virtual void V05(); virtual void V06(); virtual void V07();
+    virtual bool Unk0x20();
     virtual bool Unk0x24();
+    virtual int Unk0x28();
+
+    int m_unk0x04;
+    int m_unk0x08;
 };
 
 class CUnk0x00532ff0 : public CUnkCallee0x004be8a0 {
@@ -84,22 +115,35 @@ public:
     void Unk0x00533fa0();
     void Unk0x00534060();
     void Unk0x005340c0();
+    void Unk0x005337d0();
+    void Unk0x005337f0();
 
-    char m_unk0x00[0x34];
-    CUnk0x00532ff0Sub* m_unk0x34;
+    char m_unk0x00[0x14];
+    bool m_unk0x14;
+    char m_unk0x15[0x13];
+    bool m_unk0x28;
+    char m_unk0x29[0x3];
+    int m_unk0x2c;
+    int m_unk0x30;
+    CUnk0x00532ff0SubPtr m_unk0x34;
     CUnk0x00532ff0Device* m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
 };
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00533750
+// FUNCTION: KNIGHTRIDER 0x00533750
 void CUnk0x00532ff0::Unk0x00533750()
 {
+    Unk0x004be8a0(13, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533770
+// FUNCTION: KNIGHTRIDER 0x00533770
 void CUnk0x00532ff0::Unk0x00533770()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0x186a3);
+    Unk0x004be8a0(7, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
 // FUNCTION: KNIGHTRIDER 0x00533810
@@ -108,59 +152,74 @@ void CUnk0x00532ff0::Unk0x00533810()
     Unk0x004be8a0(2, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533830
+// FUNCTION: KNIGHTRIDER 0x00533830
 void CUnk0x00532ff0::Unk0x00533830()
 {
+    m_unk0x14 = true;
+    Unk0x004be8a0(0x2e, 0);
 }
 
-// STUB: KNIGHTRIDER 0x005339f0
+// FUNCTION: KNIGHTRIDER 0x005339f0
 void CUnk0x00532ff0::Unk0x005339f0()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0x186a1);
+    Unk0x004be8a0(44, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
-// STUB: KNIGHTRIDER 0x00533a30
+// FUNCTION: KNIGHTRIDER 0x00533a30
 void CUnk0x00532ff0::Unk0x00533a30()
 {
+    Unk0x004be8a0(45, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533a50
+// FUNCTION: KNIGHTRIDER 0x00533a50
 void CUnk0x00532ff0::Unk0x00533a50()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0xc9);
+    Unk0x004be8a0(5, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
-// STUB: KNIGHTRIDER 0x00533ba0
+// FUNCTION: KNIGHTRIDER 0x00533ba0
 void CUnk0x00532ff0::Unk0x00533ba0()
 {
+    Unk0x004be8a0(11, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533c00
+// FUNCTION: KNIGHTRIDER 0x00533c00
 void CUnk0x00532ff0::Unk0x00533c00()
 {
+    Unk0x004be8a0(27, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533cc0
+// FUNCTION: KNIGHTRIDER 0x00533cc0
 void CUnk0x00532ff0::Unk0x00533cc0()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0x186a2);
+    Unk0x004be8a0(20, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
-// STUB: KNIGHTRIDER 0x00533d00
+// FUNCTION: KNIGHTRIDER 0x00533d00
 void CUnk0x00532ff0::Unk0x00533d00()
 {
+    Unk0x004be8a0(21, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533d20
+// FUNCTION: KNIGHTRIDER 0x00533d20
 void CUnk0x00532ff0::Unk0x00533d20()
 {
+    Unk0x004be8a0(22, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00533d40
+// FUNCTION: KNIGHTRIDER 0x00533d40
 void CUnk0x00532ff0::Unk0x00533d40()
 {
+    Unk0x004be8a0(28, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00534040
+// FUNCTION: KNIGHTRIDER 0x00534040
 void CUnk0x00532ff0::Unk0x00534040()
 {
+    Unk0x004be8a0(39, 0);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00532ff0
@@ -420,26 +479,30 @@ void CUnk0x00532ff0::Unk0x00533460()
     }
 }
 
-// STUB: KNIGHTRIDER 0x005336b0
+// FUNCTION: KNIGHTRIDER 0x005336b0
 bool CUnk0x00532ff0::Unk0x005336b0()
 {
-    return false;
+    int count = m_unk0x38->Unk0x28();
+    return !m_unk0x38->m_unk0x08 && count > m_unk0x40;
 }
 
-// STUB: KNIGHTRIDER 0x005336e0
+// FUNCTION: KNIGHTRIDER 0x005336e0
 bool CUnk0x00532ff0::Unk0x005336e0()
 {
-    return false;
+    return m_unk0x28 || m_unk0x38->Unk0x20();
 }
 
-// STUB: KNIGHTRIDER 0x00533710
+// FUNCTION: KNIGHTRIDER 0x00533710
 void CUnk0x00532ff0::Unk0x00533710()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0x325);
+    Unk0x004be8a0(12, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
-// STUB: KNIGHTRIDER 0x005337b0
+// FUNCTION: KNIGHTRIDER 0x005337b0
 void CUnk0x00532ff0::Unk0x005337b0()
 {
+    Unk0x004be8a0(15, 0);
 }
 
 // STUB: KNIGHTRIDER 0x00533890
@@ -452,9 +515,11 @@ void CUnk0x00532ff0::Unk0x00533ad0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00533b60
+// FUNCTION: KNIGHTRIDER 0x00533b60
 void CUnk0x00532ff0::Unk0x00533b60()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0x321);
+    Unk0x004be8a0(10, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
 // STUB: KNIGHTRIDER 0x00533d60
@@ -480,4 +545,16 @@ void CUnk0x00532ff0::Unk0x00534060()
 // STUB: KNIGHTRIDER 0x005340c0
 void CUnk0x00532ff0::Unk0x005340c0()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x005337d0
+void CUnk0x00532ff0::Unk0x005337d0()
+{
+    Unk0x004be8a0(25, 0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x005337f0
+void CUnk0x00532ff0::Unk0x005337f0()
+{
+    Unk0x004be8a0(8, 0);
 }
