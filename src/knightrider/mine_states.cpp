@@ -362,9 +362,4 @@ void CUnkMinePart::Unk0x004b7510(CUnkMineEvent* p_event)
 void CUnkMinePart::Unk0x004e7340(int p_unk)
 {
 }
-
-// STUB: KNIGHTRIDER 0x004b7b40
-void CAppGameObjectDedicated::Unk0x004b7b40(bool p_value)
-{
-}
 #pragma auto_inline(on)

@@ -250,11 +250,6 @@ void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004ab4e0
-CUnkObject0x004ab4e0::CUnkObject0x004ab4e0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x004c87d0
 CUnkObject0x004c87d0::CUnkObject0x004c87d0()
 {
