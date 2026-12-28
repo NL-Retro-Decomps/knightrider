@@ -206,6 +206,7 @@ public:
 
 class CFormSelectMission : public CUnkButtonForm {
 public:
+    class CDaviGameObject* Unk0x00547830(int p_row);
     void Unk0x00547d60();
     void Unk0x00548680();
 };
@@ -370,6 +371,7 @@ public:
 
 class CFormDebriefMission : public CUnkPlayerForm {
 public:
+    class CDaviGameObject* Unk0x005410b0(int p_row);
     bool Unk0x00541cf0();
     void Unk0x00541ab0();
     void Unk0x00541790();
