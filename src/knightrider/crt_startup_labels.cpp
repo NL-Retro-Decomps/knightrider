@@ -11,3 +11,8 @@
 
 // LIBRARY: KNIGHTRIDER 0x005574fd
 // _atexit
+
+// sprintf: LIKELY, from how it is called (a buffer, a format text and the values). The code there cannot be
+// read in the file, so it is not compared.
+// LIBRARY: KNIGHTRIDER 0x00557f36
+// _sprintf

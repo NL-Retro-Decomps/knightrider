@@ -22,9 +22,16 @@ class CDaviIniFileSystem;
 struct IniEntry {
     IniEntry(const DaviString& p_key, const DaviString& p_value)
     {
+        Assign(p_key, p_value);
+    }
+
+    void Assign(const DaviString& p_key, const DaviString& p_value)
+    {
         static DaviString equals("=");
         m_text = p_key + equals + p_value;
     }
+
+    void SetValue(const DaviString& p_value);
 
     DaviString Key() const
     {
@@ -39,6 +46,24 @@ struct IniEntry {
     DaviString m_text; // 0x00
 };
 
+// The lines of a section, with their own way to add one: the count grows by itself or by one, whichever is
+// more, and the growing is put in place.
+class IniEntries : public DaviArray<IniEntry*> {
+public:
+    __forceinline void Append(IniEntry* const& p_entry)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (1 < m_count ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            Reserve(capacity);
+        }
+        new (m_items + m_count) IniEntry*(p_entry);
+        m_count++;
+    }
+};
+
 // SIZE 0x10
 struct IniSection {
     IniSection(const DaviString& p_name) : m_name(p_name) {}
@@ -49,10 +74,30 @@ struct IniSection {
 
     IniEntry* FindEntry(const char* p_key) const;
     bool GetBool(const char* p_key, bool p_default) const;
+    IniEntry* FindOrAdd(const char* p_key, const char* p_default);
+    IniEntry* FindOrAddBool(const char* p_key, bool p_default);
+    DaviString GetString(const char* p_key, const char* p_default);
+    DaviString GetString(const char* p_key, const DaviString& p_default);
+    IniEntry* FindOrAddFloat(const char* p_key, float p_default, int p_digits);
+    IniEntry* FindOrAddInt(const char* p_key, int p_default);
+    bool GetBoolOrAdd(const char* p_key, bool p_default);
+    float GetFloatOrAdd(const char* p_key, float p_default);
+    int GetIntOrAdd(const char* p_key, int p_default);
 
     DaviString m_name;             // 0x00
     DaviArray<IniEntry*> m_entries; // 0x04
 };
+
+// The line with this key, which is added with the default value when the section does not have it.
+__forceinline IniEntry* IniSection::FindOrAdd(const char* p_key, const char* p_default)
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (!entry) {
+        entry = new IniEntry(p_key, p_default);
+        static_cast<IniEntries&>(m_entries).Append(entry);
+    }
+    return entry;
+}
 
 // SIZE 0x28
 // VTABLE: KNIGHTRIDER 0x00613b40

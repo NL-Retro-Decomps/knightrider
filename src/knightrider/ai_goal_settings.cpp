@@ -34,6 +34,25 @@ public:
     virtual CDaviIniDiskFile* Unk0x5c();
 };
 
+// Settings section "GoalDrive".
+class CAIGoalSettings519550 {
+public:
+    void Unk0x00519550();
+
+private:
+    char m_unk0x00[0x9];
+    bool m_unk0x09; // 0x09
+    char m_unk0x0a[0x2];
+    CUnkGoalOwner* m_owner; // 0x0c
+    float m_unk0x10; // 0x10
+    float m_unk0x14; // 0x14
+    float m_unk0x18; // 0x18
+    float m_unk0x1c; // 0x1c
+    float m_unk0x20; // 0x20
+    bool m_unk0x24; // 0x24
+    bool m_unk0x25; // 0x25
+};
+
 // Settings section "GoalBackup".
 class CAIGoalSettings522050 {
 public:
@@ -127,6 +146,26 @@ private:
     float m_unk0x24; // 0x24
 };
 
+// Settings section "GoalDrive".
+class CAIGoalSettings5254a0 {
+public:
+    void Unk0x005254a0();
+
+private:
+    char m_unk0x00[0x9];
+    bool m_unk0x09; // 0x09
+    char m_unk0x0a[0x2];
+    CUnkGoalOwner* m_owner; // 0x0c
+    float m_unk0x10; // 0x10
+    float m_unk0x14; // 0x14
+    float m_unk0x18; // 0x18
+    float m_unk0x1c; // 0x1c
+    float m_unk0x20; // 0x20
+    bool m_unk0x24; // 0x24
+    bool m_unk0x25; // 0x25
+    bool m_unk0x26; // 0x26
+};
+
 // Settings section "GoalHinder".
 class CAIGoalSettings525ae0 {
 public:
@@ -147,6 +186,46 @@ private:
     float m_unk0x2c; // 0x2c
     float m_unk0x30; // 0x30
 };
+
+inline const DaviString& Section519550()
+{
+    static DaviString section("GoalDrive");
+    return section;
+}
+
+// GLOBAL: KNIGHTRIDER 0x006757a0
+// ?section@?1??Section519550@@YAABVDaviString@@XZ@4V2@A
+
+// GLOBAL: KNIGHTRIDER 0x0067579c
+// ??_B?1??Section519550@@YAABVDaviString@@XZ@51
+
+// SYNTHETIC: KNIGHTRIDER 0x00519830
+// ?section@?1??Section519550@@YAABVDaviString@@XZ@$AV1@A
+
+// FUNCTION: KNIGHTRIDER 0x00519550
+void CAIGoalSettings519550::Unk0x00519550()
+{
+    CDaviIniDiskFile* file = m_owner->Unk0x5c();
+    CDaviSettingCategory* category = reinterpret_cast<CDaviSettingList*>(file)->Unk0x004dc210(Section519550().Text());
+    CDaviSettingInfo* info0 = category->Unk0x004dca10("MinWeight", DaviString::Format("%f", m_unk0x10).Text());
+    CDaviSettingInfo* info1 = category->Unk0x004dca10("MaxWeight", DaviString::Format("%f", m_unk0x14).Text());
+    CDaviSettingInfo* info2 = category->Unk0x004dca10("MaxDistanceToWaypoint", DaviString::Format("%f", m_unk0x18).Text());
+    CDaviSettingInfo* info3 = category->Unk0x004dca10("MinCornerSpeed", DaviString::Format("%f", m_unk0x1c).Text());
+    CDaviSettingInfo* info4 = category->Unk0x004dca10("MaxCornerSpeed", DaviString::Format("%f", m_unk0x20).Text());
+    CDaviSettingInfo* info5 = category->Unk0x004dca10("UseOldCode", "0");
+    CDaviSettingInfo* info6 = category->Unk0x004dca10("DebugFlag", "0");
+    category->Unk0x004dca10("UseCatchup", "1");
+    CDaviSettingInfo* info8 = category->Unk0x004dca10("CheckAllowRacerFlag", "1");
+    m_unk0x10 = info0->Unk0x004dd850().ToFloat();
+    m_unk0x14 = info1->Unk0x004dd850().ToFloat();
+    m_unk0x18 = info2->Unk0x004dd850().ToFloat();
+    m_unk0x1c = info3->Unk0x004dd850().ToFloat();
+    m_unk0x20 = info4->Unk0x004dd850().ToFloat();
+    m_unk0x24 = info5->Unk0x004dd850().ToBool();
+    m_unk0x25 = info8->Unk0x004dd850().ToBool();
+    m_unk0x09 = info6->Unk0x004dd850().ToBool();
+    file->Save();
+}
 
 inline const DaviString& Section522050()
 {
@@ -334,6 +413,47 @@ void CAIGoalSettings524b90::Unk0x00524b90()
     m_unk0x1c = info3->Unk0x004dd850().ToFloat();
     m_unk0x20 = info4->Unk0x004dd850().ToFloat();
     m_unk0x24 = info5->Unk0x004dd850().ToFloat();
+    m_unk0x09 = info6->Unk0x004dd850().ToBool();
+    file->Save();
+}
+
+inline const DaviString& Section5254a0()
+{
+    static DaviString section("GoalDrive");
+    return section;
+}
+
+// GLOBAL: KNIGHTRIDER 0x006757b0
+// ?section@?1??Section5254a0@@YAABVDaviString@@XZ@4V2@A
+
+// GLOBAL: KNIGHTRIDER 0x006757ac
+// ??_B?1??Section5254a0@@YAABVDaviString@@XZ@51
+
+// SYNTHETIC: KNIGHTRIDER 0x005257b0
+// ?section@?1??Section5254a0@@YAABVDaviString@@XZ@$AV1@A
+
+// FUNCTION: KNIGHTRIDER 0x005254a0
+void CAIGoalSettings5254a0::Unk0x005254a0()
+{
+    CDaviIniDiskFile* file = m_owner->Unk0x5c();
+    CDaviSettingCategory* category = reinterpret_cast<CDaviSettingList*>(file)->Unk0x004dc210(Section5254a0().Text());
+    CDaviSettingInfo* info0 = category->Unk0x004dca10("MinWeight", DaviString::Format("%f", m_unk0x10).Text());
+    CDaviSettingInfo* info1 = category->Unk0x004dca10("MaxWeight", DaviString::Format("%f", m_unk0x14).Text());
+    CDaviSettingInfo* info2 = category->Unk0x004dca10("MaxDistanceToWaypoint", DaviString::Format("%f", m_unk0x18).Text());
+    CDaviSettingInfo* info3 = category->Unk0x004dca10("MinCornerSpeed", DaviString::Format("%f", m_unk0x1c).Text());
+    CDaviSettingInfo* info4 = category->Unk0x004dca10("MaxCornerSpeed", DaviString::Format("%f", m_unk0x20).Text());
+    CDaviSettingInfo* info5 = category->Unk0x004dca10("UseOldCode", "0");
+    CDaviSettingInfo* info6 = category->Unk0x004dca10("DebugFlag", "0");
+    CDaviSettingInfo* info7 = category->Unk0x004dca10("UseCatchup", "1");
+    CDaviSettingInfo* info8 = category->Unk0x004dca10("CheckAllowRacerFlag", "1");
+    m_unk0x10 = info0->Unk0x004dd850().ToFloat();
+    m_unk0x14 = info1->Unk0x004dd850().ToFloat();
+    m_unk0x18 = info2->Unk0x004dd850().ToFloat();
+    m_unk0x1c = info3->Unk0x004dd850().ToFloat();
+    m_unk0x20 = info4->Unk0x004dd850().ToFloat();
+    m_unk0x24 = info5->Unk0x004dd850().ToBool();
+    m_unk0x26 = info7->Unk0x004dd850().ToBool();
+    m_unk0x25 = info8->Unk0x004dd850().ToBool();
     m_unk0x09 = info6->Unk0x004dd850().ToBool();
     file->Save();
 }

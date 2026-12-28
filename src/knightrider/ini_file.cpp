@@ -1,5 +1,7 @@
 #include "ini_file.h"
 
+#include <stdio.h>
+
 #include <ctype.h>
 #include <string.h>
 
@@ -229,7 +231,8 @@ IniSection::~IniSection()
     m_entries.Clear(false);
 }
 
-inline IniEntry* IniSection::FindEntry(const char* p_key) const
+// FUNCTION: KNIGHTRIDER 0x004dd6f0
+IniEntry* IniSection::FindEntry(const char* p_key) const
 {
     unsigned int length = strlen(p_key);
     for (int i = 0; i < m_entries.Count(); i++) {
@@ -240,6 +243,43 @@ inline IniEntry* IniSection::FindEntry(const char* p_key) const
         }
     }
     return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dc3d0
+IniEntry* IniSection::FindOrAddBool(const char* p_key, bool p_default)
+{
+    return FindOrAdd(p_key, p_default ? "1" : "0");
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dc5e0
+IniEntry* IniSection::FindOrAddFloat(const char* p_key, float p_default, int p_digits)
+{
+    char text[64];
+    sprintf(text, "%.*f", p_digits, p_default);
+    return FindOrAdd(p_key, text);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dc800
+IniEntry* IniSection::FindOrAddInt(const char* p_key, int p_default)
+{
+    char text[64];
+    sprintf(text, "%d", p_default);
+    return FindOrAdd(p_key, text);
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065b608
+// ?equals@?1??Assign@IniEntry@@QAEXABVDaviString@@0@Z@4V3@A
+
+// GLOBAL: KNIGHTRIDER 0x0065b60c
+// ??_B?1??Assign@IniEntry@@QAEXABVDaviString@@0@Z@51
+
+// SYNTHETIC: KNIGHTRIDER 0x004dd810
+// ?equals@?1??Assign@IniEntry@@QAEXABVDaviString@@0@Z@$AV2@A
+
+// FUNCTION: KNIGHTRIDER 0x004dd760
+void IniEntry::SetValue(const DaviString& p_value)
+{
+    Assign(Key(), p_value);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dcc10
