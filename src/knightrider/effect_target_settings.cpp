@@ -77,19 +77,9 @@ void CDaviSettingInfo::Unk0x004b9a60(const DaviString& p_help)
 {
 }
 
-// Placeholders: these two are not matched yet.
 
-// STUB: KNIGHTRIDER 0x004dc210
-CDaviSettingCategory* CDaviSettingList::Unk0x004dc210(const char* p_name)
-{
-    return 0;
-}
 
-// STUB: KNIGHTRIDER 0x004dca10
-CDaviSettingInfo* CDaviSettingCategory::Unk0x004dca10(const char* p_name, const char* p_default)
-{
-    return 0;
-}
+
 
 #pragma auto_inline(on)
 

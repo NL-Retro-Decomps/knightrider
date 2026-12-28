@@ -1,3 +1,4 @@
+#include "davi_setting.h"
 #include "ini_file.h"
 
 #include <stdio.h>
@@ -265,6 +266,63 @@ IniEntry* IniSection::FindOrAddInt(const char* p_key, int p_default)
     char text[64];
     sprintf(text, "%d", p_default);
     return FindOrAdd(p_key, text);
+}
+
+// What the settings code calls a list is a file.
+// FUNCTION: KNIGHTRIDER 0x004dc210
+CDaviSettingCategory* CDaviSettingList::Unk0x004dc210(const char* p_name)
+{
+    CDaviIniFile* file = reinterpret_cast<CDaviIniFile*>(this);
+    IniSection* section = file->FindSection(p_name);
+    if (!section) {
+        section = new IniSection(p_name);
+        static_cast<IniSections&>(file->m_sections).Append(section);
+    }
+    return reinterpret_cast<CDaviSettingCategory*>(section);
+}
+
+// What the settings code calls a category and a setting are a section and its line.
+// FUNCTION: KNIGHTRIDER 0x004dca10
+CDaviSettingInfo* CDaviSettingCategory::Unk0x004dca10(const char* p_name, const char* p_default)
+{
+    IniSection* section = reinterpret_cast<IniSection*>(this);
+    IniEntry* entry = section->FindEntry(p_name);
+    if (!entry) {
+        entry = new IniEntry(p_name, p_default);
+        static_cast<IniEntries&>(section->m_entries).Append(entry);
+    }
+    return reinterpret_cast<CDaviSettingInfo*>(entry);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dcd70
+int IniSection::GetInt(const char* p_key, int p_default) const
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (entry) {
+        DaviString value(strchr(entry->m_text.Text(), '=') + 1);
+        return value.ToInt();
+    }
+    return p_default;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dce20
+DaviString IniSection::ReadString(const char* p_key, const char* p_default) const
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (entry) {
+        return entry->Value();
+    }
+    return DaviString(p_default);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dcec0
+DaviString IniSection::ReadString(const char* p_key, const DaviString& p_default) const
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (entry) {
+        return entry->Value();
+    }
+    return p_default;
 }
 
 // GLOBAL: KNIGHTRIDER 0x0065b608
