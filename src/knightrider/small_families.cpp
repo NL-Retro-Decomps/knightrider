@@ -195,7 +195,7 @@ void CUnk0x00552a40::Unk0x00552a40(int p_unk)
 
 class CUnk0x004dd880 {
 public:
-    int Unk0x004dd880(int p_unk);
+    float Unk0x004dd880(int p_unk);
     int Unk0x004dd8b0(int p_unk);
     int Unk0x004dd8e0(int p_unk);
 
@@ -203,13 +203,13 @@ public:
 };
 
 // STUB: KNIGHTRIDER 0x004dea20
-int __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk)
+float __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk)
 {
     return 0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dd880
-int CUnk0x004dd880::Unk0x004dd880(int p_unk)
+float CUnk0x004dd880::Unk0x004dd880(int p_unk)
 {
     const char* value = strchr(m_line + 6, '=') + 1;
     return Unk0x004dea20(value, ',', p_unk);
