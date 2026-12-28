@@ -1,10 +1,96 @@
 // The mission compiler's script commands. The class name is the game's (from its RTTI) and so are the
 // names of the commands; the other names are ours.
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
 #include "mission_compiler.h"
+
+#include <string.h>
+
+// What a script question answers with.
+namespace Daemon {
+class CArgument : public CDaviRC {
+public:
+    static CDaviRCPtr<CArgument> s_unk0x0065c4a8; // false
+    static CDaviRCPtr<CArgument> s_unk0x0065c4ac; // true
+};
+}
+
+class CUnkScriptValue {
+public:
+    float Unk0x00556b80();
+    const DaviString& Unk0x00556bf0();
+};
+
+class CUnkScriptObjective {
+public:
+    char m_unk0x00[0x10];
+    DaviString m_unk0x10; // 0x10
+};
+
+class CUnkScriptObjectives {
+public:
+    char m_unk0x00[0x8];
+    CUnkScriptObjective** m_unk0x08; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
+    int m_unk0x18; // 0x18: the one at work, or below zero
+};
+
+class CUnkScriptClock {
+public:
+    char m_unk0x00[0x3c];
+    float m_unk0x3c; // 0x3c
+};
+
+class CVehicle {
+public:
+    virtual ~CVehicle();
+};
+
+class CKittVehicle : public CVehicle {
+public:
+    char m_unk0x04[0x494 - 0x04];
+    CUnkScriptClock* m_unk0x494;      // 0x494
+    CUnkScriptObjectives* m_unk0x498; // 0x498
+};
+
+class CUnkScriptPlayer {
+public:
+    char m_unk0x00[0xcc];
+    CVehicle* m_unk0xcc; // 0xcc
+};
+
+class CUnkScriptWorld {
+public:
+    char m_unk0x00[0x78];
+    CUnkScriptPlayer* m_unk0x78; // 0x78
+};
+
+static inline CVehicle* ScriptVehicle()
+{
+    return reinterpret_cast<CUnkScriptWorld*>(g_unk0x00659464)->m_unk0x78->m_unk0xcc;
+}
+
+static inline CKittVehicle* ScriptKitt()
+{
+    return dynamic_cast<CKittVehicle*>(ScriptVehicle());
+}
 
 // the stubs below must stay calls
 #pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00556b80
+float CUnkScriptValue::Unk0x00556b80()
+{
+    return 0.0f;
+}
+
+// STUB: KNIGHTRIDER 0x00556bf0
+const DaviString& CUnkScriptValue::Unk0x00556bf0()
+{
+    return *reinterpret_cast<const DaviString*>(this);
+}
 
 // STUB: KNIGHTRIDER 0x00437ac0
 int MissionCommand0x00437ac0()
@@ -222,16 +308,26 @@ int MissionCommand0x00438b10()
     return 0x438b10;
 }
 
-// STUB: KNIGHTRIDER 0x00438b80
-int MissionCommand0x00438b80()
+// FUNCTION: KNIGHTRIDER 0x00438b80
+Daemon::CArgument* MissionCommand0x00438b80(int p_first, int p_second, CUnkScriptValue*** p_arguments)
 {
-    return 0x438b80;
+    float time = ScriptKitt()->m_unk0x494->m_unk0x3c;
+    return (**p_arguments)->Unk0x00556b80() <= time ? Daemon::CArgument::s_unk0x0065c4ac.Get()
+                                                   : Daemon::CArgument::s_unk0x0065c4a8.Get();
 }
 
-// STUB: KNIGHTRIDER 0x00438be0
-int MissionCommand0x00438be0()
+// Does not match yet: a few registers differ.
+// FUNCTION: KNIGHTRIDER 0x00438be0
+Daemon::CArgument* MissionCommand0x00438be0(int p_first, int p_second, CUnkScriptValue*** p_arguments)
 {
-    return 0x438be0;
+    CUnkScriptObjectives* objectives = ScriptKitt()->m_unk0x498;
+    if (objectives->m_unk0x18 >= 0) {
+        CUnkScriptObjective* objective = objectives->m_unk0x08[objectives->m_unk0x18];
+        if (!_strcmpi(objective->m_unk0x10.Text(), (**p_arguments)->Unk0x00556bf0().Text())) {
+            return Daemon::CArgument::s_unk0x0065c4ac.Get();
+        }
+    }
+    return Daemon::CArgument::s_unk0x0065c4a8.Get();
 }
 
 // STUB: KNIGHTRIDER 0x00438c50
@@ -305,8 +401,8 @@ CAppMissionCompiler::CAppMissionCompiler()
     Unk0x005563b0("enable_sound_trigger", MissionCommand0x00438a10);
     Unk0x005563b0("distance_exceeds", MissionCommand0x00438aa0);
     Unk0x005563b0("distance_within", MissionCommand0x00438b10);
-    Unk0x005563b0("time_elapsed", MissionCommand0x00438b80);
-    Unk0x005563b0("target_scanned", MissionCommand0x00438be0);
+    Unk0x005563b0("time_elapsed", reinterpret_cast<int (*)()>(MissionCommand0x00438b80));
+    Unk0x005563b0("target_scanned", reinterpret_cast<int (*)()>(MissionCommand0x00438be0));
     Unk0x005563b0("timer_reached_zero", MissionCommand0x00438c50);
     Unk0x005563b0("finished_n_laps", MissionCommand0x00438c80);
     Unk0x005563b0("animation_is_finished", MissionCommand0x00438cd0);
