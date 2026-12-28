@@ -1,5 +1,9 @@
 // Small families of functions. The class and function names are ours; a STUB is not written yet.
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
 #include "davi_setting.h"
 
 #include <string.h>
@@ -269,9 +273,18 @@ CUnk0x0048f090::CUnk0x0048f090()
     m_unk0x14 = true;
 }
 
-// STUB: KNIGHTRIDER 0x004d9200
-void Unk0x004d9200()
+class CUnkSoundEntry : public CDaviRC {
+public:
+    int m_unk0x08;
+    DaviString m_name; // 0x0c
+};
+
+// The comparison of the sound stores: an entry's name with a key.
+// FUNCTION: KNIGHTRIDER 0x004d9200
+int Unk0x004d9200(CDaviRCPtr<CUnkSoundEntry> p_entry, const DaviString& p_key)
 {
+    const char* key = p_key.Text(); // read first, as the original does
+    return _strcmpi(p_entry->m_name.Text(), key);
 }
 
 class CUnk0x004d87f0 {
@@ -293,7 +306,7 @@ CUnk0x004d87f0::CUnk0x004d87f0()
     m_unk0x04 = 0;
     m_unk0x08 = 0;
     m_unk0x0c = 0;
-    m_unk0x10 = Unk0x004d9200;
+    m_unk0x10 = reinterpret_cast<void (*)()>(Unk0x004d9200);
     m_unk0x14 = true;
 }
 

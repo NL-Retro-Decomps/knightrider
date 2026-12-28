@@ -1,0 +1,105 @@
+// Making a voice for a sound: the definition is looked up in its store, and kept by the voice. CSoundDef2d,
+// CSoundDef3d, CSoundDefMusic, CVoice2d, CVoice3d and CVoiceMusic are the game's names (from its RTTI); names
+// with Unk in them, the store and the functions are ours.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+class CSoundDef2d : public CDaviRC {};
+class CSoundDef3d : public CDaviRC {};
+class CSoundDefMusic : public CDaviRC {};
+
+// Defined in sorted_resources.cpp.
+template <class T>
+class CUnkResourceStore {
+public:
+    CDaviRCPtr<T> FindOrAdd(const DaviString& p_name, int p_unk);
+
+    char m_unk0x00[0x18];
+};
+
+class CVoice2d {
+public:
+    CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
+
+    char m_unk0x00[0x24];
+};
+
+class CVoiceMusic {
+public:
+    CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk);
+
+    char m_unk0x00[0x24];
+};
+
+class CVoice3d {
+public:
+    CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk);
+
+    char m_unk0x00[0x68];
+};
+
+struct CUnkSoundBank {
+    char m_unk0x00[0x294];
+    char m_unk0x294[0x18]; // 0x294: the store of one of the kinds
+};
+
+CUnkSoundBank* Unk0x004d6cc0();
+
+class CUnkVoiceFactory {
+public:
+    CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c, int p_d);
+    CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c, int p_d);
+    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d76e0
+CVoice2d* CUnkVoiceFactory::Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b,
+                                          int p_definition, int p_c, int p_d)
+{
+    CDaviRCPtr<CSoundDef2d> definition =
+        reinterpret_cast<CUnkResourceStore<CSoundDef2d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+    return new CVoice2d(definition, p_voice);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d7760
+CVoiceMusic* CUnkVoiceFactory::Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b,
+                                             int p_definition, int p_c, int p_d)
+{
+    CDaviRCPtr<CSoundDefMusic> definition =
+        reinterpret_cast<CUnkResourceStore<CSoundDefMusic>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+    return new CVoiceMusic(definition, p_voice);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d77e0
+CVoice3d* CUnkVoiceFactory::Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b,
+                                          int p_definition, int p_c)
+{
+    CDaviRCPtr<CSoundDef3d> definition =
+        reinterpret_cast<CUnkResourceStore<CSoundDef3d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+    return new CVoice3d(definition, p_voice);
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d6cc0
+CUnkSoundBank* Unk0x004d6cc0()
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x004d7f00
+CVoice2d::CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d86e0
+CVoiceMusic::CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d8110
+CVoice3d::CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk)
+{
+}
+#pragma auto_inline(on)
