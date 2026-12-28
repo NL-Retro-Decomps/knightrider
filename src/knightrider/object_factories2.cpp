@@ -3,6 +3,7 @@
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
 #include "unk_bases.h"
+#include "byte_list.h"
 #include "object_types.h"
 #include "shared_bases.h"
 #include "menu_properties.h"
@@ -240,11 +241,15 @@ class CDaviMenuControlButton {
 public:
     CDaviMenuControlButton(void* p_unk, CDaviMenuControlButtonType* p_type);
 
-private:
-    char m_unk0x00[0x43c];
+    char m_unk0x00[0x3cc];
+    CUnkByteList m_list;      // 0x3cc
+    char m_unk0x3fc[0x30];    // 0x3fc
+    char m_unk0x42c;          // 0x42c
+    char m_unk0x42d[0xf];     // 0x42d
 
 public:
     void* Unk0x00492820();
+    void Select(char p_index); // name guessed
 };
 
 class CDaviMenuControlButtonType {
@@ -569,6 +574,16 @@ extern CUnk0x0051e0a0 g_unk0x0065a898;
 void* CDaviMenuControlButton::Unk0x00492820()
 {
     return &g_unk0x0065a898;
+}
+
+// The button notes that something was pressed while nothing was selected yet, then selects.
+// FUNCTION: KNIGHTRIDER 0x00492c90
+void CDaviMenuControlButton::Select(char p_index) // name guessed
+{
+    if (p_index != 0 && m_list.m_current == 0) {
+        m_unk0x42c = 1;
+    }
+    m_list.Select(p_index);
 }
 
 extern CUnk0x0051e0a0 g_unk0x0065a930;
