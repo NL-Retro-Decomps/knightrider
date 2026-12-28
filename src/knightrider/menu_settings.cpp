@@ -80,7 +80,6 @@ int Unk0x00484500();
 class CUnk0x004dd880 {
 public:
     int Unk0x004dd8b0(int p_unk);
-    int Unk0x004dd910();
 };
 
 class DaviMenuTextPart {
@@ -126,7 +125,7 @@ void DaviMenuTextPart::Unk0x004a4190(void* p_unk)
 
     CUnk0x004dd880* color =
         reinterpret_cast<CUnk0x004dd880*>(category->Unk0x004dca10("Color", "255,255,255,255"));
-    int count = color->Unk0x004dd910();
+    int count = reinterpret_cast<CDaviSettingInfo*>(color)->Unk0x004dd910();
     m_unk0x1c = CUnkTextColor(1.0f, 1.0f, 1.0f, 1.0f);
     if (count > 0) {
         m_unk0x1c.r = color->Unk0x004dd8b0(0) * (1.0f / 255.0f);
@@ -142,7 +141,7 @@ void DaviMenuTextPart::Unk0x004a4190(void* p_unk)
     }
 
     CUnk0x004dd880* spacing = reinterpret_cast<CUnk0x004dd880*>(category->Unk0x004dca10("CharSpacing", "0,0"));
-    int spacingCount = spacing->Unk0x004dd910();
+    int spacingCount = reinterpret_cast<CDaviSettingInfo*>(spacing)->Unk0x004dd910();
     m_unk0x10 = CUnkTextOffset(0.0f, 0.0f);
     if (spacingCount > 0) {
         m_unk0x10.x = spacing->Unk0x004dd8b0(0) * 0.01f;
@@ -152,7 +151,7 @@ void DaviMenuTextPart::Unk0x004a4190(void* p_unk)
     }
 
     CUnk0x004dd880* displacement = reinterpret_cast<CUnk0x004dd880*>(category->Unk0x004dca10("Displacement", "0,0"));
-    int displacementCount = displacement->Unk0x004dd910();
+    int displacementCount = reinterpret_cast<CDaviSettingInfo*>(displacement)->Unk0x004dd910();
     m_unk0x30 = CUnkTextOffset(0.0f, 0.0f);
     if (displacementCount > 0) {
         m_unk0x30.x = displacement->Unk0x004dd8b0(0) * 0.01f;
@@ -172,7 +171,7 @@ CDaviRCPtr<CUnkMenuFont> CUnkMenuFonts::Unk0x00484510(const DaviString& p_name)
 }
 
 // STUB: KNIGHTRIDER 0x004dd910
-int CUnk0x004dd880::Unk0x004dd910()
+unsigned int CDaviSettingInfo::Unk0x004dd910()
 {
     return 0;
 }
