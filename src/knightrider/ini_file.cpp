@@ -305,6 +305,17 @@ int IniSection::GetInt(const char* p_key, int p_default) const
     return p_default;
 }
 
+// FUNCTION: KNIGHTRIDER 0x004dccc0
+float IniSection::GetFloat(const char* p_key, float p_default) const
+{
+    IniEntry* entry = FindEntry(p_key);
+    if (entry) {
+        DaviString value(strchr(entry->m_text.Text(), '=') + 1);
+        return value.ToFloat();
+    }
+    return p_default;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004dce20
 DaviString IniSection::ReadString(const char* p_key, const char* p_default) const
 {

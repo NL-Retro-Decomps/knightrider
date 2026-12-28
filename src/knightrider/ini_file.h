@@ -75,6 +75,7 @@ struct IniSection {
     IniEntry* FindEntry(const char* p_key) const;
     bool GetBool(const char* p_key, bool p_default) const;
     int GetInt(const char* p_key, int p_default) const;
+    float GetFloat(const char* p_key, float p_default) const;
     DaviString ReadString(const char* p_key, const char* p_default) const;
     DaviString ReadString(const char* p_key, const DaviString& p_default) const;
     IniEntry* FindOrAdd(const char* p_key, const char* p_default);
