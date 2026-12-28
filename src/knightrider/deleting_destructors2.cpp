@@ -392,9 +392,20 @@ CGameScore::~CGameScore()
 // SYNTHETIC: KNIGHTRIDER 0x00531ae0
 // CGameScore::`scalar deleting destructor'
 
+// The class of the object that CMemoryCardGameState keeps at m_0x34. name guessed
+// As in small_methods2.cpp.
+class CMemoryCardTarget {
+public:
+    void Unk0x004be9a0(int p_unk0, int p_unk1);
+};
+
 class CMemoryCardGameState {
 public:
     virtual ~CMemoryCardGameState();
+    void VUnk0x08(int p_unk0, int p_unk1); // name guessed
+
+    char m_unk0x04[0x30]; // name guessed: the game's own members (0x00 is the vptr)
+    CMemoryCardTarget* m_unk0x34; // name guessed
 };
 
 // STUB: KNIGHTRIDER 0x00532c20
@@ -404,6 +415,13 @@ CMemoryCardGameState::~CMemoryCardGameState()
 
 // SYNTHETIC: KNIGHTRIDER 0x00532c00
 // CMemoryCardGameState::`scalar deleting destructor'
+
+// Passes two integers on to the object at m_0x34.
+// FUNCTION: KNIGHTRIDER 0x00532ca0
+void CMemoryCardGameState::VUnk0x08(int p_unk0, int p_unk1)
+{
+    m_unk0x34->Unk0x004be9a0(p_unk0, p_unk1);
+}
 
 class CMenuSoundManager {
 public:

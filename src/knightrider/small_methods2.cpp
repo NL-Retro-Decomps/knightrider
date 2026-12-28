@@ -199,8 +199,20 @@ public:
     CUnkBase0x0052a040();
 };
 
+// The class of the object that CMemoryCardGameState keeps at m_0x34. name guessed
+// As in deleting_destructors2.cpp.
+class CMemoryCardTarget {
+public:
+    void Unk0x004be9a0(int p_unk0, int p_unk1);
+};
+
 // STUB: KNIGHTRIDER 0x004be8a0
 void CUnkCallee0x004be8a0::Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004be9a0
+void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
 {
 }
 
