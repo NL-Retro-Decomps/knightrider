@@ -5,6 +5,7 @@
 #include "form_bases.h"
 #include "form_window_types.h"
 #include "race_menu_window_base.h"
+#include "button_form.h"
 
 // -1.0, kept in memory. The constant is defined in form_constants.cpp so that the compiler reads it from there.
 extern const float g_unk0x00613b5c;
@@ -711,6 +712,8 @@ class CFormMainMenu : public CAppDbMenuWindowBase {
 public:
     CFormMainMenu(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
+    virtual void Unk0x00544a10(void* p_sender); // vtable+0xe0, name guessed
+
 private:
     CDaviMenuControlField m_unk0x2cc;
     CDaviMenuControlField m_unk0x2e0;
@@ -743,6 +746,15 @@ CFormMainMenu::CFormMainMenu(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
 
 // SYNTHETIC: KNIGHTRIDER 0x00544270
 // CFormMainMenu::`scalar deleting destructor'
+
+// Closes the form when the sender asks it to. // name guessed
+// FUNCTION: KNIGHTRIDER 0x00544a10
+void CFormMainMenu::Unk0x00544a10(void* p_sender)
+{
+    if (p_sender == reinterpret_cast<void*>(1)) {
+        reinterpret_cast<CUnkButtonForm*>(this)->Unk0x8c(0);
+    }
+}
 
 // VTABLE: KNIGHTRIDER 0x00617af4
 class CFormMissionCompleted : public CAppDbMenuWindowBase {
