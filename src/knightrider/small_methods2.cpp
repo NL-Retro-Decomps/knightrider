@@ -7,17 +7,31 @@ public:
     int Unk0x00530cd0();
 };
 
+#include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-class CUnkHeld {
+// A game state and the state above it (davi_rc.h counts the pointers). LIKELY CDaviGameState, as the walks of
+// game_state_tree.cpp; the two names here are the ones the callers were matched with.
+class CUnkHeld : public CDaviRC {
 public:
-    void AddRef();
-    void Release();
+    void Unk0x004be940(CDaviRCPtr<CUnkHeld> p_next);
+
+    CDaviRCPtr<CUnkHeld> m_next; // 0x08
 };
 
 class CUnkCallee0x004be8a0 {
 public:
     void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held);
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkHeld> m_child; // 0x0c
+    int m_unk0x10;                // 0x10
+};
+
+// As in trivial_methods.cpp: what the original calls to read a counted pointer.
+class CUnk0x004a6b10 {
+public:
+    int Unk0x004a6b10();
 };
 
 class CUnkObject0x004ab4e0 {
@@ -206,9 +220,24 @@ public:
     void Unk0x004be9a0(int p_unk0, int p_unk1);
 };
 
-// STUB: KNIGHTRIDER 0x004be8a0
+// FUNCTION: KNIGHTRIDER 0x004be8a0
 void CUnkCallee0x004be8a0::Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held)
 {
+    if (m_child.Get()) {
+        reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_child)->Unk0x004a6b10())->Unk0x004be940(0);
+    }
+    m_child = p_held;
+    m_unk0x10 = p_unk;
+    if (m_child.Get()) {
+        reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_child)->Unk0x004a6b10())
+            ->Unk0x004be940(reinterpret_cast<CUnkHeld*>(this));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004be940
+void CUnkHeld::Unk0x004be940(CDaviRCPtr<CUnkHeld> p_next)
+{
+    m_next = p_next;
 }
 
 // STUB: KNIGHTRIDER 0x004be9a0

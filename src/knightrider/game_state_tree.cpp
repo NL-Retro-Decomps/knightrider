@@ -1,6 +1,14 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
+class CUnkHeld : public CDaviRC {};
+
+// As in small_methods2.cpp: the change of the state above this one.
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held);
+};
+
 // The walks over the tree of game states. That the class is CDaviGameState is ours (LIKELY: it is counted, and
 // the walks use the table slots that only the game states have filled in). Member and function names are ours.
 class CDaviGameState : public CDaviRC {
@@ -21,6 +29,7 @@ public:
     virtual bool Unk0x38(int p_unk0, int p_unk1);
     virtual bool Unk0x3c(int p_unk0, int p_unk1);
 
+    void Unk0x004beb00();
     bool Unk0x004bec10(int p_unk0, int p_unk1, int p_unk2);
     bool Unk0x004bed80(int p_unk0, int p_unk1, int p_unk2);
     bool Unk0x004beef0(int p_unk0, int p_unk1, int p_unk2);
@@ -55,6 +64,18 @@ public:
     unsigned int m_unk0x24Bit1 : 1;
     unsigned int m_unk0x24Bit2 : 1;
 };
+
+// Takes every state above this one away, the topmost first.
+// FUNCTION: KNIGHTRIDER 0x004beb00
+void CDaviGameState::Unk0x004beb00()
+{
+    CDaviGameState* state = GetDeepest().Get();
+    while (state != this) {
+        CDaviGameState* next = state->GetNext().Get();
+        state = next;
+        reinterpret_cast<CUnkCallee0x004be8a0*>(state)->Unk0x004be8a0(-1, 0);
+    }
+}
 
 // FUNCTION: KNIGHTRIDER 0x004bec10
 bool CDaviGameState::Unk0x004bec10(int p_unk0, int p_unk1, int p_unk2)
