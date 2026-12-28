@@ -639,6 +639,67 @@ void CDaviMenuControlButton::Select(char p_index) // name guessed
     m_list.Select(p_index);
 }
 
+// CDaviMenuControlInteractive, as far as the functions matched so far show it. The name is the game's
+// (the RTTI of the vtable at 0x00611318); the members and the slot names are ours.
+class CDaviMenuControlInteractive {
+public:
+    // The virtual slots are numbered by their offset in the table at 0x00611318. Only the slots a matched
+    // function needs are written out; the fillers have no body and the table is never written here.
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual void V7c();
+    virtual void V80();
+    virtual void V84();
+    virtual void V88();
+    virtual void V8c();
+    virtual void V90();
+    virtual void V94(int p_unk); // name guessed: slot 37, called with 0 when the index is 0
+
+    char m_unk0x04[0xe4];    // 0x04; the vtable pointer is at 0x00
+    CUnkByteList m_unk0xe8;  // 0xe8
+
+    void Unk0x0049a340(char p_index); // name guessed: vtable slot 34 (0x88)
+};
+
+// When the index is 0 the control resets its first slot, then selects in the list at 0xe8.
+// FUNCTION: KNIGHTRIDER 0x0049a340
+void CDaviMenuControlInteractive::Unk0x0049a340(char p_index) // name guessed
+{
+    if (p_index == 0) {
+        V94(0);
+    }
+    m_unk0xe8.Select(p_index);
+}
+
 extern CUnk0x0051e0a0 g_unk0x0065a930;
 
 // FUNCTION: KNIGHTRIDER 0x00492550
