@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """Compare two build/progress.json files and fail if a function got worse.
 
 Usage: python3 -I tools/regressions.py BASE.json NEW.json
