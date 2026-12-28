@@ -443,12 +443,6 @@ int CUnkScriptValue::Unk0x00556b20()
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004b56b0
-CDaviGameObject* CUnkScriptPlayer::Unk0x004b56b0(const DaviString& p_name)
-{
-    return 0;
-}
-
 // STUB: KNIGHTRIDER 0x004363e0
 void CGOTogglePresence::Unk0x004363e0()
 {
