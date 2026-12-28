@@ -1,5 +1,7 @@
 // Global floats that the program computes before main. The names are ours.
 
+#pragma inline_depth(0)
+
 extern const float g_unk0x0060e2a0;
 extern const float g_unk0x0060e2dc;
 extern const float g_unk0x0060e2e0;

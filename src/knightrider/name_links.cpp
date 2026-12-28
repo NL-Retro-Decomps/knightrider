@@ -1,6 +1,9 @@
 // Globals that are built before main from a class name and the address of another global. The class of
 // these objects and the names of the variables are ours.
 
+// The original reaches these initializers through a jump of their own, as with this pragma.
+#pragma inline_depth(0)
+
 class CUnk0x0051e0a0 {
 public:
     CUnk0x0051e0a0(const char* p_name, void* p_unk0x04);
