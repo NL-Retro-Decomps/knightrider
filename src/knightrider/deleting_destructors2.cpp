@@ -244,17 +244,29 @@ CRaceMenuNavigator::~CRaceMenuNavigator()
 // SYNTHETIC: KNIGHTRIDER 0x0051c7c0
 // CRaceMenuNavigator::`scalar deleting destructor'
 
-class CUnk0x0051d690 {
+// name guessed; the definition lives in small_methods2.cpp, declared here so the call below links to it.
+// ponytail: layout helper. The real CUnk0x0051d270 (small_methods2.cpp) is an empty sibling of
+// CUnk0x0051d690 with no vtable, but VC6 only places an empty base at offset 0 when it owns the
+// vtable pointer. Giving this subobject the vtable keeps Unk0x0051d270's call unadjusted (0x51d3d0).
+class CUnk0x0051d270 {
 public:
-    // name guessed; the real base owns the vtable pointer so this subobject sits at offset 0
+    // name guessed
     virtual void V00();
+    void Unk0x0051d270(int p_unused);
+};
+
+// name guessed; the definition lives in small_methods2.cpp, declared here so the call below links to it.
+// Derived from CUnk0x0051d270 so both wrapper subobjects sit at offset 0 and both calls are unadjusted.
+class CUnk0x0051d690 : public CUnk0x0051d270 {
+public:
     void Unk0x0051d690(int p_unused);
 };
 
 // name guessed
 class CRaceMenuStateRequesterTarget {
 public:
-    char m_unk0x00[0x176];
+    char m_unk0x00[0x175];
+    char m_unk0x175;
     char m_unk0x176;
 };
 
@@ -262,6 +274,8 @@ public:
 class CRaceMenuStateRequester : public CUnk0x0051d690 {
 public:
     virtual ~CRaceMenuStateRequester();
+    // name guessed
+    virtual void Unk0x0051d3d0(int p_unk);
     // name guessed
     virtual void Unk0x0051d3f0(int p_unk);
 
@@ -273,6 +287,15 @@ private:
 // STUB: KNIGHTRIDER 0x0051d220
 CRaceMenuStateRequester::~CRaceMenuStateRequester()
 {
+}
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x0051d3d0
+void CRaceMenuStateRequester::Unk0x0051d3d0(int p_unk)
+{
+    if (m_unk0x2c->m_unk0x175) {
+        Unk0x0051d270(p_unk);
+    }
 }
 
 // name guessed
