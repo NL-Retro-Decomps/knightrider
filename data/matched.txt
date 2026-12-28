@@ -1799,9 +1799,12 @@ knightrider 0x004f0890 CEffectGlowableTextureType::CEffectGlowableTextureType
 knightrider 0x004f08d0 CEffectGlowableTextureType::Unk0x004f08d0
 knightrider 0x004f0950 CEffectGlowableTextureType::Unk0x004f0950
 knightrider 0x004f11b0 Unk0x004f11b0
+knightrider 0x004f1370 CEffectParticleLaunchPad::`scalar deleting destructor'
 knightrider 0x004f1d10 CUnk0x004f1d10::Unk0x004f1d10
 knightrider 0x004f1d20 CUnk0x004f1d20::Unk0x004f1d20
+knightrider 0x004f1d30 CEffectParticleLaunchPadPoint::`scalar deleting destructor'
 knightrider 0x004f1eb0 CEffectParticleLaunchPadParticle::Unk0x004f1eb0
+knightrider 0x004f1ec0 CEffectParticleLaunchPadParticle::`scalar deleting destructor'
 knightrider 0x004f20b0 CEffectParticleNiCache::`scalar deleting destructor'
 knightrider 0x004f2a10 NiStencilProperty::Unk0x004f2a10
 knightrider 0x004f2a50 CUnk0x004f2a50::Unk0x004f2a50
