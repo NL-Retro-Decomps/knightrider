@@ -301,7 +301,7 @@ public:
 
 class CUnk0x004bf9f0 {
 public:
-    int Unk0x004bf9f0(int p_unk0);
+    int Unk0x004bf9f0(bool p_unk0);
 };
 
 class CUnk0x004bfa90 {
@@ -699,10 +699,10 @@ public:
 
 class CUnk0x005323b0 {
 public:
-    char Unk0x005323b0();
+    bool Unk0x005323b0();
 
     char m_unk0x00[0x14];
-    char m_unk0x14;
+    bool m_unk0x14;
 };
 
 class CUnk0x005326d0 {
@@ -1357,7 +1357,7 @@ void CUnk0x004bb1e0::Unk0x004bb1e0(int p_unk0, int p_unk1)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004bf9f0
-int CUnk0x004bf9f0::Unk0x004bf9f0(int p_unk0)
+int CUnk0x004bf9f0::Unk0x004bf9f0(bool p_unk0)
 {
     return 1;
 }
@@ -1678,7 +1678,7 @@ int CUnk0x00530cd0::Unk0x00530cd0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x005323b0
-char CUnk0x005323b0::Unk0x005323b0()
+bool CUnk0x005323b0::Unk0x005323b0()
 {
     return m_unk0x14;
 }

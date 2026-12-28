@@ -5,6 +5,7 @@
 // functions and the arguments are ours. The text table is made on first use.
 
 #include "davi_language.h"
+#include "davi_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -266,11 +267,6 @@ public:
     int Unk0x0043f280(int p_index);
 };
 
-class CUnk0x00530cd0 {
-public:
-    int Unk0x00530cd0();
-};
-
 // What the game keeps about one mission.
 class CUnkMissionData : public CDaviRC {
 public:
@@ -312,11 +308,6 @@ public:
     int m_unk0x00;
     bool m_unk0x04; // 0x04
     bool m_unk0x05;
-};
-
-class CUnk0x00439c70 {
-public:
-    CUnkChapter* Unk0x00439c70(int p_chapter);
 };
 
 class CUnkPlayerList {
