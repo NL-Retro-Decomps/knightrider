@@ -1,5 +1,7 @@
 // The class name CRaceMenuState is the game's (from its RTTI). The other names are ours.
 
+#include "race_menu_state_window_loader.h"
+
 struct RaceMenuStateCounter {
     int m_unk0x00;
     int m_unk0x04;
@@ -29,6 +31,8 @@ public:
     void Unk0x0051d0c0(RaceMenuStateOut* p_out);
     // name guessed
     CRaceMenuStateWindow* Unk0x0051cd40();
+    // name guessed
+    CRaceMenuStateWindowLoader* Unk0x0051cd70();
 
 private:
     char m_unk0x04[0x24];
@@ -75,6 +79,13 @@ private:
 CRaceMenuStateWindow* CRaceMenuState::Unk0x0051cd40()
 {
     return new CRaceMenuStateWindow(this, m_unk0x2c);
+}
+
+// name guessed; vtable slot 24 of the game's CRaceMenuState
+// FUNCTION: KNIGHTRIDER 0x0051cd70
+CRaceMenuStateWindowLoader* CRaceMenuState::Unk0x0051cd70()
+{
+    return new CRaceMenuStateWindowLoader(this);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0051d0c0
