@@ -274,6 +274,7 @@ public:
 class CFixedPropIntList {
 public:
     int Unk0x0043f280(int p_index);
+    unsigned int Unk0x00556ea0();
 };
 
 // What the game keeps about one mission.
@@ -358,6 +359,8 @@ public:
     int m_unk0x28c; // 0x28c
     char m_unk0x290[0x2c4 - 0x290];
     CUnkPlayerList* m_unk0x2c4; // 0x2c4
+
+    void Unk0x00548f10();
 };
 
 class CFormSelectPlayerMessage : public CUnkPlayerForm {
