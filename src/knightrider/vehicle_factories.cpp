@@ -63,7 +63,15 @@ public:
 class CDGOTriggerVehicleType {
 public:
     CDGOTriggerVehicle* Unk0x0052e210(const CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
-    CDaviGameObject* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
+};
+
+class CDaviIniFile;
+class CUnkPhantom;
+
+// The function at 0x004baf30, in maker_factory_methods.cpp.
+class CDaviGameObjectPhantomType {
+public:
+    CUnkPhantom* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
 #pragma auto_inline(off)
@@ -75,13 +83,6 @@ CVehicle* CBattleVehicleType::Unk0x00421f80(int p_first, int p_second, CDaviRCPt
 
 // STUB: KNIGHTRIDER 0x0042c690
 CVehicle* CRecordedVehicleType::Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
-{
-    return 0;
-}
-
-// STUB: KNIGHTRIDER 0x004baf30
-CDaviGameObject* CDGOTriggerVehicleType::Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second,
-    int p_last)
 {
     return 0;
 }
@@ -105,7 +106,9 @@ CRecordedVehicle* CRecordedVehicleType::Unk0x0043a1c0(int p_first, int p_second,
 CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e210(const CDaviRCPtr<CDaviGameState> p_state, int p_first,
     int p_second, int p_last)
 {
-    return dynamic_cast<CDGOTriggerVehicle*>(Unk0x004baf30(p_state, p_first, p_second, p_last));
+    return dynamic_cast<CDGOTriggerVehicle*>(
+        reinterpret_cast<CDaviGameObject*>(reinterpret_cast<CDaviGameObjectPhantomType*>(this)->Unk0x004baf30(
+            p_state, reinterpret_cast<CDaviIniFile*>(p_first), p_second, p_last)));
 }
 
 class CPlayerVehicle : public CDaviGameObject {};
