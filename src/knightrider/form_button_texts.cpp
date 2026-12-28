@@ -204,7 +204,7 @@ int CUnk0x00532070::Unk0x00532070()
 
 // STUB: KNIGHTRIDER 0x00439c70
 #pragma auto_inline(off)
-CUnkChapter* CUnk0x00439c70::Unk0x00439c70(int p_chapter)
+void* CUnk0x00439c70::Unk0x00439c70(int p_index)
 {
     return 0;
 }
@@ -294,7 +294,7 @@ void CFormSelectMission::Unk0x00547d60()
     CUnkPlayerList* game = reinterpret_cast<CUnkPlayerForm*>(this)->m_unk0x2c4;
     int chapter = game->m_unk0xb8;
     int id = game->m_unk0xa8.Unk0x00532070();
-    CUnkChapter* state = game->m_unk0x198.Unk0x00439c70(chapter);
+    CUnkChapter* state = static_cast<CUnkChapter*>(game->m_unk0x198.Unk0x00439c70(chapter));
     if (!state->m_unk0x04 && state->m_unk0x05) {
         second = TextTable()->Unk0x004de250(0x81);
         name = TextTable()->Unk0x004de250(0x80);
