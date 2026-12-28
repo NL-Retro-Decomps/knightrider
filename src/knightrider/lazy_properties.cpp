@@ -1,0 +1,179 @@
+// Properties of the scene graph that are made when they are first asked for. What is declared here of the
+// engine's objects is how the program uses them; the names are ours.
+
+#include "davi_memory.h"
+
+// The part of an engine object that counts the pointers to it.
+class CUnkNiBase {
+public:
+    CUnkNiBase(); // 0x0058c0f0
+    virtual ~CUnkNiBase();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0x14 - 0x08];
+};
+
+// The engine's own, so only declared to be called.
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x0058c0f0
+// CUnkNiBase::CUnkNiBase
+
+CUnkNiBase::CUnkNiBase()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkNiProperty : public CUnkNiBase {
+public:
+    CUnkNiProperty() : m_flags(0) {}
+
+    unsigned short m_flags; // 0x14
+};
+
+// VTABLE: KNIGHTRIDER 0x0060e4d8
+class CUnkPropertyB : public CUnkNiProperty {
+public:
+    CUnkPropertyB()
+    {
+        m_unk0x18 = 0;
+        m_unk0x1c = 1;
+    }
+    virtual ~CUnkPropertyB();
+
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+
+    int m_unk0x18; // 0x18
+    int m_unk0x1c; // 0x1c
+};
+
+// VTABLE: KNIGHTRIDER 0x0060e468
+class CUnkPropertyA : public CUnkNiProperty {
+public:
+    CUnkPropertyA()
+    {
+        Unk0x004bf8f0(true, 0);
+        Unk0x004bf8f0(true, 1);
+        m_unk0x18 = 3;
+    }
+    virtual ~CUnkPropertyA();
+
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+
+    void Unk0x004bf8f0(bool p_set, int p_bit);
+
+    int m_unk0x18; // 0x18
+};
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x004bf8f0
+// CUnkPropertyA::Unk0x004bf8f0
+
+void CUnkPropertyA::Unk0x004bf8f0(bool p_set, int p_bit)
+{
+}
+#pragma auto_inline(on)
+
+// A counted pointer to an engine object.
+template <class T>
+class CUnkNiPointer {
+public:
+    void operator=(T* p_object)
+    {
+        if (p_object) {
+            p_object->m_refs++;
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_object;
+    }
+
+    T* operator->() const { return m_object; }
+    operator T*() const { return m_object; }
+
+    T* m_object; // 0x00
+};
+
+class CUnkPropertyOwnerB {
+public:
+    CUnkPropertyB* Unk0x004e48d0();
+
+    char m_unk0x00[0x58];
+    CUnkNiPointer<CUnkPropertyB> m_unk0x58; // 0x58
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e48d0
+CUnkPropertyB* CUnkPropertyOwnerB::Unk0x004e48d0()
+{
+    if (!m_unk0x58) {
+        m_unk0x58 = new CUnkPropertyB;
+        m_unk0x58->m_unk0x1c = 0;
+        m_unk0x58->m_unk0x18 = 1;
+    }
+    return m_unk0x58;
+}
+
+// The same, in a class that keeps the property elsewhere.
+class CUnkOtherPropertyOwnerB {
+public:
+    CUnkPropertyB* Unk0x004f2510();
+
+    char m_unk0x00[0x10];
+    CUnkNiPointer<CUnkPropertyB> m_unk0x10; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2510
+CUnkPropertyB* CUnkOtherPropertyOwnerB::Unk0x004f2510()
+{
+    if (!m_unk0x10) {
+        m_unk0x10 = new CUnkPropertyB;
+        m_unk0x10->m_unk0x1c = 0;
+        m_unk0x10->m_unk0x18 = 1;
+    }
+    return m_unk0x10;
+}
+
+class CUnkPropertyOwnerA {
+public:
+    CUnkPropertyA* Unk0x004e4830();
+
+    char m_unk0x00[0x54];
+    CUnkNiPointer<CUnkPropertyA> m_unk0x54; // 0x54
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e4830
+CUnkPropertyA* CUnkPropertyOwnerA::Unk0x004e4830()
+{
+    if (!m_unk0x54) {
+        m_unk0x54 = new CUnkPropertyA;
+        m_unk0x54->m_flags &= ~2;
+        m_unk0x54->m_flags |= 1;
+    }
+    return m_unk0x54;
+}
+
+class CUnkOtherPropertyOwnerA {
+public:
+    CUnkPropertyA* Unk0x004f2470();
+
+    char m_unk0x00[0xc];
+    CUnkNiPointer<CUnkPropertyA> m_unk0xc; // 0xc
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2470
+CUnkPropertyA* CUnkOtherPropertyOwnerA::Unk0x004f2470()
+{
+    if (!m_unk0xc) {
+        m_unk0xc = new CUnkPropertyA;
+        m_unk0xc->m_flags &= ~2;
+        m_unk0xc->m_flags |= 1;
+    }
+    return m_unk0xc;
+}
