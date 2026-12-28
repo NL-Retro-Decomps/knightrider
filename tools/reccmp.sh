@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 # Run a reccmp tool on the program that tools/build/build.py built.
 # Usage: tools/reccmp.sh [vtable|datacmp|decomplint|stackcmp] [arguments...]
 #   tools/reccmp.sh --nolib                 score every function in src/knightrider

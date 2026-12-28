@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """Compare every virtual table with the original, with its length.
 
 Usage: .venv/bin/python -I tools/vtables.py [--verbose] [CLASS]      (run tools/check.sh first)

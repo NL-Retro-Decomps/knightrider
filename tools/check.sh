@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 # Build the program, compare it with the original and print the progress.
 # Fails when a function listed in data/matched.txt no longer matches.
 # Usage: tools/check.sh [--update]     --update: record new matches there and in the README

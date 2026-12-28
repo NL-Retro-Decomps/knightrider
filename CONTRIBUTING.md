@@ -20,6 +20,6 @@ Give each finding a label (CONFIRMED, STRONGLY SUPPORTED, LIKELY or SPECULATIVE)
 
 ## Pull requests
 
-Fork the repository, make a branch from `main` and open a pull request ([docs/CI.md](docs/CI.md)). Change only `src/`, `docs/` and `data/knightrider_names.txt`; ask first when something else is needed. By opening it you agree to publish your contribution under the [MIT license](LICENSE).
+Fork the repository, make a branch from `main` and open a pull request ([docs/CI.md](docs/CI.md)). Change only `src/`, `docs/` and `data/knightrider_names.txt`; ask first when something else is needed. By opening it you agree to publish your contribution under the [GNU General Public License, version 3 or later](LICENSE) with the section 7(b) attribution term in [NOTICE.md](NOTICE.md).
 
 We encourage using AI, and you stay responsible for the result: see [Using AI](https://github.com/NL-Retro-Decomps/.github/blob/main/CONTRIBUTING.md#using-ai). [AGENTS.md](AGENTS.md) has the instructions for your assistant.
