@@ -1,5 +1,7 @@
 // Small stub functions. All names are ours unless noted.
 
+#pragma auto_inline(off)
+
 void __cdecl Unk0x00408210();
 void __cdecl Unk0x00408230();
 
@@ -88,4 +90,71 @@ void* __cdecl Unk0x00428890()
 float __fastcall Unk0x00486300(void* p_this)
 {
     return *(float*)((char*)p_this + 8) - *(float*)p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004cab40
+__declspec(dllexport) void* __fastcall Unk0x004cab40(void* p_this, int unused_edx, int p_stack_arg)
+{
+    (void)unused_edx;
+    (void)p_stack_arg;
+    return *(void**)((char*)p_this + 8);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e2a30
+void* __cdecl Unk0x004e2a30()
+{
+    return (void*)0x65d0b0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ff870
+void* __cdecl Unk0x004ff870()
+{
+    return (void*)0x65caa8;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00520900
+__declspec(dllexport) void* __fastcall Unk0x00520900(void* p_this, int unused_edx, int s1, int s2)
+{
+    (void)unused_edx;
+    (void)s1;
+    (void)s2;
+    return *(void**)((char*)p_this + 0x5c);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00523a50
+int __cdecl Unk0x00523a50()
+{
+    return 0x7fffffff;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052ee70
+void* __fastcall Unk0x0052ee70(void* p_this)
+{
+    return *(void**)((char*)(*(void**)p_this) + 8);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00428880
+extern const float g_unk0x0060e420;
+
+float __cdecl Unk0x00428880()
+{
+    return g_unk0x0060e420;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004862f0
+float __fastcall Unk0x004862f0(void* p_this)
+{
+    return *(float*)((char*)p_this + 0xc) - *(float*)((char*)p_this + 4);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ca620
+void __fastcall Unk0x004ca620(void* p_this)
+{
+    *(void**)((char*)p_this + 8) = *(void**)((char*)p_this + 0x18);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004177b0
+int __stdcall Unk0x004177b0(int p_arg)
+{
+    return 2;
 }
