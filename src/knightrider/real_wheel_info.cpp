@@ -30,6 +30,7 @@ public:
     int Unk0x004d1c80();
     void Unk0x004d1ca0(int p_value);
     void Unk0x004d1cc0(int p_value);
+    void Unk0x004d1ce0(float p_value);
 
 private:
     RealWheel* Wheel() { return m_vehicle->m_wheels[m_index]; }
@@ -79,4 +80,12 @@ void CRealWheelInfo::Unk0x004d1ca0(int p_value)
 void CRealWheelInfo::Unk0x004d1cc0(int p_value)
 {
     Wheel()->m_unk0x28 = p_value;
+}
+
+// Setter mirroring the getter Unk0x004d1c40; the float parameter is stored
+// without conversion, so it is a float, not an int.
+// FUNCTION: KNIGHTRIDER 0x004d1ce0
+void CRealWheelInfo::Unk0x004d1ce0(float p_value)
+{
+    Wheel()->m_unk0x0c->m_unk0x8c->m_unk0x0c = p_value;
 }
