@@ -74,6 +74,9 @@ struct IniSection {
 
     IniEntry* FindEntry(const char* p_key) const;
     bool GetBool(const char* p_key, bool p_default) const;
+    int GetInt(const char* p_key, int p_default) const;
+    DaviString ReadString(const char* p_key, const char* p_default) const;
+    DaviString ReadString(const char* p_key, const DaviString& p_default) const;
     IniEntry* FindOrAdd(const char* p_key, const char* p_default);
     IniEntry* FindOrAddBool(const char* p_key, bool p_default);
     DaviString GetString(const char* p_key, const char* p_default);
@@ -99,9 +102,28 @@ __forceinline IniEntry* IniSection::FindOrAdd(const char* p_key, const char* p_d
     return entry;
 }
 
+// The sections of a file, with the same way to add one as the lines of a section have.
+class IniSections : public DaviArray<IniSection*> {
+public:
+    __forceinline void Append(IniSection* const& p_section)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (1 < m_count ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            Reserve(capacity);
+        }
+        new (m_items + m_count) IniSection*(p_section);
+        m_count++;
+    }
+};
+
 // SIZE 0x28
 // VTABLE: KNIGHTRIDER 0x00613b40
 class CDaviIniFile : public CDaviRC {
+    friend class CDaviSettingList;
+
 public:
     CDaviIniFile(const DaviString& p_name);
     ~CDaviIniFile();
