@@ -250,6 +250,17 @@ bool CFormSelectPlayerMessage::Unk0x00549650()
     return true;
 }
 
+// FUNCTION: KNIGHTRIDER 0x00541c80
+void CFormDebriefMission::Unk0x00541c80()
+{
+    CFormDebriefMission* form = this;
+    reinterpret_cast<CUnkViewAt0xf4*>(form)->Unk0xcc(0);
+    if (form->m_unk0x28c == 0) {
+        form->m_unk0x284 = 4;
+    }
+    form->Unk0x0053e340();
+}
+
 // FUNCTION: KNIGHTRIDER 0x00541cf0
 bool CFormDebriefMission::Unk0x00541cf0()
 {
