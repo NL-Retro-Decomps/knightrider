@@ -1,40 +1,42 @@
 // The class name CRaceMenuState is the game's (from its RTTI). The other names are ours.
 
 struct RaceMenuStateCounter {
-    char m_unk0x00[0x04];
+    int m_unk0x00;
     int m_unk0x04;
     int m_unk0x08;
+    int m_unk0x0c;
 };
 
 struct RaceMenuStateLink {
-    char m_unk0x00[0x08];
+    int m_unk0x00;
+    int m_unk0x04;
     RaceMenuStateCounter* m_unk0x08;
 };
 
 struct RaceMenuStateOut {
-    char m_unk0x00[0x0c];
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
     int m_unk0x0c;
     int m_unk0x10;
 };
 
+class CRaceMenuStateWindow;
+
 class CRaceMenuState {
 public:
     void Unk0x0051d0c0(RaceMenuStateOut* p_out);
+    // name guessed
+    CRaceMenuStateWindow* Unk0x0051cd40();
 
 private:
     char m_unk0x04[0x24];
     RaceMenuStateLink* m_unk0x28;
+    int m_unk0x2c;
 
 public:
     virtual ~CRaceMenuState();
 };
-
-// FUNCTION: KNIGHTRIDER 0x0051d0c0
-void CRaceMenuState::Unk0x0051d0c0(RaceMenuStateOut* p_out)
-{
-    p_out->m_unk0x0c = m_unk0x28->m_unk0x08->m_unk0x04;
-    p_out->m_unk0x10 = m_unk0x28->m_unk0x08->m_unk0x08;
-}
 
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
@@ -47,4 +49,40 @@ CRaceMenuState::~CRaceMenuState()
 // SYNTHETIC: KNIGHTRIDER 0x0051c9b0
 // CRaceMenuState::`scalar deleting destructor'
 
+#pragma auto_inline(on)
+
+// name guessed; the game's class, from its vtable 0x6157a4 (data/classes.tsv)
+class CRaceMenuStateWindow {
+public:
+    // name guessed
+    CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk);
+    virtual ~CRaceMenuStateWindow();
+
+private:
+    char m_unk0x04[0x20];
+    int m_unk0x24;
+    CRaceMenuState* m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+};
+
+// name guessed; vtable slot 23 of the game's CRaceMenuState
+// FUNCTION: KNIGHTRIDER 0x0051cd40
+CRaceMenuStateWindow* CRaceMenuState::Unk0x0051cd40()
+{
+    return new CRaceMenuStateWindow(this, m_unk0x2c);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0051d0c0
+void CRaceMenuState::Unk0x0051d0c0(RaceMenuStateOut* p_out)
+{
+    p_out->m_unk0x0c = m_unk0x28->m_unk0x08->m_unk0x04;
+    p_out->m_unk0x10 = m_unk0x28->m_unk0x08->m_unk0x08;
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0051d570
+CRaceMenuStateWindow::CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk)
+{
+}
 #pragma auto_inline(on)
