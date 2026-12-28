@@ -243,6 +243,16 @@ bool CFormDebriefMission::Unk0x00541cf0()
     return shown;
 }
 
+// Sets the form state and closes the form when the sender asks it to. // name guessed
+// FUNCTION: KNIGHTRIDER 0x00541e10
+void CFormDebriefMission::On0x00541e10(void* p_sender)
+{
+    if (p_sender == reinterpret_cast<void*>(1)) {
+        m_unk0x284 = 0x12;
+        reinterpret_cast<CUnkViewAt0xf4*>(this)->Unk0x8c(0);
+    }
+}
+
 // FUNCTION: KNIGHTRIDER 0x00541ab0
 void CFormDebriefMission::Unk0x00541ab0()
 {
