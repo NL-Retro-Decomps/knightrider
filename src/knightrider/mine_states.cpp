@@ -197,7 +197,9 @@ public:
     int m_unk0xf0;   // 0xf0: how far along the road
     float m_unk0xf4; // 0xf4: how long it burns
     float m_unk0xf8; // 0xf8: how long it has burnt
-    char m_unk0xfc[0x11c - 0xfc];
+    char m_unk0xfc[0x100 - 0xfc];
+    bool m_unk0x100; // 0x100
+    char m_unk0x101[0x11c - 0x101];
     CUnkMineVehicle** m_unk0x11c; // 0x11c
     int m_unk0x120;               // 0x120
     char m_unk0x124[0x128 - 0x124];
@@ -329,9 +331,11 @@ void CGOMine::Unk0x00424cc0(CUnkMineEvent* p_event)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00423d30
+// FUNCTION: KNIGHTRIDER 0x00423d30
 void CGOMine::Unk0x00423d30(int p_state)
 {
+    m_unk0xd8 = p_state;
+    m_unk0x100 = p_state && p_state != 4 && p_state != 3;
 }
 
 // STUB: KNIGHTRIDER 0x00424280
