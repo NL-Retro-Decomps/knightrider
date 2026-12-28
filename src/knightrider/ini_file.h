@@ -218,6 +218,8 @@ public:
     }
 
 private:
+    friend class CUnk0x0042a7e0;
+
     void CloseAt(int p_index)
     {
         m_files[p_index]->SetSystem(0);
