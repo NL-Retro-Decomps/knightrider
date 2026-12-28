@@ -15,7 +15,7 @@ DaviString Unk0x0040c1b0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f11b0
-DaviString Unk0x004f11b0()
+DaviString Unk0x004f11b0(int p_shape)
 {
     return "SPHERE";
 }
