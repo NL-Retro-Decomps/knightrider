@@ -99,7 +99,7 @@ public:
     void Unk0x0053b9a0(int p_unk);
 };
 
-class CUnkCallee0x0054f9c0 {
+class CUnkControlsForm {
 public:
     void Unk0x0054f9c0(int p_unk);
 };
@@ -141,11 +141,6 @@ void CUnkCallee0x0050b470::Unk0x0050b470(int p_unk)
 
 // STUB: KNIGHTRIDER 0x0053b9a0
 void CUnkCallee0x0053b9a0::Unk0x0053b9a0(int p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054f9c0
-void CUnkCallee0x0054f9c0::Unk0x0054f9c0(int p_unk)
 {
 }
 
@@ -1330,7 +1325,7 @@ void CUnk0x0053bbd0::Unk0x0053bbd0()
     Unk0x0053b9a0(11);
 }
 
-class CUnk0x0054f8e0 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f8e0 : public CUnkControlsForm {
 public:
     void Unk0x0054f8e0(int p_unused);
 };
@@ -1341,7 +1336,7 @@ void CUnk0x0054f8e0::Unk0x0054f8e0(int p_unused)
     Unk0x0054f9c0(0);
 }
 
-class CUnk0x0054f8f0 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f8f0 : public CUnkControlsForm {
 public:
     void Unk0x0054f8f0(int p_unused);
 };
@@ -1352,7 +1347,7 @@ void CUnk0x0054f8f0::Unk0x0054f8f0(int p_unused)
     Unk0x0054f9c0(1);
 }
 
-class CUnk0x0054f900 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f900 : public CUnkControlsForm {
 public:
     void Unk0x0054f900(int p_unused);
 };
@@ -1363,7 +1358,7 @@ void CUnk0x0054f900::Unk0x0054f900(int p_unused)
     Unk0x0054f9c0(2);
 }
 
-class CUnk0x0054f910 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f910 : public CUnkControlsForm {
 public:
     void Unk0x0054f910(int p_unused);
 };
@@ -1374,7 +1369,7 @@ void CUnk0x0054f910::Unk0x0054f910(int p_unused)
     Unk0x0054f9c0(3);
 }
 
-class CUnk0x0054f920 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f920 : public CUnkControlsForm {
 public:
     void Unk0x0054f920(int p_unused);
 };
@@ -1385,7 +1380,7 @@ void CUnk0x0054f920::Unk0x0054f920(int p_unused)
     Unk0x0054f9c0(4);
 }
 
-class CUnk0x0054f930 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f930 : public CUnkControlsForm {
 public:
     void Unk0x0054f930(int p_unused);
 };
@@ -1396,7 +1391,7 @@ void CUnk0x0054f930::Unk0x0054f930(int p_unused)
     Unk0x0054f9c0(5);
 }
 
-class CUnk0x0054f940 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f940 : public CUnkControlsForm {
 public:
     void Unk0x0054f940(int p_unused);
 };
@@ -1407,7 +1402,7 @@ void CUnk0x0054f940::Unk0x0054f940(int p_unused)
     Unk0x0054f9c0(6);
 }
 
-class CUnk0x0054f950 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f950 : public CUnkControlsForm {
 public:
     void Unk0x0054f950(int p_unused);
 };
@@ -1418,7 +1413,7 @@ void CUnk0x0054f950::Unk0x0054f950(int p_unused)
     Unk0x0054f9c0(7);
 }
 
-class CUnk0x0054f960 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f960 : public CUnkControlsForm {
 public:
     void Unk0x0054f960(int p_unused);
 };
@@ -1429,7 +1424,7 @@ void CUnk0x0054f960::Unk0x0054f960(int p_unused)
     Unk0x0054f9c0(8);
 }
 
-class CUnk0x0054f970 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f970 : public CUnkControlsForm {
 public:
     void Unk0x0054f970(int p_unused);
 };
@@ -1440,7 +1435,7 @@ void CUnk0x0054f970::Unk0x0054f970(int p_unused)
     Unk0x0054f9c0(9);
 }
 
-class CUnk0x0054f980 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f980 : public CUnkControlsForm {
 public:
     void Unk0x0054f980(int p_unused);
 };
@@ -1451,7 +1446,7 @@ void CUnk0x0054f980::Unk0x0054f980(int p_unused)
     Unk0x0054f9c0(10);
 }
 
-class CUnk0x0054f990 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f990 : public CUnkControlsForm {
 public:
     void Unk0x0054f990(int p_unused);
 };
@@ -1462,7 +1457,7 @@ void CUnk0x0054f990::Unk0x0054f990(int p_unused)
     Unk0x0054f9c0(11);
 }
 
-class CUnk0x0054f9a0 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f9a0 : public CUnkControlsForm {
 public:
     void Unk0x0054f9a0(int p_unused);
 };
@@ -1473,7 +1468,7 @@ void CUnk0x0054f9a0::Unk0x0054f9a0(int p_unused)
     Unk0x0054f9c0(12);
 }
 
-class CUnk0x0054f9b0 : public CUnkCallee0x0054f9c0 {
+class CUnk0x0054f9b0 : public CUnkControlsForm {
 public:
     void Unk0x0054f9b0(int p_unused);
 };
