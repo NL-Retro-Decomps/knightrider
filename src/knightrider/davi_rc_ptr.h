@@ -25,6 +25,17 @@ public:
         }
     }
 
+    void operator=(T* p_object)
+    {
+        if (p_object) {
+            p_object->AddRef();
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_object;
+    }
+
     void operator=(const CDaviRCPtr<T>& p_other)
     {
         if (p_other.m_object) {
