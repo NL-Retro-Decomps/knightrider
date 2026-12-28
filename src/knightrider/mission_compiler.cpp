@@ -21,6 +21,43 @@ class CUnkScriptValue {
 public:
     float Unk0x00556b80();
     const DaviString& Unk0x00556bf0();
+    bool Unk0x00556ab0();
+    int Unk0x00556b20();
+};
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+};
+
+class CGOTogglePresence : public CDaviGameObject {
+public:
+    void Unk0x004363e0();
+    void Unk0x00436400();
+};
+
+class CGOController : public CDaviGameObject {
+public:
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c(bool p_unk);
+
+    void Unk0x0052df60(float p_time);
+
+    char m_unk0x04[0xcc - 0x04];
+    bool m_unk0xcc; // 0xcc
 };
 
 class CUnkScriptObjective {
@@ -57,6 +94,8 @@ public:
 
 class CUnkScriptPlayer {
 public:
+    CDaviGameObject* Unk0x004b56b0(const DaviString& p_name);
+
     char m_unk0x00[0xcc];
     CVehicle* m_unk0xcc; // 0xcc
 };
@@ -92,6 +131,39 @@ const DaviString& CUnkScriptValue::Unk0x00556bf0()
     return *reinterpret_cast<const DaviString*>(this);
 }
 
+// STUB: KNIGHTRIDER 0x00556ab0
+bool CUnkScriptValue::Unk0x00556ab0()
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x00556b20
+int CUnkScriptValue::Unk0x00556b20()
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x004b56b0
+CDaviGameObject* CUnkScriptPlayer::Unk0x004b56b0(const DaviString& p_name)
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x004363e0
+void CGOTogglePresence::Unk0x004363e0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00436400
+void CGOTogglePresence::Unk0x00436400()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0052df60
+void CGOController::Unk0x0052df60(float p_time)
+{
+}
+
 // STUB: KNIGHTRIDER 0x00437ac0
 int MissionCommand0x00437ac0()
 {
@@ -104,10 +176,22 @@ int MissionCommand0x00437ae0()
     return 0x437ae0;
 }
 
-// STUB: KNIGHTRIDER 0x00437b60
-int MissionCommand0x00437b60()
+// GLOBAL: KNIGHTRIDER 0x00635fa0
+// ??_R0?AVCGOController@@@8
+
+// FUNCTION: KNIGHTRIDER 0x00437b60
+int MissionCommand0x00437b60(int p_first, int p_second, CUnkScriptValue*** p_arguments)
 {
-    return 0x437b60;
+    CUnkScriptPlayer* player = reinterpret_cast<CUnkScriptWorld*>(g_unk0x00659464)->m_unk0x78;
+    DaviString name = (*p_arguments)[0]->Unk0x00556bf0();
+    int time = (*p_arguments)[1]->Unk0x00556b20();
+    CGOController* controller = dynamic_cast<CGOController*>(player->Unk0x004b56b0(name));
+    if (controller) {
+        controller->Unk0x0052df60(time * 0.01f);
+        controller->m_unk0xcc = true;
+        controller->Unk0x3c(true);
+    }
+    return 0;
 }
 
 // STUB: KNIGHTRIDER 0x00437bf0
@@ -116,10 +200,25 @@ int MissionCommand0x00437bf0()
     return 0x437bf0;
 }
 
-// STUB: KNIGHTRIDER 0x00437c90
-int MissionCommand0x00437c90()
+// GLOBAL: KNIGHTRIDER 0x00636030
+// ??_R0?AVCGOTogglePresence@@@8
+
+// FUNCTION: KNIGHTRIDER 0x00437c90
+int MissionCommand0x00437c90(int p_first, int p_second, CUnkScriptValue*** p_arguments)
 {
-    return 0x437c90;
+    CUnkScriptPlayer* player = reinterpret_cast<CUnkScriptWorld*>(g_unk0x00659464)->m_unk0x78;
+    DaviString name = (*p_arguments)[0]->Unk0x00556bf0();
+    bool on = (*p_arguments)[1]->Unk0x00556ab0();
+    CGOTogglePresence* toggle = dynamic_cast<CGOTogglePresence*>(player->Unk0x004b56b0(name));
+    if (toggle) {
+        if (on) {
+            toggle->Unk0x004363e0();
+        }
+        else {
+            toggle->Unk0x00436400();
+        }
+    }
+    return 0;
 }
 
 // STUB: KNIGHTRIDER 0x00437d20
@@ -367,9 +466,9 @@ CAppMissionCompiler::CAppMissionCompiler()
     g_unk0x00659464 = this;
     Unk0x005563b0("submission_success", MissionCommand0x00437ac0);
     Unk0x005563b0("submission_fail", MissionCommand0x00437ae0);
-    Unk0x005563b0("start_go_controller", MissionCommand0x00437b60);
+    Unk0x005563b0("start_go_controller", reinterpret_cast<int (*)()>(MissionCommand0x00437b60));
     Unk0x005563b0("disable_kitt", MissionCommand0x00437bf0);
-    Unk0x005563b0("toggle_presence", MissionCommand0x00437c90);
+    Unk0x005563b0("toggle_presence", reinterpret_cast<int (*)()>(MissionCommand0x00437c90));
     Unk0x005563b0("set_timer", MissionCommand0x00437d20);
     Unk0x005563b0("start_physics_sim", MissionCommand0x00437d40);
     Unk0x005563b0("enable_spm", MissionCommand0x00437de0);
