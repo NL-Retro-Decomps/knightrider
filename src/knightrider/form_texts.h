@@ -218,6 +218,7 @@ public:
 class CFormHighScore : public CUnkButtonForm {
 public:
     void Unk0x00544010();
+    void Unk0x00543ca0();
 };
 
 class CFormSplash : public CUnkButtonForm {
@@ -335,6 +336,8 @@ public:
     CUnk0x00439c70 m_unk0x198; // 0x198
     char m_unk0x199[0x1b0 - 0x199];
     CUnk0x00530ce0 m_slots; // 0x1b0
+    char m_unk0x1b1[0x1c8 - 0x1b1];
+    CUnk0x00439c70 m_unk0x1c8; // 0x1c8
     CUnkPlayerSlot* Current() { return m_slots.Unk0x00530ce0(); }
     int Score() { return m_unk0x9c + Current()->m_unk0x14; }
     CUnkMissionData* Mission(int p_id)
@@ -366,6 +369,7 @@ class CFormDebriefMission : public CUnkPlayerForm {
 public:
     bool Unk0x00541cf0();
     void Unk0x00541ab0();
+    void Unk0x00541790();
 };
 
 class CUnk0x0051e0a0;
@@ -384,15 +388,6 @@ public:
 class CUnk0x00549430 {
 public:
     CUnkControl* Unk0x00549430() const;
-};
-
-// The control that shows one of the missions.
-class CDaviGameObject {
-public:
-    bool IsKindOf(const CUnk0x0051e0a0* p_type) const;
-
-    char m_unk0x00[0x43c];
-    int m_index; // 0x43c
 };
 
 class CUnk0x00548060 {
@@ -414,5 +409,42 @@ class CUnk0x005480a0 {
 public:
     CUnkControl* Unk0x005480a0() const;
 };
+
+// The control that shows one of the missions.
+class CUnk0x0051e0a0 {
+public:
+    const char* m_unk0x00;
+    const CUnk0x0051e0a0* m_parent; // 0x04
+};
+
+class CDaviGameObject {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual const CUnk0x0051e0a0* GetType() const; // vtable+0x3c
+
+    bool IsKindOf(const CUnk0x0051e0a0* p_type) const;
+
+    char m_unk0x04[0x43c - 4];
+    int m_index; // 0x43c
+};
+
+static inline CDaviGameObject* CastMissionControl(CDaviGameObject* p_object)
+{
+    return p_object ? (p_object->IsKindOf(&g_unk0x0065aa20) ? p_object : 0) : 0;
+}
 
 #endif
