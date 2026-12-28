@@ -118,12 +118,36 @@ public:
 
 class CGOSpecialZoneTrigger {
 public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual bool Unk0x4c(CUnkVehicleContact* p_contact);
+
     void Unk0x00426cf0(CUnkVehicleContact* p_contact, int p_unk);
     void Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk);
 
-    char m_unk0x00[0x11c];
-    bool m_unk0x11c; // 0x11c
-    bool m_unk0x11d; // 0x11d
+    char m_unk0x04[0x110 - 0x04];
+    bool m_unk0x110; // 0x110
+    char m_unk0x111[0x118 - 0x111];
+    CUnkVehicleContact* m_unk0x118; // 0x118
+    bool m_unk0x11c;                 // 0x11c
+    bool m_unk0x11d;                 // 0x11d
     char m_unk0x11e[0x120 - 0x11e];
     int m_unk0x120;             // 0x120
     int m_unk0x124;             // 0x124
@@ -131,9 +155,14 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052eaf0
+// keeps Unk0x0052eaf0 out of line for Unk0x00426cf0
+// FUNCTION: KNIGHTRIDER 0x0052eaf0
 void CGOSpecialZoneTrigger::Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk)
 {
+    if (Unk0x4c(p_contact)) {
+        m_unk0x110 = true;
+        m_unk0x118 = p_contact;
+    }
 }
 #pragma auto_inline(on)
 
