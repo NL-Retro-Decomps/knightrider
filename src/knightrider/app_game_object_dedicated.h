@@ -25,12 +25,13 @@ public:
     virtual void V30();
     virtual void V34();
     virtual void V38();
-    virtual int V3c();
+    virtual bool V3c();
 
     void Unk0x00529e60();
 
+    void Unk0x004b7b40(bool p_value);
+
 private:
-    void Unk0x004b7b40(int p_value);
 
     char m_unk0x04[0x134];
 

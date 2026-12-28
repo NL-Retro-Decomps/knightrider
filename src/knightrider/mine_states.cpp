@@ -1,0 +1,345 @@
+// CGOMine: what a mine does in each of its states. CGOMine and the CDavi... classes are named by the game's
+// RTTI; names with Unk in them, the members and the functions are ours.
+
+#include "app_game_object_dedicated.h"
+
+struct CUnkMineEvent {
+    float m_unk0x00; // 0x00: the time
+    float m_unk0x04; // 0x04: the time since the last one
+    char m_unk0x08[0x0c - 0x08];
+    struct CUnkMineContact* m_unk0x0c; // 0x0c
+
+    float Time() const { return m_unk0x00; }
+    float Delta() const { return m_unk0x04; }
+};
+
+struct CUnkMineVector {
+    float x;
+    float y;
+    float z;
+
+    CUnkMineVector() {}
+    CUnkMineVector(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+    CUnkMineVector operator-(const CUnkMineVector& p_other) const
+    {
+        return CUnkMineVector(x - p_other.x, y - p_other.y, z - p_other.z);
+    }
+    float LengthSq() const { return x * x + y * y + z * z; }
+};
+
+// The node of the engine that an object is drawn with.
+class CUnkMineNode {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60(float p_time, int p_unk);
+
+    char m_unk0x04[0x84 - 0x04];
+    CUnkMineVector m_unk0x84; // 0x84: where it is
+};
+
+struct CUnkMineNodeRef {
+    CUnkMineNode* Get() const { return m_unk0x00 ? m_unk0x04 : 0; }
+
+    bool m_unk0x00;
+    CUnkMineNode* m_unk0x04; // 0x04
+};
+
+struct CUnkMineProxy {
+    char m_unk0x00[0x8];
+    void* m_object; // 0x08
+};
+
+template <class T>
+class CUnkMinePtr {
+public:
+    T* Object() const { return static_cast<T*>(m_proxy->m_object); }
+    T* Get() const { return !m_proxy ? 0 : Object(); }
+
+    CUnkMineProxy* m_proxy;
+};
+
+class CUnkMinePart {
+public:
+    void Unk0x004b7510(CUnkMineEvent* p_event);
+    void Unk0x004e7340(int p_unk);
+};
+
+class CDaviGameObjectVizInfo {
+public:
+    virtual ~CDaviGameObjectVizInfo();
+};
+
+class CDaviRaceGameObjectVizInfo : public CDaviGameObjectVizInfo {
+public:
+    char m_unk0x04[0x8 - 0x4];
+    int m_unk0x08; // 0x08: how far along the road
+};
+
+struct CUnkMineVehicle {
+    char m_unk0x00[0x40];
+    CDaviGameObjectVizInfo* m_unk0x40; // 0x40
+};
+
+struct CUnkMineRoadPart {
+    char m_unk0x00[0x34];
+    CUnkMinePtr<void>* m_unk0x34; // 0x34
+    int m_unk0x38;                // 0x38
+};
+
+struct CUnkMineRoad {
+    char m_unk0x00[0x8];
+    CUnkMineRoadPart** m_unk0x08; // 0x08
+    int m_unk0x0c;                // 0x0c
+};
+
+struct CUnkMineLevel {
+    char m_unk0x00[0x14];
+    CUnkMineRoad* m_unk0x14; // 0x14
+};
+
+struct CUnkMineContact {
+    char m_unk0x00[0x64];
+    CUnkMineLevel* m_unk0x64; // 0x64
+};
+
+struct CUnkMineTarget {
+    char m_unk0x00[0x94];
+    CUnkMineNode* Node() const { return m_unk0x94.m_unk0x00 ? m_unk0x94.m_unk0x04 : 0; }
+
+    CUnkMineNodeRef m_unk0x94; // 0x94
+};
+
+struct CUnkMineSoundType {
+    char m_unk0x00[0x10];
+    int m_unk0x10; // 0x10
+};
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3680(int p_unk);
+};
+
+struct CUnkMineSounds {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_sounds; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CGOMine {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c(CUnkMineEvent* p_event);
+    virtual bool Unk0x40();
+
+    void Unk0x00423d30(int p_state);
+    void Unk0x00424720(CUnkMineEvent* p_event);
+    void Unk0x004247c0(CUnkMineEvent* p_event);
+    void Unk0x004248b0(void* p_object, float p_time);
+    void Unk0x00424b30(CUnkMineEvent* p_event);
+    void Unk0x00424c00(CUnkMineEvent* p_event);
+    void Unk0x00424cc0(CUnkMineEvent* p_event);
+
+    char m_unk0x04[0x94 - 0x04];
+    CUnkMineNodeRef m_unk0x94; // 0x94
+    char m_unk0x9c[0xc4 - 0x9c];
+    char m_unk0xc4;                       // 0xc4
+    CUnkMinePtr<CUnkMinePart>* m_unk0xc8; // 0xc8
+    int m_unk0xcc;                        // 0xcc
+    char m_unk0xd0[0xd4 - 0xd0];
+    CUnkMineSoundType* m_unk0xd4; // 0xd4
+    int m_unk0xd8;                // 0xd8: the state
+    char m_unk0xdc[0xe4 - 0xdc];
+    int m_unk0xe4; // 0xe4
+    int m_unk0xe8; // 0xe8: how far the blast reaches
+    float m_unk0xec; // 0xec
+    int m_unk0xf0;   // 0xf0: how far along the road
+    float m_unk0xf4; // 0xf4: how long it burns
+    float m_unk0xf8; // 0xf8: how long it has burnt
+    char m_unk0xfc[0x11c - 0xfc];
+    CUnkMineVehicle** m_unk0x11c; // 0x11c
+    int m_unk0x120;               // 0x120
+    char m_unk0x124[0x128 - 0x124];
+    CUnkMineTarget** m_unk0x128; // 0x128
+    int m_unk0x12c;              // 0x12c
+};
+
+#pragma auto_inline(off)
+// GLOBAL: KNIGHTRIDER 0x00633540
+// ??_R0?AVCDaviRaceGameObjectVizInfo@@@8
+
+// GLOBAL: KNIGHTRIDER 0x00633518
+// ??_R0?AVCDaviGameObjectVizInfo@@@8
+
+// Does not match yet: the compiler picks other registers (an effective match).
+// FUNCTION: KNIGHTRIDER 0x00424720
+void CGOMine::Unk0x00424720(CUnkMineEvent* p_event)
+{
+    CUnkMineRoad* road = p_event->m_unk0x0c->m_unk0x64->m_unk0x14;
+    int count = m_unk0x120;
+    if (count) {
+        int low = m_unk0xf0 - m_unk0xe4;
+        if (low < 0) {
+            low = 0;
+        }
+        int high = m_unk0xe4 + m_unk0xf0;
+        if (high > road->m_unk0x0c) {
+            high = road->m_unk0x0c - 1;
+        }
+        for (int i = 0; i < count; i++) {
+            CDaviRaceGameObjectVizInfo* info = dynamic_cast<CDaviRaceGameObjectVizInfo*>(m_unk0x11c[i]->m_unk0x40);
+            if (info && info->m_unk0x08 >= low && info->m_unk0x08 <= high) {
+                Unk0x00423d30(1);
+                return;
+            }
+        }
+    }
+}
+
+// Does not match yet: the FPU loads of the distance test come in another order.
+// FUNCTION: KNIGHTRIDER 0x004247c0
+void CGOMine::Unk0x004247c0(CUnkMineEvent* p_event)
+{
+    int count = m_unk0x12c;
+    if (count) {
+        for (int i = 0; i < count; i++) {
+            CUnkMineVector target = m_unk0x128[i]->Node()->m_unk0x84;
+            CUnkMineVector here = m_unk0x94.Get()->m_unk0x84;
+            if ((target - here).LengthSq() < m_unk0xec) {
+                Unk0x00423d30(2);
+                return;
+            }
+        }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00424b30
+void CGOMine::Unk0x00424b30(CUnkMineEvent* p_event)
+{
+    CUnkMineRoad* road = p_event->m_unk0x0c->m_unk0x64->m_unk0x14;
+    for (int i = -m_unk0xe8; i <= m_unk0xe8; i++) {
+        int index = m_unk0xf0 + i;
+        if (index >= 0 && index < road->m_unk0x0c) {
+            CUnkMineRoadPart* part = road->m_unk0x08[index];
+            int count = part->m_unk0x38;
+            for (int j = 0; j < count; j++) {
+                Unk0x004248b0(part->m_unk0x34[j].Get(), p_event->Delta());
+            }
+        }
+    }
+    if (m_unk0xd4 && m_unk0xd4->m_unk0x10 != -1) {
+        reinterpret_cast<CUnkMineSounds*>(g_unk0x0065b5f4)->m_sounds[m_unk0xd4->m_unk0x10]->Unk0x004d3680(0);
+    }
+    Unk0x00423d30(3);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00424c00
+void CGOMine::Unk0x00424c00(CUnkMineEvent* p_event)
+{
+    int i;
+    for (i = 0; i < m_unk0xcc; i++) {
+        m_unk0xc8[i].Object()->Unk0x004b7510(p_event);
+    }
+    m_unk0xf8 += p_event->m_unk0x04;
+    if (m_unk0xf8 > m_unk0xf4) {
+        Unk0x00423d30(4);
+        for (i = 0; i < m_unk0xcc; i++) {
+            m_unk0xc8[i].Object()->Unk0x004e7340(0);
+        }
+    }
+}
+
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00424cc0
+void CGOMine::Unk0x00424cc0(CUnkMineEvent* p_event)
+{
+    if (m_unk0xc4 == 1) {
+        Unk0x3c(p_event);
+    }
+    switch (m_unk0xd8) {
+    case 0:
+        Unk0x00424720(p_event);
+        break;
+    case 1:
+        Unk0x004247c0(p_event);
+        break;
+    case 2:
+        Unk0x00424b30(p_event);
+        break;
+    case 3:
+        Unk0x00424c00(p_event);
+        break;
+    }
+    // declared for another class so far; both inherit it
+    reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(Unk0x40());
+    if (Unk0x40()) {
+        CUnkMineNode* node = m_unk0x94.Get();
+        node->Unk0x60(p_event->Time() - static_cast<int>(p_event->Time()), 1);
+    }
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00423d30
+void CGOMine::Unk0x00423d30(int p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004248b0
+void CGOMine::Unk0x004248b0(void* p_object, float p_time)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004b7510
+void CUnkMinePart::Unk0x004b7510(CUnkMineEvent* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004e7340
+void CUnkMinePart::Unk0x004e7340(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004b7b40
+void CAppGameObjectDedicated::Unk0x004b7b40(bool p_value)
+{
+}
+#pragma auto_inline(on)
