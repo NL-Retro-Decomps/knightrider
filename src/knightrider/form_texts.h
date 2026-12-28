@@ -23,6 +23,7 @@ static inline CUnk0x004ddfc0* TextTable()
 }
 
 class CUnkControl;
+CUnk0x004ddfc0* Unk0x0053e620();
 
 // As in control_casts.cpp: the three readers of a control of the object the form points to.
 class CUnk0x0053e9a0 {
@@ -57,6 +58,13 @@ public:
     void Unk0x0053e920(int p_button, const DaviString& p_text);
     void Unk0x0053ebe0(CUnkControl* p_control, DaviString p_text);
     void Unk0x0053e5f0(CUnkControl* p_control, int p_id);
+    void On0x0054af80(void* p_sender);
+    void On0x0054b0b0(void* p_sender);
+    void On0x0054c930(void* p_sender);
+    void On0x0054ca70(void* p_sender);
+    void On0x0054cbc0(void* p_sender);
+    void On0x0054ccf0(void* p_sender);
+    void On0x00548e90(void* p_sender);
     CUnkButtonForm* Unk0x0053e660();
     void Unk0x00540820(int p_unk);
     CUnkMessage Unk0x0053e390();
