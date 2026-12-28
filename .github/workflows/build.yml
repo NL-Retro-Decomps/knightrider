@@ -98,6 +98,19 @@ jobs:
           path: .pr
           persist-credentials: false
 
+      # The commit of main that this was built on, for the regression check. The test
+      # merge of a pull request has it as its first parent. The checkout is shallow, so
+      # HEAD^1 does not exist here; the commit itself still names its parents.
+      - name: Which main this is built on
+        id: base
+        if: github.event_name == 'pull_request_target' || github.event_name == 'merge_group'
+        env:
+          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
+        run: |
+          sha=${QUEUE_BASE:-$(git -C .pr cat-file commit HEAD | sed -n '/^$/q; s/^parent //p' | head -n 1)}
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Built on ${sha:-an unknown commit}"
+
       - name: Take the pull request's changes
         if: github.event_name == 'pull_request_target' || github.event_name == 'merge_group'
         env:
@@ -185,13 +198,33 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        # Only builds of pushes to main count as the baseline. A pull_request_target
-        # run can also be listed under main, and its report comes from the pull request.
+          BASE: ${{ steps.base.outputs.sha }}
+        # The baseline is the report of the main this was built on, not of the newest
+        # main: what another pull request matched in the meantime would look removed
+        # here. The merge queue checks again on the main that it merges into.
+        # That report comes from the push to main or, when that build is not ready or
+        # the queue stacked pull requests, from the merge queue's build of the same commit.
+        # Without either, the newest build of main counts.
+        # Never a pull_request_target run: it can also be listed under main, and its
+        # report comes from the pull request.
         run: |
-          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch main \
-                   --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          if [ -z "$run_id" ]; then echo "No baseline on main yet"; exit 0; fi
-          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name reccmp-report --dir baseline
+          # Download the report of the newest successful run that fits. Fails when there is
+          # none: a merge queue run of only documentation succeeds without a report.
+          baseline() {
+            local run_id
+            run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --status success --limit 1 \
+                     --json databaseId --jq '.[0].databaseId // empty' "$@")
+            [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name reccmp-report --dir baseline
+          }
+          if [ -n "$BASE" ] && { baseline --event push --branch main --commit "$BASE" ||
+                                 baseline --event merge_group --commit "$BASE"; }; then
+            echo "Compared with main at $BASE, which this was built on." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif baseline --event push --branch main; then
+            echo "Compared with the newest build of main: no report of ${BASE:-the commit this was built on}." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::No report of main could be downloaded, so nothing was compared. Run this job again."
+            exit 1
+          fi
           python3 -I tools/regressions.py baseline/progress.json build/progress.json | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Summary
