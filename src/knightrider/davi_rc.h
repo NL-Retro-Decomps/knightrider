@@ -38,11 +38,15 @@ public:
             DeleteThis();
         }
     }
+#ifdef DAVI_RC_CALLS_DELETE_THIS
+    void DeleteThis(); // some files of the original call it, not put it in place
+#else
     void DeleteThis()
     {
         m_refs = -1;
         delete this;
     }
+#endif
     int Refs() const { return m_refs; }
 
 protected:
