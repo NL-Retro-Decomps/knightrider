@@ -1,8 +1,9 @@
 // Global pairs and fours of floats that the program builds before main: LIKELY points and colours. The names
 // are ours.
 
-// The original reaches these initializers through a jump of their own, as with this pragma.
-#pragma inline_depth(0)
+// The original reaches these initializers through a jump of their own, with the constructor put into them.
+// Keeping the initializer out of the jump does both.
+#pragma auto_inline(off)
 
 struct CUnkFloatPair {
     __forceinline CUnkFloatPair(float p_a, float p_b) : m_a(p_a), m_b(p_b) {}
@@ -59,3 +60,6 @@ CUnkFloatFour g_unk0x0065bcb8 = CUnkFloatFour(0.0f, 0.0f, 1.0f, 1.0f);
 // GLOBAL: KNIGHTRIDER 0x0065bcd0
 // g_unk0x0065bcd0
 CUnkFloatFour g_unk0x0065bcd0 = CUnkFloatFour(1.0f, 1.0f, 1.0f, 1.0f);
+
+
+#pragma auto_inline(on)
