@@ -262,3 +262,67 @@ void __fastcall Unk0x00415af0(void* p_this)
     *(char*)(*(int*)((char*)p_this + 0x2c) + 0x48) = *(char*)((char*)p_this + 0x7c);
 }
 
+// FUNCTION: KNIGHTRIDER 0x004bfba0
+bool __fastcall Unk0x004bfba0(void* p_this)
+{
+    *(int*)((char*)p_this + 8) = 0;
+    return true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004bfbc0
+bool __fastcall Unk0x004bfbc0(void* p_this)
+{
+    *(int*)((char*)p_this + 8) = 0;
+    return false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004cc740
+__declspec(dllexport) void __fastcall Unk0x004cc740(void* p_this, int unused_edx, int p_arg)
+{
+    (void)unused_edx;
+    (void)p_arg;
+    *(int*)((char*)p_this + 4) = 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f1840
+void* __fastcall Unk0x004f1840(void* p_this)
+{
+    return (void*)((char*)*(void**)((char*)p_this + 0x88) + 0x60);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00419ea0
+void __stdcall Unk0x00419ea0(void* p_arg)
+{
+    *(char*)((char*)p_arg + 0xd) = 1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0040ada0
+void __fastcall Unk0x0040ada0(void* p_this)
+{
+    if (*(int*)((char*)p_this + 0x24))
+        *(bool*)((char*)p_this + 0x51) = true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0040adb0
+void __fastcall Unk0x0040adb0(void* p_this)
+{
+    if (*(int*)((char*)p_this + 0x24))
+        *(bool*)((char*)p_this + 0x51) = false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004a6a80
+__declspec(dllexport) void* __fastcall Unk0x004a6a80(void* p_this, int unused_edx, int p_index)
+{
+    (void)unused_edx;
+    return (void*)((char*)*(void**)p_this + p_index * 4);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004a8580
+void* __fastcall Unk0x004a8580(void* p_this)
+{
+    void* p = *(void**)p_this;
+    if (!p)
+        return 0;
+    return *(void**)((char*)p + 8);
+}
+

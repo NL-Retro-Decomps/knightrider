@@ -144,6 +144,8 @@ knightrider 0x00408b90 CAppCameraPropertyStaticTargetView::CLocator::`scalar del
 knightrider 0x004097d0 CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
 knightrider 0x0040ad80 CUnk0x0040ad80::Unk0x0040ad80
 knightrider 0x0040ad90 CUnk0x0040ad90::Unk0x0040ad90
+knightrider 0x0040ada0 Unk0x0040ada0
+knightrider 0x0040adb0 Unk0x0040adb0
 knightrider 0x0040af30 CAppCameraPropertyStaticMissionResultView::`scalar deleting destructor'
 knightrider 0x0040af50 CAppCameraPropertyStaticMissionResultView::~CAppCameraPropertyStaticMissionResultView
 knightrider 0x0040b460 CAppCameraPropertyStaticMissionResultView::Unk0x0040b460
@@ -196,6 +198,7 @@ knightrider 0x004194a0 CAppLegalTextWindow::CAppLegalTextWindow
 knightrider 0x00419550 CDaviMenuWindow::Unk0x00419550
 knightrider 0x00419c20 CApplication::`scalar deleting destructor'
 knightrider 0x00419d50 CDaviObjectVirtual::~CDaviObjectVirtual
+knightrider 0x00419ea0 Unk0x00419ea0
 knightrider 0x00419ff0 NiAlphaAccumulator::Unk0x00419ff0
 knightrider 0x0041a460 CApplication::Unk0x0041a460
 knightrider 0x0041afa0 CAppMenuWindowInGameType::CAppMenuWindowInGameType
@@ -1338,6 +1341,7 @@ knightrider 0x004a5320 CDaviMenuWindowType::CDaviMenuWindowType
 knightrider 0x004a5460 $CRT_CPP_Initializer(1056)
 knightrider 0x004a5cb0 Unk0x004a5cb0
 knightrider 0x004a5db0 CUnk0x004a5db0::Unk0x004a5db0
+knightrider 0x004a6a80 Unk0x004a6a80
 knightrider 0x004a6b10 CUnk0x004a6b10::Unk0x004a6b10
 knightrider 0x004a6bf0 CDaviMenuProperty<bool>::Animate
 knightrider 0x004a6db0 CDaviMenuProperty<int>::AnimateOwner
@@ -1357,6 +1361,7 @@ knightrider 0x004a80b0 CUnk0x004a80b0::Unk0x004a80b0
 knightrider 0x004a80c0 CDaviMenuProperty<CDaviMenuControlField *>::Animate
 knightrider 0x004a82b0 Unk0x004a82b0Property::Unk0x004a82b0
 knightrider 0x004a8570 DaviArray<IniUse *>::DaviArray<IniUse *>
+knightrider 0x004a8580 Unk0x004a8580
 knightrider 0x004a88d0 DaviArray<CDaviIniFile *>::Remove
 knightrider 0x004a8b30 CDaviMenuAnimationPropertyRef<DaviString>::CDaviMenuAnimationPropertyRef<DaviString>
 knightrider 0x004a8f00 CUnkStringRef0x004a8f00::`scalar deleting destructor'
@@ -1451,6 +1456,8 @@ knightrider 0x004bfa00 CUnk0x004bf9f0::Unk0x004bfa00
 knightrider 0x004bfa10 CUnk0x004bf9f0::Unk0x004bfa10
 knightrider 0x004bfa30 CDaviMemoryCard::CDaviMemoryCard
 knightrider 0x004bfa90 CUnk0x004bfa90::Unk0x004bfa90
+knightrider 0x004bfba0 Unk0x004bfba0
+knightrider 0x004bfbc0 Unk0x004bfbc0
 knightrider 0x004bfc00 CDaviMemoryCardPC::Unk0x004bfc00
 knightrider 0x004c0f40 CGOPhysicalVehicle::VUnk0x18
 knightrider 0x004c1310 $CRT_CPP_Initializer(1077)
@@ -1720,6 +1727,7 @@ knightrider 0x004cc140 CUnk0x004cc140::CUnk0x004cc140
 knightrider 0x004cc1a0 CPhysicalControllerMotion::`scalar deleting destructor'
 knightrider 0x004cc1c0 CPhysicalControllerMotion::~CPhysicalControllerMotion
 knightrider 0x004cc630 CPhysicalObject::`scalar deleting destructor'
+knightrider 0x004cc740 Unk0x004cc740
 knightrider 0x004cd380 RealWheel::Unk0x004cd380
 knightrider 0x004cd390 CUnk0x004cd390::Unk0x004cd390
 knightrider 0x004cd3f0 IVP_Listener_Collision::`scalar deleting destructor'
@@ -1985,6 +1993,7 @@ knightrider 0x004f08d0 CEffectGlowableTextureType::Unk0x004f08d0
 knightrider 0x004f0950 CEffectGlowableTextureType::Unk0x004f0950
 knightrider 0x004f11b0 Unk0x004f11b0
 knightrider 0x004f1370 CEffectParticleLaunchPad::`scalar deleting destructor'
+knightrider 0x004f1840 Unk0x004f1840
 knightrider 0x004f1d10 CUnk0x004f1d10::Unk0x004f1d10
 knightrider 0x004f1d20 CUnk0x004f1d20::Unk0x004f1d20
 knightrider 0x004f1d30 CEffectParticleLaunchPadPoint::`scalar deleting destructor'
