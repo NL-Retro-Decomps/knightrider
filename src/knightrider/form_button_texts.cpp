@@ -226,11 +226,11 @@ int CUnk0x00532070::Unk0x00532070()
 }
 #pragma auto_inline(on)
 
-// STUB: KNIGHTRIDER 0x00439c70
+// FUNCTION: KNIGHTRIDER 0x00439c70
 #pragma auto_inline(off)
 void* CUnk0x00439c70::Unk0x00439c70(int p_index)
 {
-    return 0;
+    return (*(void***)((char*)this + 8))[p_index];
 }
 #pragma auto_inline(on)
 
