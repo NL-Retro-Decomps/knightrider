@@ -104,9 +104,11 @@ public:
     void Unk0x0054f9c0(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x004397e0
+// FUNCTION: KNIGHTRIDER 0x004397e0
 void CUnkCallee0x004397e0::Unk0x004397e0()
 {
+    *(unsigned char*)((char*)this + 4) = 1;
+    *(unsigned char*)((char*)this + 0x34) = 1;
 }
 
 // STUB: KNIGHTRIDER 0x004583d0

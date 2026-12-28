@@ -93,6 +93,7 @@ knightrider 0x00401b40 CDaviCameraPropertyDynamicFollow::Unk0x00401b40
 knightrider 0x00401b60 CAppCameraPropertyFollowVehicle::`scalar deleting destructor'
 knightrider 0x00401c20 CDaviRC::DeleteThis
 knightrider 0x00401c40 CDaviRC::Release
+knightrider 0x00401c60 Unk0x00401c60
 knightrider 0x00402970 IVP_Ray_Hit_Listener::~IVP_Ray_Hit_Listener
 knightrider 0x00403590 CAppCameraPropertyStaticEventView::`scalar deleting destructor'
 knightrider 0x00403e00 Unk0x00403e00
@@ -739,6 +740,7 @@ knightrider 0x00438e70 CAppCameraPropertyStaticDisableKitt::Unk0x00438e70
 knightrider 0x00438ed0 CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
 knightrider 0x00439400 CVehicleMotionRecorder::`scalar deleting destructor'
 knightrider 0x004397d0 Unk0x004397d0
+knightrider 0x004397e0 CUnkCallee0x004397e0::Unk0x004397e0
 knightrider 0x004397f0 CUnk0x004397f0::Unk0x004397f0
 knightrider 0x00439800 CUnk0x00439800::Unk0x00439800
 knightrider 0x00439b10 CVehicleMotionBuffer::`scalar deleting destructor'
@@ -781,6 +783,7 @@ knightrider 0x0043af30 CUnk0x0043af30::Unk0x0043af30
 knightrider 0x0043af40 CUnk0x0043af40::Unk0x0043af40
 knightrider 0x0043af50 CUnk0x0043af50::Unk0x0043af50
 knightrider 0x0043af80 CAppCameraPropertyAnimation::`scalar deleting destructor'
+knightrider 0x0043b0f0 Unk0x0043b0f0
 knightrider 0x0043b220 DaviArray<DaviString>::Clear
 knightrider 0x0043b5a0 CDaviRCPtr<CFixedProperty>::operator=
 knightrider 0x0043b940 CDaviRCPtr<CFixedProperty>::~CDaviRCPtr<CFixedProperty>
@@ -796,6 +799,7 @@ knightrider 0x0043c1f0 Unk0x0043c1f0
 knightrider 0x0043c2d0 DaviString::`scalar deleting destructor'
 knightrider 0x0043c360 CDaviRCPtr<CUnkAddItemC>::`scalar deleting destructor'
 knightrider 0x0043c3d0 CDaviRCPtr<CFixedProperty>::`scalar deleting destructor'
+knightrider 0x0043c410 Unk0x0043c410
 knightrider 0x0043d2a0 $CRT_CPP_Initializer(539)
 knightrider 0x0043d2b0 $CRT_CPP_Initializer(540)
 knightrider 0x0043d2d0 $CRT_CPP_Initializer(541)
@@ -1144,6 +1148,7 @@ knightrider 0x004820c0 CUnk0x004820c0::Unk0x004820c0
 knightrider 0x004821e0 IntList::Get
 knightrider 0x004838a0 CDaviNiApplication::`scalar deleting destructor'
 knightrider 0x00484500 Unk0x00484500
+knightrider 0x00484da0 Unk0x00484da0
 knightrider 0x00485c40 Unk0x00485c40
 knightrider 0x00485c50 CUnk0x00485c50::Unk0x00485c50
 knightrider 0x004862f0 Unk0x004862f0
@@ -1787,6 +1792,7 @@ knightrider 0x004d5b90 $CRT_CPP_Initializer(1296)
 knightrider 0x004d5ba0 $CRT_CPP_Initializer(1297)
 knightrider 0x004d5bb0 $CRT_CPP_Initializer(1298)
 knightrider 0x004d6df0 Unk0x004d6df0
+knightrider 0x004d7090 Unk0x004d7090
 knightrider 0x004d7400 CUnk0x004d7400::Unk0x004d7400
 knightrider 0x004d7450 CVoiceManager::`scalar deleting destructor'
 knightrider 0x004d7df0 CVoice::`scalar deleting destructor'
@@ -1938,6 +1944,7 @@ knightrider 0x004e3230 $CRT_CPP_Initializer(1317)
 knightrider 0x004e3240 $CRT_CPP_Initializer(1318)
 knightrider 0x004e3260 $CRT_CPP_Initializer(1319)
 knightrider 0x004e3270 $CRT_CPP_Initializer(1320)
+knightrider 0x004e32b0 Unk0x004e32b0
 knightrider 0x004e32c0 NiParticleSystemNode::Unk0x004e32c0
 knightrider 0x004e32d0 NiParticleSystemNode::`scalar deleting destructor'
 knightrider 0x004e3320 NiParticleSystemNode::Unk0x004e3320
@@ -2060,6 +2067,7 @@ knightrider 0x004ff8b0 CTriStrip::`scalar deleting destructor'
 knightrider 0x004ff9f0 CUnk0x004ff9f0::Unk0x004ff9f0
 knightrider 0x004ffa00 CDaviGameObjectGraphicalVehicleTypeCArgs::Unk0x004ffa00
 knightrider 0x004ffa20 CUnk0x004ffa20::Unk0x004ffa20
+knightrider 0x004ffb50 Unk0x004ffb50
 knightrider 0x004ffba0 CDaviGameObjectGraphicalVehicle::Unk0x004ffba0
 knightrider 0x004ffd30 $CRT_CPP_Initializer(1337)
 knightrider 0x004ffd40 $CRT_CPP_Initializer(1338)
@@ -2668,6 +2676,7 @@ knightrider 0x0053b470 CAppMenuNavigateGame::`scalar deleting destructor'
 knightrider 0x0053b4a0 CAppMenuNavigateExit::`scalar deleting destructor'
 knightrider 0x0053b4d0 CAppMenuNavigateIntro::`scalar deleting destructor'
 knightrider 0x0053b500 CAppMenuNavigateNone::`scalar deleting destructor'
+knightrider 0x0053b580 Unk0x0053b580
 knightrider 0x0053b610 CMenuSoundManager::`scalar deleting destructor'
 knightrider 0x0053b9f0 CUnkFormSlider::Unk0x0053b9f0
 knightrider 0x0053bb80 CUnk0x0053bb80::Unk0x0053bb80
@@ -2722,6 +2731,7 @@ knightrider 0x0053f510 CAppGameStateMCMessage::`scalar deleting destructor'
 knightrider 0x0053ffe0 CAppGameStateMCMessage::Unk0x0053ffe0
 knightrider 0x00540000 CAppGameStateMCMessage::Unk0x00540000
 knightrider 0x00540020 CUnk0x00540020::Unk0x00540020
+knightrider 0x00540030 Unk0x00540030
 knightrider 0x005404b0 CFormBackground::CFormBackground
 knightrider 0x00540550 CFormBackground::`scalar deleting destructor'
 knightrider 0x005405a0 CUnkButtonForm::Unk0x005405a0
@@ -2823,6 +2833,7 @@ knightrider 0x00549840 CAppMCMessageWindowType::CAppMCMessageWindowType
 knightrider 0x00549880 CAppMCMessageWindowType::Unk0x00549880
 knightrider 0x005498b0 CAppMCMessageWindow::CAppMCMessageWindow
 knightrider 0x00549980 CUnkButtonForm::Unk0x00549980
+knightrider 0x005499e0 Unk0x005499e0
 knightrider 0x00549ab0 CUnkButtonForm::On0x00549ab0
 knightrider 0x00549ac0 CUnkButtonForm::On0x00549ac0
 knightrider 0x00549ae0 CUnkButtonForm::On0x00549ae0
