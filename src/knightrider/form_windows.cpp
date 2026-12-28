@@ -673,7 +673,64 @@ class CFormMissionCompleted : public CAppDbMenuWindowBase {
 public:
     CFormMissionCompleted(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
+    // The base chain contributes a single vtable slot (the destructor), so the
+    // fillers below start at 0x04. Only the slots this file needs are named; the
+    // rest are unnamed fillers to keep the later slots at their real offsets.
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual void V7c();
+    virtual void V80();
+    virtual void V84();
+    virtual void V88();
+    virtual void V8c();
+    virtual void V90();
+    virtual void V94();
+    virtual void V98();
+    virtual void V9c();
+    virtual void Va0();
+    virtual void Va4();
+    virtual void Va8();
+    virtual void Vac();
+    virtual void Vb0();
+    virtual void Vb4();
+    virtual void Unk0x00544f10(); // vtable+0xb8
+    virtual void Vbc();
+    virtual void Vc0();
+    virtual void Vc4();
+    virtual void Vc8();
+    virtual void Unk0x0053dff0(int p_value); // vtable+0xcc
+
 private:
+    void Unk0x0053e340();
+
     CDaviMenuControlField m_unk0x2cc;
     CDaviMenuControlField m_unk0x2e0;
     CDaviMenuControlField m_unk0x2f4;
@@ -695,6 +752,13 @@ CFormMissionCompleted::CFormMissionCompleted(int p_unk0, int p_unk1, int p_unk2,
     Unk0x004a5bf0(&m_unk0x308);
     m_unk0x31c.m_unk0x10 = "FrmMCompleted";
     Unk0x004a5bf0(&m_unk0x31c);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00544f10
+void CFormMissionCompleted::Unk0x00544f10()
+{
+    Unk0x0053dff0(0);
+    Unk0x0053e340();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00544bb0
@@ -961,6 +1025,13 @@ CDaviMenuWindow::CDaviMenuWindow(void* p_unk, void* p_type)
 
 // STUB: KNIGHTRIDER 0x004a5bf0
 void CDaviMenuWindow::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+{
+}
+
+// Called by CFormMissionCompleted::Unk0x00544f10. Defined here, with the other
+// low-address stubs, so the function markers stay in address order.
+// STUB: KNIGHTRIDER 0x0053e340
+void CFormMissionCompleted::Unk0x0053e340()
 {
 }
 #pragma auto_inline(on)
