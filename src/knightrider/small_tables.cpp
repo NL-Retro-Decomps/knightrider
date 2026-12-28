@@ -1,6 +1,6 @@
 // Small functions on tables, lists and counted entries. All names are ours.
 
-#include <new>
+#include "davi_array.h"
 
 extern unsigned int g_unk0x00636f68[256];
 
