@@ -1,0 +1,706 @@
+#include "form_texts.h"
+
+// CFormOptionsControls (the game's name) filling in its controls: the text for every key or button that is
+// set, and the slider. The other names are ours.
+
+// A number, a second one and the id of the text for it.
+class CUnkKeyText {
+public:
+    int m_key;     // 0x00
+    int m_unk0x04;
+    int m_id;      // 0x08
+};
+
+// The two tables are the game's data: only their sizes are given here, not what is in them.
+// GLOBAL: KNIGHTRIDER 0x00646a00
+CUnkKeyText g_unk0x00646a00[106];
+
+// GLOBAL: KNIGHTRIDER 0x00646ef8
+CUnkKeyText g_unk0x00646ef8[39];
+
+// In table_lookups.cpp.
+extern const unsigned short g_unk0x006133fc;
+
+extern CUnk0x0051e0a0 g_unk0x0065aa78;
+
+class CUnk0x00412db0 {
+public:
+    void* Unk0x00412db0();
+};
+
+class CUnk0x005519d0 {
+public:
+    void* Unk0x005519d0();
+};
+
+class CUnk0x005519e0 {
+public:
+    void* Unk0x005519e0();
+};
+
+class CUnk0x005519f0 {
+public:
+    void* Unk0x005519f0();
+};
+
+class CUnk0x00551a00 {
+public:
+    void* Unk0x00551a00();
+};
+
+class CUnk0x00551a10 {
+public:
+    void* Unk0x00551a10();
+};
+
+class CUnk0x00551a20 {
+public:
+    void* Unk0x00551a20();
+};
+
+class CUnk0x00551a30 {
+public:
+    void* Unk0x00551a30();
+};
+
+class CUnk0x00551a40 {
+public:
+    void* Unk0x00551a40();
+};
+
+class CUnk0x00551a50 {
+public:
+    void* Unk0x00551a50();
+};
+
+class CUnk0x00551a60 {
+public:
+    void* Unk0x00551a60();
+};
+
+class CUnk0x00551a70 {
+public:
+    void* Unk0x00551a70();
+};
+
+class CUnk0x00551a80 {
+public:
+    void* Unk0x00551a80();
+};
+
+class CUnk0x00551a90 {
+public:
+    void* Unk0x00551a90();
+};
+
+class CUnk0x00551aa0 {
+public:
+    void* Unk0x00551aa0();
+};
+
+class CUnk0x00551ab0 {
+public:
+    void* Unk0x00551ab0();
+};
+
+class CUnk0x00551ac0 {
+public:
+    void* Unk0x00551ac0();
+};
+
+class CUnk0x00551ad0 {
+public:
+    void* Unk0x00551ad0();
+};
+
+class CUnk0x00551ae0 {
+public:
+    void* Unk0x00551ae0();
+};
+
+class CUnk0x00551af0 {
+public:
+    void* Unk0x00551af0();
+};
+
+class CUnk0x00551b00 {
+public:
+    void* Unk0x00551b00();
+};
+
+class CUnk0x00551b10 {
+public:
+    void* Unk0x00551b10();
+};
+
+class CUnk0x00551b20 {
+public:
+    void* Unk0x00551b20();
+};
+
+class CUnk0x00551b30 {
+public:
+    void* Unk0x00551b30();
+};
+
+class CUnk0x00551b40 {
+public:
+    void* Unk0x00551b40();
+};
+
+class CUnk0x00551b50 {
+public:
+    void* Unk0x00551b50();
+};
+
+class CUnk0x00551b60 {
+public:
+    void* Unk0x00551b60();
+};
+
+class CUnk0x00551b70 {
+public:
+    void* Unk0x00551b70();
+};
+
+class CUnk0x005500e0 {
+public:
+    CUnkControl* Unk0x005500e0() const;
+};
+
+class CUnk0x00550120 {
+public:
+    CUnkControl* Unk0x00550120() const;
+};
+
+class CUnk0x00550160 {
+public:
+    CUnkControl* Unk0x00550160() const;
+};
+
+class CUnk0x005501a0 {
+public:
+    CUnkControl* Unk0x005501a0() const;
+};
+
+class CUnk0x005501e0 {
+public:
+    CUnkControl* Unk0x005501e0() const;
+};
+
+class CUnk0x00550220 {
+public:
+    CUnkControl* Unk0x00550220() const;
+};
+
+class CUnk0x00550260 {
+public:
+    CUnkControl* Unk0x00550260() const;
+};
+
+class CUnk0x005502a0 {
+public:
+    CUnkControl* Unk0x005502a0() const;
+};
+
+class CUnk0x005502e0 {
+public:
+    CUnkControl* Unk0x005502e0() const;
+};
+
+class CUnk0x00550320 {
+public:
+    CUnkControl* Unk0x00550320() const;
+};
+
+class CUnk0x00550360 {
+public:
+    CUnkControl* Unk0x00550360() const;
+};
+
+class CUnk0x005503a0 {
+public:
+    CUnkControl* Unk0x005503a0() const;
+};
+
+class CUnk0x005503e0 {
+public:
+    CUnkControl* Unk0x005503e0() const;
+};
+
+class CUnk0x00550420 {
+public:
+    CUnkControl* Unk0x00550420() const;
+};
+
+class CUnk0x00550460 {
+public:
+    CUnkControl* Unk0x00550460() const;
+};
+
+class CUnk0x005504a0 {
+public:
+    CUnkControl* Unk0x005504a0() const;
+};
+
+class CUnk0x005504e0 {
+public:
+    CUnkControl* Unk0x005504e0() const;
+};
+
+class CUnk0x00550520 {
+public:
+    CUnkControl* Unk0x00550520() const;
+};
+
+class CUnk0x00550560 {
+public:
+    CUnkControl* Unk0x00550560() const;
+};
+
+class CUnk0x005505a0 {
+public:
+    CUnkControl* Unk0x005505a0() const;
+};
+
+class CUnk0x005505e0 {
+public:
+    CUnkControl* Unk0x005505e0() const;
+};
+
+class CUnk0x00550620 {
+public:
+    CUnkControl* Unk0x00550620() const;
+};
+
+class CUnk0x00550660 {
+public:
+    CUnkControl* Unk0x00550660() const;
+};
+
+class CUnk0x005506a0 {
+public:
+    CUnkControl* Unk0x005506a0() const;
+};
+
+class CUnk0x005506e0 {
+public:
+    CUnkControl* Unk0x005506e0() const;
+};
+
+class CUnk0x00550720 {
+public:
+    CUnkControl* Unk0x00550720() const;
+};
+
+class CUnk0x00550760 {
+public:
+    CUnkControl* Unk0x00550760() const;
+};
+
+class CUnk0x005507a0 {
+public:
+    CUnkControl* Unk0x005507a0() const;
+};
+
+// What a slider asks before it moves.
+class CUnkSliderOwnerState {
+public:
+    char m_unk0x00[0x8c];
+    bool m_unk0x8c; // 0x8c
+};
+
+class CUnkSliderOwner {
+public:
+    char m_unk0x00[0x34];
+    CUnkSliderOwnerState* m_unk0x34; // 0x34
+};
+
+class CUnkSliderBar {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual bool Unk0x14(int p_value);
+    virtual void Unk0x18(int p_value);
+    virtual void Unk0x1c(int p_value);
+
+    void Set(int p_value)
+    {
+        if (p_value != m_value) {
+            if (m_unk0x10 && !m_owner->m_unk0x34->m_unk0x8c) {
+                Unk0x1c(p_value);
+                Unk0x18(p_value);
+                m_value = p_value;
+                return;
+            }
+            if (Unk0x14(p_value)) {
+                m_before = m_last;
+                m_last = p_value;
+            }
+            Unk0x18(p_value);
+            m_value = p_value;
+        }
+    }
+
+    int m_unk0x04;
+    CUnkSliderOwner* m_owner; // 0x08
+    int m_unk0x0c;
+    bool m_unk0x10;           // 0x10
+    char m_unk0x14[0x2c - 0x14];
+    int m_before;             // 0x2c
+    int m_last;               // 0x30
+    int m_value;              // 0x34
+};
+
+class CUnkSlider : public CDaviGameObject {
+public:
+    char m_unk0x404[4];
+};
+
+// The slider control: its range and its bar.
+class CUnkSliderView {
+public:
+    char m_unk0x00[0x404];
+    int m_range;         // 0x404
+    CUnkSliderBar m_bar; // 0x408
+};
+
+static inline bool IsSlider(CDaviGameObject* p_object)
+{
+    for (const CUnk0x0051e0a0* type = p_object->GetType(); type; type = type->m_parent) {
+        if (type == &g_unk0x0065aa78) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkSliderView* CastSlider(CDaviGameObject* p_object)
+{
+    return reinterpret_cast<CUnkSliderView*>(p_object ? (IsSlider(p_object) ? p_object : 0) : 0);
+}
+
+class CUnkControlSettings {
+public:
+    char m_unk0x00[0x194];
+    int m_percent; // 0x194
+};
+
+// A string that a control shows.
+class CUnkStringValue {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18(DaviString p_value);
+    virtual void Unk0x1c(DaviString p_value);
+
+    void Unk0x0043b5f0(DaviString p_value);
+    void Unk0x0043bd80(DaviString p_value);
+
+    int m_unk0x04;
+    CUnkSliderOwner* m_owner; // 0x08
+    int m_unk0x0c;
+    bool m_unk0x10;           // 0x10
+    char m_unk0x14[0x34 - 0x14];
+    DaviString m_value;       // 0x34
+};
+
+class CUnkControl {
+public:
+    void Unk0x0049b0e0();
+    void Unk0x0049aeb0();
+
+    char m_unk0x00[0x628];
+    CUnkStringValue m_text; // 0x628
+};
+
+class CUnkControlsForm : public CUnkButtonForm {
+public:
+    int Unk0x00550c80(int p_key);
+    int Unk0x00550cb0(int p_key);
+    DaviString Unk0x00551b80(int p_key, bool p_first);
+    void Unk0x00551280(void* p_keys);
+
+    char m_unk0x00[0x2c4];
+    CUnkControlSettings* m_settings; // 0x2c4
+    char m_unk0x2c8[0x2d4 - 0x2c8];
+    CDaviGameObject* m_slider;       // 0x2d4
+};
+
+#pragma auto_inline(off)
+// Does not match yet: the original uses other registers for the copies of the argument.
+// FUNCTION: KNIGHTRIDER 0x0043b5f0
+void CUnkStringValue::Unk0x0043b5f0(DaviString p_value)
+{
+    if (p_value != m_value) {
+        if (m_unk0x10 && !m_owner->m_unk0x34->m_unk0x8c) {
+            Unk0x1c(p_value);
+        }
+        else {
+            Unk0x0043bd80(p_value);
+        }
+        Unk0x18(p_value);
+        m_value = p_value;
+    }
+}
+
+// The function this jumps to is not named yet.
+// STUB: KNIGHTRIDER 0x0049b0e0
+void CUnkControl::Unk0x0049b0e0()
+{
+    Unk0x0049aeb0();
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053ebe0
+void CUnkButtonForm::Unk0x0053ebe0(CUnkControl* p_control, DaviString p_text)
+{
+    if (p_control) {
+        p_control->m_text.Unk0x0043b5f0(p_text);
+        p_control->Unk0x0049b0e0();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00550c80
+int CUnkControlsForm::Unk0x00550c80(int p_key)
+{
+    for (int i = 0; i < 106; i++) {
+        if (p_key == g_unk0x00646a00[i].m_key) {
+            return g_unk0x00646a00[i].m_id;
+        }
+    }
+    return -1;
+}
+
+// Does not match: the original ends the loop at the address of a string that follows its table.
+// FUNCTION: KNIGHTRIDER 0x00550cb0
+int CUnkControlsForm::Unk0x00550cb0(int p_key)
+{
+    for (int i = 0; i < 39; i++) {
+        if (p_key == g_unk0x00646ef8[i].m_key) {
+            return g_unk0x00646ef8[i].m_id;
+        }
+    }
+    return -1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00551b80
+DaviString CUnkControlsForm::Unk0x00551b80(int p_key, bool p_first)
+{
+    DaviString text;
+    if (p_first) {
+        return TextTable()->Unk0x004de250(Unk0x00550c80(p_key));
+    }
+    return TextTable()->Unk0x004de250(Unk0x00550cb0(p_key));
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00551280
+void CUnkControlsForm::Unk0x00551280(void* p_keys)
+{
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005500e0*>(this)->Unk0x005500e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x005519e0*>(p_keys)->Unk0x005519e0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x005519d0*>(p_keys)->Unk0x005519d0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550460*>(this)->Unk0x00550460(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x005519e0*>(p_keys)->Unk0x005519e0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x005519d0*>(p_keys)->Unk0x005519d0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550120*>(this)->Unk0x00550120(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a20*>(p_keys)->Unk0x00551a20()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a10*>(p_keys)->Unk0x00551a10()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005504a0*>(this)->Unk0x005504a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a20*>(p_keys)->Unk0x00551a20()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a10*>(p_keys)->Unk0x00551a10()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550160*>(this)->Unk0x00550160(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a00*>(p_keys)->Unk0x00551a00()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x005519f0*>(p_keys)->Unk0x005519f0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005504e0*>(this)->Unk0x005504e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a00*>(p_keys)->Unk0x00551a00()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x005519f0*>(p_keys)->Unk0x005519f0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005501a0*>(this)->Unk0x005501a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a40*>(p_keys)->Unk0x00551a40()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a30*>(p_keys)->Unk0x00551a30()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550520*>(this)->Unk0x00550520(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a40*>(p_keys)->Unk0x00551a40()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a30*>(p_keys)->Unk0x00551a30()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005501e0*>(this)->Unk0x005501e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a60*>(p_keys)->Unk0x00551a60()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a50*>(p_keys)->Unk0x00551a50()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550560*>(this)->Unk0x00550560(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a60*>(p_keys)->Unk0x00551a60()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a50*>(p_keys)->Unk0x00551a50()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550220*>(this)->Unk0x00550220(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a80*>(p_keys)->Unk0x00551a80()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a70*>(p_keys)->Unk0x00551a70()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005505a0*>(this)->Unk0x005505a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551a80*>(p_keys)->Unk0x00551a80()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a70*>(p_keys)->Unk0x00551a70()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550260*>(this)->Unk0x00550260(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b50*>(p_keys)->Unk0x00551b50()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b40*>(p_keys)->Unk0x00551b40()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005505e0*>(this)->Unk0x005505e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b50*>(p_keys)->Unk0x00551b50()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b40*>(p_keys)->Unk0x00551b40()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005502a0*>(this)->Unk0x005502a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b70*>(p_keys)->Unk0x00551b70()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b60*>(p_keys)->Unk0x00551b60()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550620*>(this)->Unk0x00550620(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b70*>(p_keys)->Unk0x00551b70()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b60*>(p_keys)->Unk0x00551b60()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005502e0*>(this)->Unk0x005502e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551aa0*>(p_keys)->Unk0x00551aa0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a90*>(p_keys)->Unk0x00551a90()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550660*>(this)->Unk0x00550660(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551aa0*>(p_keys)->Unk0x00551aa0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551a90*>(p_keys)->Unk0x00551a90()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550320*>(this)->Unk0x00550320(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b30*>(p_keys)->Unk0x00551b30()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00412db0*>(p_keys)->Unk0x00412db0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005506a0*>(this)->Unk0x005506a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b30*>(p_keys)->Unk0x00551b30()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00412db0*>(p_keys)->Unk0x00412db0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550360*>(this)->Unk0x00550360(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551ac0*>(p_keys)->Unk0x00551ac0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551ab0*>(p_keys)->Unk0x00551ab0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005506e0*>(this)->Unk0x005506e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551ac0*>(p_keys)->Unk0x00551ac0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551ab0*>(p_keys)->Unk0x00551ab0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005503a0*>(this)->Unk0x005503a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b00*>(p_keys)->Unk0x00551b00()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551af0*>(p_keys)->Unk0x00551af0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550720*>(this)->Unk0x00550720(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b00*>(p_keys)->Unk0x00551b00()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551af0*>(p_keys)->Unk0x00551af0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005503e0*>(this)->Unk0x005503e0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b20*>(p_keys)->Unk0x00551b20()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b10*>(p_keys)->Unk0x00551b10()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550760*>(this)->Unk0x00550760(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551b20*>(p_keys)->Unk0x00551b20()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551b10*>(p_keys)->Unk0x00551b10()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550420*>(this)->Unk0x00550420(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551ae0*>(p_keys)->Unk0x00551ae0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551ad0*>(p_keys)->Unk0x00551ad0()) == g_unk0x006133fc
+        )
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005507a0*>(this)->Unk0x005507a0(),
+        Unk0x00551b80(
+            *static_cast<int*>(reinterpret_cast<CUnk0x00551ae0*>(p_keys)->Unk0x00551ae0()),
+            *static_cast<unsigned short*>(reinterpret_cast<CUnk0x00551ad0*>(p_keys)->Unk0x00551ad0()) == g_unk0x006133fc
+        )
+    );
+    float fraction = m_settings->m_percent * 0.01f;
+    int value = static_cast<int>(CastSlider(m_slider)->m_range * fraction + 0.5f);
+    CastSlider(m_slider)->m_bar.Set(value);
+}
