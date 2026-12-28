@@ -196,26 +196,6 @@ float CLeaf0x004321e0::Unk0x004321e0(CArg8_3c8* p_unk)
 }
 
 
-class CLeaf0x00435a20 { // name guessed
-public:
-    void Unk0x00435a20(int p_unk1, int p_unk2, int p_unk3); // name guessed
-
-    char m_unk0x00[0x38];
-    int m_unk0x38; // name guessed
-    int m_unk0x3c; // name guessed
-    int m_unk0x40; // name guessed
-    char m_unk0x44[0x14];
-    int m_unk0x58; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x00435a20
-void CLeaf0x00435a20::Unk0x00435a20(int p_unk1, int p_unk2, int p_unk3)
-{
-    m_unk0x3c = p_unk2;
-    m_unk0x40 = p_unk1;
-    m_unk0x58 = p_unk3;
-    m_unk0x38 = 0;;
-}
 
 class CLeaf0x00436cf0 { // name guessed
 public:
@@ -322,17 +302,6 @@ void CLeaf0x004a5160::Unk0x004a5160(unsigned char p_unk)
     };
 }
 
-class CLeaf0x004a5cb0 { // name guessed
-public:
-    void* Unk0x004a5cb0(); // name guessed
-
-};
-
-// FUNCTION: KNIGHTRIDER 0x004a5cb0
-void* CLeaf0x004a5cb0::Unk0x004a5cb0()
-{
-    return this;;
-}
 
 class CLeaf0x004a8090 { // name guessed
 public:
@@ -491,16 +460,4 @@ bool CLeaf0x004d73e0::Unk0x004d73e0(int p_unk)
 
 
 
-class CLeaf0x00605ac0 { // name guessed
-public:
-    void Unk0x00605ac0(); // name guessed
-
-    int m_unk0x00; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x00605ac0
-void CLeaf0x00605ac0::Unk0x00605ac0()
-{
-    m_unk0x00++;;
-}
 

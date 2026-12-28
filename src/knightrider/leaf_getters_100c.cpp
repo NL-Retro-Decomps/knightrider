@@ -362,17 +362,6 @@ float CLeaf0x004d1870::Unk0x004d1870()
     return ((float*)((char*)m_unk0x04->m_unk0xc4 + 0x5c))[m_unk0x08 * 35];;
 }
 
-class CLeaf0x004d1890 { // name guessed
-public:
-    int Unk0x004d1890(); // name guessed
-
-};
-
-// FUNCTION: KNIGHTRIDER 0x004d1890
-int CLeaf0x004d1890::Unk0x004d1890()
-{
-    return -1;;
-}
 
 class CLeaf0x004d18c0 { // name guessed
 public:

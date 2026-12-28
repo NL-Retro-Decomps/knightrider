@@ -120,21 +120,6 @@ int CLeaf0x004a8580::Unk0x004a8580()
     return ((CInt8*)value)->m_unk0x08;;
 }
 
-class CLeaf0x004b7e80 { // name guessed
-public:
-    int Unk0x004b7e80(); // name guessed
-
-    char m_unk0x00[0x90];
-    CInt8* m_unk0x90; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004b7e80
-int CLeaf0x004b7e80::Unk0x004b7e80()
-{
-    int value = (int)m_unk0x90;
-    if (!value) return value;
-    return ((CInt8*)value)->m_unk0x08;;
-}
 
 class CLeaf0x0050c170 { // name guessed
 public:
