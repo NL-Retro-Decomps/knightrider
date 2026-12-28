@@ -1,6 +1,9 @@
 // Global variables that are set before main to what a function returns. All names are ours, and the
 // types of the variables and of what the functions return are not known.
 
+// The original reaches these initializers through a jump of their own, as with this pragma.
+#pragma inline_depth(0)
+
 int Unk0x0046c470();
 int Unk0x0046db90();
 int Unk0x00475180();
