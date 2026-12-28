@@ -380,6 +380,8 @@ public:
 class CFormDebriefMission : public CUnkPlayerForm {
 public:
     class CDaviGameObject* Unk0x005410b0(int p_row);
+    bool Unk0x0053e340();
+    void Unk0x00541c80(); // name guessed
     bool Unk0x00541cf0();
     void Unk0x00541ab0();
     void Unk0x00541790();
