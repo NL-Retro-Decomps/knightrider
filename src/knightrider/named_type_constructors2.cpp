@@ -285,7 +285,7 @@ CDGOOverlayElementAnimableText::CDGOOverlayElementAnimableText(void* p_unk, CDGO
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0041e4c0
+// FUNCTION: KNIGHTRIDER 0x0041e4c0
 CDaviCameraPropertyDynamic::~CDaviCameraPropertyDynamic()
 {
 }
@@ -293,7 +293,7 @@ CDaviCameraPropertyDynamic::~CDaviCameraPropertyDynamic()
 // SYNTHETIC: KNIGHTRIDER 0x0041e4a0
 // CDaviCameraPropertyDynamic::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0041fa50
+// FUNCTION: KNIGHTRIDER 0x0041fa50
 CDaviCameraPropertyStaticSkyBox::~CDaviCameraPropertyStaticSkyBox()
 {
 }
