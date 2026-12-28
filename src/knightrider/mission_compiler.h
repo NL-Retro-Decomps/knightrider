@@ -5,7 +5,22 @@
 
 #include "davi_string.h"
 
-typedef int (*MissionCommand)();
+namespace Daemon {
+class CArgument;
+}
+
+class CUnkScriptValue;
+struct CUnkScriptContext;
+
+// The arguments of a script command.
+struct CUnkScriptArguments {
+    CUnkScriptValue** m_items; // 0x00
+    int m_count;               // 0x04
+};
+
+// All commands look like this. What they return is null for those that answer nothing.
+typedef Daemon::CArgument* (*MissionCommand)(CUnkScriptContext* p_context, int p_unused,
+    CUnkScriptArguments& p_arguments);
 
 class CUnkScriptCompiler {
 public:
