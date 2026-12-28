@@ -171,6 +171,9 @@ public:
     virtual bool Unk0x40();
 
     void Unk0x00423d30(int p_state);
+    void Unk0x00424280(CUnkMineContact* p_contact);
+    void Unk0x004244d0(CUnkMineContact* p_contact);
+    void Unk0x00424c90(CUnkMineEvent* p_event);
     void Unk0x00424720(CUnkMineEvent* p_event);
     void Unk0x004247c0(CUnkMineEvent* p_event);
     void Unk0x004248b0(void* p_object, float p_time);
@@ -208,6 +211,14 @@ public:
 
 // GLOBAL: KNIGHTRIDER 0x00633518
 // ??_R0?AVCDaviGameObjectVizInfo@@@8
+
+// FUNCTION: KNIGHTRIDER 0x00424c90
+void CGOMine::Unk0x00424c90(CUnkMineEvent* p_event)
+{
+    m_unk0xc4 = 0;
+    Unk0x00424280(p_event->m_unk0x0c);
+    Unk0x004244d0(p_event->m_unk0x0c);
+}
 
 // Does not match yet: the compiler picks other registers (an effective match).
 // FUNCTION: KNIGHTRIDER 0x00424720
@@ -320,6 +331,16 @@ void CGOMine::Unk0x00424cc0(CUnkMineEvent* p_event)
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00423d30
 void CGOMine::Unk0x00423d30(int p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00424280
+void CGOMine::Unk0x00424280(CUnkMineContact* p_contact)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004244d0
+void CGOMine::Unk0x004244d0(CUnkMineContact* p_contact)
 {
 }
 
