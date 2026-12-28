@@ -75,14 +75,16 @@ public:
     int m_unk0x0c;                            // 0x0c
 };
 
-// Does not match yet: the compiler picks other registers (an effective match).
 // FUNCTION: KNIGHTRIDER 0x004b56b0
 CDaviGameObject* CUnkScriptPlayer::Unk0x004b56b0(const DaviString& p_name)
 {
     for (int i = 0; i < m_unk0x0c; i++) {
         CDaviGameObject* object = m_unk0x08[i].Get();
-        if (object && !_strcmpi(object->m_unk0x70.Text(), p_name.Text())) {
-            return object;
+        if (object) {
+            const char* key = p_name.Text(); // read here, as the original does
+            if (!_strcmpi(object->m_unk0x70.Text(), key)) {
+                return object;
+            }
         }
     }
     return 0;

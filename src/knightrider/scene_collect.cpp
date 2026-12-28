@@ -38,10 +38,7 @@ public:
 
 inline CUnkSceneObject* CastTo(const CUnkRtti* p_rtti, CUnkSceneObject* p_object)
 {
-    if (!p_object) {
-        return 0;
-    }
-    return p_object->IsKindOf(p_rtti) ? p_object : 0;
+    return p_object ? (p_object->IsKindOf(p_rtti) ? p_object : 0) : 0;
 }
 
 class CUnkSceneGroup : public CUnkSceneObject {
@@ -99,6 +96,18 @@ CUnkSceneRef* MoveRefs(CUnkSceneRef* p_from, CUnkSceneRef* p_end, CUnkSceneRef* 
 }
 #pragma auto_inline(on)
 
+class CDaviGameState;
+
+// The linker kept one copy of equal copy constructors, under the name of this one. It is only declared here,
+// so that the compiler calls it.
+template <class T>
+class CDaviRCPtr {
+public:
+    CDaviRCPtr(const CDaviRCPtr<T>& p_other);
+
+    T* m_object; // 0x00
+};
+
 class CUnkSceneRefRow {
 public:
     __forceinline void Add(const CUnkSceneRef& p_ref)
@@ -115,7 +124,7 @@ public:
             m_items = items;
             m_capacity = capacity;
         }
-        new (m_items + m_count) CUnkSceneRef(p_ref);
+        new (m_items + m_count) CDaviRCPtr<CDaviGameState>(*reinterpret_cast<const CDaviRCPtr<CDaviGameState>*>(&p_ref));
         m_count++;
     }
 
@@ -134,7 +143,6 @@ public:
     CUnkSceneRefRow m_unk0xe8; // 0xe8
 };
 
-// Does not match yet: the game calls the copy of the pointer where it is added.
 // FUNCTION: KNIGHTRIDER 0x004eb3d0
 int CUnkSceneCollector::Unk0x004eb3d0(CUnkSceneGroup* p_group)
 {
@@ -156,7 +164,6 @@ int CUnkSceneCollector::Unk0x004eb3d0(CUnkSceneGroup* p_group)
     return count;
 }
 
-// Does not match yet: the game calls the copy of the pointer where it is added.
 // FUNCTION: KNIGHTRIDER 0x004eb570
 int CUnkSceneCollector::Unk0x004eb570(CUnkSceneGroup* p_group)
 {
