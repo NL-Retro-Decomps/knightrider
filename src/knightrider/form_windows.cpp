@@ -17,7 +17,9 @@ class CAppDbMenuWindowBase : public CRaceMenuWindowBase {
 public:
     CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
-    char m_unk0x004[0x29c];
+    char m_unk0x004[0x280];
+    int m_unk0x284;
+    char m_unk0x288[0x18];
     DaviString m_unk0x2a0;
     DaviString m_unk0x2a4;
     char m_unk0x2a8[0xc];
@@ -609,10 +611,76 @@ class CFormDifficulty : public CAppDbMenuWindowBase {
 public:
     CFormDifficulty(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
 
+    // The base chain contributes a single vtable slot (the destructor), so the
+    // fillers below start at 0x04. Only the slots this file needs are named; the
+    // rest are unnamed fillers to keep the later slots at their real offsets.
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual void V7c();
+    virtual void V80();
+    virtual void V84();
+    virtual void V88();
+    virtual void V8c(int p_value); // vtable+0x8c, called by Unk0x0053e320
+    virtual void V90();
+    virtual void V94();
+    virtual void V98();
+    virtual void V9c();
+    virtual void Va0();
+    virtual void Va4();
+    virtual void Va8();
+    virtual void Vac();
+    virtual void Vb0();
+    virtual void Unk0x00542600(); // vtable+0xb4
+    virtual void Vb8();
+    virtual void Vbc();
+    virtual void Vc0();
+    virtual void Vc4();
+    virtual void Vc8();
+    virtual void Vcc();
+    virtual void Vd0();
+    virtual void Vd4();
+    virtual void Vd8();
+    virtual void Vdc();
+    virtual void Ve0();
+    virtual void Ve4();
+    virtual void Ve8();
+    virtual void Vec(int p_value); // vtable+0xec
+
 private:
     CDaviMenuControlField m_unk0x2cc;
     CDaviMenuControlField m_unk0x2e0;
     CDaviMenuControlField m_unk0x2f4;
+
+    // name guessed
+    bool Unk0x0053e320();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00542080
@@ -625,6 +693,14 @@ CFormDifficulty::CFormDifficulty(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
     Unk0x004a5bf0(&m_unk0x2e0);
     m_unk0x2f4.m_unk0x10 = "BtnSelect3";
     Unk0x004a5bf0(&m_unk0x2f4);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00542600
+void CFormDifficulty::Unk0x00542600()
+{
+    Vec(0);
+    m_unk0x284 = 3;
+    Unk0x0053e320();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00542120
@@ -1030,6 +1106,17 @@ void CDaviMenuWindow::Unk0x004a5bf0(CDaviMenuControlField* p_field)
 
 // Called by CFormMissionCompleted::Unk0x00544f10. Defined here, with the other
 // low-address stubs, so the function markers stay in address order.
+// Called by CFormDifficulty::Unk0x00542600. Defined here, with the other
+// low-address stubs, so the function markers stay in address order.
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x0053e320
+bool CFormDifficulty::Unk0x0053e320()
+{
+    m_unk0x284 = 3;
+    V8c(0);
+    return true;
+}
+
 // STUB: KNIGHTRIDER 0x0053e340
 void CFormMissionCompleted::Unk0x0053e340()
 {
