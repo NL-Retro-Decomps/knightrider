@@ -235,6 +235,14 @@ public:
 class CFormSplash : public CUnkButtonForm {
 public:
     void Unk0x0054a1f0();
+    void Unk0x0054a2f0();
+    bool Unk0x0054a3d0();
+
+    char m_unk0x00[0x284];
+    int m_unk0x284; // 0x284
+    char m_unk0x288[0x304 - 0x288];
+    bool m_unk0x304; // 0x304
+    bool m_unk0x305; // 0x305
 };
 
 class CFormMissionCompleted : public CUnkButtonForm {
