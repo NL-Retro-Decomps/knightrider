@@ -167,7 +167,7 @@ public:
     void On0x00543c80();
     void On0x005499c0();
     CUnkButtonForm* Unk0x0053e660();
-    void Unk0x0053e730(int p_unk1, int p_unk2);
+    void Unk0x0053e730(int p_unk1, bool p_unk2);
     void Unk0x00540820(int p_unk);
     void Unk0x00540980(int p_unk);
     int Unk0x0054b730();
