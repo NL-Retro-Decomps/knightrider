@@ -22,6 +22,7 @@ struct RaceMenuStateOut {
 };
 
 class CRaceMenuStateWindow;
+class CRaceMenuStateRequester;
 
 class CRaceMenuState {
 public:
@@ -58,6 +59,9 @@ public:
     CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk);
     virtual ~CRaceMenuStateWindow();
 
+    // name guessed; vtable slot 16 of the game's CRaceMenuStateWindow
+    CRaceMenuStateRequester* Unk0x0051d710();
+
 private:
     char m_unk0x04[0x20];
     int m_unk0x24;
@@ -80,9 +84,39 @@ void CRaceMenuState::Unk0x0051d0c0(RaceMenuStateOut* p_out)
     p_out->m_unk0x10 = m_unk0x28->m_unk0x08->m_unk0x08;
 }
 
+// name guessed; the game's class, from its vtable 0x615750 (data/classes.tsv).
+// A different translation unit owns another CRaceMenuStateRequester (deleting_destructors2.cpp); this one
+// has no virtual functions, so it adds no symbols of its own.
+class CRaceMenuStateRequester {
+public:
+    // name guessed
+    CRaceMenuStateRequester(CRaceMenuStateWindow* p_window, int p_unk);
+
+private:
+    char m_unk0x00[0x24]; // 0x00: the real class stores its table there
+    int m_unk0x24;
+    CRaceMenuStateWindow* m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0051d1b0
+CRaceMenuStateRequester::CRaceMenuStateRequester(CRaceMenuStateWindow* p_window, int p_unk)
+{
+}
+#pragma auto_inline(on)
+
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x0051d570
 CRaceMenuStateWindow::CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk)
 {
 }
 #pragma auto_inline(on)
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x0051d710
+CRaceMenuStateRequester* CRaceMenuStateWindow::Unk0x0051d710()
+{
+    return new CRaceMenuStateRequester(this, m_unk0x30);
+}
