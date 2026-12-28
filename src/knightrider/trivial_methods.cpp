@@ -1,4 +1,5 @@
 #include "button_form.h"
+#include "davi_string.h"
 
 // Small functions that return a constant, a global or a member, or store one. A class that is not called CUnk has its name from the game's RTTI: the function is in its virtual table.
 // The other names are ours, and the
@@ -513,6 +514,14 @@ public:
 
     char m_unk0x00[0x108];
     float m_unk0x108;
+};
+
+// name guessed
+// Slot 0 of the vtable of CDaviGameObjectGraphicalVehicleType::CArgs (table 0x00614cc8):
+// returns the empty string. Neither `this` nor the two parameters are used.
+class CDaviGameObjectGraphicalVehicleTypeCArgs {
+public:
+    DaviString Unk0x004ffa00(int p_unk0, int p_unk1); // name guessed
 };
 
 class CUnk0x004ffa20 {
@@ -1528,6 +1537,12 @@ void CUnk0x004fd140::Unk0x004fd140(char p_unk)
 float CUnk0x004ff9f0::Unk0x004ff9f0()
 {
     return m_unk0x108;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ffa00
+DaviString CDaviGameObjectGraphicalVehicleTypeCArgs::Unk0x004ffa00(int p_unk0, int p_unk1)
+{
+    return "";
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ffa20
