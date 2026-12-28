@@ -76,7 +76,6 @@ public:
 
 class CUnkSoundForm : public CUnkButtonForm {
 public:
-    void Unk0x00548f10();
 
     char m_unk0x00[0x34];
     CUnkSoundView* m_view;         // 0x34
@@ -257,7 +256,7 @@ void CUnkButtonForm::On0x00548e90(void* p_sender)
     CUnkSoundForm* form = static_cast<CUnkSoundForm*>(this);
     form->m_view->m_unk0x8c = true;
     form->m_settings->m_unk0x1b0.Unk0x0048d0d0(CastChoice(form->m_unk0x324)->m_index);
-    form->Unk0x00548f10();
+    static_cast<CUnkPlayerForm*>(this)->Unk0x00548f10();
     form->m_view->m_unk0x8c = false;
     form->m_unk0x2c8->Unk0x0053bba0();
 }
