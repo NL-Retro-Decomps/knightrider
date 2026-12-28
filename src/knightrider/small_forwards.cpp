@@ -1,5 +1,7 @@
 // Small methods that pass work on. All names are ours; the functions they call are stubs.
 
+#include "davi_string.h"
+
 #pragma auto_inline(off)
 
 class CUnk0x004c6270 {
@@ -206,13 +208,12 @@ void* Unk0x004a3060(void* p_to, void* p_from)
     return p_to;
 }
 
-int Unk0x0048dda0(void* p_to, void* p_from);
+DaviString Unk0x0048dda0(void* p_node);
 
 // FUNCTION: KNIGHTRIDER 0x004bdf70
-void* Unk0x004bdf70(void* p_to, void* p_from)
+DaviString Unk0x004bdf70(void* p_node)
 {
-    Unk0x0048dda0(p_to, p_from);
-    return p_to;
+    return Unk0x0048dda0(p_node);
 }
 
 // STUB: KNIGHTRIDER 0x004c6210
@@ -300,7 +301,7 @@ int Unk0x0048df10(void* p_to, void* p_from)
 }
 
 // STUB: KNIGHTRIDER 0x0048dda0
-int Unk0x0048dda0(void* p_to, void* p_from)
+DaviString Unk0x0048dda0(void* p_node)
 {
-    return 0x48dda0;
+    return DaviString();
 }
