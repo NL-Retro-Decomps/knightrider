@@ -160,6 +160,12 @@ public:
 class CUnkControlsForm {
 public:
     void Unk0x00551260();
+    void Unk0x00551070(short p_key, int p_value);
+
+    char m_unk0x00[0x2c4];
+    struct CUnkOptions* m_options; // 0x2c4
+    char m_unk0x2c8[0x888 - 0x2c8];
+    unsigned int m_row; // 0x888
 };
 
 struct CUnkSliderStyle {
@@ -318,4 +324,69 @@ bool CFormOptionsControls::Unk0x00552310()
     float volume = m_options->m_volume * 0.01f;
     int value = static_cast<int>(Slider()->m_range * volume + 0.5f);
     return Slider()->m_value.Set(value);
+}
+
+// Gives the key and its value to the row that is being set.
+// FUNCTION: KNIGHTRIDER 0x00551070
+void CUnkControlsForm::Unk0x00551070(short p_key, int p_value)
+{
+    char* settings = m_options->m_unk0xe0;
+    switch (m_row) {
+    case 0:
+        reinterpret_cast<CUnk0x00530f70*>(settings)->Unk0x00530f70(p_key);
+        reinterpret_cast<CUnkFormSetting*>(settings)->Unk0x00531740(&p_value);
+        break;
+    case 1:
+        reinterpret_cast<CUnk0x00530fb0*>(settings)->Unk0x00530fb0(p_key);
+        reinterpret_cast<CUnk0x00530970*>(settings)->Unk0x00530970(p_value);
+        break;
+    case 2:
+        reinterpret_cast<CUnk0x00530f90*>(settings)->Unk0x00530f90(p_key);
+        reinterpret_cast<CUnk0x00530950*>(settings)->Unk0x00530950(p_value);
+        break;
+    case 3:
+        reinterpret_cast<CUnk0x00530fd0*>(settings)->Unk0x00530fd0(p_key);
+        reinterpret_cast<CUnk0x005309b0*>(settings)->Unk0x005309b0(p_value);
+        break;
+    case 4:
+        reinterpret_cast<CUnk0x00530ff0*>(settings)->Unk0x00530ff0(p_key);
+        reinterpret_cast<CUnk0x005309f0*>(settings)->Unk0x005309f0(p_value);
+        break;
+    case 5:
+        reinterpret_cast<CUnk0x00531010*>(settings)->Unk0x00531010(p_key);
+        reinterpret_cast<CUnk0x00531030*>(settings)->Unk0x00531030(p_value);
+        break;
+    case 6:
+        reinterpret_cast<CUnk0x005311d0*>(settings)->Unk0x005311d0(p_key);
+        reinterpret_cast<CUnk0x005311f0*>(settings)->Unk0x005311f0(p_value);
+        break;
+    case 7:
+        reinterpret_cast<CUnk0x00531210*>(settings)->Unk0x00531210(p_key);
+        reinterpret_cast<CUnk0x00531230*>(settings)->Unk0x00531230(p_value);
+        break;
+    case 8:
+        reinterpret_cast<CUnk0x00531050*>(settings)->Unk0x00531050(p_key);
+        reinterpret_cast<CUnk0x00531070*>(settings)->Unk0x00531070(p_value);
+        break;
+    case 9:
+        reinterpret_cast<CUnk0x00531190*>(settings)->Unk0x00531190(p_key);
+        reinterpret_cast<CUnk0x005311b0*>(settings)->Unk0x005311b0(p_value);
+        break;
+    case 10:
+        reinterpret_cast<CUnk0x00531090*>(settings)->Unk0x00531090(p_key);
+        reinterpret_cast<CUnk0x005310b0*>(settings)->Unk0x005310b0(p_value);
+        break;
+    case 11:
+        reinterpret_cast<CUnk0x00531110*>(settings)->Unk0x00531110(p_key);
+        reinterpret_cast<CUnk0x00531130*>(settings)->Unk0x00531130(p_value);
+        break;
+    case 12:
+        reinterpret_cast<CUnk0x00531150*>(settings)->Unk0x00531150(p_key);
+        reinterpret_cast<CUnk0x00531170*>(settings)->Unk0x00531170(p_value);
+        break;
+    case 13:
+        reinterpret_cast<CUnk0x005310d0*>(settings)->Unk0x005310d0(p_key);
+        reinterpret_cast<CUnk0x005310f0*>(settings)->Unk0x005310f0(p_value);
+        break;
+    }
 }
