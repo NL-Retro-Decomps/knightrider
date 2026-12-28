@@ -102,7 +102,7 @@ CDaviGameObjectGraphicalVehicle* Unk0x005039c0(int p_first, CUnkVehicleSet* p_se
 
 class CKittVehicle : public CDaviGameObject {
 public:
-    void Unk0x00430790(int* p_count);
+    void Unk0x00430790(const DaviString& p_name);
 };
 
 class CUnkVehicleContact {
@@ -122,17 +122,10 @@ public:
 
     char m_unk0x00[0x11c];
     int m_unk0x11c; // 0x11c: how often, or below zero for always
-    int m_unk0x120; // 0x120
-    int m_unk0x124; // 0x124
+    int m_unk0x120;        // 0x120
+    DaviString m_unk0x124; // 0x124: what KITT says
     bool m_unk0x128; // 0x128
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00430790
-void CKittVehicle::Unk0x00430790(int* p_count)
-{
-}
-#pragma auto_inline(on)
 
 // Does not match yet: the arguments of the call go through other registers.
 // FUNCTION: KNIGHTRIDER 0x00426960
@@ -142,7 +135,7 @@ void CGOSoundTrigger::Unk0x00426960(CUnkVehicleContact* p_contact, int p_unk)
         CKittVehicle* kitt = dynamic_cast<CKittVehicle*>(p_contact->m_unk0x30);
         if (kitt) {
             reinterpret_cast<CGOSpecialZoneTrigger*>(this)->Unk0x0052eaf0(p_contact, p_unk);
-            kitt->Unk0x00430790(&m_unk0x124);
+            kitt->Unk0x00430790(m_unk0x124);
             m_unk0x120++;
         }
     }
