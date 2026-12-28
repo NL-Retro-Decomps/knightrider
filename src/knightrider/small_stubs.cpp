@@ -158,3 +158,62 @@ int __stdcall Unk0x004177b0(int p_arg)
 {
     return 2;
 }
+
+// FUNCTION: KNIGHTRIDER 0x004e2030
+void __fastcall Unk0x004e2030(void* p_this)
+{
+    *(void**)p_this = (void*)0x613c3c;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0050a050
+void __fastcall Unk0x0050a050(void* p_this)
+{
+    *(void**)p_this = (void*)0x60e610;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052a040
+void __fastcall Unk0x0052a040(void* p_this)
+{
+    *(int*)p_this &= ~0x7f;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ba780
+bool __fastcall Unk0x004ba780(void* p_this)
+{
+    return *(int*)((char*)p_this + 0x1c) != 1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00533700
+bool __fastcall Unk0x00533700(void* p_this)
+{
+    bool old = *(bool*)((char*)p_this + 0x28);
+    *(bool*)((char*)p_this + 0x28) = false;
+    return old;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00485c40
+void* __fastcall Unk0x00485c40(void* p_this)
+{
+    return (*(void***)((char*)p_this + 8))[*(int*)p_this];
+}
+
+// FUNCTION: KNIGHTRIDER 0x004397d0
+void __fastcall Unk0x004397d0(void* p_this)
+{
+    *(bool*)((char*)p_this + 5) = true;
+    *(bool*)((char*)p_this + 0x35) = true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004397e0
+void __fastcall Unk0x004397e0(void* p_this)
+{
+    *(bool*)((char*)p_this + 4) = true;
+    *(bool*)((char*)p_this + 0x34) = true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d18f0
+void __fastcall Unk0x004d18f0(void* p_this)
+{
+    *(bool*)((char*)p_this + 0x10) = false;
+    *(bool*)((char*)p_this + 0x11) = false;
+}

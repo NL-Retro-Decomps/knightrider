@@ -734,6 +734,7 @@ knightrider 0x00438e50 CAppCameraPropertyStaticDisableKitt::Unk0x00438e50
 knightrider 0x00438e70 CAppCameraPropertyStaticDisableKitt::Unk0x00438e70
 knightrider 0x00438ed0 CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
 knightrider 0x00439400 CVehicleMotionRecorder::`scalar deleting destructor'
+knightrider 0x004397d0 Unk0x004397d0
 knightrider 0x004397f0 CUnk0x004397f0::Unk0x004397f0
 knightrider 0x00439800 CUnk0x00439800::Unk0x00439800
 knightrider 0x00439b10 CVehicleMotionBuffer::`scalar deleting destructor'
@@ -1139,6 +1140,7 @@ knightrider 0x004820c0 CUnk0x004820c0::Unk0x004820c0
 knightrider 0x004821e0 IntList::Get
 knightrider 0x004838a0 CDaviNiApplication::`scalar deleting destructor'
 knightrider 0x00484500 Unk0x00484500
+knightrider 0x00485c40 Unk0x00485c40
 knightrider 0x00485c50 CUnk0x00485c50::Unk0x00485c50
 knightrider 0x004862f0 Unk0x004862f0
 knightrider 0x00486300 Unk0x00486300
@@ -1736,6 +1738,7 @@ knightrider 0x004d1830 CRayCastWheelInfo::Unk0x004d1830
 knightrider 0x004d1890 Unk0x004d1890
 knightrider 0x004d18a0 CUnk0x004d18a0::Unk0x004d18a0
 knightrider 0x004d18b0 CUnk0x004d18b0::Unk0x004d18b0
+knightrider 0x004d18f0 Unk0x004d18f0
 knightrider 0x004d1ae0 CUnk0x004d1ae0::Unk0x004d1ae0
 knightrider 0x004d1be0 CRealWheelInfo::Unk0x004d1be0
 knightrider 0x004d1c00 CRealWheelInfo::Unk0x004d1c00
@@ -2533,6 +2536,7 @@ knightrider 0x005335f0 CUnk0x00532ff0::Unk0x005335f0
 knightrider 0x00533650 CUnk0x00532ff0::Unk0x00533650
 knightrider 0x005336b0 CUnk0x00532ff0::Unk0x005336b0
 knightrider 0x005336e0 CUnk0x00532ff0::Unk0x005336e0
+knightrider 0x00533700 Unk0x00533700
 knightrider 0x00533710 CUnk0x00532ff0::Unk0x00533710
 knightrider 0x00533750 CUnk0x00532ff0::Unk0x00533750
 knightrider 0x00533770 CUnk0x00532ff0::Unk0x00533770
