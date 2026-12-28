@@ -32,11 +32,6 @@ void CFormMissionCompleted::Unk0x00544f30()
     Unk0x0053ebe0(reinterpret_cast<CUnk0x00545180*>(this)->Unk0x00545180(), second);
 }
 
-static inline CDaviGameObject* CastMissionControl(CDaviGameObject* p_object)
-{
-    return p_object ? (p_object->IsKindOf(&g_unk0x0065aa20) ? p_object : 0) : 0;
-}
-
 // Does not match yet (92%): the original puts CDaviRC::Release in place here and calls DeleteThis; ours calls
 // Release.
 // FUNCTION: KNIGHTRIDER 0x005468f0

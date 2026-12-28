@@ -302,3 +302,82 @@ void CFormSelectMission::Unk0x00547d60()
     Unk0x0053ebe0(reinterpret_cast<CUnk0x00548020*>(this)->Unk0x00548020(), second);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x005480a0*>(this)->Unk0x005480a0(), third);
 }
+
+// As in menu_window_focus.cpp. Here the original puts it in place.
+inline bool CDaviGameObject::IsKindOf(const CUnk0x0051e0a0* p_type) const
+{
+    for (const CUnk0x0051e0a0* type = GetType(); type; type = type->m_parent) {
+        if (type == p_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+class CDaviIniFile {
+public:
+    int SectionCount() const;
+};
+
+// One line of a table of high scores.
+class CUnkScore {
+public:
+    char m_unk0x00[8];
+    DaviString m_name; // 0x08
+    int m_score;       // 0x0c
+};
+
+// A table of high scores. It counts and reads its lines with the functions of two other classes.
+class CUnkScoreTable {
+public:
+    char m_unk0x00[0x20];
+    int m_mission; // 0x20
+
+    int Count() { return reinterpret_cast<CUnk0x00530cd0*>(this)->Unk0x00530cd0(); }
+    CUnkScore* Line(int p_index)
+    {
+        return reinterpret_cast<CUnkScore*>(reinterpret_cast<CUnk0x00439c70*>(this)->Unk0x00439c70(p_index));
+    }
+};
+
+class CUnk0x0054b070 {
+public:
+    CUnkControl* Unk0x0054b070() const;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00543ca0
+void CFormHighScore::Unk0x00543ca0()
+{
+    DaviString places;
+    DaviString names;
+    DaviString scores;
+    DaviString title;
+    CUnkPlayerForm* form = reinterpret_cast<CUnkPlayerForm*>(this);
+    CUnk0x00439c70* tables = &form->m_unk0x2c4->m_unk0x1c8;
+    int index = CastMissionControl(*reinterpret_cast<CDaviGameObject**>(reinterpret_cast<char*>(this) + 0x4b4))->m_index;
+    if (index < reinterpret_cast<CUnk0x00530cd0*>(tables)->Unk0x00530cd0()) {
+        CUnkScoreTable* table = reinterpret_cast<CUnkScoreTable*>(tables->Unk0x00439c70(index));
+        CUnkMissionData* mission = form->m_unk0x2c4->Mission(table->m_mission);
+        title = TextTable()->Unk0x004de250(mission->Name()->Unk0x00530cd0());
+        for (int i = 0; i < table->Count(); i++) {
+            places += DaviString::Format("%d~", i + 1);
+            names += DaviString::Format("%s~", table->Line(i)->m_name.Text());
+            scores += DaviString::Format("%5d~", table->Line(i)->m_score);
+        }
+    }
+    else {
+        CUnkScoreTable* table =
+            reinterpret_cast<CUnkScoreTable*>(reinterpret_cast<CDaviIniFile*>(tables)->SectionCount());
+        title = TextTable()->Unk0x004de250(0x72);
+        for (int i = 0; i < table->Count(); i++) {
+            places += DaviString::Format("%d~", i + 1);
+            names += DaviString::Format("%s~", table->Line(i)->m_name.Text());
+            scores += DaviString::Format("%5d~", table->Line(i)->m_score);
+        }
+    }
+    Unk0x0053ebe0(reinterpret_cast<CUnk0x00545180*>(this)->Unk0x00545180(), title);
+    Unk0x0053ebe0(reinterpret_cast<CUnk0x00549430*>(this)->Unk0x00549430(), title);
+    Unk0x0053ebe0(reinterpret_cast<CUnk0x00549470*>(this)->Unk0x00549470(), places);
+    Unk0x0053ebe0(reinterpret_cast<CUnk0x005494b0*>(this)->Unk0x005494b0(), names);
+    Unk0x0053ebe0(reinterpret_cast<CUnk0x0054b070*>(this)->Unk0x0054b070(), scores);
+}
