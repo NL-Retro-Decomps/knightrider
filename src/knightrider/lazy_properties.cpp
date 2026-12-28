@@ -80,6 +80,32 @@ void CUnkPropertyA::Unk0x004bf8f0(bool p_set, int p_bit)
 }
 #pragma auto_inline(on)
 
+// VTABLE: KNIGHTRIDER 0x006145c4
+class CUnkPropertyC : public CUnkNiProperty {
+public:
+    CUnkPropertyC()
+    {
+        m_unk0x18 = 0;
+        m_unk0x1c = 4;
+        m_unk0x20 = 0;
+        m_unk0x24 = -1;
+        m_unk0x28 = 0;
+        m_unk0x2c = 0;
+        m_unk0x30 = 3;
+        m_unk0x34 = 0;
+    }
+    virtual ~CUnkPropertyC();
+
+    char m_unk0x18; // 0x18
+    int m_unk0x1c;  // 0x1c
+    int m_unk0x20;  // 0x20
+    int m_unk0x24;  // 0x24
+    int m_unk0x28;  // 0x28
+    int m_unk0x2c;  // 0x2c
+    int m_unk0x30;  // 0x30
+    int m_unk0x34;  // 0x34
+};
+
 // A counted pointer to an engine object.
 template <class T>
 class CUnkNiPointer {
@@ -176,4 +202,23 @@ CUnkPropertyA* CUnkOtherPropertyOwnerA::Unk0x004f2470()
         m_unk0xc->m_flags |= 1;
     }
     return m_unk0xc;
+}
+
+class CUnkPropertyOwnerC {
+public:
+    CUnkPropertyC* Unk0x004f2970();
+
+    char m_unk0x00[0x54];
+    CUnkNiPointer<CUnkPropertyC> m_unk0x54; // 0x54
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2970
+CUnkPropertyC* CUnkPropertyOwnerC::Unk0x004f2970()
+{
+    if (!m_unk0x54) {
+        m_unk0x54 = new CUnkPropertyC;
+        m_unk0x54->m_unk0x18 = 0;
+        m_unk0x54->m_unk0x34 = 3;
+    }
+    return m_unk0x54;
 }
