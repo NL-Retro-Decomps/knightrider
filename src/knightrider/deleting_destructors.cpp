@@ -918,12 +918,34 @@ CNiDirectedTriangles::~CNiDirectedTriangles()
 // SYNTHETIC: KNIGHTRIDER 0x004e2a40
 // CNiDirectedTriangles::`scalar deleting destructor'
 
+// name guessed
+struct CUnkParticleSystemType {
+    char m_pad0x00[0x1a8];
+    float m_unk0x1a8[3];
+    char m_pad0x1b4[0xa0];
+    float m_unk0x254;
+};
+
 class NiParticleSystemNode {
 public:
     virtual ~NiParticleSystemNode();
 
 public:
     void* Unk0x004e32c0();
+
+    // name guessed
+    void Unk0x004e32f0();
+    // name guessed
+    void Unk0x004e3320(float p_unk1);
+    // name guessed
+    void Unk0x00581360(float p_unk1, int p_unk2);
+
+private:
+    char m_pad0x04[0x18];
+    float m_unk0x1c[3];
+    float m_unk0x28;
+    char m_pad0x2c[0xe4];
+    CUnkParticleSystemType* m_unk0x110;
 };
 
 // LIBRARY: KNIGHTRIDER 0x005809c0
@@ -1076,6 +1098,30 @@ extern CUnk0x0051e0a0 g_unk0x0065bc00;
 void* NiParticleSystemNode::Unk0x004e32c0()
 {
     return &g_unk0x0065bc00;
+}
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x004e32f0
+void NiParticleSystemNode::Unk0x004e32f0()
+{
+    m_unk0x1c[0] = m_unk0x110->m_unk0x1a8[0];
+    m_unk0x1c[1] = m_unk0x110->m_unk0x1a8[1];
+    m_unk0x28 = m_unk0x110->m_unk0x254;
+    m_unk0x1c[2] = m_unk0x110->m_unk0x1a8[2];
+}
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x004e3320
+void NiParticleSystemNode::Unk0x004e3320(float p_unk1)
+{
+    Unk0x00581360(p_unk1, 1);
+    Unk0x004e32f0();
+}
+
+// name guessed
+// STUB: KNIGHTRIDER 0x00581360
+void NiParticleSystemNode::Unk0x00581360(float p_unk1, int p_unk2)
+{
 }
 
 #pragma auto_inline(off)
