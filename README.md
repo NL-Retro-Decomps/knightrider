@@ -62,4 +62,6 @@ tools/setup.sh      # says what is still missing, and checks that your version o
 
 ## License
 
-Our code and notes are under the [MIT license](LICENSE). It does not cover the game: Knight Rider: The Game and its data are the property of their rights holders. This repository contains no game data and is meant for people who own the game. It is a fan project, not affiliated with Davilex, Universal or their successors.
+Our code and notes are under the [GNU General Public License, version 3 or later (GPL-3.0-or-later)](LICENSE), with an additional attribution term under GPL section 7(b) (see [NOTICE.md](NOTICE.md)). Any work containing this material must preserve the credit text ("Based on the Knight Rider: The Game decompilation by NL Retro Decomps / https://github.com/NL-Retro-Decomps/knightrider") in its Appropriate Legal Notices. New contributions come in under GPL-3.0-or-later with this term.
+
+Earlier versions published under the MIT License retain their notice in [LICENSES/MIT.txt](LICENSES/MIT.txt). The license does not cover the game: Knight Rider: The Game and its data are the property of their rights holders. This repository contains no game data and is meant for people who own the game. It is a fan project, not affiliated with Davilex, Universal or their successors.

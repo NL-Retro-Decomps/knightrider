@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 # Build the container and run a command in it, on this checkout.
 # Usage: docker/run.sh [command...]       (default: tools/check.sh)
 # Env:   TOOLCHAIN=folder with vs6sp3 (default: toolchain)
