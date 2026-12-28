@@ -36,6 +36,7 @@ public:
         m_object = p_other.m_object;
     }
 
+    bool operator!=(const T* p_other) const { return m_object != p_other; }
     T* operator->() const { return m_object; }
     T* Get() const { return m_object; }
 
