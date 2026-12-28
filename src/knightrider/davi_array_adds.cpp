@@ -6,12 +6,36 @@
 
 class CUnkAddItemA : public CDaviRC {};
 
+// With the choice written as below, the inlined growth compares the count with one, as the original does.
+template <>
+inline int DaviArray<CDaviRCPtr<CUnkAddItemA> >::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
 // TEMPLATE: KNIGHTRIDER 0x0048fdc0
 // DaviArray<CDaviRCPtr<CUnkAddItemA> >::Add
 
 template class DaviArray<CDaviRCPtr<CUnkAddItemA> >;
 
 class CUnkAddItemB : public CDaviRC {};
+
+// With the choice written as below, the inlined growth compares the count with one, as the original does.
+template <>
+inline int DaviArray<CDaviRCPtr<CUnkAddItemB> >::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
 
 // TEMPLATE: KNIGHTRIDER 0x004c5cb0
 // DaviArray<CDaviRCPtr<CUnkAddItemB> >::Add
@@ -33,6 +57,18 @@ public:
 
     int m_refs; // 0x04
 };
+
+// With the choice written as below, the inlined growth compares the count with one, as the original does.
+template <>
+inline int DaviArray<CDaviRCPtr<CUnkAddItemC> >::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
 
 // SYNTHETIC: KNIGHTRIDER 0x0043c360
 // CDaviRCPtr<CUnkAddItemC>::`scalar deleting destructor'

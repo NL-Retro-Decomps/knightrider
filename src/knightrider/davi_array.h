@@ -103,7 +103,10 @@ template <class T>
 int DaviArray<T>::NextCapacity(int p_needed) const
 {
     int extra = p_needed - m_count;
-    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (extra < m_count) {
+        extra = m_count;
+    }
+    int capacity = m_count + extra;
     if (capacity > 0x1fffffff) {
         capacity = 0x1fffffff;
     }
