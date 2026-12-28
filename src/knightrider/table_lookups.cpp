@@ -114,3 +114,6 @@ void Unk0x00602b60()
     g_unk0x0067573c = 0;
     g_unk0x00675740 = 0;
 }
+
+// GLOBAL: KNIGHTRIDER 0x006133fc
+extern const unsigned short g_unk0x006133fc = 1;
