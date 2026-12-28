@@ -14,6 +14,7 @@ namespace Daemon {
 class CArgument : public CDaviRC {
 public:
     CArgument(float p_value) : m_unk0x08(3) { m_unk0x10 = p_value; }
+    CArgument(const DaviString& p_text) : m_unk0x08(4) { m_unk0x0c = p_text; }
 
     virtual ~CArgument();
 
@@ -34,6 +35,7 @@ public:
     float Unk0x00556b80();
     const DaviString& Unk0x00556bf0();
     bool Unk0x00556ab0();
+    const float* Unk0x00556d50();
     int Unk0x00556b20();
 };
 
@@ -159,8 +161,18 @@ public:
     void Unk0x00435a20(float p_first, float p_second, int p_third);
 };
 
+struct CUnkScriptVector {
+    CUnkScriptVector(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
 class CUnkScriptTargets {
 public:
+    void Unk0x0041db20(const DaviString& p_name, CUnkScriptVector p_move);
+    void Unk0x0041dbd0(const DaviString& p_name, float p_progress);
     void Unk0x0041d8f0(const DaviString& p_name);
     void Unk0x0041d9b0(const DaviString& p_name);
     void Unk0x0041da80(const DaviString& p_name);
@@ -180,6 +192,7 @@ public:
     char m_unk0x04[0x3a4 - 0x04];
     void Unk0x00430710(int p_unk);
     void Unk0x00430740(int p_unk);
+    void Unk0x00430790(const DaviString& p_name);
     CUnk0x00435a60* Display() const { return reinterpret_cast<CUnk0x00435a60*>(m_unk0x494); }
 
     int m_unk0x3a4; // 0x3a4
@@ -190,11 +203,18 @@ public:
     CUnkScriptTargets* Targets() const { return reinterpret_cast<CUnkScriptTargets*>(m_unk0x498); }
 };
 
+struct CUnkScriptScale {
+    char m_unk0x00[0x28];
+    float m_unk0x28; // 0x28
+};
+
 class CUnkScriptPlayer {
 public:
     CDaviGameObject* Unk0x004b56b0(const DaviString& p_name);
 
-    char m_unk0x00[0xcc];
+    char m_unk0x00[0x60];
+    CUnkScriptScale* m_unk0x60; // 0x60
+    char m_unk0x64[0xcc - 0x64];
     CVehicle* m_unk0xcc; // 0xcc
 };
 
@@ -240,6 +260,27 @@ struct CUnkScriptActor {
     CUnkScriptBody* m_unk0x08; // 0x08
 };
 
+struct CUnkScriptSwitch {
+    char m_unk0x00[0x120];
+    DaviString m_unk0x120; // 0x120: the name
+    bool m_unk0x124;       // 0x124
+};
+
+class CUnk0x00508cd0 {
+public:
+    void Unk0x00508cd0();
+};
+
+class CUnkScriptCompilerBox {
+public:
+    void Unk0x00556910(const Daemon::CArgument& p_argument);
+};
+
+struct CUnkScriptZones {
+    char m_unk0x00[0x554];
+    char* m_unk0x554; // 0x554
+};
+
 class CUnkScriptWorld {
 public:
     char m_unk0x00[0x78];
@@ -250,7 +291,9 @@ public:
     CUnkScriptActor* m_unk0x88; // 0x88
     int m_unk0x8c;
     CUnkScriptPtr<CKittVehicle> m_unk0x90; // 0x90
-    char m_unk0x94[0xbc - 0x94];
+    CUnkScriptPtr<CUnkScriptSwitch>* m_unk0x94; // 0x94
+    unsigned int m_unk0x98;                     // 0x98
+    char m_unk0x9c[0xbc - 0x9c];
     float m_unk0xbc; // 0xbc
 };
 
@@ -291,6 +334,27 @@ struct CUnkScriptSoundBank {
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnkScriptSpeaker {
+public:
+    CUnkScriptSpeaker();
+    CUnkSoundHandle Unk0x004e8550(const DaviString& p_name);
+
+    static CUnkScriptSpeaker* Get();
+
+    char m_unk0x00[0x50];
+};
+
+// GLOBAL: KNIGHTRIDER 0x0065bbf0
+CUnkScriptSpeaker* g_unk0x0065bbf0;
+
+inline CUnkScriptSpeaker* CUnkScriptSpeaker::Get()
+{
+    if (!g_unk0x0065bbf0) {
+        g_unk0x0065bbf0 = new CUnkScriptSpeaker;
+    }
+    return g_unk0x0065bbf0;
+}
 
 static inline CVehicle* ScriptVehicle()
 {
@@ -384,6 +448,53 @@ void CUnkScriptDisplay::Unk0x00435a20(float p_first, float p_second, int p_third
 float Unk0x004cbad0(float p_value, float p_low, float p_high)
 {
     return p_value;
+}
+
+// STUB: KNIGHTRIDER 0x0041db20
+void CUnkScriptTargets::Unk0x0041db20(const DaviString& p_name, CUnkScriptVector p_move)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0041dbd0
+void CUnkScriptTargets::Unk0x0041dbd0(const DaviString& p_name, float p_progress)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00556d50
+const float* CUnkScriptValue::Unk0x00556d50()
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x00508cd0
+void CUnk0x00508cd0::Unk0x00508cd0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00556910
+void CUnkScriptCompilerBox::Unk0x00556910(const Daemon::CArgument& p_argument)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00556730
+Daemon::CArgument::~CArgument()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004e7ef0
+CUnkScriptSpeaker::CUnkScriptSpeaker()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004e8550
+CUnkSoundHandle CUnkScriptSpeaker::Unk0x004e8550(const DaviString& p_name)
+{
+    return CUnkSoundHandle();
+}
+
+// STUB: KNIGHTRIDER 0x00430790
+void CKittVehicle::Unk0x00430790(const DaviString& p_name)
+{
 }
 
 // STUB: KNIGHTRIDER 0x0052df60
@@ -618,28 +729,50 @@ Daemon::CArgument* MissionCommand0x00438200(CUnkScriptContext* p_context, int p_
     return new Daemon::CArgument(part);
 }
 
-// STUB: KNIGHTRIDER 0x004382b0
+// FUNCTION: KNIGHTRIDER 0x004382b0
 Daemon::CArgument* MissionCommand0x004382b0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x4382b0);
+    float progress = Unk0x004cbad0(p_arguments.m_items[1]->Unk0x00556b80(), 0.0f, 1.0f);
+    if (World()->m_unk0x90.Get()) {
+        CUnkScriptValue* value = p_arguments.m_items[0];
+        World()->m_unk0x90->Targets()->Unk0x0041dbd0(value->Unk0x00556bf0(), progress);
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00438320
+// FUNCTION: KNIGHTRIDER 0x00438320
 Daemon::CArgument* MissionCommand0x00438320(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x438320);
+    if (World()->m_unk0x90.Get()) {
+        reinterpret_cast<CUnk0x00508cd0*>(reinterpret_cast<char*>(World()->m_unk0x90.operator->()) + 0x324)
+            ->Unk0x00508cd0();
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00438350
+// Does not match yet: the vector is built through other registers and places on the stack.
+// FUNCTION: KNIGHTRIDER 0x00438350
 Daemon::CArgument* MissionCommand0x00438350(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x438350);
+    if (World()->m_unk0x90.Get()) {
+        float scale = World()->m_unk0x78->m_unk0x60->m_unk0x28;
+        const float* offset = p_arguments.m_items[1]->Unk0x00556d50();
+        CUnkScriptVector move(scale * offset[0], scale * offset[1], scale * offset[2]);
+        CUnkScriptValue* value = p_arguments.m_items[0];
+        World()->m_unk0x90->Targets()->Unk0x0041db20(value->Unk0x00556bf0(), move);
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004383f0
+// FUNCTION: KNIGHTRIDER 0x004383f0
 Daemon::CArgument* MissionCommand0x004383f0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x4383f0);
+    if (World()->m_unk0x90.Get()) {
+        CUnkScriptZones* zones = reinterpret_cast<CUnkScriptZones*>(World()->m_unk0x90.operator->());
+        reinterpret_cast<CUnkScriptCompilerBox*>(zones->m_unk0x554 + 0xc)
+            ->Unk0x00556910(Daemon::CArgument(DaviString("")));
+    }
+    return 0;
 }
 
 // STUB: KNIGHTRIDER 0x00438490
@@ -648,28 +781,51 @@ Daemon::CArgument* MissionCommand0x00438490(CUnkScriptContext* p_context, int p_
     return reinterpret_cast<Daemon::CArgument*>(0x438490);
 }
 
-// STUB: KNIGHTRIDER 0x004385b0
+// FUNCTION: KNIGHTRIDER 0x004385b0
 Daemon::CArgument* MissionCommand0x004385b0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x4385b0);
+    if (World()->m_unk0x90.Get()) {
+        CUnkScriptValue* value = p_arguments.m_items[0];
+        World()->m_unk0x90->Unk0x00430790(value->Unk0x00556bf0());
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004385f0
+// Does not match yet: a jump in the reading of the pointer differs.
+// FUNCTION: KNIGHTRIDER 0x004385f0
 Daemon::CArgument* MissionCommand0x004385f0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x4385f0);
+    DaviString name = p_arguments.m_items[0]->Unk0x00556bf0();
+    for (unsigned int i = 0; i < World()->m_unk0x98; i++) {
+        CUnkScriptSwitch* item = World()->m_unk0x94[i].Get();
+        if (item && !_strcmpi(item->m_unk0x120.Text(), name.Text())) {
+            item->m_unk0x124 = true;
+        }
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00438680
+// Does not match yet: a jump in the reading of the pointer differs.
+// FUNCTION: KNIGHTRIDER 0x00438680
 Daemon::CArgument* MissionCommand0x00438680(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x438680);
+    DaviString name = p_arguments.m_items[0]->Unk0x00556bf0();
+    for (unsigned int i = 0; i < World()->m_unk0x98; i++) {
+        CUnkScriptSwitch* item = World()->m_unk0x94[i].Get();
+        if (item && !_strcmpi(item->m_unk0x120.Text(), name.Text())) {
+            item->m_unk0x124 = false;
+        }
+    }
+    return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00438710
+// FUNCTION: KNIGHTRIDER 0x00438710
 Daemon::CArgument* MissionCommand0x00438710(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
-    return reinterpret_cast<Daemon::CArgument*>(0x438710);
+    DaviString name = p_arguments.m_items[0]->Unk0x00556bf0();
+    int sound = reinterpret_cast<int>(CUnkScriptSpeaker::Get()->Unk0x004e8550(name).m_sound);
+    reinterpret_cast<CUnkScriptSoundBank*>(g_unk0x0065b5f4)->m_sounds[sound]->Unk0x004d3680(0);
+    return 0;
 }
 
 // STUB: KNIGHTRIDER 0x00438790
