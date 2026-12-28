@@ -135,3 +135,74 @@ void CFormOptionsControls::Unk0x00552200()
     Unk0x0053e730(1, 1);
     Unk0x0053e730(2, 1);
 }
+
+class CFormHighScore : public CUnkButtonForm {
+public:
+    void Unk0x00544010();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00544010
+void CFormHighScore::Unk0x00544010()
+{
+    Unk0x0053e920(0, TextTable()->Unk0x004de250(0x68));
+    Unk0x0053e920(1, TextTable()->Unk0x004de250(0x68));
+    Unk0x0053e730(0, 0);
+    Unk0x0053e730(1, 1);
+    Unk0x0053e730(2, 0);
+}
+
+class CFormSplash : public CUnkButtonForm {
+public:
+    void Unk0x0054a1f0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a1f0
+void CFormSplash::Unk0x0054a1f0()
+{
+    Unk0x0053e920(0, TextTable()->Unk0x004de250(0x6b));
+    Unk0x0053e920(1, TextTable()->Unk0x004de250(0x68));
+    Unk0x0053e730(1, 1);
+    Unk0x0053e730(0, 1);
+    Unk0x0053e730(2, 0);
+}
+
+class CFormMissionCompleted : public CUnkButtonForm {
+public:
+    void Unk0x00544d60();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00544d60
+void CFormMissionCompleted::Unk0x00544d60()
+{
+    Unk0x0053e920(0, TextTable()->Unk0x004de250(0x67));
+    Unk0x0053e730(0, 1);
+    Unk0x0053e730(1, 0);
+    Unk0x0053e730(2, 0);
+}
+
+class CFormEnterName : public CUnkButtonForm {
+public:
+    void Unk0x00542f80();
+
+    char m_unk0x00[0x28c];
+    int m_unk0x28c; // 0x28c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00542f80
+void CFormEnterName::Unk0x00542f80()
+{
+    Unk0x0053e920(0, TextTable()->Unk0x004de250(0x6b));
+    Unk0x0053e920(1, TextTable()->Unk0x004de250(0x68));
+    Unk0x0053e920(2, TextTable()->Unk0x004de250(0x6f));
+    switch (m_unk0x28c) {
+    case 1:
+        Unk0x0053e730(1, 0);
+        break;
+    case 0:
+    case 2:
+        Unk0x0053e730(1, 1);
+        break;
+    }
+    Unk0x0053e730(0, 1);
+    Unk0x0053e730(2, 1);
+}
