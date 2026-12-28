@@ -660,7 +660,7 @@ public:
     virtual void Vb0();
     virtual void Unk0x00542600(); // vtable+0xb4
     virtual void Vb8();
-    virtual void Vbc();
+    virtual bool Unk0x0053e370(); // vtable+0xbc
     virtual void Vc0();
     virtual void Vc4();
     virtual void Vc8();
@@ -1120,6 +1120,16 @@ bool CFormDifficulty::Unk0x0053e320()
 // STUB: KNIGHTRIDER 0x0053e340
 void CFormMissionCompleted::Unk0x0053e340()
 {
+}
+
+// Slot 47 (vtable+0xbc) of the menu window vtables; no direct calls, it is reached through the table.
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x0053e370
+bool CFormDifficulty::Unk0x0053e370()
+{
+    m_unk0x284 = 1;
+    V8c(0);
+    return true;
 }
 #pragma auto_inline(on)
 
