@@ -1028,3 +1028,29 @@ bool CUnkControlsForm::Unk0x00551c30(CUnkKeyEvent* p_event, void* p_other)
     }
     return Unk0x0053e2a0(p_event, p_other);
 }
+
+// A form that sets two of its sliders by a percentage.
+class CUnkTwoSliderForm {
+public:
+    void Unk0x0054b7d0(int p_percent);
+    void Unk0x0054b970(int p_percent);
+
+    char m_unk0x00[0x2d4];
+    CDaviGameObject* m_unk0x2d4; // 0x2d4
+    char m_unk0x2d8[0x2e8 - 0x2d8];
+    CDaviGameObject* m_unk0x2e8; // 0x2e8
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054b7d0
+void CUnkTwoSliderForm::Unk0x0054b7d0(int p_percent)
+{
+    int range = CastSlider(m_unk0x2d4)->m_range;
+    CastSlider(m_unk0x2d4)->m_bar.Set(static_cast<int>((p_percent * 0.01f) * range));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054b970
+void CUnkTwoSliderForm::Unk0x0054b970(int p_percent)
+{
+    int range = CastSlider(m_unk0x2e8)->m_range;
+    CastSlider(m_unk0x2e8)->m_bar.Set(static_cast<int>((p_percent * 0.01f) * range));
+}
