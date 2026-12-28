@@ -1,0 +1,53 @@
+// The search of three sorted rows whose items the compare function takes by value. The names are ours.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_sorted_array.h"
+#include "davi_string.h"
+
+struct CUnkNumberedName {
+    int m_number;      // 0x00
+    DaviString m_name; // 0x04
+};
+
+struct CUnkNumberedPair {
+    int m_number;               // 0x00
+    CDaviRCPtr<CDaviRC> m_first;  // 0x04
+    CDaviRCPtr<CDaviRC> m_second; // 0x08
+};
+
+struct CUnkFlaggedName {
+    DaviString m_name; // 0x00
+    char m_flag;       // 0x04
+};
+
+template class DaviSortedArray<CUnkNumberedName, DaviString>;
+template class DaviSortedArray<CUnkNumberedPair, DaviString>;
+template class DaviSortedArray<CUnkFlaggedName, DaviString>;
+
+// Does not match yet.
+// TEMPLATE: KNIGHTRIDER 0x0043be20
+// DaviSortedArray<CUnkNumberedName,DaviString>::Search
+
+// Does not match yet.
+// TEMPLATE: KNIGHTRIDER 0x0043bfb0
+// DaviSortedArray<CUnkNumberedPair,DaviString>::Search
+
+// Does not match yet.
+// TEMPLATE: KNIGHTRIDER 0x0053a730
+// DaviSortedArray<CUnkFlaggedName,DaviString>::Search
+
+// SYNTHETIC: KNIGHTRIDER 0x0043b970
+// CUnkNumberedName::CUnkNumberedName
+
+// SYNTHETIC: KNIGHTRIDER 0x0043c3a0
+// CUnkNumberedPair::CUnkNumberedPair
+
+// SYNTHETIC: KNIGHTRIDER 0x0053a7f0
+// CUnkFlaggedName::CUnkFlaggedName
+
+// TEMPLATE: KNIGHTRIDER 0x0053a810
+// DaviArray<CUnkNumberedName>::operator[]
+
+// TEMPLATE: KNIGHTRIDER 0x0043c410
+// DaviArray<CUnkNumberedPair>::operator[]
