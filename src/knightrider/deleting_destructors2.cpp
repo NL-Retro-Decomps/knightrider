@@ -244,14 +244,44 @@ CRaceMenuNavigator::~CRaceMenuNavigator()
 // SYNTHETIC: KNIGHTRIDER 0x0051c7c0
 // CRaceMenuNavigator::`scalar deleting destructor'
 
-class CRaceMenuStateRequester {
+class CUnk0x0051d690 {
+public:
+    // name guessed; the real base owns the vtable pointer so this subobject sits at offset 0
+    virtual void V00();
+    void Unk0x0051d690(int p_unused);
+};
+
+// name guessed
+class CRaceMenuStateRequesterTarget {
+public:
+    char m_unk0x00[0x176];
+    char m_unk0x176;
+};
+
+// name guessed
+class CRaceMenuStateRequester : public CUnk0x0051d690 {
 public:
     virtual ~CRaceMenuStateRequester();
+    // name guessed
+    virtual void Unk0x0051d3f0(int p_unk);
+
+private:
+    char m_unk0x04[0x28];
+    CRaceMenuStateRequesterTarget* m_unk0x2c;
 };
 
 // STUB: KNIGHTRIDER 0x0051d220
 CRaceMenuStateRequester::~CRaceMenuStateRequester()
 {
+}
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x0051d3f0
+void CRaceMenuStateRequester::Unk0x0051d3f0(int p_unk)
+{
+    if (!m_unk0x2c->m_unk0x176) {
+        Unk0x0051d690(p_unk);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051d200
