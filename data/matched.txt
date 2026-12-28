@@ -178,6 +178,7 @@ knightrider 0x00414ed0 CUnk0x00414ed0::Unk0x00414ed0
 knightrider 0x00415370 CAppGameStatePause::`scalar deleting destructor'
 knightrider 0x00415710 CAppGameStatePause::Unk0x00415710
 knightrider 0x00415730 CAppGameStatePause::Unk0x00415730
+knightrider 0x00415af0 Unk0x00415af0
 knightrider 0x00415c40 CAppGameStatePlaying::`scalar deleting destructor'
 knightrider 0x00415c60 CAppGameStatePlaying::~CAppGameStatePlaying
 knightrider 0x004177a0 CUnk0x004177a0::Unk0x004177a0
@@ -1686,6 +1687,8 @@ knightrider 0x004c95f0 $CRT_CPP_Initializer(1283)
 knightrider 0x004c9600 $CRT_CPP_Initializer(1284)
 knightrider 0x004c9620 $CRT_CPP_Initializer(1285)
 knightrider 0x004c9630 $CRT_CPP_Initializer(1286)
+knightrider 0x004c9a90 Unk0x004c9a90
+knightrider 0x004c9aa0 Unk0x004c9aa0
 knightrider 0x004c9ab0 CUnk0x004c9ab0::Unk0x004c9ab0
 knightrider 0x004c9ac0 CUnk0x004c9ac0::Unk0x004c9ac0
 knightrider 0x004c9d50 CUnk0x004c9d50::Unk0x004c9d50
@@ -1703,6 +1706,7 @@ knightrider 0x004cab50 CForceSystem::`scalar deleting destructor'
 knightrider 0x004cafe0 CUnk0x004cafe0::Unk0x004cafe0
 knightrider 0x004caff0 CUnk0x004caff0::Unk0x004caff0
 knightrider 0x004cb1a0 IVP_SurfaceManager_Polygon::`scalar deleting destructor'
+knightrider 0x004cbb00 Unk0x004cbb00
 knightrider 0x004cbb10 IVP_Listener_Object::`scalar deleting destructor'
 knightrider 0x004cbb30 IVP_Listener_Object::~IVP_Listener_Object
 knightrider 0x004cbcd0 CUnk0x004cbcd0::Unk0x004cbcd0
@@ -1761,6 +1765,7 @@ knightrider 0x004d2600 Unk0x004d2600
 knightrider 0x004d2660 Unk0x004d2660
 knightrider 0x004d2760 CSndEngine::`scalar deleting destructor'
 knightrider 0x004d2870 Unk0x004d2870
+knightrider 0x004d3460 Unk0x004d3460
 knightrider 0x004d34e0 CSndSource::`scalar deleting destructor'
 knightrider 0x004d3770 CSndSource2d::`scalar deleting destructor'
 knightrider 0x004d37e0 CUnk0x004d37e0::Unk0x004d37e0
@@ -1905,6 +1910,7 @@ knightrider 0x004e0eb0 MemoryPool::Allocate(int)
 knightrider 0x004e0fa0 MemoryPool::Allocate(int, int *)
 knightrider 0x004e1090 MemoryPool::Free
 knightrider 0x004e18e0 CDaviLzssCodec::`scalar deleting destructor'
+knightrider 0x004e2000 Unk0x004e2000
 knightrider 0x004e2930 CDaviVideoPlayerPC::Unk0x004e2930
 knightrider 0x004e2940 $CRT_CPP_Initializer(1305)
 knightrider 0x004e2950 $CRT_CPP_Initializer(1306)
@@ -1995,6 +2001,7 @@ knightrider 0x004f5a70 Unk0x004f5a70
 knightrider 0x004f5ac0 Unk0x004f5ac0
 knightrider 0x004f5b10 Unk0x004f5b10
 knightrider 0x004f5b60 Unk0x004f5b60
+knightrider 0x004f5e80 Unk0x004f5e80
 knightrider 0x004f63f0 Unk0x004f63f0
 knightrider 0x004f6490 Unk0x004f6490
 knightrider 0x004f78f0 CEffectParticleTrailSettings::`scalar deleting destructor'
@@ -3129,6 +3136,7 @@ knightrider 0x005fed80 $CRT_CPP_Initializer(1900)
 knightrider 0x005ff140 CDaviNiCorona::Unk0x005ff140
 knightrider 0x005ff150 CDaviNiCorona::`scalar deleting destructor'
 knightrider 0x005ff1e0 CUnk0x005ff1e0::Unk0x005ff1e0
+knightrider 0x005ff3d0 Unk0x005ff3d0
 knightrider 0x006007a0 CDaviNiDynamicProjectedShadowQuad::`scalar deleting destructor'
 knightrider 0x00602020 CDaviNiDynamicProjectedShadowQuad::Unk0x00602020
 knightrider 0x006027a0 CDaviNiDynamicShadowMap::`scalar deleting destructor'

@@ -133,14 +133,6 @@ void* __fastcall Unk0x0052ee70(void* p_this)
     return *(void**)((char*)(*(void**)p_this) + 8);
 }
 
-// FUNCTION: KNIGHTRIDER 0x00428880
-extern const float g_unk0x0060e420;
-
-float __cdecl Unk0x00428880()
-{
-    return g_unk0x0060e420;
-}
-
 // FUNCTION: KNIGHTRIDER 0x004862f0
 float __fastcall Unk0x004862f0(void* p_this)
 {
@@ -217,3 +209,56 @@ void __fastcall Unk0x004d18f0(void* p_this)
     *(bool*)((char*)p_this + 0x10) = false;
     *(bool*)((char*)p_this + 0x11) = false;
 }
+
+// FUNCTION: KNIGHTRIDER 0x004cbb00
+void* __fastcall Unk0x004cbb00(void* p_this)
+{
+    *(void**)p_this = (void*)0x6135cc;
+    return p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d3460
+void* __fastcall Unk0x004d3460(void* p_this)
+{
+    *(int*)p_this = -1;
+    return p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004c9a90
+void __fastcall Unk0x004c9a90(void* p_this)
+{
+    *(float*)((char*)p_this + 4) = *(float*)((char*)p_this + 8) * *(float*)p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004c9aa0
+void __fastcall Unk0x004c9aa0(void* p_this)
+{
+    *(float*)((char*)p_this + 0x10) = *(float*)((char*)p_this + 0xc) * *(float*)p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e2000
+void* __fastcall Unk0x004e2000(void* p_this)
+{
+    *(void**)p_this = (void*)0x613c3c;
+    return p_this;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f5e80
+void __fastcall Unk0x004f5e80(void* p_this)
+{
+    *(int*)((char*)p_this + 0xc) = 0;
+    *(int*)((char*)p_this + 0x10) = 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x005ff3d0
+void* __fastcall Unk0x005ff3d0(void* p_this)
+{
+    return **(void***)((char*)p_this + 0xf0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00415af0
+void __fastcall Unk0x00415af0(void* p_this)
+{
+    *(char*)(*(int*)((char*)p_this + 0x2c) + 0x48) = *(char*)((char*)p_this + 0x7c);
+}
+
