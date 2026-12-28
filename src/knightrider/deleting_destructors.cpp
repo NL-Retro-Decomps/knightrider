@@ -8,6 +8,7 @@
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
 
 #pragma auto_inline(off)
 
@@ -73,6 +74,19 @@ CRaceMenuWindowBase::~CRaceMenuWindowBase()
 
 // SYNTHETIC: KNIGHTRIDER 0x0051def0
 // CRaceMenuWindowBase::`scalar deleting destructor'
+
+// name guessed
+// The camera property's name, returned by value (the virtual in slot 5 of its vtable).
+class CDaviCameraPropertyDynamicFollow {
+public:
+    virtual DaviString Unk0x00401b40();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00401b40
+DaviString CDaviCameraPropertyDynamicFollow::Unk0x00401b40()
+{
+    return "Follow";
+}
 
 class CAppCameraPropertyFollowVehicle {
 public:
