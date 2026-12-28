@@ -6,9 +6,12 @@
 
 class CUnkMenuNode;
 
-class CUnkMenuObject : public CDaviRC {
+class CUnkMenuObject : public CDaviRC {};
+
+// As in name_lookups.cpp: the lookup by name.
+class CUnk0x004b5270 {
 public:
-    CUnkMenuNode* Unk0x004b5270(const DaviString& p_name);
+    void* Unk0x004b5270(const DaviString& p_name);
 };
 
 class CUnkMenuNode {
@@ -19,28 +22,28 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00419440
 CUnkMenuNode* Unk0x00419440(void* p_unk, CDaviRCPtr<CUnkMenuObject> p_object)
 {
-    CUnkMenuNode* node = p_object->Unk0x004b5270("M_MemoryMenu");
+    CUnkMenuNode* node = static_cast<CUnkMenuNode*>(reinterpret_cast<CUnk0x004b5270*>(p_object.operator->())->Unk0x004b5270("M_MemoryMenu"));
     return node->Unk0x004a5340(p_unk, p_object.Get());
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041b010
 CUnkMenuNode* Unk0x0041b010(void* p_unk, CDaviRCPtr<CUnkMenuObject> p_object)
 {
-    CUnkMenuNode* node = p_object->Unk0x004b5270("WinRequesterInGame");
+    CUnkMenuNode* node = static_cast<CUnkMenuNode*>(reinterpret_cast<CUnk0x004b5270*>(p_object.operator->())->Unk0x004b5270("WinRequesterInGame"));
     return node->Unk0x004a5340(p_unk, p_object.Get());
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041b630
 CUnkMenuNode* Unk0x0041b630(void* p_unk, CDaviRCPtr<CUnkMenuObject> p_object)
 {
-    CUnkMenuNode* node = p_object->Unk0x004b5270("M_LoadScreen");
+    CUnkMenuNode* node = static_cast<CUnkMenuNode*>(reinterpret_cast<CUnk0x004b5270*>(p_object.operator->())->Unk0x004b5270("M_LoadScreen"));
     return node->Unk0x004a5340(p_unk, p_object.Get());
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053eff0
 CUnkMenuNode* Unk0x0053eff0(void* p_unk, CDaviRCPtr<CUnkMenuObject> p_object)
 {
-    CUnkMenuNode* node = p_object->Unk0x004b5270("MenuNavigation");
+    CUnkMenuNode* node = static_cast<CUnkMenuNode*>(reinterpret_cast<CUnk0x004b5270*>(p_object.operator->())->Unk0x004b5270("MenuNavigation"));
     return node->Unk0x004a5340(p_unk, p_object.Get());
 }
 
