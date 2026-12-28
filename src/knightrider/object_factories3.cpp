@@ -277,16 +277,32 @@ CVehicle* CVehicleType::Unk0x0050ed60(void* p_unk)
 
 class CAICheapTrafficVehicleType;
 
+class CAICheapTrafficVehicleUpdateState { // name guessed: the object at offset 0x2ec of CAICheapTrafficVehicle
+public:
+    void Unk0x00516140(int p_unk0, int p_unk1); // name guessed
+};
+
 class CAICheapTrafficVehicle {
 public:
     CAICheapTrafficVehicle(void* p_unk, CAICheapTrafficVehicleType* p_type);
 
 private:
-    char m_unk0x04[0x2ec];
+    char m_unk0x04[0x2e8];
+    CAICheapTrafficVehicleUpdateState* m_unk0x2ec; // name guessed
 
 public:
+    void VUnk0x18(int p_unk0, int p_unk1); // name guessed: vtable 0x00615b60 slot 6
+
     virtual ~CAICheapTrafficVehicle();
 };
+
+// Keeps the call to the empty STUB at 0x00516140 out of line; /Ob2 would delete it.
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00516140
+void CAICheapTrafficVehicleUpdateState::Unk0x00516140(int p_unk0, int p_unk1)
+{
+}
 
 class CAICheapTrafficVehicleType {
 public:
@@ -300,6 +316,12 @@ public:
 CAICheapTrafficVehicle* CAICheapTrafficVehicleType::Unk0x0051fac0(void* p_unk)
 {
     return new CAICheapTrafficVehicle(p_unk, this);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00521480
+void CAICheapTrafficVehicle::VUnk0x18(int p_unk0, int p_unk1)
+{
+    m_unk0x2ec->Unk0x00516140(p_unk0, p_unk1);
 }
 
 class CDGOTriggerVehicleRespawnType;
