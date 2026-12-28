@@ -354,16 +354,6 @@ void CUnkButtonForm::On0x0054af40(void* p_sender)
     reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053bbb0();
 }
 
-// STUB: KNIGHTRIDER 0x0054af80
-void CUnkButtonForm::On0x0054af80()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054b0b0
-void CUnkButtonForm::On0x0054b0b0()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0054bda0
 void CUnkButtonForm::On0x0054bda0()
 {
@@ -382,26 +372,6 @@ void CUnkButtonForm::On0x0054c870()
 
 // STUB: KNIGHTRIDER 0x0054c8d0
 void CUnkButtonForm::On0x0054c8d0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054c930
-void CUnkButtonForm::On0x0054c930()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054ca70
-void CUnkButtonForm::On0x0054ca70()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054cbc0
-void CUnkButtonForm::On0x0054cbc0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0054ccf0
-void CUnkButtonForm::On0x0054ccf0()
 {
 }
 

@@ -482,6 +482,43 @@ public:
 
 CUnk0x004ddfc0* Unk0x0053e620();
 
+// The type record of the control that shows a key.
+extern CUnk0x0051e0a0 g_unk0x0065a9e0;
+
+// The linker keeps this copy, so the address is given here; menu_window_focus.cpp has the same function.
+// FUNCTION: KNIGHTRIDER 0x0041bda0
+inline bool CDaviGameObject::IsKindOf(const CUnk0x0051e0a0* p_type) const
+{
+    for (const CUnk0x0051e0a0* type = GetType(); type; type = type->m_parent) {
+        if (type == p_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkControl* CastLabel(CDaviGameObject* p_object)
+{
+    return reinterpret_cast<CUnkControl*>(p_object ? (p_object->IsKindOf(&g_unk0x0065a9e0) ? p_object : 0) : 0);
+}
+
+class CUnkKeyData {
+public:
+    char m_unk0x00[0x0c];
+    int m_key; // 0x0c
+};
+
+class CUnkKeyEvent {
+public:
+    CUnkKeyData* m_data;
+};
+
+class CUnkKeysOwner {
+public:
+    char m_unk0x00[0x4c];
+    int m_unk0x4c; // 0x4c
+};
+
 class CUnkControlsForm : public CUnkButtonForm {
 public:
     int Unk0x00550c80(int p_key);
@@ -491,17 +528,26 @@ public:
     void Unk0x00550860(CUnkRowControl* p_control, bool p_on);
     void Unk0x0054f9c0(int p_row);
     void Unk0x005508b0();
+    bool Unk0x0053e2a0(CUnkKeyEvent* p_event, void* p_other);
+    bool Unk0x00551c30(CUnkKeyEvent* p_event, void* p_other);
     void Unk0x00551260();
 
-    char m_unk0x00[0x2c4];
+    char m_unk0x00[0x34];
+    CUnkKeysOwner* m_owner;          // 0x34
+    char m_unk0x38[0x2c4 - 0x38];
     CUnkControlSettings* m_settings; // 0x2c4
     char m_unk0x2c8[0x2d4 - 0x2c8];
     CDaviGameObject* m_slider;       // 0x2d4
-    char m_unk0x2d8[0x748 - 0x2d8];
+    char m_unk0x2d8[0x518 - 0x2d8];
+    CUnkKeyRow m_labels[14];         // 0x518
+    char m_unk0x630[0x748 - 0x630];
     CUnkKeyRow m_rows[14];           // 0x748
     char m_unk0x860[0x884 - 0x860];
     int m_changing;                  // 0x884
     int m_row;                       // 0x888
+    bool m_unk0x88c;                 // 0x88c
+    bool m_unk0x88d;                 // 0x88d
+    int m_unk0x890;                  // 0x890
 };
 
 #pragma auto_inline(off)
@@ -903,14 +949,82 @@ void CUnkControlsForm::Unk0x005508b0()
     Unk0x00550860(CastRow(m_rows[13].m_control), false);
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00551260
 void CUnkControlsForm::Unk0x00551260()
 {
     Unk0x00551280(reinterpret_cast<char*>(m_settings) + 0xe0);
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0053e5f0
 void CUnkButtonForm::Unk0x0053e5f0(CUnkControl* p_control, int p_id)
 {
     Unk0x0053ebe0(p_control, Unk0x0053e620()->Unk0x004de250(p_id));
+}
+
+// FUNCTION: KNIGHTRIDER 0x00551c30
+bool CUnkControlsForm::Unk0x00551c30(CUnkKeyEvent* p_event, void* p_other)
+{
+    if (m_changing == 1) {
+        if (p_event->m_data->m_key == 3000) {
+            Unk0x005508b0();
+            Unk0x00551260();
+            m_changing = 0;
+            m_unk0x88c = true;
+            m_unk0x88d = true;
+            m_unk0x890 = m_owner->m_unk0x4c;
+            return false;
+        }
+        CUnkControl* control;
+        switch (m_row) {
+        case 0:
+            control = CastLabel(m_labels[0].m_control);
+            break;
+        case 1:
+            control = CastLabel(m_labels[1].m_control);
+            break;
+        case 2:
+            control = CastLabel(m_labels[2].m_control);
+            break;
+        case 3:
+            control = CastLabel(m_labels[3].m_control);
+            break;
+        case 4:
+            control = CastLabel(m_labels[4].m_control);
+            break;
+        case 5:
+            control = CastLabel(m_labels[5].m_control);
+            break;
+        case 6:
+            control = CastLabel(m_labels[6].m_control);
+            break;
+        case 7:
+            control = CastLabel(m_labels[7].m_control);
+            break;
+        case 8:
+            control = CastLabel(m_labels[8].m_control);
+            break;
+        case 9:
+            control = CastLabel(m_labels[9].m_control);
+            break;
+        case 10:
+            control = CastLabel(m_labels[10].m_control);
+            break;
+        case 11:
+            control = CastLabel(m_labels[11].m_control);
+            break;
+        case 12:
+            control = CastLabel(m_labels[12].m_control);
+            break;
+        case 13:
+            control = CastLabel(m_labels[13].m_control);
+            break;
+        }
+        if (control) {
+            Unk0x0053e5f0(control, p_event->m_data->m_key);
+        }
+        return false;
+    }
+    return Unk0x0053e2a0(p_event, p_other);
 }

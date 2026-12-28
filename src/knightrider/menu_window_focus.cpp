@@ -74,7 +74,7 @@ public:
     virtual void Unk0x38();
     virtual const CUnk0x0051e0a0* GetType() const; // vtable+0x3c
 
-    // FUNCTION: KNIGHTRIDER 0x0041bda0
+    // 0x0041bda0; its annotation is in form_controls_texts.cpp.
     bool IsKindOf(const CUnk0x0051e0a0* p_type) const
     {
         for (const CUnk0x0051e0a0* type = GetType(); type; type = type->m_parent) {
