@@ -421,17 +421,85 @@ public:
     CUnkStringValue m_text; // 0x628
 };
 
+class CUnk0x005507e0 {
+public:
+    CUnkControl* Unk0x005507e0() const;
+};
+
+class CUnk0x00550820 {
+public:
+    CUnkControl* Unk0x00550820() const;
+};
+
+// The type record of CDaviMenuControlForm.
+extern CUnk0x0051e0a0 g_unk0x0065a8a0;
+
+class CUnkRowControl : public CDaviGameObject {
+public:
+    virtual void Unk0x40(int p_value);
+    virtual void Unk0x44(int p_value);
+    virtual void Unk0x48(int p_value);
+    virtual void Unk0x4c(int p_value);
+    virtual void Unk0x50(int p_value);
+    virtual void Unk0x54(int p_value);
+    virtual void Unk0x58(int p_value);
+    virtual void Unk0x5c(int p_value);
+    virtual void Unk0x60(int p_value);
+    virtual void Unk0x64(int p_value);
+    virtual void Unk0x68(int p_value);
+    virtual void Unk0x6c(int p_value);
+    virtual void Unk0x70(int p_value);
+    virtual void Unk0x74(int p_value);
+    virtual void Unk0x78(int p_value);
+    virtual void Unk0x7c(int p_value);
+    virtual void Unk0x80(int p_value);
+    virtual void Unk0x84(int p_value);
+    virtual void Unk0x88(bool p_on);
+    virtual void Unk0x8c(bool p_on);
+};
+
+static inline bool IsMenuForm(CDaviGameObject* p_object)
+{
+    for (const CUnk0x0051e0a0* type = p_object->GetType(); type; type = type->m_parent) {
+        if (type == &g_unk0x0065a8a0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkRowControl* CastRow(CDaviGameObject* p_object)
+{
+    return static_cast<CUnkRowControl*>(p_object ? (IsMenuForm(p_object) ? p_object : 0) : 0);
+}
+
+// A row of the list of keys.
+class CUnkKeyRow {
+public:
+    CDaviGameObject* m_control;
+    char m_unk0x04[0x10];
+};
+
+CUnk0x004ddfc0* Unk0x0053e620();
+
 class CUnkControlsForm : public CUnkButtonForm {
 public:
     int Unk0x00550c80(int p_key);
     int Unk0x00550cb0(int p_key);
     DaviString Unk0x00551b80(int p_key, bool p_first);
     void Unk0x00551280(void* p_keys);
+    void Unk0x00550860(CUnkRowControl* p_control, bool p_on);
+    void Unk0x0054f9c0(int p_row);
 
     char m_unk0x00[0x2c4];
     CUnkControlSettings* m_settings; // 0x2c4
     char m_unk0x2c8[0x2d4 - 0x2c8];
     CDaviGameObject* m_slider;       // 0x2d4
+    char m_unk0x2d8[0x748 - 0x2d8];
+    CUnkKeyRow m_rows[14];           // 0x748
+    char m_unk0x860[0x884 - 0x860];
+    int m_changing;                  // 0x884
+    int m_row;                       // 0x888
 };
 
 #pragma auto_inline(off)
@@ -499,6 +567,25 @@ DaviString CUnkControlsForm::Unk0x00551b80(int p_key, bool p_first)
     }
     return TextTable()->Unk0x004de250(Unk0x00550cb0(p_key));
 }
+// FUNCTION: KNIGHTRIDER 0x0053e620
+CUnk0x004ddfc0* Unk0x0053e620()
+{
+    return TextTable();
+}
+
+// FUNCTION: KNIGHTRIDER 0x00550860
+void CUnkControlsForm::Unk0x00550860(CUnkRowControl* p_control, bool p_on)
+{
+    if (p_on) {
+        p_control->Unk0x88(p_on);
+        p_control->Unk0x8c(p_on);
+    }
+    else {
+        p_control->Unk0x8c(false);
+        p_control->Unk0x88(false);
+    }
+}
+
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00551280
@@ -703,4 +790,94 @@ void CUnkControlsForm::Unk0x00551280(void* p_keys)
     float fraction = m_settings->m_percent * 0.01f;
     int value = static_cast<int>(CastSlider(m_slider)->m_range * fraction + 0.5f);
     CastSlider(m_slider)->m_bar.Set(value);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054f9c0
+void CUnkControlsForm::Unk0x0054f9c0(int p_row)
+{
+    if (m_changing) {
+        return;
+    }
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x005507e0*>(this)->Unk0x005507e0(),
+        Unk0x0053e620()->Unk0x004de250(0x157e)
+    );
+    Unk0x0053ebe0(
+        reinterpret_cast<CUnk0x00550820*>(this)->Unk0x00550820(),
+        Unk0x0053e620()->Unk0x004de250(0x157e)
+    );
+    switch (p_row) {
+    case 0:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005500e0*>(this)->Unk0x005500e0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550460*>(this)->Unk0x00550460(), "");
+        Unk0x00550860(CastRow(m_rows[0].m_control), true);
+        break;
+    case 1:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550120*>(this)->Unk0x00550120(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005504a0*>(this)->Unk0x005504a0(), "");
+        Unk0x00550860(CastRow(m_rows[1].m_control), true);
+        break;
+    case 2:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550160*>(this)->Unk0x00550160(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005504e0*>(this)->Unk0x005504e0(), "");
+        Unk0x00550860(CastRow(m_rows[2].m_control), true);
+        break;
+    case 3:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005501a0*>(this)->Unk0x005501a0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550520*>(this)->Unk0x00550520(), "");
+        Unk0x00550860(CastRow(m_rows[3].m_control), true);
+        break;
+    case 4:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005501e0*>(this)->Unk0x005501e0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550560*>(this)->Unk0x00550560(), "");
+        Unk0x00550860(CastRow(m_rows[4].m_control), true);
+        break;
+    case 5:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550220*>(this)->Unk0x00550220(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005505a0*>(this)->Unk0x005505a0(), "");
+        Unk0x00550860(CastRow(m_rows[5].m_control), true);
+        break;
+    case 6:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550260*>(this)->Unk0x00550260(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005505e0*>(this)->Unk0x005505e0(), "");
+        Unk0x00550860(CastRow(m_rows[6].m_control), true);
+        break;
+    case 7:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005502a0*>(this)->Unk0x005502a0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550620*>(this)->Unk0x00550620(), "");
+        Unk0x00550860(CastRow(m_rows[7].m_control), true);
+        break;
+    case 8:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005502e0*>(this)->Unk0x005502e0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550660*>(this)->Unk0x00550660(), "");
+        Unk0x00550860(CastRow(m_rows[8].m_control), true);
+        break;
+    case 9:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550320*>(this)->Unk0x00550320(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005506a0*>(this)->Unk0x005506a0(), "");
+        Unk0x00550860(CastRow(m_rows[9].m_control), true);
+        break;
+    case 10:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550360*>(this)->Unk0x00550360(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005506e0*>(this)->Unk0x005506e0(), "");
+        Unk0x00550860(CastRow(m_rows[10].m_control), true);
+        break;
+    case 11:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005503a0*>(this)->Unk0x005503a0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550720*>(this)->Unk0x00550720(), "");
+        Unk0x00550860(CastRow(m_rows[11].m_control), true);
+        break;
+    case 12:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005503e0*>(this)->Unk0x005503e0(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550760*>(this)->Unk0x00550760(), "");
+        Unk0x00550860(CastRow(m_rows[12].m_control), true);
+        break;
+    case 13:
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x00550420*>(this)->Unk0x00550420(), "");
+        Unk0x0053ebe0(reinterpret_cast<CUnk0x005507a0*>(this)->Unk0x005507a0(), "");
+        Unk0x00550860(CastRow(m_rows[13].m_control), true);
+        break;
+    }
+    m_row = p_row;
+    m_changing = 1;
 }
