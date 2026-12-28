@@ -453,6 +453,35 @@ CUnk0x004cc140::CUnk0x004cc140()
 {
 }
 
+// The vtable addresses below are the game's (data/classes.tsv: CPhysicalObject and CMapObject);
+// the class and member names are ours. The sizes are what the program passes to operator new.
+// VTABLE: KNIGHTRIDER 0x00613658
+class CUnk0x004cc580 { // name guessed
+public:
+    CUnk0x004cc580();
+
+    virtual ~CUnk0x004cc580() { }
+
+    char m_unk0x004[0xc0]; // the program allocates 0xc4 bytes for the object
+};
+
+// STUB: KNIGHTRIDER 0x004cc580
+CUnk0x004cc580::CUnk0x004cc580()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00613938
+class CUnkObject0x004d2600 : public CUnk0x004cc580 { // name guessed
+public:
+    CUnkObject0x004d2600() { }
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d2600
+CUnkObject0x004d2600* Unk0x004d2600()
+{
+    return new CUnkObject0x004d2600;
+}
+
 CUnkObject0x004cf1d0* Unk0x004d2660();
 
 // FUNCTION: KNIGHTRIDER 0x004d2660

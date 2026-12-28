@@ -361,6 +361,7 @@ public:
     bool Unk0x00541cf0();
     void Unk0x00541ab0();
     void Unk0x00541790();
+    void On0x00541e10(void* p_sender); // name guessed
 };
 
 class CUnk0x0051e0a0;
