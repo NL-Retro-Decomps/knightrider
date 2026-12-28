@@ -1,27 +1,12 @@
+#include "davi_language.h"
+#include "davi_string.h"
+
 #include <stddef.h>
 
 // The methods that give the buttons of six forms their text and state. The form names are the game's (from its
 // RTTI); the other classes, the functions and the arguments are ours. The text table is made on first use.
 
-// The class and the global as small_calls.cpp has them; the text of a number is read from it.
-class CUnk0x004ddfc0 {
-public:
-    CUnk0x004ddfc0();
-    const char* Unk0x004de250(int p_id);
-
-    char m_unk0x00[0x1c];
-};
-
 extern CUnk0x004ddfc0* g_unk0x0065b624;
-
-// The two functions called are not reconstructed yet; the stubs give them their names.
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004de250
-const char* CUnk0x004ddfc0::Unk0x004de250(int p_id)
-{
-    return 0;
-}
-#pragma auto_inline(on)
 
 static inline CUnk0x004ddfc0* TextTable()
 {
@@ -31,16 +16,53 @@ static inline CUnk0x004ddfc0* TextTable()
     return g_unk0x0065b624;
 }
 
+class CUnkControl;
+
+// As in control_casts.cpp: the three readers of a control of the object the form points to.
+class CUnk0x0053e9a0 {
+public:
+    CUnkControl* Unk0x0053e9a0() const;
+};
+
+class CUnk0x0053e9e0 {
+public:
+    CUnkControl* Unk0x0053e9e0() const;
+};
+
+class CUnk0x00545180 {
+public:
+    CUnkControl* Unk0x00545180() const;
+};
+
 class CUnkButtonForm {
 public:
     void Unk0x0053e730(int p_unk1, int p_unk2);
-    void Unk0x0053e920(int p_button, const char* p_text);
+    void Unk0x0053e920(int p_button, const DaviString& p_text);
+    void Unk0x0053ebe0(CUnkControl* p_control, DaviString p_text);
+};
+
+class CUnkButtonFormMembers : public CUnkButtonForm {
+public:
+    char m_unk0x00[0x2ac];
+    void* m_unk0x2ac; // 0x2ac
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053e920
-void CUnkButtonForm::Unk0x0053e920(int p_button, const char* p_text)
+// FUNCTION: KNIGHTRIDER 0x0053e920
+void CUnkButtonForm::Unk0x0053e920(int p_button, const DaviString& p_text)
 {
+    CUnkButtonFormMembers* form = static_cast<CUnkButtonFormMembers*>(this);
+    switch (p_button) {
+    case 0:
+        Unk0x0053ebe0(static_cast<CUnk0x00545180*>(form->m_unk0x2ac)->Unk0x00545180(), p_text);
+        break;
+    case 1:
+        Unk0x0053ebe0(static_cast<CUnk0x0053e9e0*>(form->m_unk0x2ac)->Unk0x0053e9e0(), p_text);
+        break;
+    case 2:
+        Unk0x0053ebe0(static_cast<CUnk0x0053e9a0*>(form->m_unk0x2ac)->Unk0x0053e9a0(), p_text);
+        break;
+    }
 }
 #pragma auto_inline(on)
 
