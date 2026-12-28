@@ -102,7 +102,11 @@ public:
 
 class CUnkScriptSpm {
 public:
-    char m_unk0x00[0xa0];
+    char m_unk0x00[0x24];
+    void* m_unk0x24; // 0x24
+    char m_unk0x28[0x90 - 0x28];
+    int m_unk0x90; // 0x90: the difficulty
+    char m_unk0x94[0xa0 - 0x94];
     int m_unk0xa0;  // 0xa0
     bool m_unk0xa4; // 0xa4
     char m_unk0xa5;
@@ -332,7 +336,8 @@ public:
     int m_unk0xa8;
     CUnkScriptPtr<CUnkScriptSoundTrigger>* m_unk0xac; // 0xac
     int m_unk0xb0;                                    // 0xb0
-    char m_unk0xb4[0xbc - 0xb4];
+    int m_unk0xb4;
+    int m_unk0xb8; // 0xb8: the mission
     float m_unk0xbc; // 0xbc
 };
 
@@ -831,11 +836,6 @@ Daemon::CArgument* MissionCommand0x004383f0(CUnkScriptContext* p_context, int p_
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00438490
-Daemon::CArgument* MissionCommand0x00438490(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
-{
-    return reinterpret_cast<Daemon::CArgument*>(0x438490);
-}
 
 // FUNCTION: KNIGHTRIDER 0x004385b0
 Daemon::CArgument* MissionCommand0x004385b0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)

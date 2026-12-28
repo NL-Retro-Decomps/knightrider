@@ -72,4 +72,8 @@ private:
 
 extern CAppMissionCompiler* g_unk0x00659464;
 
+// Defined in mission_difficulty.cpp.
+Daemon::CArgument* MissionCommand0x00438490(CUnkScriptContext* p_context, int p_unused,
+    CUnkScriptArguments& p_arguments);
+
 #endif
