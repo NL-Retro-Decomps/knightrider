@@ -27,7 +27,9 @@ class CDaviObjectVirtualNoCopy : public CDaviObjectVirtual {
 // VTABLE: KNIGHTRIDER 0x0060e608
 class CDaviRC : public CDaviObjectVirtualNoCopy {
 public:
+    // FUNCTION: KNIGHTRIDER 0x00422330
     CDaviRC() : m_refs(0) {}
+
 
     void AddRef() { m_refs++; }
     void Release()
