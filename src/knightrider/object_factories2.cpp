@@ -241,7 +241,7 @@ class CDaviMenuControlButton {
 public:
     CDaviMenuControlButton(void* p_unk, CDaviMenuControlButtonType* p_type);
 
-    char m_unk0x00[0x3cc];
+    char m_unk0x04[0x3c8];    // 0x04; the vtable pointer is at 0x00
     CUnkByteList m_list;      // 0x3cc
     char m_unk0x3fc[0x30];    // 0x3fc
     char m_unk0x42c;          // 0x42c
@@ -249,7 +249,50 @@ public:
 
 public:
     void* Unk0x00492820();
-    void Select(char p_index); // name guessed
+
+    // The virtual slots are numbered by their offset in the table at 0x00611254. Only the slots a matched
+    // function needs are written out; the fillers have no body and the table is never written here.
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual void V7c();
+    virtual void V80();
+    virtual void V84();
+    virtual void V88();
+    virtual void V8c();
+    virtual void V90();
+    virtual void V94();
+    virtual void Select(char p_index); // name guessed: slot 38 (0x98)
+
+    bool Unk0x00492b30(int p_unk0, int p_unk1, int p_unk2); // name guessed: vtable slot 25
 };
 
 class CDaviMenuControlButtonType {
@@ -575,6 +618,16 @@ void* CDaviMenuControlButton::Unk0x00492820()
 {
     return &g_unk0x0065a898;
 }
+
+// vtable slot 25: clears a flag, selects nothing, returns false.
+// FUNCTION: KNIGHTRIDER 0x00492b30
+bool CDaviMenuControlButton::Unk0x00492b30(int p_unk0, int p_unk1, int p_unk2) // name guessed
+{
+    m_unk0x42d[0] = 0;
+    Select(0);
+    return false;
+}
+
 
 // The button notes that something was pressed while nothing was selected yet, then selects.
 // FUNCTION: KNIGHTRIDER 0x00492c90
