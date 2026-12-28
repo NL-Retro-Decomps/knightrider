@@ -453,7 +453,7 @@ void CUnkFormSlider::Unk0x0053bbb0()
 }
 
 // STUB: KNIGHTRIDER 0x0053e730
-void CUnkButtonForm::Unk0x0053e730(int p_unk1, int p_unk2)
+void CUnkButtonForm::Unk0x0053e730(int p_unk1, bool p_unk2)
 {
 }
 
