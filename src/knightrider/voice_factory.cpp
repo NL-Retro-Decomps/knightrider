@@ -22,15 +22,14 @@ public:
 class CVoice2d {
 public:
     CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
+    virtual ~CVoice2d();
 
-    char m_unk0x00[0x24];
+    char m_unk0x04[0x24 - 0x04];
 };
 
-class CVoiceMusic {
+class CVoiceMusic : public CVoice2d {
 public:
     CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk);
-
-    char m_unk0x00[0x24];
 };
 
 class CVoice3d {
@@ -81,6 +80,13 @@ CVoice3d* CUnkVoiceFactory::Unk0x004d77e0(const DaviString& p_name, int p_voice,
     return new CVoice3d(definition, p_voice);
 }
 
+// Music is a voice without the third dimension: its definition is passed on as one of those.
+// FUNCTION: KNIGHTRIDER 0x004d86e0
+CVoiceMusic::CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk)
+    : CVoice2d(*reinterpret_cast<const CDaviRCPtr<CSoundDef2d>*>(&p_definition), p_unk)
+{
+}
+
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004d6cc0
 CUnkSoundBank* Unk0x004d6cc0()
@@ -93,10 +99,6 @@ CVoice2d::CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d86e0
-CVoiceMusic::CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk)
-{
-}
 
 // STUB: KNIGHTRIDER 0x004d8110
 CVoice3d::CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk)
