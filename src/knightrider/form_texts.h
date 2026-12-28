@@ -366,6 +366,7 @@ class CFormDebriefMission : public CUnkPlayerForm {
 public:
     bool Unk0x00541cf0();
     void Unk0x00541ab0();
+    void Unk0x00541790();
 };
 
 class CUnk0x0051e0a0;
