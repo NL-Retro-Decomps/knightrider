@@ -3,7 +3,7 @@
 <!-- status -->
 | Matching | Port | Progress |
 |---|---|---|
-| 110 of 7,435 functions, 0.9% of the bytes | Not started | [knightrider.retrodecomps.nl](https://knightrider.retrodecomps.nl) |
+| 2,881 of 7,664 functions, 8.9% of the bytes | Not started | [knightrider.retrodecomps.nl](https://knightrider.retrodecomps.nl) |
 <!-- /status -->
 
 **The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.

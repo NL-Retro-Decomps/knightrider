@@ -1,16 +1,1627 @@
 # Functions that match, written by tools/check.sh --update. Do not edit by hand.
+knightrider 0x00401030 $CRT_CPP_Initializer(1)
+knightrider 0x00401040 $CRT_CPP_Initializer(2)
+knightrider 0x004010a0 $CRT_CPP_Initializer(3)
+knightrider 0x004010b0 $CRT_CPP_Initializer(4)
+knightrider 0x004010d0 $CRT_CPP_Initializer(5)
+knightrider 0x004010e0 $CRT_CPP_Initializer(6)
+knightrider 0x00401100 $CRT_CPP_Initializer(7)
+knightrider 0x00401110 $CRT_CPP_Initializer(8)
+knightrider 0x00401130 $CRT_CPP_Initializer(9)
+knightrider 0x00401140 $CRT_CPP_Initializer(10)
+knightrider 0x00401160 $CRT_CPP_Initializer(11)
+knightrider 0x00401170 $CRT_CPP_Initializer(12)
+knightrider 0x00401180 $CRT_CPP_Initializer(13)
+knightrider 0x00401190 $CRT_CPP_Initializer(14)
+knightrider 0x004011a0 $CRT_CPP_Initializer(15)
+knightrider 0x004011b0 $CRT_CPP_Initializer(16)
+knightrider 0x004011c0 $CRT_CPP_Initializer(17)
+knightrider 0x004011d0 $CRT_CPP_Initializer(18)
+knightrider 0x004011e0 $CRT_CPP_Initializer(19)
+knightrider 0x004011f0 $CRT_CPP_Initializer(20)
+knightrider 0x00401200 $CRT_CPP_Initializer(21)
+knightrider 0x00401210 $CRT_CPP_Initializer(22)
+knightrider 0x00401220 $CRT_CPP_Initializer(23)
+knightrider 0x00401230 $CRT_CPP_Initializer(24)
+knightrider 0x00401240 $CRT_CPP_Initializer(25)
+knightrider 0x00401250 $CRT_CPP_Initializer(26)
+knightrider 0x00401260 $CRT_CPP_Initializer(27)
+knightrider 0x00401270 $CRT_CPP_Initializer(28)
+knightrider 0x00401280 $CRT_CPP_Initializer(29)
+knightrider 0x00401290 $CRT_CPP_Initializer(30)
+knightrider 0x004012a0 $CRT_CPP_Initializer(31)
+knightrider 0x004012b0 $CRT_CPP_Initializer(32)
+knightrider 0x004012c0 $CRT_CPP_Initializer(33)
+knightrider 0x004012d0 $CRT_CPP_Initializer(34)
+knightrider 0x004012e0 $CRT_CPP_Initializer(35)
+knightrider 0x004012f0 $CRT_CPP_Initializer(36)
+knightrider 0x00401300 $CRT_CPP_Initializer(37)
+knightrider 0x00401310 $CRT_CPP_Initializer(38)
+knightrider 0x00401320 $CRT_CPP_Initializer(39)
+knightrider 0x00401330 $CRT_CPP_Initializer(40)
+knightrider 0x00401340 $CRT_CPP_Initializer(41)
+knightrider 0x00401350 $CRT_CPP_Initializer(42)
+knightrider 0x00401360 $CRT_CPP_Initializer(43)
+knightrider 0x00401370 $CRT_CPP_Initializer(44)
+knightrider 0x00401380 $CRT_CPP_Initializer(45)
+knightrider 0x00401390 $CRT_CPP_Initializer(46)
+knightrider 0x004013a0 $CRT_CPP_Initializer(47)
+knightrider 0x004013b0 $CRT_CPP_Initializer(48)
+knightrider 0x004013c0 $CRT_CPP_Initializer(49)
+knightrider 0x004013d0 $CRT_CPP_Initializer(50)
+knightrider 0x004013e0 $CRT_CPP_Initializer(51)
+knightrider 0x004013f0 $CRT_CPP_Initializer(52)
+knightrider 0x00401400 $CRT_CPP_Initializer(53)
+knightrider 0x00401410 $CRT_CPP_Initializer(54)
+knightrider 0x00401730 $CRT_CPP_Initializer(55)
+knightrider 0x00401740 $CRT_CPP_Initializer(56)
+knightrider 0x00401750 $CRT_CPP_Initializer(57)
+knightrider 0x00401760 $CRT_CPP_Initializer(58)
+knightrider 0x00401780 $CRT_CPP_Initializer(59)
+knightrider 0x00401790 $CRT_CPP_Initializer(60)
+knightrider 0x004017a0 $CRT_CPP_Initializer(61)
+knightrider 0x004017b0 $CRT_CPP_Initializer(62)
+knightrider 0x004017d0 $CRT_CPP_Initializer(63)
+knightrider 0x004017e0 $CRT_CPP_Initializer(64)
+knightrider 0x004017f0 $CRT_CPP_Initializer(65)
+knightrider 0x00401800 $CRT_CPP_Initializer(66)
+knightrider 0x00401820 $CRT_CPP_Initializer(67)
+knightrider 0x00401830 $CRT_CPP_Initializer(68)
+knightrider 0x00401840 $CRT_CPP_Initializer(69)
+knightrider 0x00401850 $CRT_CPP_Initializer(70)
+knightrider 0x00401870 $CRT_CPP_Initializer(71)
+knightrider 0x00401880 $CRT_CPP_Initializer(72)
+knightrider 0x00401890 $CRT_CPP_Initializer(73)
+knightrider 0x004018a0 $CRT_CPP_Initializer(74)
+knightrider 0x004018c0 $CRT_CPP_Initializer(75)
+knightrider 0x004018d0 $CRT_CPP_Initializer(76)
+knightrider 0x004018e0 $CRT_CPP_Initializer(77)
+knightrider 0x004018f0 $CRT_CPP_Initializer(78)
+knightrider 0x00401910 $CRT_CPP_Initializer(79)
+knightrider 0x00401920 $CRT_CPP_Initializer(80)
+knightrider 0x00401930 $CRT_CPP_Initializer(81)
+knightrider 0x00401940 $CRT_CPP_Initializer(82)
+knightrider 0x00401960 $CRT_CPP_Initializer(83)
+knightrider 0x00401970 $CRT_CPP_Initializer(84)
+knightrider 0x00401980 $CRT_CPP_Initializer(85)
+knightrider 0x00401990 $CRT_CPP_Initializer(86)
+knightrider 0x004019b0 $CRT_CPP_Initializer(87)
+knightrider 0x004019c0 $CRT_CPP_Initializer(88)
+knightrider 0x004019d0 $CRT_CPP_Initializer(89)
+knightrider 0x004019e0 $CRT_CPP_Initializer(90)
+knightrider 0x00401b60 CAppCameraPropertyFollowVehicle::`scalar deleting destructor'
+knightrider 0x00401c20 CDaviRC::DeleteThis
 knightrider 0x00401c40 CDaviRC::Release
+knightrider 0x00402970 IVP_Ray_Hit_Listener::~IVP_Ray_Hit_Listener
+knightrider 0x00403590 CAppCameraPropertyStaticEventView::`scalar deleting destructor'
+knightrider 0x00403ea0 NiAlphaProperty::Unk0x00403ea0
+knightrider 0x00403eb0 NiAlphaProperty::`scalar deleting destructor'
+knightrider 0x00403ee0 Unk0x00403ee0
+knightrider 0x00403ef0 NiVertexColorProperty::Unk0x00403ef0
+knightrider 0x00403f00 CUnk0x00403f00::Unk0x00403f00
+knightrider 0x00403f10 NiZBufferProperty::Unk0x00403f10
+knightrider 0x00403f20 NiZBufferProperty::`scalar deleting destructor'
+knightrider 0x00403f50 CUnk0x00403f50::Unk0x00403f50
+knightrider 0x00404040 CAppCameraPropertyStaticDebugInfo::`scalar deleting destructor'
+knightrider 0x004043e0 CAppCameraPropertyStaticDebugInfo::Unk0x004043e0
+knightrider 0x00404450 CAppCameraPropertyStaticKittInfo::`scalar deleting destructor'
+knightrider 0x00404aa0 CAppCameraPropertyStaticKittInfo::Unk0x00404aa0
+knightrider 0x00404b60 CAppCameraPropertyStaticKnightVision::`scalar deleting destructor'
+knightrider 0x00405790 CAppCameraPropertyStaticSuperPursuitMode::`scalar deleting destructor'
+knightrider 0x00405ed0 CAppCameraPropertyStaticTargetInspect::`scalar deleting destructor'
+knightrider 0x00406bf0 CUnk0x00406bf0::Unk0x00406bf0
+knightrider 0x00407540 CAppCameraPropertyStaticTargetView::`scalar deleting destructor'
+knightrider 0x00408210 $CRT_CPP_Initializer(void)
+knightrider 0x00408230 $CRT_CPP_Initializer(void)
+knightrider 0x004082f0 $CRT_CPP_Initializer(109)
+knightrider 0x00408300 $CRT_CPP_Initializer(110)
+knightrider 0x00408310 $CRT_CPP_Initializer(111)
+knightrider 0x00408320 $CRT_CPP_Initializer(112)
+knightrider 0x00408360 $CRT_CPP_Initializer(113)
+knightrider 0x00408370 $CRT_CPP_Initializer(114)
+knightrider 0x00408380 $CRT_CPP_Initializer(115)
+knightrider 0x00408390 $CRT_CPP_Initializer(116)
+knightrider 0x004083d0 $CRT_CPP_Initializer(117)
+knightrider 0x004083e0 $CRT_CPP_Initializer(118)
+knightrider 0x004083f0 $CRT_CPP_Initializer(119)
+knightrider 0x00408400 $CRT_CPP_Initializer(120)
+knightrider 0x00408450 $CRT_CPP_Initializer(122)
+knightrider 0x00408490 $CRT_CPP_Initializer(124)
+knightrider 0x004084d0 $CRT_CPP_Initializer(126)
+knightrider 0x00408510 $CRT_CPP_Initializer(128)
+knightrider 0x00408b80 CDaviObjectVirtualNoCopy::CDaviObjectVirtualNoCopy
+knightrider 0x00408b90 CAppCameraPropertyStaticTargetView::CLocator::`scalar deleting destructor'
+knightrider 0x004097d0 CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
+knightrider 0x0040ad80 CUnk0x0040ad80::Unk0x0040ad80
+knightrider 0x0040ad90 CUnk0x0040ad90::Unk0x0040ad90
+knightrider 0x0040af30 CAppCameraPropertyStaticMissionResultView::`scalar deleting destructor'
+knightrider 0x0040af50 CAppCameraPropertyStaticMissionResultView::~CAppCameraPropertyStaticMissionResultView
+knightrider 0x0040b460 CAppCameraPropertyStaticMissionResultView::Unk0x0040b460
+knightrider 0x0040b520 CAppGameLevel::`scalar deleting destructor'
+knightrider 0x0040b610 CUnk0x0040b610::Unk0x0040b610
+knightrider 0x0040b620 CAppGameState::`scalar deleting destructor'
+knightrider 0x0040b640 CAppGameState::~CAppGameState
+knightrider 0x0040b8c0 CAppGameStateBriefing::`scalar deleting destructor'
+knightrider 0x0040c190 Unk0x0040c190
+knightrider 0x0040c1b0 Unk0x0040c1b0
+knightrider 0x0040c9b0 CUnk0x0040c9b0::Unk0x0040c9b0
+knightrider 0x0040d690 CUnk0x0040d690::Unk0x0040d690
+knightrider 0x0040db60 CAppGameStateGame::`scalar deleting destructor'
+knightrider 0x0040e430 CAppGameStateLegalText::`scalar deleting destructor'
+knightrider 0x0040e830 CAppGameStateLoading::`scalar deleting destructor'
+knightrider 0x00410820 CUnk0x00410820::Unk0x00410820
+knightrider 0x00410f50 CUnk0x00410f50::Unk0x00410f50
+knightrider 0x00411040 CUnk0x00411040::Unk0x00411040
+knightrider 0x004110f0 CUnk0x004110f0::Unk0x004110f0
+knightrider 0x004127d0 CDaviGameObjectVizInfo::CDaviGameObjectVizInfo
+knightrider 0x004127e0 CAppCameraPropertyStaticDummy::`scalar deleting destructor'
+knightrider 0x00412db0 CUnk0x00412db0::Unk0x00412db0
+knightrider 0x00413e90 CAppGameStateMain::`scalar deleting destructor'
+knightrider 0x00413ef0 CUnk0x00413ef0::Unk0x00413ef0
+knightrider 0x00413f00 CUnk0x00413f00::Unk0x00413f00
+knightrider 0x00414100 CUnkStateOwner414100::Unk0x00414100
+knightrider 0x00414180 CUnkStateOwner414180::Unk0x00414180
+knightrider 0x00414420 CUnkStateOwner414420::Unk0x00414420
+knightrider 0x00414840 CUnkStateOwner414840::Unk0x00414840
+knightrider 0x00414ed0 CUnk0x00414ed0::Unk0x00414ed0
+knightrider 0x00415370 CAppGameStatePause::`scalar deleting destructor'
+knightrider 0x00415710 CAppGameStatePause::Unk0x00415710
+knightrider 0x00415730 CAppGameStatePause::Unk0x00415730
+knightrider 0x00415c40 CAppGameStatePlaying::`scalar deleting destructor'
+knightrider 0x00415c60 CAppGameStatePlaying::~CAppGameStatePlaying
+knightrider 0x004177a0 CUnk0x004177a0::Unk0x004177a0
+knightrider 0x004178b0 CAppGameStateSimGame::`scalar deleting destructor'
+knightrider 0x00418190 CAppGameStateSubmission::`scalar deleting destructor'
+knightrider 0x004181b0 CAppGameStateSubmission::~CAppGameStateSubmission
+knightrider 0x00418300 CUnkStateOwner418300::Unk0x00418300
+knightrider 0x004185c0 CUnk0x004185c0::Unk0x004185c0
+knightrider 0x004193c0 CAppLegalTextWindowType::CAppLegalTextWindowType
+knightrider 0x00419410 CAppLegalTextWindowType::Unk0x00419410
+knightrider 0x00419440 Unk0x00419440
+knightrider 0x004194a0 CAppLegalTextWindow::CAppLegalTextWindow
+knightrider 0x00419550 CDaviMenuWindow::Unk0x00419550
+knightrider 0x00419c20 CApplication::`scalar deleting destructor'
+knightrider 0x00419d50 CDaviObjectVirtual::~CDaviObjectVirtual
+knightrider 0x00419ff0 NiAlphaAccumulator::Unk0x00419ff0
+knightrider 0x0041afa0 CAppMenuWindowInGameType::CAppMenuWindowInGameType
+knightrider 0x0041afe0 CAppMenuWindowInGameType::Unk0x0041afe0
+knightrider 0x0041b010 Unk0x0041b010
+knightrider 0x0041b4d0 CUnkButtonForm::On0x0041b4d0
+knightrider 0x0041b500 CUnkButtonForm::On0x0041b500
+knightrider 0x0041b530 CUnkButtonForm::On0x0041b530
+knightrider 0x0041b560 CUnkButtonForm::On0x0041b560
+knightrider 0x0041b570 CAppMenuWindowInGame::Unk0x0041b570
+knightrider 0x0041b5a0 CUnk0x0041b5a0::Unk0x0041b5a0
+knightrider 0x0041b5c0 CAppMenuWindowLoadingScreenType::CAppMenuWindowLoadingScreenType
+knightrider 0x0041b600 CAppMenuWindowLoadingScreenType::Unk0x0041b600
+knightrider 0x0041b630 Unk0x0041b630
+knightrider 0x0041b690 CAppMenuWindowLoadingScreen::CAppMenuWindowLoadingScreen
+knightrider 0x0041b920 CUnkButtonForm::Unk0x0041b920
+knightrider 0x0041c190 CAppOverlayController::`scalar deleting destructor'
+knightrider 0x0041c510 CAppOverlayControllerKittInfo::`scalar deleting destructor'
+knightrider 0x0041dd60 CDaviCameraController::`scalar deleting destructor'
 knightrider 0x0041e350 CompareToValue
+knightrider 0x0041e420 CDaviCameraProperty::`scalar deleting destructor'
+knightrider 0x0041e440 CDaviCameraProperty::~CDaviCameraProperty
+knightrider 0x0041e460 CDaviCameraPropertyDynamic::CDaviCameraPropertyDynamic
+knightrider 0x0041e4a0 CDaviCameraPropertyDynamic::`scalar deleting destructor'
+knightrider 0x0041e4f0 CDaviCameraPropertyDynamicFollow::`scalar deleting destructor'
+knightrider 0x0041e680 CDaviCameraPropertyDynamicFollowInside::`scalar deleting destructor'
+knightrider 0x0041e6a0 CDaviCameraPropertyDynamicFollowInside::~CDaviCameraPropertyDynamicFollowInside
+knightrider 0x0041e860 CDaviCameraPropertyDynamicFollowOutside::`scalar deleting destructor'
+knightrider 0x0041e880 CDaviCameraPropertyDynamicFollowOutside::~CDaviCameraPropertyDynamicFollowOutside
+knightrider 0x0041f010 CDaviCameraPropertyDynamicFollowRotate::`scalar deleting destructor'
+knightrider 0x0041f240 CDaviCameraPropertyDynamicFollowSide::`scalar deleting destructor'
+knightrider 0x0041f4d0 CDaviCameraPropertyDynamicFollowStatic::`scalar deleting destructor'
+knightrider 0x0041f920 CDaviCameraPropertyStatic::CDaviCameraPropertyStatic
+knightrider 0x0041f940 CDaviCameraPropertyStatic::~CDaviCameraPropertyStatic
+knightrider 0x0041f960 $CRT_CPP_Initializer(130)
+knightrider 0x0041f9f0 CDaviCameraPropertyStaticSkyBox::CDaviCameraPropertyStaticSkyBox
+knightrider 0x0041fa30 CDaviCameraPropertyStaticSkyBox::`scalar deleting destructor'
+knightrider 0x0041fcf0 NiFogProperty::Unk0x0041fcf0
+knightrider 0x0041fd00 CUnk0x0041fd00::Unk0x0041fd00
+knightrider 0x00420170 CDaviGameObjectCinematicDirector::`scalar deleting destructor'
+knightrider 0x004203e0 CUnk0x004203e0::Unk0x004203e0
+knightrider 0x004209b0 CUnk0x004209b0::Unk0x004209b0
+knightrider 0x004209c0 CDebugMenuItem::`scalar deleting destructor'
+knightrider 0x00421e70 CUnk0x00421e70::Unk0x00421e70
+knightrider 0x00421e80 $CRT_CPP_Initializer(137)
+knightrider 0x00421e90 $CRT_CPP_Initializer(138)
+knightrider 0x00421ea0 $CRT_CPP_Initializer(139)
+knightrider 0x00421eb0 $CRT_CPP_Initializer(140)
+knightrider 0x00421ec0 $CRT_CPP_Initializer(141)
+knightrider 0x00421ed0 $CRT_CPP_Initializer(142)
+knightrider 0x00421ee0 $CRT_CPP_Initializer(143)
+knightrider 0x00421ef0 $CRT_CPP_Initializer(144)
+knightrider 0x00421f00 CGeneralVehicleType::CGeneralVehicleType
+knightrider 0x00421f20 CGeneralVehicleType::`scalar deleting destructor'
+knightrider 0x00421f40 CGeneralVehicleType::~CGeneralVehicleType
+knightrider 0x00421f50 CGeneralVehicleType::Unk0x00421f50
+knightrider 0x00422340 Daemon::CArgument::`scalar deleting destructor'
+knightrider 0x004224a0 CGeneralVehicle::`scalar deleting destructor'
+knightrider 0x004227f0 CUnk0x004227f0::Unk0x004227f0
+knightrider 0x00423180 CGOMineType::`scalar deleting destructor'
+knightrider 0x00423d70 CUnk0x00423d70::Unk0x00423d70
+knightrider 0x00423d80 CUnk0x00423d80::Unk0x00423d80
+knightrider 0x00423d90 CUnk0x00423d90::Unk0x00423d90
+knightrider 0x00423da0 CUnk0x00423da0::Unk0x00423da0
+knightrider 0x00423db0 CUnk0x00423db0::Unk0x00423db0
+knightrider 0x00423df0 CUnk0x00423df0::Unk0x00423df0
+knightrider 0x00424d90 CGOMine::Unk0x00424d90
+knightrider 0x00424dc0 CGOPopUpMarkerType::CGOPopUpMarkerType
+knightrider 0x00424e00 CGOPopUpMarkerType::`scalar deleting destructor'
+knightrider 0x00425c90 $CRT_CPP_Initializer(145)
+knightrider 0x00425ca0 $CRT_CPP_Initializer(146)
+knightrider 0x00425cb0 $CRT_CPP_Initializer(147)
+knightrider 0x00425cc0 $CRT_CPP_Initializer(148)
+knightrider 0x00425ce0 CGOSpawnerType::CGOSpawnerType
+knightrider 0x00425d20 CGOSpawnerType::`scalar deleting destructor'
+knightrider 0x00425fa0 CGOSpawner::`scalar deleting destructor'
+knightrider 0x004264e0 CGOSafepointTriggerType::CGOSafepointTriggerType
+knightrider 0x00426520 CGOSafepointTriggerType::`scalar deleting destructor'
+knightrider 0x00426620 CGOSafepointTriggerType::Unk0x00426620
+knightrider 0x00426710 CGOSoundTriggerType::CGOSoundTriggerType
+knightrider 0x004268a0 CGOSoundTriggerType::Unk0x004268a0
+knightrider 0x00426920 CGOSoundTrigger::`scalar deleting destructor'
+knightrider 0x004269d0 CGOSpecialZoneTriggerType::CGOSpecialZoneTriggerType
+knightrider 0x00426c30 CGOSpecialZoneTriggerType::Unk0x00426c30
+knightrider 0x00426cc0 CGOSpecialZoneTrigger::`scalar deleting destructor'
+knightrider 0x00426fe0 $CRT_CPP_Initializer(149)
+knightrider 0x00426ff0 $CRT_CPP_Initializer(150)
+knightrider 0x00427000 $CRT_CPP_Initializer(151)
+knightrider 0x00427010 $CRT_CPP_Initializer(152)
+knightrider 0x00427020 $CRT_CPP_Initializer(153)
+knightrider 0x00427030 $CRT_CPP_Initializer(154)
+knightrider 0x00427040 $CRT_CPP_Initializer(155)
+knightrider 0x00427050 $CRT_CPP_Initializer(156)
+knightrider 0x00427060 $CRT_CPP_Initializer(157)
+knightrider 0x00427070 $CRT_CPP_Initializer(158)
+knightrider 0x00427080 $CRT_CPP_Initializer(159)
+knightrider 0x00427090 $CRT_CPP_Initializer(160)
+knightrider 0x004270a0 $CRT_CPP_Initializer(161)
+knightrider 0x004270b0 $CRT_CPP_Initializer(162)
+knightrider 0x004270c0 $CRT_CPP_Initializer(163)
+knightrider 0x004270d0 $CRT_CPP_Initializer(164)
+knightrider 0x004270e0 $CRT_CPP_Initializer(165)
+knightrider 0x004270f0 $CRT_CPP_Initializer(166)
+knightrider 0x00427100 $CRT_CPP_Initializer(167)
+knightrider 0x00427110 $CRT_CPP_Initializer(168)
+knightrider 0x00427150 CGVDownForceSystemType::`scalar deleting destructor'
+knightrider 0x00427170 CGVDownForceSystemType::~CGVDownForceSystemType
+knightrider 0x00427240 CGVDownForceSystem::`scalar deleting destructor'
+knightrider 0x00427260 CGVDownForceSystem::~CGVDownForceSystem
+knightrider 0x004276c0 $CRT_CPP_Initializer(169)
+knightrider 0x004276d0 $CRT_CPP_Initializer(170)
+knightrider 0x004276e0 $CRT_CPP_Initializer(171)
+knightrider 0x004276f0 $CRT_CPP_Initializer(172)
+knightrider 0x00427700 $CRT_CPP_Initializer(173)
+knightrider 0x00427710 $CRT_CPP_Initializer(174)
+knightrider 0x00427720 $CRT_CPP_Initializer(175)
+knightrider 0x00427730 $CRT_CPP_Initializer(176)
+knightrider 0x00427740 $CRT_CPP_Initializer(177)
+knightrider 0x00427750 $CRT_CPP_Initializer(178)
+knightrider 0x00427760 $CRT_CPP_Initializer(179)
+knightrider 0x00427770 $CRT_CPP_Initializer(180)
+knightrider 0x00427780 $CRT_CPP_Initializer(181)
+knightrider 0x00427790 $CRT_CPP_Initializer(182)
+knightrider 0x004277a0 $CRT_CPP_Initializer(183)
+knightrider 0x004277b0 $CRT_CPP_Initializer(184)
+knightrider 0x004277c0 $CRT_CPP_Initializer(185)
+knightrider 0x004277d0 $CRT_CPP_Initializer(186)
+knightrider 0x004277e0 $CRT_CPP_Initializer(187)
+knightrider 0x004277f0 $CRT_CPP_Initializer(188)
+knightrider 0x00427800 $CRT_CPP_Initializer(189)
+knightrider 0x00427810 $CRT_CPP_Initializer(190)
+knightrider 0x00427820 $CRT_CPP_Initializer(191)
+knightrider 0x00427830 $CRT_CPP_Initializer(192)
+knightrider 0x00427840 $CRT_CPP_Initializer(193)
+knightrider 0x00427850 $CRT_CPP_Initializer(194)
+knightrider 0x00427860 $CRT_CPP_Initializer(195)
+knightrider 0x00427870 $CRT_CPP_Initializer(196)
+knightrider 0x00427880 $CRT_CPP_Initializer(197)
+knightrider 0x00427890 $CRT_CPP_Initializer(198)
+knightrider 0x004278a0 $CRT_CPP_Initializer(199)
+knightrider 0x004278b0 $CRT_CPP_Initializer(200)
+knightrider 0x004278c0 $CRT_CPP_Initializer(201)
+knightrider 0x004278d0 $CRT_CPP_Initializer(202)
+knightrider 0x004278e0 $CRT_CPP_Initializer(203)
+knightrider 0x004278f0 $CRT_CPP_Initializer(204)
+knightrider 0x00427900 $CRT_CPP_Initializer(205)
+knightrider 0x00427910 $CRT_CPP_Initializer(206)
+knightrider 0x00427920 $CRT_CPP_Initializer(207)
+knightrider 0x00427930 $CRT_CPP_Initializer(208)
+knightrider 0x00427940 $CRT_CPP_Initializer(209)
+knightrider 0x00427950 $CRT_CPP_Initializer(210)
+knightrider 0x00427960 $CRT_CPP_Initializer(211)
+knightrider 0x00427970 $CRT_CPP_Initializer(212)
+knightrider 0x004279b0 CKITTDownForceSystemType::`scalar deleting destructor'
+knightrider 0x004279d0 CKITTDownForceSystemType::~CKITTDownForceSystemType
+knightrider 0x00427ab0 CKITTDownForceSystem::`scalar deleting destructor'
+knightrider 0x00427ad0 CKITTDownForceSystem::~CKITTDownForceSystem
+knightrider 0x004282c0 $CRT_CPP_Initializer(213)
+knightrider 0x004282d0 $CRT_CPP_Initializer(214)
+knightrider 0x004282e0 $CRT_CPP_Initializer(215)
+knightrider 0x004282f0 $CRT_CPP_Initializer(216)
+knightrider 0x00428300 $CRT_CPP_Initializer(217)
+knightrider 0x00428310 $CRT_CPP_Initializer(218)
+knightrider 0x00428320 $CRT_CPP_Initializer(219)
+knightrider 0x00428330 $CRT_CPP_Initializer(220)
+knightrider 0x00428340 $CRT_CPP_Initializer(221)
+knightrider 0x00428350 $CRT_CPP_Initializer(222)
+knightrider 0x00428360 $CRT_CPP_Initializer(223)
+knightrider 0x00428370 $CRT_CPP_Initializer(224)
+knightrider 0x00428380 $CRT_CPP_Initializer(225)
+knightrider 0x00428390 $CRT_CPP_Initializer(226)
+knightrider 0x004283a0 $CRT_CPP_Initializer(227)
+knightrider 0x004283b0 $CRT_CPP_Initializer(228)
+knightrider 0x004283c0 $CRT_CPP_Initializer(229)
+knightrider 0x004283d0 $CRT_CPP_Initializer(230)
+knightrider 0x004283e0 $CRT_CPP_Initializer(231)
+knightrider 0x004283f0 $CRT_CPP_Initializer(232)
+knightrider 0x00428400 $CRT_CPP_Initializer(233)
+knightrider 0x00428410 $CRT_CPP_Initializer(234)
+knightrider 0x00428420 $CRT_CPP_Initializer(235)
+knightrider 0x00428430 $CRT_CPP_Initializer(236)
+knightrider 0x00428440 $CRT_CPP_Initializer(237)
+knightrider 0x00428450 $CRT_CPP_Initializer(238)
+knightrider 0x00428460 $CRT_CPP_Initializer(239)
+knightrider 0x00428470 $CRT_CPP_Initializer(240)
+knightrider 0x00428480 $CRT_CPP_Initializer(241)
+knightrider 0x00428490 $CRT_CPP_Initializer(242)
+knightrider 0x004284a0 $CRT_CPP_Initializer(243)
+knightrider 0x004284b0 $CRT_CPP_Initializer(244)
+knightrider 0x004284c0 $CRT_CPP_Initializer(245)
+knightrider 0x004284d0 $CRT_CPP_Initializer(246)
+knightrider 0x004284e0 $CRT_CPP_Initializer(247)
+knightrider 0x004284f0 $CRT_CPP_Initializer(248)
+knightrider 0x00428500 $CRT_CPP_Initializer(249)
+knightrider 0x00428510 $CRT_CPP_Initializer(250)
+knightrider 0x00428520 $CRT_CPP_Initializer(251)
+knightrider 0x00428530 $CRT_CPP_Initializer(252)
+knightrider 0x00428540 $CRT_CPP_Initializer(253)
+knightrider 0x00428550 $CRT_CPP_Initializer(254)
+knightrider 0x00428560 $CRT_CPP_Initializer(255)
+knightrider 0x00428570 $CRT_CPP_Initializer(256)
+knightrider 0x00428580 $CRT_CPP_Initializer(257)
+knightrider 0x00428590 $CRT_CPP_Initializer(258)
+knightrider 0x004285a0 $CRT_CPP_Initializer(259)
+knightrider 0x004285b0 $CRT_CPP_Initializer(260)
+knightrider 0x004285c0 $CRT_CPP_Initializer(261)
+knightrider 0x004285d0 $CRT_CPP_Initializer(262)
+knightrider 0x004285e0 $CRT_CPP_Initializer(263)
+knightrider 0x004285f0 $CRT_CPP_Initializer(264)
+knightrider 0x00428600 $CRT_CPP_Initializer(265)
+knightrider 0x00428610 $CRT_CPP_Initializer(266)
+knightrider 0x00428620 $CRT_CPP_Initializer(267)
+knightrider 0x00428630 $CRT_CPP_Initializer(268)
+knightrider 0x004288a0 CUnk0x004288a0::Unk0x004288a0
+knightrider 0x004288b0 CSkiModeController::`scalar deleting destructor'
+knightrider 0x0042a4f0 $CRT_CPP_Initializer(269)
+knightrider 0x0042a500 $CRT_CPP_Initializer(270)
+knightrider 0x0042a510 $CRT_CPP_Initializer(271)
+knightrider 0x0042a520 $CRT_CPP_Initializer(272)
+knightrider 0x0042a530 $CRT_CPP_Initializer(273)
+knightrider 0x0042a540 $CRT_CPP_Initializer(274)
+knightrider 0x0042a550 $CRT_CPP_Initializer(275)
+knightrider 0x0042a560 $CRT_CPP_Initializer(276)
+knightrider 0x0042a570 $CRT_CPP_Initializer(277)
+knightrider 0x0042a580 $CRT_CPP_Initializer(278)
+knightrider 0x0042a590 $CRT_CPP_Initializer(279)
+knightrider 0x0042a5a0 $CRT_CPP_Initializer(280)
+knightrider 0x0042a5b0 $CRT_CPP_Initializer(281)
+knightrider 0x0042a5c0 $CRT_CPP_Initializer(282)
+knightrider 0x0042a5d0 $CRT_CPP_Initializer(283)
+knightrider 0x0042a5e0 $CRT_CPP_Initializer(284)
+knightrider 0x0042a5f0 $CRT_CPP_Initializer(285)
+knightrider 0x0042a600 $CRT_CPP_Initializer(286)
+knightrider 0x0042a610 $CRT_CPP_Initializer(287)
+knightrider 0x0042a620 $CRT_CPP_Initializer(288)
+knightrider 0x0042a630 $CRT_CPP_Initializer(289)
+knightrider 0x0042a640 $CRT_CPP_Initializer(290)
+knightrider 0x0042a650 $CRT_CPP_Initializer(291)
+knightrider 0x0042a660 $CRT_CPP_Initializer(292)
+knightrider 0x0042a670 $CRT_CPP_Initializer(293)
+knightrider 0x0042a680 $CRT_CPP_Initializer(294)
+knightrider 0x0042a690 $CRT_CPP_Initializer(295)
+knightrider 0x0042a6a0 $CRT_CPP_Initializer(296)
+knightrider 0x0042a6b0 $CRT_CPP_Initializer(297)
+knightrider 0x0042a6c0 $CRT_CPP_Initializer(298)
+knightrider 0x0042a6d0 $CRT_CPP_Initializer(299)
+knightrider 0x0042a6e0 $CRT_CPP_Initializer(300)
+knightrider 0x0042a6f0 $CRT_CPP_Initializer(301)
+knightrider 0x0042a700 $CRT_CPP_Initializer(302)
+knightrider 0x0042a710 $CRT_CPP_Initializer(303)
+knightrider 0x0042a720 $CRT_CPP_Initializer(304)
+knightrider 0x0042a730 $CRT_CPP_Initializer(305)
+knightrider 0x0042a740 $CRT_CPP_Initializer(306)
+knightrider 0x0042a750 $CRT_CPP_Initializer(307)
+knightrider 0x0042a760 $CRT_CPP_Initializer(308)
+knightrider 0x0042a770 CKRSteeringStrategy::CKRSteeringStrategy
+knightrider 0x0042ad40 $CRT_CPP_Initializer(309)
+knightrider 0x0042ad50 $CRT_CPP_Initializer(310)
+knightrider 0x0042ad60 $CRT_CPP_Initializer(311)
+knightrider 0x0042ad70 $CRT_CPP_Initializer(312)
+knightrider 0x0042ad80 $CRT_CPP_Initializer(313)
+knightrider 0x0042ad90 $CRT_CPP_Initializer(314)
+knightrider 0x0042ada0 $CRT_CPP_Initializer(315)
+knightrider 0x0042adb0 $CRT_CPP_Initializer(316)
+knightrider 0x0042adc0 $CRT_CPP_Initializer(317)
+knightrider 0x0042add0 $CRT_CPP_Initializer(318)
+knightrider 0x0042ade0 $CRT_CPP_Initializer(319)
+knightrider 0x0042adf0 $CRT_CPP_Initializer(320)
+knightrider 0x0042ae00 $CRT_CPP_Initializer(321)
+knightrider 0x0042ae10 $CRT_CPP_Initializer(322)
+knightrider 0x0042ae20 $CRT_CPP_Initializer(323)
+knightrider 0x0042ae30 $CRT_CPP_Initializer(324)
+knightrider 0x0042ae40 $CRT_CPP_Initializer(325)
+knightrider 0x0042ae50 $CRT_CPP_Initializer(326)
+knightrider 0x0042ae60 $CRT_CPP_Initializer(327)
+knightrider 0x0042ae70 $CRT_CPP_Initializer(328)
+knightrider 0x0042ae80 $CRT_CPP_Initializer(329)
+knightrider 0x0042ae90 $CRT_CPP_Initializer(330)
+knightrider 0x0042aea0 $CRT_CPP_Initializer(331)
+knightrider 0x0042aeb0 $CRT_CPP_Initializer(332)
+knightrider 0x0042aec0 $CRT_CPP_Initializer(333)
+knightrider 0x0042aed0 $CRT_CPP_Initializer(334)
+knightrider 0x0042aee0 $CRT_CPP_Initializer(335)
+knightrider 0x0042aef0 $CRT_CPP_Initializer(336)
+knightrider 0x0042af00 $CRT_CPP_Initializer(337)
+knightrider 0x0042af10 $CRT_CPP_Initializer(338)
+knightrider 0x0042af20 $CRT_CPP_Initializer(339)
+knightrider 0x0042af30 $CRT_CPP_Initializer(340)
+knightrider 0x0042af40 $CRT_CPP_Initializer(341)
+knightrider 0x0042af50 $CRT_CPP_Initializer(342)
+knightrider 0x0042af60 $CRT_CPP_Initializer(343)
+knightrider 0x0042af70 $CRT_CPP_Initializer(344)
+knightrider 0x0042af80 $CRT_CPP_Initializer(345)
+knightrider 0x0042af90 $CRT_CPP_Initializer(346)
+knightrider 0x0042afa0 $CRT_CPP_Initializer(347)
+knightrider 0x0042afb0 $CRT_CPP_Initializer(348)
+knightrider 0x0042afc0 $CRT_CPP_Initializer(349)
+knightrider 0x0042afd0 $CRT_CPP_Initializer(350)
+knightrider 0x0042afe0 $CRT_CPP_Initializer(351)
+knightrider 0x0042aff0 $CRT_CPP_Initializer(352)
+knightrider 0x0042b000 $CRT_CPP_Initializer(353)
+knightrider 0x0042b010 $CRT_CPP_Initializer(354)
+knightrider 0x0042b020 $CRT_CPP_Initializer(355)
+knightrider 0x0042b030 $CRT_CPP_Initializer(356)
+knightrider 0x0042b040 $CRT_CPP_Initializer(357)
+knightrider 0x0042b050 $CRT_CPP_Initializer(358)
+knightrider 0x0042b060 $CRT_CPP_Initializer(359)
+knightrider 0x0042b070 $CRT_CPP_Initializer(360)
+knightrider 0x0042b080 $CRT_CPP_Initializer(361)
+knightrider 0x0042b090 $CRT_CPP_Initializer(362)
+knightrider 0x0042b0a0 $CRT_CPP_Initializer(363)
+knightrider 0x0042b0b0 $CRT_CPP_Initializer(364)
+knightrider 0x0042b0c0 $CRT_CPP_Initializer(365)
+knightrider 0x0042b0d0 $CRT_CPP_Initializer(366)
+knightrider 0x0042b0e0 $CRT_CPP_Initializer(367)
+knightrider 0x0042b0f0 $CRT_CPP_Initializer(368)
+knightrider 0x0042b100 $CRT_CPP_Initializer(369)
+knightrider 0x0042b110 $CRT_CPP_Initializer(370)
+knightrider 0x0042b120 $CRT_CPP_Initializer(371)
+knightrider 0x0042b130 $CRT_CPP_Initializer(372)
+knightrider 0x0042b140 $CRT_CPP_Initializer(373)
+knightrider 0x0042b150 $CRT_CPP_Initializer(374)
+knightrider 0x0042b160 $CRT_CPP_Initializer(375)
+knightrider 0x0042b170 $CRT_CPP_Initializer(376)
+knightrider 0x0042b180 $CRT_CPP_Initializer(377)
+knightrider 0x0042b190 $CRT_CPP_Initializer(378)
+knightrider 0x0042b1a0 $CRT_CPP_Initializer(379)
+knightrider 0x0042b1b0 $CRT_CPP_Initializer(380)
+knightrider 0x0042b1c0 $CRT_CPP_Initializer(381)
+knightrider 0x0042b1d0 $CRT_CPP_Initializer(382)
+knightrider 0x0042b1e0 $CRT_CPP_Initializer(383)
+knightrider 0x0042b1f0 $CRT_CPP_Initializer(384)
+knightrider 0x0042b200 $CRT_CPP_Initializer(385)
+knightrider 0x0042b210 $CRT_CPP_Initializer(386)
+knightrider 0x0042b220 $CRT_CPP_Initializer(387)
+knightrider 0x0042b230 $CRT_CPP_Initializer(388)
+knightrider 0x0042b270 CKITTTurboBoostSystemType::`scalar deleting destructor'
+knightrider 0x0042b290 CKITTTurboBoostSystemType::~CKITTTurboBoostSystemType
+knightrider 0x0042b3e0 CKITTTurboBoostSystem::`scalar deleting destructor'
+knightrider 0x0042c010 $CRT_CPP_Initializer(389)
+knightrider 0x0042c020 $CRT_CPP_Initializer(390)
+knightrider 0x0042c030 $CRT_CPP_Initializer(391)
+knightrider 0x0042c040 $CRT_CPP_Initializer(392)
+knightrider 0x0042c050 $CRT_CPP_Initializer(393)
+knightrider 0x0042c060 $CRT_CPP_Initializer(394)
+knightrider 0x0042c070 $CRT_CPP_Initializer(395)
+knightrider 0x0042c080 $CRT_CPP_Initializer(396)
+knightrider 0x0042c090 $CRT_CPP_Initializer(397)
+knightrider 0x0042c0a0 $CRT_CPP_Initializer(398)
+knightrider 0x0042c0b0 $CRT_CPP_Initializer(399)
+knightrider 0x0042c0c0 $CRT_CPP_Initializer(400)
+knightrider 0x0042c0d0 $CRT_CPP_Initializer(401)
+knightrider 0x0042c0e0 $CRT_CPP_Initializer(402)
+knightrider 0x0042c0f0 $CRT_CPP_Initializer(403)
+knightrider 0x0042c100 $CRT_CPP_Initializer(404)
+knightrider 0x0042c110 $CRT_CPP_Initializer(405)
+knightrider 0x0042c120 $CRT_CPP_Initializer(406)
+knightrider 0x0042c130 $CRT_CPP_Initializer(407)
+knightrider 0x0042c140 $CRT_CPP_Initializer(408)
+knightrider 0x0042c150 $CRT_CPP_Initializer(409)
+knightrider 0x0042c160 $CRT_CPP_Initializer(410)
+knightrider 0x0042c170 $CRT_CPP_Initializer(411)
+knightrider 0x0042c180 $CRT_CPP_Initializer(412)
+knightrider 0x0042c190 $CRT_CPP_Initializer(413)
+knightrider 0x0042c1a0 $CRT_CPP_Initializer(414)
+knightrider 0x0042c1b0 $CRT_CPP_Initializer(415)
+knightrider 0x0042c1c0 $CRT_CPP_Initializer(416)
+knightrider 0x0042c1d0 $CRT_CPP_Initializer(417)
+knightrider 0x0042c1e0 $CRT_CPP_Initializer(418)
+knightrider 0x0042c1f0 $CRT_CPP_Initializer(419)
+knightrider 0x0042c200 $CRT_CPP_Initializer(420)
+knightrider 0x0042c210 $CRT_CPP_Initializer(421)
+knightrider 0x0042c220 $CRT_CPP_Initializer(422)
+knightrider 0x0042c230 $CRT_CPP_Initializer(423)
+knightrider 0x0042c240 $CRT_CPP_Initializer(424)
+knightrider 0x0042c250 $CRT_CPP_Initializer(425)
+knightrider 0x0042c260 $CRT_CPP_Initializer(426)
+knightrider 0x0042c270 $CRT_CPP_Initializer(427)
+knightrider 0x0042c280 $CRT_CPP_Initializer(428)
+knightrider 0x0042c290 $CRT_CPP_Initializer(429)
+knightrider 0x0042c2a0 $CRT_CPP_Initializer(430)
+knightrider 0x0042c2b0 $CRT_CPP_Initializer(431)
+knightrider 0x0042c2c0 $CRT_CPP_Initializer(432)
+knightrider 0x0042c2d0 $CRT_CPP_Initializer(433)
+knightrider 0x0042c2e0 $CRT_CPP_Initializer(434)
+knightrider 0x0042c2f0 $CRT_CPP_Initializer(435)
+knightrider 0x0042c300 $CRT_CPP_Initializer(436)
+knightrider 0x0042c310 $CRT_CPP_Initializer(437)
+knightrider 0x0042c320 $CRT_CPP_Initializer(438)
+knightrider 0x0042c330 $CRT_CPP_Initializer(439)
+knightrider 0x0042c340 $CRT_CPP_Initializer(440)
+knightrider 0x0042c350 $CRT_CPP_Initializer(441)
+knightrider 0x0042c360 $CRT_CPP_Initializer(442)
+knightrider 0x0042c370 $CRT_CPP_Initializer(443)
+knightrider 0x0042c380 $CRT_CPP_Initializer(444)
+knightrider 0x0042c390 $CRT_CPP_Initializer(445)
+knightrider 0x0042c3a0 $CRT_CPP_Initializer(446)
+knightrider 0x0042c3b0 $CRT_CPP_Initializer(447)
+knightrider 0x0042c3c0 $CRT_CPP_Initializer(448)
+knightrider 0x0042c3d0 $CRT_CPP_Initializer(449)
+knightrider 0x0042c3e0 $CRT_CPP_Initializer(450)
+knightrider 0x0042c3f0 $CRT_CPP_Initializer(451)
+knightrider 0x0042c400 $CRT_CPP_Initializer(452)
+knightrider 0x0042c410 $CRT_CPP_Initializer(453)
+knightrider 0x0042c420 $CRT_CPP_Initializer(454)
+knightrider 0x0042c430 $CRT_CPP_Initializer(455)
+knightrider 0x0042c440 $CRT_CPP_Initializer(456)
+knightrider 0x0042c450 $CRT_CPP_Initializer(457)
+knightrider 0x0042c460 $CRT_CPP_Initializer(458)
+knightrider 0x0042c470 $CRT_CPP_Initializer(459)
+knightrider 0x0042c480 $CRT_CPP_Initializer(460)
+knightrider 0x0042c490 $CRT_CPP_Initializer(461)
+knightrider 0x0042c4a0 $CRT_CPP_Initializer(462)
+knightrider 0x0042c4b0 $CRT_CPP_Initializer(463)
+knightrider 0x0042c4c0 $CRT_CPP_Initializer(464)
+knightrider 0x0042c4d0 $CRT_CPP_Initializer(465)
+knightrider 0x0042c4e0 $CRT_CPP_Initializer(466)
+knightrider 0x0042c4f0 $CRT_CPP_Initializer(467)
+knightrider 0x0042c500 $CRT_CPP_Initializer(468)
+knightrider 0x0042c510 $CRT_CPP_Initializer(469)
+knightrider 0x0042c520 $CRT_CPP_Initializer(470)
+knightrider 0x0042c530 $CRT_CPP_Initializer(471)
+knightrider 0x0042c540 $CRT_CPP_Initializer(472)
+knightrider 0x0042c550 $CRT_CPP_Initializer(473)
+knightrider 0x0042c560 $CRT_CPP_Initializer(474)
+knightrider 0x0042c570 $CRT_CPP_Initializer(475)
+knightrider 0x0042c580 $CRT_CPP_Initializer(476)
+knightrider 0x0042c590 $CRT_CPP_Initializer(477)
+knightrider 0x0042c5a0 $CRT_CPP_Initializer(478)
+knightrider 0x0042c5b0 $CRT_CPP_Initializer(479)
+knightrider 0x0042c5c0 $CRT_CPP_Initializer(480)
+knightrider 0x0042c5d0 $CRT_CPP_Initializer(481)
+knightrider 0x0042c5e0 $CRT_CPP_Initializer(482)
+knightrider 0x0042c5f0 $CRT_CPP_Initializer(483)
+knightrider 0x0042c600 $CRT_CPP_Initializer(484)
+knightrider 0x0042c610 CKittVehicleType::CKittVehicleType
+knightrider 0x0042c630 CKittVehicleType::`scalar deleting destructor'
+knightrider 0x0042c650 CKittVehicleType::~CKittVehicleType
+knightrider 0x0042c660 CKittVehicleType::Unk0x0042c660
+knightrider 0x0042d520 CKittVehicle::`scalar deleting destructor'
+knightrider 0x0042e210 CUnk0x0042e210::Unk0x0042e210
+knightrider 0x00430020 CUnk0x00430020::Unk0x00430020
+knightrider 0x00430030 CUnk0x00430030::Unk0x00430030
+knightrider 0x004305f0 CUnk0x004305f0::Unk0x004305f0
+knightrider 0x00430770 CUnk0x00430770::Unk0x00430770
+knightrider 0x00431110 $CRT_CPP_Initializer(485)
+knightrider 0x00431120 $CRT_CPP_Initializer(486)
+knightrider 0x00431130 $CRT_CPP_Initializer(487)
+knightrider 0x00431140 $CRT_CPP_Initializer(488)
+knightrider 0x00431150 $CRT_CPP_Initializer(489)
+knightrider 0x00431160 $CRT_CPP_Initializer(490)
+knightrider 0x00431170 $CRT_CPP_Initializer(491)
+knightrider 0x00431180 $CRT_CPP_Initializer(492)
+knightrider 0x00431190 $CRT_CPP_Initializer(493)
+knightrider 0x004311a0 $CRT_CPP_Initializer(494)
+knightrider 0x004311b0 $CRT_CPP_Initializer(495)
+knightrider 0x004311c0 $CRT_CPP_Initializer(496)
+knightrider 0x004311d0 $CRT_CPP_Initializer(497)
+knightrider 0x004311e0 $CRT_CPP_Initializer(498)
+knightrider 0x004311f0 $CRT_CPP_Initializer(499)
+knightrider 0x00431200 $CRT_CPP_Initializer(500)
+knightrider 0x00431210 $CRT_CPP_Initializer(501)
+knightrider 0x00431220 $CRT_CPP_Initializer(502)
+knightrider 0x00431230 $CRT_CPP_Initializer(503)
+knightrider 0x00431240 $CRT_CPP_Initializer(504)
+knightrider 0x00431250 $CRT_CPP_Initializer(505)
+knightrider 0x00431260 $CRT_CPP_Initializer(506)
+knightrider 0x00431270 $CRT_CPP_Initializer(507)
+knightrider 0x00431280 $CRT_CPP_Initializer(508)
+knightrider 0x00431290 $CRT_CPP_Initializer(509)
+knightrider 0x004312a0 $CRT_CPP_Initializer(510)
+knightrider 0x004312b0 $CRT_CPP_Initializer(511)
+knightrider 0x004312c0 $CRT_CPP_Initializer(512)
+knightrider 0x004312d0 $CRT_CPP_Initializer(513)
+knightrider 0x004312e0 $CRT_CPP_Initializer(514)
+knightrider 0x004312f0 $CRT_CPP_Initializer(515)
+knightrider 0x00431300 $CRT_CPP_Initializer(516)
+knightrider 0x00431380 CMovieCameraTriggerType::`scalar deleting destructor'
+knightrider 0x004317c0 CMovieCameraTriggerType::Unk0x004317c0
+knightrider 0x00431ab0 CUnk0x00431ab0::Unk0x00431ab0
+knightrider 0x004323b0 $CRT_CPP_Initializer(517)
+knightrider 0x004323c0 $CRT_CPP_Initializer(518)
+knightrider 0x004323d0 $CRT_CPP_Initializer(519)
+knightrider 0x004323e0 $CRT_CPP_Initializer(520)
+knightrider 0x004323f0 CStaticCameraType::CStaticCameraType
+knightrider 0x00432430 Unk0x00432430
+knightrider 0x00432480 CStaticCameraType::Unk0x00432480
+knightrider 0x00432670 CStaticCamera::`scalar deleting destructor'
+knightrider 0x004326e0 CStaticCameraTargetType::CStaticCameraTargetType
+knightrider 0x00432720 Unk0x00432720
+knightrider 0x00432770 CStaticCameraTargetType::Unk0x00432770
+knightrider 0x004329b0 CStaticCameraTarget::`scalar deleting destructor'
 knightrider 0x00432a00 IsOverLimit
+knightrider 0x00432a50 $CRT_CPP_Initializer(void)
+knightrider 0x00432df0 CKRVehicleController::CKRVehicleController
+knightrider 0x00432e10 CKRVehicleController::`scalar deleting destructor'
+knightrider 0x00432e30 CKRVehicleController::~CKRVehicleController
+knightrider 0x00432f50 CUnk0x00432f50::Unk0x00432f50
+knightrider 0x00432fb0 CUnk0x00432fb0::Unk0x00432fb0
+knightrider 0x00433010 CUnk0x00433010::Unk0x00433010
+knightrider 0x004332e0 CGOTargetType::CGOTargetType
+knightrider 0x00433320 Unk0x00433320
+knightrider 0x00433370 CGOTargetType::Unk0x00433370
+knightrider 0x00433540 CGOTarget::`scalar deleting destructor'
+knightrider 0x004336c0 CAppCameraPropertyStaticMiniMap::`scalar deleting destructor'
+knightrider 0x00434810 CAppCameraPropertyStaticMiniMap::CTargetVisual::`scalar deleting destructor'
+knightrider 0x004349d0 CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
+knightrider 0x00435a40 CUnk0x00435a40::Unk0x00435a40
+knightrider 0x00435a60 CUnk0x00435a60::Unk0x00435a60
+knightrider 0x00435a70 CGOControllerChopperType::CGOControllerChopperType
+knightrider 0x00435ab0 CGOControllerChopperType::Unk0x00435ab0
+knightrider 0x00435df0 CGOControllerChopper::`scalar deleting destructor'
+knightrider 0x00435e10 CGOControllerChopper::~CGOControllerChopper
+knightrider 0x00436230 CGOTogglePresenceType::Unk0x00436230
+knightrider 0x00436380 CGOTogglePresence::`scalar deleting destructor'
+knightrider 0x004363b0 CUnk0x004363b0::Unk0x004363b0
+knightrider 0x00436440 CGOHullType::CGOHullType
+knightrider 0x00436480 CGOHullType::Unk0x00436480
+knightrider 0x00436ba0 CGOHull::`scalar deleting destructor'
+knightrider 0x00436cc0 CUnk0x00436cc0::Unk0x00436cc0
+knightrider 0x00436d90 CAppMissionCompiler::CAppMissionCompiler
+knightrider 0x00437480 CAppMissionCompiler::`scalar deleting destructor'
+knightrider 0x00438dd0 CAppCameraPropertyStaticDisableKitt::`scalar deleting destructor'
+knightrider 0x00438e50 CAppCameraPropertyStaticDisableKitt::Unk0x00438e50
+knightrider 0x00438e70 CAppCameraPropertyStaticDisableKitt::Unk0x00438e70
+knightrider 0x00438ed0 CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
+knightrider 0x00439400 CVehicleMotionRecorder::`scalar deleting destructor'
+knightrider 0x004397f0 CUnk0x004397f0::Unk0x004397f0
+knightrider 0x00439800 CUnk0x00439800::Unk0x00439800
+knightrider 0x00439b10 CVehicleMotionBuffer::`scalar deleting destructor'
+knightrider 0x00439f40 CBattleVehicleType::CBattleVehicleType
+knightrider 0x00439f60 CBattleVehicleType::`scalar deleting destructor'
+knightrider 0x00439f80 CBattleVehicleType::~CBattleVehicleType
+knightrider 0x00439f90 CBattleVehicleType::Unk0x00439f90
+knightrider 0x0043a030 CBattleVehicle::CBattleVehicle
+knightrider 0x0043a050 CBattleVehicle::`scalar deleting destructor'
+knightrider 0x0043a130 CBattleVehicle::Unk0x0043a130
+knightrider 0x0043a140 CRecordedVehicleType::CRecordedVehicleType
+knightrider 0x0043a160 CRecordedVehicleType::`scalar deleting destructor'
+knightrider 0x0043a180 CRecordedVehicleType::~CRecordedVehicleType
+knightrider 0x0043a190 CRecordedVehicleType::Unk0x0043a190
+knightrider 0x0043a270 CRecordedVehicle::`scalar deleting destructor'
+knightrider 0x0043a2c0 CUnk0x0043a2c0::Unk0x0043a2c0
+knightrider 0x0043a330 CPlayedBackVehicleType::CPlayedBackVehicleType
+knightrider 0x0043a350 CPlayedBackVehicleType::`scalar deleting destructor'
+knightrider 0x0043a370 CPlayedBackVehicleType::~CPlayedBackVehicleType
+knightrider 0x0043a380 CPlayedBackVehicleType::Unk0x0043a380
+knightrider 0x0043a590 CPlayedBackVehicle::`scalar deleting destructor'
+knightrider 0x0043a7e0 $CRT_CPP_Initializer(525)
+knightrider 0x0043a7f0 $CRT_CPP_Initializer(526)
+knightrider 0x0043a800 $CRT_CPP_Initializer(527)
+knightrider 0x0043a810 $CRT_CPP_Initializer(528)
+knightrider 0x0043a820 $CRT_CPP_Initializer(529)
+knightrider 0x0043a830 $CRT_CPP_Initializer(530)
+knightrider 0x0043a840 $CRT_CPP_Initializer(531)
+knightrider 0x0043a850 $CRT_CPP_Initializer(532)
+knightrider 0x0043a860 $CRT_CPP_Initializer(533)
+knightrider 0x0043a870 $CRT_CPP_Initializer(534)
+knightrider 0x0043a880 $CRT_CPP_Initializer(535)
+knightrider 0x0043a890 $CRT_CPP_Initializer(536)
+knightrider 0x0043a8a0 $CRT_CPP_Initializer(537)
+knightrider 0x0043a8b0 $CRT_CPP_Initializer(538)
+knightrider 0x0043a940 CDaviGameObjectIntroCameraAnimationType::Unk0x0043a940
+knightrider 0x0043ae00 CDaviGameObjectIntroCameraAnimation::`scalar deleting destructor'
+knightrider 0x0043af20 CUnk0x0043af20::Unk0x0043af20
+knightrider 0x0043af30 CUnk0x0043af30::Unk0x0043af30
+knightrider 0x0043af40 CUnk0x0043af40::Unk0x0043af40
+knightrider 0x0043af50 CUnk0x0043af50::Unk0x0043af50
+knightrider 0x0043af80 CAppCameraPropertyAnimation::`scalar deleting destructor'
 knightrider 0x0043b220 DaviArray<DaviString>::Clear
+knightrider 0x0043b5a0 CDaviRCPtr<CFixedProperty>::operator=
+knightrider 0x0043b940 CDaviRCPtr<CFixedProperty>::~CDaviRCPtr<CFixedProperty>
 knightrider 0x0043b990 DaviArray<DaviString>::Reserve
 knightrider 0x0043bd00 DaviArray<IniEntry *>::Reserve
+knightrider 0x0043bee0 DaviArray<CUnkMenuValue>::Clear
+knightrider 0x0043c100 Unk0x0043c100
+knightrider 0x0043c130 Unk0x0043c130
+knightrider 0x0043c160 Unk0x0043c160
+knightrider 0x0043c190 Unk0x0043c190
+knightrider 0x0043c1c0 Unk0x0043c1c0
+knightrider 0x0043c1f0 Unk0x0043c1f0
 knightrider 0x0043c2d0 DaviString::`scalar deleting destructor'
+knightrider 0x0043c3d0 CDaviRCPtr<CFixedProperty>::`scalar deleting destructor'
+knightrider 0x0043d2a0 $CRT_CPP_Initializer(539)
+knightrider 0x0043d2b0 $CRT_CPP_Initializer(540)
+knightrider 0x0043d2d0 $CRT_CPP_Initializer(541)
+knightrider 0x0043d2e0 $CRT_CPP_Initializer(542)
+knightrider 0x0043d300 $CRT_CPP_Initializer(543)
+knightrider 0x0043d310 $CRT_CPP_Initializer(544)
+knightrider 0x0043d330 $CRT_CPP_Initializer(545)
+knightrider 0x0043d340 $CRT_CPP_Initializer(546)
+knightrider 0x0043d360 $CRT_CPP_Initializer(547)
+knightrider 0x0043d370 $CRT_CPP_Initializer(548)
+knightrider 0x0043d390 $CRT_CPP_Initializer(549)
+knightrider 0x0043d3a0 $CRT_CPP_Initializer(550)
+knightrider 0x0043d3b0 $CRT_CPP_Initializer(551)
+knightrider 0x0043d3c0 $CRT_CPP_Initializer(552)
+knightrider 0x0043d3d0 $CRT_CPP_Initializer(553)
+knightrider 0x0043d3e0 $CRT_CPP_Initializer(554)
+knightrider 0x0043d3f0 $CRT_CPP_Initializer(555)
+knightrider 0x0043d400 $CRT_CPP_Initializer(556)
+knightrider 0x0043d410 $CRT_CPP_Initializer(557)
+knightrider 0x0043d420 $CRT_CPP_Initializer(558)
+knightrider 0x0043d430 $CRT_CPP_Initializer(559)
+knightrider 0x0043d440 $CRT_CPP_Initializer(560)
+knightrider 0x0043d450 $CRT_CPP_Initializer(561)
+knightrider 0x0043d460 $CRT_CPP_Initializer(562)
+knightrider 0x0043d470 $CRT_CPP_Initializer(563)
+knightrider 0x0043d480 $CRT_CPP_Initializer(564)
+knightrider 0x0043d490 $CRT_CPP_Initializer(565)
+knightrider 0x0043d4a0 $CRT_CPP_Initializer(566)
+knightrider 0x0043d4b0 $CRT_CPP_Initializer(567)
+knightrider 0x0043d4c0 $CRT_CPP_Initializer(568)
+knightrider 0x0043d4d0 $CRT_CPP_Initializer(569)
+knightrider 0x0043d4e0 $CRT_CPP_Initializer(570)
+knightrider 0x0043d4f0 $CRT_CPP_Initializer(571)
+knightrider 0x0043d500 $CRT_CPP_Initializer(572)
+knightrider 0x0043d510 $CRT_CPP_Initializer(573)
+knightrider 0x0043d520 $CRT_CPP_Initializer(574)
+knightrider 0x0043d530 $CRT_CPP_Initializer(575)
+knightrider 0x0043d540 $CRT_CPP_Initializer(576)
+knightrider 0x0043d550 $CRT_CPP_Initializer(577)
+knightrider 0x0043d560 $CRT_CPP_Initializer(578)
+knightrider 0x0043d570 $CRT_CPP_Initializer(579)
+knightrider 0x0043d580 $CRT_CPP_Initializer(580)
+knightrider 0x0043d590 $CRT_CPP_Initializer(581)
+knightrider 0x0043d5a0 $CRT_CPP_Initializer(582)
+knightrider 0x0043d5b0 $CRT_CPP_Initializer(583)
+knightrider 0x0043d5c0 $CRT_CPP_Initializer(584)
+knightrider 0x0043d5d0 $CRT_CPP_Initializer(585)
+knightrider 0x0043d5e0 $CRT_CPP_Initializer(586)
+knightrider 0x0043d5f0 $CRT_CPP_Initializer(587)
+knightrider 0x0043d600 $CRT_CPP_Initializer(588)
+knightrider 0x0043d610 $CRT_CPP_Initializer(589)
+knightrider 0x0043d620 $CRT_CPP_Initializer(590)
+knightrider 0x0043d630 $CRT_CPP_Initializer(591)
+knightrider 0x0043d640 $CRT_CPP_Initializer(592)
+knightrider 0x0043d650 $CRT_CPP_Initializer(593)
+knightrider 0x0043d660 $CRT_CPP_Initializer(594)
+knightrider 0x0043d680 $CRT_CPP_Initializer(595)
+knightrider 0x0043d690 $CRT_CPP_Initializer(596)
+knightrider 0x0043d6b0 $CRT_CPP_Initializer(597)
+knightrider 0x0043d6c0 $CRT_CPP_Initializer(598)
+knightrider 0x0043d6e0 $CRT_CPP_Initializer(599)
+knightrider 0x0043d6f0 $CRT_CPP_Initializer(600)
+knightrider 0x0043d710 $CRT_CPP_Initializer(601)
+knightrider 0x0043d720 $CRT_CPP_Initializer(602)
+knightrider 0x0043d740 $CRT_CPP_Initializer(603)
+knightrider 0x0043d750 $CRT_CPP_Initializer(604)
+knightrider 0x0043d760 $CRT_CPP_Initializer(605)
+knightrider 0x0043d770 $CRT_CPP_Initializer(606)
+knightrider 0x0043d780 $CRT_CPP_Initializer(607)
+knightrider 0x0043d790 $CRT_CPP_Initializer(608)
+knightrider 0x0043d7a0 $CRT_CPP_Initializer(609)
+knightrider 0x0043d7b0 $CRT_CPP_Initializer(610)
+knightrider 0x0043d7c0 $CRT_CPP_Initializer(611)
+knightrider 0x0043d7d0 $CRT_CPP_Initializer(612)
+knightrider 0x0043d7e0 $CRT_CPP_Initializer(613)
+knightrider 0x0043d7f0 $CRT_CPP_Initializer(614)
+knightrider 0x0043d800 $CRT_CPP_Initializer(615)
+knightrider 0x0043d810 $CRT_CPP_Initializer(616)
+knightrider 0x0043d820 $CRT_CPP_Initializer(617)
+knightrider 0x0043d830 $CRT_CPP_Initializer(618)
+knightrider 0x0043d840 $CRT_CPP_Initializer(619)
+knightrider 0x0043d850 $CRT_CPP_Initializer(620)
+knightrider 0x0043d860 $CRT_CPP_Initializer(621)
+knightrider 0x0043d870 $CRT_CPP_Initializer(622)
+knightrider 0x0043d880 $CRT_CPP_Initializer(623)
+knightrider 0x0043d890 $CRT_CPP_Initializer(624)
+knightrider 0x0043d8a0 $CRT_CPP_Initializer(625)
+knightrider 0x0043d8b0 $CRT_CPP_Initializer(626)
+knightrider 0x0043d8c0 $CRT_CPP_Initializer(627)
+knightrider 0x0043d8d0 $CRT_CPP_Initializer(628)
+knightrider 0x0043d8e0 $CRT_CPP_Initializer(629)
+knightrider 0x0043d8f0 $CRT_CPP_Initializer(630)
+knightrider 0x0043d900 $CRT_CPP_Initializer(631)
+knightrider 0x0043d910 $CRT_CPP_Initializer(632)
+knightrider 0x0043d920 $CRT_CPP_Initializer(633)
+knightrider 0x0043d930 $CRT_CPP_Initializer(634)
+knightrider 0x0043d940 $CRT_CPP_Initializer(635)
+knightrider 0x0043d950 $CRT_CPP_Initializer(636)
+knightrider 0x0043d960 $CRT_CPP_Initializer(637)
+knightrider 0x0043d970 $CRT_CPP_Initializer(638)
+knightrider 0x0043d980 $CRT_CPP_Initializer(639)
+knightrider 0x0043d990 $CRT_CPP_Initializer(640)
+knightrider 0x0043d9a0 $CRT_CPP_Initializer(641)
+knightrider 0x0043d9b0 $CRT_CPP_Initializer(642)
+knightrider 0x0043d9c0 $CRT_CPP_Initializer(643)
+knightrider 0x0043d9d0 $CRT_CPP_Initializer(644)
+knightrider 0x0043d9e0 $CRT_CPP_Initializer(645)
+knightrider 0x0043d9f0 $CRT_CPP_Initializer(646)
+knightrider 0x0043da10 $CRT_CPP_Initializer(648)
+knightrider 0x0043da40 $CRT_CPP_Initializer(650)
+knightrider 0x0043da70 $CRT_CPP_Initializer(652)
+knightrider 0x0043daa0 $CRT_CPP_Initializer(654)
+knightrider 0x0043dad0 $CRT_CPP_Initializer(656)
+knightrider 0x0043db00 $CRT_CPP_Initializer(658)
+knightrider 0x0043db30 $CRT_CPP_Initializer(660)
+knightrider 0x0043db60 $CRT_CPP_Initializer(662)
+knightrider 0x0043db90 $CRT_CPP_Initializer(664)
+knightrider 0x0043dbc0 $CRT_CPP_Initializer(666)
+knightrider 0x0043dbf0 $CRT_CPP_Initializer(668)
+knightrider 0x0043dc20 $CRT_CPP_Initializer(670)
+knightrider 0x0043dc50 $CRT_CPP_Initializer(672)
+knightrider 0x0043dc80 $CRT_CPP_Initializer(674)
+knightrider 0x0043dcb0 $CRT_CPP_Initializer(676)
+knightrider 0x0043dce0 $CRT_CPP_Initializer(678)
+knightrider 0x0043dd10 $CRT_CPP_Initializer(680)
+knightrider 0x0043dd40 $CRT_CPP_Initializer(682)
+knightrider 0x0043dd70 $CRT_CPP_Initializer(684)
+knightrider 0x0043dda0 $CRT_CPP_Initializer(686)
+knightrider 0x0043ddd0 $CRT_CPP_Initializer(688)
+knightrider 0x0043de00 $CRT_CPP_Initializer(690)
+knightrider 0x0043de30 $CRT_CPP_Initializer(692)
+knightrider 0x0043de60 $CRT_CPP_Initializer(694)
+knightrider 0x0043de90 $CRT_CPP_Initializer(696)
+knightrider 0x0043dec0 $CRT_CPP_Initializer(698)
+knightrider 0x0043def0 $CRT_CPP_Initializer(700)
+knightrider 0x0043df20 $CRT_CPP_Initializer(702)
+knightrider 0x0043df50 $CRT_CPP_Initializer(704)
+knightrider 0x0043df80 $CRT_CPP_Initializer(706)
+knightrider 0x0043dfb0 $CRT_CPP_Initializer(708)
+knightrider 0x0043dfe0 $CRT_CPP_Initializer(710)
+knightrider 0x0043e010 $CRT_CPP_Initializer(712)
+knightrider 0x0043e040 $CRT_CPP_Initializer(714)
+knightrider 0x0043e070 $CRT_CPP_Initializer(716)
+knightrider 0x0043e0a0 $CRT_CPP_Initializer(718)
+knightrider 0x0043e0d0 $CRT_CPP_Initializer(720)
+knightrider 0x0043e100 $CRT_CPP_Initializer(722)
+knightrider 0x0043e130 $CRT_CPP_Initializer(724)
+knightrider 0x0043e160 $CRT_CPP_Initializer(726)
+knightrider 0x0043e190 $CRT_CPP_Initializer(728)
+knightrider 0x0043e1c0 $CRT_CPP_Initializer(730)
+knightrider 0x0043e1f0 $CRT_CPP_Initializer(732)
+knightrider 0x0043e220 $CRT_CPP_Initializer(734)
+knightrider 0x0043e250 $CRT_CPP_Initializer(736)
+knightrider 0x0043e280 $CRT_CPP_Initializer(738)
+knightrider 0x0043e2b0 $CRT_CPP_Initializer(740)
+knightrider 0x0043e2e0 $CRT_CPP_Initializer(742)
+knightrider 0x0043e310 $CRT_CPP_Initializer(744)
+knightrider 0x0043e330 $CRT_CPP_Initializer(745)
+knightrider 0x0043e340 $CRT_CPP_Initializer(746)
+knightrider 0x0043e370 $CRT_CPP_Initializer(748)
+knightrider 0x0043e3a0 $CRT_CPP_Initializer(750)
+knightrider 0x0043e3c0 $CRT_CPP_Initializer(751)
+knightrider 0x0043e3d0 $CRT_CPP_Initializer(752)
+knightrider 0x0043e3f0 $CRT_CPP_Initializer(753)
+knightrider 0x0043e400 $CRT_CPP_Initializer(754)
+knightrider 0x0043e420 $CRT_CPP_Initializer(755)
+knightrider 0x0043e430 $CRT_CPP_Initializer(756)
+knightrider 0x0043e450 $CRT_CPP_Initializer(757)
+knightrider 0x0043e460 $CRT_CPP_Initializer(758)
+knightrider 0x0043e490 $CRT_CPP_Initializer(760)
+knightrider 0x0043e4b0 $CRT_CPP_Initializer(761)
+knightrider 0x0043e4c0 $CRT_CPP_Initializer(762)
+knightrider 0x0043e4e0 $CRT_CPP_Initializer(764)
+knightrider 0x0043e500 $CRT_CPP_Initializer(765)
+knightrider 0x0043e510 $CRT_CPP_Initializer(766)
+knightrider 0x0043e530 $CRT_CPP_Initializer(768)
+knightrider 0x0043e560 $CRT_CPP_Initializer(770)
+knightrider 0x0043e590 $CRT_CPP_Initializer(772)
+knightrider 0x0043e5b0 $CRT_CPP_Initializer(773)
+knightrider 0x0043e5c0 $CRT_CPP_Initializer(774)
+knightrider 0x0043e5e0 $CRT_CPP_Initializer(776)
+knightrider 0x0043e610 $CRT_CPP_Initializer(778)
+knightrider 0x0043e640 $CRT_CPP_Initializer(780)
+knightrider 0x0043e670 $CRT_CPP_Initializer(782)
+knightrider 0x0043e690 $CRT_CPP_Initializer(783)
+knightrider 0x0043e6a0 $CRT_CPP_Initializer(784)
+knightrider 0x0043e6c0 $CRT_CPP_Initializer(786)
+knightrider 0x0043e6f0 $CRT_CPP_Initializer(788)
+knightrider 0x0043e720 $CRT_CPP_Initializer(790)
+knightrider 0x0043e750 $CRT_CPP_Initializer(792)
+knightrider 0x0043e780 $CRT_CPP_Initializer(794)
+knightrider 0x0043e7b0 $CRT_CPP_Initializer(796)
+knightrider 0x0043e7e0 $CRT_CPP_Initializer(798)
+knightrider 0x0043e810 $CRT_CPP_Initializer(800)
+knightrider 0x0043e840 $CRT_CPP_Initializer(802)
+knightrider 0x0043e870 $CRT_CPP_Initializer(804)
+knightrider 0x0043e890 $CRT_CPP_Initializer(805)
+knightrider 0x0043e8a0 $CRT_CPP_Initializer(806)
+knightrider 0x0043e8b0 $CRT_CPP_Initializer(807)
+knightrider 0x0043e8c0 $CRT_CPP_Initializer(808)
+knightrider 0x0043e8d0 $CRT_CPP_Initializer(809)
+knightrider 0x0043e8e0 $CRT_CPP_Initializer(810)
+knightrider 0x0043e8f0 $CRT_CPP_Initializer(811)
+knightrider 0x0043e900 $CRT_CPP_Initializer(812)
+knightrider 0x0043e910 $CRT_CPP_Initializer(813)
+knightrider 0x0043e920 $CRT_CPP_Initializer(814)
+knightrider 0x0043e930 $CRT_CPP_Initializer(815)
+knightrider 0x0043e940 $CRT_CPP_Initializer(816)
+knightrider 0x0043e950 $CRT_CPP_Initializer(817)
+knightrider 0x0043e960 $CRT_CPP_Initializer(818)
+knightrider 0x0043e970 $CRT_CPP_Initializer(819)
+knightrider 0x0043e980 $CRT_CPP_Initializer(820)
+knightrider 0x0043e990 $CRT_CPP_Initializer(821)
+knightrider 0x0043e9a0 $CRT_CPP_Initializer(822)
+knightrider 0x0043e9b0 $CRT_CPP_Initializer(823)
+knightrider 0x0043e9c0 $CRT_CPP_Initializer(824)
+knightrider 0x0043e9d0 $CRT_CPP_Initializer(825)
+knightrider 0x0043e9e0 $CRT_CPP_Initializer(826)
+knightrider 0x0043e9f0 $CRT_CPP_Initializer(827)
+knightrider 0x0043ea00 $CRT_CPP_Initializer(828)
+knightrider 0x0043ea10 $CRT_CPP_Initializer(829)
+knightrider 0x0043ea20 $CRT_CPP_Initializer(830)
+knightrider 0x0043ea30 $CRT_CPP_Initializer(831)
+knightrider 0x0043ea40 $CRT_CPP_Initializer(832)
+knightrider 0x0043ea50 $CRT_CPP_Initializer(833)
+knightrider 0x0043ea60 $CRT_CPP_Initializer(834)
+knightrider 0x0043ea70 $CRT_CPP_Initializer(835)
+knightrider 0x0043ea80 $CRT_CPP_Initializer(836)
+knightrider 0x0043ea90 $CRT_CPP_Initializer(837)
+knightrider 0x0043eaa0 $CRT_CPP_Initializer(838)
+knightrider 0x0043eab0 $CRT_CPP_Initializer(839)
+knightrider 0x0043eac0 $CRT_CPP_Initializer(840)
+knightrider 0x0043eef0 CFixedPropIntType::Create
+knightrider 0x0043ef20 CFixedPropIntListType::Create
+knightrider 0x0043ef50 CFixedPropFloatType::Create
+knightrider 0x0043ef80 CFixedPropFloatListType::Create
+knightrider 0x0043efb0 CFixedPropStringType::Create
+knightrider 0x0043efe0 CFixedPropFKType::Create
+knightrider 0x0043f010 CFixedPropFKListType::Create
+knightrider 0x0043f040 CFixedProperty::CFixedProperty
+knightrider 0x0043f070 CFixedProperty::Unk0x0043f070
+knightrider 0x0043f080 CFixedPropInt::CFixedPropInt
+knightrider 0x0043f0a0 CFixedPropInt::Unk0x0043f070
+knightrider 0x0043f0b0 CFixedPropInt::Load
+knightrider 0x0043f100 CFixedPropFloat::CFixedPropFloat
+knightrider 0x0043f120 CFixedProperty::`scalar deleting destructor'
+knightrider 0x0043f150 CFixedPropFloat::Unk0x0043f070
+knightrider 0x0043f160 CFixedPropFloat::Load
+knightrider 0x0043f1b0 CFixedPropString::CFixedPropString
+knightrider 0x0043f1e0 CFixedPropString::Unk0x0043f070
+knightrider 0x0043f1f0 CFixedPropString::Load
+knightrider 0x0043f240 CFixedPropIntList::CFixedPropIntList
+knightrider 0x0043f270 CFixedPropIntList::Unk0x0043f070
+knightrider 0x0043f280 CFixedPropIntList::Unk0x0043f280
+knightrider 0x0043f440 CFixedPropFloatList::CFixedPropFloatList
+knightrider 0x0043f470 CFixedPropIntList::`scalar deleting destructor'
+knightrider 0x0043f4c0 CFixedPropFloatList::Unk0x0043f070
+knightrider 0x0043f4d0 CFixedPropFloatList::Unk0x0043f4d0
+knightrider 0x0043f690 CFixedPropFK::CFixedPropFK
+knightrider 0x0043f6c0 CFixedPropFK::`scalar deleting destructor'
+knightrider 0x0043f6f0 CFixedPropFK::SetTarget
+knightrider 0x0043f700 CFixedPropFK::Unk0x0043f070
+knightrider 0x0043f710 CFixedPropFKList::CFixedPropFKList
+knightrider 0x0043f750 CFixedPropFKList::`scalar deleting destructor'
+knightrider 0x0043f7c0 CFixedPropFKList::Unk0x0043f070
+knightrider 0x0043f7d0 CFixedPropFKList::SetTarget
+knightrider 0x0043f7e0 CFixedPropFKList::Unk0x0043f7e0
+knightrider 0x0043f7f0 CFixedPropFKList::Unk0x0043f7f0
+knightrider 0x0043f8e0 CFixedRecord::CFixedRecord
+knightrider 0x0043fcb0 CFixedProperty::Unk0x0043fcb0
+knightrider 0x0043fcc0 CUnk0x0043fcc0::Unk0x0043fcc0
+knightrider 0x0043fd20 CUnk0x0043fd20::Unk0x0043fd20
+knightrider 0x0043ff80 IVP_Ray_Hit_Listener::`scalar deleting destructor'
+knightrider 0x00480d60 $CRT_CPP_Initializer(void)
+knightrider 0x004820c0 CUnk0x004820c0::Unk0x004820c0
 knightrider 0x004821e0 IntList::Get
+knightrider 0x004838a0 CDaviNiApplication::`scalar deleting destructor'
+knightrider 0x00484500 Unk0x00484500
+knightrider 0x00485c50 CUnk0x00485c50::Unk0x00485c50
+knightrider 0x00486ed0 CDaviNiFontMgr::CDaviNiFontMgr
+knightrider 0x0048a130 NiWireframeProperty::Unk0x0048a130
+knightrider 0x0048a140 CUnk0x0048a140::Unk0x0048a140
+knightrider 0x0048d0d0 CUnk0x0048d0d0::Unk0x0048d0d0
+knightrider 0x0048d950 CUnk0x0048d950::Unk0x0048d950
+knightrider 0x0048dc90 $CRT_CPP_Initializer(972)
+knightrider 0x0048dca0 $CRT_CPP_Initializer(973)
+knightrider 0x0048dcb0 $CRT_CPP_Initializer(974)
+knightrider 0x0048f090 CUnk0x0048f090::CUnk0x0048f090
+knightrider 0x0048fac0 Unk0x0048fac0
+knightrider 0x0048fad0 Unk0x0048fad0
+knightrider 0x0048fb60 Unk0x0048fb60
+knightrider 0x0048fb70 Unk0x0048fb70
+knightrider 0x0048fc70 Unk0x0048fc70
+knightrider 0x00490a20 $CRT_CPP_Initializer(978)
+knightrider 0x00490a40 CDaviMenuAnimationManager::CDaviMenuAnimationManager
+knightrider 0x00490a70 CDaviMenuObject::Unk0x00490a70
+knightrider 0x00491250 $CRT_CPP_Initializer(979)
+knightrider 0x00491270 $CRT_CPP_Initializer(980)
+knightrider 0x00491290 $CRT_CPP_Initializer(981)
+knightrider 0x004912b0 $CRT_CPP_Initializer(982)
+knightrider 0x004912d0 $CRT_CPP_Initializer(983)
+knightrider 0x004912f0 $CRT_CPP_Initializer(984)
+knightrider 0x00491310 $CRT_CPP_Initializer(985)
+knightrider 0x00491330 CDaviMenuControlType::CDaviMenuControlType
+knightrider 0x00491350 CDaviMenuControlType::Unk0x00491350
+knightrider 0x00491660 $CRT_CPP_Initializer(986)
+knightrider 0x00491940 CDaviMenuNode::Unk0x00491940
+knightrider 0x00491bf0 CDaviMenuControl::Unk0x00491bf0
+knightrider 0x00492400 CUnk0x00492400::Select
+knightrider 0x00492470 CUnk0x00492470::Select
+knightrider 0x004924e0 $CRT_CPP_Initializer(987)
+knightrider 0x00492500 $CRT_CPP_Initializer(988)
+knightrider 0x00492520 $CRT_CPP_Initializer(989)
+knightrider 0x00492540 CDaviMenuControlInteractiveType::Unk0x00492540
+knightrider 0x00492550 CDaviMenuControlButtonType::Unk0x00492550
+knightrider 0x00492560 CDaviMenuControlButtonType::Unk0x00492560
+knightrider 0x004926c0 $CRT_CPP_Initializer(990)
+knightrider 0x00492820 CDaviMenuControlButton::Unk0x00492820
+knightrider 0x004929b0 CDaviMenuControlInteractive::Unk0x004929b0
+knightrider 0x00492d30 $CRT_CPP_Initializer(991)
+knightrider 0x00492d50 $CRT_CPP_Initializer(992)
+knightrider 0x00492d70 $CRT_CPP_Initializer(993)
+knightrider 0x00492d90 CDaviMenuControlCarouselType::Unk0x00492d90
+knightrider 0x00492da0 CDaviMenuControlCarouselType::Unk0x00492da0
+knightrider 0x00492dd0 $CRT_CPP_Initializer(994)
+knightrider 0x00492fc0 CDaviMenuControlCarousel::Unk0x00492fc0
+knightrider 0x00493860 $CRT_CPP_Initializer(995)
+knightrider 0x00493880 CDaviMenuControlCarouselSimpleType::Unk0x00493880
+knightrider 0x00493890 CDaviMenuControlCarouselSimpleType::Unk0x00493890
+knightrider 0x00493da0 $CRT_CPP_Initializer(996)
+knightrider 0x00494260 CDaviMenuControlCarouselSimple::Unk0x00494260
+knightrider 0x00494880 $CRT_CPP_Initializer(997)
+knightrider 0x004948a0 CDaviMenuControlCarouselTextType::Unk0x004948a0
+knightrider 0x004948b0 CDaviMenuControlCarouselTextType::Unk0x004948b0
+knightrider 0x004948e0 $CRT_CPP_Initializer(998)
+knightrider 0x00495100 CDaviMenuControlCarouselText::Unk0x00495100
+knightrider 0x00495110 CDaviMenuControlCarouselText::`scalar deleting destructor'
+knightrider 0x00495130 CDaviMenuControlCarouselText::~CDaviMenuControlCarouselText
+knightrider 0x00495d70 $CRT_CPP_Initializer(999)
+knightrider 0x00495d90 $CRT_CPP_Initializer(1000)
+knightrider 0x00495db0 $CRT_CPP_Initializer(1001)
+knightrider 0x00495dd0 CDaviMenuControlCheckBoxType::Unk0x00495dd0
+knightrider 0x00495f10 CDaviMenuControlCheckBox::Unk0x00495f10
+knightrider 0x00495f20 $CRT_CPP_Initializer(1002)
+knightrider 0x00496240 CUnk0x00496240::Select
+knightrider 0x004962b0 $CRT_CPP_Initializer(1003)
+knightrider 0x004962d0 CDaviMenuControlEditType::Unk0x004962d0
+knightrider 0x004962e0 CDaviMenuControlEditType::Unk0x004962e0
+knightrider 0x00496950 $CRT_CPP_Initializer(1004)
+knightrider 0x00496db0 CDaviMenuControlEdit::Unk0x00496db0
+knightrider 0x00496dc0 CDaviMenuControlEdit::`scalar deleting destructor'
+knightrider 0x00497800 $CRT_CPP_Initializer(1005)
+knightrider 0x00497820 $CRT_CPP_Initializer(1006)
+knightrider 0x00497840 $CRT_CPP_Initializer(1007)
+knightrider 0x00497860 $CRT_CPP_Initializer(1008)
+knightrider 0x00497880 $CRT_CPP_Initializer(1009)
+knightrider 0x004978a0 $CRT_CPP_Initializer(1010)
+knightrider 0x004978c0 $CRT_CPP_Initializer(1011)
+knightrider 0x004978e0 CDaviMenuControlEditGridType::Unk0x004978e0
+knightrider 0x004978f0 CDaviMenuControlEditGridType::Unk0x004978f0
+knightrider 0x00497920 CDaviMenuAnimationEditGridRef::Unk0x00497920
+knightrider 0x00497ef0 $CRT_CPP_Initializer(1012)
+knightrider 0x004981c0 CDaviMenuControlEditGrid::Unk0x004981c0
+knightrider 0x004981d0 CDaviMenuControlEditGrid::`scalar deleting destructor'
+knightrider 0x004995e0 $CRT_CPP_Initializer(1013)
+knightrider 0x00499600 CDaviMenuControlField::CDaviMenuControlField
+knightrider 0x00499630 CDaviMenuControlField::Unk0x00490a70
+knightrider 0x00499640 CDaviMenuControlField::`scalar deleting destructor'
+knightrider 0x00499690 CDaviMenuControlField::~CDaviMenuControlField
+knightrider 0x00499720 $CRT_CPP_Initializer(1014)
+knightrider 0x00499740 CDaviMenuControlFormType::Unk0x00499740
+knightrider 0x00499790 CDaviMenuControlForm::Unk0x00499790
+knightrider 0x004997a0 $CRT_CPP_Initializer(1015)
+knightrider 0x00499930 $CRT_CPP_Initializer(1016)
+knightrider 0x00499950 $CRT_CPP_Initializer(1017)
+knightrider 0x00499970 $CRT_CPP_Initializer(1018)
+knightrider 0x00499990 CDaviMenuControlInteractiveType::CDaviMenuControlInteractiveType
+knightrider 0x004999b0 $CRT_CPP_Initializer(1019)
+knightrider 0x00499ed0 CUnkBase0x00499ed0::~CUnkBase0x00499ed0
+knightrider 0x0049a440 $CRT_CPP_Initializer(1020)
+knightrider 0x0049a460 CDaviMenuControlLabelType::Unk0x0049a460
+knightrider 0x0049a470 CDaviMenuControlLabelType::Unk0x0049a470
+knightrider 0x0049a4a0 $CRT_CPP_Initializer(1021)
+knightrider 0x0049ab90 CDaviMenuControlLabel::Unk0x0049ab90
+knightrider 0x0049aba0 CDaviMenuControlLabel::`scalar deleting destructor'
+knightrider 0x0049abc0 CDaviMenuControlLabel::~CDaviMenuControlLabel
+knightrider 0x0049b500 $CRT_CPP_Initializer(1022)
+knightrider 0x0049b520 CDaviMenuControlOptionType::Unk0x0049b520
+knightrider 0x0049b680 CDaviMenuControlOption::Unk0x0049b680
+knightrider 0x0049b690 $CRT_CPP_Initializer(1023)
+knightrider 0x0049ba40 $CRT_CPP_Initializer(1024)
+knightrider 0x0049ba60 CDaviMenuControlPlaceholderType::Unk0x0049ba60
+knightrider 0x0049ba70 CDaviMenuControlPlaceholderType::Unk0x0049ba70
+knightrider 0x0049baa0 $CRT_CPP_Initializer(1025)
+knightrider 0x0049bc50 CDaviMenuControlPlaceholder::Unk0x0049bc50
+knightrider 0x0049c070 $CRT_CPP_Initializer(1026)
+knightrider 0x0049c090 $CRT_CPP_Initializer(1027)
+knightrider 0x0049c0b0 $CRT_CPP_Initializer(1028)
+knightrider 0x0049c0d0 CDaviMenuControlProgressType::Unk0x0049c0d0
+knightrider 0x0049c1f0 CDaviMenuControlProgress::Unk0x0049c1f0
+knightrider 0x0049c470 $CRT_CPP_Initializer(1029)
+knightrider 0x0049c600 $CRT_CPP_Initializer(1030)
+knightrider 0x0049c620 CDaviMenuControlProgressItemType::Unk0x0049c620
+knightrider 0x0049c630 CDaviMenuControlProgressItemType::Unk0x0049c630
+knightrider 0x0049c660 $CRT_CPP_Initializer(1031)
+knightrider 0x0049c850 CDaviMenuControlProgressItem::Unk0x0049c850
+knightrider 0x0049ca40 $CRT_CPP_Initializer(1032)
+knightrider 0x0049ca60 CDaviMenuControlSliderType::CDaviMenuControlSliderType
+knightrider 0x0049caa0 CDaviMenuControlSliderType::Unk0x0049caa0
+knightrider 0x0049cab0 CDaviMenuControlSliderType::Unk0x0049cab0
+knightrider 0x0049ceb0 $CRT_CPP_Initializer(1033)
+knightrider 0x0049d320 CDaviMenuControlSlider::Unk0x0049d320
+knightrider 0x0049d800 $CRT_CPP_Initializer(1034)
+knightrider 0x0049d820 $CRT_CPP_Initializer(1035)
+knightrider 0x0049d840 $CRT_CPP_Initializer(1036)
+knightrider 0x0049d860 CDaviMenuControlStateType::CDaviMenuControlStateType
+knightrider 0x0049d8a0 CDaviMenuControlStateType::Unk0x0049d8a0
+knightrider 0x0049d8b0 CDaviMenuControlStateType::Unk0x0049d8b0
+knightrider 0x0049d8e0 $CRT_CPP_Initializer(1037)
+knightrider 0x0049da70 CDaviMenuControlState::Unk0x0049da70
+knightrider 0x0049dc10 $CRT_CPP_Initializer(1038)
+knightrider 0x0049dc60 CDaviMenuEvent::Unk0x0049dc60
+knightrider 0x0049ddd0 $CRT_CPP_Initializer(1039)
+knightrider 0x0049ddf0 CDaviMenuFocusFollowerType::Unk0x0049ddf0
+knightrider 0x0049de00 CDaviMenuFocusFollowerType::CDaviMenuFocusFollowerType
+knightrider 0x0049de40 CDaviMenuNodeType::Unk0x0049de40
+knightrider 0x0049df90 CDaviMenuFocusFollower::Unk0x0049df90
+knightrider 0x0049dfa0 $CRT_CPP_Initializer(1040)
+knightrider 0x0049e9d0 CDaviMenuLevel::`scalar deleting destructor'
+knightrider 0x004a0000 $CRT_CPP_Initializer(1041)
+knightrider 0x004a0020 $CRT_CPP_Initializer(1042)
+knightrider 0x004a0040 $CRT_CPP_Initializer(1043)
+knightrider 0x004a0060 $CRT_CPP_Initializer(1044)
+knightrider 0x004a0080 $CRT_CPP_Initializer(1045)
+knightrider 0x004a00a0 CDaviMenuMouseType::Unk0x004a00a0
+knightrider 0x004a0330 $CRT_CPP_Initializer(1046)
+knightrider 0x004a0410 CDaviMenuMouse::Unk0x004a0410
+knightrider 0x004a0f60 CDaviMenuNodeType::CDaviMenuNodeType
+knightrider 0x004a10c0 CDaviMenuNode::Unk0x004a10c0
+knightrider 0x004a20d0 $CRT_CPP_Initializer(1050)
+knightrider 0x004a20f0 CDaviMenuRotatorType::Unk0x004a20f0
+knightrider 0x004a2100 CDaviMenuRotatorType::CDaviMenuRotatorType
+knightrider 0x004a22c0 CDaviMenuRotator::Unk0x004a22c0
+knightrider 0x004a22d0 $CRT_CPP_Initializer(1051)
+knightrider 0x004a3060 Unk0x004a3060
+knightrider 0x004a32c0 $CRT_CPP_Initializer(1052)
+knightrider 0x004a32e0 CDaviMenuTextType::Unk0x004a32e0
+knightrider 0x004a32f0 CDaviMenuTextType::CDaviMenuTextType
+knightrider 0x004a34a0 CDaviMenuText::Unk0x004a34a0
+knightrider 0x004a34b0 $CRT_CPP_Initializer(1053)
+knightrider 0x004a3530 CDaviMenuText::Unk0x004a3530
+knightrider 0x004a3550 $CRT_CPP_Initializer(1054)
+knightrider 0x004a36c0 CDaviMenuTextGenerator::Unk0x004a36c0
+knightrider 0x004a36d0 CDaviMenuTextGenerator::`scalar deleting destructor'
+knightrider 0x004a5300 $CRT_CPP_Initializer(1055)
+knightrider 0x004a5320 CDaviMenuWindowType::CDaviMenuWindowType
+knightrider 0x004a5460 $CRT_CPP_Initializer(1056)
+knightrider 0x004a5db0 CUnk0x004a5db0::Unk0x004a5db0
+knightrider 0x004a6b10 CUnk0x004a6b10::Unk0x004a6b10
+knightrider 0x004a73e0 CUnk0x004a73e0::Unk0x004a73e0
+knightrider 0x004a76d0 CUnk0x004a76d0::Unk0x004a76d0
+knightrider 0x004a7dc0 Unk0x004a7dc0Property::Unk0x004a7dc0
+knightrider 0x004a80b0 CUnk0x004a80b0::Unk0x004a80b0
+knightrider 0x004a82b0 Unk0x004a82b0Property::Unk0x004a82b0
 knightrider 0x004a8570 DaviArray<IniUse *>::DaviArray<IniUse *>
 knightrider 0x004a88d0 DaviArray<CDaviIniFile *>::Remove
+knightrider 0x004a9250 $CRT_CPP_Initializer(1057)
+knightrider 0x004a9270 $CRT_CPP_Initializer(1058)
+knightrider 0x004a9290 Unk0x004a9290
+knightrider 0x004a92a0 Unk0x004a92a0
+knightrider 0x004a92b0 NiDaviShadowSkinStreamable::Unk0x004a92b0
+knightrider 0x004a9830 CUnk0x004a9830::Unk0x004a9830
+knightrider 0x004a9a50 NiDynamicEffectState::`scalar deleting destructor'
+knightrider 0x004aad60 CUnk0x004aad60::Unk0x004aad60
+knightrider 0x004ab490 Unk0x004ab490
+knightrider 0x004aca70 CChunkColorList::CChunkColorList
+knightrider 0x004ad100 CDaviRaceChunk::`scalar deleting destructor'
+knightrider 0x004ad650 CDaviRaceChunkDelimiterType::CDaviRaceChunkDelimiterType
+knightrider 0x004ad690 CDaviGameObjectType::Unk0x004ad690
+knightrider 0x004ad8e0 CDaviRaceChunkSystem::`scalar deleting destructor'
+knightrider 0x004ada80 CDaviNiTextureCache::CDaviNiTextureCache
+knightrider 0x004ae6f0 CUnk0x004ae6f0::Unk0x004ae6f0
+knightrider 0x004afb40 CShadowSkinTriangles::CShadowSkinTriangles
+knightrider 0x004b0810 CDaviRaceChunkVizMgr::Unk0x004b0810
+knightrider 0x004b08d0 CDaviRaceChunkVizMgr::Unk0x004b08d0
+knightrider 0x004b1200 CDaviWaypointSystem::CDaviWaypointSystem
+knightrider 0x004b1a70 $CRT_CPP_Initializer(1061)
+knightrider 0x004b1a90 NiDaviChunkListStreamable::Unk0x004b1a90
+knightrider 0x004b1f90 $CRT_CPP_Initializer(1062)
+knightrider 0x004b1fb0 NiDaviWaypointsStreamable::Unk0x004b1fb0
+knightrider 0x004b2620 $CRT_CPP_Initializer(1063)
+knightrider 0x004b2640 $CRT_CPP_Initializer(1064)
+knightrider 0x004b2660 $CRT_CPP_Initializer(1065)
+knightrider 0x004b2680 $CRT_CPP_Initializer(1066)
 knightrider 0x004b3c10 DaviArray<IniEntry *>::Clear
+knightrider 0x004b4490 $CRT_CPP_Initializer(1067)
+knightrider 0x004b4570 $CRT_CPP_Initializer(1068)
+knightrider 0x004b4590 $CRT_CPP_Initializer(1069)
+knightrider 0x004b45b0 $CRT_CPP_Initializer(1070)
+knightrider 0x004b45d0 $CRT_CPP_Initializer(1071)
+knightrider 0x004b4790 CDaviGameLevel::`scalar deleting destructor'
+knightrider 0x004b6ed0 CUnk0x004b6ed0::Unk0x004b6ed0
+knightrider 0x004b75c0 CDaviGameObject::Unk0x004b75c0
+knightrider 0x004b79b0 CDaviGameObjectNiNodeExtraData::Unk0x004b79b0
+knightrider 0x004b79e0 CDaviGameObjectNiNodeExtraData::`scalar deleting destructor'
+knightrider 0x004b7eb0 CUnk0x004b7eb0::Unk0x004b7eb0
+knightrider 0x004b7f40 $CRT_CPP_Initializer(1072)
+knightrider 0x004b7f50 $CRT_CPP_Initializer(1073)
+knightrider 0x004b7f60 $CRT_CPP_Initializer(1074)
+knightrider 0x004b8e50 CDaviGameObjectCoronaType::CDaviGameObjectCoronaType
+knightrider 0x004b9730 CUnk0x004b9730::Unk0x004b9730
+knightrider 0x004b9960 CDaviGameObjectDummyType::CDaviGameObjectDummyType
+knightrider 0x004b9a20 CDaviGameObjectEntityType::CDaviGameObjectEntityType
+knightrider 0x004b9a60 CDaviSettingInfo::Unk0x004b9a60
+knightrider 0x004b9ac0 Unk0x004b9ac0
+knightrider 0x004b9c90 CDaviSoundProperty::Unk0x004b9c90
+knightrider 0x004bac30 $CRT_CPP_Initializer(1075)
+knightrider 0x004bad70 CDaviGamePhantomListener::Unk0x004bad70
+knightrider 0x004bad90 CDaviGameObjectPhantomType::CDaviGameObjectPhantomType
+knightrider 0x004bb1e0 CUnk0x004bb1e0::Unk0x004bb1e0
+knightrider 0x004bcf10 CUnk0x004bcf10::Unk0x004bcf10
+knightrider 0x004bdc80 CDaviGameObjectSunType::CDaviGameObjectSunType
+knightrider 0x004bdda0 CDaviGameObjectType::CDaviGameObjectType
+knightrider 0x004bdeb0 CUnk0x004bdeb0::Unk0x004bdeb0
+knightrider 0x004bdec0 CDaviGameObjectType::Unk0x004bdec0
+knightrider 0x004bdf70 Unk0x004bdf70
+knightrider 0x004be5a0 CDaviGameObjectWithVehiclePhysicsWheelType::CDaviGameObjectWithVehiclePhysicsWheelType
+knightrider 0x004be6d0 CDaviGameObject::`scalar deleting destructor'
+knightrider 0x004bf9f0 CUnk0x004bf9f0::Unk0x004bf9f0
+knightrider 0x004bfa30 CDaviMemoryCard::CDaviMemoryCard
+knightrider 0x004bfa90 CUnk0x004bfa90::Unk0x004bfa90
+knightrider 0x004bfc00 CDaviMemoryCardPC::Unk0x004bfc00
+knightrider 0x004c1310 $CRT_CPP_Initializer(1077)
+knightrider 0x004c1330 $CRT_CPP_Initializer(1078)
+knightrider 0x004c1340 $CRT_CPP_Initializer(1079)
+knightrider 0x004c1360 $CRT_CPP_Initializer(1080)
+knightrider 0x004c1370 $CRT_CPP_Initializer(1081)
+knightrider 0x004c1390 $CRT_CPP_Initializer(1082)
+knightrider 0x004c13a0 $CRT_CPP_Initializer(1083)
+knightrider 0x004c13c0 $CRT_CPP_Initializer(1084)
+knightrider 0x004c13d0 $CRT_CPP_Initializer(1085)
+knightrider 0x004c13f0 $CRT_CPP_Initializer(1086)
+knightrider 0x004c1400 $CRT_CPP_Initializer(1087)
+knightrider 0x004c1420 $CRT_CPP_Initializer(1088)
+knightrider 0x004c1430 $CRT_CPP_Initializer(1089)
+knightrider 0x004c1450 $CRT_CPP_Initializer(1090)
+knightrider 0x004c1460 $CRT_CPP_Initializer(1091)
+knightrider 0x004c1480 $CRT_CPP_Initializer(1092)
+knightrider 0x004c1490 $CRT_CPP_Initializer(1093)
+knightrider 0x004c14b0 $CRT_CPP_Initializer(1094)
+knightrider 0x004c14c0 $CRT_CPP_Initializer(1095)
+knightrider 0x004c14e0 $CRT_CPP_Initializer(1096)
+knightrider 0x004c14f0 $CRT_CPP_Initializer(1097)
+knightrider 0x004c1510 $CRT_CPP_Initializer(1098)
+knightrider 0x004c1520 $CRT_CPP_Initializer(1099)
+knightrider 0x004c1540 $CRT_CPP_Initializer(1100)
+knightrider 0x004c1550 $CRT_CPP_Initializer(1101)
+knightrider 0x004c1570 $CRT_CPP_Initializer(1102)
+knightrider 0x004c1580 $CRT_CPP_Initializer(1103)
+knightrider 0x004c15a0 $CRT_CPP_Initializer(1104)
+knightrider 0x004c15b0 $CRT_CPP_Initializer(1105)
+knightrider 0x004c15d0 $CRT_CPP_Initializer(1106)
+knightrider 0x004c15e0 $CRT_CPP_Initializer(1107)
+knightrider 0x004c1600 $CRT_CPP_Initializer(1108)
+knightrider 0x004c1610 $CRT_CPP_Initializer(1109)
+knightrider 0x004c1630 $CRT_CPP_Initializer(1110)
+knightrider 0x004c1640 $CRT_CPP_Initializer(1111)
+knightrider 0x004c1660 $CRT_CPP_Initializer(1112)
+knightrider 0x004c1670 $CRT_CPP_Initializer(1113)
+knightrider 0x004c1690 $CRT_CPP_Initializer(1114)
+knightrider 0x004c16a0 $CRT_CPP_Initializer(1115)
+knightrider 0x004c16c0 $CRT_CPP_Initializer(1116)
+knightrider 0x004c16d0 $CRT_CPP_Initializer(1117)
+knightrider 0x004c16f0 $CRT_CPP_Initializer(1118)
+knightrider 0x004c1700 $CRT_CPP_Initializer(1119)
+knightrider 0x004c1720 $CRT_CPP_Initializer(1120)
+knightrider 0x004c1730 $CRT_CPP_Initializer(1121)
+knightrider 0x004c1750 $CRT_CPP_Initializer(1122)
+knightrider 0x004c1760 $CRT_CPP_Initializer(1123)
+knightrider 0x004c1780 $CRT_CPP_Initializer(1124)
+knightrider 0x004c1790 $CRT_CPP_Initializer(1125)
+knightrider 0x004c17b0 $CRT_CPP_Initializer(1126)
+knightrider 0x004c17c0 $CRT_CPP_Initializer(1127)
+knightrider 0x004c17e0 $CRT_CPP_Initializer(1128)
+knightrider 0x004c17f0 $CRT_CPP_Initializer(1129)
+knightrider 0x004c1810 $CRT_CPP_Initializer(1130)
+knightrider 0x004c1820 $CRT_CPP_Initializer(1131)
+knightrider 0x004c1840 $CRT_CPP_Initializer(1132)
+knightrider 0x004c1850 $CRT_CPP_Initializer(1133)
+knightrider 0x004c1870 $CRT_CPP_Initializer(1134)
+knightrider 0x004c1880 $CRT_CPP_Initializer(1135)
+knightrider 0x004c18a0 $CRT_CPP_Initializer(1136)
+knightrider 0x004c18b0 $CRT_CPP_Initializer(1137)
+knightrider 0x004c18d0 $CRT_CPP_Initializer(1138)
+knightrider 0x004c18e0 $CRT_CPP_Initializer(1139)
+knightrider 0x004c1900 $CRT_CPP_Initializer(1140)
+knightrider 0x004c1910 $CRT_CPP_Initializer(1141)
+knightrider 0x004c1930 $CRT_CPP_Initializer(1142)
+knightrider 0x004c1940 $CRT_CPP_Initializer(1143)
+knightrider 0x004c1960 $CRT_CPP_Initializer(1144)
+knightrider 0x004c1970 $CRT_CPP_Initializer(1145)
+knightrider 0x004c1990 $CRT_CPP_Initializer(1146)
+knightrider 0x004c19a0 $CRT_CPP_Initializer(1147)
+knightrider 0x004c19c0 $CRT_CPP_Initializer(1148)
+knightrider 0x004c19d0 $CRT_CPP_Initializer(1149)
+knightrider 0x004c19f0 $CRT_CPP_Initializer(1150)
+knightrider 0x004c1a00 $CRT_CPP_Initializer(1151)
+knightrider 0x004c1a20 $CRT_CPP_Initializer(1152)
+knightrider 0x004c1a30 $CRT_CPP_Initializer(1153)
+knightrider 0x004c1a50 $CRT_CPP_Initializer(1154)
+knightrider 0x004c1a60 $CRT_CPP_Initializer(1155)
+knightrider 0x004c1a80 $CRT_CPP_Initializer(1156)
+knightrider 0x004c1a90 $CRT_CPP_Initializer(1157)
+knightrider 0x004c1ab0 $CRT_CPP_Initializer(1158)
+knightrider 0x004c1ac0 $CRT_CPP_Initializer(1159)
+knightrider 0x004c1ae0 $CRT_CPP_Initializer(1160)
+knightrider 0x004c1af0 $CRT_CPP_Initializer(1161)
+knightrider 0x004c1b10 $CRT_CPP_Initializer(1162)
+knightrider 0x004c1b20 $CRT_CPP_Initializer(1163)
+knightrider 0x004c1b40 $CRT_CPP_Initializer(1164)
+knightrider 0x004c1b50 $CRT_CPP_Initializer(1165)
+knightrider 0x004c1b70 $CRT_CPP_Initializer(1166)
+knightrider 0x004c1b80 $CRT_CPP_Initializer(1167)
+knightrider 0x004c1ba0 $CRT_CPP_Initializer(1168)
+knightrider 0x004c1bb0 $CRT_CPP_Initializer(1169)
+knightrider 0x004c1bd0 $CRT_CPP_Initializer(1170)
+knightrider 0x004c1be0 $CRT_CPP_Initializer(1171)
+knightrider 0x004c1c00 $CRT_CPP_Initializer(1172)
+knightrider 0x004c1c10 $CRT_CPP_Initializer(1173)
+knightrider 0x004c1c30 $CRT_CPP_Initializer(1174)
+knightrider 0x004c1c40 $CRT_CPP_Initializer(1175)
+knightrider 0x004c1c60 $CRT_CPP_Initializer(1176)
+knightrider 0x004c1c70 $CRT_CPP_Initializer(1177)
+knightrider 0x004c1c90 $CRT_CPP_Initializer(1178)
+knightrider 0x004c1ca0 $CRT_CPP_Initializer(1179)
+knightrider 0x004c1cc0 $CRT_CPP_Initializer(1180)
+knightrider 0x004c1cd0 $CRT_CPP_Initializer(1181)
+knightrider 0x004c1cf0 $CRT_CPP_Initializer(1182)
+knightrider 0x004c1d00 $CRT_CPP_Initializer(1183)
+knightrider 0x004c1d20 $CRT_CPP_Initializer(1184)
+knightrider 0x004c1d30 $CRT_CPP_Initializer(1185)
+knightrider 0x004c1d50 $CRT_CPP_Initializer(1186)
+knightrider 0x004c1d60 $CRT_CPP_Initializer(1187)
+knightrider 0x004c1d80 $CRT_CPP_Initializer(1188)
+knightrider 0x004c1d90 $CRT_CPP_Initializer(1189)
+knightrider 0x004c1db0 $CRT_CPP_Initializer(1190)
+knightrider 0x004c1dc0 $CRT_CPP_Initializer(1191)
+knightrider 0x004c1de0 $CRT_CPP_Initializer(1192)
+knightrider 0x004c1df0 $CRT_CPP_Initializer(1193)
+knightrider 0x004c1e10 $CRT_CPP_Initializer(1194)
+knightrider 0x004c1e20 $CRT_CPP_Initializer(1195)
+knightrider 0x004c1e40 $CRT_CPP_Initializer(1196)
+knightrider 0x004c1e50 $CRT_CPP_Initializer(1197)
+knightrider 0x004c1e70 $CRT_CPP_Initializer(1198)
+knightrider 0x004c1e80 $CRT_CPP_Initializer(1199)
+knightrider 0x004c1ea0 $CRT_CPP_Initializer(1200)
+knightrider 0x004c1eb0 $CRT_CPP_Initializer(1201)
+knightrider 0x004c1ed0 $CRT_CPP_Initializer(1202)
+knightrider 0x004c1ee0 $CRT_CPP_Initializer(1203)
+knightrider 0x004c1f00 $CRT_CPP_Initializer(1204)
+knightrider 0x004c1f10 $CRT_CPP_Initializer(1205)
+knightrider 0x004c1f30 $CRT_CPP_Initializer(1206)
+knightrider 0x004c1f40 $CRT_CPP_Initializer(1207)
+knightrider 0x004c1f60 $CRT_CPP_Initializer(1208)
+knightrider 0x004c1f70 $CRT_CPP_Initializer(1209)
+knightrider 0x004c1f90 $CRT_CPP_Initializer(1210)
+knightrider 0x004c1fa0 $CRT_CPP_Initializer(1211)
+knightrider 0x004c1fc0 $CRT_CPP_Initializer(1212)
+knightrider 0x004c1fd0 $CRT_CPP_Initializer(1213)
+knightrider 0x004c1ff0 $CRT_CPP_Initializer(1214)
+knightrider 0x004c2000 $CRT_CPP_Initializer(1215)
+knightrider 0x004c2020 $CRT_CPP_Initializer(1216)
+knightrider 0x004c2030 $CRT_CPP_Initializer(1217)
+knightrider 0x004c2050 $CRT_CPP_Initializer(1218)
+knightrider 0x004c2060 $CRT_CPP_Initializer(1219)
+knightrider 0x004c2080 $CRT_CPP_Initializer(1220)
+knightrider 0x004c2090 $CRT_CPP_Initializer(1221)
+knightrider 0x004c20b0 $CRT_CPP_Initializer(1222)
+knightrider 0x004c20c0 $CRT_CPP_Initializer(1223)
+knightrider 0x004c20e0 $CRT_CPP_Initializer(1224)
+knightrider 0x004c20f0 $CRT_CPP_Initializer(1225)
+knightrider 0x004c2110 $CRT_CPP_Initializer(1226)
+knightrider 0x004c2120 $CRT_CPP_Initializer(1227)
+knightrider 0x004c2140 $CRT_CPP_Initializer(1228)
+knightrider 0x004c2150 $CRT_CPP_Initializer(1229)
+knightrider 0x004c2170 $CRT_CPP_Initializer(1230)
+knightrider 0x004c2180 $CRT_CPP_Initializer(1231)
+knightrider 0x004c21a0 $CRT_CPP_Initializer(1232)
+knightrider 0x004c21b0 $CRT_CPP_Initializer(1233)
+knightrider 0x004c21d0 $CRT_CPP_Initializer(1234)
+knightrider 0x004c21e0 $CRT_CPP_Initializer(1235)
+knightrider 0x004c2200 $CRT_CPP_Initializer(1236)
+knightrider 0x004c2210 $CRT_CPP_Initializer(1237)
+knightrider 0x004c2230 $CRT_CPP_Initializer(1238)
+knightrider 0x004c2240 $CRT_CPP_Initializer(1239)
+knightrider 0x004c2260 $CRT_CPP_Initializer(1240)
+knightrider 0x004c2270 $CRT_CPP_Initializer(1241)
+knightrider 0x004c2290 $CRT_CPP_Initializer(1242)
+knightrider 0x004c22a0 $CRT_CPP_Initializer(1243)
+knightrider 0x004c22c0 $CRT_CPP_Initializer(1244)
+knightrider 0x004c22d0 $CRT_CPP_Initializer(1245)
+knightrider 0x004c22f0 $CRT_CPP_Initializer(1246)
+knightrider 0x004c2300 $CRT_CPP_Initializer(1247)
+knightrider 0x004c2320 $CRT_CPP_Initializer(1248)
+knightrider 0x004c2330 $CRT_CPP_Initializer(1249)
+knightrider 0x004c2350 $CRT_CPP_Initializer(1250)
+knightrider 0x004c2360 $CRT_CPP_Initializer(1251)
+knightrider 0x004c2380 $CRT_CPP_Initializer(1252)
+knightrider 0x004c2390 $CRT_CPP_Initializer(1253)
+knightrider 0x004c23b0 $CRT_CPP_Initializer(1254)
+knightrider 0x004c23c0 $CRT_CPP_Initializer(1255)
+knightrider 0x004c23e0 $CRT_CPP_Initializer(1256)
+knightrider 0x004c23f0 $CRT_CPP_Initializer(1257)
+knightrider 0x004c2410 $CRT_CPP_Initializer(1258)
+knightrider 0x004c2420 $CRT_CPP_Initializer(1259)
+knightrider 0x004c2440 $CRT_CPP_Initializer(1260)
+knightrider 0x004c2450 $CRT_CPP_Initializer(1261)
+knightrider 0x004c2470 $CRT_CPP_Initializer(1262)
+knightrider 0x004c2480 $CRT_CPP_Initializer(1263)
+knightrider 0x004c24a0 $CRT_CPP_Initializer(1264)
+knightrider 0x004c24b0 $CRT_CPP_Initializer(1265)
+knightrider 0x004c24d0 $CRT_CPP_Initializer(1266)
+knightrider 0x004c24e0 $CRT_CPP_Initializer(1267)
+knightrider 0x004c2500 $CRT_CPP_Initializer(1268)
+knightrider 0x004c2510 $CRT_CPP_Initializer(1269)
+knightrider 0x004c2530 $CRT_CPP_Initializer(1270)
+knightrider 0x004c2540 $CRT_CPP_Initializer(1271)
+knightrider 0x004c2560 $CRT_CPP_Initializer(1272)
+knightrider 0x004c2570 $CRT_CPP_Initializer(1273)
+knightrider 0x004c2590 $CRT_CPP_Initializer(1274)
+knightrider 0x004c5860 CUnk0x004c5860::CUnk0x004c5860
+knightrider 0x004c5880 CUnk0x004c5880::CUnk0x004c5880
+knightrider 0x004c5890 CDaviGameObjectAnimationPropertyFloatData::Unk0x004c5890
+knightrider 0x004c6180 CDaviDirectInputDevice::`scalar deleting destructor'
+knightrider 0x004c61a0 CDaviDirectInputDevice::~CDaviDirectInputDevice
+knightrider 0x004c6270 CUnk0x004c6270::Unk0x004c6270
+knightrider 0x004c6290 Unk0x004c6290
+knightrider 0x004c62a0 CUnk0x004c62a0::Unk0x004c62a0
+knightrider 0x004c62b0 CUnk0x004c62b0::Unk0x004c62b0
+knightrider 0x004c6470 CDaviInputDevice::`scalar deleting destructor'
+knightrider 0x004c6ab0 CDaviInputManager::`scalar deleting destructor'
+knightrider 0x004c6ce0 CUnk0x004c6ce0::Unk0x004c6ce0
+knightrider 0x004c7610 CUnk0x004c7610::Unk0x004c7610
+knightrider 0x004c7820 CDaviIOAction::`scalar deleting destructor'
+knightrider 0x004c7880 CDaviIOProperty::`scalar deleting destructor'
+knightrider 0x004c7930 CDaviJoystickDevice::`scalar deleting destructor'
+knightrider 0x004c7950 CDaviJoystickDevice::~CDaviJoystickDevice
+knightrider 0x004c87f0 CDaviKeyboardDevice::`scalar deleting destructor'
+knightrider 0x004c8810 CDaviKeyboardDevice::~CDaviKeyboardDevice
+knightrider 0x004c8ce0 CDaviMouseDevice::`scalar deleting destructor'
+knightrider 0x004c8d00 CDaviMouseDevice::~CDaviMouseDevice
+knightrider 0x004c9380 Unk0x004c9380
+knightrider 0x004c93a0 Unk0x004c93a0
+knightrider 0x004c93c0 Unk0x004c93c0
+knightrider 0x004c9590 $CRT_CPP_Initializer(1279)
+knightrider 0x004c95a0 $CRT_CPP_Initializer(1280)
+knightrider 0x004c95c0 $CRT_CPP_Initializer(1281)
+knightrider 0x004c95d0 $CRT_CPP_Initializer(1282)
+knightrider 0x004c95f0 $CRT_CPP_Initializer(1283)
+knightrider 0x004c9600 $CRT_CPP_Initializer(1284)
+knightrider 0x004c9620 $CRT_CPP_Initializer(1285)
+knightrider 0x004c9630 $CRT_CPP_Initializer(1286)
+knightrider 0x004c9ab0 CUnk0x004c9ab0::Unk0x004c9ab0
+knightrider 0x004c9ac0 CUnk0x004c9ac0::Unk0x004c9ac0
+knightrider 0x004c9d50 CUnk0x004c9d50::Unk0x004c9d50
+knightrider 0x004ca3c0 CUnk0x004ca3c0::Unk0x004ca3c0
+knightrider 0x004ca3d0 CUnk0x004ca3d0::Unk0x004ca3d0
+knightrider 0x004ca3e0 CUnk0x004ca3e0::Unk0x004ca3e0
+knightrider 0x004ca3f0 CUnk0x004ca3f0::Unk0x004ca3f0
+knightrider 0x004ca420 CUnk0x004ca420::Unk0x004ca420
+knightrider 0x004ca630 CUnk0x004ca630::Unk0x004ca630
 knightrider 0x004ca640 MemoryBlock::MemoryBlock
+knightrider 0x004caaa0 CForceSystemType::`scalar deleting destructor'
+knightrider 0x004cab50 CForceSystem::`scalar deleting destructor'
+knightrider 0x004cafe0 CUnk0x004cafe0::Unk0x004cafe0
+knightrider 0x004caff0 CUnk0x004caff0::Unk0x004caff0
+knightrider 0x004cb1a0 IVP_SurfaceManager_Polygon::`scalar deleting destructor'
+knightrider 0x004cbb10 IVP_Listener_Object::`scalar deleting destructor'
+knightrider 0x004cbb30 IVP_Listener_Object::~IVP_Listener_Object
+knightrider 0x004cbcd0 CUnk0x004cbcd0::Unk0x004cbcd0
+knightrider 0x004cbd80 CPhysicalActuatorForce::`scalar deleting destructor'
+knightrider 0x004cbda0 CPhysicalActuatorForce::~CPhysicalActuatorForce
+knightrider 0x004cbf90 CUnk0x004cbf90::CUnk0x004cbf90
+knightrider 0x004cc0f0 CPhysicalCollisionFilter::~CPhysicalCollisionFilter
+knightrider 0x004cc100 CPhysicalCollisionFilter::`scalar deleting destructor'
+knightrider 0x004cc140 CUnk0x004cc140::CUnk0x004cc140
+knightrider 0x004cc1a0 CPhysicalControllerMotion::`scalar deleting destructor'
+knightrider 0x004cc1c0 CPhysicalControllerMotion::~CPhysicalControllerMotion
+knightrider 0x004cc630 CPhysicalObject::`scalar deleting destructor'
+knightrider 0x004cd380 RealWheel::Unk0x004cd380
+knightrider 0x004cd390 CUnk0x004cd390::Unk0x004cd390
+knightrider 0x004cd3f0 IVP_Listener_Collision::`scalar deleting destructor'
+knightrider 0x004cd5f0 CUnk0x004cd5f0::Unk0x004cd5f0
+knightrider 0x004cd600 CUnk0x004cd600::Unk0x004cd600
+knightrider 0x004cd610 CUnk0x004cd610::Unk0x004cd610
+knightrider 0x004cd620 CPhysicalRayController::`scalar deleting destructor'
+knightrider 0x004cf2f0 CPhysicalVehicle::`scalar deleting destructor'
+knightrider 0x004d0450 CPhysicalWorldManager::`scalar deleting destructor'
+knightrider 0x004d0970 CUnk0x004d0970::Unk0x004d0970
+knightrider 0x004d09d0 CUnk0x004d09d0::Unk0x004d09d0
+knightrider 0x004d1790 CRayCastWheelInfo::Unk0x004d1790
+knightrider 0x004d17b0 CRayCastWheelInfo::Unk0x004d17b0
+knightrider 0x004d17d0 CRayCastWheelInfo::Unk0x004d17d0
+knightrider 0x004d17f0 CRayCastWheelInfo::Unk0x004d17f0
+knightrider 0x004d1810 CRayCastWheelInfo::Unk0x004d1810
+knightrider 0x004d1830 CRayCastWheelInfo::Unk0x004d1830
+knightrider 0x004d18a0 CUnk0x004d18a0::Unk0x004d18a0
+knightrider 0x004d18b0 CUnk0x004d18b0::Unk0x004d18b0
+knightrider 0x004d1ae0 CUnk0x004d1ae0::Unk0x004d1ae0
+knightrider 0x004d1be0 CRealWheelInfo::Unk0x004d1be0
+knightrider 0x004d1c00 CRealWheelInfo::Unk0x004d1c00
+knightrider 0x004d1c20 CUnk0x004d1c20::Unk0x004d1c20
+knightrider 0x004d1c40 CRealWheelInfo::Unk0x004d1c40
+knightrider 0x004d1c60 CRealWheelInfo::Unk0x004d1c60
+knightrider 0x004d1c80 CRealWheelInfo::Unk0x004d1c80
+knightrider 0x004d1ca0 CRealWheelInfo::Unk0x004d1ca0
+knightrider 0x004d1cc0 CRealWheelInfo::Unk0x004d1cc0
+knightrider 0x004d1d00 CUnk0x004d1d00::Unk0x004d1d00
+knightrider 0x004d1d20 $CRT_CPP_Initializer(1293)
+knightrider 0x004d1d30 $CRT_CPP_Initializer(1294)
+knightrider 0x004d1e20 NiDaviPhysicsStreamable::Unk0x004d1e20
+knightrider 0x004d1e30 NiDaviPhysicsStreamable::`scalar deleting destructor'
+knightrider 0x004d2040 NiDaviShadowSkinStreamable::Unk0x004d2040
+knightrider 0x004d2140 NiDaviPhysicsStreamable::Unk0x004d2140
+knightrider 0x004d21f0 CForceSystemActuators::`scalar deleting destructor'
+knightrider 0x004d2660 Unk0x004d2660
+knightrider 0x004d2760 CSndEngine::`scalar deleting destructor'
+knightrider 0x004d2870 Unk0x004d2870
+knightrider 0x004d34e0 CSndSource::`scalar deleting destructor'
+knightrider 0x004d3770 CSndSource2d::`scalar deleting destructor'
+knightrider 0x004d37e0 CUnk0x004d37e0::Unk0x004d37e0
+knightrider 0x004d37f0 CSndSource2d::Unk0x004d37f0
+knightrider 0x004d38e0 CSndSourceMusic::`scalar deleting destructor'
+knightrider 0x004d3aa0 CSndSource3d::`scalar deleting destructor'
+knightrider 0x004d3fa0 Unk0x004d3fa0
+knightrider 0x004d4400 CUnk0x004d4400::Unk0x004d4400
+knightrider 0x004d5b80 $CRT_CPP_Initializer(1295)
+knightrider 0x004d5b90 $CRT_CPP_Initializer(1296)
+knightrider 0x004d5ba0 $CRT_CPP_Initializer(1297)
+knightrider 0x004d5bb0 $CRT_CPP_Initializer(1298)
+knightrider 0x004d6df0 Unk0x004d6df0
+knightrider 0x004d7400 CUnk0x004d7400::Unk0x004d7400
+knightrider 0x004d7450 CVoiceManager::`scalar deleting destructor'
+knightrider 0x004d7df0 CVoice::`scalar deleting destructor'
+knightrider 0x004d7f70 CVoice2d::`scalar deleting destructor'
+knightrider 0x004d7f90 CVoice2d::~CVoice2d
+knightrider 0x004d81c0 CVoice3d::`scalar deleting destructor'
+knightrider 0x004d81e0 CVoice3d::~CVoice3d
+knightrider 0x004d8730 CVoiceMusic::`scalar deleting destructor'
+knightrider 0x004d8750 CVoiceMusic::~CVoiceMusic
+knightrider 0x004d87f0 CUnk0x004d87f0::CUnk0x004d87f0
+knightrider 0x004d8e50 CSoundDef::`scalar deleting destructor'
+knightrider 0x004d8f50 CSoundDef2d::CSoundDef2d
+knightrider 0x004d8f70 CSoundDef2d::`scalar deleting destructor'
+knightrider 0x004d8fc0 CSoundDefMusic::CSoundDefMusic
+knightrider 0x004d8fe0 CSoundDefMusic::`scalar deleting destructor'
+knightrider 0x004d9050 CSoundDef3d::CSoundDef3d
+knightrider 0x004d9070 CSoundDef3d::`scalar deleting destructor'
 knightrider 0x004d9590 DaviStringData::Create
 knightrider 0x004d9620 DaviString::Append
 knightrider 0x004d9700 DaviString::Format
@@ -48,6 +1659,7 @@ knightrider 0x004da4a0 DaviString::operator+=(char)
 knightrider 0x004da4c0 DaviString::operator+=(char const *)
 knightrider 0x004da4f0 DaviString::operator==
 knightrider 0x004da550 DaviString::operator!=
+knightrider 0x004da5b0 CDaviObjectWithRefProp::CDaviObjectWithRefProp
 knightrider 0x004da780 CDaviIniFileSystem::DestroyDefault
 knightrider 0x004da860 CDaviIniFileSystem::OpenDefault
 knightrider 0x004da900 CDaviIniFileSystem::OpenDefaultRaw
@@ -69,10 +1681,25 @@ knightrider 0x004dbc50 IniEntry::`scalar deleting destructor'
 knightrider 0x004dbc80 CDaviIniFile::FindSection
 knightrider 0x004dc360 IniSection::~IniSection
 knightrider 0x004dcc10 IniSection::GetBool
+knightrider 0x004dd880 CUnk0x004dd880::Unk0x004dd880
+knightrider 0x004dd8b0 CUnk0x004dd880::Unk0x004dd8b0
+knightrider 0x004dd8e0 CUnk0x004dd880::Unk0x004dd8e0
+knightrider 0x004dd960 CUnk0x004dd960::CUnk0x004dd960
 knightrider 0x004ddd80 DaviMemory::Create
 knightrider 0x004dddf0 DaviMemory::Allocate(int, int *)
 knightrider 0x004dde20 DaviMemory::Allocate(int)
 knightrider 0x004dde40 DaviMemory::Free
+knightrider 0x004ddfc0 Unk0x004ddfc0
+knightrider 0x004de440 $CRT_CPP_Initializer(1299)
+knightrider 0x004de460 $CRT_CPP_Initializer(1300)
+knightrider 0x004de470 $CRT_CPP_Initializer(1301)
+knightrider 0x004de490 $CRT_CPP_Initializer(1302)
+knightrider 0x004de4a0 $CRT_CPP_Initializer(1303)
+knightrider 0x004de4c0 $CRT_CPP_Initializer(1304)
+knightrider 0x004de590 DaviMem::CDefaultAllocator::Unk0x004de590
+knightrider 0x004de5b0 DaviMem::CDefaultAllocator::Unk0x004de5b0
+knightrider 0x004de5d0 DaviMem::CDefaultAllocator::Unk0x004de5d0
+knightrider 0x004de5f0 DaviMem::CDefaultAllocator::`scalar deleting destructor'
 knightrider 0x004de730 FindTextNoCase
 knightrider 0x004de880 CompareText
 knightrider 0x004de8f0 ComparePath
@@ -104,8 +1731,1152 @@ knightrider 0x004e0de0 MemoryPool::MemoryPool
 knightrider 0x004e0eb0 MemoryPool::Allocate(int)
 knightrider 0x004e0fa0 MemoryPool::Allocate(int, int *)
 knightrider 0x004e1090 MemoryPool::Free
+knightrider 0x004e18e0 CDaviLzssCodec::`scalar deleting destructor'
+knightrider 0x004e2930 CDaviVideoPlayerPC::Unk0x004e2930
+knightrider 0x004e2940 $CRT_CPP_Initializer(1305)
+knightrider 0x004e2950 $CRT_CPP_Initializer(1306)
+knightrider 0x004e2970 $CRT_CPP_Initializer(1307)
+knightrider 0x004e2980 $CRT_CPP_Initializer(1308)
+knightrider 0x004e2990 $CRT_CPP_Initializer(1309)
+knightrider 0x004e29a0 $CRT_CPP_Initializer(1310)
+knightrider 0x004e2a40 CNiDirectedTriangles::`scalar deleting destructor'
+knightrider 0x004e31a0 $CRT_CPP_Initializer(1311)
+knightrider 0x004e31b0 $CRT_CPP_Initializer(1312)
+knightrider 0x004e31d0 $CRT_CPP_Initializer(1313)
+knightrider 0x004e31e0 $CRT_CPP_Initializer(1314)
+knightrider 0x004e3200 $CRT_CPP_Initializer(1315)
+knightrider 0x004e3210 $CRT_CPP_Initializer(1316)
+knightrider 0x004e3230 $CRT_CPP_Initializer(1317)
+knightrider 0x004e3240 $CRT_CPP_Initializer(1318)
+knightrider 0x004e3260 $CRT_CPP_Initializer(1319)
+knightrider 0x004e3270 $CRT_CPP_Initializer(1320)
+knightrider 0x004e32c0 NiParticleSystemNode::Unk0x004e32c0
+knightrider 0x004e32d0 NiParticleSystemNode::`scalar deleting destructor'
+knightrider 0x004e34b0 CParticleSystemType::`scalar deleting destructor'
+knightrider 0x004e3660 CParticleSystemType::Unk0x004e3660
+knightrider 0x004e5240 CUnk0x004e5240::Unk0x004e5240
+knightrider 0x004e5860 CParticleSystem::`scalar deleting destructor'
+knightrider 0x004e72d0 CUnk0x004e72d0::Unk0x004e72d0
+knightrider 0x004e7c70 CRaceGameLevel::`scalar deleting destructor'
+knightrider 0x004e7e80 CUnk0x004e7e80::Unk0x004e7e80
+knightrider 0x004e7ea0 CRaceGameObjectEntityType::CRaceGameObjectEntityType
+knightrider 0x004e7ec0 CRaceGameObjectEntity::CRaceGameObjectEntity
+knightrider 0x004e8ae0 CTimeOfDaySettings::CTimeOfDaySettings
+knightrider 0x004e99b0 CUnk0x004e99b0::Unk0x004e99b0
+knightrider 0x004e99c0 $CRT_CPP_Initializer(1321)
+knightrider 0x004e99d0 $CRT_CPP_Initializer(1322)
+knightrider 0x004e99e0 $CRT_CPP_Initializer(1323)
+knightrider 0x004e99f0 $CRT_CPP_Initializer(1324)
+knightrider 0x004e9a00 $CRT_CPP_Initializer(1325)
+knightrider 0x004e9a10 $CRT_CPP_Initializer(1326)
+knightrider 0x004e9a20 CEffectAnimationControllerType::CEffectAnimationControllerType
+knightrider 0x004e9b30 CEffectAnimationControllerType::Unk0x004e9b30
+knightrider 0x004e9ce0 CUnk0x004e9ce0::Unk0x004e9ce0
+knightrider 0x004ea7c0 CEffectAnimationController::Unk0x004ea7c0
+knightrider 0x004eaa70 CEffectAnimatedCoronaType::CEffectAnimatedCoronaType
+knightrider 0x004eaab0 CEffectAnimatedCoronaType::Unk0x004eaab0
+knightrider 0x004eab30 CEffectAnimatedCoronaType::Unk0x004eab30
+knightrider 0x004eaf30 CEffectAnimatedLightType::CEffectAnimatedLightType
+knightrider 0x004eaf70 CEffectAnimatedLightType::Unk0x004eaf70
+knightrider 0x004eaff0 CEffectAnimatedLightType::Unk0x004eaff0
+knightrider 0x004eb960 CEffectAnimatedSoundType::CEffectAnimatedSoundType
+knightrider 0x004eb9a0 CEffectAnimatedSoundType::Unk0x004eb9a0
+knightrider 0x004ebd60 CEffectBoltType::CEffectBoltType
+knightrider 0x004ebe70 CEffectBoltType::Unk0x004ebe70
+knightrider 0x004ee8e0 CUnk0x004ee8e0::Unk0x004ee8e0
+knightrider 0x004eed20 CEffectColorJitterState::`scalar deleting destructor'
+knightrider 0x004eee50 CEffectDeformerBendType::CEffectDeformerBendType
+knightrider 0x004eee90 CEffectTrailType::Unk0x004eee90
+knightrider 0x004eef10 CEffectDeformerBendType::Unk0x004eef10
+knightrider 0x004eeff0 CEffectDeformerBend::`scalar deleting destructor'
+knightrider 0x004ef020 CUnk0x004ef020::Unk0x004ef020
+knightrider 0x004ef440 CEffectDeformer::`scalar deleting destructor'
+knightrider 0x004ef990 CEffectDummyType::CEffectDummyType
+knightrider 0x004ef9d0 CEffectDummyType::Unk0x004ef9d0
+knightrider 0x004efa70 CEffectDummy::CEffectDummy
+knightrider 0x004efb20 CFixedPropString::`scalar deleting destructor'
+knightrider 0x004f0890 CEffectGlowableTextureType::CEffectGlowableTextureType
+knightrider 0x004f08d0 CEffectGlowableTextureType::Unk0x004f08d0
+knightrider 0x004f0950 CEffectGlowableTextureType::Unk0x004f0950
+knightrider 0x004f11b0 Unk0x004f11b0
+knightrider 0x004f1d10 CUnk0x004f1d10::Unk0x004f1d10
+knightrider 0x004f1d20 CUnk0x004f1d20::Unk0x004f1d20
+knightrider 0x004f1eb0 CEffectParticleLaunchPadParticle::Unk0x004f1eb0
+knightrider 0x004f20b0 CEffectParticleNiCache::`scalar deleting destructor'
+knightrider 0x004f2a10 NiStencilProperty::Unk0x004f2a10
+knightrider 0x004f2a50 CUnk0x004f2a50::Unk0x004f2a50
+knightrider 0x004f2a60 CEffectParticleSkinSettings::CEffectParticleSkinSettings
+knightrider 0x004f2db0 CEffectParticleSystemType::Unk0x004f2db0
+knightrider 0x004f2eb0 CEffectParticle::`scalar deleting destructor'
+knightrider 0x004f5980 CEffectParticleSystemEvent::`scalar deleting destructor'
+knightrider 0x004f5a70 Unk0x004f5a70
+knightrider 0x004f5ac0 Unk0x004f5ac0
+knightrider 0x004f5b10 Unk0x004f5b10
+knightrider 0x004f5b60 Unk0x004f5b60
+knightrider 0x004f63f0 Unk0x004f63f0
+knightrider 0x004f6490 Unk0x004f6490
+knightrider 0x004f78f0 CEffectParticleTrailSettings::`scalar deleting destructor'
+knightrider 0x004f7ad0 CUnk0x004f7ad0::Unk0x004f7ad0
+knightrider 0x004f7d00 CEffectParticleTrail::`scalar deleting destructor'
+knightrider 0x004f8b70 CEffectPhysicsType::CEffectPhysicsType
+knightrider 0x004f8c60 CEffectPhysicsType::Unk0x004f8c60
+knightrider 0x004f8fe0 CEffectPlanetoidType::CEffectPlanetoidType
+knightrider 0x004f9020 CEffectPlanetoidType::Unk0x004f9020
+knightrider 0x004f90a0 CEffectPlanetoidType::Unk0x004f90a0
+knightrider 0x004f95b0 CEffectRealTimeEnvMapType::Unk0x004f95b0
+knightrider 0x004f9670 CEffectRealTimeEnvMap::CEffectRealTimeEnvMap
+knightrider 0x004f9870 CEffectTextureJitter::CEffectTextureJitter
+knightrider 0x004f99e0 CUnk0x004f99e0::Unk0x004f99e0
+knightrider 0x004f9d10 CEffectTextureJitterState::`scalar deleting destructor'
+knightrider 0x004f9ed0 CEffectTrailType::CEffectTrailType
+knightrider 0x004f9f10 CEffectTrailType::Unk0x004f9f10
+knightrider 0x004fa100 CEffectTrail::`scalar deleting destructor'
+knightrider 0x004fb6b0 $CRT_CPP_Initializer(1327)
+knightrider 0x004fb6c0 $CRT_CPP_Initializer(1328)
+knightrider 0x004fb6e0 $CRT_CPP_Initializer(1329)
+knightrider 0x004fb6f0 $CRT_CPP_Initializer(1330)
+knightrider 0x004fb710 $CRT_CPP_Initializer(1331)
+knightrider 0x004fb720 $CRT_CPP_Initializer(1332)
+knightrider 0x004fb740 $CRT_CPP_Initializer(1333)
+knightrider 0x004fb750 $CRT_CPP_Initializer(1334)
+knightrider 0x004fb770 $CRT_CPP_Initializer(1335)
+knightrider 0x004fb780 $CRT_CPP_Initializer(1336)
+knightrider 0x004fb7d0 CABSBrakingStrategy::Unk0x004fb7d0
+knightrider 0x004fb900 CAdvancedSteeringStrategy::CAdvancedSteeringStrategy
+knightrider 0x004fb920 CAidedSteeringStrategy::CAidedSteeringStrategy
+knightrider 0x004fbaa0 CAudibleVehicle::`scalar deleting destructor'
+knightrider 0x004fcf10 CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::`scalar deleting destructor'
+knightrider 0x004fd140 CUnk0x004fd140::Unk0x004fd140
+knightrider 0x004fd290 CAudibleVehicleEngine::`scalar deleting destructor'
+knightrider 0x004fe760 CAudibleVehicleEngine::CGearAudioSource::`scalar deleting destructor'
+knightrider 0x004fe810 CAudibleVehicleEngine::CGearAudio::`scalar deleting destructor'
+knightrider 0x004fe8e0 CAudibleVehicleEngineOnFire::`scalar deleting destructor'
+knightrider 0x004fed80 CAudibleVehicleHorn::`scalar deleting destructor'
+knightrider 0x004fefb0 CAudibleVehicleSkid::`scalar deleting destructor'
+knightrider 0x004fefd0 CAudibleVehicleSkid::~CAudibleVehicleSkid
+knightrider 0x004ff230 CAudibleVehicleTurbo::`scalar deleting destructor'
+knightrider 0x004ff7d0 CBrakingStrategy::CBrakingStrategy
+knightrider 0x004ff8b0 CTriStrip::`scalar deleting destructor'
+knightrider 0x004ff9f0 CUnk0x004ff9f0::Unk0x004ff9f0
+knightrider 0x004ffa20 CUnk0x004ffa20::Unk0x004ffa20
+knightrider 0x004ffba0 CDaviGameObjectGraphicalVehicle::Unk0x004ffba0
+knightrider 0x004ffd30 $CRT_CPP_Initializer(1337)
+knightrider 0x004ffd40 $CRT_CPP_Initializer(1338)
+knightrider 0x005017b0 CDaviGameObjectStartPositionType::Unk0x005017b0
+knightrider 0x00502760 CDaviVehicleLODInfo::`scalar deleting destructor'
+knightrider 0x00502970 CDefaultDriveSystemStrategy::Unk0x00502970
+knightrider 0x00502cb0 CGlowableObject::CGlowableObject
+knightrider 0x00503300 CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
+knightrider 0x00503990 CDaviGameObjectGraphicalVehicleType::Unk0x00503990
+knightrider 0x005049d0 Unk0x005049d0
+knightrider 0x00506a20 CUnk0x00506a20::Unk0x00506a20
+knightrider 0x00506a40 CUnk0x00506a20::Unk0x00506a40
+knightrider 0x00506a70 CUnk0x00506a20::Unk0x00506a70
+knightrider 0x00506a90 CUnk0x00506a20::Unk0x00506a90
+knightrider 0x00506ac0 CUnk0x00506a20::Unk0x00506ac0
+knightrider 0x00506ae0 CUnk0x00506a20::Unk0x00506ae0
+knightrider 0x00506b10 CUnk0x00506a20::Unk0x00506b10
+knightrider 0x00506b30 CUnk0x00506a20::Unk0x00506b30
+knightrider 0x00506b60 CUnk0x00506a20::Unk0x00506b60
 knightrider 0x00507720 Settings0x00507720::Settings0x00507720
+knightrider 0x005083e0 CHumanVehicleDriver::Unk0x005083e0
+knightrider 0x00508c00 CManualGearboxStrategy::CManualGearboxStrategy
+knightrider 0x005096b0 CPlayerVehicleType::CPlayerVehicleType
+knightrider 0x005096d0 CPlayerVehicleType::`scalar deleting destructor'
+knightrider 0x00509700 CPlayerVehicleType::Unk0x00509700
+knightrider 0x00509790 CPlayerVehicle::`scalar deleting destructor'
+knightrider 0x00509930 CUnk0x00509930::Unk0x00509930
+knightrider 0x00509940 CUnk0x00509940::Unk0x00509940
+knightrider 0x00509980 CUnk0x00509980::Unk0x00509980
+knightrider 0x0050a090 CTCSDriveSystemStrategy::Unk0x0050a090
+knightrider 0x0050a1d0 $CRT_CPP_Initializer(1341)
+knightrider 0x0050a1e0 $CRT_CPP_Initializer(1342)
+knightrider 0x0050a200 $CRT_CPP_Initializer(1343)
+knightrider 0x0050a210 $CRT_CPP_Initializer(1344)
+knightrider 0x0050a230 $CRT_CPP_Initializer(1345)
+knightrider 0x0050a240 $CRT_CPP_Initializer(1346)
+knightrider 0x0050a260 $CRT_CPP_Initializer(1347)
+knightrider 0x0050a270 $CRT_CPP_Initializer(1348)
+knightrider 0x0050a290 CUnk0x0050a290::CUnk0x0050a290
+knightrider 0x0050a740 CUnk0x0050a740::Unk0x0050a740
+knightrider 0x0050a780 CUnk0x0050a780::Unk0x0050a780
+knightrider 0x0050ad50 CVehicleBaseType::CVehicleBaseType
+knightrider 0x0050ad70 CVehicleBaseType::`scalar deleting destructor'
+knightrider 0x0050ad90 CVehicleBaseType::~CVehicleBaseType
+knightrider 0x0050ae20 CVehicleBase::`scalar deleting destructor'
+knightrider 0x0050af10 CUnk0x0050af10::Unk0x0050af10
+knightrider 0x0050b200 CVehicleBase::Unk0x0050b200
+knightrider 0x0050b220 CVehicleBase::Unk0x0050b220
+knightrider 0x0050b440 CVehicleCollisionHandler::`scalar deleting destructor'
+knightrider 0x0050b4a0 CUnk0x0050b4a0::Unk0x0050b4a0
+knightrider 0x0050b7f0 CVehicleController::`scalar deleting destructor'
+knightrider 0x0050b8b0 CUnk0x0050b8b0::Unk0x0050b8b0
+knightrider 0x0050b8d0 CUnk0x0050b8d0::Unk0x0050b8d0
+knightrider 0x0050b8f0 CUnk0x0050b8f0::Unk0x0050b8f0
+knightrider 0x0050b910 CUnk0x0050b910::Unk0x0050b910
+knightrider 0x0050b930 CUnk0x0050b930::Unk0x0050b930
+knightrider 0x0050b950 CUnk0x0050b950::Unk0x0050b950
+knightrider 0x0050b970 CUnk0x0050b970::Unk0x0050b970
+knightrider 0x0050b990 CUnk0x0050b990::Unk0x0050b990
+knightrider 0x0050b9b0 CUnk0x0050b9b0::Unk0x0050b9b0
+knightrider 0x0050b9d0 CUnk0x0050b9d0::Unk0x0050b9d0
+knightrider 0x0050ba90 CVehicleControllerStrategy::`scalar deleting destructor'
+knightrider 0x0050c080 CUnk0x0050c080::Unk0x0050c080
+knightrider 0x0050c090 CUnk0x0050c090::Unk0x0050c090
+knightrider 0x0050c0a0 CUnk0x0050c0a0::Unk0x0050c0a0
+knightrider 0x0050c0b0 CUnk0x0050c0b0::Unk0x0050c0b0
+knightrider 0x0050c0c0 CUnk0x0050c0c0::Unk0x0050c0c0
+knightrider 0x0050c0d0 CUnk0x0050c0d0::Unk0x0050c0d0
+knightrider 0x0050c470 CVehicleDamageRegistration::`scalar deleting destructor'
+knightrider 0x0050c490 CVehicleDamageRegistration::~CVehicleDamageRegistration
+knightrider 0x0050c4d0 CUnk0x0050c4d0::Unk0x0050c4d0
+knightrider 0x0050cdc0 $CRT_CPP_Initializer(1349)
+knightrider 0x0050cdd0 $CRT_CPP_Initializer(1350)
+knightrider 0x0050cde0 $CRT_CPP_Initializer(1351)
+knightrider 0x0050cdf0 $CRT_CPP_Initializer(1352)
+knightrider 0x0050ce00 $CRT_CPP_Initializer(1353)
+knightrider 0x0050ce10 $CRT_CPP_Initializer(1354)
+knightrider 0x0050ce20 $CRT_CPP_Initializer(1355)
+knightrider 0x0050ce30 $CRT_CPP_Initializer(1356)
+knightrider 0x0050ce40 $CRT_CPP_Initializer(1357)
+knightrider 0x0050ce50 $CRT_CPP_Initializer(1358)
+knightrider 0x0050ce60 $CRT_CPP_Initializer(1359)
+knightrider 0x0050ce70 $CRT_CPP_Initializer(1360)
+knightrider 0x0050ce80 $CRT_CPP_Initializer(1361)
+knightrider 0x0050ce90 $CRT_CPP_Initializer(1362)
+knightrider 0x0050cea0 $CRT_CPP_Initializer(1363)
+knightrider 0x0050ceb0 $CRT_CPP_Initializer(1364)
+knightrider 0x0050cec0 $CRT_CPP_Initializer(1365)
+knightrider 0x0050ced0 $CRT_CPP_Initializer(1366)
+knightrider 0x0050cee0 $CRT_CPP_Initializer(1367)
+knightrider 0x0050cef0 $CRT_CPP_Initializer(1368)
+knightrider 0x0050cf00 $CRT_CPP_Initializer(1369)
+knightrider 0x0050cf10 $CRT_CPP_Initializer(1370)
+knightrider 0x0050cf20 $CRT_CPP_Initializer(1371)
+knightrider 0x0050cf30 $CRT_CPP_Initializer(1372)
+knightrider 0x0050cf40 $CRT_CPP_Initializer(1373)
+knightrider 0x0050cf50 $CRT_CPP_Initializer(1374)
+knightrider 0x0050cf60 $CRT_CPP_Initializer(1375)
+knightrider 0x0050cf70 $CRT_CPP_Initializer(1376)
+knightrider 0x0050cf80 $CRT_CPP_Initializer(1377)
+knightrider 0x0050cf90 $CRT_CPP_Initializer(1378)
+knightrider 0x0050cfa0 $CRT_CPP_Initializer(1379)
+knightrider 0x0050cfb0 $CRT_CPP_Initializer(1380)
+knightrider 0x0050cfc0 $CRT_CPP_Initializer(1381)
+knightrider 0x0050cfd0 $CRT_CPP_Initializer(1382)
+knightrider 0x0050cfe0 $CRT_CPP_Initializer(1383)
+knightrider 0x0050cff0 $CRT_CPP_Initializer(1384)
+knightrider 0x0050d060 CVehicleDetectionPhantomObjectType::`scalar deleting destructor'
+knightrider 0x0050d100 CUnk0x0050d100::Unk0x0050d100
+knightrider 0x0050d410 CVehicleDetectionPhantomObject::`scalar deleting destructor'
+knightrider 0x0050d4c0 CUnk0x0050d4c0::Unk0x0050d4c0
+knightrider 0x0050d4d0 CUnk0x0050d4d0::Unk0x0050d4d0
 knightrider 0x0050d4e0 Settings0x0050d4e0::Settings0x0050d4e0
+knightrider 0x0050da00 CVehicleDriver::`scalar deleting destructor'
+knightrider 0x0050e060 CUnk0x0050e060::Unk0x0050e060
+knightrider 0x0050e1a0 CVehicleEffect::`scalar deleting destructor'
+knightrider 0x0050ed60 CVehicleType::Unk0x0050ed60
+knightrider 0x0050ed90 CVehicleType::`scalar deleting destructor'
+knightrider 0x0050f670 CVehicle::`scalar deleting destructor'
+knightrider 0x00510320 CUnk0x00510320::Unk0x00510320
+knightrider 0x00510770 CVehicleLighting::`scalar deleting destructor'
+knightrider 0x00513840 CVehicleParticleSystemAdapter::`scalar deleting destructor'
+knightrider 0x005161c0 $CRT_CPP_Initializer(1389)
+knightrider 0x005161d0 $CRT_CPP_Initializer(1390)
+knightrider 0x005161e0 $CRT_CPP_Initializer(1391)
+knightrider 0x005161f0 $CRT_CPP_Initializer(1392)
 knightrider 0x005166b0 CDaviObjectVirtual::`scalar deleting destructor'
+knightrider 0x00517310 $CRT_CPP_Initializer(1393)
+knightrider 0x00517320 $CRT_CPP_Initializer(1394)
+knightrider 0x00517430 CUnk0x00517430::Unk0x00517430
+knightrider 0x00517440 CUnk0x00517440::Unk0x00517440
+knightrider 0x005175f0 CAnimatableVehiclePartManager::`scalar deleting destructor'
+knightrider 0x005190f0 $CRT_CPP_Initializer(1399)
+knightrider 0x00519100 $CRT_CPP_Initializer(1400)
+knightrider 0x00519120 $CRT_CPP_Initializer(1401)
+knightrider 0x00519130 $CRT_CPP_Initializer(1402)
+knightrider 0x00519150 $CRT_CPP_Initializer(1403)
+knightrider 0x00519160 $CRT_CPP_Initializer(1404)
+knightrider 0x00519180 $CRT_CPP_Initializer(1405)
+knightrider 0x00519190 $CRT_CPP_Initializer(1406)
+knightrider 0x005191b0 $CRT_CPP_Initializer(1407)
+knightrider 0x005191c0 $CRT_CPP_Initializer(1408)
+knightrider 0x00519200 CAIGoal::Unk0x00519200
+knightrider 0x00519240 ?s_name@?1??Unk0x00519200@CAIGoal@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x005192d0 CAIGoalComponent::`scalar deleting destructor'
+knightrider 0x00519340 CAIGoalComponent::~CAIGoalComponent
+knightrider 0x00519380 CAIGoalComposite::`scalar deleting destructor'
+knightrider 0x005194d0 Unk0x005194d0
+knightrider 0x00519840 CAIGoalDrive::Unk0x00519840
+knightrider 0x00519880 ?s_name@?1??Unk0x00519840@CAIGoalDrive@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00519890 NewUnk0x00519890
+knightrider 0x00519a20 CAIGoalManager::`scalar deleting destructor'
+knightrider 0x00519a80 CAIGoalManager::Unk0x00519a80
+knightrider 0x00519aa0 CAIGoalManagerBase::`scalar deleting destructor'
+knightrider 0x00519ac0 CAIGoalManagerBase::~CAIGoalManagerBase
+knightrider 0x00519b20 $CRT_CPP_Initializer(1409)
+knightrider 0x00519b30 $CRT_CPP_Initializer(1410)
+knightrider 0x00519b40 $CRT_CPP_Initializer(1411)
+knightrider 0x00519b50 $CRT_CPP_Initializer(1412)
+knightrider 0x00519df0 CAIVehicleDriver::`scalar deleting destructor'
+knightrider 0x0051ad50 CAIVehicleDriver::Unk0x0051ad50
 knightrider 0x0051b510 CompareFloat
+knightrider 0x0051bbd0 $CRT_CPP_Initializer(1413)
+knightrider 0x0051bbe0 $CRT_CPP_Initializer(1414)
+knightrider 0x0051bcd0 CRaceMenuWindowTree::`scalar deleting destructor'
+knightrider 0x0051be70 CRaceMenuManager::`scalar deleting destructor'
+knightrider 0x0051c0a0 CRaceMenuNavigateTo::`scalar deleting destructor'
+knightrider 0x0051c0d0 CRaceMenuNavigateNext::`scalar deleting destructor'
+knightrider 0x0051c100 CRaceMenuNavigateBack::`scalar deleting destructor'
+knightrider 0x0051c7c0 CRaceMenuNavigator::`scalar deleting destructor'
+knightrider 0x0051c930 CRaceMenuRequester::CRaceMenuRequester
+knightrider 0x0051c9b0 CRaceMenuState::`scalar deleting destructor'
+knightrider 0x0051d0c0 CRaceMenuState::Unk0x0051d0c0
+knightrider 0x0051d180 CRaceMenuStateBase::`scalar deleting destructor'
+knightrider 0x0051d1a0 CRaceMenuStateBase::~CRaceMenuStateBase
+knightrider 0x0051d200 CRaceMenuStateRequester::`scalar deleting destructor'
+knightrider 0x0051d270 CUnk0x0051d270::Unk0x0051d270
+knightrider 0x0051d5d0 CRaceMenuStateWindow::`scalar deleting destructor'
+knightrider 0x0051d640 CUnk0x0051d640::Unk0x0051d640
+knightrider 0x0051d690 CUnk0x0051d690::Unk0x0051d690
+knightrider 0x0051d9c0 CRaceMenuStateWindowLoader::`scalar deleting destructor'
+knightrider 0x0051da00 CUnk0x0051da00::Unk0x0051da00
+knightrider 0x0051da20 CRaceMenuStateWindowLoader::Unk0x0051da20
+knightrider 0x0051dd80 CRaceMenuWindow::Unk0x0051dd80
+knightrider 0x0051dde0 CRaceMenuWindowBaseType::`scalar deleting destructor'
+knightrider 0x0051ded0 CRaceMenuWindowBase::CRaceMenuWindowBase
+knightrider 0x0051def0 CRaceMenuWindowBase::`scalar deleting destructor'
+knightrider 0x0051df10 CRaceMenuWindowBase::~CRaceMenuWindowBase
+knightrider 0x0051df30 $CRT_CPP_Initializer(1415)
+knightrider 0x0051df40 $CRT_CPP_Initializer(1416)
+knightrider 0x0051df60 $CRT_CPP_Initializer(1417)
+knightrider 0x0051df70 $CRT_CPP_Initializer(1418)
+knightrider 0x0051df90 $CRT_CPP_Initializer(1419)
+knightrider 0x0051dfa0 $CRT_CPP_Initializer(1420)
+knightrider 0x0051dfc0 $CRT_CPP_Initializer(1421)
+knightrider 0x0051dfd0 $CRT_CPP_Initializer(1422)
+knightrider 0x0051dff0 $CRT_CPP_Initializer(1423)
+knightrider 0x0051e000 $CRT_CPP_Initializer(1424)
+knightrider 0x0051e0a0 CUnk0x0051e0a0::CUnk0x0051e0a0
+knightrider 0x0051e0f0 CAppAIVehicleCollisionHandler::`scalar deleting destructor'
+knightrider 0x0051e460 CAppAIVehicleDriver::`scalar deleting destructor'
+knightrider 0x0051e670 CUnk0x0051e670::Unk0x0051e670
+knightrider 0x0051ef60 CAICheapTrafficGenerator::`scalar deleting destructor'
+knightrider 0x0051f970 CAICheapTrafficVehicleType::`scalar deleting destructor'
+knightrider 0x0051fac0 CAICheapTrafficVehicleType::Unk0x0051fac0
+knightrider 0x00520310 CAICheapTrafficVehicle::`scalar deleting destructor'
+knightrider 0x00520600 CUnk0x00520600::Unk0x00520600
+knightrider 0x00520610 CUnk0x00520610::Unk0x00520610
+knightrider 0x00520620 CUnk0x00520620::Unk0x00520620
+knightrider 0x005216c0 CUnk0x005216c0::Unk0x005216c0
+knightrider 0x00522450 CAIGoalBackup::Unk0x00522450
+knightrider 0x00522490 ?s_name@?1??Unk0x00522450@CAIGoalBackup@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x005224a0 NewUnk0x005224a0
+knightrider 0x005227e0 CAIGoalBash::`scalar deleting destructor'
+knightrider 0x00522ab0 CAIGoalBash::Unk0x00522ab0
+knightrider 0x00522af0 ?s_name@?1??Unk0x00522ab0@CAIGoalBash@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00522f80 CAIGoalBashByOpponent::Unk0x00522f80
+knightrider 0x00522fc0 ?s_name@?1??Unk0x00522f80@CAIGoalBashByOpponent@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00522fd0 NewUnk0x00522fd0
+knightrider 0x00523620 CAIGoalBreakFree::Unk0x00523620
+knightrider 0x00523660 ?s_name@?1??Unk0x00523620@CAIGoalBreakFree@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00523670 NewUnk0x00523670
+knightrider 0x00523f00 CAIGoalCruise::Unk0x00523f00
+knightrider 0x00523f40 ?s_name@?1??Unk0x00523f00@CAIGoalCruise@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00524e60 CAIGoalCutoff::Unk0x00524e60
+knightrider 0x00524ea0 ?s_name@?1??Unk0x00524e60@CAIGoalCutoff@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00524eb0 NewUnk0x00524eb0
+knightrider 0x005257c0 CAIGoalDriveWithCatchup::Unk0x005257c0
+knightrider 0x00525800 ?s_name@?1??Unk0x005257c0@CAIGoalDriveWithCatchup@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00525e70 CAIGoalHinder::Unk0x00525e70
+knightrider 0x00525eb0 ?s_name@?1??Unk0x00525e70@CAIGoalHinder@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x00525ec0 NewUnk0x00525ec0
+knightrider 0x005262b0 CAIGoalWithTarget::Unk0x005262b0
+knightrider 0x005262f0 ?s_name@?1??Unk0x005262b0@CAIGoalWithTarget@@UAEABVDaviString@@XZ@$AV2@A
+knightrider 0x005266d0 CAITrafficGeneratorBase::`scalar deleting destructor'
+knightrider 0x00527300 CAIVehicleDriverOpponent::`scalar deleting destructor'
+knightrider 0x00527700 CUnk0x00527700::Unk0x00527700
+knightrider 0x00527710 CAIVehicleDriverOpponent::Unk0x00527710
+knightrider 0x00527850 CCheapPhysicalVehicle::`scalar deleting destructor'
+knightrider 0x00527870 CCheapPhysicalVehicle::~CCheapPhysicalVehicle
+knightrider 0x00527d50 CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType
+knightrider 0x00527d70 CDGOTriggerVehicleRespawnType::`scalar deleting destructor'
+knightrider 0x00527e80 CDGOTriggerVehicleRespawnType::Unk0x00527e80
+knightrider 0x00527ff0 CUnk0x00527ff0::Unk0x00527ff0
+knightrider 0x005280f0 $CRT_CPP_Initializer(1427)
+knightrider 0x00528100 $CRT_CPP_Initializer(1428)
+knightrider 0x00528120 $CRT_CPP_Initializer(1429)
+knightrider 0x00528130 $CRT_CPP_Initializer(1430)
+knightrider 0x00528150 $CRT_CPP_Initializer(1431)
+knightrider 0x00528160 $CRT_CPP_Initializer(1432)
+knightrider 0x00528180 $CRT_CPP_Initializer(1433)
+knightrider 0x00528190 $CRT_CPP_Initializer(1434)
+knightrider 0x005281b0 $CRT_CPP_Initializer(1435)
+knightrider 0x005281c0 $CRT_CPP_Initializer(1436)
+knightrider 0x00528270 CAppGameObjectDedicatedType::Unk0x00528270
+knightrider 0x00529090 CUnk0x00529090::Unk0x00529090
+knightrider 0x00529320 CAppGameObjectDedicated::`scalar deleting destructor'
+knightrider 0x00529e60 CAppGameObjectDedicated::Unk0x00529e60
+knightrider 0x0052a030 CUnk0x0052a030::CUnk0x0052a030
+knightrider 0x0052a680 CDaviGameObjectType::Unk0x0052a680
+knightrider 0x0052a690 CDaviGameObjectType::Unk0x0052a690
+knightrider 0x0052a6a0 CDaviGameObjectSPOSimWaitType::CDaviGameObjectSPOSimWaitType
+knightrider 0x0052a9d0 CDaviGameObjectSPOSimWaitType::Unk0x0052a9d0
+knightrider 0x0052aa50 CDaviGameObjectSPOSimWait::`scalar deleting destructor'
+knightrider 0x0052aaa0 CDaviGameObjectSPOSimWait::Unk0x0052aaa0
+knightrider 0x0052ace0 CDaviGameObjectSPOStartEndType::CDaviGameObjectSPOStartEndType
+knightrider 0x0052b080 CDaviGameObjectSPOStartEndType::Unk0x0052b080
+knightrider 0x0052b0b0 CDaviGameObjectSPOStartEnd::CDaviGameObjectSPOStartEnd(void *, class CDaviGameObjectSPOStartEndType *)
+knightrider 0x0052b110 CDaviGameObjectSPOStartEnd::`scalar deleting destructor'
+knightrider 0x0052b5a0 CDaviGameObjectTriggerType::CDaviGameObjectTriggerType
+knightrider 0x0052b800 CDaviGameObjectTriggerType::Unk0x0052b800
+knightrider 0x0052be20 $CRT_CPP_Initializer(1437)
+knightrider 0x0052be30 $CRT_CPP_Initializer(1438)
+knightrider 0x0052be40 $CRT_CPP_Initializer(1439)
+knightrider 0x0052be50 $CRT_CPP_Initializer(1440)
+knightrider 0x0052be70 $CRT_CPP_Initializer(1441)
+knightrider 0x0052be80 $CRT_CPP_Initializer(1442)
+knightrider 0x0052be90 $CRT_CPP_Initializer(1443)
+knightrider 0x0052bea0 $CRT_CPP_Initializer(1444)
+knightrider 0x0052bec0 $CRT_CPP_Initializer(1445)
+knightrider 0x0052bed0 $CRT_CPP_Initializer(1446)
+knightrider 0x0052bee0 $CRT_CPP_Initializer(1447)
+knightrider 0x0052bef0 $CRT_CPP_Initializer(1448)
+knightrider 0x0052bf10 $CRT_CPP_Initializer(1449)
+knightrider 0x0052bf20 $CRT_CPP_Initializer(1450)
+knightrider 0x0052bf30 $CRT_CPP_Initializer(1451)
+knightrider 0x0052bf40 $CRT_CPP_Initializer(1452)
+knightrider 0x0052bf60 $CRT_CPP_Initializer(1453)
+knightrider 0x0052bf70 $CRT_CPP_Initializer(1454)
+knightrider 0x0052bf80 $CRT_CPP_Initializer(1455)
+knightrider 0x0052bf90 $CRT_CPP_Initializer(1456)
+knightrider 0x0052bfb0 CDaviGameObjectWaterType::CDaviGameObjectWaterType
+knightrider 0x0052c600 CDaviRaceGameObjectAnimationType::CDaviRaceGameObjectAnimationType(class DaviString const &)
+knightrider 0x0052c620 CDaviRaceGameObjectAnimationType::CDaviRaceGameObjectAnimationType(void)
+knightrider 0x0052cc40 CGOLanternType::CGOLanternType
+knightrider 0x0052d040 $CRT_CPP_Initializer(1457)
+knightrider 0x0052d050 $CRT_CPP_Initializer(1458)
+knightrider 0x0052d060 $CRT_CPP_Initializer(1459)
+knightrider 0x0052d070 $CRT_CPP_Initializer(1460)
+knightrider 0x0052d080 $CRT_CPP_Initializer(1461)
+knightrider 0x0052d090 $CRT_CPP_Initializer(1462)
+knightrider 0x0052d0a0 CGOTimeControllerAnimationType::CGOTimeControllerAnimationType
+knightrider 0x0052d170 CGOTimeControllerAnimationType::Unk0x0052d170
+knightrider 0x0052d740 CUnk0x0052d740::Unk0x0052d740
 knightrider 0x0052dac0 TimeController::SetAll
+knightrider 0x0052daf0 CGOControllerType::CGOControllerType(void)
+knightrider 0x0052db30 CGOControllerType::CGOControllerType(class DaviString const &)
+knightrider 0x0052db50 CUnk0x0052db50::Unk0x0052db50
+knightrider 0x0052ded0 CGOController::`scalar deleting destructor'
+knightrider 0x0052e1d0 CDGOTriggerVehicleType::CDGOTriggerVehicleType(class DaviString const &)
+knightrider 0x0052e1f0 CDGOTriggerVehicleType::`scalar deleting destructor'
+knightrider 0x0052e280 CDGOTriggerVehicleType::Unk0x0052e280
+knightrider 0x0052e370 CEnvironmentalSoundTriggerType::CEnvironmentalSoundTriggerType
+knightrider 0x0052e3b0 CEnvironmentalSoundTriggerType::Unk0x0052e3b0
+knightrider 0x0052e5b0 CEnvironmentalSoundTrigger::`scalar deleting destructor'
+knightrider 0x0052e630 CDaviGameObjectCollisionFilter::`scalar deleting destructor'
+knightrider 0x0052e670 CDaviGameObjectCollisionFilterType::CDaviGameObjectCollisionFilterType
+knightrider 0x0052e6b0 CDaviGameObjectCollisionFilterType::`scalar deleting destructor'
+knightrider 0x0052e850 CUnk0x0052e850::Unk0x0052e850
+knightrider 0x0052e8e0 CDaviGameObjectPlayerTriggerType::CDaviGameObjectPlayerTriggerType
+knightrider 0x0052e9b0 CUnk0x0052e9b0::Unk0x0052e9b0
+knightrider 0x0052ea20 CDaviGameObjectTrigger::`scalar deleting destructor'
+knightrider 0x0052eb80 CDaviGameObjectDestinationTriggerType::CDaviGameObjectDestinationTriggerType
+knightrider 0x0052ebc0 CDaviGameObjectDestinationTriggerType::Unk0x0052ebc0
+knightrider 0x0052ecb0 CUnk0x0052ecb0::Unk0x0052ecb0
+knightrider 0x0052ed30 CDaviGameObjectDestinationTrigger::`scalar deleting destructor'
+knightrider 0x0052ed60 CDaviGameObjectDestinationTrigger::Unk0x0052ed60
+knightrider 0x0052ef30 $CRT_CPP_Initializer(1463)
+knightrider 0x0052ef40 $CRT_CPP_Initializer(1464)
+knightrider 0x0052ef60 $CRT_CPP_Initializer(1465)
+knightrider 0x0052ef70 $CRT_CPP_Initializer(1466)
+knightrider 0x0052ef80 $CRT_CPP_Initializer(1467)
+knightrider 0x0052ef90 $CRT_CPP_Initializer(1468)
+knightrider 0x0052efa0 $CRT_CPP_Initializer(1469)
+knightrider 0x0052efb0 $CRT_CPP_Initializer(1470)
+knightrider 0x0052efc0 $CRT_CPP_Initializer(1471)
+knightrider 0x0052efd0 $CRT_CPP_Initializer(1472)
+knightrider 0x0052efe0 $CRT_CPP_Initializer(1473)
+knightrider 0x0052eff0 $CRT_CPP_Initializer(1474)
+knightrider 0x0052f000 $CRT_CPP_Initializer(1475)
+knightrider 0x0052f010 $CRT_CPP_Initializer(1476)
+knightrider 0x0052f020 $CRT_CPP_Initializer(1477)
+knightrider 0x0052f030 $CRT_CPP_Initializer(1478)
+knightrider 0x0052f040 $CRT_CPP_Initializer(1479)
+knightrider 0x0052f050 $CRT_CPP_Initializer(1480)
+knightrider 0x0052f060 $CRT_CPP_Initializer(1481)
+knightrider 0x0052f070 $CRT_CPP_Initializer(1482)
+knightrider 0x0052f080 $CRT_CPP_Initializer(1483)
+knightrider 0x0052f090 $CRT_CPP_Initializer(1484)
+knightrider 0x0052f0a0 $CRT_CPP_Initializer(1485)
+knightrider 0x0052f0b0 $CRT_CPP_Initializer(1486)
+knightrider 0x0052f0c0 $CRT_CPP_Initializer(1487)
+knightrider 0x0052f0d0 $CRT_CPP_Initializer(1488)
+knightrider 0x0052f0e0 $CRT_CPP_Initializer(1489)
+knightrider 0x0052f0f0 $CRT_CPP_Initializer(1490)
+knightrider 0x0052f100 $CRT_CPP_Initializer(1491)
+knightrider 0x0052f110 $CRT_CPP_Initializer(1492)
+knightrider 0x0052f120 $CRT_CPP_Initializer(1493)
+knightrider 0x0052f130 $CRT_CPP_Initializer(1494)
+knightrider 0x0052f140 $CRT_CPP_Initializer(1495)
+knightrider 0x0052f150 $CRT_CPP_Initializer(1496)
+knightrider 0x0052f160 $CRT_CPP_Initializer(1497)
+knightrider 0x0052f170 $CRT_CPP_Initializer(1498)
+knightrider 0x0052f180 $CRT_CPP_Initializer(1499)
+knightrider 0x0052f190 $CRT_CPP_Initializer(1500)
+knightrider 0x0052f3c0 CGameDataVisitor::CGameDataVisitor
+knightrider 0x00530950 CUnk0x00530950::Unk0x00530950
+knightrider 0x00530970 CUnk0x00530970::Unk0x00530970
+knightrider 0x00530990 CUnk0x00530990::Unk0x00530990
+knightrider 0x005309b0 CUnk0x005309b0::Unk0x005309b0
+knightrider 0x005309d0 CUnk0x005309d0::Unk0x005309d0
+knightrider 0x005309f0 CUnk0x005309f0::Unk0x005309f0
+knightrider 0x00530a10 CUnk0x00530a10::Unk0x00530a10
+knightrider 0x00530cd0 CUnk0x00530cd0::Unk0x00530cd0
+knightrider 0x00530e00 CUnkSettings::Unk0x00530e00
+knightrider 0x00530f70 CUnk0x00530f70::Unk0x00530f70
+knightrider 0x00530f90 CUnk0x00530f90::Unk0x00530f90
+knightrider 0x00530fb0 CUnk0x00530fb0::Unk0x00530fb0
+knightrider 0x00530fd0 CUnk0x00530fd0::Unk0x00530fd0
+knightrider 0x00530ff0 CUnk0x00530ff0::Unk0x00530ff0
+knightrider 0x00531010 CUnk0x00531010::Unk0x00531010
+knightrider 0x00531030 CUnk0x00531030::Unk0x00531030
+knightrider 0x00531050 CUnk0x00531050::Unk0x00531050
+knightrider 0x00531070 CUnk0x00531070::Unk0x00531070
+knightrider 0x00531090 CUnk0x00531090::Unk0x00531090
+knightrider 0x005310b0 CUnk0x005310b0::Unk0x005310b0
+knightrider 0x005310d0 CUnk0x005310d0::Unk0x005310d0
+knightrider 0x005310f0 CUnk0x005310f0::Unk0x005310f0
+knightrider 0x00531110 CUnk0x00531110::Unk0x00531110
+knightrider 0x00531130 CUnk0x00531130::Unk0x00531130
+knightrider 0x00531150 CUnk0x00531150::Unk0x00531150
+knightrider 0x00531170 CUnk0x00531170::Unk0x00531170
+knightrider 0x00531190 CUnk0x00531190::Unk0x00531190
+knightrider 0x005311b0 CUnk0x005311b0::Unk0x005311b0
+knightrider 0x005311d0 CUnk0x005311d0::Unk0x005311d0
+knightrider 0x005311f0 CUnk0x005311f0::Unk0x005311f0
+knightrider 0x00531210 CUnk0x00531210::Unk0x00531210
+knightrider 0x00531230 CUnk0x00531230::Unk0x00531230
+knightrider 0x00531250 CUnk0x00531250::Unk0x00531250
+knightrider 0x00531270 CUnk0x00531270::Unk0x00531270
+knightrider 0x00531290 CUnk0x00531290::Unk0x00531290
+knightrider 0x005312b0 CUnk0x005312b0::Unk0x005312b0
+knightrider 0x005312d0 CUnkSettings::Unk0x005312d0
+knightrider 0x00531490 CUnk0x00531490::Unk0x00531490
+knightrider 0x005314b0 CUnk0x005314b0::Unk0x005314b0
+knightrider 0x005314d0 CUnk0x005314d0::Unk0x005314d0
+knightrider 0x005314f0 CUnk0x005314f0::Unk0x005314f0
+knightrider 0x00531510 CUnk0x00531510::Unk0x00531510
+knightrider 0x00531530 CUnk0x00531530::Unk0x00531530
+knightrider 0x00531550 CUnk0x00531550::Unk0x00531550
+knightrider 0x00531570 CUnk0x00531570::Unk0x00531570
+knightrider 0x00531590 CUnk0x00531590::Unk0x00531590
+knightrider 0x005315b0 CUnk0x005315b0::Unk0x005315b0
+knightrider 0x00531600 CUnk0x00531600::Unk0x00531600
+knightrider 0x00531620 CUnkSettings::Unk0x00531620
+knightrider 0x00531ae0 CGameScore::`scalar deleting destructor'
+knightrider 0x00531eb0 CUnkSettings::Unk0x00531eb0
+knightrider 0x00532000 CUnk0x00532000::Unk0x00532000
+knightrider 0x00532120 CMissionResults::CMissionResults
+knightrider 0x00532140 CMissionSettings::CMissionSettings
+knightrider 0x00532340 CUnkSettings::Unk0x00532340
+knightrider 0x005323b0 CUnk0x005323b0::Unk0x005323b0
+knightrider 0x00532450 CMCMessageGameState::`scalar deleting destructor'
+knightrider 0x005326c0 Unk0x005326c0
+knightrider 0x005326d0 CUnk0x005326d0::Unk0x005326d0
+knightrider 0x00532700 CUnk0x00532700::Unk0x00532700
+knightrider 0x005327b0 CMCMessageGameState::Unk0x005327b0
+knightrider 0x005327f0 CUnk0x005327f0::Unk0x005327f0
+knightrider 0x00532c00 CMemoryCardGameState::`scalar deleting destructor'
+knightrider 0x00532ff0 CUnk0x00532ff0::Unk0x00532ff0
+knightrider 0x00533000 CUnk0x00532ff0::Unk0x00533000
+knightrider 0x005330d0 CUnk0x00532ff0::Unk0x005330d0
+knightrider 0x00533110 CUnk0x00532ff0::Unk0x00533110
+knightrider 0x005332e0 CUnk0x00532ff0::Unk0x005332e0
+knightrider 0x005332f0 CUnk0x00532ff0::Unk0x005332f0
+knightrider 0x00533330 CUnk0x00532ff0::Unk0x00533330
+knightrider 0x00533340 CUnk0x00532ff0::Unk0x00533340
+knightrider 0x00533380 CUnk0x00532ff0::Unk0x00533380
+knightrider 0x00533390 CUnk0x00532ff0::Unk0x00533390
+knightrider 0x005333c0 CUnk0x00532ff0::Unk0x005333c0
+knightrider 0x005333d0 CUnk0x00532ff0::Unk0x005333d0
+knightrider 0x00533400 CUnk0x00532ff0::Unk0x00533400
+knightrider 0x00533460 CUnk0x00532ff0::Unk0x00533460
+knightrider 0x00533490 CUnk0x00532ff0::Unk0x00533490
+knightrider 0x005334a0 CUnk0x00532ff0::Unk0x005334a0
+knightrider 0x005334f0 CUnk0x00532ff0::Unk0x005334f0
+knightrider 0x00533500 CUnk0x00532ff0::Unk0x00533500
+knightrider 0x00533510 CUnk0x00532ff0::Unk0x00533510
+knightrider 0x00533590 CUnk0x00532ff0::Unk0x00533590
+knightrider 0x005335a0 CUnk0x00532ff0::Unk0x005335a0
+knightrider 0x005335e0 CUnk0x00532ff0::Unk0x005335e0
+knightrider 0x005335f0 CUnk0x00532ff0::Unk0x005335f0
+knightrider 0x00533650 CUnk0x00532ff0::Unk0x00533650
+knightrider 0x005336b0 CUnk0x00532ff0::Unk0x005336b0
+knightrider 0x005336e0 CUnk0x00532ff0::Unk0x005336e0
+knightrider 0x00533710 CUnk0x00532ff0::Unk0x00533710
+knightrider 0x00533750 CUnk0x00532ff0::Unk0x00533750
+knightrider 0x00533770 CUnk0x00532ff0::Unk0x00533770
+knightrider 0x005337b0 CUnk0x00532ff0::Unk0x005337b0
+knightrider 0x005337d0 CUnk0x00532ff0::Unk0x005337d0
+knightrider 0x005337f0 CUnk0x00532ff0::Unk0x005337f0
+knightrider 0x00533810 CUnk0x00532ff0::Unk0x00533810
+knightrider 0x00533830 CUnk0x00532ff0::Unk0x00533830
+knightrider 0x00533850 CUnk0x00533850::Unk0x00533850
+knightrider 0x005338e0 CUnk0x00533850::Unk0x005338e0
+knightrider 0x005339f0 CUnk0x00532ff0::Unk0x005339f0
+knightrider 0x00533a30 CUnk0x00532ff0::Unk0x00533a30
+knightrider 0x00533a50 CUnk0x00532ff0::Unk0x00533a50
+knightrider 0x00533a90 CUnk0x00533850::Unk0x00533a90
+knightrider 0x00533b20 CUnk0x00533850::Unk0x00533b20
+knightrider 0x00533b60 CUnk0x00532ff0::Unk0x00533b60
+knightrider 0x00533ba0 CUnk0x00532ff0::Unk0x00533ba0
+knightrider 0x00533bc0 CUnk0x00533850::Unk0x00533bc0
+knightrider 0x00533c00 CUnk0x00532ff0::Unk0x00533c00
+knightrider 0x00533c20 CUnk0x00533c20::Unk0x00533c20
+knightrider 0x00533c40 CUnk0x00533850::Unk0x00533c40
+knightrider 0x00533c80 CUnk0x00533850::Unk0x00533c80
+knightrider 0x00533cc0 CUnk0x00532ff0::Unk0x00533cc0
+knightrider 0x00533d00 CUnk0x00532ff0::Unk0x00533d00
+knightrider 0x00533d20 CUnk0x00532ff0::Unk0x00533d20
+knightrider 0x00533d40 CUnk0x00532ff0::Unk0x00533d40
+knightrider 0x00533da0 CUnk0x00533da0::Unk0x00533da0
+knightrider 0x00533e50 CUnk0x00533e50::Unk0x00533e50
+knightrider 0x00533e70 CUnk0x00533850::Unk0x00533e70
+knightrider 0x00533eb0 CUnk0x00533850::Unk0x00533eb0
+knightrider 0x00533ef0 CUnk0x00533ef0::Unk0x00533ef0
+knightrider 0x00533fc0 CUnk0x00533850::Unk0x00533fc0
+knightrider 0x00534000 CUnk0x00533850::Unk0x00534000
+knightrider 0x00534040 CUnk0x00532ff0::Unk0x00534040
+knightrider 0x005340e0 CUnk0x00533850::Unk0x005340e0
+knightrider 0x00534120 CUnk0x00533850::Unk0x00534120
+knightrider 0x00535910 NewCAdventure
+knightrider 0x00535a00 CAdventure::`scalar deleting destructor'
+knightrider 0x00535ab0 NewCMission
+knightrider 0x00535c70 CMission::`scalar deleting destructor'
+knightrider 0x005372f0 NewCTarget
+knightrider 0x00537510 CTarget::`scalar deleting destructor'
+knightrider 0x005375f0 NewCTargetKind
+knightrider 0x00537890 CTargetKind::`scalar deleting destructor'
+knightrider 0x00537980 NewCTrack
+knightrider 0x00537bb0 NewCExteriorCamera
+knightrider 0x00537d10 NewCSpeech
+knightrider 0x00537f60 NewCSingleTrackList
+knightrider 0x005380f0 NewCCar
+knightrider 0x00538340 CTrack::`scalar deleting destructor'
+knightrider 0x00538420 NewCInitialHighscore
+knightrider 0x005385b0 CExteriorCamera::`scalar deleting destructor'
+knightrider 0x00538680 NewCInitialGameScore
+knightrider 0x00538770 NewCInitialTrackScore
+knightrider 0x00538900 NewCInitialScore
+knightrider 0x00538a60 NewCTrafficCollisionWarningList
+knightrider 0x00538be0 NewCTrafficCollisionWarning
+knightrider 0x00538d40 NewCSlideShow
+knightrider 0x00539870 NewCCommonDifficultySettings
+knightrider 0x00539a30 NewCSubMissionKind
+knightrider 0x00539bf0 NewCDifficultySettings
+knightrider 0x00539cc0 NewCDifficultyValues
+knightrider 0x00539f40 NewCAnimation
+knightrider 0x0053a0a0 NewCCharacter
+knightrider 0x0053a290 CFixedRecordType::CFixedRecordType
+knightrider 0x0053a590 CAppGameDataRules::CAppGameDataRules
+knightrider 0x0053a720 CUnk0x0053a720::Unk0x0053a720
+knightrider 0x0053aa90 $CRT_CPP_Initializer(1501)
+knightrider 0x0053aaa0 $CRT_CPP_Initializer(1502)
+knightrider 0x0053aac0 $CRT_CPP_Initializer(1503)
+knightrider 0x0053aad0 $CRT_CPP_Initializer(1504)
+knightrider 0x0053aae0 $CRT_CPP_Initializer(1505)
+knightrider 0x0053aaf0 $CRT_CPP_Initializer(1506)
+knightrider 0x0053ab00 $CRT_CPP_Initializer(1507)
+knightrider 0x0053ab10 $CRT_CPP_Initializer(1508)
+knightrider 0x0053ab20 $CRT_CPP_Initializer(1509)
+knightrider 0x0053ab30 $CRT_CPP_Initializer(1510)
+knightrider 0x0053ab40 $CRT_CPP_Initializer(1511)
+knightrider 0x0053ab50 $CRT_CPP_Initializer(1512)
+knightrider 0x0053ab60 $CRT_CPP_Initializer(1513)
+knightrider 0x0053ab70 $CRT_CPP_Initializer(1514)
+knightrider 0x0053ab80 $CRT_CPP_Initializer(1515)
+knightrider 0x0053ab90 $CRT_CPP_Initializer(1516)
+knightrider 0x0053aba0 $CRT_CPP_Initializer(1517)
+knightrider 0x0053abb0 $CRT_CPP_Initializer(1518)
+knightrider 0x0053abc0 $CRT_CPP_Initializer(1519)
+knightrider 0x0053abd0 $CRT_CPP_Initializer(1520)
+knightrider 0x0053abe0 $CRT_CPP_Initializer(1521)
+knightrider 0x0053abf0 $CRT_CPP_Initializer(1522)
+knightrider 0x0053ac00 $CRT_CPP_Initializer(1523)
+knightrider 0x0053ac10 $CRT_CPP_Initializer(1524)
+knightrider 0x0053ac20 $CRT_CPP_Initializer(1525)
+knightrider 0x0053ac30 $CRT_CPP_Initializer(1526)
+knightrider 0x0053ac40 $CRT_CPP_Initializer(1527)
+knightrider 0x0053ac50 $CRT_CPP_Initializer(1528)
+knightrider 0x0053ac60 $CRT_CPP_Initializer(1529)
+knightrider 0x0053ac70 $CRT_CPP_Initializer(1530)
+knightrider 0x0053ac80 $CRT_CPP_Initializer(1531)
+knightrider 0x0053ac90 $CRT_CPP_Initializer(1532)
+knightrider 0x0053aca0 $CRT_CPP_Initializer(1533)
+knightrider 0x0053acb0 $CRT_CPP_Initializer(1534)
+knightrider 0x0053acc0 $CRT_CPP_Initializer(1535)
+knightrider 0x0053acd0 $CRT_CPP_Initializer(1536)
+knightrider 0x0053ace0 $CRT_CPP_Initializer(1537)
+knightrider 0x0053acf0 $CRT_CPP_Initializer(1538)
+knightrider 0x0053ad50 CAppMenuManager::`scalar deleting destructor'
+knightrider 0x0053ad70 CAppMenuManager::~CAppMenuManager
+knightrider 0x0053b470 CAppMenuNavigateGame::`scalar deleting destructor'
+knightrider 0x0053b4a0 CAppMenuNavigateExit::`scalar deleting destructor'
+knightrider 0x0053b4d0 CAppMenuNavigateIntro::`scalar deleting destructor'
+knightrider 0x0053b500 CAppMenuNavigateNone::`scalar deleting destructor'
+knightrider 0x0053b610 CMenuSoundManager::`scalar deleting destructor'
+knightrider 0x0053b9f0 CUnkFormSlider::Unk0x0053b9f0
+knightrider 0x0053bb80 CUnk0x0053bb80::Unk0x0053bb80
+knightrider 0x0053bb90 CUnk0x0053bb90::Unk0x0053bb90
+knightrider 0x0053bba0 CUnk0x0053bba0::Unk0x0053bba0
+knightrider 0x0053bbc0 CUnk0x0053bbc0::Unk0x0053bbc0
+knightrider 0x0053bbd0 CUnk0x0053bbd0::Unk0x0053bbd0
+knightrider 0x0053bcb0 CMenuState::`scalar deleting destructor'
+knightrider 0x0053bcd0 CMenuState::~CMenuState
+knightrider 0x0053c130 CUnk0x0040d690::Unk0x0053c130
+knightrider 0x0053c180 CMenuStateBase::`scalar deleting destructor'
+knightrider 0x0053c560 NiDitherProperty::Unk0x0053c560
+knightrider 0x0053c570 NiProperty::`scalar deleting destructor'
+knightrider 0x0053c590 Unk0x0053c590
+knightrider 0x0053c690 CUnk0x0053c690::Unk0x0053c690
+knightrider 0x0053de10 CUnk0x0053de10::Unk0x0053de10
+knightrider 0x0053de20 CUnk0x0053de20::Unk0x0053de20
+knightrider 0x0053de30 CUnk0x0053de30::Unk0x0053de30
+knightrider 0x0053de40 CUnk0x0053de40::Unk0x0053de40
+knightrider 0x0053de50 CUnk0x0053de50::Unk0x0053de50
+knightrider 0x0053df10 CAppDbMenuWindowBase::`scalar deleting destructor'
+knightrider 0x0053e0f0 CRaceMenuRequesterType::`scalar deleting destructor'
+knightrider 0x0053e160 CAppMenuWindowBaseType::CAppMenuWindowBaseType
+knightrider 0x0053e5c0 CUnkButtonForm::Unk0x0053e5c0
+knightrider 0x0053e650 CUnk0x0053e650::Unk0x0053e650
+knightrider 0x0053e660 CUnkButtonForm::Unk0x0053e660
+knightrider 0x0053e9a0 CUnk0x0053e9a0::Unk0x0053e9a0
+knightrider 0x0053e9e0 CUnk0x0053e9e0::Unk0x0053e9e0
+knightrider 0x0053ea20 Unk0x0053ea20
+knightrider 0x0053ea90 CFormBaseRequesterType::CFormBaseRequesterType
+knightrider 0x0053ebc0 CUnk0x0053ebc0::Unk0x0053ebc0
+knightrider 0x0053ebd0 CUnk0x0053ebd0::Unk0x0053ebd0
+knightrider 0x0053ed20 CFormButtonRequester::CFormButtonRequester
+knightrider 0x0053ee60 CUnk0x0053ee60::Unk0x0053ee60
+knightrider 0x0053eea0 CUnkButtonForm::Unk0x0053eea0
+knightrider 0x0053ef80 CFormNavigationType::CFormNavigationType
+knightrider 0x0053efc0 CFormNavigationType::Unk0x0053efc0
+knightrider 0x0053eff0 Unk0x0053eff0
+knightrider 0x0053f050 CFormNavigation::CFormNavigation
+knightrider 0x0053f110 CFormNavigation::`scalar deleting destructor'
+knightrider 0x0053f2d0 CFormTwoButtonRequester::CFormTwoButtonRequester
+knightrider 0x0053f440 CUnkButtonForm::Unk0x0053f440
+knightrider 0x0053f510 CAppGameStateMCMessage::`scalar deleting destructor'
+knightrider 0x0053ffe0 CAppGameStateMCMessage::Unk0x0053ffe0
+knightrider 0x00540000 CAppGameStateMCMessage::Unk0x00540000
+knightrider 0x00540020 CUnk0x00540020::Unk0x00540020
+knightrider 0x005404b0 CFormBackground::CFormBackground
+knightrider 0x00540550 CFormBackground::`scalar deleting destructor'
+knightrider 0x005405a0 CUnkButtonForm::Unk0x005405a0
+knightrider 0x00540ad0 CFormDebriefMissionType::CFormDebriefMissionType
+knightrider 0x00540b10 CFormDebriefMissionType::Unk0x00540b10
+knightrider 0x00540b50 CFormDebriefMission::CFormDebriefMission
+knightrider 0x00540f50 CFormDebriefMission::`scalar deleting destructor'
+knightrider 0x005414c0 CUnkButtonForm::Unk0x005414c0
+knightrider 0x00541780 CUnkButtonForm::On0x00541780
+knightrider 0x00542000 CFormDifficultyType::CFormDifficultyType
+knightrider 0x00542040 CFormDifficultyType::Unk0x00542040
+knightrider 0x00542080 CFormDifficulty::CFormDifficulty
+knightrider 0x00542120 CFormDifficulty::`scalar deleting destructor'
+knightrider 0x005421a0 CUnkButtonForm::Unk0x005421a0
+knightrider 0x00542360 CUnkButtonForm::On0x00542360
+knightrider 0x005423a0 CUnkButtonForm::On0x005423a0
+knightrider 0x005423f0 CUnkButtonForm::On0x005423f0
+knightrider 0x00542430 CUnkButtonForm::On0x00542430
+knightrider 0x00542470 CUnkButtonForm::On0x00542470
+knightrider 0x00542740 CFormEnterNameType::CFormEnterNameType
+knightrider 0x00542780 CUnk0x00542780::Unk0x00542780
+knightrider 0x00542970 CUnkButtonForm::Unk0x00542970
+knightrider 0x005432b0 Unk0x005432b0
+knightrider 0x00543390 CFormHighScoreType::CFormHighScoreType
+knightrider 0x005433d0 CRaceMenuWindowType::`scalar deleting destructor'
+knightrider 0x005433f0 CFormHighScoreType::Unk0x005433f0
+knightrider 0x00543430 CFormHighScore::CFormHighScore
+knightrider 0x00543880 CFormHighScore::`scalar deleting destructor'
+knightrider 0x005439f0 CUnkButtonForm::Unk0x005439f0
+knightrider 0x005440b0 CFormMainMenuType::CFormMainMenuType
+knightrider 0x005440f0 CFormMainMenuType::Unk0x005440f0
+knightrider 0x00544130 CFormMainMenu::CFormMainMenu
+knightrider 0x00544270 CFormMainMenu::`scalar deleting destructor'
+knightrider 0x00544340 CUnkButtonForm::Unk0x00544340
+knightrider 0x005447e0 CUnkButtonForm::On0x005447e0
+knightrider 0x00544800 CUnkButtonForm::On0x00544800
+knightrider 0x00544840 CUnkButtonForm::On0x00544840
+knightrider 0x00544880 CUnkButtonForm::On0x00544880
+knightrider 0x005448c0 CUnkButtonForm::On0x005448c0
+knightrider 0x00544a30 CFormMissionCompletedType::CFormMissionCompletedType
+knightrider 0x00544a70 CFormMissionCompletedType::Unk0x00544a70
+knightrider 0x00544ab0 CFormMissionCompleted::CFormMissionCompleted
+knightrider 0x00544bb0 CFormMissionCompleted::`scalar deleting destructor'
+knightrider 0x00544c40 CUnkButtonForm::Unk0x00544c40
+knightrider 0x00544ce0 CUnkButtonForm::On0x00544ce0
+knightrider 0x00544d20 CUnkButtonForm::On0x00544d20
+knightrider 0x00544d30 CUnkButtonForm::On0x00544d30
+knightrider 0x00545180 CUnk0x00545180::Unk0x00545180
+knightrider 0x00545200 CFormMissionInfoType::CFormMissionInfoType
+knightrider 0x00545240 CFormMissionInfoType::Unk0x00545240
+knightrider 0x00545280 CFormMissionInfo::CFormMissionInfo
+knightrider 0x00545610 CFormMissionInfo::`scalar deleting destructor'
+knightrider 0x00546ad0 CFormOptionsType::CFormOptionsType
+knightrider 0x00546b10 CFormOptionsType::Unk0x00546b10
+knightrider 0x00546b50 CFormOptions::CFormOptions
+knightrider 0x00546c20 CUnkButtonForm::Unk0x00546c20
+knightrider 0x00546f50 CUnk0x00546f50::Unk0x00546f50
+knightrider 0x00546ff0 CUnkButtonForm::On0x00546ff0
+knightrider 0x00547070 CUnkButtonForm::On0x00547070
+knightrider 0x00547090 CUnkButtonForm::On0x00547090
+knightrider 0x005470b0 CUnkButtonForm::On0x005470b0
+knightrider 0x00547230 CUnk0x00547230::Unk0x00547230
+knightrider 0x00547240 CFormSelectMissionType::CFormSelectMissionType
+knightrider 0x00547280 CFormSelectMissionType::Unk0x00547280
+knightrider 0x005472c0 CFormSelectMission::CFormSelectMission
+knightrider 0x005476d0 CFormSelectMission::`scalar deleting destructor'
+knightrider 0x00548020 CUnk0x00548020::Unk0x00548020
+knightrider 0x00548060 CUnk0x00548060::Unk0x00548060
+knightrider 0x005480a0 CUnk0x005480a0::Unk0x005480a0
+knightrider 0x005480e0 CUnk0x005480e0::Unk0x005480e0
+knightrider 0x00548720 CFormSelectPlayerType::CFormSelectPlayerType
+knightrider 0x00548760 CFormSelectPlayerType::Unk0x00548760
+knightrider 0x005487a0 CFormSelectPlayer::CFormSelectPlayer
+knightrider 0x005488f0 CFormSelectPlayer::`scalar deleting destructor'
+knightrider 0x00549430 CUnk0x00549430::Unk0x00549430
+knightrider 0x00549470 CUnk0x00549470::Unk0x00549470
+knightrider 0x005494b0 CUnk0x005494b0::Unk0x005494b0
+knightrider 0x00549840 CAppMCMessageWindowType::CAppMCMessageWindowType
+knightrider 0x00549880 CAppMCMessageWindowType::Unk0x00549880
+knightrider 0x005498b0 CAppMCMessageWindow::CAppMCMessageWindow
+knightrider 0x00549980 CUnkButtonForm::Unk0x00549980
+knightrider 0x00549ab0 CUnkButtonForm::On0x00549ab0
+knightrider 0x00549ac0 CUnkButtonForm::On0x00549ac0
+knightrider 0x00549ae0 CUnkButtonForm::On0x00549ae0
+knightrider 0x00549af0 CUnkButtonForm::On0x00549af0
+knightrider 0x00549b00 CUnkButtonForm::On0x00549b00
+knightrider 0x00549b10 CUnkButtonForm::On0x00549b10
+knightrider 0x00549b20 CUnkButtonForm::On0x00549b20
+knightrider 0x00549b30 $CRT_CPP_Initializer(1539)
+knightrider 0x00549b40 $CRT_CPP_Initializer(1540)
+knightrider 0x00549b60 $CRT_CPP_Initializer(1541)
+knightrider 0x00549b70 $CRT_CPP_Initializer(1542)
+knightrider 0x00549b80 $CRT_CPP_Initializer(1543)
+knightrider 0x00549b90 $CRT_CPP_Initializer(1544)
+knightrider 0x00549ba0 $CRT_CPP_Initializer(1545)
+knightrider 0x00549bb0 $CRT_CPP_Initializer(1546)
+knightrider 0x00549bc0 $CRT_CPP_Initializer(1547)
+knightrider 0x00549bd0 $CRT_CPP_Initializer(1548)
+knightrider 0x00549be0 $CRT_CPP_Initializer(1549)
+knightrider 0x00549bf0 $CRT_CPP_Initializer(1550)
+knightrider 0x00549c00 $CRT_CPP_Initializer(1551)
+knightrider 0x00549c10 $CRT_CPP_Initializer(1552)
+knightrider 0x00549c20 $CRT_CPP_Initializer(1553)
+knightrider 0x00549c30 $CRT_CPP_Initializer(1554)
+knightrider 0x00549c40 $CRT_CPP_Initializer(1555)
+knightrider 0x00549c50 $CRT_CPP_Initializer(1556)
+knightrider 0x00549c60 $CRT_CPP_Initializer(1557)
+knightrider 0x00549c70 $CRT_CPP_Initializer(1558)
+knightrider 0x00549c80 $CRT_CPP_Initializer(1559)
+knightrider 0x00549c90 $CRT_CPP_Initializer(1560)
+knightrider 0x00549ca0 $CRT_CPP_Initializer(1561)
+knightrider 0x00549cb0 $CRT_CPP_Initializer(1562)
+knightrider 0x00549cc0 $CRT_CPP_Initializer(1563)
+knightrider 0x00549cd0 $CRT_CPP_Initializer(1564)
+knightrider 0x00549ce0 $CRT_CPP_Initializer(1565)
+knightrider 0x00549cf0 $CRT_CPP_Initializer(1566)
+knightrider 0x00549d00 $CRT_CPP_Initializer(1567)
+knightrider 0x00549d10 $CRT_CPP_Initializer(1568)
+knightrider 0x00549d20 $CRT_CPP_Initializer(1569)
+knightrider 0x00549d30 $CRT_CPP_Initializer(1570)
+knightrider 0x00549d40 $CRT_CPP_Initializer(1571)
+knightrider 0x00549d50 $CRT_CPP_Initializer(1572)
+knightrider 0x00549d60 $CRT_CPP_Initializer(1573)
+knightrider 0x00549d70 $CRT_CPP_Initializer(1574)
+knightrider 0x00549d80 $CRT_CPP_Initializer(1575)
+knightrider 0x00549d90 $CRT_CPP_Initializer(1576)
+knightrider 0x00549da0 CFormSplashType::CFormSplashType
+knightrider 0x00549de0 CUnk0x00549de0::Unk0x00549de0
+knightrider 0x00549f40 CUnkButtonForm::Unk0x00549f40
+knightrider 0x0054a450 CUnk0x0054a450::Unk0x0054a450
+knightrider 0x0054a610 $CRT_CPP_Initializer(1577)
+knightrider 0x0054a620 $CRT_CPP_Initializer(1578)
+knightrider 0x0054a640 $CRT_CPP_Initializer(1579)
+knightrider 0x0054a650 $CRT_CPP_Initializer(1580)
+knightrider 0x0054a660 $CRT_CPP_Initializer(1581)
+knightrider 0x0054a670 $CRT_CPP_Initializer(1582)
+knightrider 0x0054a680 $CRT_CPP_Initializer(1583)
+knightrider 0x0054a690 $CRT_CPP_Initializer(1584)
+knightrider 0x0054a6a0 $CRT_CPP_Initializer(1585)
+knightrider 0x0054a6b0 $CRT_CPP_Initializer(1586)
+knightrider 0x0054a6c0 $CRT_CPP_Initializer(1587)
+knightrider 0x0054a6d0 $CRT_CPP_Initializer(1588)
+knightrider 0x0054a6e0 $CRT_CPP_Initializer(1589)
+knightrider 0x0054a6f0 $CRT_CPP_Initializer(1590)
+knightrider 0x0054a700 $CRT_CPP_Initializer(1591)
+knightrider 0x0054a710 $CRT_CPP_Initializer(1592)
+knightrider 0x0054a720 $CRT_CPP_Initializer(1593)
+knightrider 0x0054a730 $CRT_CPP_Initializer(1594)
+knightrider 0x0054a740 $CRT_CPP_Initializer(1595)
+knightrider 0x0054a750 $CRT_CPP_Initializer(1596)
+knightrider 0x0054a760 $CRT_CPP_Initializer(1597)
+knightrider 0x0054a770 $CRT_CPP_Initializer(1598)
+knightrider 0x0054a780 $CRT_CPP_Initializer(1599)
+knightrider 0x0054a790 $CRT_CPP_Initializer(1600)
+knightrider 0x0054a7a0 $CRT_CPP_Initializer(1601)
+knightrider 0x0054a7b0 $CRT_CPP_Initializer(1602)
+knightrider 0x0054a7c0 $CRT_CPP_Initializer(1603)
+knightrider 0x0054a7d0 $CRT_CPP_Initializer(1604)
+knightrider 0x0054a7e0 $CRT_CPP_Initializer(1605)
+knightrider 0x0054a7f0 $CRT_CPP_Initializer(1606)
+knightrider 0x0054a800 $CRT_CPP_Initializer(1607)
+knightrider 0x0054a810 $CRT_CPP_Initializer(1608)
+knightrider 0x0054a820 $CRT_CPP_Initializer(1609)
+knightrider 0x0054a830 $CRT_CPP_Initializer(1610)
+knightrider 0x0054a840 $CRT_CPP_Initializer(1611)
+knightrider 0x0054a850 $CRT_CPP_Initializer(1612)
+knightrider 0x0054a860 $CRT_CPP_Initializer(1613)
+knightrider 0x0054a870 $CRT_CPP_Initializer(1614)
+knightrider 0x0054a880 CFormOptionsSoundType::CFormOptionsSoundType
+knightrider 0x0054a8c0 CFormOptionsSoundType::Unk0x0054a8c0
+knightrider 0x0054a900 CFormOptionsSound::CFormOptionsSound
+knightrider 0x0054aa30 CFormOptionsSound::`scalar deleting destructor'
+knightrider 0x0054aad0 CUnkButtonForm::Unk0x0054aad0
+knightrider 0x0054af00 CUnkButtonForm::On0x0054af00
+knightrider 0x0054af40 CUnkButtonForm::On0x0054af40
+knightrider 0x0054b070 CUnk0x0054b070::Unk0x0054b070
+knightrider 0x0054b1a0 CUnk0x0054b1a0::Unk0x0054b1a0
+knightrider 0x0054b1e0 CUnk0x0054ba70::Unk0x0054b1e0
+knightrider 0x0054b240 CUnk0x0054bb30::Unk0x0054b240
+knightrider 0x0054ba70 CUnk0x0054ba70::Select
+knightrider 0x0054bb30 CUnk0x0054bb30::Select
+knightrider 0x0054bda0 CUnkButtonForm::On0x0054bda0
+knightrider 0x0054bdb0 $CRT_CPP_Initializer(1615)
+knightrider 0x0054bdc0 $CRT_CPP_Initializer(1616)
+knightrider 0x0054bde0 $CRT_CPP_Initializer(1617)
+knightrider 0x0054bdf0 $CRT_CPP_Initializer(1618)
+knightrider 0x0054be00 $CRT_CPP_Initializer(1619)
+knightrider 0x0054be10 $CRT_CPP_Initializer(1620)
+knightrider 0x0054be20 $CRT_CPP_Initializer(1621)
+knightrider 0x0054be30 $CRT_CPP_Initializer(1622)
+knightrider 0x0054be40 $CRT_CPP_Initializer(1623)
+knightrider 0x0054be50 $CRT_CPP_Initializer(1624)
+knightrider 0x0054be60 $CRT_CPP_Initializer(1625)
+knightrider 0x0054be70 $CRT_CPP_Initializer(1626)
+knightrider 0x0054be80 $CRT_CPP_Initializer(1627)
+knightrider 0x0054be90 $CRT_CPP_Initializer(1628)
+knightrider 0x0054bea0 $CRT_CPP_Initializer(1629)
+knightrider 0x0054beb0 $CRT_CPP_Initializer(1630)
+knightrider 0x0054bec0 $CRT_CPP_Initializer(1631)
+knightrider 0x0054bed0 $CRT_CPP_Initializer(1632)
+knightrider 0x0054bee0 $CRT_CPP_Initializer(1633)
+knightrider 0x0054bef0 $CRT_CPP_Initializer(1634)
+knightrider 0x0054bf00 $CRT_CPP_Initializer(1635)
+knightrider 0x0054bf10 $CRT_CPP_Initializer(1636)
+knightrider 0x0054bf20 $CRT_CPP_Initializer(1637)
+knightrider 0x0054bf30 $CRT_CPP_Initializer(1638)
+knightrider 0x0054bf40 $CRT_CPP_Initializer(1639)
+knightrider 0x0054bf50 $CRT_CPP_Initializer(1640)
+knightrider 0x0054bf60 $CRT_CPP_Initializer(1641)
+knightrider 0x0054bf70 $CRT_CPP_Initializer(1642)
+knightrider 0x0054bf80 $CRT_CPP_Initializer(1643)
+knightrider 0x0054bf90 $CRT_CPP_Initializer(1644)
+knightrider 0x0054bfa0 $CRT_CPP_Initializer(1645)
+knightrider 0x0054bfb0 $CRT_CPP_Initializer(1646)
+knightrider 0x0054bfc0 $CRT_CPP_Initializer(1647)
+knightrider 0x0054bfd0 $CRT_CPP_Initializer(1648)
+knightrider 0x0054bfe0 $CRT_CPP_Initializer(1649)
+knightrider 0x0054bff0 $CRT_CPP_Initializer(1650)
+knightrider 0x0054c000 $CRT_CPP_Initializer(1651)
+knightrider 0x0054c010 $CRT_CPP_Initializer(1652)
+knightrider 0x0054c020 CFormOptionsGraphicsType::CFormOptionsGraphicsType
+knightrider 0x0054c060 CFormOptionsGraphicsType::Unk0x0054c060
+knightrider 0x0054c0a0 CFormOptionsGraphics::CFormOptionsGraphics
+knightrider 0x0054c250 CFormOptionsGraphics::`scalar deleting destructor'
+knightrider 0x0054c330 CUnkButtonForm::Unk0x0054c330
+knightrider 0x0054ca30 CUnk0x0054ca30::Unk0x0054ca30
+knightrider 0x0054cb80 CUnk0x0054cb80::Unk0x0054cb80
+knightrider 0x0054ccb0 CUnk0x0054ccb0::Unk0x0054ccb0
+knightrider 0x0054cdd0 CUnk0x0054cdd0::Unk0x0054cdd0
+knightrider 0x0054ce10 CUnk0x0054d8b0::Unk0x0054ce10
+knightrider 0x0054ce30 CUnk0x0054d730::Unk0x0054ce30
+knightrider 0x0054ce50 Unk0x0054ce50
+knightrider 0x0054ce80 Unk0x0054ce80
+knightrider 0x0054d670 CUnk0x0054d670::Select
+knightrider 0x0054d730 CUnk0x0054d730::Select
+knightrider 0x0054d8b0 CUnk0x0054d8b0::Select
+knightrider 0x0054d990 Unk0x0054d990
+knightrider 0x0054d9d0 $CRT_CPP_Initializer(1653)
+knightrider 0x0054d9e0 $CRT_CPP_Initializer(1654)
+knightrider 0x0054da00 $CRT_CPP_Initializer(1655)
+knightrider 0x0054da10 $CRT_CPP_Initializer(1656)
+knightrider 0x0054da20 $CRT_CPP_Initializer(1657)
+knightrider 0x0054da30 $CRT_CPP_Initializer(1658)
+knightrider 0x0054da40 $CRT_CPP_Initializer(1659)
+knightrider 0x0054da50 $CRT_CPP_Initializer(1660)
+knightrider 0x0054da60 $CRT_CPP_Initializer(1661)
+knightrider 0x0054da70 $CRT_CPP_Initializer(1662)
+knightrider 0x0054da80 $CRT_CPP_Initializer(1663)
+knightrider 0x0054da90 $CRT_CPP_Initializer(1664)
+knightrider 0x0054daa0 $CRT_CPP_Initializer(1665)
+knightrider 0x0054dab0 $CRT_CPP_Initializer(1666)
+knightrider 0x0054dac0 $CRT_CPP_Initializer(1667)
+knightrider 0x0054dad0 $CRT_CPP_Initializer(1668)
+knightrider 0x0054dae0 $CRT_CPP_Initializer(1669)
+knightrider 0x0054daf0 $CRT_CPP_Initializer(1670)
+knightrider 0x0054db00 $CRT_CPP_Initializer(1671)
+knightrider 0x0054db10 $CRT_CPP_Initializer(1672)
+knightrider 0x0054db20 $CRT_CPP_Initializer(1673)
+knightrider 0x0054db30 $CRT_CPP_Initializer(1674)
+knightrider 0x0054db40 $CRT_CPP_Initializer(1675)
+knightrider 0x0054db50 $CRT_CPP_Initializer(1676)
+knightrider 0x0054db60 $CRT_CPP_Initializer(1677)
+knightrider 0x0054db70 $CRT_CPP_Initializer(1678)
+knightrider 0x0054db80 $CRT_CPP_Initializer(1679)
+knightrider 0x0054db90 $CRT_CPP_Initializer(1680)
+knightrider 0x0054dba0 $CRT_CPP_Initializer(1681)
+knightrider 0x0054dbb0 $CRT_CPP_Initializer(1682)
+knightrider 0x0054dbc0 $CRT_CPP_Initializer(1683)
+knightrider 0x0054dbd0 $CRT_CPP_Initializer(1684)
+knightrider 0x0054dbe0 $CRT_CPP_Initializer(1685)
+knightrider 0x0054dbf0 $CRT_CPP_Initializer(1686)
+knightrider 0x0054dc00 $CRT_CPP_Initializer(1687)
+knightrider 0x0054dc10 $CRT_CPP_Initializer(1688)
+knightrider 0x0054dc20 $CRT_CPP_Initializer(1689)
+knightrider 0x0054dc30 $CRT_CPP_Initializer(1690)
+knightrider 0x0054dc40 CFormOptionsControlsType::CFormOptionsControlsType
+knightrider 0x0054dc80 CFormOptionsControlsType::Unk0x0054dc80
+knightrider 0x0054dcc0 CFormOptionsControls::CFormOptionsControls
+knightrider 0x0054e720 CFormOptionsControls::`scalar deleting destructor'
+knightrider 0x0054e740 CFormOptionsControls::~CFormOptionsControls
+knightrider 0x0054f8e0 CUnk0x0054f8e0::Unk0x0054f8e0
+knightrider 0x0054f8f0 CUnk0x0054f8f0::Unk0x0054f8f0
+knightrider 0x0054f900 CUnk0x0054f900::Unk0x0054f900
+knightrider 0x0054f910 CUnk0x0054f910::Unk0x0054f910
+knightrider 0x0054f920 CUnk0x0054f920::Unk0x0054f920
+knightrider 0x0054f930 CUnk0x0054f930::Unk0x0054f930
+knightrider 0x0054f940 CUnk0x0054f940::Unk0x0054f940
+knightrider 0x0054f950 CUnk0x0054f950::Unk0x0054f950
+knightrider 0x0054f960 CUnk0x0054f960::Unk0x0054f960
+knightrider 0x0054f970 CUnk0x0054f970::Unk0x0054f970
+knightrider 0x0054f980 CUnk0x0054f980::Unk0x0054f980
+knightrider 0x0054f990 CUnk0x0054f990::Unk0x0054f990
+knightrider 0x0054f9a0 CUnk0x0054f9a0::Unk0x0054f9a0
+knightrider 0x0054f9b0 CUnk0x0054f9b0::Unk0x0054f9b0
+knightrider 0x005500e0 CUnk0x005500e0::Unk0x005500e0
+knightrider 0x00550120 CUnk0x00550120::Unk0x00550120
+knightrider 0x00550160 CUnk0x00550160::Unk0x00550160
+knightrider 0x005501a0 CUnk0x005501a0::Unk0x005501a0
+knightrider 0x005501e0 CUnk0x005501e0::Unk0x005501e0
+knightrider 0x00550220 CUnk0x00550220::Unk0x00550220
+knightrider 0x00550260 CUnk0x00550260::Unk0x00550260
+knightrider 0x005502a0 CUnk0x005502a0::Unk0x005502a0
+knightrider 0x005502e0 CUnk0x005502e0::Unk0x005502e0
+knightrider 0x00550320 CUnk0x00550320::Unk0x00550320
+knightrider 0x00550360 CUnk0x00550360::Unk0x00550360
+knightrider 0x005503a0 CUnk0x005503a0::Unk0x005503a0
+knightrider 0x005503e0 CUnk0x005503e0::Unk0x005503e0
+knightrider 0x00550420 CUnk0x00550420::Unk0x00550420
+knightrider 0x00550460 CUnk0x00550460::Unk0x00550460
+knightrider 0x005504a0 CUnk0x005504a0::Unk0x005504a0
+knightrider 0x005504e0 CUnk0x005504e0::Unk0x005504e0
+knightrider 0x00550520 CUnk0x00550520::Unk0x00550520
+knightrider 0x00550560 CUnk0x00550560::Unk0x00550560
+knightrider 0x005505a0 CUnk0x005505a0::Unk0x005505a0
+knightrider 0x005505e0 CUnk0x005505e0::Unk0x005505e0
+knightrider 0x00550620 CUnk0x00550620::Unk0x00550620
+knightrider 0x00550660 CUnk0x00550660::Unk0x00550660
+knightrider 0x005506a0 CUnk0x005506a0::Unk0x005506a0
+knightrider 0x005506e0 CUnk0x005506e0::Unk0x005506e0
+knightrider 0x00550720 CUnk0x00550720::Unk0x00550720
+knightrider 0x00550760 CUnk0x00550760::Unk0x00550760
+knightrider 0x005507a0 CUnk0x005507a0::Unk0x005507a0
+knightrider 0x005507e0 CUnk0x005507e0::Unk0x005507e0
+knightrider 0x00550820 CUnk0x00550820::Unk0x00550820
+knightrider 0x005519d0 CUnk0x005519d0::Unk0x005519d0
+knightrider 0x005519e0 CUnk0x005519e0::Unk0x005519e0
+knightrider 0x005519f0 CUnk0x005519f0::Unk0x005519f0
+knightrider 0x00551a00 CUnk0x00551a00::Unk0x00551a00
+knightrider 0x00551a10 CUnk0x00551a10::Unk0x00551a10
+knightrider 0x00551a20 CUnk0x00551a20::Unk0x00551a20
+knightrider 0x00551a30 CUnk0x00551a30::Unk0x00551a30
+knightrider 0x00551a40 CUnk0x00551a40::Unk0x00551a40
+knightrider 0x00551a50 CUnk0x00551a50::Unk0x00551a50
+knightrider 0x00551a60 CUnk0x00551a60::Unk0x00551a60
+knightrider 0x00551a70 CUnk0x00551a70::Unk0x00551a70
+knightrider 0x00551a80 CUnk0x00551a80::Unk0x00551a80
+knightrider 0x00551a90 CUnk0x00551a90::Unk0x00551a90
+knightrider 0x00551aa0 CUnk0x00551aa0::Unk0x00551aa0
+knightrider 0x00551ab0 CUnk0x00551ab0::Unk0x00551ab0
+knightrider 0x00551ac0 CUnk0x00551ac0::Unk0x00551ac0
+knightrider 0x00551ad0 CUnk0x00551ad0::Unk0x00551ad0
+knightrider 0x00551ae0 CUnk0x00551ae0::Unk0x00551ae0
+knightrider 0x00551af0 CUnk0x00551af0::Unk0x00551af0
+knightrider 0x00551b00 CUnk0x00551b00::Unk0x00551b00
+knightrider 0x00551b10 CUnk0x00551b10::Unk0x00551b10
+knightrider 0x00551b20 CUnk0x00551b20::Unk0x00551b20
+knightrider 0x00551b30 CUnk0x00551b30::Unk0x00551b30
+knightrider 0x00551b40 CUnk0x00551b40::Unk0x00551b40
+knightrider 0x00551b50 CUnk0x00551b50::Unk0x00551b50
+knightrider 0x00551b60 CUnk0x00551b60::Unk0x00551b60
+knightrider 0x00551b70 CUnk0x00551b70::Unk0x00551b70
+knightrider 0x00552610 $CRT_CPP_Initializer(1691)
+knightrider 0x00552620 $CRT_CPP_Initializer(1692)
+knightrider 0x00552640 CDGOOverlayElementAnimableTextType::CDGOOverlayElementAnimableTextType
+knightrider 0x00552680 CDGOOverlayElementAnimableTextType::Unk0x00552680
+knightrider 0x005527b0 CDGOOverlayElementAnimableText::`scalar deleting destructor'
+knightrider 0x005527f0 CUnk0x005527f0::Unk0x005527f0
+knightrider 0x005528d0 $CRT_CPP_Initializer(1693)
+knightrider 0x005528e0 $CRT_CPP_Initializer(1694)
+knightrider 0x00552900 CDGOOverlayElementAnimableType::CDGOOverlayElementAnimableType(void)
+knightrider 0x00552940 CDGOOverlayElementAnimableType::CDGOOverlayElementAnimableType(class DaviString const &)
+knightrider 0x00552960 CUnk0x00552960::Unk0x00552960
+knightrider 0x00552a30 CUnk0x00552a30::Unk0x00552a30
+knightrider 0x00552a40 CUnk0x00552a40::Unk0x00552a40
+knightrider 0x00552b60 $CRT_CPP_Initializer(1695)
+knightrider 0x00552b70 $CRT_CPP_Initializer(1696)
+knightrider 0x00552b90 CDGOOverlayElementType::CDGOOverlayElementType
+knightrider 0x00552bb0 CUnk0x00552bb0::Unk0x00552bb0
+knightrider 0x00552cf0 CDGOOverlayElement::`scalar deleting destructor'
+knightrider 0x00552e60 $CRT_CPP_Initializer(1697)
+knightrider 0x00552e70 $CRT_CPP_Initializer(1698)
+knightrider 0x00552e90 $CRT_CPP_Initializer(1699)
+knightrider 0x00552ea0 $CRT_CPP_Initializer(1700)
+knightrider 0x00552f00 $CRT_CPP_Initializer(1701)
+knightrider 0x00552f10 $CRT_CPP_Initializer(1702)
+knightrider 0x00552f50 $CRT_CPP_Initializer(1703)
+knightrider 0x00552f60 $CRT_CPP_Initializer(1704)
+knightrider 0x00552fc0 $CRT_CPP_Initializer(1705)
+knightrider 0x00552fd0 $CRT_CPP_Initializer(1706)
+knightrider 0x00553250 Daemon::CCompiler::`scalar deleting destructor'
+knightrider 0x005fed70 $CRT_CPP_Initializer(1899)
+knightrider 0x005fed80 $CRT_CPP_Initializer(1900)
+knightrider 0x005ff140 CDaviNiCorona::Unk0x005ff140
+knightrider 0x005ff150 CDaviNiCorona::`scalar deleting destructor'
+knightrider 0x005ff1e0 CUnk0x005ff1e0::Unk0x005ff1e0
+knightrider 0x006007a0 CDaviNiDynamicProjectedShadowQuad::`scalar deleting destructor'
+knightrider 0x00602020 CDaviNiDynamicProjectedShadowQuad::Unk0x00602020
+knightrider 0x006027a0 CDaviNiDynamicShadowMap::`scalar deleting destructor'
+knightrider 0x00602a00 CDaviNiDynamicShadowMap::Unk0x00602a00
+knightrider 0x00602a40 CDaviNiDynamicShadowMap::Unk0x00602a40
+knightrider 0x00602a60 CDaviNiDynamicShadowMap::Unk0x00602a60
+knightrider 0x00602b40 $CRT_CPP_Initializer(void)
+knightrider 0x00602b60 $CRT_CPP_Initializer(void)
+knightrider 0x00602da0 CDaviNiPolygon::`scalar deleting destructor'
+knightrider 0x00603f90 CDaviNiRealDynamicShadowMap::`scalar deleting destructor'
+knightrider 0x00607080 $CRT_CPP_Initializer(1907)
+knightrider 0x00607090 $CRT_CPP_Initializer(1908)
+knightrider 0x006070b0 $CRT_CPP_Initializer(1909)
+knightrider 0x006070c0 $CRT_CPP_Initializer(1910)
+knightrider 0x006070e0 $CRT_CPP_Initializer(1911)
+knightrider 0x006070f0 $CRT_CPP_Initializer(1912)
+knightrider 0x00607110 $CRT_CPP_Initializer(1913)
+knightrider 0x00607120 $CRT_CPP_Initializer(1914)
+knightrider 0x00608340 CDaviNiDynamicShadowVolume::`scalar deleting destructor'
+knightrider 0x00609ef0 $CRT_CPP_Initializer(1919)
+knightrider 0x00609f00 $CRT_CPP_Initializer(1920)
+knightrider 0x0060a0e0 MasterPropertyAccumulator::Unk0x0060a0e0
+knightrider 0x0060a0f0 MasterPropertyAccumulator::`scalar deleting destructor'
+knightrider 0x0060a290 CUnk0x0060a290::Unk0x0060a290
