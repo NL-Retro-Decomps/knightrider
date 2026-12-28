@@ -249,13 +249,13 @@ bool CSaveVisitor::Unk0x0052f840(CUnk0x005323b0* p_list)
 bool CLoadVisitor::Unk0x0052f930(CUnk0x00439c70* records)
 {
     DaviString text;
+    bool flag;
+    int value;
     for (int i = 0; i < Count(records); i++) {
-        bool flag;
         m_archive->Unk0x004bf980(flag);
         static_cast<CUnk0x00530900*>(records->Unk0x00439c70(i))->Unk0x00530900(flag);
         m_archive->Unk0x004bf9a0(text);
         static_cast<CUnk0x00530920*>(records->Unk0x00439c70(i))->Unk0x00530920(text);
-        int value;
         m_archive->Unk0x004bf990(value);
         static_cast<CUnk0x00530950*>(records->Unk0x00439c70(i))->Unk0x00530950(value);
         m_archive->Unk0x004bf990(value);
@@ -317,11 +317,11 @@ bool CSizeOfVisitor::Unk0x0052fbd0(CUnk0x00439c70* records)
 bool CLoadVisitor::Unk0x0052fd20(CDaviIniFile* p_groups)
 {
     DaviString text;
+    int value;
     CUnk0x00439c70* lines = Lines(p_groups);
     for (int i = 0; i < Count(lines); i++) {
         m_archive->Unk0x004bf9a0(text);
         static_cast<CUnk0x00531710*>(lines->Unk0x00439c70(i))->Unk0x00531710(text);
-        int value;
         m_archive->Unk0x004bf990(value);
         int copy = value;
         static_cast<CUnkFormSetting*>(lines->Unk0x00439c70(i))->Unk0x00531740(&copy);
@@ -329,7 +329,6 @@ bool CLoadVisitor::Unk0x0052fd20(CDaviIniFile* p_groups)
     int count = Count(p_groups);
     for (int j = 0; j < count; j++) {
         void* group = reinterpret_cast<CUnk0x00439c70*>(p_groups)->Unk0x00439c70(j);
-        int value;
         m_archive->Unk0x004bf990(value);
         static_cast<CUnk0x00530990*>(group)->Unk0x00530990(value);
         for (int k = 0; k < Count(group); k++) {
