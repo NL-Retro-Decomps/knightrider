@@ -233,20 +233,6 @@ int Unk0x0043c700(int p_value)
 
 class CUnkCounted : public CDaviRC {};
 
-class CUnkCountedList {
-public:
-    CDaviRCPtr<CUnkCounted> Unk0x0043fc60(int p_index) const;
-
-    char m_unk0x00[0x0c];
-    CDaviRCPtr<CUnkCounted>* m_items; // 0x0c
-};
-
-// FUNCTION: KNIGHTRIDER 0x0043fc60
-CDaviRCPtr<CUnkCounted> CUnkCountedList::Unk0x0043fc60(int p_index) const
-{
-    return m_items[p_index];
-}
-
 // VTABLE: KNIGHTRIDER 0x0060f9a4
 // class CUnkHolder0x004347e0
 
