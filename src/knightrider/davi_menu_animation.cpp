@@ -126,6 +126,17 @@ public:
     CDaviRCPtr<CUnkMenuAnimation> m_animation; // 0xc4
 };
 
+// VTABLE: KNIGHTRIDER 0x00611048
+class CDaviMenuAnimationControlRef : public CDaviMenuAnimationRef {
+public:
+    CDaviMenuAnimationControlRef(CUnkMenuPropertyOwner* p_control)
+        : CDaviMenuAnimationRef(true, true, false), m_control(p_control)
+    {
+    }
+
+    CUnkMenuPropertyOwner* m_control; // 0x10
+};
+
 class CDaviMenuPropertyBase : public CDaviMenuObject {
 public:
     CUnkMenuPropertyOwner* m_owner; // 0x08
@@ -139,9 +150,17 @@ public:
     virtual void Unk0x0c();
     virtual void Unk0x10();
     virtual void Unk0x14();
-    virtual void Unk0x18();
+    virtual void AnimateOwner(T p_value); // vtable+0x18, the value is not used
     virtual void Animate(T p_value); // vtable+0x1c
 };
+
+template <class T>
+void CDaviMenuProperty<T>::AnimateOwner(T p_value)
+{
+    CDaviMenuAnimationControlRef* ref = new CDaviMenuAnimationControlRef(m_owner);
+    CDaviRCPtr<CUnkMenuAnimation> animation = m_owner->m_animation;
+    animation->Add(ref);
+}
 
 template <class T>
 void CDaviMenuProperty<T>::Animate(T p_value)
@@ -204,6 +223,18 @@ void CDaviMenuProperty<T>::Animate(T p_value)
 
 // TEMPLATE: KNIGHTRIDER 0x004a7b00
 // CDaviMenuProperty<DaviString>::Animate
+
+// TEMPLATE: KNIGHTRIDER 0x004a6db0
+// CDaviMenuProperty<int>::AnimateOwner
+
+// TEMPLATE: KNIGHTRIDER 0x004a73f0
+// CDaviMenuProperty<NiPoint2>::AnimateOwner
+
+// TEMPLATE: KNIGHTRIDER 0x004a76e0
+// CDaviMenuProperty<NiColorA>::AnimateOwner
+
+// TEMPLATE: KNIGHTRIDER 0x004a7a10
+// CDaviMenuProperty<DaviString>::AnimateOwner
 
 template class CDaviMenuProperty<bool>;
 template class CDaviMenuProperty<int>;
