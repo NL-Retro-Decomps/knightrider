@@ -2084,3 +2084,135 @@ void CUnkAxisOwner::Unk0x004c7cb0(int p_object, long* p_min, long* p_max)
     *p_min = range.m_min;
     *p_max = range.m_max;
 }
+
+// What the two functions below belong to is not known.
+struct CUnkDeviceRecord {
+    char m_unk0x00[8];
+    int m_value;    // 0x08
+    int m_first;    // 0x0c
+    int m_second;   // 0x10
+};
+
+class CUnkRecordDevice {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual bool V10(int* p_value, int p_first, int p_second);
+
+    int State() const { return m_state; }
+
+    int m_unk0x04;
+    int m_state; // 0x08
+};
+
+class CUnk0x00533850 {
+public:
+    void Unk0x00533bc0();
+    void Unk0x00533c80();
+};
+
+class CUnk0x00532ff0 {
+public:
+    void Unk0x00533d40();
+    void Unk0x00533dc0();
+};
+
+class CUnkRecordSender {
+public:
+    void Unk0x005331e0();
+
+    CUnk0x00533850* Forms() { return reinterpret_cast<CUnk0x00533850*>(this); }
+    CUnk0x00532ff0* Cards() { return reinterpret_cast<CUnk0x00532ff0*>(this); }
+
+    char m_unk0x00[0x30];
+    CUnkDeviceRecord* m_record; // 0x30
+    int m_unk0x34;
+    CUnkRecordDevice* m_device; // 0x38
+    char m_unk0x3c[8];
+    bool m_second; // 0x44
+};
+
+// Does not match yet: the original keeps the table of the device in a register across the branch.
+// FUNCTION: KNIGHTRIDER 0x005331e0
+void CUnkRecordSender::Unk0x005331e0()
+{
+    if (m_second) {
+        if (!m_device->V10(&m_record->m_value, m_record->m_first, m_record->m_second) && m_device->State() == -8) {
+            Forms()->Unk0x00533c80();
+        }
+        else {
+            Forms()->Unk0x00533bc0();
+        }
+    }
+    else {
+        if (!m_device->V10(&m_record->m_value, m_record->m_first, m_record->m_second)) {
+            Cards()->Unk0x00533d40();
+        }
+        else {
+            Cards()->Unk0x00533dc0();
+        }
+    }
+}
+
+struct CUnkTickEvent {
+    char m_unk0x00[0x2c];
+    bool m_paused; // 0x2c
+    char m_unk0x2d[3];
+    struct CUnkTickedObject* m_object; // 0x30
+};
+
+struct CUnkTickSource {
+    float Value() const { return m_value; }
+
+    char m_unk0x00[0x50];
+    float m_value; // 0x50
+};
+
+struct CUnkTickedObject {
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual bool V3c();
+
+    char m_unk0x04[0x34 - 4];
+    CUnkTickSource* m_source; // 0x34
+    char m_unk0x38[0x110 - 0x38];
+    float m_value; // 0x110
+    char m_unk0x114[0x11c - 0x114];
+    bool m_unk0x11c; // 0x11c
+};
+
+class CAppGameObjectDedicated {
+public:
+    void Unk0x004b7b40(bool p_value); // small_defaults.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x005290f0
+void Unk0x005290f0(int p_unk, CUnkTickEvent* p_event)
+{
+    CUnkTickedObject* object = p_event->m_object;
+    if (p_event->m_paused) {
+        object->m_value = object->m_source->Value();
+    }
+    else {
+        object->m_value = -1.0f;
+    }
+    if (object->m_unk0x11c && !p_event->m_paused) {
+        reinterpret_cast<CUnkBlinking*>(object)->Unk0x00529f10();
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->V3c());
+}

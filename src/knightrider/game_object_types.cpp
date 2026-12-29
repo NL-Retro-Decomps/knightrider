@@ -106,3 +106,15 @@ CDaviGameObjectSkyBoxType::CDaviGameObjectSkyBoxType(const DaviString& p_unk)
       m_unk0x48(0)
 {
 }
+
+// FUNCTION: KNIGHTRIDER 0x004bdf90
+CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType(const DaviString& p_name)
+    : CDaviGameObjectType(p_name), m_unk0x4c(true)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004be080
+CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType()
+    : CDaviGameObjectType("Physics"), m_unk0x4c(true)
+{
+}
