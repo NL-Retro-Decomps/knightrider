@@ -179,3 +179,32 @@ CDaviGameObjectSPOSimWait::CDaviGameObjectSPOSimWait(void* p_unk, CDaviGameObjec
       m_unk0xf8(-1), m_unk0xfc(-1)
 {
 }
+
+class CUnkObject0x0052e9e0 {
+public:
+    CUnkObject0x0052e9e0(int p_unk, void* p_owner);
+    virtual ~CUnkObject0x0052e9e0();
+
+    char m_unk0x04[0x118];
+};
+
+class CGOSoundTriggerType;
+
+// VTABLE: KNIGHTRIDER 0x0060f400
+class CGOSoundTrigger : public CUnkObject0x0052e9e0 {
+public:
+    CGOSoundTrigger(void* p_unk, CGOSoundTriggerType* p_type);
+    virtual ~CGOSoundTrigger();
+
+    int m_unk0x11c;
+    int m_unk0x120;
+    DaviString m_unk0x124;
+    int m_unk0x128;
+    DaviString m_unk0x12c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004268d0
+CGOSoundTrigger::CGOSoundTrigger(void* p_unk, CGOSoundTriggerType* p_type)
+    : CUnkObject0x0052e9e0(reinterpret_cast<int>(p_unk), p_type), m_unk0x11c(0), m_unk0x120(0), m_unk0x124("")
+{
+}
