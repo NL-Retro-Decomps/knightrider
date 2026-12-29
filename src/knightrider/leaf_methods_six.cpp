@@ -1,6 +1,7 @@
 // Functions that had no stub yet: constructors, game state handlers and small updates. The class names that
 // start with C and no CUnk are the game's (from its RTTI); member names and method names are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -11,7 +12,7 @@
 class CDaviGameObjectType {
 public:
     CDaviGameObjectType(const DaviString& p_name);
-    virtual void Unk0x00();
+    virtual ~CDaviGameObjectType();
 
     char m_unk0x04[0x34 - 0x04];
 };
@@ -20,21 +21,21 @@ public:
 class CDaviGameObjectGraphicalVehicleType : public CDaviGameObjectType {
 public:
     CDaviGameObjectGraphicalVehicleType();
-    virtual void Unk0x00() {}
 
     bool m_unk0x34;
     bool m_unk0x35;
     float m_unk0x38;
     float m_unk0x3c;
-    int m_unk0x40;
-    int m_unk0x44;
-    int m_unk0x48;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x40;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x00503530
+// CDaviGameObjectGraphicalVehicleType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x005034d0
 CDaviGameObjectGraphicalVehicleType::CDaviGameObjectGraphicalVehicleType()
     : CDaviGameObjectType("GraphicVehicle"), m_unk0x34(false), m_unk0x35(true), m_unk0x38(100000.0f),
-      m_unk0x3c(1.0f), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0)
+      m_unk0x3c(1.0f)
 {
 }
 
@@ -47,7 +48,6 @@ public:
 class CDaviGameObjectSkidMarkType : public CDaviGameObjectType {
 public:
     CDaviGameObjectSkidMarkType();
-    virtual void Unk0x00() {}
 
     int m_unk0x34;
     bool m_unk0x38;
