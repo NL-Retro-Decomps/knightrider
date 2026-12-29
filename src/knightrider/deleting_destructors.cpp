@@ -203,19 +203,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
 
-class CAppGameStateBriefing {
-public:
-    virtual ~CAppGameStateBriefing();
-};
-
-// STUB: KNIGHTRIDER 0x0040b8e0
-CAppGameStateBriefing::~CAppGameStateBriefing()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0040b8c0
-// CAppGameStateBriefing::`scalar deleting destructor'
-
 class CAppGameStateGame {
 public:
     virtual ~CAppGameStateGame();
@@ -675,19 +662,6 @@ NiDynamicEffectState::~NiDynamicEffectState()
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9a50
 // NiDynamicEffectState::`scalar deleting destructor'
-
-class CDaviRaceChunk {
-public:
-    virtual ~CDaviRaceChunk();
-};
-
-// STUB: KNIGHTRIDER 0x004ad120
-CDaviRaceChunk::~CDaviRaceChunk()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ad100
-// CDaviRaceChunk::`scalar deleting destructor'
 
 class CDaviRaceChunkSystem {
 public:
