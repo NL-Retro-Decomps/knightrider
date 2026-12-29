@@ -766,13 +766,19 @@ CDaviInputManager::~CDaviInputManager()
 // CDaviInputManager::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x006134a0
-class CDaviIOAction : public CDaviObjectVirtual {
+class CDaviIOAction : public CDaviRC {
 public:
+    CDaviIOAction();
     virtual ~CDaviIOAction();
 
-    char m_unk0x04[4];
-    DaviString m_unk0x08;
+    DaviString m_name; // 0x08
+    int m_id;          // 0x0c
 };
+
+// FUNCTION: KNIGHTRIDER 0x004c77f0
+CDaviIOAction::CDaviIOAction() : m_name(""), m_id(-1)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004c7840
 CDaviIOAction::~CDaviIOAction()

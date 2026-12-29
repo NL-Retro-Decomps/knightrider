@@ -250,11 +250,18 @@ CRaceMenuWindowTree::~CRaceMenuWindowTree()
 // VTABLE: KNIGHTRIDER 0x00615594
 class CRaceMenuNavigator {
 public:
+    CRaceMenuNavigator();
     virtual ~CRaceMenuNavigator();
 
     int m_unk0x04;
     int m_unk0x08;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0051c7a0
+CRaceMenuNavigator::CRaceMenuNavigator() : m_unk0x04(0)
+{
+    m_unk0x08 = -1;
+}
 
 // FUNCTION: KNIGHTRIDER 0x0051c7e0
 CRaceMenuNavigator::~CRaceMenuNavigator()

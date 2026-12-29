@@ -714,22 +714,6 @@ bool CDaviInputManager::Unk0x004c71c0(unsigned short p_unk1, unsigned short p_un
     return reinterpret_cast<CUnkAxes*>(this)->m_axes[index]->Unk0x10();
 }
 
-// VTABLE: KNIGHTRIDER 0x006134a0
-// class CUnkNamed0x004c77f0
-
-class CUnkNamed0x004c77f0 : public CDaviRC {
-public:
-    CUnkNamed0x004c77f0();
-
-    DaviString m_name; // 0x08
-    int m_id;          // 0x0c
-};
-
-// FUNCTION: KNIGHTRIDER 0x004c77f0
-CUnkNamed0x004c77f0::CUnkNamed0x004c77f0() : m_name(""), m_id(-1)
-{
-}
-
 struct CUnkComThing {
     virtual void __stdcall Unk0x00();
     virtual void __stdcall Unk0x04();
