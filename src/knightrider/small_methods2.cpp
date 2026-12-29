@@ -229,9 +229,10 @@ public:
     virtual void Unk0x2c(int p_unk);
 };
 
-class CUnkObject0x00519350 {
+// The game calls it CAIGoalComposite (from its RTTI).
+class CAIGoalComposite {
 public:
-    CUnkObject0x00519350();
+    CAIGoalComposite();
 
     char m_unk0x00[0x1c];
 };
@@ -646,12 +647,12 @@ void CUnk0x0050b9d0::Unk0x0050b9d0(int p_unk)
     reinterpret_cast<CUnkTable0x2c*>(Unk0x00530cd0())->Unk0x2c(p_unk);
 }
 
-CUnkObject0x00519350* Unk0x005194d0();
+CAIGoalComposite* Unk0x005194d0();
 
 // FUNCTION: KNIGHTRIDER 0x005194d0
-CUnkObject0x00519350* Unk0x005194d0()
+CAIGoalComposite* Unk0x005194d0()
 {
-    return new CUnkObject0x00519350;
+    return new CAIGoalComposite;
 }
 
 class CUnk0x0051d270 : public CUnkCallee0x004be8a0 {

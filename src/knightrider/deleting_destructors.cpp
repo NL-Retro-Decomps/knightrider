@@ -37,12 +37,18 @@ CVehicleDamageRegistration::~CVehicleDamageRegistration()
 // SYNTHETIC: KNIGHTRIDER 0x0050c470
 // CVehicleDamageRegistration::`scalar deleting destructor'
 
-class CDaviGameState {
+class CDaviGameState : public CDaviObjectVirtual {
 public:
     virtual ~CDaviGameState();
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_unk0x08;
+    CDaviRCPtr<CDaviRC> m_unk0x0c;
+    int m_unk0x10[2];
+    DaviArray<DaviString> m_unk0x18;
 };
 
-// STUB: KNIGHTRIDER 0x004be810
+// FUNCTION: KNIGHTRIDER 0x004be810
 CDaviGameState::~CDaviGameState()
 {
 }
