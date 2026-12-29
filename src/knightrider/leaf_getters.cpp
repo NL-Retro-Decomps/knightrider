@@ -18,6 +18,12 @@ void* NiProperty::Unk0x00403e00()
     return &g_unk0x0065cc70;
 }
 
+#include "ni_texturing_property.h"
+
+NiTexturingProperty::NiTexturingProperty()
+{
+}
+
 class CUnk0x00486300 { // name guessed
 public:
     float Unk0x00486300();
