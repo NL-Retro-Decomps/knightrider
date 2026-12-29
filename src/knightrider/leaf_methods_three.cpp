@@ -5288,6 +5288,18 @@ public:
     void Unk0x0056b5b0();
 };
 
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056b1f0
+void CUnkSceneNodeTimer::Unk0x0056b1f0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0056b5b0
+void CUnkSceneNodeTimer::Unk0x0056b5b0()
+{
+}
+#pragma auto_inline(on)
+
 class CUnkIdleOwner {
 public:
     CUnkIdleOwner* m_unk0x00[6];
