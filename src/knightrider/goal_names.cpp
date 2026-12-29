@@ -5,6 +5,8 @@
 // and the function that atexit calls names that stay the same, which the annotations under each class use.
 // The constructors are there so that the compiler makes the tables, and with them the functions.
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 class CAIGoal {
@@ -182,17 +184,7 @@ CAIGoalCruise::CAIGoalCruise()
 // SYNTHETIC: KNIGHTRIDER 0x00523f40
 // ?s_name@?1??Unk0x00523f00@CAIGoalCruise@@UAEABVDaviString@@XZ@$AV2@A
 
-class CAIGoalCutoff {
-public:
-	CAIGoalCutoff();
-
-	// FUNCTION: KNIGHTRIDER 0x00524e60
-	virtual const DaviString& Unk0x00524e60()
-	{
-		static DaviString s_name("GoalCutoff");
-		return s_name;
-	}
-};
+#include "ai_goal_cutoff.h"
 
 CAIGoalCutoff::CAIGoalCutoff()
 {
