@@ -7,6 +7,7 @@
 
 class CUnkSaveArchive {
 public:
+    int Unk0x00481b80(int p_file);
     int Unk0x00481be0(int p_file, void* p_buffer, unsigned int p_count);
     long Unk0x00481cc0(int p_file, long p_offset, int p_origin);
     int Unk0x00481d70(int p_file);
@@ -132,10 +133,57 @@ void Unk0x004816e0(int p_error, const char* p_message)
 {
 }
 
-// STUB: KNIGHTRIDER 0x00481d70
+class CUnkMessageHolder {
+public:
+    void Unk0x00481e30(const char* p_text); // crt_forwards.cpp
+};
+
+struct CUnkArchiveSlot {
+    int m_used; // 0x00
+    int m_unk0x04;
+    int m_size; // 0x08
+    int m_unk0x0c;
+};
+
+struct CUnkArchiveState {
+    char m_unk0x00[0x310];
+    int m_image; // 0x310
+    char m_unk0x314[0x31c - 0x314];
+    CUnkArchiveSlot m_slots[32]; // 0x31c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00481b80
+int CUnkSaveArchive::Unk0x00481b80(int p_file)
+{
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    if (p_file >= 0 && p_file <= 31) {
+        CUnkArchiveSlot* slot = &state->m_slots[p_file];
+        if (slot->m_used) {
+            slot->m_used = 0;
+            return 0;
+        }
+    }
+    reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Invalid handle.");
+    return -13;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00481d70
 int CUnkSaveArchive::Unk0x00481d70(int p_file)
 {
-    return 0;
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    if (p_file >= 0 && p_file <= 31 && state->m_slots[p_file].m_used) {
+        return state->m_slots[p_file].m_size;
+    }
+    reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Invalid handle.");
+    return -13;
 }
 
 // STUB: KNIGHTRIDER 0x00481dd0
