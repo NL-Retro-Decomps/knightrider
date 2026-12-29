@@ -130,6 +130,7 @@ void CFormSplash::Unk0x0054a420(RaceMenuResult* p_result)
 
 class CUnkFormSound {
 public:
+    void Unk0x004d36b0();
     void Unk0x004d3680(int p_unk);
 };
 
@@ -146,10 +147,11 @@ extern CUnk0x004d2870* g_unk0x0065b5f4;
 class CUnk0x004ff340 {
 public:
     void Unk0x004ff340();
+    void Unk0x004ff370();
 
     char m_unk0x00[0x14];
-    int m_sound; // 0x14
-    char m_unk0x18[4];
+    int m_sound;     // 0x14
+    int m_stopSound; // 0x18
     bool m_on;     // 0x1c
     int m_playing; // 0x20
 };
@@ -161,6 +163,28 @@ void CUnk0x004ff340::Unk0x004ff340()
         m_playing = 1;
         CUnkSoundBank0x004ff340* bank = reinterpret_cast<CUnkSoundBank0x004ff340*>(g_unk0x0065b5f4);
         bank->Get(m_sound)->Unk0x004d3680(0);
+    }
+}
+
+static inline CUnkSoundBank0x004ff340* Unk0x004ff370Bank()
+{
+    return reinterpret_cast<CUnkSoundBank0x004ff340*>(g_unk0x0065b5f4);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ff370
+void CUnk0x004ff340::Unk0x004ff370()
+{
+    if (m_on) {
+        switch (m_playing) {
+        case 2:
+            m_playing = 0;
+            Unk0x004ff370Bank()->Get(m_stopSound)->Unk0x004d36b0();
+            break;
+        case 1:
+            m_playing = 0;
+            Unk0x004ff370Bank()->Get(m_sound)->Unk0x004d36b0();
+            break;
+        }
     }
 }
 

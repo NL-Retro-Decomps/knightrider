@@ -65,9 +65,40 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0050c3d0
+// GLOBAL: KNIGHTRIDER 0x00614970
+float g_unk0x00614970 = 1.0e20f;
+
+struct CUnkCollisionState0x0050c3d0 {
+    int m_unk0x00;
+    int m_unk0x04;
+    float m_unk0x08;
+    float m_unk0x0c;
+    int m_unk0x10;
+    float m_unk0x14;
+    bool m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    float m_unk0x2c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050c3d0
 CUnkCollisionPart0x0050c3d0::CUnkCollisionPart0x0050c3d0()
 {
+    CUnkCollisionState0x0050c3d0* state = reinterpret_cast<CUnkCollisionState0x0050c3d0*>(this);
+    state->m_unk0x00 = 0;
+    state->m_unk0x04 = 0;
+    state->m_unk0x08 = g_unk0x00614970;
+    state->m_unk0x0c = 1.0e20f;
+    state->m_unk0x10 = 0;
+    state->m_unk0x14 = 1.0f;
+    state->m_unk0x18 = false;
+    state->m_unk0x1c = 0;
+    state->m_unk0x20 = 0;
+    state->m_unk0x24 = 1.0f;
+    state->m_unk0x28 = 1.0f;
+    state->m_unk0x2c = 1.0f;
 }
 
 // STUB: KNIGHTRIDER 0x0050c410

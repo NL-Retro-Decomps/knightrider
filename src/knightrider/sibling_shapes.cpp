@@ -67,6 +67,35 @@ void CAICheapTrafficVehicleUpdateState::Unk0x00521fb0(int p_value)
     reinterpret_cast<CUnkLimitUser*>(this)->Unk0x00521d50(p_value);
 }
 
+class CUnk0x004ff340 {
+public:
+    void Unk0x004ff370(); // leaf_methods_vehicles.cpp
+};
+
+class CUnkSirenSounds {
+public:
+    void Unk0x004fd100();
+
+    char m_unk0x00[4];
+    bool m_active; // 0x04
+    char m_unk0x05[0x174 - 5];
+    CUnk0x004ff340 m_siren; // 0x174
+    char m_unk0x175[0x198 - 0x175];
+    bool m_heard;    // 0x198
+    bool m_muted;    // 0x199
+    bool m_quiet;    // 0x19a
+    char m_unk0x19b[0x1a3 - 0x19b];
+    bool m_hasSiren; // 0x1a3
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fd100
+void CUnkSirenSounds::Unk0x004fd100()
+{
+    if (m_active && m_heard && !m_muted && !m_quiet && m_hasSiren) {
+        m_siren.Unk0x004ff370();
+    }
+}
+
 class CUnkHeld : public CDaviRC {};
 
 class CUnkCallee0x004be8a0 {
