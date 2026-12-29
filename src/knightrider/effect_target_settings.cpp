@@ -86,7 +86,12 @@ void CDaviSettingInfo::Unk0x004b9a60(const DaviString& p_help)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00426650
+// STUB: KNIGHTRIDER 0x0052e2b0
+CDGOTriggerVehicleType::~CDGOTriggerVehicleType()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00426650
 CGOSafepointTriggerType::~CGOSafepointTriggerType()
 {
 }

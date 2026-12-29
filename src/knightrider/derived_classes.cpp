@@ -10,6 +10,7 @@ public:
     char m_unk0x04[0x24];
 };
 
+#include "davi_string.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 

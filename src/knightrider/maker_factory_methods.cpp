@@ -171,10 +171,13 @@ CUnkCamera* CStaticCameraType::Unk0x004324b0(
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004bc650
+// FUNCTION: KNIGHTRIDER 0x004bc650
 bool CUnkCollisionPart::Unk0x004bc650()
 {
-    return false;
+    void* p_first = *(void**)((char*)this + 0x14);
+    void* p_second = *(void**)((char*)p_first + 0xc);
+    void* p_third = *(void**)((char*)p_second + 0x98);
+    return (*(int*)p_third & 0xc) == 4;
 }
 
 // STUB: KNIGHTRIDER 0x004c01a0

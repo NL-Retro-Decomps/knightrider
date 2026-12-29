@@ -245,10 +245,17 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004bb470
+// FUNCTION: KNIGHTRIDER 0x004bb470
 CDaviGameObject* Unk0x004bb470(int p_unk)
 {
-    return 0;
+    CDaviGameObject* result = 0;
+    if (p_unk) {
+        void* p_first = *(void**)((char*)p_unk + 0xa4);
+        if (p_first) {
+            result = static_cast<CDaviGameObject*>(*(void**)((char*)p_first + 0x30));
+        }
+    }
+    return result;
 }
 
 // STUB: KNIGHTRIDER 0x00509890

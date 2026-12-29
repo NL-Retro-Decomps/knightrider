@@ -198,11 +198,11 @@ bool CUnkButtonForm::Unk0x0053e820(int p_unk)
 }
 #pragma auto_inline(on)
 
-// STUB: KNIGHTRIDER 0x00530ce0
+// FUNCTION: KNIGHTRIDER 0x00530ce0
 #pragma auto_inline(off)
 CUnkPlayerSlot* CUnk0x00530ce0::Unk0x00530ce0()
 {
-    return 0;
+    return static_cast<CUnkPlayerSlot*>(Unk0x00439c70(m_unk0x14));
 }
 #pragma auto_inline(on)
 
@@ -226,11 +226,11 @@ int CUnk0x00532070::Unk0x00532070()
 }
 #pragma auto_inline(on)
 
-// STUB: KNIGHTRIDER 0x00439c70
+// FUNCTION: KNIGHTRIDER 0x00439c70
 #pragma auto_inline(off)
 void* CUnk0x00439c70::Unk0x00439c70(int p_index)
 {
-    return 0;
+    return (*(void***)((char*)this + 8))[p_index];
 }
 #pragma auto_inline(on)
 

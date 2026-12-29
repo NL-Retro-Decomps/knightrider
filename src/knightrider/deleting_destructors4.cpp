@@ -32,12 +32,13 @@ CAppCameraPropertyStaticDummy::CAppCameraPropertyStaticDummy()
 // SYNTHETIC: KNIGHTRIDER 0x004127e0
 // CAppCameraPropertyStaticDummy::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00613c3c
 class CDaviCodec {
 public:
     virtual ~CDaviCodec();
 };
 
-// STUB: KNIGHTRIDER 0x004e2030
+// FUNCTION: KNIGHTRIDER 0x004e2030
 CDaviCodec::~CDaviCodec()
 {
 }

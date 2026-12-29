@@ -49,6 +49,7 @@ class CGOTogglePresence : public CDaviGameObject {
 public:
     void Unk0x004363e0();
     void Unk0x00436400();
+    void Unk0x00436420(int p_unk);
 };
 
 class CGOController : public CDaviGameObject {
@@ -443,14 +444,22 @@ int CUnkScriptValue::Unk0x00556b20()
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004363e0
+// FUNCTION: KNIGHTRIDER 0x004363e0
 void CGOTogglePresence::Unk0x004363e0()
 {
+    if (!*(char*)((char*)this + 0x138)) {
+        *(char*)((char*)this + 0x138) = 1;
+        Unk0x00436420(1);
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00436400
+// FUNCTION: KNIGHTRIDER 0x00436400
 void CGOTogglePresence::Unk0x00436400()
 {
+    if (*(char*)((char*)this + 0x138)) {
+        *(char*)((char*)this + 0x138) = 0;
+        Unk0x00436420(0);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00430710
@@ -541,10 +550,11 @@ void CKittVehicle::Unk0x00430790(const DaviString& p_name)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004b7e80
+// FUNCTION: KNIGHTRIDER 0x004b7e80
 int CUnkScriptTalker::Unk0x004b7e80()
 {
-    return 0;
+    void* p_object = *(void**)((char*)this + 0x90);
+    return p_object ? *(int*)((char*)p_object + 8) : 0;
 }
 
 // STUB: KNIGHTRIDER 0x0052d750

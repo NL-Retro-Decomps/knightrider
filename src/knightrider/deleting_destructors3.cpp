@@ -135,12 +135,18 @@ CGOMineType::~CGOMineType()
 // SYNTHETIC: KNIGHTRIDER 0x00423180
 // CGOMineType::`scalar deleting destructor'
 
-class CSkiModeController {
+class CPhysicalControllerMotion {
+public:
+    virtual ~CPhysicalControllerMotion();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f51c
+class CSkiModeController : public CPhysicalControllerMotion {
 public:
     virtual ~CSkiModeController();
 };
 
-// STUB: KNIGHTRIDER 0x004288d0
+// FUNCTION: KNIGHTRIDER 0x004288d0
 CSkiModeController::~CSkiModeController()
 {
 }
@@ -215,14 +221,21 @@ CPhysicalWorldManager::~CPhysicalWorldManager()
 // SYNTHETIC: KNIGHTRIDER 0x004d0450
 // CPhysicalWorldManager::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00613988
 class CSndSource {
 public:
     virtual ~CSndSource();
 };
 
-// STUB: KNIGHTRIDER 0x004d3500
+class CLeaf0x004d4460 {
+public:
+    void Unk0x004d4460();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d3500
 CSndSource::~CSndSource()
 {
+    ((CLeaf0x004d4460*)((char*)this + 4))->Unk0x004d4460();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d34e0
@@ -311,9 +324,12 @@ CVoiceMusic::~CVoiceMusic()
 
 class CAudibleVehicle {
 public:
+    // VTABLE: KNIGHTRIDER 0x00614b10
     class CMaterialBasedDamageSndHandleGroup {
     public:
         virtual ~CMaterialBasedDamageSndHandleGroup();
+
+        void* m_unk0x04;
     };
 
     virtual ~CAudibleVehicle();
@@ -414,9 +430,12 @@ CRaceMenuRequesterType::~CRaceMenuRequesterType()
 // SYNTHETIC: KNIGHTRIDER 0x0053e0f0
 // CRaceMenuRequesterType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004fcf30
+// FUNCTION: KNIGHTRIDER 0x004fcf30
 CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::~CMaterialBasedDamageSndHandleGroup()
 {
+    if (m_unk0x04) {
+        operator delete(m_unk0x04);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fcf10

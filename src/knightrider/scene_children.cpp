@@ -343,7 +343,7 @@ public:
     }
 };
 
-void Unk0x004bdf50(CUnkScenePart* p_part, int p_unk);
+void Unk0x004bdf50(CUnkScenePart* p_part, char p_unk);
 
 class CUnk0x004ad330 {
 public:
@@ -381,8 +381,12 @@ void CUnk0x004ad330::Unk0x004ad330()
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004bdf50
-void Unk0x004bdf50(CUnkScenePart* p_part, int p_unk)
+// FUNCTION: KNIGHTRIDER 0x004bdf50
+void Unk0x004bdf50(CUnkScenePart* p_part, char p_unk)
 {
+    void* p_target = *(void**)((char*)p_part + 0x44);
+    if (p_target && p_unk) {
+        *(char*)((char*)p_target + 0xc) = p_unk;
+    }
 }
 #pragma auto_inline(on)

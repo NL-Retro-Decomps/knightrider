@@ -107,10 +107,18 @@ struct CUnkDriverVehicle {
     CUnkDriverBody* m_unk0x08; // 0x08
 };
 
+class CUnk0x0050b4a0 {
+public:
+    float Unk0x0050b4a0();
+};
+
 class CUnk0x0050a740 {
 public:
     void Unk0x0050a740(int p_unk);
     float Unk0x0050a760();
+
+    char m_unk0x00[0x274];
+    CUnk0x0050b4a0* m_unk0x274;
 };
 
 struct CUnkDriverTarget {
@@ -205,9 +213,9 @@ void CUnk0x00426e50::Unk0x00426e50(CUnkDriverEvent* p_event)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050a760
+// FUNCTION: KNIGHTRIDER 0x0050a760
 float CUnk0x0050a740::Unk0x0050a760()
 {
-    return 0.0f;
+    return m_unk0x274->Unk0x0050b4a0();
 }
 #pragma auto_inline(on)

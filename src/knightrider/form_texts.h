@@ -275,9 +275,12 @@ public:
     int m_unk0x30;     // 0x30
 };
 
-class CUnk0x00530ce0 {
+class CUnk0x00530ce0 : public CUnk0x00439c70 {
 public:
     CUnkPlayerSlot* Unk0x00530ce0();
+
+    char m_unk0x00[0x14];
+    int m_unk0x14;
 };
 
 class CFixedPropIntList {
@@ -346,7 +349,6 @@ public:
     CUnk0x00439c70 m_unk0x198; // 0x198
     char m_unk0x199[0x1b0 - 0x199];
     CUnk0x00530ce0 m_slots; // 0x1b0
-    char m_unk0x1b1[0x1c8 - 0x1b1];
     CUnk0x00439c70 m_unk0x1c8; // 0x1c8
     CUnkPlayerSlot* Current() { return m_slots.Unk0x00530ce0(); }
     int Score() { return m_unk0x9c + Current()->m_unk0x14; }

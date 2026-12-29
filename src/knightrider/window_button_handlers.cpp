@@ -288,9 +288,10 @@ void CUnkButtonForm::On0x00549ac0()
     Unk0xbc();
 }
 
-// STUB: KNIGHTRIDER 0x00549ad0
+// FUNCTION: KNIGHTRIDER 0x00549ad0
 void CUnkButtonForm::On0x00549ad0()
 {
+    Unk0x100();
 }
 
 // FUNCTION: KNIGHTRIDER 0x00549ae0
@@ -397,14 +398,20 @@ void CUnkFormSound::Unk0x004d36b0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00531740
+// FUNCTION: KNIGHTRIDER 0x00531740
 void CUnkFormSetting::Unk0x00531740(const int* p_value)
 {
+    if (*p_value != *(int*)((char*)this + 0xc)) {
+        *(int*)((char*)this + 0xc) = *p_value;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00532050
+// FUNCTION: KNIGHTRIDER 0x00532050
 void CUnkFormSetting::Unk0x00532050(const int* p_value)
 {
+    if (*p_value != *(int*)((char*)this + 0x18)) {
+        *(int*)((char*)this + 0x18) = *p_value;
+    }
 }
 
 // STUB: KNIGHTRIDER 0x0053baa0
@@ -417,9 +424,15 @@ void CUnkFormSlider::Unk0x0053baf0(float p_value)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0053bbb0
+class CUnkCallee0x0053b9a0 {
+public:
+    void Unk0x0053b9a0(int p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053bbb0
 void CUnkFormSlider::Unk0x0053bbb0()
 {
+    reinterpret_cast<CUnkCallee0x0053b9a0*>(this)->Unk0x0053b9a0(9);
 }
 
 // STUB: KNIGHTRIDER 0x0053e730
@@ -459,12 +472,26 @@ void CUnkButtonForm::On0x00543b70()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00543c80
-void CUnkButtonForm::On0x00543c80()
+class CUnk0x0053bba0 {
+public:
+    void Unk0x0053bba0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00543c80
+void CUnkButtonForm::On0x00543c80(void* p_unk)
 {
+    Unk0xfc();
+    reinterpret_cast<CUnk0x0053bba0*>(*(void**)((char*)this + 0x2c8))->Unk0x0053bba0();
 }
 
-// STUB: KNIGHTRIDER 0x005499c0
-void CUnkButtonForm::On0x005499c0()
+class CLeaf0x005499e0 {
+public:
+    void Unk0x005499e0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x005499c0
+void CUnkButtonForm::On0x005499c0(void* p_unk)
 {
+    reinterpret_cast<CLeaf0x005499e0*>(this)->Unk0x005499e0();
+    *(int*)((char*)this + 0x2ac) = 1;
 }

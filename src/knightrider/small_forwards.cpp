@@ -252,10 +252,13 @@ int CUnk0x004f99e0::Unk0x004f98e0()
     return 0x4f98e0;
 }
 
-// STUB: KNIGHTRIDER 0x004bb4f0
+// FUNCTION: KNIGHTRIDER 0x004bb4f0
 int CUnkTarget0x004bb4f0::Unk0x004bb4f0()
 {
-    return 0x4bb4f0;
+    extern int g_unk0x0063b0b4;
+    int value = g_unk0x0063b0b4;
+    g_unk0x0063b0b4 <<= 1;
+    return value;
 }
 
 // STUB: KNIGHTRIDER 0x004bc0c0
