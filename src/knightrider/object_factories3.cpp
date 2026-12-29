@@ -69,7 +69,13 @@ CEffectBolt* CEffectBoltType::Unk0x004ebe70(void* p_unk)
     return new CEffectBolt(p_unk, this);
 }
 
-class CEffectDeformerBend {
+class CEffectDeformer {
+public:
+    virtual ~CEffectDeformer();
+};
+
+// VTABLE: KNIGHTRIDER 0x00614358
+class CEffectDeformerBend : public CEffectDeformer {
 public:
     CEffectDeformerBend(void* p_unk, CEffectDeformerBendType* p_type);
 
@@ -386,7 +392,7 @@ CDaviGameObjectSPOSimWait* CDaviGameObjectSPOSimWaitType::Unk0x0052a9d0(void* p_
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004ef010
+// FUNCTION: KNIGHTRIDER 0x004ef010
 CEffectDeformerBend::~CEffectDeformerBend()
 {
 }

@@ -21,3 +21,16 @@ public:
 CGOLanternType::CGOLanternType() : CDaviGameObjectType("Lantern")
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x00614d54
+class CDaviGameObjectStartPositionType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectStartPositionType();
+
+    CUnkZeros m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00501680
+CDaviGameObjectStartPositionType::CDaviGameObjectStartPositionType() : CDaviGameObjectType("PlayerStart")
+{
+}

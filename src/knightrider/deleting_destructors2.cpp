@@ -5,6 +5,9 @@
 
 #pragma auto_inline(off)
 
+#include "davi_rc.h"
+#include "davi_string.h"
+
 class CAudibleVehicleEngineOnFire {
 public:
     virtual ~CAudibleVehicleEngineOnFire();
@@ -18,12 +21,16 @@ CAudibleVehicleEngineOnFire::~CAudibleVehicleEngineOnFire()
 // SYNTHETIC: KNIGHTRIDER 0x004fe8e0
 // CAudibleVehicleEngineOnFire::`scalar deleting destructor'
 
-class CAudibleVehicleHorn {
+// VTABLE: KNIGHTRIDER 0x00614b88
+class CAudibleVehicleHorn : public CDaviRC {
 public:
     virtual ~CAudibleVehicleHorn();
+
+    int m_unk0x08;
+    DaviString m_unk0x0c;
 };
 
-// STUB: KNIGHTRIDER 0x004feda0
+// FUNCTION: KNIGHTRIDER 0x004feda0
 CAudibleVehicleHorn::~CAudibleVehicleHorn()
 {
 }
@@ -45,12 +52,16 @@ CAudibleVehicleSkid::~CAudibleVehicleSkid()
 // SYNTHETIC: KNIGHTRIDER 0x004fefb0
 // CAudibleVehicleSkid::`scalar deleting destructor'
 
-class CAudibleVehicleTurbo {
+// VTABLE: KNIGHTRIDER 0x00614bbc
+class CAudibleVehicleTurbo : public CDaviRC {
 public:
     virtual ~CAudibleVehicleTurbo();
+
+    int m_unk0x08;
+    DaviString m_unk0x0c;
 };
 
-// STUB: KNIGHTRIDER 0x004ff250
+// FUNCTION: KNIGHTRIDER 0x004ff250
 CAudibleVehicleTurbo::~CAudibleVehicleTurbo()
 {
 }
@@ -365,12 +376,13 @@ CAppAIVehicleDriver::~CAppAIVehicleDriver()
 // SYNTHETIC: KNIGHTRIDER 0x0051e460
 // CAppAIVehicleDriver::`scalar deleting destructor'
 
-class CAIGoalBash {
+// VTABLE: KNIGHTRIDER 0x00615c18
+class CAIGoalBash : public CAIGoalComponent {
 public:
     virtual ~CAIGoalBash();
 };
 
-// STUB: KNIGHTRIDER 0x00522800
+// FUNCTION: KNIGHTRIDER 0x00522800
 CAIGoalBash::~CAIGoalBash()
 {
 }

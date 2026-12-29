@@ -4,6 +4,8 @@
 #include "davi_setting.h"
 #include "ini_file.h"
 
+#include <string.h>
+
 DaviString Unk0x004f11b0(int p_shape);
 int __cdecl Unk0x004f11d0(const DaviString& p_name);
 
@@ -187,9 +189,15 @@ void CUnk0x004bcb50::Unk0x004bcb50(CUnkRefObject* p_object, CDaviIniFile* p_file
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004f11d0
+// FUNCTION: KNIGHTRIDER 0x004f11d0
 int __cdecl Unk0x004f11d0(const DaviString& p_name)
 {
+    for (int i = 0; i < 1; i++) {
+        int order = _strcmpi(p_name.Text(), Unk0x004f11b0(i).Text());
+        if (order == 0) {
+            return i;
+        }
+    }
     return 0;
 }
 

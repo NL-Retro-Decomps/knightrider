@@ -194,3 +194,151 @@ void CUnk0x004081e0::Unk0x004081e0(int p_unused, int p_value)
         m_unk0x10->Unk0x0056f730();
     }
 }
+
+class CUnk0x0054a4d0 { // name guessed
+public:
+    void Unk0x0054a4d0(int p_value);
+    void Unk0x0054a4f0(int p_value);
+
+    char m_unk0x00[0x300];
+    bool m_unk0x300;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a4d0
+void CUnk0x0054a4d0::Unk0x0054a4d0(int p_value)
+{
+    if (!m_unk0x300) {
+        Unk0x0054a4f0(p_value);
+    }
+}
+
+class CUnk0x0054a530 { // name guessed
+public:
+    void Unk0x0054a530(int p_value);
+    void Unk0x0054a590(int p_value);
+
+    char m_unk0x00[0x300];
+    bool m_unk0x300;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a530
+void CUnk0x0054a530::Unk0x0054a530(int p_value)
+{
+    if (!m_unk0x300) {
+        Unk0x0054a590(p_value);
+    }
+}
+
+class CUnk0x0054a5d0 { // name guessed
+public:
+    void Unk0x0054a5d0(int p_value);
+    void Unk0x0054a5f0(int p_value);
+
+    char m_unk0x00[0x300];
+    bool m_unk0x300;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a5d0
+void CUnk0x0054a5d0::Unk0x0054a5d0(int p_value)
+{
+    if (!m_unk0x300) {
+        Unk0x0054a5f0(p_value);
+    }
+}
+
+class CUnk0x00532020 { // name guessed
+public:
+    void Unk0x00532020(const DaviString& p_value);
+
+    char m_unk0x00[0x14];
+    DaviString m_unk0x14; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x00532020
+void CUnk0x00532020::Unk0x00532020(const DaviString& p_value)
+{
+    if (p_value != m_unk0x14) {
+        m_unk0x14 = p_value;
+    }
+}
+
+class CUnk0x005315d0 { // name guessed
+public:
+    void Unk0x005315d0(const DaviString& p_value);
+
+    char m_unk0x00[0xc4];
+    DaviString m_unk0xc4; // 0xc4
+};
+
+// FUNCTION: KNIGHTRIDER 0x005315d0
+void CUnk0x005315d0::Unk0x005315d0(const DaviString& p_value)
+{
+    if (p_value != m_unk0xc4) {
+        m_unk0xc4 = p_value;
+    }
+}
+
+class CUnk0x00502af0 { // name guessed
+public:
+    CUnk0x00502af0();
+
+    char m_unk0x00[0x1c];
+};
+
+// GLOBAL: KNIGHTRIDER 0x0065bcc8
+CUnk0x00502af0* g_unk0x0065bcc8;
+
+// FUNCTION: KNIGHTRIDER 0x0050a600
+CUnk0x00502af0* Unk0x0050a600()
+{
+    if (!g_unk0x0065bcc8) {
+        g_unk0x0065bcc8 = new CUnk0x00502af0;
+    }
+    return g_unk0x0065bcc8;
+}
+
+// The engine's own, so only declared to be called.
+class NiExtraData {
+public:
+    NiExtraData(); // 0x005796a0
+    virtual ~NiExtraData();
+
+    char m_unk0x04[0x10];
+};
+
+// VTABLE: KNIGHTRIDER 0x00612e38
+class CDaviGameObjectNiNodeExtraData : public NiExtraData {
+public:
+    CDaviGameObjectNiNodeExtraData(int p_value);
+    virtual ~CDaviGameObjectNiNodeExtraData();
+
+    int m_value;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b79c0
+CDaviGameObjectNiNodeExtraData::CDaviGameObjectNiNodeExtraData(int p_value) : m_value(p_value)
+{
+}
+
+// The engine's own, so only declared to be called.
+class CUnkMarkerNode {
+public:
+    CUnkMarkerNode(); // 0x00580770
+    virtual ~CUnkMarkerNode();
+
+    char m_unk0x04[0x10c];
+};
+
+// VTABLE: KNIGHTRIDER 0x00613e34
+class NiParticleSystemNode : public CUnkMarkerNode {
+public:
+    NiParticleSystemNode(int p_value);
+    virtual ~NiParticleSystemNode();
+
+    int m_value;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e3290
+NiParticleSystemNode::NiParticleSystemNode(int p_value) : m_value(p_value)
+{
+}

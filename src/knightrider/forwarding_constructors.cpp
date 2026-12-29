@@ -144,3 +144,24 @@ public:
 CDGOOverlayElementAnimableType::CDGOOverlayElementAnimableType(const DaviString& p_name) : CDGOOverlayElementType(p_name)
 {
 }
+
+struct CUnkFadeValues { // name guessed
+    CUnkFadeValues() : m_unk0x00(0), m_unk0x04(0), m_unk0x08(0) {}
+
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060fb74
+class CAppCameraPropertyStaticFadeOut : public CDaviCameraPropertyStatic {
+public:
+    CAppCameraPropertyStaticFadeOut();
+
+    CUnkFadeValues m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00438e90
+CAppCameraPropertyStaticFadeOut::CAppCameraPropertyStaticFadeOut() : CDaviCameraPropertyStatic("Fade Out")
+{
+}

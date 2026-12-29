@@ -351,12 +351,18 @@ CDaviCameraController::~CDaviCameraController()
 // SYNTHETIC: KNIGHTRIDER 0x0041dd60
 // CDaviCameraController::`scalar deleting destructor'
 
-class CDaviCameraPropertyDynamicFollowRotate {
+class CDaviCameraPropertyDynamicFollowOutside {
+public:
+    virtual ~CDaviCameraPropertyDynamicFollowOutside();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060ee94
+class CDaviCameraPropertyDynamicFollowRotate : public CDaviCameraPropertyDynamicFollowOutside {
 public:
     virtual ~CDaviCameraPropertyDynamicFollowRotate();
 };
 
-// STUB: KNIGHTRIDER 0x0041f030
+// FUNCTION: KNIGHTRIDER 0x0041f030
 CDaviCameraPropertyDynamicFollowRotate::~CDaviCameraPropertyDynamicFollowRotate()
 {
 }
@@ -364,12 +370,13 @@ CDaviCameraPropertyDynamicFollowRotate::~CDaviCameraPropertyDynamicFollowRotate(
 // SYNTHETIC: KNIGHTRIDER 0x0041f010
 // CDaviCameraPropertyDynamicFollowRotate::`scalar deleting destructor'
 
-class CDaviCameraPropertyDynamicFollowSide {
+// VTABLE: KNIGHTRIDER 0x0060eebc
+class CDaviCameraPropertyDynamicFollowSide : public CDaviCameraPropertyDynamicFollowOutside {
 public:
     virtual ~CDaviCameraPropertyDynamicFollowSide();
 };
 
-// STUB: KNIGHTRIDER 0x0041f260
+// FUNCTION: KNIGHTRIDER 0x0041f260
 CDaviCameraPropertyDynamicFollowSide::~CDaviCameraPropertyDynamicFollowSide()
 {
 }
@@ -377,12 +384,13 @@ CDaviCameraPropertyDynamicFollowSide::~CDaviCameraPropertyDynamicFollowSide()
 // SYNTHETIC: KNIGHTRIDER 0x0041f240
 // CDaviCameraPropertyDynamicFollowSide::`scalar deleting destructor'
 
-class CDaviCameraPropertyDynamicFollowStatic {
+// VTABLE: KNIGHTRIDER 0x0060eed8
+class CDaviCameraPropertyDynamicFollowStatic : public CDaviCameraPropertyDynamicFollowOutside {
 public:
     virtual ~CDaviCameraPropertyDynamicFollowStatic();
 };
 
-// STUB: KNIGHTRIDER 0x0041f4f0
+// FUNCTION: KNIGHTRIDER 0x0041f4f0
 CDaviCameraPropertyDynamicFollowStatic::~CDaviCameraPropertyDynamicFollowStatic()
 {
 }
@@ -429,12 +437,17 @@ CGOSpawner::~CGOSpawner()
 // SYNTHETIC: KNIGHTRIDER 0x00425fa0
 // CGOSpawner::`scalar deleting destructor'
 
-class CKITTTurboBoostSystem {
+class CForceSystem {
+public:
+    virtual ~CForceSystem();
+};
+
+class CKITTTurboBoostSystem : public CForceSystem {
 public:
     virtual ~CKITTTurboBoostSystem();
 };
 
-// STUB: KNIGHTRIDER 0x0042b400
+// FUNCTION: KNIGHTRIDER 0x0042b400
 CKITTTurboBoostSystem::~CKITTTurboBoostSystem()
 {
 }
@@ -549,12 +562,13 @@ CVehicleMotionBuffer::~CVehicleMotionBuffer()
 // SYNTHETIC: KNIGHTRIDER 0x00439b10
 // CVehicleMotionBuffer::`scalar deleting destructor'
 
-class CAppCameraPropertyAnimation {
+// VTABLE: KNIGHTRIDER 0x0060fe5c
+class CAppCameraPropertyAnimation : public CDaviCameraPropertyDynamicFollowOutside {
 public:
     virtual ~CAppCameraPropertyAnimation();
 };
 
-// STUB: KNIGHTRIDER 0x0043afa0
+// FUNCTION: KNIGHTRIDER 0x0043afa0
 CAppCameraPropertyAnimation::~CAppCameraPropertyAnimation()
 {
 }
@@ -905,12 +919,18 @@ CSoundDef3d::~CSoundDef3d()
 // SYNTHETIC: KNIGHTRIDER 0x004d9070
 // CSoundDef3d::`scalar deleting destructor'
 
-class CNiDirectedTriangles {
+class CTriStrip {
+public:
+    virtual ~CTriStrip();
+};
+
+// VTABLE: KNIGHTRIDER 0x00613d6c
+class CNiDirectedTriangles : public CTriStrip {
 public:
     virtual ~CNiDirectedTriangles();
 };
 
-// STUB: KNIGHTRIDER 0x004e2a60
+// FUNCTION: KNIGHTRIDER 0x004e2a60
 CNiDirectedTriangles::~CNiDirectedTriangles()
 {
 }

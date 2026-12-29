@@ -135,12 +135,18 @@ CGOMineType::~CGOMineType()
 // SYNTHETIC: KNIGHTRIDER 0x00423180
 // CGOMineType::`scalar deleting destructor'
 
-class CSkiModeController {
+class CPhysicalControllerMotion {
+public:
+    virtual ~CPhysicalControllerMotion();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f51c
+class CSkiModeController : public CPhysicalControllerMotion {
 public:
     virtual ~CSkiModeController();
 };
 
-// STUB: KNIGHTRIDER 0x004288d0
+// FUNCTION: KNIGHTRIDER 0x004288d0
 CSkiModeController::~CSkiModeController()
 {
 }
