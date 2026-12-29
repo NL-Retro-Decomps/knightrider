@@ -84,3 +84,25 @@ public:
 CDaviGameObjectWithVehiclePhysicsWheelType::CDaviGameObjectWithVehiclePhysicsWheelType() : CDaviGameObjectType("VEHICLEwheel")
 {
 }
+
+class CDaviGameObjectSkyBoxType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectSkyBoxType(const DaviString& p_unk);
+
+    virtual void VUnk0x08(void* p_unk); // game_object_sky_box_type.cpp
+
+private:
+    int m_unk0x34;
+    int m_unk0x38;
+    DaviString m_unk0x3c; // LIKELY the name of the sky's model; the argument
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bcf90
+CDaviGameObjectSkyBoxType::CDaviGameObjectSkyBoxType(const DaviString& p_unk)
+    : CDaviGameObjectType("SkyBox"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(p_unk), m_unk0x40(0), m_unk0x44(0),
+      m_unk0x48(0)
+{
+}
