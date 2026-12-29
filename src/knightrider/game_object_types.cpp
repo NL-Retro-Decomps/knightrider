@@ -5,9 +5,31 @@
 #include "davi_menu_node.h"
 #include "shared_bases.h"
 
+// The constructor is in leaf_methods_three.cpp.
+class CUnkObject0x00488e60 : public CDaviRC {
+public:
+    CUnkObject0x00488e60(bool p_first, bool p_second);
+
+    char m_unk0x08[0x24 - 0x08];
+};
+
 // FUNCTION: KNIGHTRIDER 0x004bdda0
 CDaviGameObjectType::CDaviGameObjectType(const DaviString& p_name)
     : m_unk0x04(0), m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(false), m_unk0x15(false), m_unk0x30(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061310c
+class CDaviGameObjectPlaceHolderType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectPlaceHolderType();
+
+    CDaviRCPtr<CUnkObject0x00488e60> m_unk0x34; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bc6a0
+CDaviGameObjectPlaceHolderType::CDaviGameObjectPlaceHolderType()
+    : CDaviGameObjectType("Replace"), m_unk0x34(new CUnkObject0x00488e60(false, false))
 {
 }
 
