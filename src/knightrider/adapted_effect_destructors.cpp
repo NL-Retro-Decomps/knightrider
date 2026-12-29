@@ -128,3 +128,18 @@ CRaceMenuWindowType::~CRaceMenuWindowType()
     m_unk0x44 = 0;
     m_unk0x48 = -1;
 }
+
+// The background of a form. CFormBackgroundType is the game's name (from its RTTI).
+// VTABLE: KNIGHTRIDER 0x00617388
+class CFormBackgroundType : public CRaceMenuWindowType {
+public:
+    CFormBackgroundType(int p_unk);
+    virtual ~CFormBackgroundType();
+
+    int m_unk0x4c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00540440
+CFormBackgroundType::CFormBackgroundType(int p_unk) : CRaceMenuWindowType("M_Background"), m_unk0x4c(p_unk)
+{
+}

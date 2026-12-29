@@ -937,6 +937,7 @@ CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_ty
 }
 
 #include "davi_array.h"
+#include "davi_setting.h"
 #include <stdlib.h>
 
 // The goal that rams the other car. CAIGoalBash is the game's name (from its RTTI).
@@ -1158,4 +1159,130 @@ public:
 CUnkSeparatedText::CUnkSeparatedText(const DaviString& p_text) : m_separator(',')
 {
     m_text = p_text;
+}
+
+// Takes its value from a setting and tells it to its three copies.
+class CUnkSettingValue {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14(int p_value);
+
+    void Unk0x004a1b00(CDaviSettingInfo* p_setting);
+
+    char m_unk0x04[0x2c - 4];
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a1b00
+void CUnkSettingValue::Unk0x004a1b00(CDaviSettingInfo* p_setting)
+{
+    int value = p_setting->Unk0x004dd850().ToInt();
+    V14(value);
+    m_unk0x2c = value;
+    m_unk0x30 = value;
+    m_unk0x34 = value;
+}
+
+struct CUnkShownBody {
+    char m_unk0x00[0x16c];
+    bool m_shown; // 0x16c
+};
+
+struct CUnkShownObject {
+    char m_unk0x00[0xc4];
+    CUnkShownBody* m_body; // 0xc4
+};
+
+struct CUnkShownEntry {
+    char m_unk0x00[0x08];
+    CUnkShownObject* m_object; // 0x08
+};
+
+class CUnkShownList {
+public:
+    void Unk0x0052d000();
+
+    char m_unk0x00[0x14];
+    CUnkShownEntry** m_entries; // 0x14
+    int m_count;                // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052d000
+void CUnkShownList::Unk0x0052d000()
+{
+    for (int i = 0; i < m_count; i++) {
+        CUnkShownEntry** slot = &m_entries[i];
+        if (*slot && (*slot)->m_object) {
+            (*slot)->m_object->m_body->m_shown = false;
+        }
+    }
+}
+
+struct CUnkPlaceData {
+    char m_unk0x00[0x08];
+    int m_level;   // 0x08
+    int m_unk0x0c; // 0x0c
+};
+
+struct CUnkPlaceOwner {
+    char m_unk0x00[0x3ac];
+    char* m_data; // 0x3ac
+};
+
+struct CUnkPlaceRequest {
+    char m_unk0x00[0x08];
+    CUnkPlaceOwner* m_owner; // 0x08
+};
+
+int __stdcall Unk0x004180e0(int p_level); // small_arrays.cpp
+
+class CUnkPlaceSaver {
+public:
+    void Unk0x00417b70(const CUnkPlaceRequest* p_request);
+
+    char m_unk0x00[0x120];
+    int m_unk0x120;
+    char m_unk0x124[0x140 - 0x124];
+    int m_unk0x140;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00417b70
+void CUnkPlaceSaver::Unk0x00417b70(const CUnkPlaceRequest* p_request)
+{
+    CUnkPlaceData* data = reinterpret_cast<CUnkPlaceData*>(p_request->m_owner->m_data + 0x94);
+    data->m_level = Unk0x004180e0(m_unk0x140);
+    data->m_unk0x0c = m_unk0x120;
+}
+
+class CUnkPassedTarget : public CDaviRC {
+public:
+    void Unk0x004be9a0(int p_unk0, int p_unk1); // LIKELY CMemoryCardTarget's
+};
+
+class CMemoryCardTarget {
+public:
+    void Unk0x004be9a0(int p_unk0, int p_unk1);
+};
+
+class CUnkTargetPasser {
+public:
+    void Unk0x004150e0(int p_unk0, int p_unk1);
+
+    CDaviRCPtr<CUnkPassedTarget> Target() const { return m_target; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkPassedTarget> m_target; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004150e0
+void CUnkTargetPasser::Unk0x004150e0(int p_unk0, int p_unk1)
+{
+    CUnkPassedTarget* target = Target().Get();
+    reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
 }
