@@ -12,11 +12,6 @@ public:
     char m_unk0x00[0x268];
 };
 
-// STUB: KNIGHTRIDER 0x0050b400
-CVehicleCollisionHandler::CVehicleCollisionHandler(void* p_vehicle)
-{
-}
-
 class CVehicle {
 public:
     CVehicleCollisionHandler* Unk0x0050fcc0(int p_unk0, int p_unk1); // name guessed
