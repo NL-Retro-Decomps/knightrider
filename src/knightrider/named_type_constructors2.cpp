@@ -201,10 +201,6 @@ CEnvironmentalSoundTrigger* CEnvironmentalSoundTriggerType::Unk0x0052e3b0(void* 
     return new CEnvironmentalSoundTrigger(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052e580
-CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x006164cc

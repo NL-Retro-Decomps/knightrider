@@ -135,10 +135,6 @@ CUnkIpionMember::CUnkIpionMember()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004be3b0
-CDaviGameObjectWithPhysics::CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052daf0
@@ -472,10 +468,6 @@ CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e280(void* p_unk)
     return new CDGOTriggerVehicle(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052e2c0
-CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // Deleting destructors. A destructor marked STUB is not matched yet.
