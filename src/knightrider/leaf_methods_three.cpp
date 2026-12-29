@@ -4025,6 +4025,7 @@ void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
 class CDaviGameObjectGraphicalVehicle {
 public:
     void Unk0x00494820(void* p_unk);
+    void Unk0x004977a0(void* p_unk);
     void* Unk0x004b74a0(void* p_unk); // object_factories3.cpp
     CDaviRCPtr<CUnkVehiclePart> Body() const { return m_body; }
 
@@ -5384,3 +5385,133 @@ int CUnkIdleSweeper::Unk0x004aefb0()
     return count;
 }
 
+struct CUnkDisplayChoice;
+struct CUnkDisplayDevice;
+
+class CUnk0x00484eb0 {
+public:
+    int Unk0x00484eb0(CUnkDisplayChoice* p_choice, CUnkDisplayDevice** p_device, int* p_width, int* p_height);
+    int Unk0x004852d0(CUnkDisplayChoice* p_choice);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004852d0
+int CUnk0x00484eb0::Unk0x004852d0(CUnkDisplayChoice* p_choice)
+{
+    CUnkDisplayDevice* device = 0;
+    int width;
+    int height;
+    return Unk0x00484eb0(p_choice, &device, &width, &height);
+}
+
+struct CUnkPoolEntry16;
+CUnkPoolEntry16* Unk0x006079a0(int p_count); // leaf_methods_one.cpp
+
+class CUnkPoolSource {
+public:
+    virtual void Unused00();
+    virtual void Unused01();
+    virtual void Unk0x08(void* p_a, int p_count);
+
+    char m_unk0x04[8];
+    unsigned short m_vertices; // 0x0c
+
+    unsigned short Vertices() const { return m_vertices; }
+};
+
+class CUnkPooledCopy {
+public:
+    void Unk0x006079d0(CUnkPoolSource* p_source, int p_unk);
+    void Unk0x00607a00(void* p_a, int p_count, int p_unk);
+    CUnkPoolSource* Unk0x00602c00();
+    void Unk0x00607a40(int p_unk);
+
+    CUnkPoolSource* m_source;   // 0x00
+    CUnkPoolEntry16* m_entries; // 0x04
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00602c00
+CUnkPoolSource* CUnkPooledCopy::Unk0x00602c00()
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x00607a40
+void CUnkPooledCopy::Unk0x00607a40(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x006079d0
+void CUnkPooledCopy::Unk0x006079d0(CUnkPoolSource* p_source, int p_unk)
+{
+    m_source = p_source;
+    m_entries = Unk0x006079a0(p_source->Vertices());
+    Unk0x00607a40(p_unk);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00607a00
+void CUnkPooledCopy::Unk0x00607a00(void* p_a, int p_count, int p_unk)
+{
+    m_source = Unk0x00602c00();
+    m_entries = Unk0x006079a0(p_count);
+    m_source->Unk0x08(p_a, p_count);
+    Unk0x00607a40(p_unk);
+}
+
+class CUnkSoundList {
+public:
+    bool Unk0x004d6030(void* p_a, int p_unk, void* p_b);
+    void Unk0x004d62d0(); // voice_controls.cpp
+
+    char m_unk0x00[0x40];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d6030
+bool CUnkSoundList::Unk0x004d6030(void* p_a, int p_unk, void* p_b)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+class CUnkPlayedList {
+public:
+    bool Unk0x004fc2d0(int p_unk);
+
+    char m_unk0x00[0x38];
+    bool m_ready; // 0x38
+    char m_unk0x39[0xbc - 0x39];
+    CUnkSoundList m_sounds; // 0xbc
+    int m_first;            // 0xfc
+    int m_second;           // 0x100
+    char m_unk0x104[0x19e - 0x104];
+    bool m_on; // 0x19e
+};
+
+// Does not match yet: the original returns separately after the failed start.
+// FUNCTION: KNIGHTRIDER 0x004fc2d0
+bool CUnkPlayedList::Unk0x004fc2d0(int p_unk)
+{
+    bool done = m_ready;
+    if (done) {
+        done = m_on;
+        if (done) {
+            CUnkSoundList* sounds = &m_sounds;
+            done = sounds->Unk0x004d6030(&m_first, p_unk, &m_second);
+            if (done) {
+                sounds->Unk0x004d62d0();
+                return true;
+            }
+        }
+    }
+    return done;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004977a0
+void CDaviGameObjectGraphicalVehicle::Unk0x004977a0(void* p_unk)
+{
+    Body()->Unk0x00490e50(p_unk);
+    Unk0x004b74a0(p_unk);
+    m_shadow->Unk0x00490e50(p_unk);
+}
