@@ -1,6 +1,7 @@
 // Small functions that had no stub yet: constructors of small objects and methods that go through a list. The
 // class names, member names and method names are ours unless a comment says otherwise.
 
+#include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -701,6 +702,7 @@ class CUnkFreedItem {
 public:
     virtual ~CUnkFreedItem();
 
+    void AddRef() { m_refs++; }
     void Release()
     {
         if (--m_refs == 0) {
@@ -723,4 +725,40 @@ void Unk0x0043bca0(CUnkFreedItem** p_items, int p_count)
         }
         DaviMemory::Get()->Free(p_items, p_count * sizeof(CUnkFreedItem*));
     }
+}
+
+// Copies counted pointers into pointers that are in use.
+// FUNCTION: KNIGHTRIDER 0x0043bf60
+void Unk0x0043bf60(CDaviRCPtr<CDaviRC>* p_from, CDaviRCPtr<CDaviRC>* p_end, CDaviRCPtr<CDaviRC>* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        *p_to = *p_from;
+        p_to++;
+    }
+}
+
+// Puts one counted pointer in a number of places.
+// FUNCTION: KNIGHTRIDER 0x004b4440
+void Unk0x004b4440(const CDaviRCPtr<CDaviRC>& p_item, int p_count, CDaviRCPtr<CDaviRC>* p_to)
+{
+    while (p_count-- > 0) {
+        *p_to = p_item;
+        p_to++;
+    }
+}
+
+// A pointer to a counted item and a number. The item's release does not mark the count.
+class CUnkNumberedItem {
+public:
+    CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item);
+
+    CDaviRCPtr<CUnkFreedItem> m_item; // 0x00
+    int m_number;                     // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043c420
+CUnkNumberedItem::CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item)
+{
+    m_item = p_item;
+    m_number = 0;
 }
