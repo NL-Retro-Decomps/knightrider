@@ -241,3 +241,21 @@ bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node)
     }
     return found;
 }
+
+class CUnkChildOwner {
+public:
+    void Unk0x00605c10();
+
+    char m_unk0x00[0x28];
+    CDaviRCPtr<CDaviGameState> m_items[8]; // 0x28
+};
+
+// Takes its eight nodes from their parents and lets go of them.
+// FUNCTION: KNIGHTRIDER 0x00605c10
+void CUnkChildOwner::Unk0x00605c10()
+{
+    for (int i = 0; i < 8; i++) {
+        m_items[i]->m_unk0x18->Unk0xa0(m_items[i].Get());
+        m_items[i] = 0;
+    }
+}
