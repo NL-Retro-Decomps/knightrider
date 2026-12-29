@@ -77,3 +77,16 @@ CDaviCameraPropertyDynamicFollowRotate::CDaviCameraPropertyDynamicFollowRotate()
     : m_unk0x28(true), m_unk0x2c(0.0f), m_unk0x30(100.0f), m_unk0x34(0.0f)
 {
 }
+
+class CAppCameraPropertyAnimation : public CDaviCameraPropertyDynamicFollowOutside {
+public:
+    CAppCameraPropertyAnimation();
+    virtual ~CAppCameraPropertyAnimation();
+
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043af60
+CAppCameraPropertyAnimation::CAppCameraPropertyAnimation() : m_unk0x28(0)
+{
+}

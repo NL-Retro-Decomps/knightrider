@@ -1321,3 +1321,20 @@ void CFormDebriefMission::Unk0x00549770()
     m_unk0x284 = 4;
     Unk0x0053e340();
 }
+
+// name guessed
+class CUnk0x0054a400 {
+public:
+    void Unk0x0054a400();
+
+    char m_unk0x000[0x304];
+    bool m_unk0x304;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a400
+void CUnk0x0054a400::Unk0x0054a400()
+{
+    bool saved = m_unk0x304;
+    reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    m_unk0x304 = saved;
+}
