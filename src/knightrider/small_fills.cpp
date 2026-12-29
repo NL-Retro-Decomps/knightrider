@@ -427,3 +427,22 @@ void CUnkGrower::Unk0x004ff960(float p_size)
         target->m_bound = CUnkBound(g_unk0x0065ce60, 0.0f);
     }
 }
+
+struct CUnkTwoBounds {
+    CUnkTwoBounds();
+
+    CUnkTriple3 m_low;  // 0x00
+    CUnkTriple3 m_high; // 0x0c
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    int m_unk0x24; // the constructor does not set it
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050c380
+CUnkTwoBounds::CUnkTwoBounds()
+    : m_low(g_unk0x0065ce60), m_high(g_unk0x0065ce60), m_unk0x18(-1.0f), m_unk0x1c(-1.0f), m_unk0x20(-1.0f),
+      m_unk0x28(0)
+{
+}
