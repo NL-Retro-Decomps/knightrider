@@ -66,6 +66,14 @@ public:
     CDaviGameObject* Unk0x00436260(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
+// The function at 0x004baf30, in maker_factory_methods.cpp.
+class CUnkPhantom;
+
+class CDaviGameObjectPhantomType {
+public:
+    CUnkPhantom* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
 class CDGOTriggerVehicleType {
 public:
     CDaviGameObject* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
@@ -108,7 +116,8 @@ CEnvironmentalSoundTrigger* CEnvironmentalSoundTriggerType::Unk0x0052e3e0(CDaviR
         ->SetValue("1");
     reinterpret_cast<IniEntry*>(settings->Unk0x004dc210("Physics")->Unk0x004dca10("IsDrivable", "0"))->SetValue("0");
     CEnvironmentalSoundTrigger* trigger = dynamic_cast<CEnvironmentalSoundTrigger*>(
-        Unk0x004baf30(p_state, reinterpret_cast<int>(p_file), p_a, p_b));
+        reinterpret_cast<CDaviGameObject*>(
+            reinterpret_cast<CDaviGameObjectPhantomType*>(this)->Unk0x004baf30(p_state, p_file, p_a, p_b)));
     if (!trigger) {
         return 0;
     }
