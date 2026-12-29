@@ -8845,3 +8845,78 @@ void CUnkChoiceProperty::Unk0x004a1ed0(CDaviSettingInfo* p_setting)
     m_unk0x30 = 0;
     m_unk0x34 = 0;
 }
+
+class CUnkGameLevelBase {
+public:
+    void Unk0x004b4ec0(int p_value); // effect_and_level_forwards.cpp
+};
+
+struct CUnkSetting16 {
+    bool m_value; // 0x00
+    int m_key;    // 0x04
+    int m_unk0x08[2];
+};
+
+extern CUnkSetting16 g_unk0x0065ad68[]; // small_tables.cpp
+
+class CUnkCoronaFiller {
+public:
+    void Unk0x004c8820();
+
+    char m_unk0x00[0x80];
+    int m_count; // 0x80
+};
+
+// Adds every number of the table and remembers the item made for it.
+// FUNCTION: KNIGHTRIDER 0x004c8820
+void CUnkCoronaFiller::Unk0x004c8820()
+{
+    m_count = 0x6a;
+    for (int i = 0; i < m_count; i++) {
+        reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c6540(g_unk0x0065ad68[i].m_key);
+        reinterpret_cast<CDaviRCPtr<CUnkNumberedA>&>(g_unk0x0065ad68[i].m_unk0x08[1]) =
+            reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c68b0(g_unk0x0065ad68[i].m_key);
+    }
+}
+
+struct CUnkSortedTable {
+    char m_unk0x00[0x18];
+    void** m_items; // 0x18
+    int m_count;    // 0x1c
+    char m_unk0x20[0x24 - 0x20];
+    int m_ascending; // 0x24
+    int (*m_compare)(void* p_item, const DaviString* p_key); // 0x28
+
+    int Find(const DaviString& p_key) const
+    {
+        if (m_count) {
+            int direction = m_ascending ? 1 : -1;
+            int low = 0;
+            int high = m_count - 1;
+            do {
+                int middle = (low + high) / 2;
+                int order = m_compare(m_items[middle], &p_key);
+                if (!order) {
+                    return middle;
+                }
+                if ((order >= 0 ? 1 : -1) == direction) {
+                    low = middle + 1;
+                }
+                else {
+                    high = middle - 1;
+                }
+            } while (low <= high);
+        }
+        return -1;
+    }
+};
+
+// The entry called "Corona", or nothing.
+// Does not match yet: the original lays the search out differently.
+// FUNCTION: KNIGHTRIDER 0x004c5a90
+void* Unk0x004c5a90(const CUnkSortedTable* p_table)
+{
+    DaviString key("Corona");
+    int index = p_table->Find(key);
+    return index >= 0 ? p_table->m_items[index] : 0;
+}
