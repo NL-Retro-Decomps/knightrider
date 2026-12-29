@@ -19,7 +19,6 @@ public:
 class CRaceGameObjectEntityType : public CDaviGameObjectEntityType {
 public:
     CRaceGameObjectEntityType(const DaviString& p_name);
-    virtual ~CRaceGameObjectEntityType();
 };
 
 // VTABLE: KNIGHTRIDER 0x00615028

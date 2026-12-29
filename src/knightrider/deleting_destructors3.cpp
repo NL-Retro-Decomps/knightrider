@@ -85,11 +85,6 @@ CPhysicalCollisionFilter::~CPhysicalCollisionFilter()
 // SYNTHETIC: KNIGHTRIDER 0x004cc100
 // CPhysicalCollisionFilter::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004bde50
-CRaceGameObjectEntityType::~CRaceGameObjectEntityType()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0050ad90
 CVehicleBaseType::~CVehicleBaseType()
 {
