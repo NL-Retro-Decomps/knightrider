@@ -208,3 +208,38 @@ void CUnkSoundPicker::Unk0x0042ebd0()
     }
     SOUND(m_second)->Unk0x004d36b0();
 }
+
+struct CUnkBriefingSubject {
+    char m_unk0x00[0xc];
+    int m_busy; // 0x0c
+};
+
+struct CUnkBriefingEvent {
+    CUnkBriefingSubject* m_subject; // 0x00
+};
+
+class CUnkBriefing {
+public:
+    bool Unk0x0040d640(CUnkBriefingEvent* p_event, int p_unused);
+
+    char m_unk0x00[0x30];
+    int m_voice; // 0x30
+    char m_unk0x34[0x8c - 0x34];
+    bool m_done; // 0x8c
+};
+
+// Stops the briefing's voice, if it has one that plays.
+// FUNCTION: KNIGHTRIDER 0x0040d640
+bool CUnkBriefing::Unk0x0040d640(CUnkBriefingEvent* p_event, int p_unused)
+{
+    if (p_event->m_subject->m_busy) {
+        return false;
+    }
+    if (m_voice != -1) {
+        CUnkFormSound* sound = SOUND(m_voice);
+        if (reinterpret_cast<CUnkBankUser*>(sound)->Unk0x004d3700()) {
+            sound->Unk0x004d36b0();
+        }
+    }
+    return m_done = true;
+}

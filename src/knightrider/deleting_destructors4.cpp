@@ -4,7 +4,9 @@
 // that the compiler writes the virtual table.
 
 #include "camera_property_static_base.h"
+#include "davi_memory.h"
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -66,3 +68,38 @@ CDaviLzssCodec::CDaviLzssCodec() : m_unk0x04(0x400), m_unk0x08(false)
 
 // SYNTHETIC: KNIGHTRIDER 0x004e18e0
 // CDaviLzssCodec::`scalar deleting destructor'
+
+// What the batch holds counts its references itself; its release does not mark the count.
+class CUnkBatchData {
+public:
+    virtual ~CUnkBatchData();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// VTABLE: KNIGHTRIDER 0x00612990
+class CBatchGeom : public CDaviRC {
+public:
+    CBatchGeom();
+
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+
+    int m_unk0x08;
+    CDaviRCPtr<CUnkBatchData> m_unk0x0c;
+    int m_unk0x10;
+};
+
+CBatchGeom::CBatchGeom()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a9850
+// CBatchGeom::`scalar deleting destructor'
