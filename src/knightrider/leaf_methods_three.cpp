@@ -2949,14 +2949,14 @@ CDaviGameObjectAnimationPropertyBase::CDaviGameObjectAnimationPropertyBase()
 // SYNTHETIC: KNIGHTRIDER 0x004b8660
 // CDaviGameObjectAnimationPropertyBase::`scalar deleting destructor'
 
-class CUnkSoundOfCar {
+class CUnk0x0056f730 {
 public:
     void Unk0x0056f730();
 };
 
 struct CUnkCarPart {
     int m_unk0x00[2];
-    CUnkSoundOfCar* m_sound; // 0x08
+    CUnk0x0056f730* m_sound; // 0x08
 };
 
 class CLeaf0x00485c40 {
@@ -3419,5 +3419,293 @@ void CUnkRepeating::Unk0x004f7ef0(int p_value, CUnkStep0x04* p_step)
         Unk0x004f7f50(p_value);
         m_left += m_rate->m_interval;
     }
+}
+
+class CUnkPooled {
+public:
+    void Unk0x004df070();
+};
+
+class CDaviObjectNoCopy {
+public:
+    virtual ~CDaviObjectNoCopy(); // deleting_destructors.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004df070
+void CUnkPooled::Unk0x004df070()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkThreeParts {
+public:
+    void Unk0x004ca480();
+
+    char m_unk0x00[0x1c];
+    char m_base[0x0c];     // 0x1c
+    CUnkPooled m_pool;     // 0x28
+    char m_unk0x29[0x48 - 0x29];
+    DaviArray<int> m_list; // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ca480
+void CUnkThreeParts::Unk0x004ca480()
+{
+    m_pool.Unk0x004df070();
+    m_list.Clear(true);
+    reinterpret_cast<CDaviObjectNoCopy*>(m_base)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
+}
+
+class CUnkStepper {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void Unk0x0c(int p_value);
+
+    char m_unk0x04[0x0c - 4];
+    bool m_active; // 0x0c
+};
+
+class CUnkStepperSet {
+public:
+    void Unk0x004c6f00(int p_value);
+    void Unk0x004c6dc0();
+
+    char m_unk0x00[0x10];
+    DaviArray<CUnkStepper*> m_steppers; // 0x10
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c6dc0
+void CUnkStepperSet::Unk0x004c6dc0()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c6f00
+void CUnkStepperSet::Unk0x004c6f00(int p_value)
+{
+    int count = m_steppers.Count();
+    for (int i = 0; i < count; i++) {
+        if (m_steppers[i]->m_active) {
+            m_steppers[i]->Unk0x0c(p_value);
+        }
+    }
+    Unk0x004c6dc0();
+}
+
+class CUnkEngineVoice {
+public:
+    void Unk0x0056f700(int p_unk);
+};
+
+class CameraStaticEffect {
+public:
+    void Unk0x004884d0();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056f700
+void CUnkEngineVoice::Unk0x0056f700(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0056f730
+void CUnk0x0056f730::Unk0x0056f730()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004884d0
+void CameraStaticEffect::Unk0x004884d0()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkDashboard {
+public:
+    void Unk0x00407310(int p_unused, int p_state);
+
+    char m_unk0x00[0x50];
+    CUnkEngineVoice* m_voice; // 0x50
+    char m_unk0x54[0x68 - 0x54];
+    CameraStaticEffect* m_lamps[3]; // 0x68
+};
+
+// FUNCTION: KNIGHTRIDER 0x00407310
+void CUnkDashboard::Unk0x00407310(int p_unused, int p_state)
+{
+    if (p_state == 1) {
+        m_voice->Unk0x0056f700(4);
+        reinterpret_cast<CUnk0x0056f730*>(m_voice)->Unk0x0056f730();
+        m_lamps[0]->Unk0x004884d0();
+        m_lamps[1]->Unk0x004884d0();
+        m_lamps[2]->Unk0x004884d0();
+    }
+}
+
+class CUnkOwnedByPool {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void Unk0x24(int p_free);
+};
+
+void Unk0x0044b2a0(void* p_block);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0044b2a0
+void Unk0x0044b2a0(void* p_block)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkNamedBlock {
+public:
+    void Unk0x004cb060();
+
+    DaviString m_name; // 0x00
+    char m_unk0x04[0x0c - 4];
+    CUnkOwnedByPool* m_object; // 0x0c
+    void* m_block;             // 0x10
+    bool m_ready;              // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cb060
+void CUnkNamedBlock::Unk0x004cb060()
+{
+    if (m_object) {
+        m_object->Unk0x24(1);
+        m_object = 0;
+    }
+    if (m_block) {
+        Unk0x0044b2a0(m_block);
+        m_block = 0;
+    }
+    m_ready = false;
+    m_name.~DaviString();
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065bc00; // deleting_destructors.cpp
+
+class CUnkKindHolder {
+public:
+    int Unk0x004e29b0();
+
+    char m_unk0x00[0x18];
+    CUnkKindObject* m_object; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e29b0
+int CUnkKindHolder::Unk0x004e29b0()
+{
+    CUnkKindObject* found = CastKind(&g_unk0x0065bc00, m_object);
+    if (found) {
+        return *reinterpret_cast<int*>(reinterpret_cast<char*>(found) + 0x110);
+    }
+    return 0;
+}
+
+class CDaviIniFile;
+class CDaviSettingList;
+
+class CUnkEffectProperties {
+public:
+    void Unk0x004e9930(void* p_unk, CDaviSettingList* p_list); // effect_and_level_forwards.cpp
+};
+
+class CUnk0x004e97d0 {
+public:
+    void Unk0x004e97d0(void* p_unk, CDaviIniFile* p_file); // sound_settings.cpp
+};
+
+void Unk0x004e97a0(void* p_unk, CDaviIniFile* p_file); // effect_and_level_forwards.cpp
+void Unk0x004e9200(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+
+class CUnkEffectSetup {
+public:
+    void Unk0x004e95a0(void* p_unk, void* p_file);
+    void Unk0x004e9830(void* p_unk, void* p_file);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e9830
+void CUnkEffectSetup::Unk0x004e9830(void* p_unk, void* p_file)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004e95a0
+void CUnkEffectSetup::Unk0x004e95a0(void* p_unk, void* p_file)
+{
+    Unk0x004e9830(p_unk, p_file);
+    reinterpret_cast<CUnkEffectProperties*>(this)->Unk0x004e9930(p_unk, static_cast<CDaviSettingList*>(p_file));
+    reinterpret_cast<CUnk0x004e97d0*>(this)->Unk0x004e97d0(p_unk, static_cast<CDaviIniFile*>(p_file));
+    Unk0x004e97a0(p_unk, static_cast<CDaviIniFile*>(p_file));
+    Unk0x004e9200(static_cast<CDaviGameState*>(p_unk), 0);
+}
+
+class CUnkScriptSpeaker {
+public:
+    CUnkScriptSpeaker();
+    void Unk0x004e83e0();
+
+    char m_unk0x00[0x50];
+};
+
+extern CUnkScriptSpeaker* g_unk0x0065bbf0; // mission_compiler.cpp
+
+inline CUnkScriptSpeaker* Unk0x0065bbf0Speaker()
+{
+    if (!g_unk0x0065bbf0) {
+        g_unk0x0065bbf0 = new CUnkScriptSpeaker;
+    }
+    return g_unk0x0065bbf0;
+}
+
+class CSndEngine {
+public:
+    void Unk0x004d2f20(); // sound_engine_destructor.cpp
+    void Unk0x004d2ec0();
+};
+
+class CUnkFormSlider {
+public:
+    void Unk0x0053b9e0(); // menu_sound_plays.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e83e0
+void CUnkScriptSpeaker::Unk0x004e83e0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d2ec0
+void CSndEngine::Unk0x004d2ec0()
+{
+}
+#pragma auto_inline(on)
+
+class CMenuSoundManager {
+public:
+    bool Unk0x0053b750();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053b750
+bool CMenuSoundManager::Unk0x0053b750()
+{
+    reinterpret_cast<CUnkFormSlider*>(this)->Unk0x0053b9e0();
+    Unk0x0065bbf0Speaker()->Unk0x004e83e0();
+    reinterpret_cast<CSndEngine*>(g_unk0x0065b5f4)->Unk0x004d2f20();
+    reinterpret_cast<CSndEngine*>(g_unk0x0065b5f4)->Unk0x004d2ec0();
+    return true;
 }
 
