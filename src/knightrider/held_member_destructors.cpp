@@ -100,6 +100,7 @@ CGOController::~CGOController()
 
 class CRaceMenuWindowBaseType {
 public:
+    CRaceMenuWindowBaseType(const DaviString& p_name); // effect_gearbox_constructors.cpp
     virtual ~CRaceMenuWindowBaseType();
 
     char m_unk0x04[0x40];
@@ -108,12 +109,19 @@ public:
 // VTABLE: KNIGHTRIDER 0x006155a0
 class CRaceMenuRequesterType : public CRaceMenuWindowBaseType {
 public:
+    CRaceMenuRequesterType(void* p_name); // the name, as derived_constructors.cpp passes it
     virtual ~CRaceMenuRequesterType();
     void Unk0x0051dd30();
 
     int m_unk0x44;
     int m_unk0x48;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0051c860
+CRaceMenuRequesterType::CRaceMenuRequesterType(void* p_name)
+    : CRaceMenuWindowBaseType(*static_cast<const DaviString*>(p_name)), m_unk0x44(0), m_unk0x48(-1)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0051c890
 CRaceMenuRequesterType::~CRaceMenuRequesterType()

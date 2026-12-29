@@ -780,18 +780,34 @@ CMenuSoundManager::~CMenuSoundManager()
 
 class CRaceMenuState {
 public:
+    CRaceMenuState();
     virtual ~CRaceMenuState();
 
-    char m_unk0x04[0x4c];
+    char m_unk0x04[0x48];
 };
 
 // VTABLE: KNIGHTRIDER 0x00616b28
 class CMenuStateBase : public CRaceMenuState {
 public:
+    CMenuStateBase();
     virtual ~CMenuStateBase();
 
+    int m_unk0x4c;
     CDaviRCPtr<CDaviRC> m_unk0x50;
+    int m_unk0x54;
+    int m_unk0x58;
+    int m_unk0x5c;
 };
+
+// STUB: KNIGHTRIDER 0x0051c960
+CRaceMenuState::CRaceMenuState()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053c150
+CMenuStateBase::CMenuStateBase() : m_unk0x4c(0), m_unk0x54(0), m_unk0x5c(-1)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0053c1a0
 CMenuStateBase::~CMenuStateBase()
@@ -805,8 +821,17 @@ CMenuStateBase::~CMenuStateBase()
 // VTABLE: KNIGHTRIDER 0x00616a9c
 class CMenuState : public CMenuStateBase {
 public:
+    CMenuState(int p_first, int p_second);
     virtual ~CMenuState();
+
+    int m_unk0x60;
+    int m_unk0x64;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0053bc80
+CMenuState::CMenuState(int p_first, int p_second) : m_unk0x60(p_first), m_unk0x64(p_second)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0053bcd0
 CMenuState::~CMenuState()
