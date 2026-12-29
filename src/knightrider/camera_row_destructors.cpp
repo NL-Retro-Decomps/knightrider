@@ -135,11 +135,52 @@ struct CUnkViewRef {
     CDaviRCPtr<CUnkViewUser> m_user;
 };
 
-void Unk0x0043c7a0(void* p_first, void* p_last);
+// A counted object of a subtitle line, released without the -1.
+class CUnkSubtitleThing {
+public:
+    virtual ~CUnkSubtitleThing();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// The other one of a line, released with the -1.
+class CUnkSubtitleSound {
+public:
+    virtual ~CUnkSubtitleSound();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
 
 struct CUnkSubtitleLine {
-    int m_unk0x00[3];
+    int m_unk0x00;
+    CDaviRCPtr<CUnkSubtitleSound> m_unk0x04;
+    CDaviRCPtr<CUnkSubtitleThing> m_unk0x08;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0043c7a0
+void Unk0x0043c7a0(CUnkSubtitleLine* p_first, CUnkSubtitleLine* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkSubtitleLine();
+    }
+}
 
 struct CUnkSubtitleRow {
     ~CUnkSubtitleRow()
