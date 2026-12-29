@@ -8120,3 +8120,179 @@ void CUnkDownForceUser::Unk0x00422560()
     m_force = reinterpret_cast<CUnkForceTarget*>(m_car->m_body)->Unk0x004ccaa0("GVDownForce");
     Unk0x00422900();
 }
+
+struct CUnkDragCar {
+    char m_unk0x00[0x240];
+    float m_speed; // 0x240
+    float m_load;  // 0x244
+
+    float HalfLoad() const { return m_load * 0.5f; }
+};
+
+struct CUnkDragOwner {
+    char m_unk0x00[0x08];
+    CUnkDragCar* m_car; // 0x08
+};
+
+class CUnkBrakeForce {
+public:
+    void Unk0x00429ff0(float p_floor, float* p_value, bool* p_reversed);
+
+    char m_unk0x00[0xdc];
+    CUnkDragOwner* m_owner; // 0xdc
+};
+
+// The difference of two inputs, faded out at low speed when it is negative.
+// Does not match yet: the original multiplies by the two constants one at a time.
+// FUNCTION: KNIGHTRIDER 0x00429ff0
+void CUnkBrakeForce::Unk0x00429ff0(float p_floor, float* p_value, bool* p_reversed)
+{
+    if (*p_value < 0.005f) {
+        *p_value = 0.0f;
+    }
+    if (p_floor < 0.005f) {
+        p_floor = 0.0f;
+    }
+    float difference = *p_value - p_floor;
+    if (difference < 0.0f) {
+        *p_reversed = true;
+        difference = -difference;
+        CUnkDragCar* car = m_owner->m_car;
+        float limit = car->HalfLoad() * -0.27777779f;
+        float speed = car->m_speed;
+        if (speed < limit + 3.0f) {
+            difference *= -(limit - car->m_speed) * 0.33333334f;
+            if (difference < 0.0f) {
+                *p_value = 0.0f;
+                return;
+            }
+        }
+    }
+    else {
+        *p_reversed = false;
+    }
+    *p_value = difference;
+}
+
+class CLeaf0x006020e0 { // name guessed
+public:
+    void Unk0x006020e0(int p_unk1, int p_unk2); // name guessed
+};
+
+struct CUnkLogPair {
+    CUnkLogPair() : m_first(0), m_second(0) {}
+
+    int m_first;
+    int m_second;
+};
+
+struct CUnkLogFile {
+    CUnkLogFile(const DaviString& p_name) : m_name(p_name), m_handle(0), m_size(0), m_fresh(true) {}
+
+    DaviString m_name; // 0x00
+    int m_handle;      // 0x04
+    int m_size;        // 0x08
+    bool m_fresh;      // 0x0c
+};
+
+class CUnkPhysicsLog {
+public:
+    CUnkPhysicsLog(const DaviString& p_name);
+
+    bool m_on;                  // 0x00
+    int m_unk0x04;              // 0x04
+    int m_unk0x08;              // 0x08
+    int m_unk0x0c;              // 0x0c
+    CUnkLogPair m_first[10];    // 0x10
+    CUnkLogPair m_second[10];   // 0x60
+    CUnkLogPair m_third[10];    // 0xb0
+    int m_unk0x100;             // 0x100
+    int m_unk0x104;             // 0x104
+    int m_unk0x108;             // 0x108
+    int m_unk0x10c;             // 0x10c
+    int m_picked;               // 0x110
+    DaviString m_name;          // 0x114
+    CUnkLogFile m_file;         // 0x118
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c25d0
+CUnkPhysicsLog::CUnkPhysicsLog(const DaviString& p_name)
+    : m_on(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x100(0), m_unk0x104(0), m_unk0x108(0),
+      m_unk0x10c(0), m_picked(-1), m_name(p_name),
+      m_file(DaviString::Format("PhysicsDebug\\%s_out.txt", m_name.Text()))
+{
+}
+
+class CUnkSoundInstance {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void Unk0x08(bool p_loop);
+
+    bool m_loop; // 0x04
+    char m_unk0x05[0x34 - 0x05];
+    int m_volume;  // 0x34
+    int m_area[4]; // 0x38
+};
+
+struct CUnkSoundArea {
+    int m_values[4];
+};
+
+struct CUnkSoundChannel {
+    CUnkSoundInstance* m_sound; // 0x00
+    int m_started;              // 0x04
+    int m_stamp;                // 0x08
+};
+
+class CUnkTwoChannels {
+public:
+    void Unk0x004baab0();
+    int Find(const CUnkSoundInstance* p_sound) const
+    {
+        for (int i = 0; i < 2; i++) {
+            if (m_channels[i].m_sound == p_sound) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    char m_unk0x00[0x0c];
+    int* m_clock; // 0x0c
+    char m_unk0x10[0x14 - 0x10];
+    int m_bank;                  // 0x14
+    CUnkSoundInstance* m_wanted; // 0x18
+    char m_unk0x1c[0x20 - 0x1c];
+    int m_volume;                  // 0x20
+    CUnkSoundArea m_area;          // 0x24
+    char m_unk0x34[0x36 - 0x34];
+    bool m_loop;                   // 0x36
+    char m_unk0x37[0x3c - 0x37];
+    CUnkSoundChannel m_channels[2]; // 0x3c
+};
+
+// Marks the channel that plays the wanted sound, or starts it on a free one.
+// Does not match yet: the original keeps the slots in other registers and lays out the returns differently.
+// FUNCTION: KNIGHTRIDER 0x004baab0
+void CUnkTwoChannels::Unk0x004baab0()
+{
+    int i = Find(m_wanted);
+    if (i >= 0) {
+        m_channels[i].m_stamp = *m_clock;
+        return;
+    }
+    i = Find(0);
+    if (i >= 0) {
+        CUnkSoundChannel* channel = &m_channels[i];
+        channel->m_sound = m_wanted;
+        channel->m_started = 0;
+        channel->m_stamp = *m_clock;
+        reinterpret_cast<CLeaf0x006020e0*>(channel->m_sound)->Unk0x006020e0(m_bank, reinterpret_cast<int>(m_clock));
+        *reinterpret_cast<CUnkSoundArea*>(channel->m_sound->m_area) = m_area;
+        channel->m_sound->m_volume = m_volume;
+        bool loop = m_loop;
+        channel->m_sound->m_loop = loop;
+        channel->m_sound->Unk0x08(loop);
+    }
+}
