@@ -2600,6 +2600,7 @@ class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk); // voice_controls.cpp
     void Unk0x004d36b0(); // window_button_handlers.cpp
+    void Unk0x004d3680(int p_unk); // leaf_methods_lookups.cpp
 };
 
 struct CUnkSoundTable {
@@ -9039,5 +9040,141 @@ void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
     if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
         && p_impact->m_angle > 0.5f) {
         Unk0x004ce140(1, p_part, p_impact->m_force * 0.25f);
+    }
+}
+
+class CUnkMissionData : public CDaviRC {};
+
+class CUnkMissionRef : public CDaviRCPtr<CUnkMissionData> {};
+
+class CUnk0x0043fc80 {
+public:
+    CUnkMissionRef Unk0x0043fc80(int p_id); // form_button_texts.cpp
+};
+
+struct CUnkRevBox {
+    char m_unk0x00[0x30];
+    CUnk0x004308f0* m_sound; // 0x30
+};
+
+class CUnkRevvingCar {
+public:
+    void Unk0x00429220(int p_first, int p_second, int p_third);
+    void Unk0x00429150();
+    void Unk0x00428dd0(int p_first);
+    void Unk0x004294b0(int p_second, int p_third);
+    void Unk0x00428ce0();
+
+    char m_unk0x00[0x9c];
+    CUnkRevBox* m_box; // 0x9c
+    int m_state;       // 0xa0
+    char m_unk0xa4[0xc1 - 0xa4];
+    bool m_running; // 0xc1
+    char m_unk0xc2[0xc4 - 0xc2];
+    int m_revs; // 0xc4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00429150
+void CUnkRevvingCar::Unk0x00429150()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00428dd0
+void CUnkRevvingCar::Unk0x00428dd0(int p_first)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004294b0
+void CUnkRevvingCar::Unk0x004294b0(int p_second, int p_third)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00429220
+void CUnkRevvingCar::Unk0x00429220(int p_first, int p_second, int p_third)
+{
+    Unk0x00429150();
+    Unk0x00428dd0(p_first);
+    if (!m_running) {
+        Unk0x004294b0(p_second, p_third);
+    }
+    else {
+        m_state = 0;
+        m_box->m_sound->Unk0x004308f0(0);
+        reinterpret_cast<CUnkIdler*>(this)->Unk0x00428ce0();
+        m_revs = 0;
+    }
+}
+
+class CUnkMissionSource {
+public:
+    CDaviRCPtr<CDaviRC> Unk0x0043ebb0(int p_first);
+    CUnkMissionRef Unk0x0043ee60(int p_first, int p_second);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0043ebb0
+CDaviRCPtr<CDaviRC> CUnkMissionSource::Unk0x0043ebb0(int p_first)
+{
+    return CDaviRCPtr<CDaviRC>();
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043ee60
+CUnkMissionRef CUnkMissionSource::Unk0x0043ee60(int p_first, int p_second)
+{
+    return reinterpret_cast<CUnk0x0043fc80*>(Unk0x0043ebb0(p_first).Get())->Unk0x0043fc80(p_second);
+}
+
+struct CUnkTuneApp {
+    char m_unk0x00[0x2c];
+    CUnk0x0043fc80* m_missions; // 0x2c
+};
+
+struct CUnkTuneState {
+    char m_unk0x00[0x3ac];
+    CUnkTuneApp* m_app; // 0x3ac
+};
+
+struct CUnkTuneEvent {
+    char m_unk0x00[0x08];
+    CUnkTuneState* m_state; // 0x08
+};
+
+struct CUnkTune {
+    int m_sound;
+};
+
+class CUnkTunePlayer {
+public:
+    void Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission);
+    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind);
+
+    char m_unk0x00[0x41c];
+    int m_previous; // 0x41c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0042f590
+CUnkTune CUnkTunePlayer::Unk0x0042f590(CUnkMissionData* p_mission, int p_kind)
+{
+    CUnkTune tune;
+    tune.m_sound = 0;
+    return tune;
+}
+#pragma auto_inline(on)
+
+// Starts the tune of the mission and stops the one before it.
+// Does not match yet: the original loads the arguments and the sound table into other registers.
+// FUNCTION: KNIGHTRIDER 0x0042f7f0
+void CUnkTunePlayer::Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission)
+{
+    CUnkMissionData* mission = p_event->m_state->m_app->m_missions->Unk0x0043fc80(p_mission).Get();
+    char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 2).m_sound);
+    reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
+    if (m_previous != -1) {
+        reinterpret_cast<CUnkFormSound*>(reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_previous))
+            ->Unk0x004d36b0();
     }
 }
