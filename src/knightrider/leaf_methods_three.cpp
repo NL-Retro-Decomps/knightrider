@@ -3944,6 +3944,7 @@ template class DaviArray<CUnkTenBytes>;
 
 bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
 
+#pragma auto_inline(off)
 // Applies the word of a command to a setting.
 // Does not match yet: the original leaves the upper part of eax alone at the last return.
 // FUNCTION: KNIGHTRIDER 0x004b7ec0
@@ -3960,6 +3961,7 @@ bool Unk0x004b7ec0(bool p_value, const DaviString& p_word)
     }
     return _stricmp(p_word.Text(), "toggle") == 0;
 }
+#pragma auto_inline(on)
 
 class CUnkStateTarget : public CDaviRC {
 public:
@@ -4843,5 +4845,202 @@ bool CUnkEventPasser::Unk0x004b75e0(bool p_pass, int p_unk)
         }
     }
     return false;
+}
+
+class CUnkTwinNames {
+public:
+    void Unk0x0040ad30();
+
+    char m_unk0x00[0x1c];
+    CUnkCallee0x00488630* m_first;  // 0x1c
+    CUnkCallee0x00488630* m_second; // 0x20
+};
+
+// Clears the word of both lights.
+// FUNCTION: KNIGHTRIDER 0x0040ad30
+void CUnkTwinNames::Unk0x0040ad30()
+{
+    {
+        DaviString word("");
+        m_first->Unk0x00488630(&word);
+    }
+    {
+        DaviString word("");
+        m_second->Unk0x00488630(&word);
+    }
+}
+
+class CUnkTaggedWorker {
+public:
+    void Unk0x004f5e90(int p_a, int p_b, int p_c, int p_d);
+
+    char m_unk0x00[0x10];
+    int m_tag; // 0x10
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f5e90
+void CUnkTaggedWorker::Unk0x004f5e90(int p_a, int p_b, int p_c, int p_d)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkWorkers {
+public:
+    void Unk0x004f7810(int p_tag, int p_a, int p_b, int p_c, int p_d);
+
+    char m_unk0x00[0x64];
+    DaviArray<CUnkTaggedWorker*> m_workers; // 0x64
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f7810
+void CUnkWorkers::Unk0x004f7810(int p_tag, int p_a, int p_b, int p_c, int p_d)
+{
+    for (int i = 0; i < m_workers.Count(); i++) {
+        if (m_workers[i]->m_tag == p_tag) {
+            m_workers[i]->Unk0x004f5e90(p_a, p_b, p_c, p_d);
+        }
+    }
+}
+
+class CUnkWideThing {
+public:
+    CUnkWideThing(int p_value);
+
+    char m_unk0x00[0x100];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x005af990
+CUnkWideThing::CUnkWideThing(int p_value)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkWideOwner {
+public:
+    CUnkWideThing* Unk0x004f77c0(int p_value, int p_a, int p_b, int p_c);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f77c0
+CUnkWideThing* CUnkWideOwner::Unk0x004f77c0(int p_value, int p_a, int p_b, int p_c)
+{
+    CUnkWideThing* thing = new CUnkWideThing(p_value);
+    reinterpret_cast<CUnkBuiltOwner*>(this)->Unk0x004f7670(reinterpret_cast<CUnkBuiltThing*>(thing), p_a, p_b, p_c);
+    return thing;
+}
+
+class CUnkSmallThing {
+public:
+    CUnkSmallThing();
+
+    char m_unk0x00[0x10];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00609f20
+CUnkSmallThing::CUnkSmallThing()
+{
+}
+#pragma auto_inline(on)
+
+class CUnk0x0060a290 {
+public:
+    void* Unk0x0060a290(void* p_unk); // method_forwards2.cpp
+    CUnkSmallThing* Unk0x0060a250();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0060a250
+CUnkSmallThing* CUnk0x0060a290::Unk0x0060a250()
+{
+    CUnkSmallThing* thing = new CUnkSmallThing;
+    Unk0x0060a290(thing);
+    return thing;
+}
+
+class CUnkEmbeddedPart {
+public:
+    ~CUnkEmbeddedPart();
+
+    char m_unk0x00[0x250];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056f440
+CUnkEmbeddedPart::~CUnkEmbeddedPart()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkHolderOfParts {
+public:
+    ~CUnkHolderOfParts();
+
+    char m_unk0x00[0x08];
+    CDaviRCPtr<CUnkFreedItem> m_first; // 0x08
+    char m_unk0x0c[0x20 - 0x0c];
+    CUnkEmbeddedPart m_part;          // 0x20
+    CDaviRCPtr<CUnkFreedItem> m_last; // 0x270
+};
+
+// FUNCTION: KNIGHTRIDER 0x005ffa70
+CUnkHolderOfParts::~CUnkHolderOfParts()
+{
+}
+
+class CUnkLastDropper {
+public:
+    void Unk0x0051c590();
+
+    char m_unk0x00[0x0c];
+    DaviArray<int> m_items; // 0x0c
+};
+
+// Does not match yet: the original works out the two ends once.
+// FUNCTION: KNIGHTRIDER 0x0051c590
+void CUnkLastDropper::Unk0x0051c590()
+{
+    m_items.Remove(m_items.Count() - 1, 1);
+}
+
+class CUnkSteppedParts {
+public:
+    void Unk0x004f0ec0(int p_value); // effect_updates.cpp
+};
+
+class CUnkToggledParts {
+public:
+    void Unk0x004f0b90(int p_a, int p_b);
+    const DaviString& Unk0x004e9960(int p_b);
+    void Unk0x004e90d0(int p_a, const DaviString& p_word);
+
+    char m_unk0x00[0xc4];
+    bool m_on; // 0xc4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e9960
+const DaviString& CUnkToggledParts::Unk0x004e9960(int p_b)
+{
+    return *static_cast<DaviString*>(0);
+}
+
+// STUB: KNIGHTRIDER 0x004e90d0
+void CUnkToggledParts::Unk0x004e90d0(int p_a, const DaviString& p_word)
+{
+}
+#pragma auto_inline(on)
+
+// Switches the parts when the word asks for the other state.
+// Does not match yet: the original passes a byte to the switching function.
+// FUNCTION: KNIGHTRIDER 0x004f0b90
+void CUnkToggledParts::Unk0x004f0b90(int p_a, int p_b)
+{
+    const DaviString& word = Unk0x004e9960(p_b);
+    bool on = m_on;
+    if (Unk0x004b7ec0(on, word)) {
+        reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(!m_on);
+        Unk0x004e90d0(p_a, word);
+    }
 }
 
