@@ -268,9 +268,26 @@ public:
     virtual void Unk0x04();
     virtual void Unk0x08();
     virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual bool Unk0x14(bool p_value);
+
+    void Change(bool p_value)
+    {
+        if (p_value != m_value) {
+            Unk0x10();
+            if (Unk0x14(p_value)) {
+                m_previous = m_value;
+                m_value = p_value;
+            }
+            m_done = true;
+        }
+    }
 
     char m_unk0x04[0x0d];
     bool m_done; // 0x11
+    char m_unk0x12[0x1a];
+    bool m_previous; // 0x2c
+    bool m_value;    // 0x2d
 };
 
 // CDaviMenuAnimationCarouselRef and CDaviMenuAnimationEditRef are the game's names (from its RTTI).
@@ -299,14 +316,25 @@ void CDaviMenuAnimationCarouselRef::Unk0x00493c70()
 
 class CDaviMenuAnimationEditRef {
 public:
+    void Unk0x00496680();
     void Unk0x004966d0();
 
     char m_unk0x00[0x10];
     CUnkAnimationTarget* m_target; // 0x10
-    int m_unk0x14;
-    bool m_from; // 0x18
-    bool m_to;   // 0x19
+    bool m_value; // 0x14
+    char m_unk0x15[0x03];
+    bool m_from;  // 0x18
+    bool m_to;    // 0x19
 };
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x00496680
+void CDaviMenuAnimationEditRef::Unk0x00496680()
+{
+    if (m_from != m_to && m_target) {
+        m_target->Change(m_value);
+    }
+}
 
 // FUNCTION: KNIGHTRIDER 0x004966d0
 void CDaviMenuAnimationEditRef::Unk0x004966d0()
