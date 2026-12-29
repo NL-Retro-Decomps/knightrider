@@ -16,6 +16,7 @@ public:
 class CDaviSettingInfo {
 public:
     void Unk0x004b9a60(const DaviString& p_help);
+    DaviString Unk0x004dd850(); // setting_value.cpp
 };
 
 class CUnkShadowOwner {
@@ -282,4 +283,27 @@ void CUnkShrunk::Unk0x0051e250(int p_limit)
             item->m_size = static_cast<int>(m_limit);
         }
     }
+}
+
+class CUnkToggleShown {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10();
+    virtual void V14(bool p_on);
+
+    void Unk0x004a1ab0(CDaviSettingInfo* p_setting);
+
+    char m_unk0x04[0x2c - 4];
+    bool m_unk0x2c;
+    bool m_unk0x2d;
+    bool m_unk0x2e;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a1ab0
+void CUnkToggleShown::Unk0x004a1ab0(CDaviSettingInfo* p_setting)
+{
+    bool on = p_setting->Unk0x004dd850().ToBool();
+    V14(on);
+    m_unk0x2c = on;
+    m_unk0x2d = on;
+    m_unk0x2e = on;
 }

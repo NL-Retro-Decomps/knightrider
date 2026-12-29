@@ -336,10 +336,34 @@ public:
     CUnkMember0x004ddf50 m_unk0x48;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x005323f0
 CMCMessageGameState::CMCMessageGameState()
     : CDaviGameState(-1, CDaviRCPtr<CUnkHeld>()), m_unk0x28(false), m_unk0x2c(-1), m_unk0x34(false),
       m_unk0x38(Unk0x00613b5cValue()), m_unk0x3c(g_unk0x00613b5c), m_unk0x40(1.0f), m_unk0x44(true)
 {
     reinterpret_cast<CUnk0x005327f0*>(this)->Unk0x005327f0();
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00617324
+class CAppGameStateMCMessage : public CMCMessageGameState {
+public:
+    CAppGameStateMCMessage();
+    virtual ~CAppGameStateMCMessage();
+
+    char m_unk0x54[0x68 - 0x54];
+    int m_unk0x68;
+    int m_unk0x6c;
+    int m_unk0x70;
+    float m_unk0x74;
+    bool m_unk0x78;
+    int m_unk0x7c;
+    int m_unk0x80;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053f4e0
+CAppGameStateMCMessage::CAppGameStateMCMessage()
+    : m_unk0x68(0), m_unk0x6c(0), m_unk0x74(-1.0f), m_unk0x78(false), m_unk0x7c(-1), m_unk0x80(-1)
+{
 }

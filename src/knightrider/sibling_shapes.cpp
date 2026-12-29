@@ -880,6 +880,7 @@ class CPlayerVehicle : public CVehicle {
 public:
     CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type);
     virtual ~CPlayerVehicle();
+    void Unk0x00509950(int p_unk); // leaf_methods_elements.cpp
 
     bool m_unk0x318;
     int m_unk0x31c;
@@ -1675,4 +1676,78 @@ void CUnkShownCounter::Unk0x005295d0(int p_unk)
     if (m_listener) {
         m_listener->Unk0x0052d000();
     }
+}
+
+class CUnk0x00485c40Owner;
+struct CUnkOwner;
+void Unk0x0041de40(CUnkOwner* p_owner); // leaf_methods_elements.cpp
+
+class CUnkToldElement {
+public:
+    virtual void V00(), V04();
+    virtual void V08(CUnkOwner* p_owner);
+};
+
+struct CUnkToldSlot {
+    CUnkToldElement* m_element;
+    int m_unk0x04;
+};
+
+class CUnkTeller {
+public:
+    virtual void V00(), V04(), V08();
+    virtual void V0c(CUnkOwner* p_owner);
+
+    void Unk0x0041dec0(CUnkOwner* p_owner);
+
+    char m_unk0x04[0x0c - 4];
+    CUnkToldSlot* m_slots; // 0x0c
+    int m_count;           // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041dec0
+void CUnkTeller::Unk0x0041dec0(CUnkOwner* p_owner)
+{
+    Unk0x0041de40(p_owner);
+    for (int i = 0; i < m_count; i++) {
+        m_slots[i].m_element->V08(p_owner);
+    }
+    V0c(p_owner);
+}
+
+class CDaviGameObject;
+
+class CUnk0x00422840 {
+public:
+    int Unk0x00422840(void* p_item, int p_current);
+};
+
+class CUnkTrafficQuestion {
+public:
+    bool Unk0x00422880(CDaviGameObject* p_object);
+};
+
+class CUnk0x0050a790 {
+public:
+    void Unk0x0050a790(bool p_on);
+};
+
+class CUnkOfferedVehicle {
+public:
+    void Unk0x004228b0(void* p_item);
+
+    char m_unk0x00[0x3b0];
+    bool m_busy; // 0x3b0
+};
+
+// FUNCTION: KNIGHTRIDER 0x004228b0
+void CUnkOfferedVehicle::Unk0x004228b0(void* p_item)
+{
+    int chosen = reinterpret_cast<CUnk0x00422840*>(this)->Unk0x00422840(p_item, reinterpret_cast<int>(this));
+    if (reinterpret_cast<CUnkTrafficQuestion*>(this)->Unk0x00422880(reinterpret_cast<CDaviGameObject*>(chosen)) &&
+        !m_busy) {
+        reinterpret_cast<CUnk0x0050a790*>(this)->Unk0x0050a790(false);
+    }
+    reinterpret_cast<CPlayerVehicle*>(this)->Unk0x00509950(reinterpret_cast<int>(p_item));
+    reinterpret_cast<CUnk0x0050a790*>(this)->Unk0x0050a790(true);
 }
