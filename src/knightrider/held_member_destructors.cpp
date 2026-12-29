@@ -1,6 +1,7 @@
 // Destructors of objects that hold references to other objects. The class names are the game's (from its
 // RTTI); the member and helper names are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -268,3 +269,30 @@ CMovieCameraTrigger::CMovieCameraTrigger()
 
 // SYNTHETIC: KNIGHTRIDER 0x00431e30
 // CMovieCameraTrigger::`scalar deleting destructor'
+
+struct CUnkBoardLine {
+    int m_unk0x00;
+    DaviString m_text;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f9c4
+class CKittBoardComputer : public CDaviObjectVirtual {
+public:
+    CKittBoardComputer();
+
+    int m_unk0x04;
+    DaviArray<DaviString> m_unk0x08;
+    DaviString m_unk0x14;
+    DaviString m_unk0x18;
+    DaviString m_unk0x1c;
+    int m_unk0x20[3];
+    DaviArray<CUnkBoardLine> m_unk0x2c;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CKittBoardComputer::CKittBoardComputer()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00435500
+// CKittBoardComputer::`scalar deleting destructor'
