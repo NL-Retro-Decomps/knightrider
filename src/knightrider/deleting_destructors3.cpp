@@ -374,14 +374,6 @@ public:
     virtual ~CVehicleDetectionPhantomObjectType();
 };
 
-// STUB: KNIGHTRIDER 0x0050d080
-CVehicleDetectionPhantomObjectType::~CVehicleDetectionPhantomObjectType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0050d060
-// CVehicleDetectionPhantomObjectType::`scalar deleting destructor'
-
 class CRaceMenuManager {
 public:
     virtual ~CRaceMenuManager();

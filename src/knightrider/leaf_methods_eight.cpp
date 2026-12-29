@@ -245,6 +245,7 @@ void CFormSplash::Unk0x0054a290(int p_key)
 class CVehicleDetectionPhantomObjectType : public CDaviGameObjectPhantomType {
 public:
     CVehicleDetectionPhantomObjectType();
+    virtual ~CVehicleDetectionPhantomObjectType();
 
     int m_unk0x34;
     DaviString m_unk0x38;
