@@ -3,10 +3,10 @@
 
 #include "camera_property_static_base.h"
 
-// A scene inside the property; its constructor is at 0x00489f40.
-class CUnkPropertyScene {
+// The scene inside the property; its constructor is in counted_constructors_two.cpp.
+class CDaviNiScene {
 public:
-    CUnkPropertyScene() throw();
+    CDaviNiScene() throw();
 
     char m_unk0x00[0x30];
 };
@@ -162,7 +162,7 @@ public:
 
     bool m_unk0x0c;
     int m_unk0x10;
-    CUnkPropertyScene m_unk0x14;
+    CDaviNiScene m_unk0x14;
     int m_unk0x44;
     int m_unk0x48;
     int m_unk0x4c;
@@ -193,7 +193,7 @@ public:
     bool m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
-    CUnkPropertyScene m_unk0x18;
+    CDaviNiScene m_unk0x18;
     int m_unk0x48;
     int m_unk0x4c;
     int m_unk0x50;
