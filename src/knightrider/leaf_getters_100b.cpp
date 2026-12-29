@@ -3,6 +3,9 @@
 
 #include <math.h>
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 extern const float g_unk0x0060e420;
 
 extern const float g_unk0x0060e3cc;
@@ -103,66 +106,58 @@ struct CIntA8_48 { // name guessed
 
 class CLeaf0x0040bd90 { // name guessed
 public:
-    void Unk0x0040bd90(CRefCounted** p_out); // name guessed
+    CDaviRCPtr<CDaviRC> Unk0x0040bd90() const; // name guessed
 
     char m_unk0x00[0x8];
-    CRefCounted* m_unk0x08; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0x08; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0040bd90
-void CLeaf0x0040bd90::Unk0x0040bd90(CRefCounted** p_out)
+CDaviRCPtr<CDaviRC> CLeaf0x0040bd90::Unk0x0040bd90() const
 {
-    CRefCounted* value = m_unk0x08;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0x08;
 }
 
 class CLeaf0x004177c0 { // name guessed
 public:
-    void Unk0x004177c0(CRefCounted** p_out); // name guessed
+    CDaviRCPtr<CDaviRC> Unk0x004177c0() const; // name guessed
 
     char m_unk0x00[0x28];
-    CRefCounted* m_unk0x28; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0x28; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x004177c0
-void CLeaf0x004177c0::Unk0x004177c0(CRefCounted** p_out)
+CDaviRCPtr<CDaviRC> CLeaf0x004177c0::Unk0x004177c0() const
 {
-    CRefCounted* value = m_unk0x28;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0x28;
 }
 
 class CLeaf0x004177e0 { // name guessed
 public:
-    void Unk0x004177e0(CRefCounted** p_out); // name guessed
+    CDaviRCPtr<CDaviRC> Unk0x004177e0() const; // name guessed
 
     char m_unk0x00[0x38];
-    CRefCounted* m_unk0x38; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0x38; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x004177e0
-void CLeaf0x004177e0::Unk0x004177e0(CRefCounted** p_out)
+CDaviRCPtr<CDaviRC> CLeaf0x004177e0::Unk0x004177e0() const
 {
-    CRefCounted* value = m_unk0x38;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0x38;
 }
 
 class CLeaf0x0053de60 { // name guessed
 public:
-    void Unk0x0053de60(CRefCounted** p_out); // name guessed
+    CDaviRCPtr<CDaviRC> Unk0x0053de60() const; // name guessed
 
     char m_unk0x00[0x4];
-    CRefCounted* m_unk0x04; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0x04; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053de60
-void CLeaf0x0053de60::Unk0x0053de60(CRefCounted** p_out)
+CDaviRCPtr<CDaviRC> CLeaf0x0053de60::Unk0x0053de60() const
 {
-    CRefCounted* value = m_unk0x04;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0x04;
 }
 
 class CLeaf0x0053de80 { // name guessed
@@ -183,18 +178,16 @@ void CLeaf0x0053de80::Unk0x0053de80(CRefCounted** p_out)
 
 class CLeaf0x004a0650 { // name guessed
 public:
-    void Unk0x004a0650(CRefCounted** p_out); // name guessed
+    CDaviRCPtr<CDaviRC> Unk0x004a0650() const; // name guessed
 
     char m_unk0x00[0xc4];
-    CRefCounted* m_unk0xc4; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0xc4; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a0650
-void CLeaf0x004a0650::Unk0x004a0650(CRefCounted** p_out)
+CDaviRCPtr<CDaviRC> CLeaf0x004a0650::Unk0x004a0650() const
 {
-    CRefCounted* value = m_unk0xc4;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0xc4;
 }
 
 

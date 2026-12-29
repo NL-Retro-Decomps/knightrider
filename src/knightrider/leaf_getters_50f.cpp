@@ -218,3 +218,31 @@ void CLeaf0x00420e00::Unk0x00420e00(const DaviString& p_unk) {
     if (m_unk0x14) reinterpret_cast<CUnkCallee0x00488630*>((char*)this + 0x1c)->Unk0x00488630(&p_unk);
     else m_unk0x18 = p_unk;
 }
+
+class CUnk0x0043fd30 { // name guessed
+public:
+    void Unk0x0043fd30(const DaviString& p_value);
+
+    char m_unk0x00[0x1c];
+    DaviString m_unk0x1c; // name guessed
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fd30
+void CUnk0x0043fd30::Unk0x0043fd30(const DaviString& p_value)
+{
+    m_unk0x1c = p_value;
+}
+
+class CUnk0x0052be00 { // name guessed
+public:
+    void Unk0x0052be00(const DaviString& p_value);
+
+    char m_unk0x00[0xf8];
+    DaviString m_unk0xf8; // name guessed
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052be00
+void CUnk0x0052be00::Unk0x0052be00(const DaviString& p_value)
+{
+    m_unk0xf8 = p_value;
+}

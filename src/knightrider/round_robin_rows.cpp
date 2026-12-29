@@ -144,3 +144,19 @@ void CUnkPlainRowOwnerB::Unk0x00500470(CUnkPlainItemB* p_item)
 {
     m_unk0x44.Add(p_item);
 }
+
+class CDaviMenuControlField;
+
+class CDaviMenuWindow {
+public:
+    void Unk0x004a5bf0(CDaviMenuControlField* p_field);
+
+    char m_unk0x00[0x21c];
+    CUnkPlainRow<CDaviMenuControlField*> m_unk0x21c; // 0x21c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a5bf0
+void CDaviMenuWindow::Unk0x004a5bf0(CDaviMenuControlField* p_field)
+{
+    m_unk0x21c.Add(p_field);
+}
