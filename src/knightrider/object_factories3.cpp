@@ -7,6 +7,11 @@
 #include "effect_animation_controller.h"
 #include "object_types.h"
 
+class CLeaf0x004bdf30 {
+public:
+    void Unk0x004bdf30(unsigned char p_unk); // leaf_getters_50.cpp
+};
+
 // FUNCTION: KNIGHTRIDER 0x004e9b30
 CEffectAnimationController* CEffectAnimationControllerType::Unk0x004e9b30(void* p_unk)
 {
@@ -130,8 +135,34 @@ private:
     char m_unk0x00[0x100];
 };
 
-CEffectParticleSystemType::CEffectParticleSystemType() : CDaviGameObjectType("EffectParticleSystem")
+// A counted object of 0x68 bytes; its constructor is not written yet.
+class CUnkParticleShared : public CDaviRC {
+public:
+    CUnkParticleShared(int p_unk);
+
+    char m_unk0x08[0x68 - 0x08];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f1fd0
+CUnkParticleShared::CUnkParticleShared(int p_unk)
 {
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00614638
+class CEffectParticleSystemStats : public CDaviRC {
+public:
+    int m_unk0x08;
+    int m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2cb0
+CEffectParticleSystemType::CEffectParticleSystemType()
+    : CDaviGameObjectType("EffectParticleSystem"), m_unk0x34(new CUnkParticleShared(0)),
+      m_unk0x38(new CEffectParticleSystemStats)
+{
+    reinterpret_cast<CLeaf0x004bdf30*>(this)->Unk0x004bdf30(1);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f2db0

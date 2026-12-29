@@ -3,6 +3,7 @@
 // members are only those that the destructors show, and classes between a class and its base are left out.
 
 #include "camera_property_static_base.h"
+#include "davi_language.h"
 #include "davi_string.h"
 
 class CDaviGameObjectTrigger {
@@ -28,13 +29,6 @@ CGOSoundTrigger::CGOSoundTrigger()
 // SYNTHETIC: KNIGHTRIDER 0x00426920
 // CGOSoundTrigger::`scalar deleting destructor'
 
-class CUnkMember0x004ddf50 {
-public:
-    ~CUnkMember0x004ddf50();
-
-    char m_unk0x00[0x4];
-};
-
 class CDaviGameState {
 public:
     CDaviGameState();
@@ -49,7 +43,7 @@ public:
 
     DaviString m_unk0x30; // 0x30
     char m_unk0x34[0x14];
-    CUnkMember0x004ddf50 m_unk0x48; // 0x48
+    CUnk0x004ddfc0 m_unk0x48; // 0x48
 };
 // The constructor is in game_state_constructors.cpp.
 // SYNTHETIC: KNIGHTRIDER 0x00532450

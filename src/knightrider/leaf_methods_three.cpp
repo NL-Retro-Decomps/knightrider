@@ -9729,3 +9729,63 @@ bool CUnkMovedPanel::Unk0x00488860(const CUnkScreenPoint* p_position)
     }
     return done;
 }
+
+struct CUnkPoint3 {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class CUnkPointSink {
+public:
+    void Unk0x00458810(CUnkPoint3* p_point); // declaration only
+};
+
+class CUnkPointSource {
+public:
+    void Unk0x004d0940(float p_x, float p_y, float p_z);
+
+    char m_unk0x00[0x14];
+    CUnkPointSink* m_sink; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d0940
+void CUnkPointSource::Unk0x004d0940(float p_x, float p_y, float p_z)
+{
+    CUnkPoint3 point;
+    point.x = p_x;
+    point.y = p_y;
+    point.z = p_z;
+    m_sink->Unk0x00458810(&point);
+}
+
+struct CUnkTimedValue {
+    int m_time;  // 0x00
+    int m_value; // 0x04
+};
+
+class CUnkValueCurve {
+public:
+    int Unk0x004d4be0(int p_time);
+
+    CUnkTimedValue* m_points; // 0x00
+    int m_count;              // 0x04
+};
+
+// The value at a time, on the straight line between the two points around it.
+// FUNCTION: KNIGHTRIDER 0x004d4be0
+int CUnkValueCurve::Unk0x004d4be0(int p_time)
+{
+    if (m_count >= 2) {
+        for (int i = 1; i < m_count; i++) {
+            if (p_time < m_points[i].m_time) {
+                int time = m_points[i - 1].m_time;
+                int value = m_points[i - 1].m_value;
+                return (int) ((float) (p_time - time) / (m_points[i].m_time - time) * (m_points[i].m_value - value)
+                    + value);
+            }
+        }
+    }
+    return 0;
+}

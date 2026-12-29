@@ -26,6 +26,9 @@
 // LIBRARY: KNIGHTRIDER 0x005597e3
 // _fopen
 
+// LIBRARY: KNIGHTRIDER 0x0055888c
+// _fprintf
+
 // LIBRARY: KNIGHTRIDER 0x005597f6
 // _fwrite
 

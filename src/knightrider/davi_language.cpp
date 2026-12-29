@@ -14,6 +14,7 @@ CUnk0x004ddfc0::CUnk0x004ddfc0() : m_texts(Compare)
 {
 }
 
+// FUNCTION: KNIGHTRIDER 0x004ddf50
 CUnk0x004ddfc0::~CUnk0x004ddfc0()
 {
     for (int i = 0; i < m_texts.Count(); i++) {
