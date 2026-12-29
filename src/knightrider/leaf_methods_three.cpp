@@ -9268,3 +9268,110 @@ void CUnkDeviceVendor::Unk0x00485f30()
         m_vendor = found + 4;
     }
 }
+
+class CUnkChunkAdder {
+public:
+    void Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk);
+};
+
+class CUnkChunkForwarder {
+public:
+    void Unk0x004b0f60(CDaviRCPtr<CDaviRC> p_chunk);
+
+    char m_unk0x00[0x14];
+    CUnkChunkAdder* m_adder; // 0x14
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004af700
+void CUnkChunkAdder::Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004b0f60
+void CUnkChunkForwarder::Unk0x004b0f60(CDaviRCPtr<CDaviRC> p_chunk)
+{
+    m_adder->Unk0x004af700(p_chunk);
+}
+
+struct CUnkExtraData;
+class CUnkExtraDataHolder;
+
+struct CUnkExtraNode {
+    char m_unk0x00[0x38];
+    CUnkExtraData* m_first; // 0x38
+
+    void Add(CUnkExtraData* p_data);
+};
+
+struct CUnkExtraData {
+    CUnkExtraData(CUnkExtraDataHolder* p_holder) : m_holder(p_holder), m_unk0x0c(false), m_unk0x0d(false) {}
+
+    CUnkExtraDataHolder* m_holder; // 0x00
+    CUnkExtraData* m_next;         // 0x04
+    CUnkExtraData* m_previous;     // 0x08
+    bool m_unk0x0c;                // 0x0c
+    bool m_unk0x0d;                // 0x0d
+};
+
+inline void CUnkExtraNode::Add(CUnkExtraData* p_data)
+{
+    if (!m_first) {
+        p_data->m_next = 0;
+        p_data->m_previous = 0;
+        m_first = p_data;
+    }
+    else {
+        p_data->m_next = m_first;
+        p_data->m_previous = 0;
+        m_first->m_previous = p_data;
+        m_first = p_data;
+    }
+}
+
+class CUnkExtraDataHolder {
+public:
+    void Unk0x004b7c90(bool p_attached);
+    bool Attached() const { return m_data != 0; }
+
+    char m_unk0x00[0x34];
+    CUnkExtraNode* m_node; // 0x34
+    char m_unk0x38[0x44 - 0x38];
+    CUnkExtraData* m_data; // 0x44
+};
+
+// Hangs a record for the object in the list of its node, or takes it out.
+// FUNCTION: KNIGHTRIDER 0x004b7c90
+void CUnkExtraDataHolder::Unk0x004b7c90(bool p_attached)
+{
+    if (Attached() == p_attached) {
+        return;
+    }
+    if (p_attached) {
+        m_data = new CUnkExtraData(this);
+        CUnkExtraNode* node = m_node;
+        if (node) {
+            node->Add(m_data);
+        }
+    }
+    else {
+        CUnkExtraNode* node = m_node;
+        if (node) {
+            CUnkExtraData* data = m_data;
+            CUnkExtraData* previous = data->m_previous;
+            CUnkExtraData* next = data->m_next;
+            if (previous) {
+                previous->m_next = next;
+            }
+            if (next) {
+                next->m_previous = previous;
+            }
+            if (data == node->m_first) {
+                node->m_first = next;
+            }
+        }
+        delete m_data;
+        m_data = 0;
+    }
+}
