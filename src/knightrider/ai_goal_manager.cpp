@@ -27,11 +27,6 @@ void CAIGoalManager::Unk0x00519a80(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00519a40
-CAIGoalManager::~CAIGoalManager()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00519a20
 // CAIGoalManager::`scalar deleting destructor'
 

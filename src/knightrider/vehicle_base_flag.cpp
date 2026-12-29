@@ -52,11 +52,6 @@ void CVehicleBase::Unk0x0050b220()
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0050ae40
-CVehicleBase::~CVehicleBase()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0050ae20
 // CVehicleBase::`scalar deleting destructor'
 

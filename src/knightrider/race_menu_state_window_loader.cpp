@@ -25,11 +25,6 @@ void CRaceMenuStateWindowLoader::Unk0x0051da20(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0051d9e0
-CRaceMenuStateWindowLoader::~CRaceMenuStateWindowLoader()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0051d9c0
 // CRaceMenuStateWindowLoader::`scalar deleting destructor'
 

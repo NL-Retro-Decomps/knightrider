@@ -26,11 +26,6 @@ void CAIVehicleDriver::Unk0x0051ad50(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00519e10
-CAIVehicleDriver::~CAIVehicleDriver()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00519df0
 // CAIVehicleDriver::`scalar deleting destructor'
 

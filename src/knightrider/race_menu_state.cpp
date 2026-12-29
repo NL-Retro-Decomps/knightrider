@@ -46,11 +46,6 @@ public:
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0051c9d0
-CRaceMenuState::~CRaceMenuState()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0051c9b0
 // CRaceMenuState::`scalar deleting destructor'
 
