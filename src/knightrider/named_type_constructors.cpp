@@ -1,5 +1,8 @@
 // Constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
+#include "davi_array.h"
 #include "shared_bases.h"
 #include "unk_bases.h"
 #include "object_types.h"
@@ -296,22 +299,33 @@ class CDaviGameObjectTrigger;
 // keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
 // base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
 #pragma auto_inline(off)
+// The base of triggers; its constructor is not written yet.
+class CDaviGameObjectPhantom {
+public:
+    CDaviGameObjectPhantom(void* p_unk, void* p_type);
+    virtual ~CDaviGameObjectPhantom();
+
+    char m_unk0x04[0xe4];
+};
+
+// The object that a trigger keeps to tell about what enters it. The game's name (from its RTTI).
+// VTABLE: KNIGHTRIDER 0x0060e834
+class CTriggerInformant : public CDaviRC {
+public:
+    virtual ~CTriggerInformant();
+};
+
 // VTABLE: KNIGHTRIDER 0x00616160
-class CDaviGameObjectTrigger {
+class CDaviGameObjectTrigger : public CDaviGameObjectPhantom {
 public:
     CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type);
     virtual ~CDaviGameObjectTrigger();
 
 private:
-    char m_unk0x04[0xe4];
-    int m_unk0xe8;
-    int m_unk0xec;
-    int m_unk0xf0;
-    int m_unk0xf4;
+    DaviArray<void*> m_unk0xe8;
+    CDaviRCPtr<CTriggerInformant> m_informant; // 0xf4
     DaviString m_unk0xf8;
-    int m_unk0xfc;
-    int m_unk0x100;
-    int m_unk0x104;
+    DaviArray<void*> m_unk0xfc;
     DaviString m_unk0x108;
 };
 
@@ -321,9 +335,16 @@ CDaviGameObjectTrigger* CDaviGameObjectTriggerType::Unk0x0052b800(void* p_unk)
     return new CDaviGameObjectTrigger(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052b830
-CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
+// STUB: KNIGHTRIDER 0x004bb070
+CDaviGameObjectPhantom::CDaviGameObjectPhantom(void* p_unk, void* p_type)
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052b830
+CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
+    : CDaviGameObjectPhantom(p_unk, p_type)
+{
+    m_informant = new CTriggerInformant;
 }
 #pragma auto_inline(on)
 
