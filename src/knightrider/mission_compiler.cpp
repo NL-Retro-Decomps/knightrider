@@ -176,6 +176,45 @@ struct CUnkScriptVector {
     float z;
 };
 
+// Declared here as far as used; the functions are in the other files.
+class CLeaf0x00436cf0 {
+public:
+    void Unk0x00436cf0();
+};
+
+class CLeaf0x00436d10 {
+public:
+    void Unk0x00436d10();
+};
+
+class CUnkSceneNode {
+public:
+    void Unk0x0056af70(float p_time, bool p_unk);
+
+    char m_unk0x00[0x50];
+    CUnkScriptVector m_position; // 0x50
+};
+
+struct CUnkScriptSceneObject {
+    CUnkSceneNode* Node() const { return m_unk0x94 ? m_unk0x98 : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_unk0x94;                 // 0x94
+    CUnkSceneNode* m_unk0x98; // 0x98
+};
+
+struct CUnkScriptTarget {
+    char m_unk0x00[0x08];
+    CUnkScriptSceneObject* m_object; // 0x08
+    void* m_marker;                  // 0x0c
+    DaviString m_name;               // 0x10
+    char m_unk0x14[0x20 - 0x14];
+    float m_progress; // 0x20
+    char m_unk0x24;
+    bool m_active; // 0x25
+    bool m_done;   // 0x26
+};
+
 class CUnkScriptTargets {
 public:
     void Unk0x0041db20(const DaviString& p_name, CUnkScriptVector p_move);
@@ -184,6 +223,35 @@ public:
     void Unk0x0041d9b0(const DaviString& p_name);
     void Unk0x0041da80(const DaviString& p_name);
     void Unk0x0041dad0(const DaviString& p_name);
+
+    // Goes on to the next active target, if there is one.
+    void Advance()
+    {
+        if (m_count) {
+            if (m_current >= 0 && m_current < (int) m_count && m_items[m_current]->m_marker) {
+                reinterpret_cast<CLeaf0x00436d10*>(m_items[m_current]->m_marker)->Unk0x00436d10();
+            }
+            for (unsigned int tried = 0; tried < m_count; tried++) {
+                m_current++;
+                if (m_current < 0 || m_current >= (int) m_count) {
+                    m_current = 0;
+                }
+                if (m_items[m_current]->m_active) {
+                    if (m_items[m_current]->m_marker) {
+                        reinterpret_cast<CLeaf0x00436cf0*>(m_items[m_current]->m_marker)->Unk0x00436cf0();
+                    }
+                    return;
+                }
+            }
+            m_current = -1;
+        }
+    }
+
+    char m_unk0x00[0x08];
+    CUnkScriptTarget** m_items; // 0x08
+    unsigned int m_count;       // 0x0c
+    char m_unk0x10[0x14 - 0x10];
+    int m_current; // 0x14
 };
 
 struct CUnkScriptBody {
@@ -494,24 +562,60 @@ void CKittVehicle::Unk0x00430740(int p_unk)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0041d8f0
+// FUNCTION: KNIGHTRIDER 0x0041d8f0
 void CUnkScriptTargets::Unk0x0041d8f0(const DaviString& p_name)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            m_items[i]->m_active = true;
+            if (m_current < 0) {
+                Advance();
+            }
+            return;
+        }
+    }
 }
 
-// STUB: KNIGHTRIDER 0x0041d9b0
+// FUNCTION: KNIGHTRIDER 0x0041d9b0
 void CUnkScriptTargets::Unk0x0041d9b0(const DaviString& p_name)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            m_items[i]->m_active = false;
+            Advance();
+            return;
+        }
+    }
 }
 
-// STUB: KNIGHTRIDER 0x0041da80
+// FUNCTION: KNIGHTRIDER 0x0041da80
 void CUnkScriptTargets::Unk0x0041da80(const DaviString& p_name)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            m_items[i]->m_done = true;
+            return;
+        }
+    }
 }
 
-// STUB: KNIGHTRIDER 0x0041dad0
+// FUNCTION: KNIGHTRIDER 0x0041dad0
 void CUnkScriptTargets::Unk0x0041dad0(const DaviString& p_name)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            m_items[i]->m_done = false;
+            return;
+        }
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00435a20
@@ -525,14 +629,32 @@ float Unk0x004cbad0(float p_value, float p_low, float p_high)
     return p_value;
 }
 
-// STUB: KNIGHTRIDER 0x0041db20
+// FUNCTION: KNIGHTRIDER 0x0041db20
 void CUnkScriptTargets::Unk0x0041db20(const DaviString& p_name, CUnkScriptVector p_move)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            CUnkScriptTarget* target = m_items[i];
+            target->m_object->Node()->m_position = p_move;
+            target->m_object->Node()->Unk0x0056af70(0.0f, true);
+            return;
+        }
+    }
 }
 
-// STUB: KNIGHTRIDER 0x0041dbd0
+// FUNCTION: KNIGHTRIDER 0x0041dbd0
 void CUnkScriptTargets::Unk0x0041dbd0(const DaviString& p_name, float p_progress)
 {
+    for (unsigned int i = 0; i < m_count; i++) {
+        CUnkScriptTarget* target = m_items[i];
+        const char* name = p_name.Text();
+        if (!_strcmpi(target->m_name.Text(), name)) {
+            m_items[i]->m_progress = p_progress;
+            return;
+        }
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00556d50
