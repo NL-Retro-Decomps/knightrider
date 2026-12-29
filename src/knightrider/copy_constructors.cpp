@@ -87,19 +87,22 @@ public:
 
 struct CUnkPooledString;
 
-int CompareUnk0x004e10f0(CUnkPooledString* p_item, const DaviString& p_name);
+int CompareUnk0x004e10f0(DaviString p_item, const DaviString& p_name);
 
 // VTABLE: KNIGHTRIDER 0x00613c04
 class CDaviStringPool : public CDaviRC {
 public:
     CDaviStringPool();
 
-    DaviSortedArray<CUnkPooledString*, DaviString> m_strings; // 0x08
+    DaviSortedArray<DaviString, DaviString> m_strings; // 0x08
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004e1180
+// CDaviStringPool::`scalar deleting destructor'
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004e10f0
-int CompareUnk0x004e10f0(CUnkPooledString* p_item, const DaviString& p_name)
+int CompareUnk0x004e10f0(DaviString p_item, const DaviString& p_name)
 {
     return 0;
 }
