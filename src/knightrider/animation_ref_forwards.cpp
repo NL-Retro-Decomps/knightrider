@@ -211,12 +211,12 @@ struct CUnkOffsetPoint {
     int m_point;
 };
 
-void Unk0x004ab940(int* p_first, int* p_second, int* p_third);
+float Unk0x004ab940(int* p_first, int* p_second, int* p_third); // leaf_methods_three.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004abbf0
-void Unk0x004abbf0(CUnkOffsetPoint* p_first, CUnkOffsetPoint* p_second, CUnkOffsetPoint* p_third)
+float Unk0x004abbf0(CUnkOffsetPoint* p_first, CUnkOffsetPoint* p_second, CUnkOffsetPoint* p_third)
 {
-    Unk0x004ab940(&p_first->m_point, &p_second->m_point, &p_third->m_point);
+    return Unk0x004ab940(&p_first->m_point, &p_second->m_point, &p_third->m_point);
 }
 
 class CUnkNode;
