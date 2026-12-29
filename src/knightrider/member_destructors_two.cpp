@@ -97,9 +97,12 @@ CDaviGameLevelVizMgr::CEffectCone::CEffectCone()
 
 class CAppTargetTracker {
 public:
+    // VTABLE: KNIGHTRIDER 0x0060ede8
     class CTarget : public CDaviRC {
     public:
         CTarget();
+        CTarget(int p_unk0x08, int p_unk0x0c, int p_unk0x18, const DaviString& p_unk0x10,
+                const DaviString& p_unk0x14, const DaviString& p_unk0x1c);
 
         int m_unk0x08;
         int m_unk0x0c;
@@ -107,10 +110,22 @@ public:
         DaviString m_unk0x14;
         int m_unk0x18;
         DaviString m_unk0x1c;
+        int m_unk0x20;
+        bool m_unk0x24;
+        bool m_unk0x25;
+        bool m_unk0x26;
     };
 };
 
 CAppTargetTracker::CTarget::CTarget()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0041dc30
+CAppTargetTracker::CTarget::CTarget(int p_unk0x08, int p_unk0x0c, int p_unk0x18, const DaviString& p_unk0x10,
+                                    const DaviString& p_unk0x14, const DaviString& p_unk0x1c)
+    : m_unk0x08(p_unk0x08), m_unk0x0c(p_unk0x0c), m_unk0x10(p_unk0x10), m_unk0x14(p_unk0x14), m_unk0x18(p_unk0x18),
+      m_unk0x1c(p_unk0x1c), m_unk0x20(0), m_unk0x25(false), m_unk0x26(true)
 {
 }
 

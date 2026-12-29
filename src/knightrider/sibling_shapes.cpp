@@ -1501,3 +1501,138 @@ float CUnkSpeedCurve::Unk0x00430150(float p_from, float p_to, float p_low, float
     float slope = (p_high - p_low) / (p_to - p_from);
     return slope * value + (p_low - slope * p_from);
 }
+
+class CUnkDeformedMesh {
+public:
+    char m_unk0x00[0x08];
+    unsigned short m_count; // 0x08
+    char m_unk0x0a[0x1c - 0x0a];
+    void* m_vertices; // 0x1c
+    unsigned short Count() const { return m_count; }
+    char m_unk0x20[0x2e - 0x20];
+    unsigned char m_flags; // 0x2e
+};
+
+struct CUnkDeformedPart {
+    char m_unk0x00[0xe8];
+    CUnkDeformedMesh* m_mesh; // 0xe8
+};
+
+struct CUnkDeformValue {
+    int m_value;
+};
+
+class CUnkDeformer {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38(), V3c(), V40(), V44();
+    virtual bool V48();
+    virtual bool V4c(unsigned int p_count, void* p_vertices, CUnkDeformValue p_value);
+
+    void Unk0x004ef920(int p_unk);
+
+    char m_unk0x04[0xf0 - 4];
+    CUnkDeformedPart** m_parts; // 0xf0
+    int m_count;                // 0xf4
+    int m_unk0xf8;
+    CUnkDeformValue* m_values; // 0xfc
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ef920
+void CUnkDeformer::Unk0x004ef920(int p_unk)
+{
+    if (V48()) {
+        int count = m_count;
+        for (int i = 0; i < count; i++) {
+            CUnkDeformedPart* part = m_parts[i];
+            CUnkDeformValue value = m_values[i];
+            if (V4c(part->m_mesh->Count(), part->m_mesh->m_vertices, value)) {
+                part->m_mesh->m_flags |= 1;
+            }
+        }
+    }
+}
+
+struct CUnkPrioritized {
+    virtual void V00(), V04(), V08(), V0c(), V10();
+    virtual void V14();
+
+    int m_unk0x04;
+    int m_priority; // 0x08
+    char m_unk0x0c[0x58 - 0x0c];
+    float m_time; // 0x58
+
+    float Time() const { return m_time; }
+};
+
+class CUnkPriorityList {
+public:
+    void Unk0x004d79b0(int p_priority, float p_time);
+
+    char m_unk0x00[0x1c];
+    CUnkPrioritized** m_items; // 0x1c
+    int m_count;               // 0x20
+};
+
+// Calls the best of the items that come before the given priority and time.
+// FUNCTION: KNIGHTRIDER 0x004d79b0
+void CUnkPriorityList::Unk0x004d79b0(int p_priority, float p_time)
+{
+    CUnkPrioritized* best = 0;
+    for (int i = 0; i < m_count; i++) {
+        CUnkPrioritized* item = m_items[i];
+        if (!best) {
+            if (item->m_priority < p_priority || (item->m_priority == p_priority && item->m_time > p_time)) {
+                best = item;
+            }
+        }
+        else if (item->m_priority < best->m_priority ||
+                 (item->m_priority == best->m_priority && item->Time() > best->Time())) {
+            best = item;
+        }
+    }
+    if (best) {
+        best->V14();
+    }
+}
+
+// Counted without the -1 on its release, four references at once.
+class CUnkFourCounted {
+public:
+    virtual ~CUnkFourCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkFourRef {
+    ~CUnkFourRef()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkFourCounted* m_object;
+};
+
+class CUnk0x0048aff0 {
+public:
+    ~CUnk0x0048aff0();
+
+    CUnkFourRef m_unk0x00;
+    CUnkFourRef m_unk0x04;
+    CUnkFourRef m_unk0x08;
+    CUnkFourRef m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0048aff0
+CUnk0x0048aff0::~CUnk0x0048aff0()
+{
+}
