@@ -24,6 +24,8 @@ extern DaviString g_unk0x00659648;
 #include "shared_bases.h"
 
 class CUnk0x0051e0a0;
+
+class CUnk0x0051e0a0;
 extern CUnk0x0051e0a0 g_unk0x0065a8a0;
 
 extern CUnk0x0051e0a0 g_unk0x0065a8b0;
@@ -54,9 +56,9 @@ extern CUnk0x0051e0a0 g_unk0x0065a9c8;
 
 extern CUnk0x0051e0a0 g_unk0x0065a9d0;
 
-extern int g_unk0x0065a9d8;
+extern CUnk0x0051e0a0 g_unk0x0065a9d8;
 
-extern int g_unk0x0065a9f0;
+extern CUnk0x0051e0a0 g_unk0x0065a9f0;
 
 extern CUnk0x0051e0a0 g_unk0x0065a9f8;
 
@@ -66,7 +68,7 @@ extern CUnk0x0051e0a0 g_unk0x0065aa40;
 
 extern CUnk0x0051e0a0 g_unk0x0065aa58;
 
-extern int g_unk0x0065aa68;
+extern CUnk0x0051e0a0 g_unk0x0065aa68;
 
 extern CUnk0x0051e0a0 g_unk0x0065aa90;
 
@@ -221,7 +223,7 @@ void* NiWireframeProperty::Unk0x0048a130()
 // FUNCTION: KNIGHTRIDER 0x00490a70
 void* CDaviMenuObject::Unk0x00490a70()
 {
-    return &g_unk0x0065aa68;
+    return reinterpret_cast<int*>(&g_unk0x0065aa68);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00491350
@@ -238,7 +240,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00491940
 void* CDaviMenuNode::Unk0x00491940()
 {
-    return &g_unk0x0065a9f0;
+    return reinterpret_cast<int*>(&g_unk0x0065a9f0);
 }
 
 class CDaviMenuControl {
@@ -383,7 +385,7 @@ void* CDaviMenuFocusFollowerType::Unk0x0049ddf0()
 // FUNCTION: KNIGHTRIDER 0x0049de40
 void* CDaviMenuNodeType::Unk0x0049de40()
 {
-    return &g_unk0x0065a9d8;
+    return reinterpret_cast<int*>(&g_unk0x0065a9d8);
 }
 
 class CDaviMenuFocusFollower {
