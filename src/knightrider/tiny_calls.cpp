@@ -385,6 +385,71 @@ public:
     bool m_hidden; // 0x218
 };
 
+class CDaviMenuControl;
+
+template <class T>
+class CUnkRefProxy : public CDaviRC {
+public:
+    T* m_object; // 0x08
+};
+
+template <class T>
+class CUnkObjectPtr {
+public:
+    bool IsNull() const { return !m_proxy.Get() || !m_proxy->m_object; }
+    T* operator->() const { return m_proxy->m_object; }
+
+    CDaviRCPtr<CUnkRefProxy<T> > m_proxy; // 0x00
+};
+
+class CDaviMenuControl {
+public:
+    virtual ~CDaviMenuControl();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual int Unk0x7c(); // name guessed
+
+    char m_unk0x04[0xd4 - 0x04];
+    CUnkObjectPtr<CDaviMenuControl> m_parent; // 0xd4; name guessed
+};
+
+// FUNCTION: KNIGHTRIDER 0x004922a0
+int CDaviMenuControl::Unk0x7c()
+{
+    if (!m_parent.IsNull()) {
+        return m_parent->Unk0x7c();
+    }
+    return 0;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004922c0
 void CUnkVisible::Unk0x004922c0(int p_unused)
 {
