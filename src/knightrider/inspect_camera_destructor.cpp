@@ -81,10 +81,12 @@ struct CUnkInspectRef {
     CDaviRCPtr<CFixedProperty> m_user;
 };
 
-struct CUnkInspectScene {
-    ~CUnkInspectScene();
+// The scene of counted_constructors_two.cpp, held by value.
+class CDaviNiScene {
+public:
+    virtual ~CDaviNiScene();
 
-    char m_unk0x00[0x30];
+    char m_unk0x04[0x2c];
 };
 
 struct CUnkMenuValue {
@@ -116,7 +118,7 @@ public:
 
     int m_unk0x0c;
     CUnkInspectRef m_unk0x10;
-    CUnkInspectScene m_unk0x14;
+    CDaviNiScene m_unk0x14;
     CDaviRCPtr<CUnkPlainInspect> m_unk0x44;
     CDaviRCPtr<CUnkPlainInspect> m_unk0x48;
     CDaviRCPtr<CUnkPlainInspect> m_unk0x4c;
