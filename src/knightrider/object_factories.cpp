@@ -262,11 +262,6 @@ CGeneralVehicleType::~CGeneralVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x00421f20
 // CGeneralVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004224c0
-CGeneralVehicle::~CGeneralVehicle()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004224a0
 // CGeneralVehicle::`scalar deleting destructor'
 

@@ -60,11 +60,6 @@ bool CAppGameStateMCMessage::Unk0x00540000(int p_value, int p_unused)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00415390
-CAppGameStatePause::~CAppGameStatePause()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00415370
 // CAppGameStatePause::`scalar deleting destructor'
 

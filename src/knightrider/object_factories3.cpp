@@ -393,11 +393,6 @@ CEffectDeformerBend::~CEffectDeformerBend()
 // SYNTHETIC: KNIGHTRIDER 0x004eeff0
 // CEffectDeformerBend::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004fa120
-CEffectTrail::~CEffectTrail()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004fa100
 // CEffectTrail::`scalar deleting destructor'
 
@@ -432,11 +427,6 @@ CVehicle::~CVehicle()
 
 // SYNTHETIC: KNIGHTRIDER 0x0050f670
 // CVehicle::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x0051f990
-CAICheapTrafficVehicleType::~CAICheapTrafficVehicleType()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0051f970
 // CAICheapTrafficVehicleType::`scalar deleting destructor'
