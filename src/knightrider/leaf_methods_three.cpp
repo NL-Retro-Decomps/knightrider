@@ -1768,25 +1768,25 @@ CUnkNamedRecord* CUnkNamedRecords::Unk0x004d4480(const DaviString& p_name) const
 
 class CUnkNumberedA : public CDaviRC {
 public:
-    float Unk0x004c7780(int p_value);
+    float Unk0x004c7780(float p_value);
 };
 
 class CUnkRoundRobinOwner {
 public:
     CDaviRCPtr<CUnkNumberedA> Unk0x004c68b0(int p_number); // round_robin_rows.cpp
-    float Unk0x004c6610(int p_number, int p_value);
+    float Unk0x004c6610(int p_number, float p_value);
 };
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004c7780
-float CUnkNumberedA::Unk0x004c7780(int p_value)
+float CUnkNumberedA::Unk0x004c7780(float p_value)
 {
     return 0.0f;
 }
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004c6610
-float CUnkRoundRobinOwner::Unk0x004c6610(int p_number, int p_value)
+float CUnkRoundRobinOwner::Unk0x004c6610(int p_number, float p_value)
 {
     CDaviRCPtr<CUnkNumberedA> item = Unk0x004c68b0(p_number);
     return item->Unk0x004c7780(p_value);
