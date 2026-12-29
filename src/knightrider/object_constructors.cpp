@@ -64,10 +64,11 @@ public:
     int m_unk0xd0;
 };
 
+// The game calls it CGOController (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00616388
-class CUnkObject0x0052de90 : public CDaviGameObject {
+class CGOController : public CDaviGameObject {
 public:
-    CUnkObject0x0052de90(int p_unk, void* p_owner);
+    CGOController(int p_unk, void* p_owner);
 
     DaviString m_unk0xc4;
     int m_unk0xc8;
@@ -118,7 +119,7 @@ CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052de90
-CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
+CGOController::CGOController(int p_unk, void* p_owner)
     : CDaviGameObject(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xc8(0), m_unk0xcc(false)
 {
 }

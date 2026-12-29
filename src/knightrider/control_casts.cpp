@@ -11,9 +11,10 @@ class CUnk0x0051e0a0;
 
 extern CUnk0x0051e0a0 g_unk0x0065a9e0;
 
-class CUnkObject0x0052de90 {
+// The game calls it CGOController (from its RTTI).
+class CGOController {
 public:
-    CUnkObject0x0052de90(int p_unk, void* p_owner);
+    CGOController(int p_unk, void* p_owner);
 
     char m_unk0x00[0xd0];
 };
@@ -106,13 +107,13 @@ CUnkObject0x00552a00::CUnkObject0x00552a00(int p_unk, void* p_owner)
 
 class CUnk0x0052db50 {
 public:
-    CUnkObject0x0052de90* Unk0x0052db50(int p_unk);
+    CGOController* Unk0x0052db50(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052db50
-CUnkObject0x0052de90* CUnk0x0052db50::Unk0x0052db50(int p_unk)
+CGOController* CUnk0x0052db50::Unk0x0052db50(int p_unk)
 {
-    return new CUnkObject0x0052de90(p_unk, this);
+    return new CGOController(p_unk, this);
 }
 
 class CUnk0x0052e850 {

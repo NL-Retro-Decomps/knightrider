@@ -167,19 +167,6 @@ CAppCameraPropertyStaticKnightVision::~CAppCameraPropertyStaticKnightVision()
 // SYNTHETIC: KNIGHTRIDER 0x00404b60
 // CAppCameraPropertyStaticKnightVision::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticSuperPursuitMode {
-public:
-    virtual ~CAppCameraPropertyStaticSuperPursuitMode();
-};
-
-// STUB: KNIGHTRIDER 0x004057b0
-CAppCameraPropertyStaticSuperPursuitMode::~CAppCameraPropertyStaticSuperPursuitMode()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00405790
-// CAppCameraPropertyStaticSuperPursuitMode::`scalar deleting destructor'
-
 class CAppCameraPropertyStaticTargetInspect {
 public:
     virtual ~CAppCameraPropertyStaticTargetInspect();
@@ -223,19 +210,6 @@ CAppCameraPropertyStaticSubtitles::~CAppCameraPropertyStaticSubtitles()
 
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
-
-class CAppGameLevel {
-public:
-    virtual ~CAppGameLevel();
-};
-
-// STUB: KNIGHTRIDER 0x0040b540
-CAppGameLevel::~CAppGameLevel()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0040b520
-// CAppGameLevel::`scalar deleting destructor'
 
 class CAppGameStateBriefing {
 public:
@@ -444,32 +418,6 @@ CDaviCameraPropertyDynamicFollowStatic::~CDaviCameraPropertyDynamicFollowStatic(
 
 // SYNTHETIC: KNIGHTRIDER 0x0041f4d0
 // CDaviCameraPropertyDynamicFollowStatic::`scalar deleting destructor'
-
-class CDaviGameObjectCinematicDirector {
-public:
-    virtual ~CDaviGameObjectCinematicDirector();
-};
-
-// STUB: KNIGHTRIDER 0x00420190
-CDaviGameObjectCinematicDirector::~CDaviGameObjectCinematicDirector()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00420170
-// CDaviGameObjectCinematicDirector::`scalar deleting destructor'
-
-class CDebugMenuItem {
-public:
-    virtual ~CDebugMenuItem();
-};
-
-// STUB: KNIGHTRIDER 0x004209e0
-CDebugMenuItem::~CDebugMenuItem()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004209c0
-// CDebugMenuItem::`scalar deleting destructor'
 
 class CGOSpawner {
 public:
@@ -1188,6 +1136,11 @@ CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
 // SYNTHETIC: KNIGHTRIDER 0x004f78f0
 // CEffectParticleTrailSettings::`scalar deleting destructor'
 
+class CUnkGearItem {
+public:
+    virtual ~CUnkGearItem();
+};
+
 class CAudibleVehicleEngine {
 public:
     class CGearAudioSource {
@@ -1195,9 +1148,14 @@ public:
         virtual ~CGearAudioSource();
     };
 
+    // VTABLE: KNIGHTRIDER 0x00614b54
     class CGearAudio {
     public:
+        CGearAudio();
         virtual ~CGearAudio();
+
+        DaviArray<CUnkGearItem*> m_items;   // 0x04
+        DaviArray<CUnkGearItem*> m_unk0x10; // 0x10
     };
 
     virtual ~CAudibleVehicleEngine();
@@ -1320,9 +1278,18 @@ CAudibleVehicleEngine::CGearAudioSource::~CGearAudioSource()
 // SYNTHETIC: KNIGHTRIDER 0x004fe760
 // CAudibleVehicleEngine::CGearAudioSource::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004fe830
+// FUNCTION: KNIGHTRIDER 0x004fe7f0
+CAudibleVehicleEngine::CGearAudio::CGearAudio()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fe830
 CAudibleVehicleEngine::CGearAudio::~CGearAudio()
 {
+    for (int i = 0; i < m_items.Count(); i++) {
+        delete m_items[i];
+    }
+    m_items.Clear(true);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fe810
