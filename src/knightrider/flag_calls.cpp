@@ -140,6 +140,8 @@ public:
     void Unk0x005337b0();
     void Unk0x00533890();
     void Unk0x00533ad0();
+    void Unk0x00533420();
+    void Unk0x00533550();
     void Unk0x00533b60();
     void Unk0x00533d60();
     void Unk0x00533dc0();
@@ -628,6 +630,38 @@ void CUnk0x00532ff0::Unk0x00533680()
     }
     if (m_unk0x34->m_unk0x14) {
         reinterpret_cast<CUnk0x00533e50*>(this)->Unk0x00533e50();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00533420
+void CUnk0x00532ff0::Unk0x00533420()
+{
+    if (m_unk0x34->m_unk0x14) {
+        if (m_unk0x2c == 1) {
+            Unk0x00533830();
+        }
+        else if (m_unk0x38->Unk0x24()) {
+            Unk0x005339f0();
+        }
+        else {
+            Unk0x00533ad0();
+        }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00533550
+void CUnk0x00532ff0::Unk0x00533550()
+{
+    if (m_unk0x34->m_unk0x14) {
+        if (m_unk0x2c == 1) {
+            Unk0x00533830();
+        }
+        else if (m_unk0x38->Unk0x24()) {
+            Unk0x00533b60();
+        }
+        else {
+            Unk0x00533ad0();
+        }
     }
 }
 
