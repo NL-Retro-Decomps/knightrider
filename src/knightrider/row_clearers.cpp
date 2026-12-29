@@ -47,3 +47,16 @@ void CUnkRows0x00485bf0::Unk0x00485bf0()
     m_rows.Clear(false);
     m_unk0x00 = 0;
 }
+
+class CUnkRows0x004d88e0 {
+public:
+    void Unk0x004d88e0();
+
+    DaviArray<CDaviRCPtr<CDaviRC> > m_rows;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d88e0
+void CUnkRows0x004d88e0::Unk0x004d88e0()
+{
+    m_rows.Clear(false);
+}

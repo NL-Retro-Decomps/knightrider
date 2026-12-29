@@ -79,3 +79,23 @@ void CUnkAnimationStep<bool>::Reset()
         m_property->Back();
     }
 }
+
+// The carousel's step only does this while its two numbers differ.
+class CDaviMenuAnimationCarouselRef {
+public:
+    void Unk0x00493c30();
+
+    char m_unk0x00[0x10];
+    CUnkAnimatedProperty<int>* m_property; // 0x10
+    int m_value;                           // 0x14
+    int m_unk0x18;                         // 0x18
+    int m_unk0x1c;                         // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00493c30
+void CDaviMenuAnimationCarouselRef::Unk0x00493c30()
+{
+    if (m_unk0x18 != m_unk0x1c && m_property) {
+        m_property->Change(m_value);
+    }
+}
