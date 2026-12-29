@@ -1865,12 +1865,14 @@ public:
     DaviArray<int> m_c; // 0x2c
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004c9860
 CUnkThreeListsA::~CUnkThreeListsA()
 {
     m_a.Clear(false);
     m_b.Clear(false);
 }
+#pragma auto_inline(on)
 
 class CUnkThreeListsB {
 public:
@@ -1882,6 +1884,7 @@ public:
     DaviArray<int> m_c; // 0x24
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004c9c90
 CUnkThreeListsB::~CUnkThreeListsB()
 {
@@ -1889,6 +1892,7 @@ CUnkThreeListsB::~CUnkThreeListsB()
     m_b.Clear(false);
     m_c.Clear(false);
 }
+#pragma auto_inline(on)
 
 // Lists of items of one and of two words, with their copies. The names are ours.
 class CUnkWordsCopy {
@@ -3452,6 +3456,7 @@ public:
     DaviArray<int> m_list; // 0x48
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004ca480
 void CUnkThreeParts::Unk0x004ca480()
 {
@@ -3459,6 +3464,7 @@ void CUnkThreeParts::Unk0x004ca480()
     m_list.Clear(true);
     reinterpret_cast<CDaviObjectNoCopy*>(m_base)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
 }
+#pragma auto_inline(on)
 
 class CUnkStepper {
 public:
@@ -4797,6 +4803,8 @@ public:
         }
     }
 
+    void Unk0x0056af70(float p_time, bool p_unk); // maker_factory_methods.cpp
+
     int m_refs; // 0x04
 };
 
@@ -5203,5 +5211,164 @@ bool NiDaviPhysicsStreamable::Unk0x004d2150(void* p_unk)
         return false;
     }
     return true;
+}
+
+class CUnkHeardList {
+public:
+    void Unk0x004caf70();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004caf70
+void CUnkHeardList::Unk0x004caf70()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkManyLists {
+public:
+    void Unk0x004c9fb0();
+
+    char m_unk0x00[0x20];
+    DaviArray<int> m_first;  // 0x20
+    DaviArray<int> m_second; // 0x2c
+    char m_three[0x9c - 0x38]; // 0x38
+    char m_owned[0xb0 - 0x9c]; // 0x9c
+    char m_heard[0xd8 - 0xb0]; // 0xb0
+    char m_listsB[0x108 - 0xd8]; // 0xd8
+    char m_listsA[4];            // 0x108
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9fb0
+void CUnkManyLists::Unk0x004c9fb0()
+{
+    m_first.Clear(false);
+    m_second.Clear(false);
+    reinterpret_cast<CUnkThreeListsA*>(m_listsA)->~CUnkThreeListsA();
+    reinterpret_cast<CUnkThreeListsB*>(m_listsB)->~CUnkThreeListsB();
+    reinterpret_cast<CUnkHeardList*>(m_heard)->Unk0x004caf70();
+    reinterpret_cast<CDaviObjectNoCopy*>(m_owned)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
+    reinterpret_cast<CUnkThreeParts*>(m_three)->Unk0x004ca480();
+    m_second.Clear(true);
+    m_first.Clear(true);
+}
+
+class CUnkSessionHolder {
+public:
+    void Unk0x005534e0();
+    void Unk0x005533b0(CDaviRC* p_session);
+
+    char m_unk0x00[0x28];
+    CDaviRCPtr<CDaviRC> m_session; // 0x28
+    char m_unk0x2c[0x44 - 0x2c];
+    DaviArray<CDaviRCPtr<CDaviRC> > m_players; // 0x44
+    char m_unk0x50[0x75 - 0x50];
+    bool m_joined; // 0x75
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x005533b0
+void CUnkSessionHolder::Unk0x005533b0(CDaviRC* p_session)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x005534e0
+void CUnkSessionHolder::Unk0x005534e0()
+{
+    Unk0x005533b0(m_session.Get());
+    m_session = static_cast<CDaviRC*>(0);
+    m_players.Clear(false);
+    m_joined = false;
+}
+
+class CUnkSceneNodeTimer {
+public:
+    void Unk0x0056b1f0();
+    void Unk0x0056b5b0();
+};
+
+class CUnkIdleOwner {
+public:
+    CUnkIdleOwner* m_unk0x00[6];
+    int m_busy; // 0x18
+};
+
+struct CUnkIdleEntry {
+    char m_unk0x00[0x20];
+    CUnkIdleOwner* m_owner; // 0x20
+};
+
+class CUnkIdleSink {
+public:
+    virtual void Unused00();
+    virtual void Unused01();
+    virtual void Unused02();
+    virtual void Unused03();
+    virtual void Unused04();
+    virtual void Unused05();
+    virtual void Unused06();
+    virtual void Unused07();
+    virtual void Unused08();
+    virtual void Unused09();
+    virtual void Unused10();
+    virtual void Unused11();
+    virtual void Unused12();
+    virtual void Unused13();
+    virtual void Unused14();
+    virtual void Unused15();
+    virtual void Unused16();
+    virtual void Unused17();
+    virtual void Unused18();
+    virtual void Unused19();
+    virtual void Unused20();
+    virtual void Unused21();
+    virtual void Unused22();
+    virtual void Unused23();
+    virtual void Unused24();
+    virtual void Unused25();
+    virtual void Unused26();
+    virtual void Unused27();
+    virtual void Unused28();
+    virtual void Unused29();
+    virtual void Unused30();
+    virtual void Unused31();
+    virtual void Unused32();
+    virtual void Unused33();
+    virtual void Unused34();
+    virtual void Unused35();
+    virtual void Unused36();
+    virtual void Unused37();
+    virtual void Unused38();
+    virtual void Unk0x9c(CUnkIdleOwner* p_owner, int p_unk);
+};
+
+class CUnkIdleSweeper {
+public:
+    int Unk0x004aefb0();
+
+    char m_unk0x00[0x08];
+    DaviArray<CUnkIdleEntry*> m_entries; // 0x08
+    char m_unk0x14[0x20 - 0x14];
+    CUnkIdleSink* m_sink; // 0x20
+};
+
+// Hands every idle owner back and gives how many there were.
+// FUNCTION: KNIGHTRIDER 0x004aefb0
+int CUnkIdleSweeper::Unk0x004aefb0()
+{
+    int count = 0;
+    for (int i = 0; i < m_entries.Count(); i++) {
+        CUnkIdleOwner* owner = m_entries[i]->m_owner;
+        if (!owner->m_busy) {
+            m_sink->Unk0x9c(owner, 0);
+            count++;
+        }
+    }
+    CUnkIdleSink* sink = m_sink;
+    reinterpret_cast<CUnkSceneNode*>(sink)->Unk0x0056af70(0.0f, true);
+    reinterpret_cast<CUnkSceneNodeTimer*>(m_sink)->Unk0x0056b1f0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(m_sink)->Unk0x0056b5b0();
+    return count;
 }
 
