@@ -22,6 +22,8 @@ public:
     virtual void Unk0x08();
     // name guessed
     virtual void Unk0x004febc0(int p_value);
+    // name guessed
+    virtual void Unk0x004fec00(int p_value);
 
     char m_unk0x04[0x10];
     int* m_unk0x14; // name guessed
@@ -73,6 +75,16 @@ void CAudibleVehicleEngineOnFire::Unk0x004febc0(int p_value)
     if (m_unk0x28 && m_unk0x20 != -1) {
         int sound_index = m_unk0x14[m_unk0x20 * 3];
         reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[sound_index]->Unk0x30(p_value);
+    }
+}
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x004fec00
+void CAudibleVehicleEngineOnFire::Unk0x004fec00(int p_value)
+{
+    if (m_unk0x28 && m_unk0x20 != -1) {
+        int sound_index = m_unk0x14[m_unk0x20 * 3];
+        reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[sound_index]->Unk0x3c(p_value);
     }
 }
 
