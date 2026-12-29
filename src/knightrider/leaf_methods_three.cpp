@@ -7270,3 +7270,205 @@ void CUnkCarrier::Unk0x0048a150(CUnkSceneRoot* p_scene)
     }
 }
 
+class CUnkCharacter {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual CDaviSettingList* Unk0x5c();
+
+    void Unk0x00527550();
+    void Unk0x0051e4b0();
+    void Unk0x00527410();
+
+    char m_unk0x04[0xd4 - 0x04];
+    int m_number; // 0xd4
+    char m_unk0xd8[0x1ac - 0xd8];
+    DaviString m_title; // 0x1ac
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0051e4b0
+void CUnkCharacter::Unk0x0051e4b0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00527410
+void CUnkCharacter::Unk0x00527410()
+{
+}
+#pragma auto_inline(on)
+
+// Reads the character's name from the settings.
+// FUNCTION: KNIGHTRIDER 0x00527550
+void CUnkCharacter::Unk0x00527550()
+{
+    Unk0x0051e4b0();
+    DaviString name = DaviString::Format("Character%d", m_number);
+    m_title = Unk0x5c()->Unk0x004dc210("General")->Unk0x004dca10("Name", name.Text())->Unk0x004dd850();
+    Unk0x00527410();
+}
+
+class CUnk0x005323b0 {
+public:
+    bool Unk0x005323b0(); // trivial_methods.cpp
+};
+
+class CUnkWaypointList;
+class CDaviGameObjectWaypoint;
+
+class CUnkWaypointFinder {
+public:
+    CDaviGameObjectWaypoint* Unk0x00527f00(CUnkWaypointList* p_list, int p_id); // scene_object_casts.cpp
+};
+
+class CLeaf0x005105c0 {
+public:
+    void Unk0x005105c0(int p_unk1, unsigned char p_unk2); // leaf_getters_100c.cpp
+};
+
+struct CUnkRouteIndex {
+    char m_unk0x00[0x08];
+    CUnkWaypointList** m_lists; // 0x08
+};
+
+struct CUnkRouteTable {
+    char m_unk0x00[0x14];
+    CUnkRouteIndex* m_index; // 0x14
+};
+
+struct CUnkRouteOwner {
+    char m_unk0x00[0x58];
+    CUnk0x005323b0* m_turn; // 0x58
+    char m_unk0x5c[0x64 - 0x5c];
+    CUnkRouteTable* m_table; // 0x64
+};
+
+struct CUnkRouteUser {
+    char m_unk0x00[0x34];
+    CUnkRouteOwner* m_owner; // 0x34
+};
+
+struct CUnkWaypointRef {
+    char m_unk0x00[0x04];
+    int m_target; // 0x04
+};
+
+class CUnkRouteStart {
+public:
+    void Unk0x00527f70(CUnkRouteUser* p_user);
+
+    char m_unk0x00[0xe8];
+    int m_fallback; // 0xe8
+    int m_route;    // 0xec
+    unsigned char m_flag; // 0xf0
+};
+
+// Does not match yet: the original reads the route number later.
+// FUNCTION: KNIGHTRIDER 0x00527f70
+void CUnkRouteStart::Unk0x00527f70(CUnkRouteUser* p_user)
+{
+    if (m_route >= 0) {
+        CUnkRouteOwner* owner = p_user->m_owner;
+        CDaviGameObjectWaypoint* waypoint = reinterpret_cast<CUnkWaypointFinder*>(this)->Unk0x00527f00(
+            owner->m_table->m_index->m_lists[m_route], !owner->m_turn->Unk0x005323b0());
+        if (waypoint) {
+            reinterpret_cast<CLeaf0x005105c0*>(p_user)->Unk0x005105c0(
+                reinterpret_cast<CUnkWaypointRef*>(waypoint)->m_target, m_flag);
+        }
+    }
+    else {
+        reinterpret_cast<CLeaf0x005105c0*>(p_user)->Unk0x005105c0(m_fallback, m_flag);
+    }
+}
+
+struct CUnkAnswer;
+
+class CUnkAsked {
+public:
+    void Unk0x005053c0(CUnkAnswer* p_answer, int p_unk); // driver_and_wheel_methods.cpp
+};
+
+class CUnk0x005052f0 {
+public:
+    void Unk0x005052f0(void* p_unk, CDaviIniFile* p_file); // effect_settings.cpp
+};
+
+class CUnk0x0050a2c0 {
+public:
+    void Unk0x0050a2c0(CDaviIniFile* p_file); // settings_loaders.cpp
+};
+
+struct CUnkLoadRequest {
+    char m_unk0x00[0x14];
+    CDaviIniDiskFile* m_file; // 0x14
+    char m_unk0x18[0x50 - 0x18];
+    int m_extra; // 0x50
+    char m_unk0x54[0x58 - 0x54];
+    bool m_readOnly; // 0x58
+};
+
+struct CUnkLoadContext {
+    char m_unk0x00[0x08];
+    int m_value; // 0x08
+};
+
+class CUnkLoadedObject {
+public:
+    void Unk0x00504e10(CUnkLoadRequest* p_request, CUnkLoadContext* p_context);
+    void Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value);
+    void Unk0x00505030(CDaviIniDiskFile* p_file);
+
+    char m_unk0x00[0xf4];
+    char m_part[0x1f0 - 0xf4]; // 0xf4
+    char m_settings[0x1fc - 0x1f0]; // 0x1f0
+    int m_kind;                     // 0x1fc
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00504e90
+void CUnkLoadedObject::Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00505030
+void CUnkLoadedObject::Unk0x00505030(CDaviIniDiskFile* p_file)
+{
+}
+#pragma auto_inline(on)
+
+// Loads the object's settings, and writes back what was missing.
+// FUNCTION: KNIGHTRIDER 0x00504e10
+void CUnkLoadedObject::Unk0x00504e10(CUnkLoadRequest* p_request, CUnkLoadContext* p_context)
+{
+    Unk0x00504e90(m_part, p_request->m_file, &p_request->m_extra, p_context->m_value);
+    if (m_kind != 5 && !p_request->m_readOnly) {
+        reinterpret_cast<CUnk0x005052f0*>(this)->Unk0x005052f0(m_part, reinterpret_cast<CDaviIniFile*>(p_request->m_file));
+    }
+    reinterpret_cast<CUnkAsked*>(this)->Unk0x005053c0(reinterpret_cast<CUnkAnswer*>(m_part),
+                                                      reinterpret_cast<int>(p_request->m_file));
+    Unk0x00505030(p_request->m_file);
+    reinterpret_cast<CUnk0x0050a2c0*>(m_settings)->Unk0x0050a2c0(
+        reinterpret_cast<CDaviIniFile*>(p_request->m_file));
+    p_request->m_file->Save();
+}
