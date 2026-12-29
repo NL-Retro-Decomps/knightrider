@@ -512,12 +512,18 @@ int CUnkScriptValue::Unk0x00556b20()
     return 0;
 }
 
+// Matched in tiny_calls.cpp.
+class CUnkHolderUser {
+public:
+    void Unk0x00436420(int p_value);
+};
+
 // FUNCTION: KNIGHTRIDER 0x004363e0
 void CGOTogglePresence::Unk0x004363e0()
 {
     if (!*(char*)((char*)this + 0x138)) {
         *(char*)((char*)this + 0x138) = 1;
-        Unk0x00436420(1);
+        reinterpret_cast<CUnkHolderUser*>(this)->Unk0x00436420(1);
     }
 }
 
@@ -526,7 +532,7 @@ void CGOTogglePresence::Unk0x00436400()
 {
     if (*(char*)((char*)this + 0x138)) {
         *(char*)((char*)this + 0x138) = 0;
-        Unk0x00436420(0);
+        reinterpret_cast<CUnkHolderUser*>(this)->Unk0x00436420(0);
     }
 }
 
