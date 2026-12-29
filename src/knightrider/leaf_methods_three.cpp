@@ -2561,6 +2561,7 @@ struct CUnkStoredText {
     int m_unk0x04; // 0x04
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d1d60
 void CUnkStoredText::Unk0x004d1d60(CUnkArchive* p_archive)
 {
@@ -2570,6 +2571,7 @@ void CUnkStoredText::Unk0x004d1d60(CUnkArchive* p_archive)
     p_archive->m_in->Read(m_text, size);
     p_archive->Unk0x0059aec0(&m_unk0x04);
 }
+#pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d1db0
@@ -4676,6 +4678,7 @@ CUnkSoundBank* Unk0x004d6cc0(); // voice_factory.cpp
 class CUnkStoppingSound {
 public:
     void Unk0x004d2fc0();
+    void Unk0x004d3000(int p_a, int p_b, float p_level);
     bool IsStarted() const { return m_started; }
 
     char m_unk0x00[0x38];
@@ -5939,5 +5942,138 @@ public:
 void CUnkGoalHolder::Unk0x004f7040(int p_name, int p_unused)
 {
     m_item = Unk0x004f79d0(p_name, m_owner);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d3000
+void CUnkStoppingSound::Unk0x004d3000(int p_a, int p_b, float p_level)
+{
+    if (!IsStarted()) {
+        return;
+    }
+    if (p_level == -1.0f) {
+        if (reinterpret_cast<CLeaf0x004d73e0*>(Unk0x004d6cc0())->Unk0x004d73e0(0) && IsStarted()) {
+            reinterpret_cast<CLeaf0x004d73e0*>(Unk0x004d6cc0())->Unk0x004d72f0(0);
+        }
+    }
+    else {
+        if (reinterpret_cast<CLeaf0x004d73e0*>(Unk0x004d6cc0())->Unk0x004d73e0(9) && IsStarted()) {
+            reinterpret_cast<CLeaf0x004d73e0*>(Unk0x004d6cc0())->Unk0x004d72f0(9);
+        }
+    }
+}
+
+struct CUnkHeardEntry {
+    char m_unk0x00[0x20];
+    CUnk0x0056f730* m_sound; // 0x20
+    bool m_playing;          // 0x24
+};
+
+struct CUnkPlayerEntry {
+    char m_unk0x00[0x08];
+    CUnk0x0056f730* m_sound; // 0x08
+    char m_unk0x0c[0x69 - 0x0c];
+    bool m_playing; // 0x69
+};
+
+class CUnkSoundKeeper {
+public:
+    void Unk0x0048cb80();
+
+    char m_unk0x00[0x0c];
+    DaviArray<CUnkPlayerEntry*> m_players; // 0x0c
+    char m_unk0x18[0x5c - 0x18];
+    DaviArray<CUnkHeardEntry*> m_heard; // 0x5c
+    bool m_on;                          // 0x68
+};
+
+// FUNCTION: KNIGHTRIDER 0x0048cb80
+void CUnkSoundKeeper::Unk0x0048cb80()
+{
+    if (!m_on) {
+        return;
+    }
+    int i;
+    for (i = 0; i < m_heard.Count(); i++) {
+        CUnkHeardEntry* entry = m_heard[i];
+        if (entry && entry->m_playing) {
+            entry->m_sound->Unk0x0056f730();
+        }
+    }
+    int count = m_players.Count();
+    for (i = 0; i < count; i++) {
+        CUnkPlayerEntry* entry = m_players[i];
+        if (entry->m_sound && entry->m_playing) {
+            entry->m_sound->Unk0x0056f730();
+        }
+    }
+}
+
+class CUnkTakenRing {
+public:
+    int Unk0x00603c60(unsigned short p_index);
+    bool Unk0x00603aa0(int p_index);
+
+    char m_unk0x00[0x0c];
+    unsigned short m_size; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00603aa0
+bool CUnkTakenRing::Unk0x00603aa0(int p_index)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+// Whether neither neighbour of a place in the ring is taken.
+// FUNCTION: KNIGHTRIDER 0x00603c60
+int CUnkTakenRing::Unk0x00603c60(unsigned short p_index)
+{
+    if (!Unk0x00603aa0((p_index + 1) % m_size)) {
+        if (!Unk0x00603aa0(p_index == 0 ? m_size - 1 : p_index - 1)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+struct CUnkLoadedText {
+    CUnkLoadedText() : m_key(0) {}
+
+    int m_key;
+    DaviString m_name; // 0x04
+};
+
+class CUnkTextLoader {
+public:
+    void Unk0x004d20b0(CUnkArchive* p_archive);
+    void Unk0x0056c1c0(CUnkArchive* p_archive);
+    void Unk0x004d1f40(CUnkLoadedText* p_text);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056c1c0
+void CUnkTextLoader::Unk0x0056c1c0(CUnkArchive* p_archive)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d1f40
+void CUnkTextLoader::Unk0x004d1f40(CUnkLoadedText* p_text)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original calls the destructor of the whole record (0x004d1d50).
+// FUNCTION: KNIGHTRIDER 0x004d20b0
+void CUnkTextLoader::Unk0x004d20b0(CUnkArchive* p_archive)
+{
+    Unk0x0056c1c0(p_archive);
+    int count;
+    p_archive->m_in->Read(&count, 4);
+    for (int i = 0; i < count; i++) {
+        CUnkLoadedText text;
+        reinterpret_cast<CUnkStoredText*>(&text.m_name)->Unk0x004d1d60(p_archive);
+        Unk0x004d1f40(&text);
+    }
 }
 
