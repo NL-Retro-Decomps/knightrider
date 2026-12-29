@@ -800,7 +800,7 @@ void CUnkFormSlider::Unk0x0053baf0(float p_value)
 
 class CUnkCallee0x0053b9a0 {
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053bbb0

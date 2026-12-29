@@ -151,7 +151,7 @@ void CUnk0x00546f50::Unk0x00546f50(int p_unk)
 
 class CUnkCallee0x0053b9a0 { // name guessed
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 class CUnk0x0053dff0 { // name guessed

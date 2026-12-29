@@ -61,3 +61,38 @@ void CUnkNodeUser::Unk0x0051c830(CUnkLookup* p_lookup)
     p_lookup->m_value0 = data->m_unk0x04;
     p_lookup->m_value1 = data->m_unk0x08;
 }
+
+class CUnkTagged {
+public:
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+class CUnkTaggedList {
+public:
+    CUnkTagged* Unk0x0051bdb0(int p_tag) const; // tiny_methods3.cpp
+};
+
+struct CUnkTaggedLookup {
+    CUnkLookup m_lookup;
+    int m_tag; // 0x14
+};
+
+class CUnkTaggedNodeUser {
+public:
+    void Unk0x0051c800(CUnkTaggedLookup* p_lookup);
+
+    int m_unk0x00;
+    CUnkNodeOwner0x0051c780* m_owner; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051c800
+void CUnkTaggedNodeUser::Unk0x0051c800(CUnkTaggedLookup* p_lookup)
+{
+    CUnkTaggedList* list = reinterpret_cast<CUnkTaggedList*>(
+        m_owner->Unk0x0051c780(p_lookup->m_lookup.m_first, p_lookup->m_lookup.m_second));
+    CUnkTagged* found = list->Unk0x0051bdb0(p_lookup->m_tag);
+    p_lookup->m_lookup.m_value0 = found->m_unk0x04;
+    p_lookup->m_lookup.m_value1 = found->m_unk0x08;
+}

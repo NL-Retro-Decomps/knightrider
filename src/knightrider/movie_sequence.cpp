@@ -104,11 +104,6 @@ void CUnk0x00420450::Unk0x00420450(void* p_position)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d29f0
-void CUnk0x004d2870::Unk0x004d29f0(const char* p_name, int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004321f0
 void CUnkMovieSequence::Unk0x004321f0(CUnkFrame* p_frame, float p_rate)
 {
