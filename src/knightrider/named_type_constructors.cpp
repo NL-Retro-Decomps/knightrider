@@ -468,7 +468,7 @@ CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e280(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00424e20
+// FUNCTION: KNIGHTRIDER 0x00424e20
 CGOPopUpMarkerType::~CGOPopUpMarkerType()
 {
 }
@@ -476,7 +476,7 @@ CGOPopUpMarkerType::~CGOPopUpMarkerType()
 // SYNTHETIC: KNIGHTRIDER 0x00424e00
 // CGOPopUpMarkerType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00425d40
+// FUNCTION: KNIGHTRIDER 0x00425d40
 CGOSpawnerType::~CGOSpawnerType()
 {
 }

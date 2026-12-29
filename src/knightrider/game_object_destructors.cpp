@@ -118,9 +118,13 @@ public:
     virtual ~CDaviGameObjectPhysics();
 };
 
-class CRaceGameObjectEntityType {
+// The destructor of the base is the one the classes between leave in place (0x004bde50).
+class CDaviGameObjectType {
 public:
-    virtual ~CRaceGameObjectEntityType();
+    virtual ~CDaviGameObjectType();
+};
+
+class CRaceGameObjectEntityType : public CDaviGameObjectType {
 };
 
 class CUnkMember0x00488cf0 {

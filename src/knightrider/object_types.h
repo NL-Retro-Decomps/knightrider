@@ -4,6 +4,9 @@
 #ifndef OBJECT_TYPES_H
 #define OBJECT_TYPES_H
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 class CAppLegalTextWindow;
@@ -51,8 +54,19 @@ public:
 class CUnk0x004dd960 {
 public:
     CUnk0x004dd960();
+    ~CUnk0x004dd960()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
 
-    int m_unk0x00[6];
+    CDaviRCPtr<CDaviRC>* m_items; // 0x00
+    int m_count;                  // 0x04
+    int m_capacity;               // 0x08
+    int m_unk0x0c[3];
 };
 
 // What CDaviGameObjectType::Unk0x004ad690 releases. Its destructor is the first virtual function and its count is

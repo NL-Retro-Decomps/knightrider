@@ -432,22 +432,6 @@ CLeaf0x004d7dc0* CLeaf0x004d7dc0::Unk0x004d7dc0()
 
 
 
-class CLeaf0x004e15c0 { // name guessed
-public:
-    CLeaf0x004e15c0* Unk0x004e15c0(unsigned char p_unk); // name guessed
-
-    char m_unk0x00[0x4];
-    unsigned char m_unk0x04; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004e15c0
-CLeaf0x004e15c0* CLeaf0x004e15c0::Unk0x004e15c0(unsigned char p_unk)
-{
-    m_unk0x04 = p_unk;
-    *(int*)this = 0x613c0c;;
-    return this;
-}
-
 class CLeaf0x004e23e0 { // name guessed
 public:
     CLeaf0x004e23e0* Unk0x004e23e0(); // name guessed
