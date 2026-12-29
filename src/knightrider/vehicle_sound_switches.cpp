@@ -395,3 +395,52 @@ void CUnkSpeedSound::Unk0x004fd010(bool& p_playing, const bool& p_wanted, int p_
         p_playing = true;
     }
 }
+
+class CUnkPairedSounds {
+public:
+    void Unk0x004ff4d0(bool p_on);
+
+    char m_unk0x00[0x14];
+    int m_first;  // 0x14
+    int m_second; // 0x18
+    bool m_playing; // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff4d0
+void CUnkPairedSounds::Unk0x004ff4d0(bool p_on)
+{
+    if (m_playing && !p_on) {
+        Bank()->m_sounds[m_first]->Unk0x004d36b0();
+        int second = m_second;
+        Bank()->m_sounds[second]->Unk0x004d36b0();
+    }
+}
+
+class CUnkSingleSound {
+public:
+    void Unk0x004c04f0(bool p_on);
+
+    char m_unk0x00[0x08];
+    bool m_playing; // 0x08
+    char m_unk0x09[0x10 - 0x09];
+    int m_sound; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c04f0
+void CUnkSingleSound::Unk0x004c04f0(bool p_on)
+{
+    if (p_on) {
+        if (m_sound == -1) {
+            return;
+        }
+        Bank()->m_sounds[m_sound]->Unk0x004d3680(1);
+        m_playing = true;
+    }
+    else {
+        if (m_sound == -1) {
+            return;
+        }
+        Bank()->m_sounds[m_sound]->Unk0x004d36b0();
+        m_playing = false;
+    }
+}

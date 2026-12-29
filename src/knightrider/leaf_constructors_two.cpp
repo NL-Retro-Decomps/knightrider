@@ -191,6 +191,7 @@ struct CUnkPooledRefs {
     int m_capacity;               // 0x08
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d8810
 void CUnkPooledRefs::Unk0x004d8810()
 {
@@ -199,4 +200,35 @@ void CUnkPooledRefs::Unk0x004d8810()
     m_capacity = 0;
     m_count = 0;
     m_items = 0;
+}
+#pragma auto_inline(on)
+
+class CVoiceManager {
+public:
+    virtual ~CVoiceManager(); // voice_manager_destructor.cpp
+
+    char m_unk0x04[0x28];
+};
+
+// Sixty-four names, the voices and a row of counted pointers, taken apart by hand.
+class CUnk0x004d6c80 {
+public:
+    ~CUnk0x004d6c80();
+
+    char m_unk0x00[0x20];
+    char m_names[64 * sizeof(DaviString)]; // 0x20: DaviString[64]
+    char m_unk0x120[0x268 - 0x120];
+    char m_voices[0x294 - 0x268]; // 0x268: CVoiceManager
+    CUnkPooledRefs m_objects;     // 0x294
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d6c80
+CUnk0x004d6c80::~CUnk0x004d6c80()
+{
+    m_objects.Unk0x004d8810();
+    reinterpret_cast<CVoiceManager*>(m_voices)->CVoiceManager::~CVoiceManager();
+    DaviString* name = reinterpret_cast<DaviString*>(m_unk0x120);
+    for (int i = 64; i > 0; i--) {
+        (--name)->~DaviString();
+    }
 }
