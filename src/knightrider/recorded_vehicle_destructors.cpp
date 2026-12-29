@@ -129,6 +129,55 @@ CAppCameraPropertyStaticDisableKitt::CAppCameraPropertyStaticDisableKitt() : CDa
 {
 }
 
+class CUnk0x004397f0 {
+public:
+    void Unk0x004397f0(); // matched in small_methods.cpp
+};
+
+struct CUnkPlaybackModel {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60(int p_first, int p_second);
+
+    char m_unk0x04[0x10];
+    unsigned short m_flags; // 0x14
+};
+
+struct CUnkPlayback {
+    CUnkPlaybackModel* Model() const { return m_hasModel ? m_model : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasModel; // 0x94
+    char m_unk0x95[3];
+    CUnkPlaybackModel* m_model; // 0x98
+    char m_unk0x9c[0x3cc - 0x9c];
+    int m_recording; // 0x3cc
+    char m_unk0x3d0;
+    bool m_playing; // 0x3d1
+};
+
 #pragma auto_inline(off)
 
 // STUB: KNIGHTRIDER 0x0043a2d0
@@ -136,9 +185,15 @@ void CRecordedVehicle::Unk0x0043a2d0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0043a670
+// FUNCTION: KNIGHTRIDER 0x0043a670
 void CPlayedBackVehicle::Unk0x0043a670()
 {
+    CUnkPlayback* playback = reinterpret_cast<CUnkPlayback*>(this);
+    if (playback->m_playing) {
+        reinterpret_cast<CUnk0x004397f0*>(&playback->m_recording)->Unk0x004397f0();
+        playback->Model()->m_flags |= 1;
+        playback->Model()->Unk0x60(0, 1);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a290
