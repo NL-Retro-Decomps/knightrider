@@ -70,17 +70,35 @@ CDaviSoundProperty::CDaviSoundProperty()
 // SYNTHETIC: KNIGHTRIDER 0x00413bc0
 // CDaviSoundProperty::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x006166b4
 class CCampaign : public CDaviRC {
 public:
     CCampaign();
+    CCampaign(void* p_unk);
 
-    char m_unk0x08[0x8];
+    void Unk0x00530ac0();
+
+    void* m_unk0x08;
+    int m_unk0x0c;
     DaviString m_unk0x10;
 };
 
 // Only so that the compiler writes the table.
 CCampaign::CCampaign()
 {
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00530ac0
+void CCampaign::Unk0x00530ac0()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x005308c0
+CCampaign::CCampaign(void* p_unk) : m_unk0x08(p_unk)
+{
+    Unk0x00530ac0();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004911a0
