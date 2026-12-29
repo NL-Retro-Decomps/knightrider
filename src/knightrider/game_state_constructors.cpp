@@ -399,3 +399,28 @@ CDaviGameLevelStateCreateObjects::CDaviGameLevelStateCreateObjects(CDaviRCPtr<CU
 {
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
+
+// VTABLE: KNIGHTRIDER 0x00612458
+class CDaviMenuStateCreateWindow : public CDaviGameState {
+public:
+    CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_window, int p_unk);
+    virtual ~CDaviMenuStateCreateWindow();
+
+    CDaviRCPtr<CUnkHeld> m_window; // 0x28
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a26e0
+CDaviMenuStateCreateWindow::CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_window, int p_unk)
+    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_window(p_window), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0),
+      m_unk0x38(0), m_unk0x3c(p_unk), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0)
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
+}
