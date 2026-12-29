@@ -945,3 +945,111 @@ void CUnkScroller::Unk0x00509490(const CUnkTick& p_tick)
         m_position += width;
     }
 }
+
+// The scene graph: a group keeps its children in an array. The names are ours.
+class CUnkSceneBranch : public CUnkKindObject {
+public:
+    char m_unk0x04[0xe4 - 0x04];
+    CUnkKindObject** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_size; // 0xec
+    unsigned int m_used; // 0xf0
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+// GLOBAL: KNIGHTRIDER 0x0065cd90
+CUnkRtti g_unk0x0065cd90;
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+int CompareText(const char* p_a, const char* p_b, int p_exact); // text_util.cpp
+
+static inline bool IsKindIn(const CUnkKindObject* p_object, const void* p_kind)
+{
+    for (const CUnkRtti* kind = p_object->GetKind(); kind; kind = kind->m_base) {
+        if (kind == p_kind) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkKindObject* CastKind(const void* p_kind, CUnkKindObject* p_object)
+{
+    return p_object ? (IsKindIn(p_object, p_kind) ? p_object : 0) : 0;
+}
+
+static inline const char* NameOf(CUnkKindObject* p_object)
+{
+    return reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_object)->Unk0x004820c0());
+}
+
+// FUNCTION: KNIGHTRIDER 0x0048e5a0
+CUnkKindObject* Unk0x0048e5a0(CUnkKindObject* p_object, const char* p_name, int p_exact)
+{
+    if (p_object) {
+        if (!CompareText(NameOf(p_object), p_name, p_exact)) {
+            return p_object;
+        }
+        CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(CastKind(&g_unk0x0065cdb0, p_object));
+        if (branch) {
+            for (unsigned int i = 0; i < branch->m_size; i++) {
+                CUnkKindObject* found = Unk0x0048e5a0(branch->m_children[i], p_name, p_exact);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// Counts the objects of one kind in a branch of the scene.
+// FUNCTION: KNIGHTRIDER 0x00415b60
+void Unk0x00415b60(CUnkKindObject* p_object, int* p_count)
+{
+    if (p_object) {
+        CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(CastKind(&g_unk0x0065cdb0, p_object));
+        if (branch) {
+            for (unsigned int i = 0; i < branch->m_used; i++) {
+                Unk0x00415b60(branch->m_children[i], p_count);
+            }
+        }
+        p_object = CastKind(&g_unk0x0065cd90, p_object);
+        if (p_object) {
+            ++*p_count;
+        }
+    }
+}
+
+// Who looks the shadow up in a branch of the scene.
+class CUnkPartFinder {
+public:
+    CUnkKindObject* Unk0x00504520(CUnkKindObject* p_object);
+};
+
+// Does not match yet: the original tests the result of the cast once more.
+// FUNCTION: KNIGHTRIDER 0x00504520
+CUnkKindObject* CUnkPartFinder::Unk0x00504520(CUnkKindObject* p_object)
+{
+    if (!CompareText(NameOf(p_object), "shadownode", 0)) {
+        return p_object;
+    }
+    CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(p_object);
+    for (unsigned int i = 0; i < branch->m_size; i++) {
+        CUnkKindObject* child = branch->m_children[i];
+        if (child) {
+            child = CastKind(&g_unk0x0065cdb0, child);
+            if (child) {
+                CUnkKindObject* found = Unk0x00504520(child);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+    }
+    return 0;
+}
