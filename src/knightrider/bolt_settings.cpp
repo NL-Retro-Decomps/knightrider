@@ -1,5 +1,6 @@
 // Reading two settings of a bolt effect. The words are the game's; the names are ours.
 
+#include "davi_setting.h"
 #include "davi_string.h"
 #include "ini_file.h"
 
@@ -10,11 +11,14 @@ DaviString Unk0x004ebfd0(int p_value);                                          
 class CUnkBoltSettings {
 public:
     void Unk0x004ebff0(void* p_unk, int p_index, IniSection* p_section);
+    void Unk0x004ebf60(CDaviSettingList* p_file, int p_index, IniSection* p_section);
 
     DaviString m_material; // 0x00
     float m_frequency;     // 0x04
 };
 
+// auto_inline is off so that the caller below calls this method, as the original does.
+#pragma auto_inline(off)
 // Does not match yet: other registers and another order of the pushes.
 // FUNCTION: KNIGHTRIDER 0x004ebff0
 void CUnkBoltSettings::Unk0x004ebff0(void* p_unk, int p_index, IniSection* p_section)
@@ -22,4 +26,16 @@ void CUnkBoltSettings::Unk0x004ebff0(void* p_unk, int p_index, IniSection* p_sec
     float frequency = Unk0x004ebfb0(m_frequency, p_index, reinterpret_cast<const CUnkDivided*>(p_section));
     m_frequency = p_section->GetFloat("Frequency", frequency);
     m_material = p_section->ReadString("CloneMaterialFrom", Unk0x004ebfd0(p_index));
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004ebf60
+void CUnkBoltSettings::Unk0x004ebf60(CDaviSettingList* p_file, int p_index, IniSection* p_section)
+{
+    CDaviSettingCategory* skin;
+    {
+        DaviString name = DaviString::Format("BoltSkin%d", p_index);
+        skin = p_file->Unk0x004dc210(name.Text());
+    }
+    Unk0x004ebff0(skin, p_index, p_section);
 }
