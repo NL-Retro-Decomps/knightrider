@@ -1655,7 +1655,7 @@ struct CUnkTaggedPlace {
     CUnkTagged m_tag;                    // 0x00
     CUnkThree m_place;                   // 0x04
     int m_unk0x10;
-    CDaviRCPtr<CUnkFreedItem> m_owner; // 0x14
+    CDaviRCPtr<CDaviRC> m_owner; // 0x14
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b1ef0
@@ -1968,5 +1968,66 @@ CUnkFlaggedPairs::CUnkFlaggedPairs(const CUnkFlaggedPairs& p_other)
         m_room = count;
         CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
         m_count = p_other.m_count;
+    }
+}
+
+// Moves tagged places to fresh room.
+// FUNCTION: KNIGHTRIDER 0x004b4230
+CUnkTaggedPlace* Unk0x004b4230(CUnkTaggedPlace* p_from, CUnkTaggedPlace* p_end, CUnkTaggedPlace* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkTaggedPlace(*p_from);
+        p_from->~CUnkTaggedPlace();
+        p_to++;
+    }
+    return p_to;
+}
+
+// TEMPLATE: KNIGHTRIDER 0x00490420
+// DaviArray<CDaviRCPtr<CUnkFreedItem> >::Reserve
+template class DaviArray<CDaviRCPtr<CUnkFreedItem> >;
+
+float Unk0x004ab940(int* p_first, int* p_second, int* p_third);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ab940
+float Unk0x004ab940(int* p_first, int* p_second, int* p_third)
+{
+    return 0.0f;
+}
+#pragma auto_inline(on)
+
+struct CUnkPlaced {
+    char m_unk0x00[0x24];
+    int m_position[3]; // 0x24
+};
+
+class CUnkThreeDistances {
+public:
+    void Unk0x004ab8c0(int p_unused);
+
+    char m_unk0x00[0x0c];
+    CUnkPlaced* m_first;  // 0x0c
+    CUnkPlaced* m_second; // 0x10
+    CUnkPlaced* m_third;  // 0x14
+    CUnkPlaced* m_from;   // 0x18
+    char m_unk0x1c[0x24 - 0x1c];
+    int m_way[7]; // 0x24
+    float m_toFirst;  // 0x40
+    float m_toThird;  // 0x44
+    float m_toSecond; // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ab8c0
+void CUnkThreeDistances::Unk0x004ab8c0(int p_unused)
+{
+    if (m_third && m_from) {
+        m_toThird = Unk0x004ab940(m_from->m_position, m_way, m_third->m_position);
+    }
+    if (m_second && m_from) {
+        m_toSecond = Unk0x004ab940(m_from->m_position, m_way, m_second->m_position);
+    }
+    if (m_first && m_from) {
+        m_toFirst = Unk0x004ab940(m_from->m_position, m_way, m_first->m_position);
     }
 }
