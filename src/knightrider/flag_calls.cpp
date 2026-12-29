@@ -70,6 +70,7 @@ public:
     void Unk0x00533330();
     void Unk0x00533380();
     void Unk0x005333c0();
+    void Unk0x00533680();
     void Unk0x00533400();
     void Unk0x00533490();
     void Unk0x005334a0();
@@ -543,4 +544,20 @@ void CUnk0x00532ff0::Unk0x00534060()
 // STUB: KNIGHTRIDER 0x005340c0
 void CUnk0x00532ff0::Unk0x005340c0()
 {
+}
+
+class CUnk0x00533e50 { // name guessed
+public:
+    void Unk0x00533e50();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00533680
+void CUnk0x00532ff0::Unk0x00533680()
+{
+    if (Unk0x005336e0()) {
+        m_unk0x34->m_unk0x28 = 1;
+    }
+    if (m_unk0x34->m_unk0x14) {
+        reinterpret_cast<CUnk0x00533e50*>(this)->Unk0x00533e50();
+    }
 }

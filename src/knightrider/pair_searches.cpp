@@ -51,3 +51,18 @@ template class DaviSortedArray<CUnkFlaggedName, DaviString>;
 
 // TEMPLATE: KNIGHTRIDER 0x0043c410
 // DaviArray<CUnkNumberedPair>::operator[]
+
+struct CUnkNamedFlag { // name guessed
+    CUnkNamedFlag& Unk0x0053aa70(const CUnkNamedFlag& p_other);
+
+    DaviString m_name; // 0x00
+    char m_flag;       // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053aa70
+CUnkNamedFlag& CUnkNamedFlag::Unk0x0053aa70(const CUnkNamedFlag& p_other)
+{
+    m_name = p_other.m_name;
+    m_flag = p_other.m_flag;
+    return *this;
+}

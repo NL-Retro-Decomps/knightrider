@@ -180,8 +180,14 @@ CAnimatableVehiclePartManager::~CAnimatableVehiclePartManager()
 // VTABLE: KNIGHTRIDER 0x00615460
 class CAIGoalComponent {
 public:
+    CAIGoalComponent();
     virtual ~CAIGoalComponent();
 };
+
+// FUNCTION: KNIGHTRIDER 0x00519330
+CAIGoalComponent::CAIGoalComponent()
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00519340
 CAIGoalComponent::~CAIGoalComponent()
@@ -207,8 +213,17 @@ CAIGoalComposite::~CAIGoalComposite()
 // VTABLE: KNIGHTRIDER 0x006154b8
 class CAIGoalManagerBase {
 public:
+    CAIGoalManagerBase();
+
+    int m_unk0x04;
+
     virtual ~CAIGoalManagerBase();
 };
+
+// FUNCTION: KNIGHTRIDER 0x00519a90
+CAIGoalManagerBase::CAIGoalManagerBase() : m_unk0x04(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00519ac0
 CAIGoalManagerBase::~CAIGoalManagerBase()
@@ -278,6 +293,7 @@ public:
     virtual void Unk0x0051d3d0(int p_unk);
     // name guessed
     virtual void Unk0x0051d3f0(int p_unk);
+    void Unk0x0051d740(int p_unk);
 
 private:
     char m_unk0x04[0x28];
@@ -715,3 +731,16 @@ CAppMenuNavigateNone::CAppMenuNavigateNone()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b500
 // CAppMenuNavigateNone::`scalar deleting destructor'
+
+class CUnk0x0051d640 { // name guessed
+public:
+    void Unk0x0051d640(int p_unused);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051d740
+void CRaceMenuStateRequester::Unk0x0051d740(int p_unk)
+{
+    if (m_unk0x2c->m_unk0x175) {
+        reinterpret_cast<CUnk0x0051d640*>(this)->Unk0x0051d640(p_unk);
+    }
+}
