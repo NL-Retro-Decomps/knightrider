@@ -16,6 +16,19 @@ public:
 class CAudibleVehicleEngineOnFire {
 public:
     virtual ~CAudibleVehicleEngineOnFire();
+    // name guessed
+    virtual void Unk0x04();
+    // name guessed
+    virtual void Unk0x08();
+    // name guessed
+    virtual void Unk0x004febc0(int p_value);
+
+    char m_unk0x04[0x10];
+    int* m_unk0x14; // name guessed
+    char m_unk0x18[8];
+    int m_unk0x20; // name guessed
+    char m_unk0x24[4];
+    bool m_unk0x28; // name guessed
 };
 
 // STUB: KNIGHTRIDER 0x004fe900
@@ -52,6 +65,16 @@ struct CUnkHornBank { // name guessed
 
 class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x004febc0
+void CAudibleVehicleEngineOnFire::Unk0x004febc0(int p_value)
+{
+    if (m_unk0x28 && m_unk0x20 != -1) {
+        int sound_index = m_unk0x14[m_unk0x20 * 3];
+        reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[sound_index]->Unk0x30(p_value);
+    }
+}
 
 // VTABLE: KNIGHTRIDER 0x00614b88
 class CAudibleVehicleHorn : public CDaviObjectVirtual {
