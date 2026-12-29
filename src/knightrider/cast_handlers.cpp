@@ -3,9 +3,13 @@
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
 
 // GLOBAL: KNIGHTRIDER 0x006333c8
 // ??_R0?AVCPlayerVehicle@@@8
+
+// GLOBAL: KNIGHTRIDER 0x00636050
+// ??_R0?AVCAppGameObjectDedicated@@@8
 
 // GLOBAL: KNIGHTRIDER 0x006325a0
 // ??_R0?AVCDaviGameObject@@@8
@@ -208,6 +212,67 @@ public:
     void Unk0x004b77c0(CUnkWindowRef p_window);
 };
 
+// What the window hands over to a requester, by value. The names are ours.
+struct CUnkRequestData {
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+    DaviString m_unk0x0c;
+    DaviString m_unk0x10;
+    int m_unk0x14;
+};
+
+// The requester's table, as far as the slot that takes the data.
+class CUnkRequestTarget {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual void Unk0x7c();
+    virtual void Unk0x80();
+    virtual void Unk0x84();
+    virtual void Unk0x88();
+    virtual void Unk0x8c();
+    virtual void Unk0x90();
+    virtual void Unk0x94();
+    virtual void Unk0x98();
+    virtual void Unk0x9c();
+    virtual void Unk0xa0();
+    virtual void Unk0xa4();
+    virtual void Unk0xa8();
+    virtual void Unk0xac();
+    virtual void Unk0xb0();
+    virtual void Unk0xb4(CUnkRequestData p_data);
+};
+
 class CAppMenuWindowBase {
 public:
     virtual ~CAppMenuWindowBase();
@@ -277,9 +342,11 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053e500
+// FUNCTION: KNIGHTRIDER 0x0053e500
 void CAppMenuWindowBase::Unk0x0053e500(CFormBaseRequester* p_requester)
 {
+    reinterpret_cast<CUnkRequestTarget*>(p_requester)->Unk0xb4(
+        *reinterpret_cast<CUnkRequestData*>(reinterpret_cast<char*>(this) + 0x294));
 }
 
 // STUB: KNIGHTRIDER 0x004b77c0
