@@ -379,9 +379,18 @@ public:
     // VTABLE: KNIGHTRIDER 0x00614b10
     class CMaterialBasedDamageSndHandleGroup {
     public:
+        struct Handle {
+            Handle() : m_value(-1) {}
+
+            int m_value;
+        };
+
+        CMaterialBasedDamageSndHandleGroup(int p_count);
         virtual ~CMaterialBasedDamageSndHandleGroup();
 
-        void* m_unk0x04;
+        Handle* m_handles; // 0x04
+        int m_current;     // 0x08
+        int m_count;       // 0x0c
     };
 
     virtual ~CAudibleVehicle();
@@ -478,11 +487,18 @@ CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 // FUNCTION: KNIGHTRIDER 0x004fcf30
 CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::~CMaterialBasedDamageSndHandleGroup()
 {
-    if (m_unk0x04) {
-        operator delete(m_unk0x04);
+    if (m_handles) {
+        operator delete(m_handles);
     }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fcf10
 // CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::`scalar deleting destructor'
 
+
+// FUNCTION: KNIGHTRIDER 0x004fceb0
+CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::CMaterialBasedDamageSndHandleGroup(int p_count)
+    : m_handles(0), m_current(-1), m_count(p_count)
+{
+    m_handles = new Handle[p_count];
+}

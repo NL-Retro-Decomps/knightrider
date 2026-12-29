@@ -333,6 +333,7 @@ public:
     int m_slots[4]; // 0xe0
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x005ff3a0
 void CUnkSlots0x005ff3a0::Unk0x005ff3a0(int p_value)
 {
@@ -343,6 +344,7 @@ void CUnkSlots0x005ff3a0::Unk0x005ff3a0(int p_value)
         }
     }
 }
+#pragma auto_inline(on)
 
 struct CUnkPartListener {
     char m_unk0x00[0x14];
@@ -6395,3 +6397,290 @@ void Unk0x005166d0(void* p_vehicle)
     }
 }
 
+class CUnkIniLine {
+public:
+    DaviString Unk0x004dd820() const;
+
+    DaviString m_text;
+};
+
+// The part of a line in front of its '='.
+// FUNCTION: KNIGHTRIDER 0x004dd820
+DaviString CUnkIniLine::Unk0x004dd820() const
+{
+    const char* found = strchr(m_text.Text(), '=');
+    return DaviString(m_text, 0, found - m_text.Text());
+}
+
+class CUnkLampState {
+public:
+    CUnkLampState(); // tiny_methods3.cpp
+
+    bool m_unk0x00;
+    bool m_unk0x01;
+    float m_unk0x04[5];
+};
+
+class CUnk0x0052a030 {
+public:
+    CUnk0x0052a030(); // record_constructors_small.cpp
+
+    int m_unk0x00;
+};
+
+class CUnkLampReader {
+public:
+    bool Unk0x0052a640(int p_unk);
+    void Unk0x0052a5e0(int p_unk, CUnkLampState* p_state, CUnk0x0052a030* p_extra);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052a5e0
+void CUnkLampReader::Unk0x0052a5e0(int p_unk, CUnkLampState* p_state, CUnk0x0052a030* p_extra)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0052a640
+bool CUnkLampReader::Unk0x0052a640(int p_unk)
+{
+    CUnkLampState state;
+    CUnk0x0052a030 extra;
+    Unk0x0052a5e0(p_unk, &state, &extra);
+    return state.m_unk0x00;
+}
+
+class CUnkCoronaPart {
+public:
+    void Unk0x005ffe20();
+
+    char m_unk0x00[0x04];
+    CUnkSlots0x005ff3a0* m_owner;       // 0x04
+    CDaviRCPtr<CDaviGameState> m_state; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
+    int m_slot; // 0x18
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005ffe20
+void CUnkCoronaPart::Unk0x005ffe20()
+{
+    m_owner->Unk0x005ff3a0(reinterpret_cast<int>(this));
+    m_slot = 0;
+    m_owner = 0;
+    m_state = 0;
+    m_unk0x1c = 0;
+}
+
+class CAnimatableVehiclePartManager {
+public:
+    CAnimatableVehiclePartManager(); // part_manager_destructor.cpp
+
+    char m_unk0x00[0x28];
+};
+
+class CUnkPlainCounted {
+public:
+    virtual ~CUnkPlainCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnk0x005176d0 {
+public:
+    void Unk0x005176d0(CDaviRCPtr<CUnkPlainCounted> p_value); // leaf_methods_menus_two.cpp
+};
+
+class CUnkPartSetup {
+public:
+    void Unk0x00517a40();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00517a40
+void CUnkPartSetup::Unk0x00517a40()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkPartOwner {
+public:
+    CAnimatableVehiclePartManager* Unk0x00504a30();
+
+    char m_unk0x00[0x174];
+    CDaviRCPtr<CUnkPlainCounted> m_model; // 0x174
+};
+
+// FUNCTION: KNIGHTRIDER 0x00504a30
+CAnimatableVehiclePartManager* CUnkPartOwner::Unk0x00504a30()
+{
+    CAnimatableVehiclePartManager* manager = new CAnimatableVehiclePartManager;
+    reinterpret_cast<CUnk0x005176d0*>(manager)->Unk0x005176d0(m_model);
+    reinterpret_cast<CUnkPartSetup*>(manager)->Unk0x00517a40();
+    return manager;
+}
+
+class CUnkVehicleLink {
+public:
+    void Unk0x00516870(void* p_target); // vehicle_link_destructor.cpp
+
+    void* m_object; // 0x00
+    void* m_unk0x04;
+};
+
+class CUnkLinkedVehicle {
+public:
+    void Unk0x0050b190();
+
+    char m_unk0x00[0x250];
+    CUnkVehicleLink m_own;               // 0x250
+    DaviArray<CUnkVehicleLink> m_others; // 0x258
+    DaviArray<CUnkVehicleLink> m_extra;  // 0x264
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050b190
+void CUnkLinkedVehicle::Unk0x0050b190()
+{
+    m_own.Unk0x00516870(0);
+    int i;
+    for (i = 0; i < m_extra.Count(); i++) {
+        m_extra[i].Unk0x00516870(0);
+    }
+    for (i = 0; i < m_others.Count(); i++) {
+        m_others[i].Unk0x00516870(0);
+    }
+}
+
+class CUnkPreFovPlayer {
+public:
+    void Unk0x00485710(float p_value, float p_time);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00485710
+void CUnkPreFovPlayer::Unk0x00485710(float p_value, float p_time)
+{
+}
+#pragma auto_inline(on)
+
+extern const float g_unk0x00610d6c;
+extern int g_unk0x00659448;
+
+class CUnkPreFovUser {
+public:
+    void Unk0x0041f570(CUnkApplicationHolder* p_holder);
+};
+
+// Does not match yet: the original reads two values in another order.
+// FUNCTION: KNIGHTRIDER 0x0041f570
+void CUnkPreFovUser::Unk0x0041f570(CUnkApplicationHolder* p_holder)
+{
+    float value = p_holder->m_application->Unk0x00483ec0()
+                      ->Unk0x004dc210("SuperPursuitMode")
+                      ->Unk0x004dca10("PreFov", "80")
+                      ->Unk0x004dd850()
+                      .ToFloat();
+    reinterpret_cast<CUnkPreFovPlayer*>(g_unk0x00659448)->Unk0x00485710(value, g_unk0x00610d6c);
+}
+
+class CUnkTwoLabels {
+public:
+    void Unk0x0040acc0(const DaviString& p_first, const DaviString& p_second, int p_value);
+
+    char m_unk0x00[0x1c];
+    CUnkCallee0x00488630* m_first;  // 0x1c
+    CUnkCallee0x00488630* m_second; // 0x20
+    char m_unk0x24[0x4c - 0x24];
+    int m_value; // 0x4c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040acc0
+void CUnkTwoLabels::Unk0x0040acc0(const DaviString& p_first, const DaviString& p_second, int p_value)
+{
+    DaviString text;
+    text = p_first;
+    CUnkCallee0x00488630* label = m_first;
+    label->Unk0x00488630(&text.MakeUpper());
+    text = p_second;
+    label = m_second;
+    label->Unk0x00488630(&text.MakeUpper());
+    m_value = p_value;
+}
+
+class CUnkNamedRoot {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual void V44();
+    virtual void V45();
+    virtual void V46();
+    virtual void V47();
+    virtual void V48();
+    virtual void V49();
+    virtual void V50();
+    virtual void V51();
+    virtual DaviString Unk0xd0(void* p_where, const DaviString& p_name);
+
+    DaviString Unk0x00484060();
+
+    char m_unk0x04[0xd8 - 0x04];
+    int m_root; // 0xd8
+};
+
+// Does not match yet: the original uses one string less.
+// FUNCTION: KNIGHTRIDER 0x00484060
+DaviString CUnkNamedRoot::Unk0x00484060()
+{
+    DaviString name = Unk0xd0(&m_root, "root");
+    return name;
+}
