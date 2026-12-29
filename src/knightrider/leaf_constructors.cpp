@@ -70,10 +70,27 @@ public:
     bool m_unk0x58;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004ffa30
 CUnkVehicleArgs::CUnkVehicleArgs()
     : m_unk0x04(-1), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(2), m_unk0x1c(0),
       m_rotation(g_unk0x0065cee0), m_place(g_unk0x0065ce60), m_unk0x54(true), m_unk0x55(true), m_unk0x56(false),
       m_unk0x57(true), m_unk0x58(false)
 {
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00615bbc
+class CAICheapTrafficVehicleArgs : public CUnkVehicleArgs {
+public:
+    CAICheapTrafficVehicleArgs();
+
+    char m_unk0x59[3];
+    int m_unk0x5c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00520880
+CAICheapTrafficVehicleArgs::CAICheapTrafficVehicleArgs() : m_unk0x5c(-2)
+{
+    m_unk0x54 = false;
 }
