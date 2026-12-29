@@ -6621,13 +6621,30 @@ public:
     void Unk0x0041f570(CUnkApplicationHolder* p_holder);
 };
 
-// Does not match yet: the original reads two values in another order.
 // FUNCTION: KNIGHTRIDER 0x0041f570
 void CUnkPreFovUser::Unk0x0041f570(CUnkApplicationHolder* p_holder)
 {
-    float value = p_holder->m_application->Unk0x00483ec0()
+    CUnk0x00483ec0* application = p_holder->m_application;
+    float value = application->Unk0x00483ec0()
                       ->Unk0x004dc210("SuperPursuitMode")
                       ->Unk0x004dca10("PreFov", "80")
+                      ->Unk0x004dd850()
+                      .ToFloat();
+    reinterpret_cast<CUnkPreFovPlayer*>(g_unk0x00659448)->Unk0x00485710(value, g_unk0x00610d6c);
+}
+
+class CUnkStaticFovUser {
+public:
+    void Unk0x0041f500(CUnkApplicationHolder* p_holder);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041f500
+void CUnkStaticFovUser::Unk0x0041f500(CUnkApplicationHolder* p_holder)
+{
+    CUnk0x00483ec0* application = p_holder->m_application;
+    float value = application->Unk0x00483ec0()
+                      ->Unk0x004dc210("StaticCameraMode")
+                      ->Unk0x004dca10("Fov", "53")
                       ->Unk0x004dd850()
                       .ToFloat();
     reinterpret_cast<CUnkPreFovPlayer*>(g_unk0x00659448)->Unk0x00485710(value, g_unk0x00610d6c);
