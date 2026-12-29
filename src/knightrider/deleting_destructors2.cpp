@@ -145,8 +145,26 @@ void CAudibleVehicleHorn::Unk0x004fef50(int p_value, int p_value2)
 // VTABLE: KNIGHTRIDER 0x00614bb4
 class CAudibleVehicleSkid {
 public:
+    CAudibleVehicleSkid();
     virtual ~CAudibleVehicleSkid();
+
+    int m_unk0x04;
+    bool m_unk0x08;
+    int m_unk0x0c; // the constructor does not set it
+    int m_unk0x10;
+    float m_unk0x14;
+    int m_unk0x18;
+    float m_unk0x1c;
+    bool m_unk0x20;
+    float m_unk0x24;
 };
+
+// FUNCTION: KNIGHTRIDER 0x004fef80
+CAudibleVehicleSkid::CAudibleVehicleSkid()
+    : m_unk0x04(-1), m_unk0x08(false), m_unk0x10(0), m_unk0x14(100.0f), m_unk0x18(0), m_unk0x1c(100.0f),
+      m_unk0x20(false), m_unk0x24(0.2f)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004fefd0
 CAudibleVehicleSkid::~CAudibleVehicleSkid()

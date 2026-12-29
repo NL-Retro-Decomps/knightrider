@@ -1,0 +1,615 @@
+// Small functions that had no stub yet: constructors of small objects and methods that go through a list. The
+// class names, member names and method names are ours unless a comment says otherwise.
+
+#include "davi_memory.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+extern const float g_unk0x00613b5c;
+extern const float g_unk0x0060e420;
+
+// VTABLE: KNIGHTRIDER 0x00613a6c
+class CUnkObject0x004d7420 {
+public:
+    CUnkObject0x004d7420();
+    virtual void Unk0x00() {}
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d7420
+CUnkObject0x004d7420::CUnkObject0x004d7420()
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0x7f)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00615a84
+class CUnkObject0x0051e0c0 {
+public:
+    CUnkObject0x0051e0c0(void* p_owner);
+    virtual void Unk0x00() {}
+
+    void* m_owner;
+    int m_unk0x08;
+    float m_unk0x0c;
+    float m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e0c0
+CUnkObject0x0051e0c0::CUnkObject0x0051e0c0(void* p_owner)
+    : m_owner(p_owner), m_unk0x08(0), m_unk0x0c(60.0f), m_unk0x10(10.0f), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00610db4
+class CUnkObject0x00488e60 {
+public:
+    CUnkObject0x00488e60(bool p_first, bool p_second);
+    virtual void Unk0x00() {}
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    bool m_unk0x14;
+    bool m_unk0x15;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00488e60
+CUnkObject0x00488e60::CUnkObject0x00488e60(bool p_first, bool p_second)
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614524
+class CUnkObject0x004f1000 {
+public:
+    CUnkObject0x004f1000();
+    virtual void Unk0x00() {}
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    float m_unk0x10;
+    float m_unk0x14;
+    float m_unk0x18;
+    int m_unk0x1c;
+    float m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f1000
+CUnkObject0x004f1000::CUnkObject0x004f1000()
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(3.1415927f), m_unk0x14(-3.1415927f), m_unk0x18(3.1415927f), m_unk0x1c(0), m_unk0x20(5.0f)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061430c
+class CUnkObject0x004ee6a0 {
+public:
+    CUnkObject0x004ee6a0();
+    virtual void Unk0x00() {}
+
+    int m_unk0x04;
+    int m_unk0x08;
+    float m_unk0x0c;
+    float m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ee6a0
+CUnkObject0x004ee6a0::CUnkObject0x004ee6a0()
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0.1f), m_unk0x10(0.2f), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0)
+{
+}
+
+struct CUnkZeroed0x005118f0 {
+    CUnkZeroed0x005118f0();
+
+    bool m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005118f0
+CUnkZeroed0x005118f0::CUnkZeroed0x005118f0()
+    : m_unk0x00(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0)
+{
+}
+
+struct CUnkDefaults0x00526610 {
+    CUnkDefaults0x00526610();
+
+    bool m_unk0x00;
+    bool m_unk0x01;
+    int m_unk0x04;
+    int m_unk0x08;
+    float m_unk0x0c;
+    float m_unk0x10;
+    float m_unk0x14;
+    int m_unk0x18;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00526610
+CUnkDefaults0x00526610::CUnkDefaults0x00526610()
+    : m_unk0x00(false), m_unk0x01(false), m_unk0x04(10), m_unk0x08(12), m_unk0x0c(5.0f), m_unk0x10(3.0f),
+      m_unk0x14(5.0f), m_unk0x18(6)
+{
+}
+
+class CUnk0x0054a550 {
+public:
+    void Unk0x0054a550();
+
+    char m_unk0x00[0x2f4];
+    int m_unk0x2f4;
+    float m_unk0x2f8;
+    float m_unk0x2fc;
+    bool m_unk0x300;
+    char m_unk0x301[7];
+    int m_unk0x308;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a550
+void CUnk0x0054a550::Unk0x0054a550()
+{
+    m_unk0x308 = 2;
+    m_unk0x2f4 = 0;
+    m_unk0x2f8 = g_unk0x00613b5c;
+    m_unk0x2fc = 1.0f;
+    m_unk0x300 = true;
+}
+
+struct CUnkListener {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c(int p_unk);
+    virtual void Unk0x10(int p_unk);
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c(int p_unk);
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+};
+
+class CUnkListenerList {
+public:
+    void Unk0x00514a90(int p_unk);
+
+    CUnkListener** m_items; // 0x00
+    int m_count;            // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x00514a90
+void CUnkListenerList::Unk0x00514a90(int p_unk)
+{
+    for (int i = 0; i < m_count; i++) {
+        m_items[i]->Unk0x10(p_unk);
+    }
+}
+
+struct CUnkListenerHolder {
+    CUnkListener* Object() const { return m_item->m_listener; }
+    CUnkListener* Get() const { return !m_item ? 0 : Object(); }
+
+    struct Item {
+        char m_unk0x00[0x08];
+        CUnkListener* m_listener; // 0x08
+    };
+
+    Item* m_item;
+};
+
+class CUnkHolderList {
+public:
+    void Unk0x004b4e80();
+
+    char m_unk0x00[0x08];
+    CUnkListenerHolder* m_items; // 0x08
+    int m_count;                 // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b4e80
+void CUnkHolderList::Unk0x004b4e80()
+{
+    for (int i = 0; i < m_count; i++) {
+        CUnkListener* listener = m_items[i].Get();
+        if (listener) {
+            listener->Unk0x34();
+        }
+    }
+}
+
+struct CUnkRanked {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+
+    int m_unk0x04;
+    int m_rank; // 0x08
+};
+
+class CUnkRankedList {
+public:
+    void Unk0x004d7970(int p_rank);
+    char m_unk0x00[0x10];
+    CUnkRanked** m_items; // 0x10
+    int m_count;          // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d7970
+void CUnkRankedList::Unk0x004d7970(int p_rank)
+{
+    CUnkRanked* found = 0;
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_rank < p_rank) {
+            found = m_items[i];
+        }
+    }
+    if (found) {
+        found->Unk0x14();
+    }
+}
+
+struct CUnkNumbered {
+    int m_number;
+};
+
+class CUnkNumberedList {
+public:
+    CUnkNumbered* Unk0x0051e210(int p_number);
+
+    char m_unk0x00[0x14];
+    CUnkNumbered** m_items; // 0x14
+    int m_count;            // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e210
+CUnkNumbered* CUnkNumberedList::Unk0x0051e210(int p_number)
+{
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_number == p_number) {
+            return m_items[i];
+        }
+    }
+    return 0;
+}
+
+class CUnkSlots0x005ff3a0 {
+public:
+    void Unk0x005ff3a0(int p_value);
+
+    char m_unk0x00[0xe0];
+    int m_slots[4]; // 0xe0
+};
+
+// FUNCTION: KNIGHTRIDER 0x005ff3a0
+void CUnkSlots0x005ff3a0::Unk0x005ff3a0(int p_value)
+{
+    for (unsigned int i = 0; i < 4; i++) {
+        if (m_slots[i] == p_value) {
+            m_slots[i] = 0;
+            return;
+        }
+    }
+}
+
+struct CUnkPartListener {
+    char m_unk0x00[0x14];
+    CUnkListener* m_listener; // 0x14
+};
+
+class CUnk0x004ba000 {
+public:
+    void Unk0x004ba000(int p_unk);
+
+    char m_unk0x00[0xc4];
+    CUnkPartListener* m_part;  // 0xc4
+    CUnkListener* m_listener; // 0xc8
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ba000
+void CUnk0x004ba000::Unk0x004ba000(int p_unk)
+{
+    if (m_part) {
+        m_part->m_listener->Unk0x0c(p_unk);
+    }
+    if (m_listener) {
+        m_listener->Unk0x1c(p_unk);
+    }
+}
+
+// CDaviGameObjectDestinationTrigger is the game's name (from its RTTI).
+class CDaviGameObjectDestinationTrigger {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual bool Unk0x4c(int p_unk);
+
+    void Unk0x0052edb0(int p_first, int p_second);
+
+    char m_unk0x04[0x11c - 0x04];
+    bool m_unk0x11c;
+    char m_unk0x11d[3];
+    int m_unk0x120;
+    bool m_unk0x124;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052edb0
+void CDaviGameObjectDestinationTrigger::Unk0x0052edb0(int p_first, int p_second)
+{
+    if (Unk0x4c(p_first)) {
+        m_unk0x11c = false;
+        m_unk0x120 = 0;
+        m_unk0x124 = false;
+    }
+}
+
+class CUnkRecorder0x00439470 {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08(int p_first, int p_second);
+    virtual void Unk0x0c(int p_first, int p_second);
+
+    void Unk0x00439470(int p_first, int p_second);
+
+    bool m_unk0x04;
+    bool m_unk0x05;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00439470
+void CUnkRecorder0x00439470::Unk0x00439470(int p_first, int p_second)
+{
+    if (m_unk0x04) {
+        Unk0x08(p_first, p_second);
+    }
+    if (m_unk0x05) {
+        Unk0x0c(p_first, p_second);
+    }
+}
+
+struct CUnkCounter {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual int Unk0x08();
+};
+
+struct CUnkCounterRef {
+    char m_unk0x00[0x08];
+    CUnkCounter* Get() const { return m_counter; }
+
+    CUnkCounter* m_counter; // 0x08
+};
+
+class CUnk0x004f69c0 {
+public:
+    int Unk0x004f69c0();
+
+    char m_unk0x00[0x14];
+    CUnkCounterRef* m_ref; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f69c0
+int CUnk0x004f69c0::Unk0x004f69c0()
+{
+    if (m_ref && m_ref->Get()->Unk0x08() > g_unk0x0060e420) {
+        return 1;
+    }
+    return 0;
+}
+
+// An angle difference, brought to at most half a turn either way.
+// FUNCTION: KNIGHTRIDER 0x0051e020
+int Unk0x0051e020(int p_to, int p_from, int p_turn)
+{
+    int half = p_turn / 2;
+    int difference = p_to - p_from;
+    while (difference < -half) {
+        difference += p_turn;
+    }
+    while (difference > half) {
+        difference -= p_turn;
+    }
+    return difference;
+}
+
+struct CUnkMeasured {
+    char m_unk0x00[0x18];
+    float m_value; // 0x18
+};
+
+struct CUnkMeasuredHolder {
+    char m_unk0x00[0xe8];
+    CUnkMeasured* m_measured; // 0xe8
+};
+
+// FUNCTION: KNIGHTRIDER 0x006078f0
+int Unk0x006078f0(CUnkMeasuredHolder* p_holder, const float* p_value)
+{
+    if (p_holder->m_measured->m_value == *p_value) {
+        return 0;
+    }
+    return p_holder->m_measured->m_value < *p_value ? -1 : 1;
+}
+
+// Whether a sphere reaches past a plane (a normal and a distance).
+// FUNCTION: KNIGHTRIDER 0x00482a30
+bool Unk0x00482a30(const float* p_plane, const float* p_point, float p_radius)
+{
+    float distance = p_plane[0] * p_point[0] + p_plane[1] * p_point[1] + p_plane[2] * p_point[2] - p_plane[3];
+    if (distance > -p_radius) {
+        return true;
+    }
+    return false;
+}
+
+struct CUnkColour {
+    float m_red;
+    float m_green;
+    float m_blue;
+    float m_alpha;
+};
+
+struct CUnkFilled {
+    char m_unk0x00[0x18];
+    CUnkColour* m_colours; // 0x18
+    unsigned char m_flags; // 0x1c
+};
+
+struct CUnkFillState {
+    char m_unk0x00[0x50];
+    float m_value; // 0x50
+    int m_changes; // 0x54
+};
+
+class CUnk0x0048ac10 {
+public:
+    void Unk0x0048ac10(float p_value);
+
+    char m_unk0x00[0x08];
+    CUnkFilled* m_filled;   // 0x08
+    CUnkFillState* m_state; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0048ac10
+void CUnk0x0048ac10::Unk0x0048ac10(float p_value)
+{
+    CUnkFillState* state = m_state;
+    state->m_value = p_value;
+    state->m_changes++;
+    for (int i = 0; i < 4; i++) {
+        m_filled->m_colours[i].m_alpha = p_value;
+    }
+    m_filled->m_flags |= 2;
+}
+
+class CUnk0x00411110 {
+public:
+    void Unk0x00411110(int p_unk);
+
+    char m_unk0x00[0x14];
+    bool m_unk0x14;
+    char m_unk0x15[0x2c - 0x15];
+    CDaviRCPtr<CDaviRC> m_object; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00411110
+void CUnk0x00411110::Unk0x00411110(int p_unk)
+{
+    m_object = 0;
+    m_unk0x14 = true;
+}
+
+struct CUnkScaledValue {
+    class CUnkScaled0x005192a0* m_from;
+    float m_value;
+};
+
+class CUnkScaled0x005192a0 {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual float Unk0x0c(int p_unk);
+
+    CUnkScaledValue Unk0x005192a0(int p_unk);
+
+    float m_scale; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x005192a0
+CUnkScaledValue CUnkScaled0x005192a0::Unk0x005192a0(int p_unk)
+{
+    CUnkScaledValue result = {this, Unk0x0c(p_unk) * m_scale};
+    return result;
+}
+
+#pragma auto_inline(off)
+// The class names are the game's (from its RTTI). Their deleting destructors are in pooled_deleting_destructors.cpp.
+// VTABLE: KNIGHTRIDER 0x00614314
+class CEffectColorJitterState : public CDaviRC {
+public:
+    virtual ~CEffectColorJitterState();
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+
+    char m_unk0x08[0x1c - 0x08];
+    CDaviRCPtr<CDaviRC> m_object; // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004eed50
+CEffectColorJitterState::~CEffectColorJitterState()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614860
+class CEffectTextureJitterState : public CDaviRC {
+public:
+    virtual ~CEffectTextureJitterState();
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+
+    char m_unk0x08[0x1c - 0x08];
+    CDaviRCPtr<CDaviRC> m_object; // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f9d40
+CEffectTextureJitterState::~CEffectTextureJitterState()
+{
+}
+#pragma auto_inline(on)
