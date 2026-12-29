@@ -39,10 +39,25 @@ public:
     void* m_third;  // 0x18
 };
 
-// STUB: KNIGHTRIDER 0x00511b70
+struct CUnkShapeCounts {
+    char m_unk0x00[8];
+    unsigned short m_count; // 0x08
+};
+
+struct CUnkCountedShape {
+    char m_unk0x00[0xe8];
+    CUnkShapeCounts* m_counts; // 0xe8
+};
+
+// FUNCTION: KNIGHTRIDER 0x00511b70
 bool CUnkPaired::Unk0x00511b70()
 {
-    return false;
+    int first = static_cast<CUnkCountedShape*>(m_first)->m_counts->m_count;
+    int third = static_cast<CUnkCountedShape*>(m_third)->m_counts->m_count;
+    if (Unk0x0065bcc8Settings()->m_both && first != static_cast<CUnkCountedShape*>(m_second)->m_counts->m_count) {
+        return false;
+    }
+    return first == third ? true : false;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00511b10
