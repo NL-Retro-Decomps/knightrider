@@ -172,6 +172,8 @@ CDaviMenuPropertyNodeRef::CDaviMenuPropertyNodeRef()
 // Its destructor is not written yet.
 class CUnkMaterialBase {
 public:
+    CUnkMaterialBase() {}
+    CUnkMaterialBase(int p_first, int p_second);
     virtual ~CUnkMaterialBase();
 
     char m_unk0x04[0x18];
@@ -184,6 +186,10 @@ public:
 class CPhysicalMaterial : public CUnkMaterialBase {
 public:
     CPhysicalMaterial();
+    CPhysicalMaterial(const DaviString& p_name, int p_first, int p_second)
+        : CUnkMaterialBase(p_first, p_second), m_unk0x1c(p_name)
+    {
+    }
     virtual ~CPhysicalMaterial() {}
 
     DaviString m_unk0x1c;
@@ -197,3 +203,39 @@ CPhysicalMaterial::CPhysicalMaterial()
 CUnkMaterialBase::~CUnkMaterialBase()
 {
 }
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004665e0
+CUnkMaterialBase::CUnkMaterialBase(int p_first, int p_second)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkMaterialShelf {
+public:
+    CPhysicalMaterial* Unk0x004b59f0(int p_unused, const DaviString& p_name, int p_first, int p_second);
+    CPhysicalMaterial* Unk0x004d1010(const DaviString& p_name, int p_first, int p_second);
+    void Unk0x004d1070(CPhysicalMaterial* p_material);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d1070
+void CUnkMaterialShelf::Unk0x004d1070(CPhysicalMaterial* p_material)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004b59f0
+CPhysicalMaterial* CUnkMaterialShelf::Unk0x004b59f0(int p_unused, const DaviString& p_name, int p_first, int p_second)
+{
+    return new CPhysicalMaterial(p_name, p_first, p_second);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d1010
+CPhysicalMaterial* CUnkMaterialShelf::Unk0x004d1010(const DaviString& p_name, int p_first, int p_second)
+{
+    CPhysicalMaterial* material = new CPhysicalMaterial(p_name, p_first, p_second);
+    Unk0x004d1070(material);
+    return material;
+}
+

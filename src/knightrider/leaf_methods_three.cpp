@@ -4723,3 +4723,125 @@ void CUnkSolidSwitch::Unk0x004cd180(bool p_on)
     }
 }
 
+class CUnk0x00502af0 {
+public:
+    CUnk0x00502af0();
+
+    char m_unk0x00[5];
+    bool m_fixed; // 0x05
+    char m_unk0x06[0x14 - 6];
+    float m_interval; // 0x14
+    float m_last;     // 0x18
+};
+
+extern CUnk0x00502af0* g_unk0x0065bcc8; // name_table_lookups.cpp
+
+inline CUnk0x00502af0* Unk0x0065bcc8Options()
+{
+    if (!g_unk0x0065bcc8) {
+        g_unk0x0065bcc8 = new CUnk0x00502af0;
+    }
+    return g_unk0x0065bcc8;
+}
+
+struct CUnkShownSpeed {
+    char m_unk0x00[0x28];
+    float m_speed; // 0x28
+};
+
+class CUnkSpeedSource {
+public:
+    float Unk0x004ffc30();
+
+    char m_unk0x00[0x100];
+    CUnkShownSpeed** m_shown; // 0x100
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ffc30
+float CUnkSpeedSource::Unk0x004ffc30()
+{
+    if (Unk0x0065bcc8Options()->m_fixed) {
+        return 9.0f;
+    }
+    return (*m_shown)->m_speed;
+}
+
+class CLeaf0x00490050 {
+public:
+    CLeaf0x00490050* Unk0x00490050(class CRefCounted* p_unk); // leaf_getters_100c.cpp
+};
+
+class CUnkSceneNode {
+public:
+    virtual ~CUnkSceneNode();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkSceneEvent {
+public:
+    virtual void Unused00();
+    virtual void Unused01();
+    virtual void Unused02();
+    virtual void Unused03();
+    virtual void Unused04();
+    virtual void Unused05();
+    virtual void Unused06();
+    virtual void Unused07();
+    virtual void Unused08();
+    virtual void Unused09();
+    virtual void Unused10();
+    virtual void Unused11();
+    virtual void Unused12();
+    virtual void Unused13();
+    virtual void Unused14();
+    virtual void Unused15();
+    virtual void Unused16();
+    virtual void Unused17();
+    virtual void Unused18();
+    virtual void Unused19();
+    virtual void Unused20();
+    virtual void Unused21();
+    virtual void Unused22();
+    virtual void Unused23();
+    virtual void Unk0x60(int p_unk, int p_on);
+
+    int m_refCount; // 0x04
+    char m_unk0x08[0x10];
+    CUnkSceneNode* m_scene; // 0x18
+};
+
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node);
+
+class CUnkEventPasser {
+public:
+    bool Unk0x004b75e0(bool p_pass, int p_unk);
+
+    char m_unk0x00[0x98];
+    CUnkSceneEvent* m_target; // 0x98
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b75e0
+bool CUnkEventPasser::Unk0x004b75e0(bool p_pass, int p_unk)
+{
+    CUnkSceneEvent* target = reinterpret_cast<CUnkSceneEvent*>(m_target);
+    if (target) {
+        CUnkSceneNode* scene = target->m_scene;
+        if (scene && Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode>(scene), reinterpret_cast<CDaviGameState*>(target))) {
+            if (p_pass) {
+                reinterpret_cast<CUnkSceneEvent*>(scene)->Unk0x60(p_unk, 1);
+            }
+            return true;
+        }
+    }
+    return false;
+}
+
