@@ -524,7 +524,10 @@ void CUnkGauge::Unk0x00415440(CUnkGaugeEvent* p_event)
 
 class CVehicleMotionRecorder {
 public:
+    CVehicleMotionRecorder();      // leaf_constructors_engine.cpp
     void Unk0x00439810(int p_unk); // motion_recorder_and_casts.cpp
+
+    char m_unk0x00[0x3c];
 };
 
 class CLeaf0x004397d0 {
@@ -842,4 +845,93 @@ void CUnkMarker::Unk0x005012a0()
     } else {
         reinterpret_cast<CUnk0x00501550*>(this)->Unk0x00501550();
     }
+}
+
+// The constructors along the chain of vehicles. CVehicle, CPlayerVehicle, CGeneralVehicle and CPlayedBackVehicle are
+// the game's names (from its RTTI). Their destructors, in other files, divide the members differently.
+
+class CVehicleType;
+class CPlayerVehicleType;
+class CGeneralVehicleType;
+class CPlayedBackVehicleType;
+
+class CVehicle {
+public:
+    CVehicle(void* p_unk, CVehicleType* p_type);
+    virtual ~CVehicle();
+
+    char m_unk0x04[0x318 - 4];
+};
+
+// STUB: KNIGHTRIDER 0x0050f590
+CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
+{
+}
+
+class CUnkRecord {
+public:
+    CUnkRecord(); // small_defaults.cpp
+    virtual void Unk0x00();
+
+    char m_unk0x04[0x84];
+};
+
+class CPlayerVehicle : public CVehicle {
+public:
+    CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type);
+    virtual ~CPlayerVehicle();
+
+    bool m_unk0x318;
+    int m_unk0x31c;
+    DaviString m_unk0x320;
+    CUnkRecord m_unk0x324;
+    bool m_unk0x3ac;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00509730
+CPlayerVehicle::CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type)
+    : CVehicle(p_unk, reinterpret_cast<CVehicleType*>(p_type)), m_unk0x318(false), m_unk0x31c(0), m_unk0x320(""),
+      m_unk0x3ac(false)
+{
+}
+
+class CGeneralVehicle : public CPlayerVehicle {
+public:
+    CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type);
+    virtual ~CGeneralVehicle();
+
+    bool m_unk0x3b0;
+    bool m_unk0x3b1;
+    int m_unk0x3b4;
+    int m_unk0x3b8;
+    int m_unk0x3bc;
+    int m_unk0x3c0;
+    int m_unk0x3c4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00422450
+CGeneralVehicle::CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type)
+    : CPlayerVehicle(p_unk, reinterpret_cast<CPlayerVehicleType*>(p_type)), m_unk0x3b0(true), m_unk0x3b1(true),
+      m_unk0x3b4(0), m_unk0x3b8(0), m_unk0x3bc(0), m_unk0x3c0(0), m_unk0x3c4(0)
+{
+}
+
+class CPlayedBackVehicle : public CGeneralVehicle {
+public:
+    CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type);
+    virtual ~CPlayedBackVehicle();
+
+    DaviString m_unk0x3c8;
+    CVehicleMotionRecorder m_unk0x3cc;
+    int m_unk0x408;
+    int m_unk0x40c;
+    bool m_unk0x410;
+    int m_unk0x414;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a530
+CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type)
+    : CGeneralVehicle(p_unk, reinterpret_cast<CGeneralVehicleType*>(p_type)), m_unk0x408(5), m_unk0x40c(10),
+      m_unk0x410(false), m_unk0x414(0)
+{
 }

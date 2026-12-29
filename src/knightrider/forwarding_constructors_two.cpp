@@ -66,11 +66,6 @@ public:
     virtual ~CGeneralVehicle();
 };
 
-// STUB: KNIGHTRIDER 0x00422450
-CGeneralVehicle::CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type)
-{
-}
-
 // VTABLE: KNIGHTRIDER 0x0060fbe4
 class CBattleVehicle : public CGeneralVehicle {
 public:
