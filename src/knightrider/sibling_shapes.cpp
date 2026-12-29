@@ -524,7 +524,10 @@ void CUnkGauge::Unk0x00415440(CUnkGaugeEvent* p_event)
 
 class CVehicleMotionRecorder {
 public:
+    CVehicleMotionRecorder();      // leaf_constructors_engine.cpp
     void Unk0x00439810(int p_unk); // motion_recorder_and_casts.cpp
+
+    char m_unk0x00[0x3c];
 };
 
 class CLeaf0x004397d0 {
@@ -842,4 +845,187 @@ void CUnkMarker::Unk0x005012a0()
     } else {
         reinterpret_cast<CUnk0x00501550*>(this)->Unk0x00501550();
     }
+}
+
+// The constructors along the chain of vehicles. CVehicle, CPlayerVehicle, CGeneralVehicle and CPlayedBackVehicle are
+// the game's names (from its RTTI). Their destructors, in other files, divide the members differently.
+
+class CVehicleType;
+class CPlayerVehicleType;
+class CGeneralVehicleType;
+class CPlayedBackVehicleType;
+
+class CVehicle {
+public:
+    CVehicle(void* p_unk, CVehicleType* p_type);
+    virtual ~CVehicle();
+
+    char m_unk0x04[0x318 - 4];
+};
+
+// STUB: KNIGHTRIDER 0x0050f590
+CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
+{
+}
+
+class CUnkRecord {
+public:
+    CUnkRecord(); // small_defaults.cpp
+    virtual void Unk0x00();
+
+    char m_unk0x04[0x84];
+};
+
+class CPlayerVehicle : public CVehicle {
+public:
+    CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type);
+    virtual ~CPlayerVehicle();
+
+    bool m_unk0x318;
+    int m_unk0x31c;
+    DaviString m_unk0x320;
+    CUnkRecord m_unk0x324;
+    bool m_unk0x3ac;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00509730
+CPlayerVehicle::CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type)
+    : CVehicle(p_unk, reinterpret_cast<CVehicleType*>(p_type)), m_unk0x318(false), m_unk0x31c(0), m_unk0x320(""),
+      m_unk0x3ac(false)
+{
+}
+
+class CGeneralVehicle : public CPlayerVehicle {
+public:
+    CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type);
+    virtual ~CGeneralVehicle();
+
+    bool m_unk0x3b0;
+    bool m_unk0x3b1;
+    int m_unk0x3b4;
+    int m_unk0x3b8;
+    int m_unk0x3bc;
+    int m_unk0x3c0;
+    int m_unk0x3c4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00422450
+CGeneralVehicle::CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type)
+    : CPlayerVehicle(p_unk, reinterpret_cast<CPlayerVehicleType*>(p_type)), m_unk0x3b0(true), m_unk0x3b1(true),
+      m_unk0x3b4(0), m_unk0x3b8(0), m_unk0x3bc(0), m_unk0x3c0(0), m_unk0x3c4(0)
+{
+}
+
+class CPlayedBackVehicle : public CGeneralVehicle {
+public:
+    CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type);
+    virtual ~CPlayedBackVehicle();
+
+    DaviString m_unk0x3c8;
+    CVehicleMotionRecorder m_unk0x3cc;
+    int m_unk0x408;
+    int m_unk0x40c;
+    bool m_unk0x410;
+    int m_unk0x414;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a530
+CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type)
+    : CGeneralVehicle(p_unk, reinterpret_cast<CGeneralVehicleType*>(p_type)), m_unk0x408(5), m_unk0x40c(10),
+      m_unk0x410(false), m_unk0x414(0)
+{
+}
+
+#include "davi_array.h"
+#include <stdlib.h>
+
+// The goal that rams the other car. CAIGoalBash is the game's name (from its RTTI).
+class CAIGoal {
+public:
+    CAIGoal(void* p_unk);
+    virtual ~CAIGoal();
+
+    char m_unk0x04[8];
+};
+
+class CAIGoalWithTarget : public CAIGoal {
+public:
+    CAIGoalWithTarget(void* p_unk, void* p_target); // base_derived_constructors.cpp
+    virtual ~CAIGoalWithTarget();
+
+    void* m_target; // 0x0c
+    int m_unk0x10;
+};
+
+class CAIGoalSettings522810 {
+public:
+    void Unk0x00522810(); // ai_goal_settings.cpp
+};
+
+class CAIGoalBash : public CAIGoalWithTarget {
+public:
+    CAIGoalBash(void* p_unk, void* p_target);
+    virtual ~CAIGoalBash();
+
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    float m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00522760
+CAIGoalBash::CAIGoalBash(void* p_unk, void* p_target)
+    : CAIGoalWithTarget(p_unk, p_target), m_unk0x14(100.0f), m_unk0x18(20.0f), m_unk0x1c(30.0f), m_unk0x20(5.0f),
+      m_unk0x24(50.0f), m_unk0x28(5.0f), m_unk0x2c((rand() % 1000) * 0.001f * m_unk0x20), m_unk0x30(0), m_unk0x34(0)
+{
+    reinterpret_cast<CAIGoalSettings522810*>(this)->Unk0x00522810();
+}
+
+// The settings of a particle trail. CEffectParticleTrailSettings and CEffectParticleSkinSettings are the game's names.
+class CEffectParticleSkinSettings : public CDaviRC {
+public:
+    CEffectParticleSkinSettings(); // member_constructors2.cpp
+
+    char m_unk0x08[0x28 - 8];
+};
+
+class CLeaf0x004f79b0 {
+public:
+    void Unk0x004f79b0(); // leaf_getters_50d.cpp
+};
+
+class CEffectParticleTrailSettings : public CDaviRC {
+public:
+    CEffectParticleTrailSettings();
+    virtual ~CEffectParticleTrailSettings();
+
+    float m_minDistance; // 0x08
+    float m_unk0x0c;
+    float m_maxAngle; // 0x10
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    int m_unk0x2c;
+    float m_unk0x30;
+    bool m_optimize; // 0x34
+    DaviArray<int> m_unk0x38;
+    CDaviRCPtr<CEffectParticleSkinSettings> m_skin; // 0x44
+    CDaviRCPtr<CDaviRC> m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f7860
+CEffectParticleTrailSettings::CEffectParticleTrailSettings()
+    : m_minDistance(0.01f), m_maxAngle(0.034906585f), m_unk0x18(0.05f), m_unk0x1c(4.0f), m_unk0x20(1.0f),
+      m_unk0x24(0.25f), m_unk0x28(1.0f), m_unk0x2c(0), m_unk0x30(1.0f), m_optimize(true),
+      m_skin(new CEffectParticleSkinSettings)
+{
+    reinterpret_cast<CLeaf0x004f79b0*>(this)->Unk0x004f79b0();
 }
