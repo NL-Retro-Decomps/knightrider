@@ -17,7 +17,6 @@ public:
 class CGameResultPair : public CDaviObjectWithRefProp {
 public:
     CGameResultPair(DaviString p_name, int p_value);
-    virtual ~CGameResultPair();
 
     DaviString m_name; // 0x08
     int m_value;       // 0x0c
@@ -27,6 +26,9 @@ public:
 CGameResultPair::CGameResultPair(DaviString p_name, int p_value) : m_name(p_name), m_value(p_value)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00417880
+// CGameResultPair::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0060e9b0
 class CGameScorePair : public CDaviObjectWithRefProp {
