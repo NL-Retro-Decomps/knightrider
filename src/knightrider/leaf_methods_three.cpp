@@ -8296,3 +8296,194 @@ void CUnkTwoChannels::Unk0x004baab0()
         channel->m_sound->Unk0x08(loop);
     }
 }
+
+class CUnkSixSet {
+public:
+    void Unk0x004dece0(int p_a, int p_b, int p_c, int p_d, int p_e, int p_f);
+};
+
+struct CUnkCurveKey {
+    CUnkCurveKey() : m_time(0.0f), m_value(0.0f) {}
+
+    float m_time;
+    float m_value;
+};
+
+class CUnkCurve {
+public:
+    void Unk0x004df0c0(float p_time, float p_value);
+    void Unk0x004dee20();
+};
+
+class CUnkCurveOwner {
+public:
+    void Unk0x004ca4c0(int p_count, CUnkCurveKey* p_keys);
+
+    char m_unk0x00[0x28];
+    char m_curve[1]; // 0x28
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004df0c0
+void CUnkCurve::Unk0x004df0c0(float p_time, float p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004dee20
+void CUnkCurve::Unk0x004dee20()
+{
+}
+#pragma auto_inline(on)
+
+// Fills the curve with the keys given, or with two of its own.
+// Does not match yet: the original sets the two keys in another order.
+// FUNCTION: KNIGHTRIDER 0x004ca4c0
+void CUnkCurveOwner::Unk0x004ca4c0(int p_count, CUnkCurveKey* p_keys)
+{
+    reinterpret_cast<CUnkPooled*>(m_curve)->Unk0x004df070();
+    CUnkCurveKey keys[2];
+    keys[0].m_time = 1.0f;
+    keys[0].m_value = 1.0f;
+    if (p_count < 2 || !p_keys) {
+        p_count = 2;
+        p_keys = keys;
+    }
+    for (int i = 0; i < p_count; i++) {
+        reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004df0c0(p_keys[i].m_time, p_keys[i].m_value);
+    }
+    reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004dee20();
+    reinterpret_cast<CUnkSixSet*>(m_curve)->Unk0x004dece0(0, 0x3f800000, 0, 0x3f800000, 1, 1);
+}
+
+struct CUnkRoutePoint {
+    CUnkRoutePoint() {}
+    CUnkRoutePoint(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+    CUnkRoutePoint operator-(const CUnkRoutePoint& p_other) const
+    {
+        return CUnkRoutePoint(x - p_other.x, y - p_other.y, z - p_other.z);
+    }
+    float SquaredLength() const { return x * x + y * y + z * z; }
+
+    float x;
+    float y;
+    float z;
+};
+
+struct CUnkRouteNode {
+    char m_unk0x00[0x08];
+    CUnkRoutePoint m_position; // 0x08
+    char m_unk0x14[0x48 - 0x14];
+    float m_speed; // 0x48
+};
+
+struct CUnkRouteNodes {
+    char m_unk0x00[0x08];
+    CUnkRouteNode** m_items; // 0x08
+    int m_count;             // 0x0c
+};
+
+struct CUnkRouteFollower {
+    char m_unk0x00[0x84];
+    CUnkRoutePoint m_position; // 0x84
+};
+
+class CUnkRouteSpeeds {
+public:
+    float Unk0x004b1080(const CUnkRouteFollower* p_follower);
+
+    char m_unk0x00[0x14];
+    CUnkRouteNodes* m_nodes; // 0x14
+};
+
+// The speed at the node nearest to the follower.
+// Does not match yet: the original orders the floating-point work differently.
+// FUNCTION: KNIGHTRIDER 0x004b1080
+float CUnkRouteSpeeds::Unk0x004b1080(const CUnkRouteFollower* p_follower)
+{
+    CUnkRouteNodes* nodes = m_nodes;
+    int best = -1;
+    float nearest = 3.402823466e+38f;
+    for (int i = 0; i < nodes->m_count; i++) {
+        float distance = (p_follower->m_position - nodes->m_items[i]->m_position).SquaredLength();
+        if (best == -1 || distance < nearest) {
+            nearest = distance;
+            best = i;
+        }
+    }
+    return nodes->m_items[best]->m_speed;
+}
+
+class CUnkDefaulted {
+public:
+    void Unk0x00414600(int p_value, int p_unk);
+};
+
+class CUnkFadedPage : public CDaviRC {
+public:
+    char m_unk0x08[0x14 - 0x08];
+    bool m_done; // 0x14
+};
+
+class CUnkFadingMenu {
+public:
+    void Unk0x00414560(int p_step);
+    CDaviRCPtr<CUnkFadedPage> Page() const { return m_page; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkFadedPage> m_page; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00414560
+void CUnkFadingMenu::Unk0x00414560(int p_step)
+{
+    reinterpret_cast<CUnkStateTarget*>(Page().Get())->Unk0x0041de70(reinterpret_cast<void*>(p_step));
+    if (Page()->m_done) {
+        reinterpret_cast<CUnk0x00413f00*>(this)->Unk0x00413f00(1);
+        reinterpret_cast<CUnkStateScreen*>(this)->Unk0x00415180();
+        reinterpret_cast<CUnkDefaulted*>(this)->Unk0x00414600(p_step, 0);
+    }
+}
+
+struct CUnkTextSize {
+    float m_width;
+    float m_height;
+};
+
+class CUnkFontMetrics {
+public:
+    CUnkTextSize Unk0x00486e00(const void* p_text, int p_font) const;
+
+    char m_unk0x00[0x142c];
+    float m_spacing; // 0x142c
+};
+
+struct CUnkTextData {
+    unsigned short m_unk0x00;
+    unsigned short m_length; // 0x02
+};
+
+class CUnkTextMeasurer {
+public:
+    float Unk0x00401450(CUnkTextData** p_text);
+
+    char m_unk0x00[0x10];
+    CUnkFontMetrics* m_font; // 0x10
+    char m_unk0x14[0x18 - 0x14];
+    int m_style;      // 0x18
+    float m_fixed;    // 0x1c
+    float m_tracking; // 0x20
+};
+
+// The width of a text: a fixed width per character, or measured with the font.
+// Does not match yet: the original orders the floating-point work differently.
+// FUNCTION: KNIGHTRIDER 0x00401450
+float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
+{
+    int length = (*p_text)->m_length;
+    if (m_fixed != 0.0f) {
+        return length * m_fixed;
+    }
+    CUnkTextSize size;
+    size = m_font->Unk0x00486e00(p_text, m_style);
+    return (m_font->m_spacing + m_tracking) * length + size.m_width;
+}
