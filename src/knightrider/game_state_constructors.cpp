@@ -181,19 +181,39 @@ CAppGameStateGame::CAppGameStateGame()
 {
 }
 
+// What this holds on to counts its references itself; its release does not mark the count.
+class CUnkVideoPart {
+public:
+    virtual ~CUnkVideoPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x00613c4c
 class CDaviVideoGameState : public CDaviGameState {
 public:
     CDaviVideoGameState(const DaviString& p_video);
+    virtual ~CDaviVideoGameState() {}
 
     DaviString m_video; // 0x28
-    int m_unk0x2c;
-    int m_unk0x30;
+    CDaviRCPtr<CUnkVideoPart> m_unk0x2c;
+    CDaviRCPtr<CDaviRC> m_unk0x30;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004e2080
+// CDaviVideoGameState::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004e2040
 CDaviVideoGameState::CDaviVideoGameState(const DaviString& p_video)
-    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_video(p_video), m_unk0x2c(0), m_unk0x30(0)
+    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_video(p_video)
 {
 }
 
