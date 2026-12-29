@@ -131,7 +131,6 @@ public:
     virtual ~CGeneralVehicle();
 };
 
-// VTABLE: KNIGHTRIDER 0x0060fbe4
 class CBattleVehicle : public CGeneralVehicle {
 public:
     CBattleVehicle(void* p_unk, CBattleVehicleType* p_type);
