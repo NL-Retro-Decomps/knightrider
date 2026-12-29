@@ -14,17 +14,17 @@ CUnk0x005194f0* NewUnk0x00519890(int p_first, int p_second)
     return new CUnk0x005194f0(p_first, p_second);
 }
 
-class CUnk0x00521fd0 {
+class CAIGoalBackup {
 public:
-    CUnk0x00521fd0(int p_first, int p_second);
+    CAIGoalBackup(int p_first, int p_second);
 
     char m_unk0x00[0x48];
 };
 
 // FUNCTION: KNIGHTRIDER 0x005224a0
-CUnk0x00521fd0* NewUnk0x005224a0(int p_first, int p_second)
+CAIGoalBackup* NewUnk0x005224a0(int p_first, int p_second)
 {
-    return new CUnk0x00521fd0(p_first, p_second);
+    return new CAIGoalBackup(p_first, p_second);
 }
 
 class CUnk0x00522d40 {
@@ -40,41 +40,41 @@ CUnk0x00522d40* NewUnk0x00522fd0(int p_first, int p_second)
     return new CUnk0x00522d40(p_first, p_second);
 }
 
-class CUnk0x005231a0 {
+class CAIGoalBreakFree {
 public:
-    CUnk0x005231a0(int p_first, int p_second);
+    CAIGoalBreakFree(int p_first, int p_second);
 
     char m_unk0x00[0x48];
 };
 
 // FUNCTION: KNIGHTRIDER 0x00523670
-CUnk0x005231a0* NewUnk0x00523670(int p_first, int p_second)
+CAIGoalBreakFree* NewUnk0x00523670(int p_first, int p_second)
 {
-    return new CUnk0x005231a0(p_first, p_second);
+    return new CAIGoalBreakFree(p_first, p_second);
 }
 
-class CUnk0x00524ac0 {
+class CAIGoalCutoff {
 public:
-    CUnk0x00524ac0(int p_first, int p_second);
+    CAIGoalCutoff(int p_first, int p_second);
 
     char m_unk0x00[0x2c];
 };
 
 // FUNCTION: KNIGHTRIDER 0x00524eb0
-CUnk0x00524ac0* NewUnk0x00524eb0(int p_first, int p_second)
+CAIGoalCutoff* NewUnk0x00524eb0(int p_first, int p_second)
 {
-    return new CUnk0x00524ac0(p_first, p_second);
+    return new CAIGoalCutoff(p_first, p_second);
 }
 
-class CUnk0x00525a80 {
+class CAIGoalHinder {
 public:
-    CUnk0x00525a80(int p_first, int p_second);
+    CAIGoalHinder(int p_first, int p_second);
 
     char m_unk0x00[0x38];
 };
 
 // FUNCTION: KNIGHTRIDER 0x00525ec0
-CUnk0x00525a80* NewUnk0x00525ec0(int p_first, int p_second)
+CAIGoalHinder* NewUnk0x00525ec0(int p_first, int p_second)
 {
-    return new CUnk0x00525a80(p_first, p_second);
+    return new CAIGoalHinder(p_first, p_second);
 }
