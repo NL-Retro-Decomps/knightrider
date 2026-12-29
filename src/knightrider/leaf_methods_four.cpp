@@ -1,6 +1,7 @@
 // Small functions that had no stub yet: list searches, comparisons and constructors with strings. The class
 // names, member names and method names are ours unless a comment says otherwise.
 
+#include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -616,4 +617,164 @@ CUnkVector3 CUnkAim::Unk0x00429050(float p_x)
 {
     m_direction = CUnkVector3(p_x, 0.0f, -(float)sqrt(1.0f - p_x * p_x));
     return m_direction;
+}
+
+class CLeaf0x004cd350 {
+public:
+    void Unk0x004cd350(unsigned char p_unk); // leaf_getters_100c.cpp
+};
+
+class CLeaf0x004cd340 {
+public:
+    int Unk0x004cd340(); // leaf_getters_50d.cpp
+};
+
+class RealWheel {
+public:
+    bool Unk0x004cd380(); // real_wheel.cpp
+};
+
+struct CUnkWheelUser {
+    char m_unk0x00[0xa8];
+    void (*m_begin)(const void* p_contact, CUnkWheelUser* p_user); // 0xa8
+    void (*m_end)(const void* p_contact, CUnkWheelUser* p_user);   // 0xac
+    int m_other;                                                   // 0xb0
+};
+
+struct CUnkWheelSide {
+    char m_unk0x00[0xa4];
+    CUnkWheelUser* m_user; // 0xa4
+};
+
+struct CUnkWheelPair {
+    char m_unk0x00[0x30];
+    CUnkWheelSide* m_first;  // 0x30
+    CUnkWheelSide* m_second; // 0x34
+};
+
+struct CUnkWheelEvent {
+    char m_unk0x00[4];
+    CUnkWheelPair* m_pair; // 0x04
+};
+
+#define SWITCHED(user) reinterpret_cast<CLeaf0x004cd350*>(user)
+#define VALUE(user) reinterpret_cast<CLeaf0x004cd340*>(user)->Unk0x004cd340()
+
+// What happens when two things that both belong to someone start and stop touching.
+class CUnkTouchListener {
+public:
+    void Unk0x004cd480(CUnkWheelEvent* p_event);
+    void Unk0x004cd510(CUnkWheelEvent* p_event);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cd480
+void CUnkTouchListener::Unk0x004cd480(CUnkWheelEvent* p_event)
+{
+    CUnkWheelUser* first = p_event->m_pair->m_first->m_user;
+    if (first) {
+        SWITCHED(first)->Unk0x004cd350(1);
+        CUnkWheelUser* second = p_event->m_pair->m_second->m_user;
+        if (second) {
+            SWITCHED(second)->Unk0x004cd350(1);
+            first->m_other = VALUE(second);
+            second->m_other = VALUE(first);
+            CUnk0x004cbf90 contact(p_event);
+            if (first->m_begin) {
+                first->m_begin(&contact, first);
+            }
+            if (second->m_begin) {
+                second->m_begin(&contact, second);
+            }
+        }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004cd510
+void CUnkTouchListener::Unk0x004cd510(CUnkWheelEvent* p_event)
+{
+    CUnkWheelUser* first = p_event->m_pair->m_first->m_user;
+    if (first) {
+        SWITCHED(first)->Unk0x004cd350(0);
+        CUnkWheelUser* second = p_event->m_pair->m_second->m_user;
+        if (second) {
+            SWITCHED(second)->Unk0x004cd350(0);
+            if (!reinterpret_cast<RealWheel*>(first)->Unk0x004cd380()) {
+                first->m_other = 0;
+            }
+            if (!reinterpret_cast<RealWheel*>(second)->Unk0x004cd380()) {
+                second->m_other = 0;
+            }
+            CUnk0x004cbf90 contact(p_event);
+            if (first->m_end) {
+                first->m_end(&contact, first);
+            }
+            if (second->m_end) {
+                second->m_end(&contact, second);
+            }
+        }
+    }
+}
+
+struct CUnkPointerRow {
+    void Clear()
+    {
+        void** items = m_items;
+        int capacity = m_capacity;
+        DaviMemory::Get()->Free(items, capacity * sizeof(void*));
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    void** m_items;
+    int m_count;
+    int m_capacity;
+};
+
+class CUnkThreeRows {
+public:
+    bool Unk0x004d7580();
+
+    int m_unk0x00;
+    CUnkPointerRow m_first;  // 0x04
+    CUnkPointerRow m_second; // 0x10
+    CUnkPointerRow m_third;  // 0x1c
+};
+
+// Does not match yet.
+// FUNCTION: KNIGHTRIDER 0x004d7580
+bool CUnkThreeRows::Unk0x004d7580()
+{
+    m_first.Clear();
+    m_second.Clear();
+    m_third.Clear();
+    return true;
+}
+
+// Lists the messages it was given, one to a line. Does not match yet.
+class CUnkErrorList {
+public:
+    DaviString Unk0x004bea60() const;
+
+    char m_unk0x00[0x18];
+    DaviString* m_messages; // 0x18
+    int m_count;            // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bea60
+DaviString CUnkErrorList::Unk0x004bea60() const
+{
+    DaviString text;
+    if (m_count == 1) {
+        text = *m_messages;
+    }
+    else {
+        for (int i = 0; i < m_count; i++) {
+            if (i > 0) {
+                text += ",\n";
+            }
+            text += DaviString::Format("Error[ %d/%d ]='%s'", i, m_count, m_messages[i].Text());
+        }
+    }
+    return text;
 }
