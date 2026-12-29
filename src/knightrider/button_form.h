@@ -179,6 +179,7 @@ public:
     CUnkButtonForm* Unk0x0053e660();
     void Unk0x0053e730(int p_unk1, bool p_unk2);
     void Unk0x00540820(int p_unk);
+    void Unk0x00540610(CUnkControl* p_control, const DaviString& p_name);
     CUnkFormItem* Unk0x00545da0(int p_index);
     void Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_text);
     void Unk0x00540980(int p_unk);
@@ -199,7 +200,7 @@ public:
     void On0x0041b9c0();
     void On0x0041bdd0(void* p_sender);
     void On0x0041bf00(void* p_sender);
-    void On0x00540660();
+    void On0x00540660(void* p_sender);
     void On0x00540770(void* p_sender);
     void On0x00541570();
     void On0x00541780(void* p_sender);
@@ -217,7 +218,7 @@ public:
     void On0x00544ce0(void* p_sender);
     void On0x00544d20(void* p_sender);
     void On0x00544d30(void* p_sender);
-    void On0x00545910();
+    void On0x00545910(void* p_sender);
     void On0x00545a80(void* p_sender);
     void On0x00545af0(void* p_sender);
     void On0x00545b70(void* p_sender);

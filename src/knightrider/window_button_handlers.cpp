@@ -47,6 +47,24 @@ inline void Select(CUnkListControl* p_list, int p_row)
 
 int Unk0x00484500();
 
+extern const float g_unk0x00613b5c;
+
+// A value on its way, with its start.
+struct CUnkFade {
+    void Set(float p_value)
+    {
+        m_value = p_value;
+        m_from = g_unk0x00613b5c;
+        m_speed = 1.0f;
+        m_running = true;
+    }
+
+    float m_value;
+    float m_from;
+    float m_speed;
+    bool m_running;
+};
+
 // The table of the form, as far as the slots that are called here and have no name in its class.
 struct CUnkHandlerSlots {
     virtual void V00();
@@ -114,9 +132,9 @@ struct CUnkHandlerSlots {
     virtual void V3e();
     virtual void V3f();
     virtual void Unk0x100();
-    virtual void V41();
-    virtual void V42();
-    virtual void V43();
+    virtual void Unk0x104();
+    virtual void Unk0x108();
+    virtual float Unk0x10c();
     virtual int Unk0x110();
     virtual DaviString Unk0x114(int p_index);
 };
@@ -171,7 +189,7 @@ struct CUnkToggled {
     virtual void V1f();
     virtual void V20();
     virtual void V21();
-    virtual void V22();
+    virtual void Unk0x88(bool p_value);
     virtual void Unk0x8c(bool p_value);
     virtual void V24();
     virtual void Unk0x94(bool p_value);
@@ -248,9 +266,29 @@ void CUnkButtonForm::On0x0041bf00(void* p_sender)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00540660
-void CUnkButtonForm::On0x00540660()
+// GLOBAL: KNIGHTRIDER 0x006453e8
+const char* g_unk0x006453e8 = "Logo.nif";
+
+// GLOBAL: KNIGHTRIDER 0x006453ec
+const char* g_unk0x006453ec = "FRLogo.nif";
+
+// FUNCTION: KNIGHTRIDER 0x00540660
+void CUnkButtonForm::On0x00540660(void* p_sender)
 {
+    switch (*reinterpret_cast<int*>(Pointer(0x2cc) + 0xc8)) {
+    case 0:
+    case 1:
+    case 3: {
+        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)), g_unk0x006453e8);
+        break;
+    }
+    case 2: {
+        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)), g_unk0x006453ec);
+        break;
+    }
+    }
+    Unk0x00540980(2);
+    Unk0x00540980(1);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00540770
@@ -408,9 +446,31 @@ void CUnkButtonForm::On0x00544d30(void* p_sender)
     Unk0x0053e730(2, 0);
 }
 
-// STUB: KNIGHTRIDER 0x00545910
-void CUnkButtonForm::On0x00545910()
+// FUNCTION: KNIGHTRIDER 0x00545910
+void CUnkButtonForm::On0x00545910(void* p_sender)
 {
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)));
+    if (list->m_count.m_shown > 0) {
+        list->m_position.Unk0x004a6ff0(0);
+    }
+    CUnkHandlerSlots* slots = reinterpret_cast<CUnkHandlerSlots*>(this);
+    Unk0x0053e570(Unk0x00545da0(0), slots->Unk0x114(0));
+    slots->Unk0x104();
+    Unk0xfc();
+    slots->Unk0x108();
+    CUnkFade* fade = reinterpret_cast<CUnkFade*>(reinterpret_cast<char*>(this) + 0x45c);
+    if (slots->Unk0x10c() < 0.0f) {
+        fade->Set(g_unk0x00613b5c);
+    }
+    else {
+        fade->Set(slots->Unk0x10c());
+    }
+    Pointer(0x34)[0x8c] = 0;
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->Unk0x88(false);
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(2);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00545a80
@@ -881,6 +941,11 @@ CUnkFormItem* CUnkButtonForm::Unk0x00545da0(int p_index)
 
 // STUB: KNIGHTRIDER 0x004a6ff0
 void CUnkIntProperty::Unk0x004a6ff0(int p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00540610
+void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_name)
 {
 }
 
