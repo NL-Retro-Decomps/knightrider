@@ -367,3 +367,35 @@ CAppGameStateMCMessage::CAppGameStateMCMessage()
     : m_unk0x68(0), m_unk0x6c(0), m_unk0x74(-1.0f), m_unk0x78(false), m_unk0x7c(-1), m_unk0x80(-1)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x00612cec
+class CDaviGameLevelStateCreateObjects : public CDaviGameState {
+public:
+    CDaviGameLevelStateCreateObjects(CDaviRCPtr<CUnkHeld> p_level);
+    virtual ~CDaviGameLevelStateCreateObjects();
+
+    CDaviRCPtr<CUnkHeld> m_level; // 0x28
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    bool m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    int m_unk0x54;
+    int m_unk0x58;
+    int m_unk0x5c;
+    int m_unk0x60;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b6040
+CDaviGameLevelStateCreateObjects::CDaviGameLevelStateCreateObjects(CDaviRCPtr<CUnkHeld> p_level)
+    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_level(p_level), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0),
+      m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(false), m_unk0x48(-1), m_unk0x4c(0), m_unk0x50(0),
+      m_unk0x54(0), m_unk0x58(0), m_unk0x5c(0), m_unk0x60(0)
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
+}

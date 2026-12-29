@@ -410,7 +410,7 @@ struct CUnkAxisDevice {
     virtual void __stdcall V2();
     virtual void __stdcall V3();
     virtual void __stdcall V4();
-    virtual void __stdcall V5();
+    virtual int __stdcall GetProperty(int p_property, CUnkPropertyHeader* p_value);       // vtable+0x14
     virtual int __stdcall SetProperty(int p_property, const CUnkPropertyHeader* p_value); // vtable+0x18
 };
 
@@ -2023,4 +2023,64 @@ CDaviMenuAnimation::CDaviMenuAnimation(const DaviString& p_name, int p_first, in
             m_speed = frames / (p_duration * 30.0f);
         }
     }
+}
+
+// A player that keeps the object it was given and the one before it.
+class CUnkPlayedObject : public CDaviRC {};
+
+class CUnkObjectPlayer {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10();
+    virtual bool V14(CDaviRCPtr<CUnkPlayedObject> p_object);
+
+    void Unk0x004a90c0(CDaviRCPtr<CUnkPlayedObject> p_object);
+
+    char m_unk0x04[0x2c - 4];
+    CDaviRCPtr<CUnkPlayedObject> m_previous; // 0x2c
+    CDaviRCPtr<CUnkPlayedObject> m_current;  // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a90c0
+void CUnkObjectPlayer::Unk0x004a90c0(CDaviRCPtr<CUnkPlayedObject> p_object)
+{
+    if (V14(p_object)) {
+        m_previous = m_current;
+        m_current = p_object;
+    }
+}
+
+// The range of a DirectInput object, as DIPROPRANGE lays it out.
+struct CUnkAxisRange {
+    CUnkPropertyHeader m_header;
+    long m_min;
+    long m_max;
+};
+
+class CUnkAxisOwner {
+public:
+    void Unk0x004c7cb0(int p_object, long* p_min, long* p_max);
+
+    CUnkAxisDevice* Device() { return reinterpret_cast<CUnkAxisDevice*>(reinterpret_cast<CUnk0x004c62a0*>(this)->Unk0x004c62a0()); }
+};
+
+// Asks for the range of an axis; an axis that will not say gets -1000 to 1000.
+// FUNCTION: KNIGHTRIDER 0x004c7cb0
+void CUnkAxisOwner::Unk0x004c7cb0(int p_object, long* p_min, long* p_max)
+{
+    CUnkAxisRange range;
+    range.m_header.m_size = sizeof(CUnkAxisRange);
+    range.m_header.m_headerSize = sizeof(range.m_header);
+    range.m_header.m_object = p_object;
+    range.m_header.m_how = 1;
+    if (Device()->GetProperty(4, &range.m_header)) {
+        range.m_header.m_size = sizeof(CUnkAxisRange);
+        range.m_header.m_headerSize = sizeof(range.m_header);
+        range.m_header.m_object = p_object;
+        range.m_header.m_how = 1;
+        range.m_min = -1000;
+        range.m_max = 1000;
+        Device()->SetProperty(4, &range.m_header);
+    }
+    *p_min = range.m_min;
+    *p_max = range.m_max;
 }
