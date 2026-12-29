@@ -6,28 +6,8 @@
 // DaviArray<CUnkMenuValue>::Clear
 template void DaviArray<CUnkMenuValue>::Clear(bool);
 
-// STUB: KNIGHTRIDER 0x00491d90
-CUnkMenuProperty::~CUnkMenuProperty()
-{
-}
-
 // STUB: KNIGHTRIDER 0x00491e20
 CUnkMenuPair::~CUnkMenuPair()
-{
-}
-
-// STUB: KNIGHTRIDER 0x00495380
-CUnkProperty0x00495380::~CUnkProperty0x00495380()
-{
-}
-
-// STUB: KNIGHTRIDER 0x00495440
-CUnkProperty0x00495440::~CUnkProperty0x00495440()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0049ade0
-CUnkProperty0x0049ade0::~CUnkProperty0x0049ade0()
 {
 }
 
