@@ -135,10 +135,6 @@ CUnkIpionMember::CUnkIpionMember()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004be3b0
-CDaviGameObjectWithPhysics::CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052daf0

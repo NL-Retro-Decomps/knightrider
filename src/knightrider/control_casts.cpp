@@ -54,11 +54,6 @@ public:
     char m_unk0x00[0x130];
 };
 
-// STUB: KNIGHTRIDER 0x0052ece0
-CUnkObject0x0052ece0::CUnkObject0x0052ece0(int p_unk, void* p_owner)
-{
-}
-
 class CUnkObject0x005427c0 {
 public:
     CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3, int p_unk4);
