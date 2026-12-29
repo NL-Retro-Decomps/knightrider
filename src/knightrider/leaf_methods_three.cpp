@@ -4203,3 +4203,268 @@ bool Unk0x0051b580(CDaviGameObjectWaypoint* p_from, float p_distance, CDaviGameO
     return p_distance * 0.95f > p_limit ? 1 : 0;
 }
 
+class CUnkClampedLevel {
+public:
+    void Unk0x004aac00(float p_level);
+
+    char m_unk0x00[0x198];
+    int m_level; // 0x198
+};
+
+// Keeps a level between 0 and 2 and stores it in 128ths.
+// Does not match yet: the branches are laid out in another order.
+// FUNCTION: KNIGHTRIDER 0x004aac00
+void CUnkClampedLevel::Unk0x004aac00(float p_level)
+{
+    m_level = static_cast<int>((0.0f <= p_level ? (2.0f < p_level ? 2.0f : p_level) : 0.0f) * 128.0f);
+}
+
+class CUnkVehicleEngine {
+public:
+    void Unk0x004fe110();
+
+    char m_unk0x00[0x64];
+    DaviArray<int> m_playing; // 0x64
+};
+
+// Stops every sound that plays and forgets them.
+// FUNCTION: KNIGHTRIDER 0x004fe110
+void CUnkVehicleEngine::Unk0x004fe110()
+{
+    for (int i = 0; i < m_playing.Count(); i++) {
+        reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_sounds[m_playing[i]]->Unk0x004d36b0();
+    }
+    m_playing.Clear(true);
+}
+
+class CUnkOrderSink {
+public:
+    void Unk0x004e5390(int p_item);
+    void Unk0x004e4d90(int p_item);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e5390
+void CUnkOrderSink::Unk0x004e5390(int p_item)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004e4d90
+void CUnkOrderSink::Unk0x004e4d90(int p_item)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkOrders {
+public:
+    void Unk0x004e59f0();
+    void Unk0x004e5ab0(int p_index);
+
+    char m_unk0x00[0x6c];
+    CUnkOrderSink* m_sink; // 0x6c
+    char m_unk0x70[0x27c - 0x70];
+    DaviArray<int> m_waiting; // 0x27c
+    char m_unk0x288[0x298 - 0x288];
+    DaviArray<int> m_queued; // 0x298
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e59f0
+void CUnkOrders::Unk0x004e59f0()
+{
+    CUnkOrderSink* sink = m_sink;
+    int count = m_waiting.Count();
+    for (int i = 0; i < count; i++) {
+        sink->Unk0x004e5390(m_waiting[i]);
+    }
+    m_waiting.Clear(true);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e5ab0
+void CUnkOrders::Unk0x004e5ab0(int p_index)
+{
+    int item = m_queued[p_index];
+    m_queued.Remove(p_index, 1);
+    m_sink->Unk0x004e4d90(item);
+}
+
+class CUnkSettingAdder {
+public:
+    void Unk0x004c7960();
+    void Unk0x004c6540(int p_setting);
+
+    char m_unk0x00[0x80];
+    int m_first;  // 0x80
+    int m_second; // 0x84
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c6540
+void CUnkSettingAdder::Unk0x004c6540(int p_setting)
+{
+}
+#pragma auto_inline(on)
+
+extern int g_unk0x0063c9d0[];
+extern int g_unk0x0063c9ec[]; // input_device_updates.cpp
+
+// GLOBAL: KNIGHTRIDER 0x0063c9d0
+// g_unk0x0063c9d0
+int g_unk0x0063c9d0[7];
+
+// FUNCTION: KNIGHTRIDER 0x004c7960
+void CUnkSettingAdder::Unk0x004c7960()
+{
+    m_first = 7;
+    int i;
+    for (i = 0; i < m_first; i++) {
+        Unk0x004c6540(g_unk0x0063c9d0[i]);
+    }
+    m_second = 32;
+    for (i = 0; i < m_second; i++) {
+        Unk0x004c6540(g_unk0x0063c9ec[i]);
+    }
+}
+
+void Unk0x00520530(struct CUnkPlacedThing* p_thing, const struct CUnkTriple3& p_step); // small_vectors.cpp
+
+struct CUnkTriple3 {
+    CUnkTriple3() {}
+    CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPlacedThing {
+    char m_unk0x00[0x2c];
+    CUnkThirteen m_now;   // 0x2c
+    CUnkThirteen m_drawn; // 0x60
+};
+
+void Unk0x00521650(CUnkPlacedThing* p_thing, const CUnkTriple3& p_from);
+
+// Moves a thing by its distance from a point and remembers where it is.
+// FUNCTION: KNIGHTRIDER 0x00521650
+void Unk0x00521650(CUnkPlacedThing* p_thing, const CUnkTriple3& p_from)
+{
+    const CUnkTriple3& place = *reinterpret_cast<const CUnkTriple3*>(reinterpret_cast<char*>(p_thing) + 0x50);
+    CUnkTriple3 step(place.m_x - p_from.m_x, place.m_y - p_from.m_y, place.m_z - p_from.m_z);
+    CUnkTriple3 copy = step;
+    Unk0x00520530(p_thing, copy);
+    p_thing->m_drawn = p_thing->m_now;
+}
+
+class CUnkHornedCar {
+public:
+    void Unk0x0040ac50(int p_unused, int p_state);
+
+    char m_unk0x00[0x14];
+    int m_listener; // 0x14
+    char m_unk0x18[4];
+    CameraStaticEffect* m_left;  // 0x1c
+    CameraStaticEffect* m_right; // 0x20
+    char m_unk0x24[4];
+    CUnkEngineVoice* m_alarm; // 0x28
+    CUnkHeardThing* m_horn;   // 0x2c
+    char m_unk0x30[0x50 - 0x30];
+    bool m_on; // 0x50
+    char m_unk0x51[7];
+    bool m_heard; // 0x58
+};
+
+// Silences the horn, the lights and the alarm.
+// FUNCTION: KNIGHTRIDER 0x0040ac50
+void CUnkHornedCar::Unk0x0040ac50(int p_unused, int p_state)
+{
+    if (m_on && p_state == 1) {
+        reinterpret_cast<CUnk0x0056f730*>(m_horn)->Unk0x0056f730();
+        reinterpret_cast<CUnk0x0056f730*>(m_horn)->Unk0x0056f730();
+        m_left->Unk0x004884d0();
+        m_right->Unk0x004884d0();
+        if (m_heard) {
+            m_horn->Unk0x005711b0(m_listener);
+            m_heard = false;
+        }
+        if (m_alarm) {
+            m_alarm->Unk0x0056f700(4);
+            reinterpret_cast<CUnk0x0056f730*>(m_alarm)->Unk0x0056f730();
+        }
+    }
+}
+
+struct CUnkPlayFlags {
+    bool m_on; // 0x00
+    char m_unk0x01[4];
+    bool m_muted;  // 0x05
+    bool m_placed; // 0x06
+};
+
+class CUnkPlayedVoice : public CUnkFreedItem {};
+
+class CUnkVoiceTaker {
+public:
+    void Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused);
+    void Unk0x004ab210(CUnkPlayedVoice* p_voice);
+
+    char m_unk0x00[0x2c];
+    CUnkPlayFlags* m_flags; // 0x2c
+    char m_unk0x30[8];
+    int* m_velocity; // 0x38
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ab210
+void CUnkVoiceTaker::Unk0x004ab210(CUnkPlayedVoice* p_voice)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004af6a0
+void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused)
+{
+    CUnkPlayFlags* flags = m_flags;
+    if (flags->m_on && flags->m_placed && !flags->m_muted) {
+        Unk0x004ab210(p_voice.Get());
+    }
+    else {
+        int* velocity = m_velocity;
+        velocity[0] = 0;
+        velocity[1] = 0;
+        velocity[2] = 0;
+    }
+    reinterpret_cast<CUnk0x0056f730*>(p_voice.Get())->Unk0x0056f730();
+}
+
+class CUnkLazyPage : public CDaviRC {
+public:
+    CUnkLazyPage(int p_unk);
+
+    char m_unk0x08[0xc0 - 8];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0048bad0
+CUnkLazyPage::CUnkLazyPage(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkPageOwner {
+public:
+    CDaviRCPtr<CUnkLazyPage> Unk0x0040b680(int p_unused);
+
+    char m_unk0x00[0x28];
+    CDaviRCPtr<CUnkLazyPage> m_page; // 0x28
+};
+
+// Gives the page, making it the first time.
+// FUNCTION: KNIGHTRIDER 0x0040b680
+CDaviRCPtr<CUnkLazyPage> CUnkPageOwner::Unk0x0040b680(int p_unused)
+{
+    if (!m_page.Get()) {
+        m_page = new CUnkLazyPage(0);
+    }
+    return m_page;
+}
+
