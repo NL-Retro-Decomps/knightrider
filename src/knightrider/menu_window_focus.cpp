@@ -1,5 +1,16 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+struct CUnkStatics0x00491270 {
+    static DaviString s_unk0x0065a940;
+    static DaviString s_unk0x0065a920;
+    static DaviString s_unk0x0065aa14;
+};
+
+struct CUnkStatics0x00499950 {
+    static DaviString s_unk0x0065aa98;
+};
 
 // Moving the focus between the controls of a menu window. CDaviMenuWindow, CDaviMenuControl and
 // CDaviMenuControlInteractive are the game's names (from its RTTI); members, functions and the rest are ours.
@@ -89,32 +100,20 @@ public:
     CDaviObjectPtr<CDaviGameObject> GetParent() const { return m_parent; }
 
     // True when the object and all above it are shown and enabled.
-    // FUNCTION: KNIGHTRIDER 0x0049a190
-    bool IsAvailable() const
-    {
-        const CDaviGameObject* object = this;
-        while (object) {
-            if (!object->m_unk0x176 || !object->m_unk0x116) {
-                return false;
-            }
-            object = object->GetParent().Held();
-        }
-        return true;
-    }
+    bool IsAvailable() const;
 
     char m_unk0x08[0xd4 - 0x08];
     CDaviObjectPtr<CDaviGameObject> m_parent; // 0xd4
-    char m_unk0xd8[0x116 - 0xd8];
-    bool m_unk0x116; // 0x116
-    char m_unk0x117[0x176 - 0x117];
-    bool m_unk0x176; // 0x176
-    char m_unk0x177[0x218 - 0x177];
+    char m_unk0xd8[0x114 - 0xd8];
+    bool m_unk0x114[0x60]; // 0x114 // name guessed
+    bool m_unk0x174[0x60]; // 0x174 // name guessed
+    char m_unk0x1d4[0x218 - 0x1d4];
 };
 
 class CDaviMenuControl : public CDaviGameObject {
 public:
     virtual void Unk0x40();
-    virtual void Unk0x44();
+    virtual DaviString Unk0x44(int p_index) const; // name guessed
     virtual void Unk0x48();
     virtual void Unk0x4c();
     virtual void Unk0x50();
@@ -150,7 +149,11 @@ public:
 
 class CDaviMenuControlInteractive : public CDaviMenuControl {
 public:
-    char m_unk0x218[0x2b0 - 0x218];
+    virtual DaviString Unk0x44(int p_index) const;
+
+    char m_unk0x218[0x248 - 0x218];
+    bool m_unk0x248[0x60]; // 0x248 // name guessed
+    char m_unk0x2a8[0x2b0 - 0x2a8];
     CUnkFocusLink m_unk0x2b0[6]; // 0x2b0
     CDaviMenuControl* Link0() const
     {
@@ -177,6 +180,34 @@ public:
         return m_unk0x2b0[5].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[5].m_control.m_proxy->GetObject()) : 0;
     }
 };
+
+// FUNCTION: KNIGHTRIDER 0x0049a110
+DaviString CDaviMenuControlInteractive::Unk0x44(int p_index) const
+{
+    if (m_unk0x248[p_index]) {
+        return CUnkStatics0x00499950::s_unk0x0065aa98;
+    }
+    if (m_unk0x174[p_index]) {
+        if (m_unk0x114[p_index]) {
+            return CUnkStatics0x00491270::s_unk0x0065aa14;
+        }
+        return CUnkStatics0x00491270::s_unk0x0065a920;
+    }
+    return CUnkStatics0x00491270::s_unk0x0065a940;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0049a190
+bool CDaviGameObject::IsAvailable() const
+{
+    const CDaviGameObject* object = this;
+    while (object) {
+        if (!object->m_unk0x174[2] || !object->m_unk0x114[2]) {
+            return false;
+        }
+        object = object->GetParent().Held();
+    }
+    return true;
+}
 
 class CUnk0x004a1f80 {
 public:
