@@ -91,14 +91,15 @@ struct CUnkNamedSlot {
 };
 
 // The table of table_lookups.cpp, which keeps its address as an int.
-extern int g_unk0x0065a730;
-extern int g_unk0x0065a734;
+#include "global_lists.h"
+
+extern CUnkOwnedEntries g_unk0x0065a730;
 
 // FUNCTION: KNIGHTRIDER 0x00480f60
 int Unk0x00480f60(const char* p_name)
 {
-    for (int i = 0; i < g_unk0x0065a734; i++) {
-        if (!strcmp(reinterpret_cast<CUnkNamedSlot*>(g_unk0x0065a730)[i].m_name, p_name)) {
+    for (int i = 0; i < g_unk0x0065a730.m_count; i++) {
+        if (!strcmp(reinterpret_cast<CUnkNamedSlot*>(g_unk0x0065a730.m_items)[i].m_name, p_name)) {
             return i;
         }
     }

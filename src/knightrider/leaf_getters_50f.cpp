@@ -4,9 +4,6 @@
 
 #include "davi_string.h"
 
-extern int g_unk0x006593a0;
-extern int g_unk0x006593a4;
-extern int g_unk0x006593a8;
 bool Unk0x0054d990();
 bool Unk0x00432cd0();
 class CUnk0x00510320 { public: int Unk0x00510320(); };
@@ -153,15 +150,6 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00415b00
 void CLeaf0x00415b00::Unk0x00415b00(void* p_unk) {
     reinterpret_cast<CUnkCallee0x004c7580*>((char*)((int*)((char*)p_unk + 8))[0] + 0x7c)->Unk0x004c7580();
-}
-
-
-// FUNCTION: KNIGHTRIDER 0x00432a80
-void Unk0x00432a80() {
-    ::operator delete((void*)g_unk0x006593a0);
-    g_unk0x006593a8 = 0;
-    g_unk0x006593a4 = 0;
-    g_unk0x006593a0 = 0;
 }
 
 

@@ -3,9 +3,10 @@
 
 #include <math.h>
 
-extern int g_unk0x006593a0;
+#include "global_lists.h"
 
-extern int g_unk0x006593a4;
+extern CUnkGlobalList g_unk0x006593a0;
+
 
 int g_unk0x00659468;
 
