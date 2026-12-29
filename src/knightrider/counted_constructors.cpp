@@ -1,0 +1,188 @@
+// Constructors of reference counted classes and of the traffic generators. The class names are the game's (from
+// its RTTI); the member names are ours and many types are not known.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+extern int g_unk0x0065bc58; // defined in leaf_getters_50.cpp
+extern int g_unk0x0065bc5c;
+
+// The two adapters have the same members.
+// VTABLE: KNIGHTRIDER 0x0061510c
+class CVehicleCoronaAdapter : public CDaviRC {
+public:
+    CVehicleCoronaAdapter(const DaviString& p_name);
+    virtual ~CVehicleCoronaAdapter();
+
+    DaviString m_name; // 0x08
+    bool m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050c120
+CVehicleCoronaAdapter::CVehicleCoronaAdapter(const DaviString& p_name)
+    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58), m_unk0x18(g_unk0x0065bc5c),
+      m_unk0x1c(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00615340
+class CVehicleSireneAdapter : public CDaviRC {
+public:
+    CVehicleSireneAdapter(const DaviString& p_name);
+    virtual ~CVehicleSireneAdapter();
+
+    DaviString m_name; // 0x08
+    bool m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00514ac0
+CVehicleSireneAdapter::CVehicleSireneAdapter(const DaviString& p_name)
+    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58), m_unk0x18(g_unk0x0065bc5c),
+      m_unk0x1c(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x006162a0
+class CGOLantern : public CDaviRC {
+public:
+    CGOLantern(CDaviRC* p_owner, void* p_unk);
+    virtual ~CGOLantern();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    void* m_unk0x20;
+    int m_unk0x24;
+    CDaviRCPtr<CDaviRC> m_owner; // 0x28
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052c7d0
+CGOLantern::CGOLantern(CDaviRC* p_owner, void* p_unk)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(p_unk),
+      m_unk0x24(0), m_owner(p_owner)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00612998
+class CBatch : public CDaviRC {
+public:
+    CBatch(const int& p_unk0, int p_unk1);
+    virtual ~CBatch();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    bool m_unk0x20;
+    int m_unk0x24;
+    bool m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a98a0
+CBatch::CBatch(const int& p_unk0, int p_unk1)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_unk0), m_unk0x18(p_unk1), m_unk0x1c(-1), m_unk0x20(false),
+      m_unk0x24(0), m_unk0x28(false)
+{
+}
+
+struct CLeaf0x00515cb0 {
+    CLeaf0x00515cb0(); // in leaf_getters_100d.cpp
+
+    int m_unk0x00[6];
+};
+
+// VTABLE: KNIGHTRIDER 0x0061537c
+class CVehicleUpdateStateBase : public CDaviRC {
+public:
+    CVehicleUpdateStateBase(void* p_vehicle, void* p_unk);
+    virtual ~CVehicleUpdateStateBase();
+
+    CLeaf0x00515cb0 m_unk0x08;
+    int m_unk0x20;
+    float m_unk0x24;
+    int m_unk0x28;
+    float m_unk0x2c;
+    int m_unk0x30;
+    void* m_vehicle; // 0x34
+};
+
+void Unk0x005166d0(void* p_unk);
+
+// FUNCTION: KNIGHTRIDER 0x00515eb0
+CVehicleUpdateStateBase::CVehicleUpdateStateBase(void* p_vehicle, void* p_unk)
+    : m_unk0x20(0), m_unk0x24(-1.0f), m_unk0x28(0), m_unk0x2c(-1.0f), m_unk0x30(0), m_vehicle(p_vehicle)
+{
+    Unk0x005166d0(p_unk);
+}
+
+struct CUnkDefaults0x00526610 {
+    CUnkDefaults0x00526610();
+
+    int m_unk0x00[7];
+};
+
+// VTABLE: KNIGHTRIDER 0x00615e18
+class CTrafficGenerator {
+public:
+    CTrafficGenerator() {}
+    virtual ~CTrafficGenerator();
+
+    CUnkDefaults0x00526610 m_unk0x04;
+};
+
+// VTABLE: KNIGHTRIDER 0x00615df8
+class CAITrafficGeneratorBase : public CTrafficGenerator {
+public:
+    CAITrafficGeneratorBase(bool p_unk);
+    virtual ~CAITrafficGeneratorBase();
+
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    bool m_unk0x30;
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00526690
+CAITrafficGeneratorBase::CAITrafficGeneratorBase(bool p_unk)
+    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00615b08
+class CAICheapTrafficGenerator : public CAITrafficGeneratorBase {
+public:
+    CAICheapTrafficGenerator(bool p_unk);
+    virtual ~CAICheapTrafficGenerator();
+
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051ef30
+CAICheapTrafficGenerator::CAICheapTrafficGenerator(bool p_unk)
+    : CAITrafficGeneratorBase(p_unk), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0),
+      m_unk0x48(0), m_unk0x4c(0)
+{
+}

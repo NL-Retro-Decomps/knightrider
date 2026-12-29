@@ -266,29 +266,21 @@ CLeaf0x005140d0* CLeaf0x005140d0::Unk0x005140d0(unsigned char p_unk)
     return this;
 }
 
-class CLeaf0x00515cb0 { // name guessed
-public:
-    CLeaf0x00515cb0* Unk0x00515cb0(); // name guessed
+struct CLeaf0x00515cb0 { // name guessed
+    CLeaf0x00515cb0();
 
-    int m_unk0x00; // name guessed
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-    unsigned char m_unk0x0c; // name guessed
-    char m_unk0x0d[0x3];
-    int m_unk0x10; // name guessed
-    int m_unk0x14; // name guessed
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+    bool m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00515cb0
-CLeaf0x00515cb0* CLeaf0x00515cb0::Unk0x00515cb0()
+CLeaf0x00515cb0::CLeaf0x00515cb0()
+    : m_unk0x00(0), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(false), m_unk0x10(0), m_unk0x14(0)
 {
-    m_unk0x00 = 0;
-    m_unk0x04 = 0;
-    m_unk0x08 = 0;
-    m_unk0x0c = 0;
-    m_unk0x10 = 0;
-    m_unk0x14 = 0;;
-    return this;
 }
 
 

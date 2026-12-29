@@ -6,19 +6,30 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
+// VTABLE: KNIGHTRIDER 0x00614530
 class CEffectParticleLaunchPad : public CDaviRC {
 public:
     CEffectParticleLaunchPad();
+    CEffectParticleLaunchPad(CDaviRC* p_unk);
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
-    char m_unk0x08[0x74];
+    char m_unk0x08[0x68];
+    float m_unk0x70;
+    int m_unk0x74;
+    int m_unk0x78;
     CDaviRCPtr<CDaviRC> m_unk0x7c;
-    char m_unk0x80[0x4];
+    bool m_unk0x80;
     CDaviRCPtr<CDaviRC> m_unk0x84;
 };
 
 // Only so that the compiler writes the table.
 CEffectParticleLaunchPad::CEffectParticleLaunchPad()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f1330
+CEffectParticleLaunchPad::CEffectParticleLaunchPad(CDaviRC* p_unk)
+    : m_unk0x70(-1.0f), m_unk0x74(0), m_unk0x78(0), m_unk0x80(false), m_unk0x84(p_unk)
 {
 }
 
