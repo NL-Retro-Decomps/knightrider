@@ -40,6 +40,7 @@ public:
     void Unk0x004e8820(float p_volume);
     void Unk0x004e8870(bool p_on);
     void Unk0x004e88c0(bool p_on);
+    void Unk0x004e8910(float p_time);
 
     char m_unk0x00[0x38];
     float m_first;  // 0x38
@@ -249,5 +250,48 @@ void CUnk0x004d2870::Unk0x004d29f0(const char* p_name, int p_value)
     int count = m_count;
     for (int i = 0; i < count; i++) {
         m_sounds[i]->Unk0x004d35a0();
+    }
+}
+
+// Moves both volumes towards the set ones, half of the range per second.
+// FUNCTION: KNIGHTRIDER 0x004e8910
+void CUnkVolumes::Unk0x004e8910(float p_time)
+{
+    bool changed = false;
+    if (m_firstOn || m_secondOn) {
+        if (m_first != m_firstSet) {
+            if (m_first < m_firstSet) {
+                m_first += p_time * 0.5f;
+                if (m_first > m_firstSet) {
+                    m_first = m_firstSet;
+                }
+            }
+            else {
+                m_first -= p_time * 0.5f;
+                if (m_first < m_firstSet) {
+                    m_first = m_firstSet;
+                }
+            }
+            changed = true;
+        }
+        if (m_second != m_secondSet) {
+            if (m_second < m_secondSet) {
+                m_second += p_time * 0.5f;
+                if (m_second > m_secondSet) {
+                    m_second = m_secondSet;
+                }
+            }
+            else {
+                m_second -= p_time * 0.5f;
+                if (m_second < m_secondSet) {
+                    m_second = m_secondSet;
+                }
+            }
+            changed = true;
+        }
+        if (changed) {
+            Unk0x004e8820(m_first * 100.0f);
+            Unk0x004e87d0(m_second * 100.0f);
+        }
     }
 }
