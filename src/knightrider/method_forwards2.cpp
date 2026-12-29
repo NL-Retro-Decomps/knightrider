@@ -2,12 +2,38 @@
 // methods are in no virtual table that gives their class a name.
 
 #include "button_form.h"
+#include "davi_string.h"
 
 class CUnk0x00421e70 {
 public:
     void* Unk0x00421e20(void* p_unk);
     void* Unk0x00421e70(void* p_unk);
+
+    char m_unk0x00[0xc];
+    struct CUnkNamed0x00421e20** m_items; // 0x0c
+    int m_count;                          // 0x10
 };
+
+// The named objects that the search below goes through. name guessed
+struct CUnkNamed0x00421e20 {
+    int m_unk0x00[2];
+    DaviString m_name; // 0x08
+
+    const DaviString& Name() const { return m_name; }
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00421e20
+void* CUnk0x00421e70::Unk0x00421e20(void* p_unk)
+{
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->Name() == *static_cast<DaviString*>(p_unk)) {
+            return m_items[i];
+        }
+    }
+    return 0;
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00421e70
 void* CUnk0x00421e70::Unk0x00421e70(void* p_unk)
