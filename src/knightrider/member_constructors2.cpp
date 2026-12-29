@@ -100,20 +100,20 @@ CDaviNiTextureCache::CDaviNiTextureCache() : m_unk0x04(0x0), m_unk0x08(0x0), m_u
 }
 
 // VTABLE: KNIGHTRIDER 0x00612988
-class CShadowSkinTriangles {
+class CShadowSkinTriangles : public CDaviObjectVirtual {
 public:
     CShadowSkinTriangles();
-    virtual ~CShadowSkinTriangles();
 
     int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
+    DaviArray<int> m_unk0x08;
+    CDaviRCPtr<CDaviRC> m_unk0x14;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004a9750
+// CShadowSkinTriangles::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004afb40
-CShadowSkinTriangles::CShadowSkinTriangles() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0)
+CShadowSkinTriangles::CShadowSkinTriangles() : m_unk0x04(0x0)
 {
 }
 

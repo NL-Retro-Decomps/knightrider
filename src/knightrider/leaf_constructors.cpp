@@ -1,6 +1,7 @@
 // Constructors that had no stub yet. C2DShape and CDaviGameObjectGraphicalVehicleType::CArgs are the game's
 // names (from its RTTI; the second is written as one word here); member names are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_string.h"
 
@@ -28,22 +29,23 @@ public:
     float m_maxX; // 0x0c
     float m_minY; // 0x10
     float m_maxY; // 0x14
-    int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28;
-    int m_unk0x2c;
+    DaviArray<int> m_unk0x18;
+    DaviArray<int> m_unk0x24;
     int m_unk0x30;
     CUnkTriple3 m_place; // 0x34
+    int m_unk0x40;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x00482280
+// C2DShape::`scalar deleting destructor'
 
 // An empty shape: the box is turned inside out until a point is added.
 // FUNCTION: KNIGHTRIDER 0x00482200
 C2DShape::C2DShape()
     : m_minX(g_unk0x00610d64), m_maxX(-g_unk0x00610d64), m_minY(g_unk0x00610d64), m_maxY(-g_unk0x00610d64),
-      m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(-1),
-      m_place(g_unk0x0065ce60)
+      m_unk0x30(-1),
+      m_place(g_unk0x0065ce60),
+      m_unk0x40(0)
 {
 }
 
