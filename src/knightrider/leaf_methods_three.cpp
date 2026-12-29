@@ -7549,6 +7549,7 @@ public:
     int m_count;               // 0x40
 };
 
+#pragma auto_inline(off)
 // The entry of that name, whatever its case.
 // Does not match yet: the original uses other registers.
 // FUNCTION: KNIGHTRIDER 0x0041e3a0
@@ -7561,6 +7562,7 @@ CUnkTitledEntry* CUnkTitleList::Unk0x0041e3a0(const DaviString& p_name)
     }
     return 0;
 }
+#pragma auto_inline(on)
 
 class CUnkNodeSlot {
 public:
@@ -8844,4 +8846,112 @@ void CUnkChoiceProperty::Unk0x004a1ed0(CDaviSettingInfo* p_setting)
     m_unk0x2c = 0;
     m_unk0x30 = 0;
     m_unk0x34 = 0;
+}
+
+class CUnkGameLevelBase {
+public:
+    void Unk0x004b4ec0(int p_value); // effect_and_level_forwards.cpp
+};
+
+struct CUnkSetting16 {
+    bool m_value; // 0x00
+    int m_key;    // 0x04
+    int m_unk0x08[2];
+};
+
+extern CUnkSetting16 g_unk0x0065ad68[]; // small_tables.cpp
+
+class CUnkCoronaFiller {
+public:
+    void Unk0x004c8820();
+
+    char m_unk0x00[0x80];
+    int m_count; // 0x80
+};
+
+// Adds every number of the table and remembers the item made for it.
+// FUNCTION: KNIGHTRIDER 0x004c8820
+void CUnkCoronaFiller::Unk0x004c8820()
+{
+    m_count = 0x6a;
+    for (int i = 0; i < m_count; i++) {
+        reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c6540(g_unk0x0065ad68[i].m_key);
+        reinterpret_cast<CDaviRCPtr<CUnkNumberedA>&>(g_unk0x0065ad68[i].m_unk0x08[1]) =
+            reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c68b0(g_unk0x0065ad68[i].m_key);
+    }
+}
+
+struct CUnkSortedTable {
+    char m_unk0x00[0x18];
+    void** m_items; // 0x18
+    int m_count;    // 0x1c
+    char m_unk0x20[0x24 - 0x20];
+    int m_ascending; // 0x24
+    int (*m_compare)(void* p_item, const DaviString* p_key); // 0x28
+
+    int Find(const DaviString& p_key) const
+    {
+        if (m_count) {
+            int direction = m_ascending ? 1 : -1;
+            int low = 0;
+            int high = m_count - 1;
+            do {
+                int middle = (low + high) / 2;
+                int order = m_compare(m_items[middle], &p_key);
+                if (!order) {
+                    return middle;
+                }
+                if ((order >= 0 ? 1 : -1) == direction) {
+                    low = middle + 1;
+                }
+                else {
+                    high = middle - 1;
+                }
+            } while (low <= high);
+        }
+        return -1;
+    }
+};
+
+// The entry called "Corona", or nothing.
+// Does not match yet: the original lays the search out differently.
+// FUNCTION: KNIGHTRIDER 0x004c5a90
+void* Unk0x004c5a90(const CUnkSortedTable* p_table)
+{
+    DaviString key("Corona");
+    int index = p_table->Find(key);
+    return index >= 0 ? p_table->m_items[index] : 0;
+}
+
+class CLeaf0x00420500 { // name guessed
+public:
+    int Unk0x00420500(); // name guessed
+};
+
+struct CUnkFadeOwner {
+    char m_unk0x00[0x38];
+    CLeaf0x00420500* m_titles; // 0x38
+};
+
+class CUnkFadeStarter {
+public:
+    void Unk0x00418bc0(int p_unused);
+    CUnkTitledEntry* Title(const char* p_name) const
+    {
+        return reinterpret_cast<CUnkTitleList*>(m_owner->m_titles->Unk0x00420500())->Unk0x0041e3a0(p_name);
+    }
+
+    char m_unk0x00[0x2c];
+    CUnkFadeOwner* m_owner; // 0x2c
+    char m_unk0x30[0x34 - 0x30];
+    CUnkTitledEntry* m_fade; // 0x34
+    int m_step;              // 0x38
+};
+
+// FUNCTION: KNIGHTRIDER 0x00418bc0
+void CUnkFadeStarter::Unk0x00418bc0(int p_unused)
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(4, CDaviRCPtr<CUnkHeld>());
+    m_step = 0;
+    m_fade = Title("Fade Out");
 }
