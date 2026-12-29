@@ -174,19 +174,6 @@ CAppCameraPropertyStaticEventView::~CAppCameraPropertyStaticEventView()
 // SYNTHETIC: KNIGHTRIDER 0x00403590
 // CAppCameraPropertyStaticEventView::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticKnightVision {
-public:
-    virtual ~CAppCameraPropertyStaticKnightVision();
-};
-
-// STUB: KNIGHTRIDER 0x00404b80
-CAppCameraPropertyStaticKnightVision::~CAppCameraPropertyStaticKnightVision()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00404b60
-// CAppCameraPropertyStaticKnightVision::`scalar deleting destructor'
-
 class CAppCameraPropertyStaticTargetInspect {
 public:
     virtual ~CAppCameraPropertyStaticTargetInspect();
@@ -210,11 +197,6 @@ public:
     virtual ~CAppCameraPropertyStaticTargetView();
 };
 
-// STUB: KNIGHTRIDER 0x00407560
-CAppCameraPropertyStaticTargetView::~CAppCameraPropertyStaticTargetView()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00407540
 // CAppCameraPropertyStaticTargetView::`scalar deleting destructor'
 
@@ -222,11 +204,6 @@ class CAppCameraPropertyStaticSubtitles {
 public:
     virtual ~CAppCameraPropertyStaticSubtitles();
 };
-
-// STUB: KNIGHTRIDER 0x004097f0
-CAppCameraPropertyStaticSubtitles::~CAppCameraPropertyStaticSubtitles()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
