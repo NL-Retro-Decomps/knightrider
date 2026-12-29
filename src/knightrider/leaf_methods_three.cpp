@@ -9700,3 +9700,32 @@ bool CDaviDirectInputDevice::Unk0x004c61e0(int p_first, int p_second, int p_thir
     return reinterpret_cast<CDaviInputDevice*>(this)->CDaviInputDevice::Unk0x004c6770(
         p_first, p_second, p_third, p_fourth);
 }
+
+struct CUnkScreenPoint {
+    float x;
+    float y;
+};
+
+class CUnkMovedPanel {
+public:
+    bool Unk0x00488860(const CUnkScreenPoint* p_position);
+
+    char m_unk0x00[0x10];
+    CUnkScreenPoint m_position; // 0x10
+    char m_unk0x18[0x1c - 0x18];
+    DaviString m_text; // 0x1c
+    char m_unk0x20[0x68 - 0x20];
+    bool m_moved; // 0x68
+};
+
+// FUNCTION: KNIGHTRIDER 0x00488860
+bool CUnkMovedPanel::Unk0x00488860(const CUnkScreenPoint* p_position)
+{
+    bool done = true;
+    if (p_position->x != m_position.x || p_position->y != m_position.y) {
+        m_position = *p_position;
+        m_moved = done;
+        done = reinterpret_cast<CUnkCallee0x00488630*>(this)->Unk0x00488630(&m_text);
+    }
+    return done;
+}

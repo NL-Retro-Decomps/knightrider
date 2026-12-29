@@ -2,6 +2,9 @@
 
 #include <new.h>
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 struct CUnkRowEntry;
 
 // As DaviArray, with everything put in place.
@@ -92,4 +95,16 @@ void CUnkRowOwner::Unk0x00490d00(CUnkOwnedEntry* p_entry)
         p_entry->m_owner = this;
         m_entries.Add(p_entry);
     }
+}
+
+// Makes p_count copies of one counting pointer.
+// FUNCTION: KNIGHTRIDER 0x004b4400
+CDaviRCPtr<CDaviRC>* Unk0x004b4400(
+    const CDaviRCPtr<CDaviRC>& p_value, int p_count, CDaviRCPtr<CDaviRC>* p_target)
+{
+    while (p_count-- > 0) {
+        new (p_target) CDaviRCPtr<CDaviRC>(p_value);
+        p_target++;
+    }
+    return p_target;
 }
