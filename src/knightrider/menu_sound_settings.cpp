@@ -190,7 +190,7 @@ CUnkTextPair::CUnkTextPair(DaviString p_text, int p_first, int p_second)
 class CUnkOpenedText {
 public:
     CUnkOpenedText(const char* p_path);
-    void Unk0x004dffe0(const char* p_path);
+    bool Unk0x004dffe0(const char* p_path);
 
     DaviString m_text; // 0x00
     int m_unk0x04;
@@ -198,8 +198,9 @@ public:
 };
 
 // STUB: KNIGHTRIDER 0x004dffe0
-void CUnkOpenedText::Unk0x004dffe0(const char* p_path)
+bool CUnkOpenedText::Unk0x004dffe0(const char* p_path)
 {
+    return false;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dffb0
