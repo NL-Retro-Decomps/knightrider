@@ -3688,6 +3688,9 @@ class CSndEngine {
 public:
     void Unk0x004d2f20(); // sound_engine_destructor.cpp
     void Unk0x004d2ec0();
+
+    char m_unk0x00[0x1c];
+    DaviArray<class CUnkEngineSound*> m_sounds; // 0x1c
 };
 
 class CUnkFormSlider {
@@ -3698,11 +3701,6 @@ public:
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004e83e0
 void CUnkScriptSpeaker::Unk0x004e83e0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004d2ec0
-void CSndEngine::Unk0x004d2ec0()
 {
 }
 #pragma auto_inline(on)
@@ -6176,6 +6174,7 @@ class CVoice2d;
 
 class CUnkVoiceFactory {
 public:
+    void Unk0x004d7630();
     CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c,
                             bool p_d);
 };
@@ -6267,3 +6266,132 @@ void CUnkEquippedVehicle::Unk0x0050f960(CUnk0x004ffc80* p_unk, int p_value)
     m_part = new CUnk0x0050e380();
     m_part->Unk0x0050e4a0(p_unk, p_value);
 }
+
+// Its release has no sentinel: effect_factory_methods.cpp has the same one.
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkEffectDummy {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void Unk0x40(CDaviGameState* p_state, CDaviIniFile* p_file);
+};
+
+void Unk0x004e9570(void* p_state, CDaviIniFile* p_file); // effect_factory_methods.cpp
+
+class CUnkEffectDummyType {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual CUnkEffectDummy* Unk0x14(const DaviString& p_name);
+
+    CUnkEffectDummy* Unk0x004efa00(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+
+    char m_unk0x04[0x0c - 0x04];
+    int m_number; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004efa00
+CUnkEffectDummy* CUnkEffectDummyType::Unk0x004efa00(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a,
+                                                    int p_b)
+{
+    Unk0x004e9570(p_state.Get(), p_file);
+    CUnkEffectDummy* dummy = Unk0x14(DaviString::Format("EffectDummy%d", m_number));
+    dummy->Unk0x40(p_state.Get(), p_file);
+    return dummy;
+}
+
+class CUnkEngineSound {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void Unk0x2c(bool p_now);
+};
+
+struct CUnkBankVoices {
+    char m_unk0x00[0x268];
+    CUnkVoiceFactory m_voices; // 0x268
+};
+
+#pragma auto_inline(off)
+// Stops and forgets every sound.
+// Does not match yet: the original adds the offset with one instruction.
+// FUNCTION: KNIGHTRIDER 0x004d2ec0
+void CSndEngine::Unk0x004d2ec0()
+{
+    int count = m_sounds.Count();
+    for (int i = 0; i < count; i++) {
+        if (m_sounds[i]) {
+            m_sounds[i]->Unk0x2c(true);
+        }
+    }
+    m_sounds.Clear(true);
+    reinterpret_cast<CUnkBankVoices*>(Unk0x004d6cc0())->m_voices.Unk0x004d7630();
+}
+#pragma auto_inline(on)
+
+class CUnkDetailVehicle;
+
+class CUnkDetailBase {
+public:
+    virtual ~CUnkDetailBase();
+
+    int m_unk0x04; // 0x04
+};
+
+class CUnkDetailSettings : public CUnkDetailBase {
+public:
+    CUnkDetailSettings(CUnkDetailVehicle* p_vehicle); // detail_settings.cpp
+
+    char m_unk0x08[0x4c - 0x08];
+};
+
+// Reads the detail settings the first time.
+// FUNCTION: KNIGHTRIDER 0x005166d0
+void Unk0x005166d0(void* p_vehicle)
+{
+    if (!CUnkStatics0x005161f0::s_unk0x0065bc80.Get()) {
+        CUnkStatics0x005161f0::s_unk0x0065bc80 = reinterpret_cast<CDaviRC*>(
+            new CUnkDetailSettings(reinterpret_cast<CUnkDetailVehicle*>(p_vehicle)));
+    }
+}
+
