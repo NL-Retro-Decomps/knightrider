@@ -99,3 +99,24 @@ void CDaviMenuAnimationCarouselRef::Unk0x00493c30()
         m_property->Change(m_value);
     }
 }
+
+// The edit line's step, likewise.
+class CDaviMenuAnimationEditRef {
+public:
+    void Unk0x00496680();
+
+    char m_unk0x00[0x10];
+    CUnkAnimatedProperty<bool>* m_property; // 0x10
+    bool m_value;                           // 0x14
+    char m_unk0x15[3];
+    bool m_unk0x18; // 0x18
+    bool m_unk0x19; // 0x19
+};
+
+// FUNCTION: KNIGHTRIDER 0x00496680
+void CDaviMenuAnimationEditRef::Unk0x00496680()
+{
+    if (m_unk0x18 != m_unk0x19 && m_property) {
+        m_property->Change(m_value);
+    }
+}
