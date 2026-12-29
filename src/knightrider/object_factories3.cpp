@@ -426,11 +426,6 @@ CVehicle::~CVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x0051f970
 // CAICheapTrafficVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00520330
-CAICheapTrafficVehicle::~CAICheapTrafficVehicle()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00520310
 // CAICheapTrafficVehicle::`scalar deleting destructor'
 
