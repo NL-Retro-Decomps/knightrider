@@ -596,14 +596,24 @@ void CUnkScriptTargets::Unk0x0041dad0(const DaviString& p_name)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00435a20
+// FUNCTION: KNIGHTRIDER 0x00435a20
 void CUnkScriptDisplay::Unk0x00435a20(float p_first, float p_second, int p_third)
 {
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x3c) = p_second;
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x38) = 0;
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x40) = p_first;
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x58) = p_third;
 }
 
-// STUB: KNIGHTRIDER 0x004cbad0
+// FUNCTION: KNIGHTRIDER 0x004cbad0
 float Unk0x004cbad0(float p_value, float p_low, float p_high)
 {
+    if (p_value < p_low) {
+        return p_low;
+    }
+    if (p_value > p_high) {
+        return p_high;
+    }
     return p_value;
 }
 
@@ -679,9 +689,22 @@ int CUnkScriptTalker::Unk0x004b7e80()
     return p_object ? *(int*)((char*)p_object + 8) : 0;
 }
 
-// STUB: KNIGHTRIDER 0x0052d750
+extern const float g_unk0x00613b5c;
+
+inline void SetUnkTrackKey(void* p_track, float p_first)
+{
+    char* track = reinterpret_cast<char*>(p_track);
+    *reinterpret_cast<float*>(track + 0xd4) = p_first;
+    *reinterpret_cast<float*>(track + 0xd8) = g_unk0x00613b5c;
+    *reinterpret_cast<float*>(track + 0xdc) = 1.0f;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052d750
 void CUnkScriptTrack::Unk0x0052d750()
 {
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0xd1) = true;
+    SetUnkTrackKey(this, *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xe4));
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0xe0) = true;
 }
 
 // STUB: KNIGHTRIDER 0x0052df60

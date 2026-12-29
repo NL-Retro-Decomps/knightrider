@@ -106,10 +106,22 @@ CUnkStopwatch::CUnkStopwatch()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004de360
+extern const float g_unk0x00613b5c;
+
+// The first slot of its table gives the time.
+struct CUnkTimeSource {
+    virtual float Now();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004de360
 float CUnkStopwatch::Unk0x004de360()
 {
-    return 0.0f;
+    float now = reinterpret_cast<CUnkTimeSource*>(this)->Now();
+    if (*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc) == g_unk0x00613b5c) {
+        *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc) = now;
+        *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10) = now;
+    }
+    return (now - *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10)) * *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x14) + *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc);
 }
 
 // STUB: KNIGHTRIDER 0x004b8ac0

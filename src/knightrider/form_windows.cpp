@@ -1125,9 +1125,60 @@ bool CFormDifficulty::Unk0x0053e320()
     return true;
 }
 
-// STUB: KNIGHTRIDER 0x0053e340
+// The slots of the form that are called here.
+struct CUnkDebriefSlots {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual void V0f();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V1a();
+    virtual void V1b();
+    virtual void V1c();
+    virtual void V1d();
+    virtual void V1e();
+    virtual void V1f();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void Unk0x8c(int p_unk);
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void Unk0xa8();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053e340
 bool CFormDebriefMission::Unk0x0053e340()
 {
+    CUnkDebriefSlots* slots = reinterpret_cast<CUnkDebriefSlots*>(this);
+    slots->Unk0xa8();
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x284) = 4;
+    slots->Unk0x8c(0);
     return true;
 }
 
