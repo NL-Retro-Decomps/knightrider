@@ -48,16 +48,16 @@ public:
     char m_unk0x00[0x188];
 };
 
-class CUnkObject0x004c8c70 {
+class CDaviMouseDevice {
 public:
-    CUnkObject0x004c8c70();
+    CDaviMouseDevice();
 
     char m_unk0x00[0xc4];
 };
 
-class CUnkObject0x004c78a0 {
+class CDaviJoystickDevice {
 public:
-    CUnkObject0x004c78a0();
+    CDaviJoystickDevice();
 
     char m_unk0x00[0x110];
 };
@@ -265,16 +265,6 @@ CUnkObject0x004c87d0::CUnkObject0x004c87d0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004c8c70
-CUnkObject0x004c8c70::CUnkObject0x004c8c70()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004c78a0
-CUnkObject0x004c78a0::CUnkObject0x004c78a0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x005f5db0
 CUnkBase0x005f5db0::CUnkBase0x005f5db0()
 {
@@ -432,20 +422,20 @@ CUnkObject0x004c87d0* Unk0x004c9380()
     return new CUnkObject0x004c87d0;
 }
 
-CUnkObject0x004c8c70* Unk0x004c93a0();
+CDaviMouseDevice* Unk0x004c93a0();
 
 // FUNCTION: KNIGHTRIDER 0x004c93a0
-CUnkObject0x004c8c70* Unk0x004c93a0()
+CDaviMouseDevice* Unk0x004c93a0()
 {
-    return new CUnkObject0x004c8c70;
+    return new CDaviMouseDevice;
 }
 
-CUnkObject0x004c78a0* Unk0x004c93c0();
+CDaviJoystickDevice* Unk0x004c93c0();
 
 // FUNCTION: KNIGHTRIDER 0x004c93c0
-CUnkObject0x004c78a0* Unk0x004c93c0()
+CDaviJoystickDevice* Unk0x004c93c0()
 {
-    return new CUnkObject0x004c78a0;
+    return new CDaviJoystickDevice;
 }
 
 class CUnk0x004cc140 : public CUnkBase0x005f5db0 {
