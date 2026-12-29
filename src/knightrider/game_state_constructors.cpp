@@ -424,3 +424,105 @@ CDaviMenuStateCreateWindow::CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_wi
 {
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
+
+class CUnkFading {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10(float p_value);
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c(float p_value);
+
+    void Unk0x00509c20(const struct CUnkFrameTime* p_time);
+
+    char m_unk0x04[0x10 - 4];
+    float m_volume; // 0x10
+    char m_unk0x14[0x80 - 0x14];
+    bool m_fading;  // 0x80
+    float m_first;  // 0x84
+    float m_second; // 0x88
+};
+
+struct CUnkFrameTime {
+    char m_unk0x00[4];
+    float m_delta; // 0x04
+};
+
+extern const float g_unk0x0060e420;
+
+// Lets two factors grow with time until one of them reaches one.
+// FUNCTION: KNIGHTRIDER 0x00509c20
+void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
+{
+    float step = p_time->m_delta * 2.75f;
+    if (m_fading) {
+        V10(m_volume * m_first);
+        V1c(m_second);
+        float first = m_first += step;
+        float second = m_second += step;
+        if (first > g_unk0x0060e420 || second > g_unk0x0060e420) {
+            m_fading = false;
+            m_first = 1.0f;
+            m_second = 1.0f;
+        }
+    }
+}
+
+class CDaviMenuWindow {
+public:
+    void Unk0x004a5ed0(); // menu_window_focus.cpp
+    void Unk0x004a6070();
+};
+
+struct CUnkPress {
+    char m_unk0x00[8];
+    int m_key; // 0x08
+};
+
+struct CUnkPressEvent {
+    CUnkPress* m_press; // 0x00
+};
+
+class CUnkPressedControl {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c(), V30(), V34(),
+        V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54();
+    virtual bool V58(void* p_first, CUnkPressEvent* p_event, int p_back);
+    virtual void V5c(), V60(), V64(), V68(), V6c(), V70(), V74(), V78();
+    virtual CUnkPressedControl* V7c();
+    virtual void V80(), V84(), V88(), V8c(), V90(), V94();
+    virtual void V98(int p_unk);
+
+    bool Unk0x00492a60(void* p_first, CUnkPressEvent* p_event, int p_back);
+
+    CDaviMenuWindow* Window() { return reinterpret_cast<CDaviMenuWindow*>(V7c()); }
+
+    char m_unk0x04[0x42c - 4];
+    bool m_unk0x42c; // 0x42c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00492a60
+bool CUnkPressedControl::Unk0x00492a60(void* p_first, CUnkPressEvent* p_event, int p_back)
+{
+    switch (p_event->m_press->m_key) {
+    case 0:
+        m_unk0x42c = false;
+        V98(0);
+        return true;
+    case 0xe:
+        if (p_back) {
+            Window()->Unk0x004a6070();
+        }
+        else {
+            Window()->Unk0x004a5ed0();
+        }
+        return true;
+    }
+    if (V7c() && V7c() != this) {
+        return V7c()->V58(p_first, p_event, p_back);
+    }
+    return false;
+}
