@@ -136,9 +136,15 @@ void CUnkCallee0x004ffad0::Unk0x004ffad0(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0050b470
+// FUNCTION: KNIGHTRIDER 0x0050b470
 void CUnkCallee0x0050b470::Unk0x0050b470(int p_unk)
 {
+    float value = *reinterpret_cast<float*>(&p_unk); // the callers pass the bits on
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x260) = value;
+    if (value >= 1.0f) {
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x264) = true;
+        *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x260) = 1.0f;
+    }
 }
 
 // STUB: KNIGHTRIDER 0x0053b9a0

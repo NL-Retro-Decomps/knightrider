@@ -158,8 +158,9 @@ void* CDaviGameObjectStartPositionType::Unk0x005017d0(
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00501ad0
+// FUNCTION: KNIGHTRIDER 0x00501ad0
 CUnk0x00501b00::CUnk0x00501b00()
+    : m_order(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0)
 {
 }
 

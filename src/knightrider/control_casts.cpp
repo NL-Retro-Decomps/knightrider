@@ -2,6 +2,8 @@
 // records are those of name_links.cpp. A STUB is not written yet.
 
 #include "button_form.h"
+#include "davi_string.h"
+#include "davi_menu_node.h"
 
 #pragma auto_inline(off)
 
@@ -93,16 +95,29 @@ CUnkObject0x00552a00::CUnkObject0x00552a00(int p_unk, void* p_owner)
 {
 }
 
-class CUnkObject0x00552c90 {
+// VTABLE: KNIGHTRIDER 0x006188bc
+class CUnkObject0x00552c90 : public CDaviMenuNode {
 public:
     CUnkObject0x00552c90(int p_unk, void* p_owner);
 
-    char m_unk0x00[0xe0];
+    DaviString m_name; // 0xc8
+    bool m_unk0xcc;
+    bool m_unk0xcd;
+    float m_unk0xd0;
+    int m_unk0xd4;
+    int m_unk0xd8;
+    bool m_unk0xdc;
 };
 
-// STUB: KNIGHTRIDER 0x00552c90
+// FUNCTION: KNIGHTRIDER 0x00552c90
 CUnkObject0x00552c90::CUnkObject0x00552c90(int p_unk, void* p_owner)
+    : CDaviMenuNode(reinterpret_cast<void*>(p_unk), p_owner)
 {
+    m_unk0xcd = false;
+    m_unk0xdc = false;
+    m_unk0xcc = true;
+    m_unk0xd0 = 1.0f;
+    m_unk0xd8 = 1;
 }
 
 class CUnk0x0052db50 {

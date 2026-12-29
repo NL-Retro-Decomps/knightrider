@@ -39,6 +39,17 @@ public:
             m_object->m_refs++;
         }
     }
+    CUnkEnginePointer& operator=(const CUnkEnginePointer& p_other)
+    {
+        if (p_other.m_object) {
+            p_other.m_object->m_refs++;
+        }
+        if (m_object && --m_object->m_refs == 0) {
+            delete m_object;
+        }
+        m_object = p_other.m_object;
+        return *this;
+    }
     ~CUnkEnginePointer()
     {
         if (m_object && --m_object->m_refs == 0) {
@@ -52,12 +63,16 @@ public:
 class CUnkPictureHolder {
 public:
     void Unk0x00493920(CUnkEnginePointer p_picture);
+
+    char m_unk0x00[0x08];
+    CUnkEnginePointer m_picture; // 0x08
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00493920
+// FUNCTION: KNIGHTRIDER 0x00493920
 void CUnkPictureHolder::Unk0x00493920(CUnkEnginePointer p_picture)
 {
+    m_picture = p_picture;
 }
 #pragma auto_inline(on)
 
