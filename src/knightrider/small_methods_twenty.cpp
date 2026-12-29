@@ -1,22 +1,16 @@
-// Twenty small functions picked from the build report: truly unwritten, 16 to 200 bytes,
+// Small functions picked from the build report: truly unwritten, 16 to 200 bytes,
 // at most two calls, every direct callee already matched. Class, function and member names
 // are ours, marked guessed where the program does not give them.
 
-#include "davi_array.h"
-#include "davi_rc.h"
-#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
-#include <math.h>
+#include <new>
 #include <string.h>
 
-extern const float g_unk0x0060e3cc; // 0.0
 extern const float g_unk0x0060e420; // 1.0
 extern const float g_unk0x0060f514;
 extern const float g_unk0x00614928;
 extern const float g_unk0x0061492c;
-// GLOBAL: KNIGHTRIDER 0x0060f71c
-const float g_unk0x0060f71c = 0.01f;
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high);
 
@@ -65,31 +59,6 @@ CUnkIntFloat CFormMissionInfo::Unk0x005465d0()
 }
 
 // name guessed
-struct CAidedSteeringTarget {
-    char m_unk0x00[0x08];
-    float m_unk0x08; // 0x08
-    char m_unk0x0c[0x28];
-    float m_unk0x34; // 0x34
-};
-
-// name guessed
-class CAidedSteeringStrategy {
-public:
-    void Unk0x004fb940(int p_unk);
-
-    char m_unk0x00[0x08];
-    CAidedSteeringTarget* m_target; // 0x08
-};
-
-// FUNCTION: KNIGHTRIDER 0x004fb940
-void CAidedSteeringStrategy::Unk0x004fb940(int p_unk)
-{
-    CAidedSteeringTarget* target = m_target;
-    float value = fabsf(target->m_unk0x08);
-    target->m_unk0x34 = Unk0x004cbad0(value, g_unk0x00614928, g_unk0x0061492c);
-}
-
-// name guessed
 struct CUnkBrakingData {
     char m_unk0x00[0x14];
     float m_unk0x14;    // 0x14
@@ -123,86 +92,6 @@ void CDefaultBrakingStrategy::Unk0x005028d0(float p_unk)
 }
 
 // name guessed
-struct CUnkVehicleBody {
-    char m_unk0x00[0xc4];
-    void* m_body; // 0xc4
-};
-
-// name guessed
-struct CUnkVehicleState {
-    char m_unk0x00[0x08];
-    CUnkVehicleBody* m_body; // 0x08
-};
-
-// name guessed
-class CUnk0x005ff1e0 {
-public:
-    void Unk0x005ff1e0(int p_unk);
-    char m_unk0x00[0x16c];
-    bool m_unk0x16c; // 0x16c
-};
-
-// name guessed
-class CVehicleCoronaAdapter {
-public:
-    void Unk0x0050c230();
-    void Unk0x0050c260();
-
-    char m_unk0x00[0x1c];
-    CUnkVehicleState* m_state; // 0x1c
-};
-
-// FUNCTION: KNIGHTRIDER 0x0050c230
-void CVehicleCoronaAdapter::Unk0x0050c230()
-{
-    reinterpret_cast<CUnk0x005ff1e0*>(m_state->m_body->m_body)->Unk0x005ff1e0(2);
-    reinterpret_cast<CUnk0x005ff1e0*>(m_state->m_body->m_body)->m_unk0x16c = true;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0050c260
-void CVehicleCoronaAdapter::Unk0x0050c260()
-{
-    reinterpret_cast<CUnk0x005ff1e0*>(m_state->m_body->m_body)->m_unk0x16c = false;
-    reinterpret_cast<CUnk0x005ff1e0*>(m_state->m_body->m_body)->Unk0x005ff1e0(0);
-}
-
-// name guessed
-class CUnkHeld {
-public:
-    void AddRef() { m_refs++; }
-    void Release();
-
-    int m_unk0x00;
-    int m_refs; // 0x04
-};
-
-// name guessed
-class CUnkCallee0x004be8a0 {
-public:
-    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held);
-};
-
-// name guessed
-class CRaceMenuStateWindow {
-public:
-    void Unk0x0051d790(int p_unk);
-
-    char m_unk0x00[0x14];
-    bool m_unk0x14; // 0x14
-    char m_unk0x15[0x17];
-    void* m_state; // 0x2c
-};
-
-// FUNCTION: KNIGHTRIDER 0x0051d790
-void CRaceMenuStateWindow::Unk0x0051d790(int p_unk)
-{
-    if (!*reinterpret_cast<bool*>((char*)m_state + 0x175)) {
-        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(5, 0);
-        m_unk0x14 = true;
-    }
-}
-
-// name guessed
 class CLeaf0x005499e0 {
 public:
     void Unk0x005499e0();
@@ -226,139 +115,34 @@ void CMCMessageGameState::Unk0x00540420()
 }
 
 // name guessed
-class CUnkFormSound {
+class CUnkLaunchPad {
 public:
-    void Unk0x004d3680(int p_value);
+    bool Unk0x004f13f0();
 };
 
 // name guessed
-struct CUnkHornBank {
-    char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
-};
-
-extern CUnkHornBank* g_unk0x0065b5f4;
-
-// name guessed
-class CAudibleVehicleEngineOnFire {
-public:
-    void Unk0x004feb90(int p_value);
-
-    char m_unk0x00[0x14];
-    DaviArray<int> m_sounds; // 0x14
-    int m_index;             // 0x20
-    char m_unk0x24[0x04];
-    bool m_active; // 0x28
-};
-
-// FUNCTION: KNIGHTRIDER 0x004feb90
-void CAudibleVehicleEngineOnFire::Unk0x004feb90(int p_value)
-{
-    if (m_active && m_index != -1) {
-        CUnkFormSound** sounds = g_unk0x0065b5f4->m_sounds;
-        sounds[m_sounds[m_index * 3]]->Unk0x004d3680(1);
-    }
-}
-
-// name guessed
-struct CUnkFadeTarget {
-    char m_unk0x00[0x18];
-    void* m_data; // 0x18
-    char m_unk0x1c; // 0x1c
-};
-
-// name guessed
-class CAppCameraPropertyStaticFadeOut {
-public:
-    void Unk0x00438f40(int p_unk);
-
-    char m_unk0x00[0x10];
-    CUnkFadeTarget* m_target; // 0x10
-    float m_value;            // 0x14
-};
-
-// FUNCTION: KNIGHTRIDER 0x00438f40
-void CAppCameraPropertyStaticFadeOut::Unk0x00438f40(int p_unk)
-{
-    char* data = (char*)m_target->m_data;
-    data += 0xc;
-    for (int i = 0; i < 4; i++, data += 0x10) {
-        *reinterpret_cast<float*>(data) = m_value < 0.0f ? 0.0f : m_value;
-    }
-    m_target->m_unk0x1c |= 2;
-}
-
-// name guessed
-struct CUnkLaunchPad {
+struct CUnkLaunchPadData {
     char m_unk0x00[0x70];
     float m_unk0x70; // 0x70
     float m_unk0x74; // 0x74
 };
 
 // name guessed
-class CUnkPlayer {
-public:
-    bool Unk0x004b8520() const;
-};
-
-// name guessed
 class CEffectParticleLaunchPadParticle {
 public:
     bool Unk0x004f1fb0();
-    bool Unk0x004f13f0();
 
-    char m_unk0x00[0x74];
-    float m_unk0x74; // 0x74
-    char m_unk0x78[0x04];
-    CUnkPlayer* m_unk0x7c; // 0x7c
-    char m_unk0x80[0x08];
-    CUnkLaunchPad* m_pad; // 0x88
+    char m_unk0x00[0x88];
+    CUnkLaunchPadData* m_pad; // 0x88
 };
-
-#pragma auto_inline(off)
-// FUNCTION: KNIGHTRIDER 0x004f13f0
-bool CEffectParticleLaunchPadParticle::Unk0x004f13f0()
-{
-    float value = m_unk0x74;
-    if (value >= g_unk0x0060f71c) {
-        return false;
-    }
-    if (!m_unk0x7c) {
-        return true;
-    }
-    return m_unk0x7c->Unk0x004b8520() ? true : false;
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f1fb0
 bool CEffectParticleLaunchPadParticle::Unk0x004f1fb0()
 {
     if (m_pad->m_unk0x70 < m_pad->m_unk0x74) {
-        return Unk0x004f13f0();
+        return reinterpret_cast<CUnkLaunchPad*>(this)->Unk0x004f13f0();
     }
     return true;
-}
-
-// name guessed
-class CVehicleControllerStrategy {
-public:
-    void Unk0x0050c030(float p_value);
-
-    char m_unk0x00[0x14];
-    float m_unk0x14;   // 0x14
-    char m_unk0x18[0x30];
-    float m_unk0x48[4]; // 0x48
-};
-
-// FUNCTION: KNIGHTRIDER 0x0050c030
-void CVehicleControllerStrategy::Unk0x0050c030(float p_value)
-{
-    m_unk0x14 = p_value;
-    float value = m_unk0x14;
-    float* out = m_unk0x48;
-    for (int i = 0; i < 4; i++, out++) {
-        *out = Unk0x004cbad0(value, g_unk0x00614928, g_unk0x0061492c);
-    }
 }
 
 // name guessed
@@ -383,8 +167,6 @@ void CDaviNiPolygon::Unk0x00602f30(unsigned short p_value, void* p_source, void*
     memcpy((char*)this + 0x10, p_source, m_unk0x0c * 3 * sizeof(int));
     memcpy((char*)this + 0x10 + m_unk0x0c * 3 * sizeof(int), p_extra, sizeof(int) * 4);
 }
-
-#include "davi_string.h"
 
 // name guessed
 struct CUnkStatics0x00492500 {
