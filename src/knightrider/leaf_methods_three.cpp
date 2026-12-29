@@ -1,6 +1,7 @@
 // Small functions that had no stub yet: constructors of small objects and methods that go through a list. The
 // class names, member names and method names are ours unless a comment says otherwise.
 
+#include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -604,12 +605,18 @@ void CUnkJitterState::Unk0x004f9d80()
 // VTABLE: KNIGHTRIDER 0x00614314
 class CEffectColorJitterState : public CDaviRCCopyAble {
 public:
+    CEffectColorJitterState() {}
     CEffectColorJitterState(CDaviRC* p_settings);
     virtual ~CEffectColorJitterState();
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+    CEffectColorJitterState* Unk0x004eedb0();
 
     float m_time; // 0x08
-    char m_unk0x0c[0x18 - 0x0c];
+    int m_unk0x0c;
+    int m_unk0x10;
+    short m_unk0x14;
+    bool m_unk0x16;
     int m_unk0x18;
     CDaviRCPtr<CDaviRC> m_object; // 0x1c
 };
@@ -617,6 +624,22 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004eed50
 CEffectColorJitterState::~CEffectColorJitterState()
 {
+}
+
+// A copy of the state, with its counter at zero.
+// FUNCTION: KNIGHTRIDER 0x004eedb0
+CEffectColorJitterState* CEffectColorJitterState::Unk0x004eedb0()
+{
+    CEffectColorJitterState* state = new CEffectColorJitterState;
+    state->m_time = m_time;
+    state->m_unk0x0c = m_unk0x0c;
+    state->m_unk0x10 = m_unk0x10;
+    state->m_unk0x14 = m_unk0x14;
+    state->m_unk0x16 = m_unk0x16;
+    state->m_unk0x18 = m_unk0x18;
+    state->m_object = m_object;
+    state->m_unk0x18 = 0;
+    return state;
 }
 
 // VTABLE: KNIGHTRIDER 0x00614860
@@ -651,3 +674,91 @@ CEffectTextureJitterState::CEffectTextureJitterState(CDaviRC* p_settings)
 }
 
 #pragma auto_inline(on)
+
+int __stdcall Unk0x00553c80(char p_char); // tiny_methods3.cpp: whether it is white space
+
+// Takes a word off a script: what follows it may only be a space, the end, or one of "(=;".
+// The first six characters of the word are not compared. Does not match yet: one register differs.
+// FUNCTION: KNIGHTRIDER 0x00553cb0
+bool __stdcall Unk0x00553cb0(const char*& p_text, const char*& p_word)
+{
+    const char* text = p_text;
+    const char* word = p_word + 6;
+    for (; *text && *word; text++, word++) {
+        if (*text != *word) {
+            return false;
+        }
+    }
+    if ((static_cast<char>(Unk0x00553c80(*text)) || !*text || *text == '(' || *text == '=' || *text == ';')
+        && !*word) {
+        p_text = text;
+        return true;
+    }
+    return false;
+}
+
+// What the entries of the next array count; the release does not mark the count.
+class CUnkFreedItem {
+public:
+    virtual ~CUnkFreedItem();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// Releases the entries and gives the array back to the pool.
+// FUNCTION: KNIGHTRIDER 0x0043bca0
+void Unk0x0043bca0(CUnkFreedItem** p_items, int p_count)
+{
+    if (p_items) {
+        for (int i = 0; i < p_count; i++) {
+            if (p_items[i]) {
+                p_items[i]->Release();
+            }
+        }
+        DaviMemory::Get()->Free(p_items, p_count * sizeof(CUnkFreedItem*));
+    }
+}
+
+// Copies counted pointers into pointers that are in use.
+// FUNCTION: KNIGHTRIDER 0x0043bf60
+void Unk0x0043bf60(CDaviRCPtr<CDaviRC>* p_from, CDaviRCPtr<CDaviRC>* p_end, CDaviRCPtr<CDaviRC>* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        *p_to = *p_from;
+        p_to++;
+    }
+}
+
+// Puts one counted pointer in a number of places.
+// FUNCTION: KNIGHTRIDER 0x004b4440
+void Unk0x004b4440(const CDaviRCPtr<CDaviRC>& p_item, int p_count, CDaviRCPtr<CDaviRC>* p_to)
+{
+    while (p_count-- > 0) {
+        *p_to = p_item;
+        p_to++;
+    }
+}
+
+// A pointer to a counted item and a number. The item's release does not mark the count.
+class CUnkNumberedItem {
+public:
+    CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item);
+
+    CDaviRCPtr<CUnkFreedItem> m_item; // 0x00
+    int m_number;                     // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043c420
+CUnkNumberedItem::CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item)
+{
+    m_item = p_item;
+    m_number = 0;
+}
