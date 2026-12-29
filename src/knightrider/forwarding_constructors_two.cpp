@@ -91,11 +91,6 @@ public:
     char m_unk0x04[0xd0];
 };
 
-// STUB: KNIGHTRIDER 0x004e9000
-CEffect::CEffect(void* p_unk, void* p_type)
-{
-}
-
 // VTABLE: KNIGHTRIDER 0x00614448
 class CEffectDummy : public CEffect {
 public:
@@ -129,11 +124,6 @@ public:
 
     char m_unk0x04[0xc8];
 };
-
-// STUB: KNIGHTRIDER 0x004b9ca0
-CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
-{
-}
 
 // VTABLE: KNIGHTRIDER 0x00613fd4
 class CRaceGameObjectEntity : public CDaviGameObjectEntity {
