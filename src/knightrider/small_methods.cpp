@@ -121,11 +121,6 @@ void CUnkCallee0x004a4630::Unk0x004a4630()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d7860
-void CUnkCallee0x004d7860::Unk0x004d7860(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004f2a90
 void CUnkCallee0x004f2a90::Unk0x004f2a90(int p_unk)
 {
