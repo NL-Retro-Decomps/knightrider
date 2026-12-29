@@ -3,6 +3,8 @@
 
 #include "davi_string.h"
 
+#include <string.h>
+
 #pragma auto_inline(off)
 
 class CUnkFormSound {
@@ -68,7 +70,7 @@ class CUnkMenuSounds {
 public:
     bool Unk0x0053b7a0(const DaviString& p_name);
     bool Unk0x0053b820(const DaviString& p_name);
-    void Unk0x0053b8a0(int p_unk);
+    void Unk0x0053b8a0(const DaviString& p_name);
 
     char m_unk0x00[0x08];
     DaviString m_played; // 0x08
@@ -105,7 +107,7 @@ bool CUnkMenuSounds::Unk0x0053b820(const DaviString& p_name)
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053b8a0
-void CUnkMenuSounds::Unk0x0053b8a0(int p_unk)
+void CUnkMenuSounds::Unk0x0053b8a0(const DaviString& p_name)
 {
     CUnkNamedSound* sound = Unk0x0065bbf0Sound(m_clicked);
     if (sound) {
@@ -114,9 +116,18 @@ void CUnkMenuSounds::Unk0x0053b8a0(int p_unk)
     m_clicked = "";
 }
 
+// The same object as CUnkMenuSounds, under the name the forms use.
 class CUnkFormSlider {
 public:
+    const char* Unk0x0053b940(int p_sound);
+    bool Unk0x0053b900(const DaviString& p_name);
+    bool Unk0x0053ba40(int p_sound);
+    bool Unk0x0053ba00(int p_unk);
+    void Unk0x0053b9e0();
     void Unk0x0053baa0(float p_value); // method_forwards2.cpp
+
+    char m_unk0x00[0x0c];
+    DaviString m_clicked; // 0x0c
 };
 
 class CUnkFade {
@@ -165,4 +176,51 @@ void CUnkFade::Unk0x0053bc20(float p_time)
             reinterpret_cast<CUnkFormSlider*>(this)->Unk0x0053baa0(passed / m_duration * (m_to - m_from) + m_from);
         }
     }
+}
+
+// The names of the menu sounds, in the order of their numbers.
+// GLOBAL: KNIGHTRIDER 0x0064539c
+const char* g_unk0x0064539c[16];
+
+// FUNCTION: KNIGHTRIDER 0x0053b900
+bool CUnkFormSlider::Unk0x0053b900(const DaviString& p_name)
+{
+    int order = _strcmpi(m_clicked.Text(), p_name.Text());
+    return order == 0 && m_clicked.Length() > order;
+}
+
+// The name that was asked for last and its guard.
+// GLOBAL: KNIGHTRIDER 0x0065c3e4
+// ?name@?1??Unk0x0053b940@CUnkFormSlider@@QAEPBDH@Z@4VDaviString@@A
+
+// GLOBAL: KNIGHTRIDER 0x0065c3c8
+// ?$S3@?1??Unk0x0053b940@CUnkFormSlider@@QAEPBDH@Z@4EA
+
+// FUNCTION: KNIGHTRIDER 0x0053b940
+const char* CUnkFormSlider::Unk0x0053b940(int p_sound)
+{
+    static DaviString name;
+    name = g_unk0x0064539c[p_sound];
+    return name.Text();
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053b9e0
+void CUnkFormSlider::Unk0x0053b9e0()
+{
+    reinterpret_cast<CUnkMenuSounds*>(this)->Unk0x0053b8a0(m_clicked);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053ba00
+bool CUnkFormSlider::Unk0x0053ba00(int p_unk)
+{
+    return reinterpret_cast<CUnkMenuSounds*>(this)->Unk0x0053b820(Unk0x0053b940(0xd));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053ba40
+bool CUnkFormSlider::Unk0x0053ba40(int p_sound)
+{
+    if (p_sound >= 0xc && p_sound <= 0xf) {
+        p_sound = 0xd;
+    }
+    return Unk0x0053b900(Unk0x0053b940(p_sound));
 }

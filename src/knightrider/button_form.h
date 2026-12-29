@@ -88,7 +88,7 @@ public:
     void Unk0x0053bbb0();
     bool Unk0x0053ba40(int p_unk);
     void Unk0x0053b9e0();
-    void Unk0x0053ba00(int p_unk);
+    bool Unk0x0053ba00(int p_unk);
 };
 
 class CUnkFormItem {
