@@ -21,6 +21,9 @@ inline int DaviArray<CDaviRCPtr<CUnkAddItemA> >::NextCapacity(int p_needed) cons
 // TEMPLATE: KNIGHTRIDER 0x0048fdc0
 // DaviArray<CDaviRCPtr<CUnkAddItemA> >::Add
 
+// TEMPLATE: KNIGHTRIDER 0x0048ff90
+// DaviArray<CDaviRCPtr<CUnkAddItemA> >::Remove
+
 template class DaviArray<CDaviRCPtr<CUnkAddItemA> >;
 
 class CUnkAddItemB : public CDaviRC {};
@@ -75,5 +78,8 @@ inline int DaviArray<CDaviRCPtr<CUnkAddItemC> >::NextCapacity(int p_needed) cons
 
 // TEMPLATE: KNIGHTRIDER 0x004fb000
 // DaviArray<CDaviRCPtr<CUnkAddItemC> >::Add
+
+// TEMPLATE: KNIGHTRIDER 0x004c59e0
+// DaviArray<CDaviRCPtr<CUnkAddItemC> >::Remove
 
 template class DaviArray<CDaviRCPtr<CUnkAddItemC> >;
