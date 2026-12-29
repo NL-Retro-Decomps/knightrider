@@ -326,26 +326,10 @@ public:
     virtual ~CAppOverlayController();
 };
 
-// STUB: KNIGHTRIDER 0x0041c1b0
-CAppOverlayController::~CAppOverlayController()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0041c190
-// CAppOverlayController::`scalar deleting destructor'
-
 class CAppOverlayControllerKittInfo {
 public:
     virtual ~CAppOverlayControllerKittInfo();
 };
-
-// STUB: KNIGHTRIDER 0x0041c530
-CAppOverlayControllerKittInfo::~CAppOverlayControllerKittInfo()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0041c510
-// CAppOverlayControllerKittInfo::`scalar deleting destructor'
 
 class CDaviCameraController {
 public:
