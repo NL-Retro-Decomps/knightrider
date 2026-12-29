@@ -133,3 +133,53 @@ void CUnkFormShow::Unk0x0054f750(int p_unused)
         form->Unk0x0053e660()->Unk0x00540820(1);
     }
 }
+
+// Slot 11 tells the object's place in the table.
+class CUnkPlacedRef : public CUnkPlainRef {
+public:
+    virtual void V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28();
+    virtual int V2c();
+};
+
+class CUnkPlacedTable {
+public:
+    void Unk0x00409710(CUnkPlacedRef* p_item);
+
+    int m_unk0x00;
+    int m_unk0x04;
+    CDaviRCPtr<CUnkPlainRef> m_items[1]; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x00409710
+void CUnkPlacedTable::Unk0x00409710(CUnkPlacedRef* p_item)
+{
+    if (p_item) {
+        m_items[p_item->V2c()] = p_item;
+    }
+}
+
+struct CUnkHolderSlot {
+    char m_unk0x00[0x1c];
+    int m_used; // 0x1c
+};
+
+class CUnkHolderPool {
+public:
+    CUnkHolderSlot* Unk0x00605de0(CUnkPlainRef* p_value, int p_extra);
+
+    char m_unk0x00[0x58];
+    CUnkHolderSlot* m_slots[32]; // 0x58
+};
+
+// Fills the first free holder and returns it.
+// FUNCTION: KNIGHTRIDER 0x00605de0
+CUnkHolderSlot* CUnkHolderPool::Unk0x00605de0(CUnkPlainRef* p_value, int p_extra)
+{
+    for (int i = 0; i < 32; i++) {
+        if (!m_slots[i]->m_used) {
+            reinterpret_cast<CUnkHolder0x005ffac0*>(m_slots[i])->Unk0x005ffac0(p_value, p_extra);
+            return m_slots[i];
+        }
+    }
+    return 0;
+}
