@@ -104,11 +104,6 @@ public:
 // class CUnkItemRef
 
 #pragma auto_inline(off)
-// Stand-in: the constructor at 0x00491130.
-// STUB: KNIGHTRIDER 0x00491130
-CUnkAnimationRefBase::CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
-{
-}
 #pragma auto_inline(on)
 
 // Does not match yet: a few registers and the place of one push differ.

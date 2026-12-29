@@ -101,11 +101,6 @@ void* CDaviGameObjectCoronaType::Unk0x004b8df0(CDaviRCPtr<CDaviGameState> p_pass
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004de320
-CUnkStopwatch::CUnkStopwatch()
-{
-}
-
 extern const float g_unk0x00613b5c;
 
 // The first slot of its table gives the time.
