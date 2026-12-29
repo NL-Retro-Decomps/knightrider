@@ -508,11 +508,6 @@ public:
     virtual ~CDaviGameObjectCollisionFilter();
 };
 
-// STUB: KNIGHTRIDER 0x0052e650
-CDaviGameObjectCollisionFilter::~CDaviGameObjectCollisionFilter()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0052e630
 // CDaviGameObjectCollisionFilter::`scalar deleting destructor'
 

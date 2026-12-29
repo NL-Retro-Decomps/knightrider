@@ -162,6 +162,38 @@ public:
     DaviArray<CUnkOwnPtr> m_unk0x34;
 };
 
+// The base of the game's CSndSourceMusic is CSndSource2d, that of CSndSource3d the plain source.
+// VTABLE: KNIGHTRIDER 0x006139f0
+class CSndSourceMusic : public CSndSource2d {
+public:
+    virtual ~CSndSourceMusic();
+};
+
+// VTABLE: KNIGHTRIDER 0x00613a24
+class CSndSource3d : public CSndSource {
+public:
+    virtual ~CSndSource3d();
+
+    void Unk0x004d3870()
+    {
+        reinterpret_cast<CSndSource2d*>(this)->Unk0x004d3870();
+    }
+
+    char m_unk0x04[0x44];
+    CUnkSourceVoice* m_unk0x48;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f9ac
+class CAppCameraPropertyStaticTimeAndLapView : public CDaviCameraPropertyStatic {
+public:
+    virtual ~CAppCameraPropertyStaticTimeAndLapView();
+
+    char m_unk0x04[8];
+    CUnkHeldPtr m_unk0x0c;
+    CDaviRCPtr<CDaviRC> m_unk0x10;
+    CDaviRCPtr<CDaviRC> m_unk0x14;
+};
+
 #pragma auto_inline(off)
 
 // STUB: KNIGHTRIDER 0x004d3870
@@ -208,4 +240,29 @@ CForceSystem::~CForceSystem()
 // FUNCTION: KNIGHTRIDER 0x0052e6d0
 CDaviGameObjectCollisionFilterType::~CDaviGameObjectCollisionFilterType()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x004349f0
+CAppCameraPropertyStaticTimeAndLapView::~CAppCameraPropertyStaticTimeAndLapView()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d3900
+CSndSourceMusic::~CSndSourceMusic()
+{
+    if (m_unk0x48) {
+        Unk0x004d3870();
+        delete m_unk0x48;
+        m_unk0x48 = 0;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d3ac0
+CSndSource3d::~CSndSource3d()
+{
+    if (m_unk0x48) {
+        Unk0x004d3870();
+        delete m_unk0x48;
+        m_unk0x48 = 0;
+    }
 }
