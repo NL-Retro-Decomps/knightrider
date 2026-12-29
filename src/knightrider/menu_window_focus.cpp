@@ -456,6 +456,7 @@ public:
     virtual CUnkEventWindow* V7c();
 
     bool Unk0x004a5dc0(void* p_sender, CUnkMenuEventData** p_event, int p_back);
+    bool Unk0x00493300(void* p_sender, CUnkMenuEventData** p_event, int p_back);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a5dc0
@@ -472,6 +473,25 @@ bool CUnkEventWindow::Unk0x004a5dc0(void* p_sender, CUnkMenuEventData** p_event,
     }
     else {
         reinterpret_cast<CDaviMenuWindow*>(this)->Unk0x004a5ed0();
+    }
+    return true;
+}
+
+// As above, but the focus moves in the window that holds this one.
+// FUNCTION: KNIGHTRIDER 0x00493300
+bool CUnkEventWindow::Unk0x00493300(void* p_sender, CUnkMenuEventData** p_event, int p_back)
+{
+    if ((*p_event)->m_type != 0xe) {
+        if (V7c() && V7c() != this) {
+            return V7c()->V58(p_sender, p_event, p_back);
+        }
+        return false;
+    }
+    if (p_back) {
+        reinterpret_cast<CDaviMenuWindow*>(V7c())->Unk0x004a6070();
+    }
+    else {
+        reinterpret_cast<CDaviMenuWindow*>(V7c())->Unk0x004a5ed0();
     }
     return true;
 }

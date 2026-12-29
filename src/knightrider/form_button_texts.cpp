@@ -585,3 +585,17 @@ void CFormHighScore::Unk0x00543ca0()
     Unk0x0053ebe0(reinterpret_cast<CUnk0x005494b0*>(this)->Unk0x005494b0(), names);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x0054b070*>(this)->Unk0x0054b070(), scores);
 }
+
+class CUnkMissionKeeper {
+public:
+    CUnkMissionData* Unk0x00417750(int p_id);
+
+    char m_unk0x00[0x18];
+    CUnk0x0043fc80* m_missions; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00417750
+CUnkMissionData* CUnkMissionKeeper::Unk0x00417750(int p_id)
+{
+    return m_missions->Unk0x0043fc80(p_id).Get();
+}

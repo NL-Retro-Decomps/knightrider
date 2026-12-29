@@ -2,6 +2,7 @@
 // a few forwards. CAICheapTrafficVehicleUpdateState, CHumanVehicleDriver, CVehicleSireneAdapter and the CForm classes
 // are the game's names (from its RTTI); the CUnk names and all members and functions are ours.
 
+#include "davi_memory.h"
 #include <math.h>
 #include <stdio.h>
 
@@ -1750,4 +1751,95 @@ void CUnkOfferedVehicle::Unk0x004228b0(void* p_item)
     }
     reinterpret_cast<CPlayerVehicle*>(this)->Unk0x00509950(reinterpret_cast<int>(p_item));
     reinterpret_cast<CUnk0x0050a790*>(this)->Unk0x0050a790(true);
+}
+
+class CUnkForwardedTo {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34();
+    virtual void V38(void* p_from, const DaviString& p_text);
+};
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3680(int p_unk);
+};
+
+struct CUnkForwardSlot {
+    char m_unk0x00[0x08];
+    CUnkForwardedTo* m_target; // 0x08
+
+    CUnkForwardedTo* Target() const { return m_target; }
+};
+
+struct CUnkForwardBank {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_sounds; // 0x1c
+    char m_unk0x20[0x38 - 0x20];
+    bool m_on; // 0x38
+};
+
+class CDaviGameObject {
+public:
+    void Unk0x004b7570(void* p_from, const DaviString& p_text); // scene_children.cpp
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnkForwarder {
+public:
+    void Unk0x00529550(void* p_from, const DaviString& p_text);
+
+    char m_unk0x00[0xf0];
+    int m_sound; // 0xf0
+    CUnkForwardSlot* m_first; // 0xf4
+    char m_unk0xf8[0x100 - 0xf8];
+    CUnkForwardSlot* m_second; // 0x100
+};
+
+// FUNCTION: KNIGHTRIDER 0x00529550
+void CUnkForwarder::Unk0x00529550(void* p_from, const DaviString& p_text)
+{
+    if (m_first && m_first->Target()) {
+        m_first->Target()->V38(p_from, p_text);
+    }
+    if (m_second && m_second->Target()) {
+        m_second->Target()->V38(p_from, p_text);
+    }
+    CUnkForwardBank* bank = reinterpret_cast<CUnkForwardBank*>(g_unk0x0065b5f4);
+    if (bank->m_on && m_sound != -1) {
+        bank->m_sounds[m_sound]->Unk0x004d3680(0);
+    }
+    reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(p_from, p_text);
+}
+
+// A node of a list, from the game's pool.
+struct CUnkPooledNode {
+    CUnkFourRef m_value;    // 0x00
+    CUnkPooledNode* m_next; // 0x04
+
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+};
+
+class CUnkPooledChain {
+public:
+    void Unk0x004a6a90();
+
+    CUnkFourCounted* m_head; // 0x00
+    CUnkPooledNode* m_nodes; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a6a90
+void CUnkPooledChain::Unk0x004a6a90()
+{
+    while (m_nodes) {
+        CUnkPooledNode* next = m_nodes->m_next;
+        delete m_nodes;
+        m_nodes = next;
+    }
+    if (m_head) {
+        m_head->Release();
+    }
+    m_head = 0;
 }
