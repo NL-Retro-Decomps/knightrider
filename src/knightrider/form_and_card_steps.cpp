@@ -657,3 +657,38 @@ bool CFormOptionsGraphics::Unk0x0054d9a0()
     reinterpret_cast<CUnk0x0054d8b0*>(this)->Select(0);
     return false;
 }
+
+class CUnk0x0054a450 {
+public:
+    void Unk0x0054a460(int p_unk);
+
+    char m_unk0x00[0x2c8];
+    CUnkFormSlider* m_music; // 0x2c8
+    char m_unk0x2cc[0x2e0 - 0x2cc];
+    float m_volumes[5];  // 0x2e0
+    float m_from;        // 0x2f4
+    float m_unk0x2f8;    // 0x2f8
+    float m_unk0x2fc;    // 0x2fc
+    bool m_fading;       // 0x300
+    char m_unk0x301[3];
+    float m_unk0x304;
+    int m_page; // 0x308
+
+    float Volume(int p_page) const { return m_volumes[p_page]; }
+};
+
+extern const float g_unk0x00613b5c;
+
+// FUNCTION: KNIGHTRIDER 0x0054a460
+void CUnk0x0054a450::Unk0x0054a460(int p_unk)
+{
+    m_page = 1;
+    if (!m_music->Unk0x0053ba40(0xd)) {
+        m_music->Unk0x0053b9e0();
+        m_music->Unk0x0053ba00(0xd);
+    }
+    m_from = Volume(m_page);
+    m_unk0x2f8 = g_unk0x00613b5c;
+    m_unk0x2fc = 1.0f;
+    m_fading = true;
+}
