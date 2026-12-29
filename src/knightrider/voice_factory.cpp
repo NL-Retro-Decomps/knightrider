@@ -19,12 +19,29 @@ public:
     char m_unk0x00[0x18];
 };
 
-class CVoice2d {
+// What the voices share, as far as used here.
+// its constructor is the function matched in leaf_getters_100c.cpp
+class CLeaf0x004d7dc0 {
+public:
+    CLeaf0x004d7dc0* Unk0x004d7dc0();
+};
+
+class __declspec(novtable) CUnkVoiceBase {
+public:
+    CUnkVoiceBase() { reinterpret_cast<CLeaf0x004d7dc0*>(this)->Unk0x004d7dc0(); }
+    virtual ~CUnkVoiceBase();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    char m_unk0x0c[0x10];
+    int m_unk0x1c;
+    int m_unk0x20;
+};
+
+class CVoice2d : public CUnkVoiceBase {
 public:
     CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
     virtual ~CVoice2d();
-
-    char m_unk0x04[0x24 - 0x04];
 };
 
 class CVoiceMusic : public CVoice2d {
@@ -107,9 +124,13 @@ CUnkSoundBank* Unk0x004d6cc0()
     return g_unk0x0065b5fc;
 }
 
-// STUB: KNIGHTRIDER 0x004d7f00
+// FUNCTION: KNIGHTRIDER 0x004d7f00
 CVoice2d::CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk)
 {
+    // the definition is kept where the base has its word at 0x04
+    reinterpret_cast<CDaviRCPtr<CSoundDef2d>&>(m_unk0x04) = p_definition.Get();
+    m_unk0x08 = p_unk;
+    m_unk0x1c = 0;
 }
 
 

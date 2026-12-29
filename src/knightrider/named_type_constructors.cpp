@@ -363,17 +363,49 @@ CGOTimeControllerAnimationType::CGOTimeControllerAnimationType() : CDaviGameObje
 {
 }
 
-// The constructor of CGOTimeControllerAnimation (0x0052d1a0) is not matched yet, so it stays a stub
-// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
-// keeps the constructor out of line.
+// auto_inline is off so that the new in the factory keeps the constructor out of line.
 #pragma auto_inline(off)
 // name guessed
-class CGOTimeControllerAnimation {
+class CDaviGameObject {
+public:
+    CDaviGameObject(void* p_a, void* p_b);
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xc0];
+};
+
+// -1.0, kept in memory; defined in form_constants.cpp
+extern const float g_unk0x00613b5c;
+
+// four members that are set together
+struct CUnkSteering {
+    CUnkSteering(float p_a) : m_unk0xd4(p_a), m_unk0xd8(g_unk0x00613b5c), m_unk0xdc(1.0f), m_unk0xe0(true)
+    {
+    }
+
+    float m_unk0xd4;
+    float m_unk0xd8;
+    float m_unk0xdc;
+    bool m_unk0xe0;
+};
+
+// VTABLE: KNIGHTRIDER 0x00616310
+class CGOTimeControllerAnimation : public CDaviGameObject {
 public:
     CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type);
 
 private:
-    char m_unk0x00[0xf8];
+    int m_unk0xc4;
+    int m_unk0xc8;
+    int m_unk0xcc;
+    bool m_unk0xd0;
+    bool m_unk0xd1;
+    CUnkSteering m_steering;
+    int m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052d170
@@ -382,8 +414,20 @@ CGOTimeControllerAnimation* CGOTimeControllerAnimationType::Unk0x0052d170(void* 
     return new CGOTimeControllerAnimation(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052d1a0
+// FUNCTION: KNIGHTRIDER 0x0052d1a0
 CGOTimeControllerAnimation::CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type)
+    : CDaviGameObject(p_unk, p_type),
+      m_unk0xc4(0),
+      m_unk0xc8(0),
+      m_unk0xcc(0),
+      m_unk0xd0(false),
+      m_unk0xd1(false),
+      m_steering(g_unk0x00613b5c),
+      m_unk0xe4(0),
+      m_unk0xe8(0),
+      m_unk0xec(4),
+      m_unk0xf0(0),
+      m_unk0xf4(0)
 {
 }
 
