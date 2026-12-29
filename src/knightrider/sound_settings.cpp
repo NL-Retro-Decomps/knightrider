@@ -2,6 +2,7 @@
 // program's texts; the names of the classes, functions and members are ours.
 
 #include "davi_setting.h"
+#include <stdlib.h>
 #include "ini_file.h"
 
 // An integer that the game keeps as a mark for "not set".
@@ -194,9 +195,24 @@ CUnkSoundHandle CUnk0x004d2870::Unk0x004d2ba0(const DaviString& p_name, void* p_
     return handle;
 }
 
-// STUB: KNIGHTRIDER 0x004b8070
+// GLOBAL: KNIGHTRIDER 0x0063b090
+int g_unk0x0063b090 = -1;
+
+// GLOBAL: KNIGHTRIDER 0x0065acdc
+int g_unk0x0065acdc[23];
+
+// FUNCTION: KNIGHTRIDER 0x004b8070
 void Unk0x004b8070()
 {
+    if (g_unk0x0063b090 == -1) {
+        for (int i = 0; i < 23; i++) {
+            g_unk0x0065acdc[i] = rand();
+        }
+    }
+    if (++g_unk0x0063b090 >= 23) {
+        g_unk0x0063b090 = 0;
+    }
+    g_unk0x0063b08c = g_unk0x0065acdc[g_unk0x0063b090];
 }
 
 // STUB: KNIGHTRIDER 0x004e9190

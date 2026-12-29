@@ -243,8 +243,66 @@ void CUnk0x0042a7e0::Unk0x0042a7e0()
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004844c0
+// The slot of this class's table that gives the path.
+struct CUnkPathSource {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual void V0f();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V1a();
+    virtual void V1b();
+    virtual void V1c();
+    virtual void V1d();
+    virtual void V1e();
+    virtual void V1f();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V2a();
+    virtual void V2b();
+    virtual void V2c();
+    virtual void V2d();
+    virtual void V2e();
+    virtual void V2f();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual DaviString Unk0xd0(const DaviString& p_name, const DaviString& p_folder);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004844c0
 DaviString CUnk0x004844c0::Unk0x004844c0(const DaviString& p_name, const DaviString& p_folder)
 {
-    return p_name;
+    DaviString path = reinterpret_cast<CUnkPathSource*>(this)->Unk0xd0(p_name, p_folder);
+    return path;
 }

@@ -100,9 +100,21 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004305b0
+struct CUnkThreeWords {
+    int m_word[3];
+};
+
+struct CUnkNineWords {
+    int m_word[9];
+};
+
+// FUNCTION: KNIGHTRIDER 0x004305b0
 void CKittVehicle::Unk0x004305b0(int* p_first, int* p_second)
 {
+    char* base = reinterpret_cast<char*>(this);
+    *reinterpret_cast<bool*>(base + 0x45d) = true;
+    *reinterpret_cast<CUnkThreeWords*>(base + 0x460) = *reinterpret_cast<CUnkThreeWords*>(p_first);
+    *reinterpret_cast<CUnkNineWords*>(base + 0x46c) = *reinterpret_cast<CUnkNineWords*>(p_second);
 }
 #pragma auto_inline(on)
 
