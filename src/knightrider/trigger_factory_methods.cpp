@@ -6,9 +6,6 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
-// GLOBAL: KNIGHTRIDER 0x00636030
-// ??_R0?AVCGOTogglePresence@@@8
-
 // GLOBAL: KNIGHTRIDER 0x006439b8
 // ??_R0?AVCEnvironmentalSoundTrigger@@@8
 

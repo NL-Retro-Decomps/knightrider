@@ -176,22 +176,6 @@ void CLeaf0x004af680::Unk0x004af680(int* p_unk)
 }
 
 
-class CLeaf0x004bf8f0 { // name guessed
-public:
-    void Unk0x004bf8f0(unsigned char p_unk1, unsigned char p_unk2); // name guessed
-
-    char m_unk0x00[0x14];
-    unsigned short m_unk0x14; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004bf8f0
-void CLeaf0x004bf8f0::Unk0x004bf8f0(unsigned char p_unk1, unsigned char p_unk2)
-{
-    if (p_unk1) m_unk0x14 |= (unsigned short)(1 << p_unk2);
-    else m_unk0x14 &= (unsigned short)~(1 << p_unk2);;
-}
-
-
 class CLeaf0x004c5830 { // name guessed
 public:
     void Unk0x004c5830(CNode* p_unk); // name guessed

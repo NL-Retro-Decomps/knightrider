@@ -1,11 +1,10 @@
 // The method of the options form that says which controls the arrows of the keyboard go to, and that shows how
 // loud the music is. CFormOptionsControls is the game's name; the other names are ours.
 
-// GLOBAL: KNIGHTRIDER 0x006133fc
-extern const short g_unk0x006133fc = 1;
+extern const unsigned short g_unk0x006133fc;
 
-// GLOBAL: KNIGHTRIDER 0x0065aa78
-int g_unk0x0065aa78;
+class CUnk0x0051e0a0;
+extern CUnk0x0051e0a0 g_unk0x0065aa78;
 
 struct CUnkTypeRecord {
     const char* m_name;
@@ -292,33 +291,33 @@ bool CFormOptionsControls::Unk0x00552310()
 {
     char* settings = m_options->m_unk0xe0;
     reinterpret_cast<CUnkFormSetting*>(settings)->Unk0x00531740(&static_cast<const int&>(94));
-    reinterpret_cast<CUnk0x00530f70*>(settings)->Unk0x00530f70(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00530f70*>(settings)->Unk0x00530f70(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00530970*>(settings)->Unk0x00530970(28);
-    reinterpret_cast<CUnk0x00530fb0*>(settings)->Unk0x00530fb0(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00530fb0*>(settings)->Unk0x00530fb0(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00530950*>(settings)->Unk0x00530950(99);
-    reinterpret_cast<CUnk0x00530f90*>(settings)->Unk0x00530f90(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00530f90*>(settings)->Unk0x00530f90(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005309b0*>(settings)->Unk0x005309b0(96);
-    reinterpret_cast<CUnk0x00530fd0*>(settings)->Unk0x00530fd0(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00530fd0*>(settings)->Unk0x00530fd0(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005309f0*>(settings)->Unk0x005309f0(97);
-    reinterpret_cast<CUnk0x00530ff0*>(settings)->Unk0x00530ff0(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00530ff0*>(settings)->Unk0x00530ff0(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00531030*>(settings)->Unk0x00531030(56);
-    reinterpret_cast<CUnk0x00531010*>(settings)->Unk0x00531010(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531010*>(settings)->Unk0x00531010(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005311f0*>(settings)->Unk0x005311f0(43);
-    reinterpret_cast<CUnk0x005311d0*>(settings)->Unk0x005311d0(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x005311d0*>(settings)->Unk0x005311d0(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00531230*>(settings)->Unk0x00531230(44);
-    reinterpret_cast<CUnk0x00531210*>(settings)->Unk0x00531210(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531210*>(settings)->Unk0x00531210(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00531070*>(settings)->Unk0x00531070(30);
-    reinterpret_cast<CUnk0x00531050*>(settings)->Unk0x00531050(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531050*>(settings)->Unk0x00531050(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005311b0*>(settings)->Unk0x005311b0(31);
-    reinterpret_cast<CUnk0x00531190*>(settings)->Unk0x00531190(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531190*>(settings)->Unk0x00531190(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005310b0*>(settings)->Unk0x005310b0(29);
-    reinterpret_cast<CUnk0x00531090*>(settings)->Unk0x00531090(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531090*>(settings)->Unk0x00531090(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00531130*>(settings)->Unk0x00531130(16);
-    reinterpret_cast<CUnk0x00531110*>(settings)->Unk0x00531110(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531110*>(settings)->Unk0x00531110(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x00531170*>(settings)->Unk0x00531170(15);
-    reinterpret_cast<CUnk0x00531150*>(settings)->Unk0x00531150(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x00531150*>(settings)->Unk0x00531150(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnk0x005310f0*>(settings)->Unk0x005310f0(17);
-    reinterpret_cast<CUnk0x005310d0*>(settings)->Unk0x005310d0(g_unk0x006133fc);
+    reinterpret_cast<CUnk0x005310d0*>(settings)->Unk0x005310d0(reinterpret_cast<const short&>(g_unk0x006133fc));
     reinterpret_cast<CUnkControlsForm*>(this)->Unk0x00551260();
     reinterpret_cast<CUnk0x00531600*>(m_options->m_unk0xcc)->Unk0x00531600(50);
     float volume = m_options->m_volume * 0.01f;
