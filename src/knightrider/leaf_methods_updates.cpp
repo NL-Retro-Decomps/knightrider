@@ -9,6 +9,22 @@
 
 class CUnkFormSound {
 public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+    virtual void V8();
+    virtual void V9();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void Unk0x38(int p_first, int p_second);
+
     void Unk0x004d3680(int p_unk);
 };
 
@@ -32,6 +48,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4;
 class CAudibleVehicleTurbo {
 public:
     void Unk0x004ff3b0(int p_unused);
+    void Unk0x004ff480(int p_first, int p_second);
 
     char m_unk0x00[0x14];
     int m_sound;      // 0x14
@@ -52,6 +69,15 @@ void CAudibleVehicleTurbo::Unk0x004ff3b0(int p_unused)
             }
             break;
         }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ff480
+void CAudibleVehicleTurbo::Unk0x004ff480(int p_first, int p_second)
+{
+    if (m_on) {
+        SOUNDS->Sound(m_sound)->Unk0x38(p_first, p_second);
+        SOUNDS->Sound(m_blowSound)->Unk0x38(p_first, p_second);
     }
 }
 
