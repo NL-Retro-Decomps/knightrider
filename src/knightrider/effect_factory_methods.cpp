@@ -128,6 +128,22 @@ struct CUnkSimWaitBody {
     CUnkWheelTarget* m_unk0x0c; // 0x0c
 };
 
+// What runs while the object waits.
+struct CUnkSimAction {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void Unk0x28(void* p_owner);
+    virtual void Unk0x2c(void* p_owner);
+};
+
 class CDaviGameObjectSPOSimWait : public CDaviGameObject {
 public:
     CUnkWheelTarget* Target() const { return m_unk0xd8->m_unk0x0c; }
@@ -282,9 +298,27 @@ void CUnkWheelTarget::Unk0x00449b10(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004b7a00
+// FUNCTION: KNIGHTRIDER 0x004b7a00
 void CDaviGameObjectSPOSimWait::Unk0x004b7a00(int p_unk)
 {
+    if (m_unk0x3c != p_unk) {
+        CUnkSimAction*& running = *reinterpret_cast<CUnkSimAction**>(reinterpret_cast<char*>(this) + 0x38);
+        int& enabled = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x98);
+        if (running) {
+            if (enabled && m_unk0x3c) {
+                running->Unk0x2c(this);
+            }
+            running = 0;
+        }
+        char* owner = *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x34);
+        m_unk0x3c = p_unk;
+        if (owner && *reinterpret_cast<CUnkSimAction**>(owner + 0x64)) {
+            running = *reinterpret_cast<CUnkSimAction**>(owner + 0x64);
+            if (enabled && p_unk) {
+                running->Unk0x28(this);
+            }
+        }
+    }
 }
 
 // STUB: KNIGHTRIDER 0x004b7820

@@ -54,14 +54,69 @@ public:
 };
 
 
-// STUB: KNIGHTRIDER 0x005324b0
+// The slots of the database that are called here.
+struct CUnkDatabaseSlots {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual void V0f();
+    virtual float Unk0x40();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void Unk0x50(int p_unk);
+    virtual void V15();
+    virtual void V16();
+    virtual void Unk0x5c();
+};
+
+extern const float g_unk0x00613b5c;
+
+struct CUnkDatabaseFade {
+    void Set(float p_value)
+    {
+        m_value = p_value;
+        m_from = g_unk0x00613b5c;
+        m_speed = 1.0f;
+        m_running = true;
+    }
+
+    float m_value;
+    float m_from;
+    float m_speed;
+    bool m_running;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005324b0
 void CUnkDatabase::Unk0x005324b0(int p_unk)
 {
+    reinterpret_cast<CUnkDatabaseSlots*>(this)->Unk0x5c();
+    CUnkDatabaseFade* fade = reinterpret_cast<CUnkDatabaseFade*>(reinterpret_cast<char*>(this) + 0x38);
+    fade->Set(0.01f);
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(4, 0);
+    reinterpret_cast<CUnkDatabaseSlots*>(this)->Unk0x50(p_unk);
 }
 
-// STUB: KNIGHTRIDER 0x00532810
+// FUNCTION: KNIGHTRIDER 0x00532810
 void CUnkDatabase::Unk0x00532810(int p_unk)
 {
+    reinterpret_cast<CUnkDatabaseSlots*>(this)->Unk0x5c();
+    CUnkDatabaseFade* fade = reinterpret_cast<CUnkDatabaseFade*>(reinterpret_cast<char*>(this) + 0x38);
+    fade->Set(reinterpret_cast<CUnkDatabaseSlots*>(this)->Unk0x40());
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(4, 0);
+    reinterpret_cast<CUnkDatabaseSlots*>(this)->Unk0x50(p_unk);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00533850

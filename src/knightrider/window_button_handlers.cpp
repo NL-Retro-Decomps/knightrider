@@ -939,9 +939,10 @@ CUnkFormItem* CUnkButtonForm::Unk0x00545da0(int p_index)
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004a6ff0
+// FUNCTION: KNIGHTRIDER 0x004a6ff0
 void CUnkIntProperty::Unk0x004a6ff0(int p_value)
 {
+    SetHere(p_value);
 }
 
 // STUB: KNIGHTRIDER 0x00540610
