@@ -219,8 +219,8 @@ public:
     virtual ~CDaviGameObjectGraphicalVehicle();
 
 public:
-    void* Unk0x004b74a0(void* p_unk);
-    void* Unk0x004ffba0(void* p_unk);
+    void Unk0x004b74a0(void* p_unk);
+    void Unk0x004ffba0(void* p_unk);
 };
 
 class CDaviGameObjectGraphicalVehicleType {
@@ -457,9 +457,9 @@ CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(const DaviString& p
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004ffba0
-void* CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
+void CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
 {
-    return Unk0x004b74a0(p_unk);
+    Unk0x004b74a0(p_unk);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052aaa0
