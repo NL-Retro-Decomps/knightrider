@@ -4061,8 +4061,14 @@ void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
 }
 #pragma auto_inline(on)
 
+struct CUnkVehicleAttachment {
+    char m_unk0x00[0x08];
+    CUnkVehiclePart* m_part; // 0x08
+};
+
 class CDaviGameObjectGraphicalVehicle {
 public:
+    void Unk0x00499540(void* p_unk);
     void Unk0x00494820(void* p_unk);
     void Unk0x004977a0(void* p_unk);
     void Unk0x004b74a0(void* p_unk);
@@ -4072,6 +4078,10 @@ public:
     CDaviRCPtr<CUnkVehiclePart> m_body; // 0xc4
     char m_unk0xc8[0x3cc - 0xc8];
     CUnkVehiclePart* m_shadow; // 0x3cc
+    char m_unk0x3d0[0x4ac - 0x3d0];
+    DaviArray<CUnkVehicleAttachment*> m_first; // 0x4ac
+    char m_unk0x4b8[0x4f8 - 0x4b8];
+    DaviArray<CUnkVehicleAttachment*> m_second; // 0x4f8
 };
 
 // FUNCTION: KNIGHTRIDER 0x00494820
@@ -5561,6 +5571,21 @@ void CDaviGameObjectGraphicalVehicle::Unk0x004977a0(void* p_unk)
     Body()->Unk0x00490e50(p_unk);
     Unk0x004b74a0(p_unk);
     m_shadow->Unk0x00490e50(p_unk);
+}
+
+// Updates the body and everything that is attached to it.
+// Does not match yet: the original copies and releases the body by calls.
+// FUNCTION: KNIGHTRIDER 0x00499540
+void CDaviGameObjectGraphicalVehicle::Unk0x00499540(void* p_unk)
+{
+    Body()->Unk0x00490e50(p_unk);
+    Unk0x004b74a0(p_unk);
+    for (int i = 0; i < m_first.Count(); i++) {
+        m_first[i]->m_part->Unk0x00490e50(p_unk);
+    }
+    for (int j = 0; j < m_second.Count(); j++) {
+        m_second[j]->m_part->Unk0x00490e50(p_unk);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e5a50

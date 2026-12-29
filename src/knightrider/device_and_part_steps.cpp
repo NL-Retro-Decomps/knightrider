@@ -40,6 +40,7 @@ public:
 class CUnkSettingAdder {
 public:
     void Unk0x004c8d10();
+    void Unk0x004c7960();
 };
 
 // The data format of the device.
@@ -68,6 +69,49 @@ bool CUnkJoystickDevice::Unk0x004c9290(int p_first, void* p_window, int p_third,
     Unk0x004c9250();
     Device()->Acquire();
     reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c8d10();
+    return true;
+}
+
+// The data format of the other device.
+// GLOBAL: KNIGHTRIDER 0x0061ba30
+char g_unk0x0061ba30[0x18];
+
+class CUnkDeviceSetup {
+public:
+    void Unk0x004c7d70(); // sibling_shapes.cpp
+};
+
+class CUnkDeadZoneDevice {
+public:
+    bool Unk0x004c7ec0(float p_zone); // input_dead_zone.cpp
+};
+
+class CUnkMouseDevice : public CUnk0x004c62a0 {
+public:
+    bool Unk0x004c7e00(int p_first, void* p_window, int p_third, int p_which);
+
+    CUnkDeviceInterface* Device() { return reinterpret_cast<CUnkDeviceInterface*>(Unk0x004c62a0()); }
+
+    char m_unk0x00[0x104];
+    float m_deadZone; // 0x104
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c7e00
+bool CUnkMouseDevice::Unk0x004c7e00(int p_first, void* p_window, int p_third, int p_which)
+{
+    if (!reinterpret_cast<CDaviDirectInputDevice*>(this)->Unk0x004c61e0(
+            p_first, reinterpret_cast<int>(p_window), p_third, p_which)) {
+        return false;
+    }
+    if (!reinterpret_cast<CUnkEnumerated*>(this)->Unk0x004c63a0(4, 1, static_cast<short>(p_which))) {
+        return false;
+    }
+    Device()->SetDataFormat(g_unk0x0061ba30);
+    Device()->SetCooperativeLevel(p_window, 6);
+    reinterpret_cast<CUnkDeviceSetup*>(this)->Unk0x004c7d70();
+    reinterpret_cast<CUnkDeadZoneDevice*>(this)->Unk0x004c7ec0(m_deadZone);
+    Device()->Acquire();
+    reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c7960();
     return true;
 }
 
