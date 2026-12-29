@@ -1,4 +1,4 @@
-// The constructors of four goals of the computer drivers that take two values. The class names are the game's
+// The constructors of five goals of the computer drivers that take two or three values. The class names are the game's
 // (from its RTTI); members and method names are ours.
 
 class CAIGoalComponent {
@@ -143,4 +143,35 @@ CAIGoalHinder::CAIGoalHinder(int p_first, int p_second)
       m_unk0x28(5.0f), m_unk0x2c(30.0f), m_unk0x30(-5.0f), m_unk0x34(0)
 {
     reinterpret_cast<CAIGoalSettings525ae0*>(this)->Unk0x00525ae0();
+}
+
+class CAIGoalSettings5254a0 {
+public:
+    void Unk0x005254a0();
+};
+
+// VTABLE: KNIGHTRIDER 0x00615d60
+class CAIGoalRam : public CAIGoal {
+public:
+    CAIGoalRam(int p_first, int p_second, int p_third);
+
+    int m_unk0x0c;
+    float m_unk0x10;
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    bool m_unk0x24;
+    bool m_unk0x25;
+    bool m_unk0x26;
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00525440
+CAIGoalRam::CAIGoalRam(int p_first, int p_second, int p_third)
+    : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_third), m_unk0x10(0.35f), m_unk0x14(0.7f),
+      m_unk0x18(50.0f), m_unk0x1c(20.0f), m_unk0x20(100.0f), m_unk0x24(false), m_unk0x25(true), m_unk0x26(true),
+      m_unk0x28(p_second)
+{
+    reinterpret_cast<CAIGoalSettings5254a0*>(this)->Unk0x005254a0();
 }
