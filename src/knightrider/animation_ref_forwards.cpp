@@ -1,0 +1,319 @@
+// Passes a play or stop on from a menu animation property to what it animates, and a few other short forwards.
+// The names are ours.
+
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+class CUnkCounted {
+public:
+    virtual ~CUnkCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+template <class T>
+class CUnkRef {
+public:
+    CUnkRef(const CUnkRef<T>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkRef()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    T* m_object;
+};
+
+class CUnkHolder {
+public:
+    void Unk0x004a9160(bool p_play, CUnkRef<CUnkCounted> p_object);
+    void Unk0x004a9060(bool p_play, CUnkRef<CUnkCounted> p_object);
+};
+
+class CUnkTextTarget {
+public:
+    void Unk0x004a8ff0(bool p_play, DaviString p_text);
+};
+
+class CUnkRefProperty4a8c50 {
+public:
+    void Unk0x004a8c50();
+
+    char m_unk0x00[0x10];
+    CUnkHolder* m_target;          // 0x10
+    CUnkRef<CUnkCounted> m_object; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8c50
+void CUnkRefProperty4a8c50::Unk0x004a8c50()
+{
+    if (m_target) {
+        m_target->Unk0x004a9060(true, m_object);
+    }
+}
+
+class CUnkRefProperty4a8c80 {
+public:
+    void Unk0x004a8c80();
+
+    char m_unk0x00[0x10];
+    CUnkHolder* m_target;          // 0x10
+    CUnkRef<CUnkCounted> m_object; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8c80
+void CUnkRefProperty4a8c80::Unk0x004a8c80()
+{
+    if (m_target) {
+        m_target->Unk0x004a9060(false, m_object);
+    }
+}
+
+class CUnkRefProperty4a8d50 {
+public:
+    void Unk0x004a8d50();
+
+    char m_unk0x00[0x10];
+    CUnkHolder* m_target;          // 0x10
+    CUnkRef<CUnkCounted> m_object; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8d50
+void CUnkRefProperty4a8d50::Unk0x004a8d50()
+{
+    if (m_target) {
+        m_target->Unk0x004a9160(true, m_object);
+    }
+}
+
+class CUnkRefProperty4a8d80 {
+public:
+    void Unk0x004a8d80();
+
+    char m_unk0x00[0x10];
+    CUnkHolder* m_target;          // 0x10
+    CUnkRef<CUnkCounted> m_object; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8d80
+void CUnkRefProperty4a8d80::Unk0x004a8d80()
+{
+    if (m_target) {
+        m_target->Unk0x004a9160(false, m_object);
+    }
+}
+
+class CUnkTextProperty4a8b80 {
+public:
+    void Unk0x004a8b80();
+
+    char m_unk0x00[0x10];
+    CUnkTextTarget* m_target; // 0x10
+    DaviString m_text;        // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8b80
+void CUnkTextProperty4a8b80::Unk0x004a8b80()
+{
+    if (m_target) {
+        m_target->Unk0x004a8ff0(true, m_text);
+    }
+}
+
+class CUnkTextProperty4a8bb0 {
+public:
+    void Unk0x004a8bb0();
+
+    char m_unk0x00[0x10];
+    CUnkTextTarget* m_target; // 0x10
+    DaviString m_text;        // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8bb0
+void CUnkTextProperty4a8bb0::Unk0x004a8bb0()
+{
+    if (m_target) {
+        m_target->Unk0x004a8ff0(false, m_text);
+    }
+}
+
+class CUnkManyArguments {
+public:
+    void Unk0x004af010(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
+    void Unk0x004af150(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
+    void Unk0x004af260(int p0, int p1, int p2, int p3, int p4);
+};
+
+class CUnkArgumentForwarder {
+public:
+    void Unk0x004b0c20(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
+    void Unk0x004b0c50(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
+    void Unk0x004b1110(int p0, int p1, int p2, int p3, int p4);
+
+    char m_unk0x00[0x14];
+    CUnkManyArguments* m_target; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b0c20
+void CUnkArgumentForwarder::Unk0x004b0c20(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
+{
+    m_target->Unk0x004af010(p0, p1, p2, p3, p4, p5, p6);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004b0c50
+void CUnkArgumentForwarder::Unk0x004b0c50(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
+{
+    m_target->Unk0x004af150(p0, p1, p2, p3, p4, p5, p6);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004b1110
+void CUnkArgumentForwarder::Unk0x004b1110(int p0, int p1, int p2, int p3, int p4)
+{
+    m_target->Unk0x004af260(p0, p1, p2, p3, p4);
+}
+
+struct CUnkPlainRef {
+    ~CUnkPlainRef()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkCounted* m_object;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004903e0
+void Unk0x004903e0(CUnkPlainRef* p_first, CUnkPlainRef* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkPlainRef();
+    }
+}
+
+struct CUnkOffsetPoint {
+    char m_unk0x00[0x24];
+    int m_point;
+};
+
+void Unk0x004ab940(int* p_first, int* p_second, int* p_third);
+
+// FUNCTION: KNIGHTRIDER 0x004abbf0
+void Unk0x004abbf0(CUnkOffsetPoint* p_first, CUnkOffsetPoint* p_second, CUnkOffsetPoint* p_third)
+{
+    Unk0x004ab940(&p_first->m_point, &p_second->m_point, &p_third->m_point);
+}
+
+class CUnkNode;
+
+void* Unk0x004bac50(CUnkNode* p_node);
+
+class CUnkNode {
+public:
+    char m_unk0x00[0x18];
+    CUnkNode* m_parent; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a0f80
+void* Unk0x004a0f80(CUnkNode* p_node)
+{
+    for (;;) {
+        p_node = p_node->m_parent;
+        if (!p_node) {
+            return 0;
+        }
+        void* found = Unk0x004bac50(p_node);
+        if (found) {
+            return found;
+        }
+    }
+}
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+};
+
+class CDaviMenuWindow : public CDaviGameObject {};
+
+// FUNCTION: KNIGHTRIDER 0x004a0fa0
+CDaviMenuWindow* Unk0x004a0fa0(CUnkNode* p_node)
+{
+    for (;;) {
+        p_node = p_node->m_parent;
+        if (!p_node) {
+            return 0;
+        }
+        CDaviMenuWindow* window =
+            dynamic_cast<CDaviMenuWindow*>(static_cast<CDaviGameObject*>(Unk0x004bac50(p_node)));
+        if (window) {
+            return window;
+        }
+    }
+}
+
+class CUnkVirtualTarget {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void* Unk0x10();
+};
+
+class CUnkMaybeTarget {
+public:
+    void* Unk0x004aa1b0();
+
+    char m_unk0x00[0x20];
+    CUnkVirtualTarget* m_target; // 0x20
+};
+
+// FUNCTION: KNIGHTRIDER 0x004aa1b0
+void* CUnkMaybeTarget::Unk0x004aa1b0()
+{
+    if (m_target) {
+        return m_target->Unk0x10();
+    }
+    return 0;
+}
+
+class CUnkCalledTarget;
+
+typedef void (CUnkCalledTarget::*CUnkTargetMethod)(int);
+
+class CUnkCalledTarget {};
+
+class CUnkMethodCall {
+public:
+    void Unk0x0049dca0(int p_value);
+
+    int m_unk0x00;
+    int m_unk0x04;
+    CUnkTargetMethod m_method; // 0x08
+    int m_offset;              // 0x0c
+    char* m_object;            // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x0049dca0
+void CUnkMethodCall::Unk0x0049dca0(int p_value)
+{
+    if (m_object && m_method) {
+        (reinterpret_cast<CUnkCalledTarget*>(m_object + m_offset)->*m_method)(p_value);
+    }
+}
