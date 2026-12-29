@@ -173,7 +173,7 @@ public:
     void Unk0x005439f0();
     void Unk0x00549980();
     void On0x00543b40(void* p_sender);
-    void On0x00543b70();
+    void On0x00543b70(void* p_sender);
     void On0x00543c80(void* p_unk);;
     void On0x005499c0(void* p_unk);;
     CUnkButtonForm* Unk0x0053e660();
@@ -228,7 +228,7 @@ public:
     void On0x00547070(void* p_sender);
     void On0x00547090(void* p_sender);
     void On0x005470b0(void* p_sender);
-    void On0x00548280();
+    void On0x00548280(void* p_sender);
     void On0x005483b0();
     void On0x00549ab0();
     void On0x00549ac0();
@@ -246,7 +246,7 @@ public:
     void On0x0054af80(void* p_sender);
     void On0x0054b0b0(void* p_sender);
     void On0x0054bda0();
-    void On0x0054c730();
+    void On0x0054c730(void* p_sender);
     void On0x0054c870(void* p_sender);
     void On0x0054c8d0(void* p_sender);
     void On0x0054c930(void* p_sender);

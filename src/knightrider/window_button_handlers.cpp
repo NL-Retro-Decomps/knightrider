@@ -1,12 +1,14 @@
 // The handlers of the buttons of menu forms. The names are ours. A STUB is not written yet.
 
 #include "button_form.h"
+#include "int_property.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
 
 class CUnk0x0051e0a0;
 extern CUnk0x0051e0a0 g_unk0x0065a898;
+extern CUnk0x0051e0a0 g_unk0x0065a8a0;
 extern CUnk0x0051e0a0 g_unk0x0065a9a0;
 extern CUnk0x0051e0a0 g_unk0x0065a9e0;
 extern CUnk0x0051e0a0 g_unk0x0065aa20;
@@ -22,6 +24,28 @@ struct CUnkPicker {
 };
 
 void __cdecl Unk0x0051dc10(int p_value);
+
+// An object with controls of its own.
+struct CUnkControlHolder {
+    CUnkControl* Control(int p_offset) { return *reinterpret_cast<CUnkControl**>(reinterpret_cast<char*>(this) + p_offset); }
+};
+
+// A list with the chosen row and the number of rows.
+struct CUnkListControl {
+    char m_unk0x00[0x408];
+    CUnkIntProperty m_position; // 0x408
+    char m_unk0x440[0x478 - 0x440];
+    CUnkIntProperty m_count; // 0x478
+};
+
+inline void Select(CUnkListControl* p_list, int p_row)
+{
+    if (p_row >= 0 && p_row < p_list->m_count.m_shown) {
+        p_list->m_position.Set(p_row);
+    }
+}
+
+int Unk0x00484500();
 
 // The table of the form, as far as the slots that are called here and have no name in its class.
 struct CUnkHandlerSlots {
@@ -107,9 +131,7 @@ struct CUnkRangeOwner {
 struct CUnkRange {
     char m_unk0x00[0x404];
     int m_max; // 0x404
-    char m_unk0x408[0x434 - 0x408];
-    int m_chosen; // 0x434
-    char m_unk0x438[4];
+    char m_unk0x408[0x43c - 0x408];
     int m_value; // 0x43c
 };
 
@@ -412,7 +434,7 @@ void CUnkButtonForm::On0x00545af0(void* p_sender)
 // FUNCTION: KNIGHTRIDER 0x00545b70
 void CUnkButtonForm::On0x00545b70(void* p_sender)
 {
-    int current = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_value;
+    int current = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_position.m_shown;
     Unk0x0053e570(Unk0x00545da0(current), reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x114(current));
 }
 
@@ -423,7 +445,7 @@ void CUnkButtonForm::On0x00545bf0(void* p_sender)
     if (control) {
         control->IsKindOf(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20)); // the answer is not used
     }
-    int chosen = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_chosen;
+    int chosen = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_position.m_previous;
     if (chosen >= 0 && chosen < reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x110()) {
         Unk0x00545da0(chosen)->Unk0x0049bdf0();
     }
@@ -484,9 +506,19 @@ void CUnkButtonForm::On0x005470b0(void* p_sender)
     Unk0x8c(0);
 }
 
-// STUB: KNIGHTRIDER 0x00548280
-void CUnkButtonForm::On0x00548280()
+// FUNCTION: KNIGHTRIDER 0x00548280
+void CUnkButtonForm::On0x00548280(void* p_sender)
 {
+    Pointer(0x34)[0x8c] = 1;
+    Unk0xac();
+    Select(reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4))), *reinterpret_cast<int*>(Pointer(0x2c4) + 0xb8));
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4)))->Unk0x94(true);
+    Unk0xfc();
+    Pointer(0x34)[0x8c] = 0;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(2);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x005483b0
@@ -605,9 +637,23 @@ void CUnkButtonForm::On0x0054bda0()
     Unk0xc8();
 }
 
-// STUB: KNIGHTRIDER 0x0054c730
-void CUnkButtonForm::On0x0054c730()
+// FUNCTION: KNIGHTRIDER 0x0054c730
+void CUnkButtonForm::On0x0054c730(void* p_sender)
 {
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(1);
+    }
+    int count = *reinterpret_cast<int*>(Unk0x00484500() + 0x384);
+    reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x34c)))->m_count.Unk0x004a6ff0(count);
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x34c)));
+    if (list->m_count.m_shown > 0) {
+        list->m_position.Set(0);
+    }
+    On0x0054cbc0(0);
+    Pointer(0x34)[0x8c] = 1;
+    Unk0xac();
+    Pointer(0x34)[0x8c] = 0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0054c870
@@ -690,19 +736,54 @@ void CUnkFormSlider::Unk0x0053bbb0()
     reinterpret_cast<CUnkCallee0x0053b9a0*>(this)->Unk0x0053b9a0(9);
 }
 
-// STUB: KNIGHTRIDER 0x0053e730
+// FUNCTION: KNIGHTRIDER 0x0053e730
 void CUnkButtonForm::Unk0x0053e730(int p_unk1, bool p_unk2)
 {
+    switch (p_unk1) {
+    case 2:
+        reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), reinterpret_cast<CUnkControlHolder*>(Pointer(0x2ac))->Control(0x2ac)))->Unk0x8c(p_unk2);
+        break;
+    case 1:
+        reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), reinterpret_cast<CUnkControlHolder*>(Pointer(0x2ac))->Control(0x2c0)))->Unk0x8c(p_unk2);
+        break;
+    case 0:
+        reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), reinterpret_cast<CUnkControlHolder*>(Pointer(0x2ac))->Control(0x2d4)))->Unk0x8c(p_unk2);
+        break;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00540820
+// FUNCTION: KNIGHTRIDER 0x00540820
 void CUnkButtonForm::Unk0x00540820(int p_unk)
 {
+    switch (p_unk) {
+    case 2:
+        if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298))) {
+            reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)))->Unk0x8c(true);
+        }
+        break;
+    case 1:
+        if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a8a0), Control(0x2ac))) {
+            reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a8a0), Control(0x2ac)))->Unk0x8c(true);
+        }
+        break;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00540980
+// FUNCTION: KNIGHTRIDER 0x00540980
 void CUnkButtonForm::Unk0x00540980(int p_unk)
 {
+    switch (p_unk) {
+    case 2:
+        if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298))) {
+            reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)))->Unk0x8c(false);
+        }
+        break;
+    case 1:
+        if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a8a0), Control(0x2ac))) {
+            reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a8a0), Control(0x2ac)))->Unk0x8c(false);
+        }
+        break;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0054b730
@@ -733,9 +814,17 @@ void CUnkButtonForm::On0x00543b40(void* p_sender)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00543b70
-void CUnkButtonForm::On0x00543b70()
+// FUNCTION: KNIGHTRIDER 0x00543b70
+void CUnkButtonForm::On0x00543b70(void* p_sender)
 {
+    Pointer(0x34)[0x8c] = 1;
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4b4)))->Unk0x94(true);
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4b4)));
+    if (list->m_count.m_shown > 18) {
+        list->m_position.SetHere(18);
+    }
+    Unk0xfc();
+    Pointer(0x34)[0x8c] = 0;
 }
 
 class CUnk0x0053bba0 {
@@ -788,6 +877,11 @@ void CUnkButtonForm::Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_tex
 CUnkFormItem* CUnkButtonForm::Unk0x00545da0(int p_index)
 {
     return 0;
+}
+
+// STUB: KNIGHTRIDER 0x004a6ff0
+void CUnkIntProperty::Unk0x004a6ff0(int p_value)
+{
 }
 
 #pragma auto_inline(on)
