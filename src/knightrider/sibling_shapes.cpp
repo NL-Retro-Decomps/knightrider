@@ -1121,3 +1121,41 @@ CAppGameObjectDedicatedType::CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_u
       m_unk0x44(p_unk), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0), m_unk0x70(0), m_unk0x74(0)
 {
 }
+
+// The score of a track. CTrackScore and CGameScore are the game's names (from its RTTI).
+class CGameScore {
+public:
+    CGameScore(); // presence_wheel_and_score_constructors.cpp
+    virtual ~CGameScore();
+
+    char m_unk0x04[0x20 - 4];
+};
+
+// VTABLE: KNIGHTRIDER 0x006166fc
+class CTrackScore : public CGameScore {
+public:
+    CTrackScore();
+    virtual ~CTrackScore();
+
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00531ac0
+CTrackScore::CTrackScore() : m_unk0x20(0)
+{
+}
+
+// A character and a text: the constructor takes the text and starts with a comma.
+class CUnkSeparatedText {
+public:
+    CUnkSeparatedText(const DaviString& p_text);
+
+    DaviString m_text; // 0x00
+    char m_separator;  // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x004dea00
+CUnkSeparatedText::CUnkSeparatedText(const DaviString& p_text) : m_separator(',')
+{
+    m_text = p_text;
+}
