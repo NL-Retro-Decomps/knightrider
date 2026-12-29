@@ -145,12 +145,14 @@ CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger(void* p_unk, CEnvironment
 {
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0052e9e0
 CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
     : CDaviGameObjectTrigger(reinterpret_cast<void*>(p_unk), static_cast<CDaviGameObjectTriggerType*>(p_owner)),
       m_unk0x10c(0), m_unk0x110(false), m_unk0x114(0), m_unk0x118(0)
 {
 }
+#pragma auto_inline(on)
 
 class CEffectGlowableTextureType;
 class CDGOTriggerVehicleRespawnType;
@@ -188,4 +190,53 @@ CDGOTriggerVehicleRespawn::CDGOTriggerVehicleRespawn(void* p_unk, CDGOTriggerVeh
     : CDGOTriggerVehicle(p_unk, reinterpret_cast<CDGOTriggerVehicleType*>(p_type)), m_unk0xe8(-1), m_unk0xec(-1), m_unk0xf0(true)
 {
     m_unk0x08 = false;
+}
+
+class CEffectAnimatedLightType;
+
+// VTABLE: KNIGHTRIDER 0x006141ac
+class CEffectAnimatedLight : public CEffect {
+public:
+    CEffectAnimatedLight(void* p_unk, CEffectAnimatedLightType* p_type);
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    int m_unk0xe0;
+    int m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004eb1f0
+CEffectAnimatedLight::CEffectAnimatedLight(void* p_unk, CEffectAnimatedLightType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0), m_unk0xe8(0),
+      m_unk0xec(0), m_unk0xf0(0)
+{
+}
+
+class CGOSpecialZoneTriggerType;
+
+// VTABLE: KNIGHTRIDER 0x0060f48c
+class CGOSpecialZoneTrigger : public CUnkObject0x0052e9e0 {
+public:
+    CGOSpecialZoneTrigger(void* p_unk, CGOSpecialZoneTriggerType* p_type);
+
+    bool m_unk0x11c;
+    bool m_unk0x11d;
+    int m_unk0x120;
+    int m_unk0x124; // the constructor does not set it
+    int m_unk0x128;
+    int m_unk0x12c;
+    DaviString m_unk0x130;
+    int m_unk0x134;
+    char m_unk0x138[0x144 - 0x138];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00426c60
+CGOSpecialZoneTrigger::CGOSpecialZoneTrigger(void* p_unk, CGOSpecialZoneTriggerType* p_type)
+    : CUnkObject0x0052e9e0(reinterpret_cast<int>(p_unk), p_type), m_unk0x11c(false), m_unk0x11d(false),
+      m_unk0x120(0), m_unk0x128(0), m_unk0x12c(0), m_unk0x134(0)
+{
 }
