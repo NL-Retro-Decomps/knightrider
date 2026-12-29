@@ -125,3 +125,21 @@ CEffectAnimatedCorona::CEffectAnimatedCorona(void* p_unk, CEffectAnimatedCoronaT
 CDaviStringPool::CDaviStringPool() : m_strings(CompareUnk0x004e10f0)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x0060f118
+class CGOCustomTrafficController : public CDaviGameObject {
+public:
+    CGOCustomTrafficController();
+
+    char m_unk0xc8[0x18];
+    CDaviObjectPtr<CUnkCorona> m_unk0xe0;
+    CDaviObjectPtr<CUnkCorona> m_unk0xe4;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CGOCustomTrafficController::CGOCustomTrafficController()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00422d70
+// CGOCustomTrafficController::`scalar deleting destructor'

@@ -488,3 +488,24 @@ CDaviObjectWithRefProp::~CDaviObjectWithRefProp()
     }
 }
 #pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00615364
+class CVehicleUpdateState : public CDaviObjectVirtual {
+public:
+    CVehicleUpdateState();
+
+    int m_unk0x04;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x08;
+    int m_unk0x14[2];
+    CDaviRCPtr<CUnkScenePart> m_unk0x1c;
+    int m_unk0x20[17];
+    CDaviRCPtr<CUnkScenePart> m_unk0x64;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CVehicleUpdateState::CVehicleUpdateState()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00515430
+// CVehicleUpdateState::`scalar deleting destructor'
