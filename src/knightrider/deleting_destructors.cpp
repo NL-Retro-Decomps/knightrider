@@ -142,12 +142,25 @@ CAppCameraPropertyFollowVehicle::~CAppCameraPropertyFollowVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x00401b60
 // CAppCameraPropertyFollowVehicle::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticEventView {
+class CDaviCameraPropertyStatic {
 public:
-    virtual ~CAppCameraPropertyStaticEventView();
+    virtual ~CDaviCameraPropertyStatic();
+
+    char m_unk0x04[8];
 };
 
-// STUB: KNIGHTRIDER 0x004035b0
+class CAppCameraPropertyStaticEventView : public CDaviCameraPropertyStatic {
+public:
+    virtual ~CAppCameraPropertyStaticEventView();
+
+    CUnkTargetRef m_unk0x0c;
+    CDaviRCPtr<CDaviRC> m_unk0x10;
+    CDaviRCPtr<CDaviRC> m_unk0x14;
+    int m_unk0x18;
+    DaviString m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004035b0
 CAppCameraPropertyStaticEventView::~CAppCameraPropertyStaticEventView()
 {
 }
@@ -536,13 +549,6 @@ public:
     }
 
     int m_refs; // 0x04
-};
-
-class CDaviCameraPropertyStatic {
-public:
-    virtual ~CDaviCameraPropertyStatic();
-
-    char m_unk0x04[8];
 };
 
 class CAppCameraPropertyStaticFadeOut : public CDaviCameraPropertyStatic {
@@ -1160,14 +1166,31 @@ CEffectParticleNiCache::~CEffectParticleNiCache()
 // SYNTHETIC: KNIGHTRIDER 0x004f20b0
 // CEffectParticleNiCache::`scalar deleting destructor'
 
-class CEffectParticle {
+class CLeaf0x004eeda0 {
 public:
-    virtual ~CEffectParticle();
+    void Unk0x004eeda0();
 };
 
-// STUB: KNIGHTRIDER 0x004f2ed0
+// VTABLE: KNIGHTRIDER 0x00614640
+class CEffectParticle : public CDaviObjectVirtual {
+public:
+    virtual ~CEffectParticle();
+
+    char m_unk0x04[0x80];
+    CDaviRCPtr<CDaviRC> m_unk0x84;
+    CDaviRCPtr<CDaviRC> m_unk0x88;
+    CDaviRCPtr<CDaviRC> m_unk0x8c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2ed0
 CEffectParticle::~CEffectParticle()
 {
+    if (m_unk0x84.Get()) {
+        reinterpret_cast<CLeaf0x004eeda0*>(m_unk0x84.Get())->Unk0x004eeda0();
+    }
+    if (m_unk0x88.Get()) {
+        reinterpret_cast<CLeaf0x004eeda0*>(m_unk0x88.Get())->Unk0x004eeda0();
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004f2eb0
