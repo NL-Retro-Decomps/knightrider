@@ -21,7 +21,7 @@ public:
     virtual void V9();
     virtual void V10();
     virtual void V11();
-    virtual void V12();
+    virtual void Unk0x30(int p_first); // name guessed
     virtual void V13();
     virtual void Unk0x38(int p_first, int p_second);
 
@@ -48,6 +48,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4;
 class CAudibleVehicleTurbo {
 public:
     void Unk0x004ff3b0(int p_unused);
+    void Unk0x004ff400(int p_value); // name guessed
     void Unk0x004ff480(int p_first, int p_second);
 
     char m_unk0x00[0x14];
@@ -69,6 +70,15 @@ void CAudibleVehicleTurbo::Unk0x004ff3b0(int p_unused)
             }
             break;
         }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ff400
+void CAudibleVehicleTurbo::Unk0x004ff400(int p_value)
+{
+    if (m_on) {
+        SOUNDS->Sound(m_sound)->Unk0x30(p_value);
+        SOUNDS->Sound(m_blowSound)->Unk0x30(p_value);
     }
 }
 
