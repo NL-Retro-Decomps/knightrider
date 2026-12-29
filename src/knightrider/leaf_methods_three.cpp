@@ -4293,6 +4293,7 @@ void CUnkOrders::Unk0x004e5ab0(int p_index)
 class CUnkSettingAdder {
 public:
     void Unk0x004c7960();
+    void Unk0x004c8d10();
     void Unk0x004c6540(int p_setting);
 
     char m_unk0x00[0x80];
@@ -5042,5 +5043,87 @@ void CUnkToggledParts::Unk0x004f0b90(int p_a, int p_b)
         reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(!m_on);
         Unk0x004e90d0(p_a, word);
     }
+}
+
+extern int g_unk0x0063ca70[];
+extern int g_unk0x0063ca98[]; // input_device_updates.cpp
+
+// GLOBAL: KNIGHTRIDER 0x0063ca70
+// g_unk0x0063ca70
+int g_unk0x0063ca70[10];
+
+// FUNCTION: KNIGHTRIDER 0x004c8d10
+void CUnkSettingAdder::Unk0x004c8d10()
+{
+    m_second = 10;
+    int i;
+    for (i = 0; i < m_second; i++) {
+        Unk0x004c6540(g_unk0x0063ca70[i]);
+    }
+    m_first = 4;
+    for (i = 0; i < m_first; i++) {
+        Unk0x004c6540(g_unk0x0063ca98[i]);
+    }
+}
+
+struct CUnkLabelled {
+    int m_unk0x00;
+    DaviString m_label; // 0x04
+};
+
+class CUnkLabelSet {
+public:
+    void Unk0x004de1f0();
+
+    int m_unk0x00;
+    DaviArray<CUnkLabelled*> m_labels; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x004de1f0
+void CUnkLabelSet::Unk0x004de1f0()
+{
+    for (int i = 0; i < m_labels.Count(); i++) {
+        delete m_labels[i];
+    }
+    m_labels.Clear(true);
+}
+
+class CGameScore : public CDaviRC {
+public:
+    CGameScore();
+
+    char m_unk0x08[0x18];
+};
+
+class CUnkScoresBase {
+public:
+    CUnkScoresBase();
+    virtual ~CUnkScoresBase();
+
+    int m_unk0x04;
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0053a700
+CUnkScoresBase::CUnkScoresBase()
+{
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00616704
+class CHighscores : public CUnkScoresBase {
+public:
+    CHighscores();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    CDaviRCPtr<CGameScore> m_score; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x00531b00
+CHighscores::CHighscores() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0)
+{
+    m_score = new CGameScore;
 }
 
