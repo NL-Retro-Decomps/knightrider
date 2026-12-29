@@ -86,7 +86,38 @@ CDaviInputDevice* CDaviInputManager::Unk0x004c71f0(unsigned short p_unk1, int p_
     return m_unk0x10[index];
 }
 
-// STUB: KNIGHTRIDER 0x004c8b40
+// The slots of a DirectInput device that are called here.
+struct CUnkDirectInputDevice {
+    virtual long __stdcall V00();
+    virtual long __stdcall V04();
+    virtual long __stdcall V08();
+    virtual long __stdcall V0c();
+    virtual long __stdcall V10();
+    virtual long __stdcall V14();
+    virtual long __stdcall V18();
+    virtual long __stdcall Acquire();
+    virtual long __stdcall Unacquire();
+    virtual long __stdcall V24();
+    virtual long __stdcall V28();
+    virtual long __stdcall V2c();
+    virtual long __stdcall V30();
+    virtual long __stdcall SetCooperativeLevel(int p_window, int p_flags);
+};
+
+class CUnk0x004c62a0 {
+public:
+    int Unk0x004c62a0(); // the device, as trivial_methods.cpp has it
+};
+
+struct CUnkInputDevice : public CUnk0x004c62a0 {
+    CUnkDirectInputDevice* Get() { return reinterpret_cast<CUnkDirectInputDevice*>(Unk0x004c62a0()); }
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c8b40
 void CDaviInputDevice::Unk0x004c8b40(int p_unk)
 {
+    CUnkInputDevice* device = reinterpret_cast<CUnkInputDevice*>(this);
+    device->Get()->Unacquire();
+    device->Get()->SetCooperativeLevel(p_unk, 5);
+    device->Get()->Acquire();
 }

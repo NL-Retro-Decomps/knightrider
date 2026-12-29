@@ -4,6 +4,7 @@
 #include "davi_setting.h"
 #include "davi_string.h"
 #include "ini_file.h"
+#include <stdlib.h>
 
 extern const float g_unk0x00613b5c;
 
@@ -170,9 +171,9 @@ void CUnkDriverSetup::Unk0x00523a60()
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004de9a0
+// FUNCTION: KNIGHTRIDER 0x004de9a0
 float Unk0x004de9a0(float p_from, float p_to)
 {
-    return p_from;
+    return static_cast<float>(rand() % 10000) * (p_to - p_from) * 0.0001f + p_from;
 }
 #pragma auto_inline(on)
