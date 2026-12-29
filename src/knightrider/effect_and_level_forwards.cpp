@@ -36,8 +36,13 @@ public:
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
+class CUnkVolumes {
+public:
+    bool Unk0x004e86c0(int* p_voice);
+};
+
 // FUNCTION: KNIGHTRIDER 0x004e86c0
-bool __stdcall Unk0x004e86c0(int* p_voice)
+bool CUnkVolumes::Unk0x004e86c0(int* p_voice)
 {
     if (!reinterpret_cast<CLeaf0x004d7070*>(Unk0x004d6cc0())->Unk0x004d7070(*p_voice)) {
         *p_voice = 0;

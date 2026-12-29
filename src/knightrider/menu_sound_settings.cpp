@@ -30,9 +30,16 @@ public:
     CUnkNamedValues m_values;     // 0x10
     CUnkPair0x004d35a0** m_sounds; // 0x1c
     int m_count;                  // 0x20
+    char m_unk0x24[0x38 - 0x24];
+    bool m_on; // 0x38
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnkProviderUser {
+public:
+    bool Unk0x004e85a0(int* p_provider); // leaf_methods_three.cpp
+};
 
 class CUnkVolumes {
 public:
@@ -41,6 +48,8 @@ public:
     void Unk0x004e8870(bool p_on);
     void Unk0x004e88c0(bool p_on);
     void Unk0x004e8910(float p_time);
+    bool Unk0x004e86c0(int* p_voice); // effect_and_level_forwards.cpp
+    void Unk0x004e8710(int* p_first, int* p_second, int p_firstVolume, int p_secondVolume);
 
     char m_unk0x00[0x38];
     float m_first;  // 0x38
@@ -294,4 +303,46 @@ void CUnkVolumes::Unk0x004e8910(float p_time)
             Unk0x004e87d0(m_second * 100.0f);
         }
     }
+}
+
+// GLOBAL: KNIGHTRIDER 0x00613d48
+int g_unk0x00613d48[3] = {0, 1, 2};
+
+// GLOBAL: KNIGHTRIDER 0x00613d54
+int g_unk0x00613d54[3] = {3, 0, 2};
+
+// Starts the voices of two chosen kinds, gives the kinds that play, and sets both volumes.
+// Does not match yet: only the end of the second table has another name.
+// FUNCTION: KNIGHTRIDER 0x004e8710
+void CUnkVolumes::Unk0x004e8710(int* p_first, int* p_second, int p_firstVolume, int p_secondVolume)
+{
+    if (!g_unk0x0065b5f4->m_on) {
+        return;
+    }
+    int kind = *p_first;
+    int voice = g_unk0x00613d48[kind];
+    reinterpret_cast<CUnkProviderUser*>(this)->Unk0x004e85a0(&voice);
+    int i = 0;
+    for (int* iat = g_unk0x00613d48; iat < g_unk0x00613d48 + 3; iat++, i++) {
+        if (voice == *iat) {
+            kind = i;
+            break;
+        }
+    }
+    *p_first = kind;
+
+    kind = *p_second;
+    int other = g_unk0x00613d54[kind];
+    Unk0x004e86c0(&other);
+    int j = 0;
+    for (int* jat = g_unk0x00613d54; jat < g_unk0x00613d54 + 3; jat++, j++) {
+        if (other == *jat) {
+            kind = j;
+            break;
+        }
+    }
+    *p_second = kind;
+
+    Unk0x004e8820(static_cast<float>(p_firstVolume));
+    Unk0x004e87d0(static_cast<float>(p_secondVolume));
 }
