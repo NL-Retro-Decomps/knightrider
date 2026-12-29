@@ -92,7 +92,7 @@ public:
 
 class CSteeringStrategy {
 public:
-    CSteeringStrategy(int p_unk0x04);
+    CSteeringStrategy(const DaviString& p_name); // 0x0050a030
     virtual ~CSteeringStrategy();
 };
 
@@ -162,7 +162,7 @@ CKITTDownForceSystem::~CKITTDownForceSystem()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0042a770
-CKRSteeringStrategy::CKRSteeringStrategy(int p_unk0x04) : CSteeringStrategy(p_unk0x04)
+CKRSteeringStrategy::CKRSteeringStrategy(int p_unk0x04) : CSteeringStrategy(*reinterpret_cast<const DaviString*>(p_unk0x04))
 {
 }
 
