@@ -97,14 +97,40 @@ CVehicleBaseType::~CVehicleBaseType()
 // SYNTHETIC: KNIGHTRIDER 0x0050ad70
 // CVehicleBaseType::`scalar deleting destructor'
 
+class CUnkPhysicsShape {
+public:
+    virtual ~CUnkPhysicsShape();
+};
+
+class CUnkPhysicsBody {
+public:
+    virtual void Unk0x00();
+    virtual ~CUnkPhysicsBody();
+
+    char m_unk0x04[0x2c];
+    int m_unk0x30;
+};
+
 class CDaviGameObjectPhysics {
 public:
     virtual ~CDaviGameObjectPhysics();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    CUnkPhysicsShape* m_shape; // 0x0c
+    int m_unk0x10;
+    CUnkPhysicsBody* m_body; // 0x14
 };
 
-// STUB: KNIGHTRIDER 0x004bb4b0
+// FUNCTION: KNIGHTRIDER 0x004bb4b0
 CDaviGameObjectPhysics::~CDaviGameObjectPhysics()
 {
+    if (m_shape) {
+        delete m_shape;
+        m_shape = 0;
+    }
+    m_body->m_unk0x30 = 0;
+    delete m_body;
 }
 
 // VTABLE: KNIGHTRIDER 0x00615ea0

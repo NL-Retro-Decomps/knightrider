@@ -125,3 +125,65 @@ CRaceMenuRequesterType::~CRaceMenuRequesterType()
 
 // SYNTHETIC: KNIGHTRIDER 0x0053e0f0
 // CRaceMenuRequesterType::`scalar deleting destructor'
+
+class CUnkPhysicsShape {
+public:
+    virtual ~CUnkPhysicsShape();
+};
+
+class CUnkPhysicsBody {
+public:
+    virtual void Unk0x00();
+    virtual ~CUnkPhysicsBody();
+
+    char m_unk0x04[0x2c];
+    int m_unk0x30;
+};
+
+// The same class as in deleting_destructors3.cpp, with its destructor in the class so that it is put in place.
+class CDaviGameObjectPhysics {
+public:
+    virtual ~CDaviGameObjectPhysics()
+    {
+        if (m_shape) {
+            delete m_shape;
+            m_shape = 0;
+        }
+        m_body->m_unk0x30 = 0;
+        delete m_body;
+    }
+
+    int m_unk0x04;
+    int m_unk0x08;
+    CUnkPhysicsShape* m_shape; // 0x0c
+    int m_unk0x10;
+    CUnkPhysicsBody* m_body; // 0x14
+};
+
+struct CUnkPhantomLink {
+    int m_unk0x00;
+    int m_unk0x04;
+};
+
+struct CUnkPhantomData {
+    int m_unk0x00;
+};
+
+class CDaviGameObjectPhantom : public CDaviGameObject {
+public:
+    virtual ~CDaviGameObjectPhantom();
+
+    CDaviGameObjectPhysics m_physics; // 0xc4
+    CUnkPhantomLink* m_unk0xdc;
+    int m_unk0xe0;
+    CUnkPhantomData* m_unk0xe4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bb160
+CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
+{
+    m_unk0xdc->m_unk0x04 = 0;
+    if (m_unk0xe4) {
+        delete m_unk0xe4;
+    }
+}

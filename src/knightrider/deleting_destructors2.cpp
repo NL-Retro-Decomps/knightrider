@@ -229,12 +229,20 @@ CDaviVehicleLODInfo::~CDaviVehicleLODInfo()
 // SYNTHETIC: KNIGHTRIDER 0x00502760
 // CDaviVehicleLODInfo::`scalar deleting destructor'
 
+class CVehicleDamageRegistration {
+public:
+    virtual ~CVehicleDamageRegistration();
+};
+
 class CVehicleCollisionHandler {
 public:
     virtual ~CVehicleCollisionHandler();
+
+    char m_unk0x04[0x34];
+    CVehicleDamageRegistration m_unk0x38;
 };
 
-// STUB: KNIGHTRIDER 0x0050b460
+// FUNCTION: KNIGHTRIDER 0x0050b460
 CVehicleCollisionHandler::~CVehicleCollisionHandler()
 {
 }
@@ -662,11 +670,6 @@ CAIGoalBash::~CAIGoalBash()
 // CAIGoalBash::`scalar deleting destructor'
 
 #include "environmental_sound_trigger.h"
-
-// STUB: KNIGHTRIDER 0x004bb160
-CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
-{
-}
 
 CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger()
 {
