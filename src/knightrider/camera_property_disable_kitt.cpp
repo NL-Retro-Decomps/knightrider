@@ -33,11 +33,6 @@ void CAppCameraPropertyStaticDisableKitt::Unk0x00438e70(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00438df0
-CAppCameraPropertyStaticDisableKitt::~CAppCameraPropertyStaticDisableKitt()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00438dd0
 // CAppCameraPropertyStaticDisableKitt::`scalar deleting destructor'
 

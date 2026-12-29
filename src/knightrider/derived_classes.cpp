@@ -184,11 +184,6 @@ CAppGameState::~CAppGameState()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0041e510
-CDaviCameraPropertyDynamicFollow::~CDaviCameraPropertyDynamicFollow()
-{
-}
-
 // STUB: KNIGHTRIDER 0x004cab70
 CForceSystem::~CForceSystem()
 {

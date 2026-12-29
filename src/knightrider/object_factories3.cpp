@@ -447,11 +447,6 @@ CDGOTriggerVehicleRespawnType::~CDGOTriggerVehicleRespawnType()
 // SYNTHETIC: KNIGHTRIDER 0x00527d70
 // CDGOTriggerVehicleRespawnType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0052aa70
-CDaviGameObjectSPOSimWait::~CDaviGameObjectSPOSimWait()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0052aa50
 // CDaviGameObjectSPOSimWait::`scalar deleting destructor'
 
