@@ -8699,3 +8699,149 @@ void CUnkThingShower::Unk0x00488590()
         reinterpret_cast<CUnkSceneNodeTimer*>(m_sink)->Unk0x0056b5b0();
     }
 }
+
+struct CUnkStatics0x00491270 {
+    static DaviString s_unk0x0065a940;
+    static DaviString s_unk0x0065a920;
+    static DaviString s_unk0x0065aa14;
+};
+
+struct CUnkStatics0x00499950 {
+    static DaviString s_unk0x0065aa98;
+};
+
+struct CUnkStatics0x00495d90 {
+    static DaviString s_unk0x0065a9c0;
+};
+
+class CUnkCheckedControl {
+public:
+    DaviString Unk0x004960a0(int p_index) const;
+    DaviString Picture(int p_index) const
+    {
+        if (m_disabled[p_index]) {
+            return CUnkStatics0x00499950::s_unk0x0065aa98;
+        }
+        if (m_active[p_index]) {
+            if (m_focused[p_index]) {
+                return CUnkStatics0x00491270::s_unk0x0065aa14;
+            }
+            return CUnkStatics0x00491270::s_unk0x0065a920;
+        }
+        return CUnkStatics0x00491270::s_unk0x0065a940;
+    }
+
+    char m_unk0x00[0x114];
+    bool m_focused[4]; // 0x114
+    char m_unk0x118[0x174 - 0x118];
+    bool m_active[4]; // 0x174
+    char m_unk0x178[0x248 - 0x178];
+    bool m_disabled[4]; // 0x248
+    char m_unk0x24c[0x3f8 - 0x24c];
+    bool m_checked[4]; // 0x3f8
+};
+
+// The name of the picture to show, with a suffix when the box is checked.
+// FUNCTION: KNIGHTRIDER 0x004960a0
+DaviString CUnkCheckedControl::Unk0x004960a0(int p_index) const
+{
+    DaviString picture = Picture(p_index);
+    if (m_active[p_index] && m_checked[p_index]) {
+        return DaviString::Format("%s_%s", picture.Text(), CUnkStatics0x00495d90::s_unk0x0065a9c0.Text());
+    }
+    return picture;
+}
+
+class CUnkChoiceEntry {
+public:
+    char m_unk0x00[0x10];
+    DaviString m_name; // 0x10
+
+    const DaviString& Name() const { return m_name; }
+};
+
+struct CUnkChoiceList {
+    char m_unk0x00[0x21c];
+    CUnkChoiceEntry** m_items; // 0x21c
+    int m_count;               // 0x220
+
+    CUnkChoiceEntry* Find(const DaviString& p_name) const
+    {
+        for (int i = 0; i < m_count; i++) {
+            if (strcmpi(m_items[i]->Name().Text(), p_name.Text()) == 0) {
+                return m_items[i];
+            }
+        }
+        return 0;
+    }
+};
+
+class CUnkChoiceControl {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void Unk0x14(CUnkChoiceEntry* p_entry);
+};
+
+class CUnkChoiceSource {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual CUnkChoiceList* Unk0x7c();
+};
+
+class CUnkChoiceProperty : public CUnkChoiceControl {
+public:
+    void Unk0x004a1ed0(CDaviSettingInfo* p_setting);
+
+    char m_unk0x04[0x08 - 0x04];
+    CUnkChoiceSource* m_source; // 0x08
+    char m_unk0x0c[0x2c - 0x0c];
+    int m_unk0x2c; // 0x2c
+    int m_unk0x30; // 0x30
+    int m_unk0x34; // 0x34
+};
+
+// Selects the entry that the setting names.
+// Does not match yet: the original keeps the object and the name in other registers.
+// FUNCTION: KNIGHTRIDER 0x004a1ed0
+void CUnkChoiceProperty::Unk0x004a1ed0(CDaviSettingInfo* p_setting)
+{
+    CUnkChoiceList* list = m_source->Unk0x7c();
+    Unk0x14(list->Find(p_setting->Unk0x004dd850()));
+    m_unk0x2c = 0;
+    m_unk0x30 = 0;
+    m_unk0x34 = 0;
+}
