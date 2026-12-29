@@ -2573,3 +2573,191 @@ void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
     p_archive->m_out->Write(m_text, size);
     p_archive->Unk0x0059af30(&m_unk0x04);
 }
+
+struct CUnkFourWords {
+    int m_a;
+    int m_b;
+    int m_c;
+    int m_d;
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004fb240
+// DaviArray<CUnkFourWords>::Reserve
+template class DaviArray<CUnkFourWords>;
+
+class CUnkFormSound {
+public:
+    void Unk0x004d36b0(); // window_button_handlers.cpp
+};
+
+struct CUnkSoundTable {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_sounds; // 0x1c
+    char m_unk0x20[0x38 - 0x20];
+    bool m_on; // 0x38
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // leaf_methods_five.cpp
+
+class CAppGameObjectDedicated {
+public:
+    void Unk0x004b7b40(bool p_value); // small_defaults.cpp
+};
+
+class CUnkSwitchItem {
+public:
+    void Unk0x00509d10(int p_unk);
+
+    char m_unk0x00[8];
+    bool m_on; // 0x08
+    char m_unk0x09[3];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00509d10
+void CUnkSwitchItem::Unk0x00509d10(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkMuted {
+public:
+    void Unk0x00503080(bool p_on);
+
+    char m_unk0x00[0xd0];
+    bool m_on; // 0xd0
+    char m_unk0xd1[3];
+    int m_current; // 0xd4
+    char m_unk0xd8[0xe4 - 0xd8];
+    int m_sound; // 0xe4
+    char m_unk0xe8[0xfc - 0xe8];
+    CUnkSwitchItem* m_items; // 0xfc
+};
+
+// FUNCTION: KNIGHTRIDER 0x00503080
+void CUnkMuted::Unk0x00503080(bool p_on)
+{
+    m_on = p_on;
+    if (!p_on && m_items[m_current].m_on) {
+        m_items[m_current].Unk0x00509d10(0);
+    }
+    if (reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_on && !m_on && m_sound != -1) {
+        reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_sounds[m_sound]->Unk0x004d36b0();
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(m_on);
+}
+
+class CUnk0x004bc640 {
+public:
+    void Unk0x004bc640(int p_unk); // small_leaves2.cpp
+};
+
+class CDaviGameObjectSPOSimWait {
+public:
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void* Unk0x004be470(void* p_unk);
+};
+
+struct CUnkFlagged {
+    char m_unk0x00[0x14];
+    unsigned char m_hidden : 1; // 0x14
+};
+
+class CUnkStarted {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void Unk0x54();
+
+    void Unk0x00520580();
+    CUnkFlagged* Held() const { return m_has ? m_held : 0; }
+
+    char m_unk0x04[0x94 - 4];
+    bool m_has; // 0x94
+    char m_unk0x95[3];
+    CUnkFlagged* m_held; // 0x98
+    char m_unk0x9c[0xc4 - 0x9c];
+    CUnk0x004bc640* m_part; // 0xc4
+    char m_unk0xc8[0x2a0 - 0xc8];
+    bool m_running; // 0x2a0
+    char m_unk0x2a1[3];
+    int m_sound; // 0x2a4
+    char m_unk0x2a8[0x2cc - 0x2a8];
+    int m_last; // 0x2cc
+};
+
+// Does not match yet: the original sets the bit in place.
+// FUNCTION: KNIGHTRIDER 0x00520580
+void CUnkStarted::Unk0x00520580()
+{
+    CUnkFlagged* held = Held();
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004b7820(reinterpret_cast<CDaviGameState*>(held), 0);
+    held->m_hidden = 1;
+    m_part->Unk0x004bc640(0);
+    if (m_sound != -1) {
+        reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_sounds[m_sound]->Unk0x004d36b0();
+    }
+    m_running = false;
+    m_last = -1;
+    Unk0x54();
+    reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(false);
+}
+
+class CUnkTimed {
+public:
+    void Unk0x0052b450(float* p_time);
+    void Unk0x0052b370(int p_state);
+
+    char m_unk0x00[0x114];
+    float m_delay; // 0x114
+    char m_unk0x118[0x15c - 0x118];
+    int m_wanted;  // 0x15c
+    int m_state;   // 0x160
+    float m_since; // 0x164
+    bool m_armed;  // 0x168
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052b370
+void CUnkTimed::Unk0x0052b370(int p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004be470
+void* CDaviGameObjectSPOSimWait::Unk0x004be470(void* p_unk)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0052b450
+void CUnkTimed::Unk0x0052b450(float* p_time)
+{
+    if (m_armed == true && m_state == 1 && m_delay > 0.0f && *p_time - m_since > m_delay) {
+        m_wanted = 0;
+    }
+    if (m_wanted != m_state) {
+        Unk0x0052b370(m_wanted);
+    }
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004be470(p_time);
+}
