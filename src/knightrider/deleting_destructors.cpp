@@ -1092,19 +1092,6 @@ CRaceGameLevel::~CRaceGameLevel()
 // SYNTHETIC: KNIGHTRIDER 0x004e7c70
 // CRaceGameLevel::`scalar deleting destructor'
 
-class CEffectDeformer {
-public:
-    virtual ~CEffectDeformer();
-};
-
-// STUB: KNIGHTRIDER 0x004ef460
-CEffectDeformer::~CEffectDeformer()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ef440
-// CEffectDeformer::`scalar deleting destructor'
-
 class CEffectParticleNiCache {
 public:
     virtual ~CEffectParticleNiCache();
