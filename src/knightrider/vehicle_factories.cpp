@@ -169,12 +169,12 @@ void CGOSpecialZoneTrigger::Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_u
 }
 #pragma auto_inline(on)
 
-// Does not match yet: the arguments of the call go through other registers.
 // FUNCTION: KNIGHTRIDER 0x00426cf0
 void CGOSpecialZoneTrigger::Unk0x00426cf0(CUnkVehicleContact* p_contact, int p_unk)
 {
     if (m_unk0x11c && p_contact) {
-        CPlayerVehicle* vehicle = dynamic_cast<CPlayerVehicle*>(p_contact->m_unk0x30);
+        CDaviGameObject* object = p_contact->m_unk0x30;
+        CPlayerVehicle* vehicle = dynamic_cast<CPlayerVehicle*>(object);
         if (vehicle) {
             Unk0x0052eaf0(p_contact, p_unk);
             m_unk0x11d = true;
