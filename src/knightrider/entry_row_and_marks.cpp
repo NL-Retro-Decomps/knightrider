@@ -75,3 +75,20 @@ void CUnkMarkLine::Unk0x004bc5e0()
 {
     m_drawer->Unk0x14(m_body->Data()->m_unk0x50, m_body->Data()->m_unk0x2c);
 }
+
+class CUnkVehicleMarkLine {
+public:
+    void Unk0x004c0ee0();
+
+    int m_unk0x00;
+    CUnkMarkedBody* m_body; // 0x04
+    int m_unk0x08[3];
+    CUnkLineDrawer* m_drawer; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c0ee0
+void CUnkVehicleMarkLine::Unk0x004c0ee0()
+{
+    CUnkLineDrawer* drawer = m_drawer;
+    drawer->Unk0x14(m_body->Data()->m_unk0x50, m_body->Data()->m_unk0x2c);
+}
