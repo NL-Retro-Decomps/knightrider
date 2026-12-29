@@ -13,16 +13,11 @@ bool CUnkCallee0x0050a3d0::Unk0x0050a3d0(int p_unk1, int p_unk2)
     return false;
 }
 
+// defined in sphere_test.cpp
 class CUnkCallee0x005294d0 {
 public:
     bool Unk0x005294d0(int p_unk1, int p_unk2);
 };
-
-// STUB: KNIGHTRIDER 0x005294d0
-bool CUnkCallee0x005294d0::Unk0x005294d0(int p_unk1, int p_unk2)
-{
-    return false;
-}
 
 class CUnk0x004227f0 : public CUnkCallee0x0050a3d0 {
 public:
