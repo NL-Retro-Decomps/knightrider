@@ -1,0 +1,266 @@
+// Constructors of reference counted classes: pairs, scores, tables, menu animation references and others. The
+// class names are the game's (from its RTTI); the member names are ours and many types are not known.
+
+#include "davi_rc.h"
+#include "davi_string.h"
+
+// The base of the pairs; its constructor (0x004da5b0) is in another file.
+class CDaviObjectWithRefProp {
+public:
+    CDaviObjectWithRefProp();
+    virtual ~CDaviObjectWithRefProp();
+
+    int m_unk0x04;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060e9a8
+class CGameResultPair : public CDaviObjectWithRefProp {
+public:
+    CGameResultPair(DaviString p_name, int p_value);
+    virtual ~CGameResultPair();
+
+    DaviString m_name; // 0x08
+    int m_value;       // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00417800
+CGameResultPair::CGameResultPair(DaviString p_name, int p_value) : m_name(p_name), m_value(p_value)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0060e9b0
+class CGameScorePair : public CDaviObjectWithRefProp {
+public:
+    CGameScorePair(DaviString p_name, int p_value);
+    virtual ~CGameScorePair();
+
+    DaviString m_name; // 0x08
+    int m_value;       // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00417840
+CGameScorePair::CGameScorePair(DaviString p_name, int p_value) : m_name(p_name), m_value(p_value)
+{
+}
+
+class CScore : public CDaviRC {
+public:
+    CScore(const CScore& p_other);
+    CScore(const DaviString& p_name, int p_value);
+    virtual ~CScore();
+
+    DaviString m_name; // 0x08
+    int m_value;       // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x005316a0
+CScore::CScore(const CScore& p_other) : m_name(p_other.m_name), m_value(p_other.m_value)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x005316e0
+CScore::CScore(const DaviString& p_name, int p_value) : m_name(p_name), m_value(p_value)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00610028
+class CFixedTable : public CDaviRC {
+public:
+    CFixedTable(const DaviString& p_name);
+    virtual ~CFixedTable();
+
+    DaviString m_name; // 0x08
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    DaviString m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fb40
+CFixedTable::CFixedTable(const DaviString& p_name)
+    : m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00610eac
+class CDaviNiDeviceVendor : public CDaviRC {
+public:
+    CDaviNiDeviceVendor(const DaviString& p_name);
+    virtual ~CDaviNiDeviceVendor();
+
+    DaviString m_name; // 0x08
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486120
+CDaviNiDeviceVendor::CDaviNiDeviceVendor(const DaviString& p_name)
+    : m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+{
+}
+
+class CDaviGameLevelVizMgr : public CDaviRC {
+public:
+    CDaviGameLevelVizMgr(const DaviString& p_name, bool p_unk);
+    virtual ~CDaviGameLevelVizMgr();
+
+    DaviString m_name; // 0x08
+    bool m_unk0x0c;
+    bool m_unk0x0d;
+    bool m_unk0x0e;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b6b70
+CDaviGameLevelVizMgr::CDaviGameLevelVizMgr(const DaviString& p_name, bool p_unk)
+    : m_name(p_name), m_unk0x0c(p_unk), m_unk0x0d(false), m_unk0x0e(false), m_unk0x10(3)
+{
+}
+
+struct CUnkAdapterPair {
+    int m_first;
+    int m_second;
+};
+
+// VTABLE: KNIGHTRIDER 0x0061530c
+class CVehicleParticleSystemAdapter : public CDaviRC {
+public:
+    CVehicleParticleSystemAdapter(const DaviString& p_name, const CUnkAdapterPair& p_pair);
+    virtual ~CVehicleParticleSystemAdapter();
+
+    DaviString m_name; // 0x08
+    bool m_unk0x0c;
+    int m_unk0x10;
+    CUnkAdapterPair m_unk0x14;
+    int m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005137f0
+CVehicleParticleSystemAdapter::CVehicleParticleSystemAdapter(const DaviString& p_name, const CUnkAdapterPair& p_pair)
+    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(p_pair), m_unk0x1c(0), m_unk0x20(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00616a94
+class CMenuSoundManager : public CDaviRC {
+public:
+    CMenuSoundManager();
+    virtual ~CMenuSoundManager();
+
+    DaviString m_unk0x08;
+    DaviString m_unk0x0c;
+    float m_unk0x10;
+    int m_unk0x14;
+    float m_unk0x18;
+    bool m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053b5c0
+CMenuSoundManager::CMenuSoundManager()
+    : m_unk0x10(100.0f), m_unk0x14(0), m_unk0x18(1.0f), m_unk0x1c(false), m_unk0x20(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00610ef0
+class CDaviNiScene : public CDaviRC {
+public:
+    CDaviNiScene();
+    virtual ~CDaviNiScene();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    bool m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    bool m_unk0x24;
+    bool m_unk0x25;
+    float m_unk0x28;
+    DaviString m_unk0x2c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00489f40
+CDaviNiScene::CDaviNiScene()
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(false), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+      m_unk0x24(true), m_unk0x25(true), m_unk0x28(10.0f)
+{
+}
+
+// The menu animation references. The base's constructor is always put in place.
+class CDaviMenuAnimationRef {
+public:
+    CDaviMenuAnimationRef(bool p_unk0, bool p_unk1, bool p_unk2)
+        : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(p_unk0), m_unk0x0d(p_unk1), m_unk0x0e(p_unk2)
+    {
+    }
+    virtual ~CDaviMenuAnimationRef();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    bool m_unk0x0c;
+    bool m_unk0x0d;
+    bool m_unk0x0e;
+};
+
+// VTABLE: KNIGHTRIDER 0x00610ff4
+class CDaviMenuAnimationNameRef : public CDaviMenuAnimationRef {
+public:
+    CDaviMenuAnimationNameRef(const DaviString& p_name, bool p_unk0, bool p_unk1, bool p_unk2);
+    virtual ~CDaviMenuAnimationNameRef();
+
+    DaviString m_name; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x00491160
+CDaviMenuAnimationNameRef::CDaviMenuAnimationNameRef(const DaviString& p_name, bool p_unk0, bool p_unk1, bool p_unk2)
+    : CDaviMenuAnimationRef(p_unk0, p_unk1, p_unk2), m_name(p_name)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00611a18
+class CDaviMenuAnimationEditGridRef : public CDaviMenuAnimationRef {
+public:
+    CDaviMenuAnimationEditGridRef(void* p_grid, const DaviString& p_name, bool p_unk0, bool p_unk1, bool p_unk2);
+    virtual ~CDaviMenuAnimationEditGridRef();
+
+    DaviString m_name; // 0x10
+    void* m_grid;      // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x00498a40
+CDaviMenuAnimationEditGridRef::CDaviMenuAnimationEditGridRef(void* p_grid, const DaviString& p_name, bool p_unk0,
+                                                             bool p_unk1, bool p_unk2)
+    : CDaviMenuAnimationRef(p_unk0, p_unk1, p_unk2), m_name(p_name), m_grid(p_grid)
+{
+}
+
+class CDaviMenuObject {
+public:
+    CDaviMenuObject() : m_unk0x04(0), m_unk0x08(0) {}
+    virtual ~CDaviMenuObject();
+
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+// VTABLE: KNIGHTRIDER 0x006111a8
+class CDaviMenuPropertyBase : public CDaviMenuObject {
+public:
+    CDaviMenuPropertyBase(const DaviString& p_name);
+    virtual ~CDaviMenuPropertyBase();
+
+    DaviString m_name; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a16d0
+CDaviMenuPropertyBase::CDaviMenuPropertyBase(const DaviString& p_name) : m_name(p_name)
+{
+}
