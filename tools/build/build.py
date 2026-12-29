@@ -98,13 +98,22 @@ def build(name):
     linked.unlink(missing_ok=True)
     exe.unlink(missing_ok=True)
     # /FORCE:UNRESOLVED: a partly written program links, so that its functions can be compared.
-    r = subprocess.run([str(MSVC), 'LINK', '/SUBSYSTEM:WINDOWS', '/DEBUG', '/DEBUGTYPE:CV', '/INCREMENTAL:NO',
-                        '/FORCE:UNRESOLVED', '/PDB:' + winpath(exe.with_suffix('.pdb')), '/OUT:' + winpath(exe),
-                        *map(winpath, objs), *conf['libs']], capture_output=True, text=True)
+    # Pass arguments in a response file: hundreds of .obj paths exceed the 32 KB Windows command-line limit.
+    rsp = out / 'obj' / 'link.rsp'
+    rsp.write_text('\n'.join([
+        '/SUBSYSTEM:WINDOWS', '/DEBUG', '/DEBUGTYPE:CV', '/INCREMENTAL:NO', '/FORCE:UNRESOLVED',
+        f'/PDB:"{winpath(exe.with_suffix(".pdb"))}"', f'/OUT:"{winpath(exe)}"',
+        *(f'"{winpath(obj)}"' for obj in objs), *conf['libs'],
+    ]) + '\n')
+    r = subprocess.run([str(MSVC), 'LINK', '@' + winpath(rsp)], capture_output=True, text=True)
     lines = [x for x in (r.stdout + r.stderr).splitlines() if x.strip()]
     missing = [x for x in lines if 'LNK2001' in x or 'LNK2019' in x]
-    print('\n'.join(x for x in lines if x not in missing and 'LNK4088' not in x))
+    shown = [x for x in lines if x not in missing and 'LNK4088' not in x]
+    if shown:
+        print('\n'.join(shown))
     if not exe.exists():
+        if not shown:
+            print(f'{name}: the linker failed (exit {r.returncode})')
         return False
     linked.write_text(listing)
     print(f'{name}: built {exe.relative_to(ROOT)}, {len(missing)} unresolved externals')
