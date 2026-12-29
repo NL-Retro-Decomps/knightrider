@@ -331,11 +331,6 @@ CDaviGameObjectTrigger* CDaviGameObjectTriggerType::Unk0x0052b800(void* p_unk)
     return new CDaviGameObjectTrigger(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x004bb070
-CDaviGameObjectPhantom::CDaviGameObjectPhantom(void* p_unk, void* p_type)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0052b830
 CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
     : CDaviGameObjectPhantom(p_unk, p_type)

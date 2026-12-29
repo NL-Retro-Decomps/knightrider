@@ -366,10 +366,6 @@ CDGOOverlayElementAnimableText* CDGOOverlayElementAnimableTextType::Unk0x0055268
     return new CDGOOverlayElementAnimableText(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x00552760
-CDGOOverlayElementAnimableText::CDGOOverlayElementAnimableText(void* p_unk, CDGOOverlayElementAnimableTextType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // Deleting destructors. A destructor marked STUB is not matched yet.
