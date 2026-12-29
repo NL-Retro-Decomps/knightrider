@@ -282,12 +282,34 @@ CVehicleEffect::~CVehicleEffect()
 // SYNTHETIC: KNIGHTRIDER 0x0050e1a0
 // CVehicleEffect::`scalar deleting destructor'
 
-class CVehicleLighting {
+// Counted objects that are released without marking them.
+class CUnkPlainCounted {
 public:
-    virtual ~CVehicleLighting();
+    virtual ~CUnkPlainCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00510790
+// VTABLE: KNIGHTRIDER 0x006152f4
+class CVehicleLighting : public CDaviObjectVirtual {
+public:
+    virtual ~CVehicleLighting();
+
+    int m_unk0x04;
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x08;
+    char m_unk0x0c[0x10];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00510790
 CVehicleLighting::~CVehicleLighting()
 {
 }
@@ -502,14 +524,33 @@ void CRaceMenuStateRequester::Unk0x0051d3f0(int p_unk)
 // SYNTHETIC: KNIGHTRIDER 0x0051d200
 // CRaceMenuStateRequester::`scalar deleting destructor'
 
-class CRaceMenuStateWindow {
+class CRaceMenuStateBase {
 public:
-    virtual ~CRaceMenuStateWindow();
+    virtual ~CRaceMenuStateBase();
+
+    char m_unk0x04[0x24];
 };
 
-// STUB: KNIGHTRIDER 0x0051d5f0
+struct CUnkWindowState {
+    char m_unk0x00[0x288];
+    void* m_window; // 0x288
+};
+
+// VTABLE: KNIGHTRIDER 0x006157a4
+class CRaceMenuStateWindow : public CRaceMenuStateBase {
+public:
+    virtual ~CRaceMenuStateWindow();
+
+    int m_unk0x28;
+    CUnkWindowState* m_state; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051d5f0
 CRaceMenuStateWindow::~CRaceMenuStateWindow()
 {
+    m_state->m_window = 0;
+    m_unk0x28 = 0;
+    m_state = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051d5d0

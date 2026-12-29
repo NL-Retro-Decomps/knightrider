@@ -531,12 +531,38 @@ CAppMissionCompiler::~CAppMissionCompiler()
 // SYNTHETIC: KNIGHTRIDER 0x00437480
 // CAppMissionCompiler::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticFadeOut {
+// Counted objects that are released without marking them.
+class CUnkPlainCounted {
 public:
-    virtual ~CAppCameraPropertyStaticFadeOut();
+    virtual ~CUnkPlainCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00438ef0
+class CDaviCameraPropertyStatic {
+public:
+    virtual ~CDaviCameraPropertyStatic();
+
+    char m_unk0x04[8];
+};
+
+class CAppCameraPropertyStaticFadeOut : public CDaviCameraPropertyStatic {
+public:
+    virtual ~CAppCameraPropertyStaticFadeOut();
+
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x0c;
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00438ef0
 CAppCameraPropertyStaticFadeOut::~CAppCameraPropertyStaticFadeOut()
 {
 }
@@ -924,12 +950,17 @@ CVoiceManager::~CVoiceManager()
 // SYNTHETIC: KNIGHTRIDER 0x004d7450
 // CVoiceManager::`scalar deleting destructor'
 
-class CSoundDef {
+// VTABLE: KNIGHTRIDER 0x00613af8
+class CSoundDef : public CDaviObjectVirtual {
 public:
     virtual ~CSoundDef();
+
+    int m_unk0x04[2];
+    DaviString m_unk0x0c;
+    DaviString m_unk0x10;
 };
 
-// STUB: KNIGHTRIDER 0x004d8e70
+// FUNCTION: KNIGHTRIDER 0x004d8e70
 CSoundDef::~CSoundDef()
 {
 }
