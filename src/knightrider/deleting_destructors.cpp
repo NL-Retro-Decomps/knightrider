@@ -776,14 +776,6 @@ public:
     virtual ~CDaviInputDevice();
 };
 
-// STUB: KNIGHTRIDER 0x004c6490
-CDaviInputDevice::~CDaviInputDevice()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004c6470
-// CDaviInputDevice::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613440
 class CDaviDirectInputDevice : public CDaviInputDevice {
 public:
