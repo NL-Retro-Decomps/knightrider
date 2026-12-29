@@ -4730,11 +4730,22 @@ class CUnk0x00502af0 {
 public:
     CUnk0x00502af0();
 
-    char m_unk0x00[5];
-    bool m_fixed; // 0x05
-    char m_unk0x06[0x14 - 6];
-    float m_interval; // 0x14
-    float m_last;     // 0x18
+    bool m_recalcNormals; // 0x00
+    bool m_lights;        // 0x01
+    bool m_particles;     // 0x02
+    bool m_morphing;      // 0x03
+    bool m_shadows;       // 0x04
+    bool m_fixed;         // 0x05
+    bool m_unk0x06;
+    bool m_unk0x07;
+    bool m_unk0x08;
+    bool m_damageModel;      // 0x09
+    bool m_envMaps;          // 0x0a
+    bool m_surfaces;         // 0x0b
+    int m_scratchCount;      // 0x0c
+    DaviString m_scratchIni; // 0x10
+    float m_interval;        // 0x14
+    float m_last;            // 0x18
 };
 
 extern CUnk0x00502af0* g_unk0x0065bcc8; // name_table_lookups.cpp
@@ -5125,5 +5136,72 @@ public:
 CHighscores::CHighscores() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0)
 {
     m_score = new CGameScore;
+}
+
+int Unk0x00484500(); // leaf_methods_four.cpp
+
+class CUnk0x00502b50 {
+public:
+    void Unk0x00502b50(CDaviIniDiskFile* p_file); // settings_loaders.cpp
+};
+
+#pragma auto_inline(off)
+// Sets the options of the vehicles and reads them from the application's file.
+// FUNCTION: KNIGHTRIDER 0x00502af0
+CUnk0x00502af0::CUnk0x00502af0()
+    : m_recalcNormals(true), m_lights(true), m_particles(true), m_morphing(true), m_shadows(true), m_fixed(false),
+      m_unk0x06(false), m_unk0x07(false), m_unk0x08(false), m_damageModel(true), m_envMaps(true), m_surfaces(true),
+      m_scratchCount(3), m_scratchIni("scratch_particles.ini"), m_interval(0.0f), m_last(0.0f)
+{
+    reinterpret_cast<CUnk0x00502b50*>(this)->Unk0x00502b50(reinterpret_cast<CDaviIniDiskFile*>(
+        reinterpret_cast<CUnk0x00483ec0*>(Unk0x00484500())->Unk0x00483ec0()));
+}
+#pragma auto_inline(on)
+
+struct CUnkKeyedText {
+    int m_key;
+    DaviString m_name; // 0x04
+};
+
+struct CUnkKeyedTexts {
+    CUnkKeyedText* m_items;
+    int m_count; // 0x04
+};
+
+class NiDaviPhysicsStreamable {
+public:
+    bool Unk0x004d2150(void* p_unk);
+    CUnkKeyedText* Unk0x004d2020(int p_index) const;
+    int Count() const { return !m_texts ? 0 : m_texts->m_count; }
+
+    char m_unk0x00[0xe0];
+    CUnkKeyedTexts* m_texts; // 0xe0
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d2020
+CUnkKeyedText* NiDaviPhysicsStreamable::Unk0x004d2020(int p_index) const
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// Whether two tables hold the same keys and names in the same order.
+// FUNCTION: KNIGHTRIDER 0x004d2150
+bool NiDaviPhysicsStreamable::Unk0x004d2150(void* p_unk)
+{
+    const NiDaviPhysicsStreamable* other = static_cast<const NiDaviPhysicsStreamable*>(p_unk);
+    if (Count() != other->Count()) {
+        return false;
+    }
+    for (int i = 0; i < Count(); i++) {
+        CUnkKeyedText* mine = Unk0x004d2020(i);
+        CUnkKeyedText* theirs = other->Unk0x004d2020(i);
+        if (mine->m_key == theirs->m_key && mine->m_name == theirs->m_name) {
+            continue;
+        }
+        return false;
+    }
+    return true;
 }
 
