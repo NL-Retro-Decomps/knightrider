@@ -318,6 +318,7 @@ public:
 
 class CUnkSliderBar {
 public:
+    int Position() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x34); }
     virtual void Unk0x00();
     virtual void Unk0x04();
     virtual void Unk0x08();
@@ -1053,4 +1054,52 @@ void CUnkTwoSliderForm::Unk0x0054b970(int p_percent)
 {
     int range = CastSlider(m_unk0x2e8)->m_range;
     CastSlider(m_unk0x2e8)->m_bar.Set(static_cast<int>((p_percent * 0.01f) * range));
+}
+
+class CUnk0x00531600 {
+public:
+    void Unk0x00531600(const int& p_value);
+};
+
+class CUnkFormSlider {
+public:
+    void Unk0x0053bbb0();
+};
+
+struct CUnkPercentSettings {
+    char m_unk0x00[0xcc];
+    char m_value[4]; // 0xcc: the object that takes the percentage
+};
+
+// A form whose slider sets a percentage.
+class CUnkPercentForm {
+public:
+    void Unk0x00552140();
+    void Unk0x0054f810(int p_unused);
+
+    void Store()
+    {
+        int value = CastSlider(m_slider)->m_bar.Position();
+        value = static_cast<int>(static_cast<float>(value) / CastSlider(m_slider)->m_range * 100.0f);
+        reinterpret_cast<CUnk0x00531600*>(m_settings->m_value)->Unk0x00531600(value);
+    }
+
+    char m_unk0x00[0x2c4];
+    CUnkPercentSettings* m_settings; // 0x2c4
+    CUnkFormSlider* m_preview;       // 0x2c8
+    char m_unk0x2cc[0x2d4 - 0x2cc];
+    CDaviGameObject* m_slider; // 0x2d4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00552140
+void CUnkPercentForm::Unk0x00552140()
+{
+    Store();
+}
+
+// FUNCTION: KNIGHTRIDER 0x0054f810
+void CUnkPercentForm::Unk0x0054f810(int p_unused)
+{
+    Store();
+    m_preview->Unk0x0053bbb0();
 }

@@ -1,6 +1,8 @@
 // Goes on to the next of the queued sequences. The names are ours.
 
 #include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 class CUnkSequenceData {
 public:
@@ -27,11 +29,13 @@ public:
 
 class CUnkSequencePlayer {
 public:
+    void Unk0x00490c30();
     void Unk0x00490da0(int p_unused);
 
     char m_unk0x00[0x08];
     CUnkSceneNode* m_node; // 0x08
-    char m_unk0x0c[0x1c - 0x0c];
+    CDaviRC* m_owner;                        // 0x0c
+    DaviArray<CDaviRCPtr<CDaviRC> > m_shared; // 0x10
     DaviArray<CUnkSequence*> m_queue; // 0x1c
     CUnkSequenceData* m_data; // 0x28
     CUnkSequence* m_current;  // 0x2c
@@ -65,3 +69,34 @@ void CUnkSequencePlayer::Unk0x00490da0(int p_unused)
         }
     }
 }
+
+// Lets go of everything that was queued.
+// Does not match yet: the shared items are destroyed in another way.
+// FUNCTION: KNIGHTRIDER 0x00490c30
+void CUnkSequencePlayer::Unk0x00490c30()
+{
+    CDaviRC* owner = m_owner;
+    if (owner) {
+        // the original calls Release here
+        void (CDaviRC::*release)() = &CDaviRC::Release;
+        if (owner) {
+            (owner->*release)();
+        }
+        m_owner = 0;
+    }
+    for (int i = 0; i < m_shared.Count(); i++) {
+        m_shared[i] = 0;
+    }
+    m_shared.Clear(false);
+    if (m_current) {
+        delete m_current;
+        m_current = 0;
+    }
+    m_data = 0;
+    for (int j = 0; j < m_queue.Count(); j++) {
+        delete m_queue[j];
+        m_queue[j] = 0;
+    }
+    m_queue.Clear(false);
+}
+
