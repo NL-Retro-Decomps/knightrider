@@ -73,8 +73,10 @@ tools/setup.sh      # says what is still missing, and checks that your version o
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to help, and [docs/PLAN.md](docs/PLAN.md) what is next.
 
+## Credits
+
 <details>
-<summary><strong>Credits</strong></summary>
+<summary>Credits</summary>
 
 - The game: Davilex Games, 2002, under license from Universal.
 - The box cover belongs to its rights holders and is shown to identify the game. The picture comes from the web shop bol.com.
