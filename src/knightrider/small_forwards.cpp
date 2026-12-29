@@ -7,8 +7,8 @@
 class CUnk0x004c6270 {
 public:
     void Unk0x004c6270();
-    int Unk0x004c6210();
-    int Unk0x004c6240();
+    void Unk0x004c6210();
+    void Unk0x004c6240();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c6270
@@ -216,16 +216,38 @@ DaviString Unk0x004bdf70(void* p_node)
     return Unk0x0048dda0(p_node);
 }
 
-// STUB: KNIGHTRIDER 0x004c6210
-int CUnk0x004c6270::Unk0x004c6210()
+// A COM object, as far as it is released here.
+struct CUnkComObject {
+    virtual long __stdcall V00();
+    virtual unsigned long __stdcall V04();
+    virtual unsigned long __stdcall Release();
+};
+
+extern int g_unk0x0065b51c; // a CUnkComObject*; trivial_methods.cpp has it
+// GLOBAL: KNIGHTRIDER 0x0065b520
+int g_unk0x0065b520;
+
+// FUNCTION: KNIGHTRIDER 0x004c6210
+void CUnk0x004c6270::Unk0x004c6210()
 {
-    return 0x4c6210;
+    if (g_unk0x0065b51c && g_unk0x0065b520 == 1) {
+        reinterpret_cast<CUnkComObject*>(g_unk0x0065b51c)->Release();
+        g_unk0x0065b51c = 0;
+        --g_unk0x0065b520;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x004c6240
-int CUnk0x004c6270::Unk0x004c6240()
+// FUNCTION: KNIGHTRIDER 0x004c6240
+void CUnk0x004c6270::Unk0x004c6240()
 {
-    return 0x4c6240;
+    if (*reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x48)) {
+        (*reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x48))->Release();
+        *reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x48) = 0;
+    }
+    if (*reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x4c)) {
+        (*reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x4c))->Release();
+        *reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x4c) = 0;
+    }
 }
 
 // STUB: KNIGHTRIDER 0x004c6bb0

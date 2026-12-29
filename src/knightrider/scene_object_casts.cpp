@@ -258,9 +258,12 @@ CDaviGameObject* Unk0x004bb470(int p_unk)
     return result;
 }
 
-// STUB: KNIGHTRIDER 0x00509890
+// FUNCTION: KNIGHTRIDER 0x00509890
 void CPlayerVehicle::Unk0x00509890(int p_unk, DaviString p_name)
 {
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x318) = true;
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x31c) = p_unk;
+    *reinterpret_cast<DaviString*>(reinterpret_cast<char*>(this) + 0x320) = p_name;
 }
 #pragma auto_inline(on)
 
