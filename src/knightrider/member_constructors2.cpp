@@ -5,23 +5,27 @@
 #pragma auto_inline(off)
 
 // VTABLE: KNIGHTRIDER 0x00610e94
+// The release of the elements of CDaviNiFontMgr calls CDaviRC::DeleteThis.
+#define DAVI_RC_CALLS_DELETE_THIS
+
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
 
-class CDaviNiFontMgr {
+class CDaviNiFontMgr : public CDaviRC {
 public:
     CDaviNiFontMgr();
-    virtual ~CDaviNiFontMgr();
+    virtual ~CDaviNiFontMgr() {}
 
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x08;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00486ef0
+// CDaviNiFontMgr::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x00486ed0
-CDaviNiFontMgr::CDaviNiFontMgr() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0)
+CDaviNiFontMgr::CDaviNiFontMgr()
 {
 }
 
@@ -152,23 +156,21 @@ CDaviMemoryCard::CDaviMemoryCard() : m_unk0x08(0x0)
 }
 
 // VTABLE: KNIGHTRIDER 0x00614024
-class CTimeOfDaySettings {
+class CTimeOfDaySettings : public CDaviObjectVirtual {
 public:
     CTimeOfDaySettings();
-    virtual ~CTimeOfDaySettings();
 
     int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
+    DaviArray<DaviString> m_unk0x08;
+    DaviArray<DaviString> m_unk0x14;
     char m_unk0x20;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004e8b10
+// CTimeOfDaySettings::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004e8ae0
-CTimeOfDaySettings::CTimeOfDaySettings() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0), m_unk0x20(0x0)
+CTimeOfDaySettings::CTimeOfDaySettings() : m_unk0x04(0x0), m_unk0x20(0x0)
 {
 }
 
