@@ -1101,11 +1101,6 @@ CFormBaseRequester::CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0051dd50
-CRaceMenuWindow::CRaceMenuWindow(void* p_unk, void* p_type)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004a5480
 CDaviMenuWindow::CDaviMenuWindow(void* p_unk, void* p_type)
 {

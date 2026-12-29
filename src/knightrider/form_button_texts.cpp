@@ -247,6 +247,13 @@ void CUnkButtonForm::Unk0x0053e420(CUnkMessage p_message)
     *reinterpret_cast<int*>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x288) + 0x30) = 0;
 }
 
+// FUNCTION: KNIGHTRIDER 0x0053e490
+void CUnkButtonForm::Unk0x0053e490(CUnkMessage p_message)
+{
+    *reinterpret_cast<CUnkMessage*>(reinterpret_cast<char*>(this) + 0x294) = p_message;
+    *reinterpret_cast<int*>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x288) + 0x30) = 1;
+}
+
 // FUNCTION: KNIGHTRIDER 0x0053e820
 bool CUnkButtonForm::Unk0x0053e820(int p_unk)
 {

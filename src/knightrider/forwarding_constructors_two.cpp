@@ -30,6 +30,22 @@ CRaceMenuWindowBase::CRaceMenuWindowBase(void* p_unk, void* p_type) : CDaviMenuW
 {
 }
 
+// As form_bases.h has it; the constructor is here because it takes the one above.
+// VTABLE: KNIGHTRIDER 0x00615884
+class CRaceMenuWindow : public CRaceMenuWindowBase {
+public:
+    CRaceMenuWindow(void* p_unk, void* p_type);
+
+    int m_unk0x288;
+    int m_unk0x28c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051dd50
+CRaceMenuWindow::CRaceMenuWindow(void* p_unk, void* p_type)
+    : CRaceMenuWindowBase(p_unk, p_type), m_unk0x288(0), m_unk0x28c(0)
+{
+}
+
 // VTABLE: KNIGHTRIDER 0x006155dc
 class CRaceMenuRequester : public CRaceMenuWindowBase {
 public:

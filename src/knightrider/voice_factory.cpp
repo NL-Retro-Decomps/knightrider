@@ -40,8 +40,10 @@ public:
 };
 
 struct CUnkSoundBank {
+    CUnkSoundBank();
+
     char m_unk0x00[0x294];
-    char m_unk0x294[0x18]; // 0x294: the store of one of the kinds
+    char m_unk0x294[0x2b0 - 0x294]; // 0x294: the store of one of the kinds
 };
 
 CUnkSoundBank* Unk0x004d6cc0();
@@ -88,10 +90,21 @@ CVoiceMusic::CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d6cc0
+// STUB: KNIGHTRIDER 0x004d6b80
+CUnkSoundBank::CUnkSoundBank()
+{
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065b5fc
+CUnkSoundBank* g_unk0x0065b5fc;
+
+// FUNCTION: KNIGHTRIDER 0x004d6cc0
 CUnkSoundBank* Unk0x004d6cc0()
 {
-    return 0;
+    if (!g_unk0x0065b5fc) {
+        g_unk0x0065b5fc = new CUnkSoundBank;
+    }
+    return g_unk0x0065b5fc;
 }
 
 // STUB: KNIGHTRIDER 0x004d7f00
