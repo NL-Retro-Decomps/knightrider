@@ -577,24 +577,51 @@ CLeaf0x004fed40* CLeaf0x004fed40::Unk0x004fed40(CInt0* p_unk1, int p_unk2, int p
 
 
 
-class CLeaf0x00502980 { // name guessed
+// The base of the two drive system strategies. name guessed
+// VTABLE: KNIGHTRIDER 0x00614dc0
+class CUnkDriveSystemStrategy {
 public:
-    CLeaf0x00502980* Unk0x00502980(int p_unk); // name guessed
+    CUnkDriveSystemStrategy(int p_unk);
+    virtual ~CUnkDriveSystemStrategy();
 
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-    unsigned char m_unk0x0c; // name guessed
+    int m_unk0x04;  // 0x04
+    int m_unk0x08;  // 0x08
+    bool m_unk0x0c; // 0x0c
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00502980
-CLeaf0x00502980* CLeaf0x00502980::Unk0x00502980(int p_unk)
+CUnkDriveSystemStrategy::CUnkDriveSystemStrategy(int p_unk) : m_unk0x04(0), m_unk0x08(p_unk), m_unk0x0c(false)
 {
-    m_unk0x04 = 0;
-    m_unk0x08 = p_unk;
-    m_unk0x0c = 0;
-    *(int*)this = 0x614dc0;;
-    return this;
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00614db0
+class CDefaultDriveSystemStrategy : public CUnkDriveSystemStrategy {
+public:
+    CDefaultDriveSystemStrategy(int p_unk);
+
+    bool m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502950
+CDefaultDriveSystemStrategy::CDefaultDriveSystemStrategy(int p_unk) : CUnkDriveSystemStrategy(p_unk), m_unk0x10(false)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00615014
+class CTCSDriveSystemStrategy : public CUnkDriveSystemStrategy {
+public:
+    CTCSDriveSystemStrategy(int p_unk);
+
+    bool m_unk0x10;
+    bool m_unk0x11;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050a060
+CTCSDriveSystemStrategy::CTCSDriveSystemStrategy(int p_unk)
+    : CUnkDriveSystemStrategy(p_unk), m_unk0x10(false), m_unk0x11(false)
+{
 }
 
 class CLeaf0x00506b90 { // name guessed
