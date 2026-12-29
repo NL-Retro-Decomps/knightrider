@@ -9241,10 +9241,16 @@ struct CUnkTune {
     int m_sound;
 };
 
+inline CUnk0x0043fc80* Missions(CUnkTuneEvent* p_event)
+{
+    return p_event->m_state->m_app->m_missions;
+}
+
 class CUnkTunePlayer {
 public:
     void Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission);
     void Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission);
+    void Unk0x0042f890(CUnkTuneEvent* p_event, int p_mission);
     CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind);
 
     char m_unk0x00[0x41c];
@@ -9262,12 +9268,24 @@ CUnkTune CUnkTunePlayer::Unk0x0042f590(CUnkMissionData* p_mission, int p_kind)
 #pragma auto_inline(on)
 
 // Starts the tune of the mission and stops the one before it.
-// Does not match yet: the original loads the arguments and the sound table into other registers.
 // FUNCTION: KNIGHTRIDER 0x0042f7f0
 void CUnkTunePlayer::Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission)
 {
-    CUnkMissionData* mission = p_event->m_state->m_app->m_missions->Unk0x0043fc80(p_mission).Get();
+    CUnkMissionData* mission = Missions(p_event)->Unk0x0043fc80(p_mission).Get();
     char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 2).m_sound);
+    reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
+    if (m_previous != -1) {
+        reinterpret_cast<CUnkFormSound*>(reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_previous))
+            ->Unk0x004d36b0();
+    }
+}
+
+// Starts the third tune of the mission and stops the repeated one.
+// FUNCTION: KNIGHTRIDER 0x0042f890
+void CUnkTunePlayer::Unk0x0042f890(CUnkTuneEvent* p_event, int p_mission)
+{
+    CUnkMissionData* mission = Missions(p_event)->Unk0x0043fc80(p_mission).Get();
+    char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 3).m_sound);
     reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
     if (m_previous != -1) {
         reinterpret_cast<CUnkFormSound*>(reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_previous))
@@ -9288,11 +9306,10 @@ void CUnkStateScreen::Unk0x00414c80(int p_step)
 }
 
 // Plays the tune of the mission and then the one that comes back.
-// Does not match yet: as 0x0042f7f0.
 // FUNCTION: KNIGHTRIDER 0x0042f750
 void CUnkTunePlayer::Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission)
 {
-    CUnkMissionData* mission = p_event->m_state->m_app->m_missions->Unk0x0043fc80(p_mission).Get();
+    CUnkMissionData* mission = Missions(p_event)->Unk0x0043fc80(p_mission).Get();
     char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 0).m_sound);
     reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
     int repeated = Unk0x0042f590(mission, 1).m_sound;
