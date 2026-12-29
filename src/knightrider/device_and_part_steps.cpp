@@ -73,7 +73,7 @@ bool CUnkJoystickDevice::Unk0x004c9290(int p_first, void* p_window, int p_third,
 
 class CUnkRoundRobinOwner {
 public:
-    float Unk0x004c6610(int p_number, int p_value); // leaf_methods_three.cpp
+    float Unk0x004c6610(int p_number, float p_value); // leaf_methods_three.cpp
 };
 
 void __stdcall Unk0x004c8de0(float& p_value, float p_low, float p_high);
@@ -92,7 +92,7 @@ public:
     void Set(int p_axis, float* p_value)
     {
         Unk0x004c8de0(*p_value, -1.0f, 1.0f);
-        reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c6610(p_axis, *reinterpret_cast<int*>(p_value));
+        reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c6610(p_axis, *p_value);
     }
 
     char m_unk0x00[0xa0];
