@@ -1053,3 +1053,87 @@ CUnkKindObject* CUnkPartFinder::Unk0x00504520(CUnkKindObject* p_object)
     }
     return 0;
 }
+
+// An object of the scene that counts the pointers to it.
+class CUnkRefKind {
+public:
+    virtual ~CUnkRefKind();
+    virtual const CUnkRtti* GetKind() const;
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// A link of a list of counted objects.
+struct CUnkKindLink {
+    CUnkRefKind* m_object; // 0x00
+    CUnkKindLink* m_next;  // 0x04
+};
+
+// GLOBAL: KNIGHTRIDER 0x0065c948
+CUnkRtti g_unk0x0065c948;
+
+// The first object of one kind in a list.
+// FUNCTION: KNIGHTRIDER 0x004c50d0
+CUnkKindObject* Unk0x004c50d0(CUnkKindLink* p_link)
+{
+    for (; p_link; p_link = p_link->m_next) {
+        CUnkKindObject* found;
+        {
+            CDaviRCPtr<CUnkRefKind> object = p_link->m_object;
+            found = CastKind(&g_unk0x0065c948, reinterpret_cast<CUnkKindObject*>(object.Get()));
+        }
+        if (found) {
+            return found;
+        }
+    }
+    return 0;
+}
+
+struct CUnkPair2 {
+    float m_x;
+    float m_y;
+};
+
+struct CUnkGaugeEntry {
+    float m_unk0x00;
+    float m_unk0x04;
+    float m_unk0x08;
+    float m_unk0x0c;
+    bool m_unk0x10;
+    bool m_on; // 0x11
+};
+
+class CUnkGauges {
+public:
+    CUnkPair2 Unk0x00486d80(unsigned char p_index, float p_amount) const;
+
+    char m_unk0x00[0x0c];
+    CUnkGaugeEntry m_entries[256]; // 0x0c
+    int m_unk0x140c;
+    int m_unk0x1410;
+    float m_unk0x1414;
+    float m_unk0x1418;
+    char m_unk0x141c[0x1430 - 0x141c];
+    float m_unk0x1430;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486d80
+CUnkPair2 CUnkGauges::Unk0x00486d80(unsigned char p_index, float p_amount) const
+{
+    CUnkPair2 result = {0.0f, 0.0f};
+    const CUnkGaugeEntry& entry = m_entries[p_index];
+    if (entry.m_on) {
+        result.m_y = 0.0333f * p_amount;
+        result.m_x = (entry.m_unk0x08 - entry.m_unk0x00) / (entry.m_unk0x0c - entry.m_unk0x04) *
+            (m_unk0x1414 / m_unk0x1418) * m_unk0x1430 * result.m_y;
+    }
+    return result;
+}
