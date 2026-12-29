@@ -25,6 +25,7 @@ class CEffectDeformerBend;
 class CEffectDummy;
 class CEffectGlowableTexture;
 class CEffectPhysics;
+class CEffectParticleSystem;
 class CEffectPlanetoid;
 class CEffectTrail;
 class CGOControllerChopper;
@@ -238,6 +239,19 @@ public:
     void Unk0x004f9020(CDaviSettingList* p_settings);
     CEffectPlanetoid* Unk0x004f90a0(void* p_unk);
 };
+
+// VTABLE: KNIGHTRIDER 0x00614604
+class CEffectParticleSystemType : public CDaviGameObjectType {
+public:
+    CEffectParticleSystemType();
+    CEffectParticleSystem* Unk0x004f2db0(void* p_unk);
+
+    CDaviRCPtr<CDaviRC> m_unk0x34; // 0x34
+    CDaviRCPtr<CDaviRC> m_unk0x38; // 0x38
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x004f2d40
+// CEffectParticleSystemType::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00614868
 class CEffectTrailType : public CDaviGameObjectType {

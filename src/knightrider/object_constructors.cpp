@@ -326,3 +326,53 @@ CDaviRaceGameObjectAnimation::CDaviRaceGameObjectAnimation(void* p_unk, CDaviRac
 {
     m_unk0x08 = true;
 }
+
+// The zero vector, defined in small_vectors.cpp.
+struct CUnkTriple3 {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+extern CUnkTriple3 g_unk0x0065ce60;
+
+class CEffectDeformerType;
+
+// VTABLE: KNIGHTRIDER 0x006143bc
+class CEffectDeformer : public CEffect {
+public:
+    CEffectDeformer(void* p_unk, CEffectDeformerType* p_type);
+    virtual ~CEffectDeformer();
+
+    char m_unk0xd4[0x18];
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    int m_unk0xfc;
+    int m_unk0x100;
+    int m_unk0x104;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ef3f0
+CEffectDeformer::CEffectDeformer(void* p_unk, CEffectDeformerType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xec(0), m_unk0xf0(0), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0), m_unk0x100(0), m_unk0x104(0)
+{
+}
+
+class CEffectPlanetoidType;
+
+// VTABLE: KNIGHTRIDER 0x00614780
+class CEffectPlanetoid : public CEffect {
+public:
+    CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type);
+    virtual ~CEffectPlanetoid();
+
+    int m_unk0xd4;
+    CUnkTriple3 m_unk0xd8;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f91e0
+CEffectPlanetoid::CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(g_unk0x0065ce60)
+{
+}
