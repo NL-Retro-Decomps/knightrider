@@ -2,6 +2,7 @@
 // a few forwards. CAICheapTrafficVehicleUpdateState, CHumanVehicleDriver, CVehicleSireneAdapter and the CForm classes
 // are the game's names (from its RTTI); the CUnk names and all members and functions are ours.
 
+#include <math.h>
 #include <stdio.h>
 
 #include "davi_rc.h"
@@ -290,3 +291,100 @@ void CUnkShownForm::Unk0x00549790()
     Unk0xec(0);
     reinterpret_cast<CFormDifficulty*>(this)->Unk0x0053e320();
 }
+
+// Forwards, a trigger's contact and a steering value, whose callees already match. CAidedSteeringStrategy,
+// CDaviGameObjectDestinationTrigger and CGOSpecialZoneTrigger are the game's names (from its RTTI).
+
+int Unk0x00481400(int p_slot, void* p_buffer, unsigned int p_count); // save_file_sizes.cpp
+long Unk0x00481530(int p_slot, long p_offset, int p_origin);         // save_file_sizes.cpp
+float Unk0x004cbad0(float p_value, float p_low, float p_high);
+
+extern const float g_unk0x00614928;
+extern const float g_unk0x0061492c;
+
+// FUNCTION: KNIGHTRIDER 0x004d6b40
+long __stdcall Unk0x004d6b40(int p_slot, long p_offset, int p_origin)
+{
+    return Unk0x00481530(p_slot, p_offset, p_origin);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d6b60
+int __stdcall Unk0x004d6b60(int p_slot, void* p_buffer, unsigned int p_count)
+{
+    return Unk0x00481400(p_slot, p_buffer, p_count);
+}
+
+struct CUnkSteeringValues {
+    char m_unk0x00[8];
+    float m_speed; // 0x08
+    char m_unk0x0c[0x34 - 0xc];
+    float m_factor; // 0x34
+};
+
+class CAidedSteeringStrategy {
+public:
+    void Unk0x004fb940(void* p_unk);
+
+    char m_unk0x00[8];
+    CUnkSteeringValues* m_values; // 0x08
+};
+
+static inline float Unk0x004fb940Size(float p_value)
+{
+    return (float)fabs(p_value);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fb940
+void CAidedSteeringStrategy::Unk0x004fb940(void* p_unk)
+{
+    CUnkSteeringValues* values = m_values;
+    values->m_factor = Unk0x004cbad0(Unk0x004fb940Size(values->m_speed), g_unk0x00614928, g_unk0x0061492c);
+}
+
+class CUnkVehicleContact;
+
+class CGOSpecialZoneTrigger {
+public:
+    void Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk); // vehicle_factories.cpp
+};
+
+class CDaviGameObjectDestinationTrigger {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual bool Unk0x4c(CUnkVehicleContact* p_contact);
+
+    void Unk0x0052ed70(CUnkVehicleContact* p_contact, int p_unk);
+
+    char m_unk0x04[0x11c - 4];
+    bool m_reached;                // 0x11c
+    CUnkVehicleContact* m_contact; // 0x120
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052ed70
+void CDaviGameObjectDestinationTrigger::Unk0x0052ed70(CUnkVehicleContact* p_contact, int p_unk)
+{
+    reinterpret_cast<CGOSpecialZoneTrigger*>(this)->Unk0x0052eaf0(p_contact, p_unk);
+    if (Unk0x4c(p_contact)) {
+        m_reached = true;
+        m_contact = p_contact;
+    }
+}
+
