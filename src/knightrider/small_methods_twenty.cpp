@@ -2,9 +2,9 @@
 // at most two calls, every direct callee already matched. Class, function and member names
 // are ours, marked guessed where the program does not give them.
 
+#include "davi_array.h"
 #include "davi_string.h"
 
-#include <new>
 #include <string.h>
 
 extern const float g_unk0x0060e420; // 1.0
