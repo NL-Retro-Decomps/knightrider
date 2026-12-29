@@ -317,3 +317,93 @@ void CUnkMethodCall::Unk0x0049dca0(int p_value)
         (reinterpret_cast<CUnkCalledTarget*>(m_object + m_offset)->*m_method)(p_value);
     }
 }
+
+class CUnkStringValue {
+public:
+    void Unk0x0043bd80(DaviString p_value); // string_value_and_zone.cpp
+};
+
+class CUnkTextPlayer {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+
+    char m_unk0x04[0x11 - 4];
+    bool m_playing; // 0x11
+    char m_unk0x12[0x30 - 0x12];
+    DaviString m_text; // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8ff0
+void CUnkTextTarget::Unk0x004a8ff0(bool p_play, DaviString p_text)
+{
+    CUnkTextPlayer* player = reinterpret_cast<CUnkTextPlayer*>(this);
+    if (p_play) {
+        if (p_text != player->m_text) {
+            player->V10();
+            reinterpret_cast<CUnkStringValue*>(this)->Unk0x0043bd80(p_text);
+            player->m_playing = p_play;
+        }
+    }
+    else {
+        player->m_playing = false;
+        player->V0c();
+    }
+}
+
+struct CUnkRange {
+    float m_from;
+    float m_to;
+
+    bool operator!=(const CUnkRange& p_other) const { return m_from != p_other.m_from || m_to != p_other.m_to; }
+};
+
+class CUnkRangePlayer {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual bool V14(float p_from, float p_to);
+
+    void Play(const CUnkRange& p_range)
+    {
+        V10();
+        if (V14(p_range.m_from, p_range.m_to)) {
+            m_previous = m_current;
+            m_current = p_range;
+        }
+        m_playing = true;
+    }
+
+    char m_unk0x04[0x11 - 4];
+    bool m_playing; // 0x11
+    char m_unk0x12[0x2c - 0x12];
+    CUnkRange m_previous; // 0x2c
+    CUnkRange m_current;  // 0x34
+};
+
+class CUnkRangeProperty {
+public:
+    void Unk0x004a89f0();
+
+    char m_unk0x00[0x10];
+    CUnkRangePlayer* m_target; // 0x10
+    CUnkRange m_range;         // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a89f0
+void CUnkRangeProperty::Unk0x004a89f0()
+{
+    CUnkRangePlayer* target = m_target;
+    if (target) {
+        CUnkRange range = m_range;
+        if (range != target->m_current) {
+            target->Play(range);
+        }
+    }
+}

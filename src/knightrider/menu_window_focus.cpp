@@ -440,3 +440,38 @@ void CDaviMenuWindow::Unk0x004a66f0()
         next->Unk0x94(true);
     }
 }
+
+struct CUnkMenuEventData {
+    char m_unk0x00[0x08];
+    int m_type; // 0x08
+};
+
+// The window as far as its handling of an event shows it.
+class CUnkEventWindow {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54();
+    virtual bool V58(void* p_sender, CUnkMenuEventData** p_event, int p_back);
+    virtual void V5c(), V60(), V64(), V68(), V6c(), V70(), V74(), V78();
+    virtual CUnkEventWindow* V7c();
+
+    bool Unk0x004a5dc0(void* p_sender, CUnkMenuEventData** p_event, int p_back);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a5dc0
+bool CUnkEventWindow::Unk0x004a5dc0(void* p_sender, CUnkMenuEventData** p_event, int p_back)
+{
+    if ((*p_event)->m_type != 0xe) {
+        if (V7c() && V7c() != this) {
+            return V7c()->V58(p_sender, p_event, p_back);
+        }
+        return false;
+    }
+    if (p_back) {
+        reinterpret_cast<CDaviMenuWindow*>(this)->Unk0x004a6070();
+    }
+    else {
+        reinterpret_cast<CDaviMenuWindow*>(this)->Unk0x004a5ed0();
+    }
+    return true;
+}

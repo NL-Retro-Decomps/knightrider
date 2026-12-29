@@ -4,6 +4,8 @@
 
 #include "davi_string.h"
 
+#include <math.h>
+
 #pragma auto_inline(off)
 
 class CUnkFormSound {
@@ -348,5 +350,48 @@ void CUnkKeyedStore::Unk0x005003e0(int p_key, int p_value)
 {
     if (!Unk0x00500410(p_key)) {
         Unk0x00500300(p_key, p_value);
+    }
+}
+
+struct CUnkSoundSpeed {
+    char m_unk0x00[0x240];
+    float m_speed; // 0x240
+};
+
+struct CUnkSoundOwner {
+    char m_unk0x00[0x08];
+    CUnkSoundSpeed* m_vehicle; // 0x08
+};
+
+class CUnkSpeedSound {
+public:
+    void Unk0x004fd010(bool& p_playing, const bool& p_wanted, int p_sound);
+
+    CUnkSoundSpeed* Vehicle() const
+    {
+        CUnkSoundSpeed* vehicle = reinterpret_cast<CUnkSoundSpeed*>(m_owner);
+        if (m_owner) {
+            vehicle = m_owner->m_vehicle;
+        }
+        return vehicle;
+    }
+
+    char m_unk0x00[0x08];
+    CUnkSoundOwner* m_owner; // 0x08
+};
+
+// The sound stops below a small speed and starts again when it is wanted.
+// FUNCTION: KNIGHTRIDER 0x004fd010
+void CUnkSpeedSound::Unk0x004fd010(bool& p_playing, const bool& p_wanted, int p_sound)
+{
+    if (static_cast<float>(fabs(Vehicle()->m_speed)) < 0.2f) {
+        if (p_playing == true) {
+            Bank()->m_sounds[p_sound]->Unk0x004d36b0();
+            p_playing = false;
+        }
+    }
+    else if (!p_playing && p_wanted == true) {
+        Bank()->m_sounds[p_sound]->Unk0x004d3680(1);
+        p_playing = true;
     }
 }

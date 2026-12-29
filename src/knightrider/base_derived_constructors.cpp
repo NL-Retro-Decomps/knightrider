@@ -92,9 +92,50 @@ public:
     int m_unk0x20;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0041c160
 CAppOverlayController::CAppOverlayController(int p_unk)
     : m_unk0x04(0), m_unk0x08(p_unk), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0),
       m_unk0x20(0)
+{
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x0060edc8
+class CAppOverlayControllerKittInfo : public CAppOverlayController {
+public:
+    CAppOverlayControllerKittInfo(int p_unk);
+    virtual ~CAppOverlayControllerKittInfo();
+
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    int m_unk0x54;
+    int m_unk0x58;
+    int m_unk0x5c;
+    DaviString m_unk0x60;
+    int m_unk0x64;
+    int m_unk0x68;
+    bool m_unk0x6c;
+    int m_unk0x70;
+    int m_unk0x74;
+    int m_unk0x78;
+    int m_unk0x7c;
+    float m_unk0x80;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041c4a0
+CAppOverlayControllerKittInfo::CAppOverlayControllerKittInfo(int p_unk)
+    : CAppOverlayController(p_unk), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x54(0), m_unk0x58(0), m_unk0x5c(0), m_unk0x64(0), m_unk0x68(0), m_unk0x6c(false),
+      m_unk0x70(0), m_unk0x78(0), m_unk0x7c(0), m_unk0x80(1.0f)
 {
 }
