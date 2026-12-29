@@ -318,6 +318,10 @@ int CUnkWheelGroups::Unk0x004c60a0()
 class CUnkEnumerated {
 public:
     void Unk0x004c62c0(int p_device);
+    bool Unk0x004c63a0(int p_type, int p_flags, int p_which);
+
+    char m_unk0x00[0x48];
+    int m_device; // 0x48
 };
 
 // GLOBAL: KNIGHTRIDER 0x0065b514
@@ -335,6 +339,27 @@ int __stdcall Unk0x004c6120(int p_device, CUnkEnumerated* p_list)
     }
     g_unk0x0065b518++;
     return 1;
+}
+
+// The part of IDirectInput that is used here.
+struct CUnkDeviceEnumerator {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual int __stdcall EnumDevices(int p_type, int(__stdcall* p_callback)(int, CUnkEnumerated*),
+                                      CUnkEnumerated* p_context, int p_flags); // vtable+0x10
+};
+
+int Unk0x004c6290(); // trivial_methods.cpp
+
+// FUNCTION: KNIGHTRIDER 0x004c63a0
+bool CUnkEnumerated::Unk0x004c63a0(int p_type, int p_flags, int p_which)
+{
+    g_unk0x0065b514 = p_which;
+    g_unk0x0065b518 = 0;
+    reinterpret_cast<CUnkDeviceEnumerator*>(Unk0x004c6290())->EnumDevices(p_type, Unk0x004c6120, this, p_flags);
+    return m_device ? true : false;
 }
 
 class CUnkForwardedDevice {

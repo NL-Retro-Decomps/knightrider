@@ -388,3 +388,80 @@ void CDaviGameObjectDestinationTrigger::Unk0x0052ed70(CUnkVehicleContact* p_cont
     }
 }
 
+// A device's axis mode, a pair of angles and a copied position.
+
+struct CUnkPropertyHeader {
+    int m_size;
+    int m_headerSize;
+    int m_object;
+    int m_how;
+};
+
+struct CUnkPropertyValue {
+    CUnkPropertyHeader m_header;
+    int m_data;
+};
+
+// The part of IDirectInputDevice that is used here.
+struct CUnkAxisDevice {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual void __stdcall V4();
+    virtual void __stdcall V5();
+    virtual int __stdcall SetProperty(int p_property, const CUnkPropertyHeader* p_value); // vtable+0x18
+};
+
+class CUnk0x004c62a0 {
+public:
+    int Unk0x004c62a0(); // trivial_methods.cpp
+    void Unk0x004c9250();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9250
+void CUnk0x004c62a0::Unk0x004c9250()
+{
+    CUnkPropertyValue value;
+    value.m_header.m_size = sizeof(value);
+    value.m_header.m_headerSize = sizeof(value.m_header);
+    value.m_header.m_object = 0;
+    value.m_header.m_how = 0;
+    value.m_data = 1;
+    reinterpret_cast<CUnkAxisDevice*>(Unk0x004c62a0())->SetProperty(2, &value.m_header);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00485440
+void Unk0x00485440(const float* p_bounds, float* p_first, float* p_second)
+{
+    *p_first = (float)atan2(fabs(p_bounds[1] - p_bounds[0]), 2.0) * 114.59155f;
+    *p_second = (float)atan2(fabs(p_bounds[3] - p_bounds[2]), 2.0) * 114.59155f;
+}
+
+struct CUnkPosition {
+    CUnkPosition(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPositionSource {
+    char m_unk0x00[8];
+    const float* m_position; // 0x08
+};
+
+class CUnkPositioned {
+public:
+    CUnkPosition Unk0x004cc050() const;
+
+    CUnkPositionSource* m_source; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cc050
+CUnkPosition CUnkPositioned::Unk0x004cc050() const
+{
+    const float* position = m_source->m_position;
+    CUnkPosition result(position[0], position[1], position[2]);
+    return result;
+}

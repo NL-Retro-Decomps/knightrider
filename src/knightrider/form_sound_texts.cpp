@@ -250,6 +250,37 @@ void CUnkButtonForm::On0x0054ccf0(void* p_sender)
     }
 }
 
+class CCampaign {
+public:
+    void Unk0x00530ac0(); // counted_deleting_destructors.cpp
+};
+
+struct CUnkPlayerSettingsPart {
+    char m_unk0x00[0x80];
+    int m_state; // 0x80
+};
+
+class CUnkPickingForm {
+public:
+    void Unk0x00549520();
+};
+
+static inline CUnk0x00530ce0* Unk0x00549520Slots(CUnkSoundSettings* p_settings)
+{
+    return reinterpret_cast<CUnk0x00530ce0*>(&p_settings->m_unk0x1b0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00549520
+void CUnkPickingForm::Unk0x00549520()
+{
+    CUnkSoundForm* form = reinterpret_cast<CUnkSoundForm*>(this);
+    form->m_view->m_unk0x8c = true;
+    reinterpret_cast<CCampaign*>(Unk0x00549520Slots(form->m_settings)->Unk0x00530ce0())->Unk0x00530ac0();
+    reinterpret_cast<CUnkPlayerForm*>(this)->Unk0x00548f10();
+    form->m_view->m_unk0x8c = false;
+    reinterpret_cast<CUnkPlayerSettingsPart*>(form->m_settings)->m_state = 3;
+}
+
 // FUNCTION: KNIGHTRIDER 0x00548e90
 void CUnkButtonForm::On0x00548e90(void* p_sender)
 {

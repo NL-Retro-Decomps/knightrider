@@ -334,6 +334,7 @@ bool CFormEnterName::Unk0x00543150()
 
 class CUnkFormSlider {
 public:
+    void Unk0x0053b9f0(float p_value); // method_forwards2.cpp
     bool Unk0x0053ba40(int p_unk);
     void Unk0x0053b9e0();
     bool Unk0x0053ba00(int p_unk);
@@ -460,9 +461,30 @@ void CFormMissionInfo::Unk0x00546160()
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053dfb0
+class CUnkFade {
+public:
+    void Unk0x0053bbe0(float p_to, float p_time, float p_duration); // menu_sound_plays.cpp
+};
+
+struct CUnkMusicSettings {
+    char m_unk0x00[0x174];
+    int m_volume; // 0x174
+};
+
+struct CUnkFormClock {
+    char m_unk0x00[0x54];
+    float* m_time; // 0x54
+
+    float Time() const { return *m_time; }
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053dfb0
 void CFormMissionInfo::Unk0x0053dfb0(float p_delay)
 {
+    m_music->Unk0x0053b9f0(0.0f);
+    CUnkFormClock* clock = *reinterpret_cast<CUnkFormClock**>(reinterpret_cast<char*>(this) + 0x34);
+    CUnkMusicSettings* settings = *reinterpret_cast<CUnkMusicSettings**>(reinterpret_cast<char*>(this) + 0x2c4);
+    reinterpret_cast<CUnkFade*>(m_music)->Unk0x0053bbe0((float)settings->m_volume, clock->Time(), p_delay);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00546870
