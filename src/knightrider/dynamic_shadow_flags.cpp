@@ -92,3 +92,27 @@ void CDaviNiDynamicShadowMap::Unk0x00602a60(int p_unused)
         }
     }
 }
+
+// name guessed: Unk0x00609eb0, p_show, m_unk0x6c
+class CDaviNiDynamicShadowVolume {
+public:
+    void Unk0x00609eb0(bool p_show);
+
+    char m_unk0x00[0x54];
+    int m_unk0x54; // 0x54
+    char m_unk0x58[0x6c - 0x58];
+    CUnkShadowObject* m_unk0x6c; // 0x6c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00609eb0
+void CDaviNiDynamicShadowVolume::Unk0x00609eb0(bool p_show)
+{
+    CUnkShadowObject* geometry = m_unk0x6c;
+    if (!p_show) {
+        geometry->m_flags |= 1;
+        m_unk0x54 = 0;
+    }
+    else {
+        geometry->m_flags &= ~1;
+    }
+}
