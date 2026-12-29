@@ -439,3 +439,32 @@ void CUnkResetUser::Unk0x00501310(bool p_unk)
         reinterpret_cast<CUnk0x004e5240Copy*>(m_target)->Unk0x00500510();
     }
 }
+
+class CUnkChunkViz {
+public:
+    virtual ~CUnkChunkViz();
+};
+
+// VTABLE: KNIGHTRIDER 0x00612aa0
+class CDaviRaceChunkVizMgr : public CDaviGameLevelVizMgr {
+public:
+    CDaviRaceChunkVizMgr();
+    virtual ~CDaviRaceChunkVizMgr()
+    {
+        delete m_unk0x14;
+        m_unk0x14 = 0;
+    }
+
+    char m_unk0x0c[8];
+    CUnkChunkViz* m_unk0x14;
+    int m_unk0x18;
+    DaviString m_unk0x1c;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviRaceChunkVizMgr::CDaviRaceChunkVizMgr()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b0540
+// CDaviRaceChunkVizMgr::`scalar deleting destructor'

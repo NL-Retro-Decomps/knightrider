@@ -247,3 +247,24 @@ CDaviGameObjectSun::CDaviGameObjectSun()
 // SYNTHETIC: KNIGHTRIDER 0x004bdd60
 // CDaviGameObjectSun::`scalar deleting destructor'
 
+class CMovieCameraTrigger : public CDaviGameObjectPhantom {
+public:
+    CMovieCameraTrigger();
+
+    char m_unk0xe8[0x2c];
+    DaviString m_unk0x114;
+    char m_unk0x118[0x120 - 0x114 - sizeof(DaviString)];
+    DaviString m_unk0x120;
+    char m_unk0x124[0x12c - 0x120 - sizeof(DaviString)];
+    CDaviRCPtr<CDaviRC> m_unk0x12c;
+    CDaviRCPtr<CDaviRC> m_unk0x130;
+    CDaviRCPtr<CDaviRC> m_unk0x134;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CMovieCameraTrigger::CMovieCameraTrigger()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00431e30
+// CMovieCameraTrigger::`scalar deleting destructor'
