@@ -39,6 +39,9 @@ struct CUnkHornSound { // name guessed
     virtual void Unk0x28();
     virtual void Unk0x2c();
     virtual void Unk0x30(int p_value);
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c(int p_value);
 };
 
 struct CUnkHornBank { // name guessed
@@ -59,6 +62,8 @@ public:
     virtual void Unk0x08();
     // name guessed
     virtual void Unk0x004feef0(int p_value);
+    // name guessed
+    virtual void Unk0x004fef20(int p_value);
 
     char m_unk0x04[8];
     DaviString m_unk0x0c;
@@ -77,6 +82,14 @@ void CAudibleVehicleHorn::Unk0x004feef0(int p_value)
 {
     if (m_unk0x18) {
         reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[m_unk0x14]->Unk0x30(p_value);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fef20
+void CAudibleVehicleHorn::Unk0x004fef20(int p_value)
+{
+    if (m_unk0x18) {
+        reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[m_unk0x14]->Unk0x3c(p_value);
     }
 }
 
