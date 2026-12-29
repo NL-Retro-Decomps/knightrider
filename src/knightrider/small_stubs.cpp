@@ -62,9 +62,3 @@ void* __cdecl Unk0x004ff870()
     return (void*)0x65caa8;
 }
 
-// FUNCTION: KNIGHTRIDER 0x004cbb00
-void* __fastcall Unk0x004cbb00(void* p_this)
-{
-    *(void**)p_this = (void*)0x6135cc;
-    return p_this;
-}
