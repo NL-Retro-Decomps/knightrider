@@ -1,0 +1,182 @@
+// Constructors of the game states. The class names and their bases are the game's (from its RTTI); the other
+// names are ours. The first argument of a state is LIKELY a number that says what it starts with.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+// What a state holds on to, LIKELY the state that follows it.
+class CUnkHeld : public CDaviRC {
+public:
+    CDaviRCPtr<CUnkHeld> m_next; // 0x08
+};
+
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held); // matched in small_methods2.cpp
+};
+
+class CUnk0x0051da00 {
+public:
+    void Unk0x0051da00(); // matched in small_methods2.cpp
+};
+
+// The settings of a menu line. name guessed
+class CUnkStateLabel {
+public:
+    CUnkStateLabel();
+
+    DaviString m_text; // 0x00
+    int m_unk0x04;     // 0x04
+    int m_unk0x08;     // 0x08
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0052dfc0
+CUnkStateLabel::CUnkStateLabel()
+{
+    m_text = "";
+    m_unk0x04 = 5;
+    m_unk0x08 = 0;
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00612d54
+class CDaviGameState : public CDaviRC {
+public:
+    CDaviGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held);
+    virtual ~CDaviGameState();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    bool m_unk0x14;
+    bool m_unk0x15;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004be6f0
+CDaviGameState::CDaviGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x14(false), m_unk0x15(false), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+      m_unk0x24(0)
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(p_state, p_held);
+}
+
+class CAppGameState : public CDaviGameState {
+public:
+    CAppGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held);
+
+    int m_unk0x28;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040b5c0
+CAppGameState::CAppGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held)
+    : CDaviGameState(p_state, p_held), m_unk0x28(0)
+{
+}
+#pragma auto_inline(on)
+
+class CAppGameStateLoading : public CAppGameState {
+public:
+    CAppGameStateLoading();
+
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    bool m_unk0x44;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040e7f0
+CAppGameStateLoading::CAppGameStateLoading()
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0),
+      m_unk0x40(0), m_unk0x44(false)
+{
+    reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+}
+
+// VTABLE: KNIGHTRIDER 0x0060e880
+class CAppGameStateMain : public CAppGameState {
+public:
+    CAppGameStateMain();
+
+    int m_unk0x2c;
+    bool m_unk0x30;
+    CUnkStateLabel m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00413e50
+CAppGameStateMain::CAppGameStateMain()
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x30(true)
+{
+    reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+}
+
+class CAppGameStateSubmission : public CAppGameState {
+public:
+    CAppGameStateSubmission(int p_unk);
+
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00418140
+CAppGameStateSubmission::CAppGameStateSubmission(int p_unk)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_unk), m_unk0x30(0), m_unk0x34(0), m_unk0x40(-1)
+{
+    reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+}
+
+class CAppGameStatePlaying : public CAppGameState {
+public:
+    CAppGameStatePlaying(int p_unk);
+
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    bool m_unk0x38;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00415c00
+CAppGameStatePlaying::CAppGameStatePlaying(int p_unk)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_unk), m_unk0x30(0), m_unk0x34(0), m_unk0x38(false)
+{
+    reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+}
+
+// VTABLE: KNIGHTRIDER 0x0060e730
+class CAppGameStateGame : public CAppGameState {
+public:
+    CAppGameStateGame();
+
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    DaviString m_unk0x50;
+    int m_unk0x54;
+    int m_unk0x58;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040db10
+CAppGameStateGame::CAppGameStateGame()
+    : CAppGameState(1, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x40(-1),
+      m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x54(0), m_unk0x58(0)
+{
+}
