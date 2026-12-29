@@ -1,6 +1,7 @@
 // Lookups in tables, and objects that only keep what they are given. All names are ours.
 
 // GLOBAL: KNIGHTRIDER 0x0065a848
+#include "global_lists.h"
 char** g_unk0x0065a848;
 
 // GLOBAL: KNIGHTRIDER 0x0065a888
@@ -64,39 +65,19 @@ CUnk0x004cbf90::CUnk0x004cbf90(void* p_value)
     m_unk0x00 = p_value;
 }
 
+// Two global lists that are built before main and emptied at exit. The original reaches the initializers
+// through jumps of their own.
+#pragma auto_inline(off)
+
 // GLOBAL: KNIGHTRIDER 0x006593a0
-int g_unk0x006593a0;
-
-// GLOBAL: KNIGHTRIDER 0x006593a4
-int g_unk0x006593a4;
-
-// GLOBAL: KNIGHTRIDER 0x006593a8
-int g_unk0x006593a8;
-
-// FUNCTION: KNIGHTRIDER 0x00432a50
-void Unk0x00432a50()
-{
-    g_unk0x006593a0 = 0;
-    g_unk0x006593a4 = 0;
-    g_unk0x006593a8 = 0;
-}
+// g_unk0x006593a0
+CUnkGlobalList g_unk0x006593a0;
 
 // GLOBAL: KNIGHTRIDER 0x0065a730
-int g_unk0x0065a730;
+// g_unk0x0065a730
+CUnkOwnedEntries g_unk0x0065a730;
 
-// GLOBAL: KNIGHTRIDER 0x0065a734
-int g_unk0x0065a734;
-
-// GLOBAL: KNIGHTRIDER 0x0065a738
-int g_unk0x0065a738;
-
-// FUNCTION: KNIGHTRIDER 0x00480d60
-void Unk0x00480d60()
-{
-    g_unk0x0065a730 = 0;
-    g_unk0x0065a734 = 0;
-    g_unk0x0065a738 = 0;
-}
+#pragma auto_inline(on)
 
 // GLOBAL: KNIGHTRIDER 0x00675738
 int g_unk0x00675738;
