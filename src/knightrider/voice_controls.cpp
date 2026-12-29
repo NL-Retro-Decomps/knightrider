@@ -12,6 +12,7 @@ typedef void(__stdcall* CUnkSoundCall1)(int);
 typedef void(__stdcall* CUnkSoundCall2)(int, int);
 typedef void(__stdcall* CUnkSoundCallF)(int, float);
 typedef void(__stdcall* CUnkSoundCall3)(int, int, int);
+typedef void(__stdcall* CUnkSoundCallRange)(int, float, float);
 typedef void(__stdcall* CUnkSoundCallVector)(int, int, int, int);
 typedef void(__stdcall* CUnkSoundCallPlace)(int, float, float, float);
 typedef int(__stdcall* CUnkSoundLoad1)(const char*);
@@ -72,7 +73,7 @@ public:
     void Unk0x004d83b0(int p_value);
     void Unk0x004d83d0(int p_volume);
     void Unk0x004d8400(int p_volume);
-    void Unk0x004d85b0(int p_first, int p_second);
+    void Unk0x004d85b0(float p_min, float p_max);
     void Unk0x004d85e0(const CUnkTriple& p_value);
     void Unk0x004d8620(const CUnkFloatTriple& p_place);
 
@@ -85,8 +86,8 @@ public:
     CUnkTriple m_unk0x20;
     CUnkFloatTriple m_place; // 0x2c
     char m_unk0x38[0x50 - 0x38];
-    int m_unk0x50;
-    int m_unk0x54;
+    float m_unk0x50;
+    float m_unk0x54;
 };
 
 // STUB: KNIGHTRIDER 0x004d7aa0
@@ -164,12 +165,12 @@ void CVoice3d::Unk0x004d8400(int p_volume)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d85b0
-void CVoice3d::Unk0x004d85b0(int p_first, int p_second)
+void CVoice3d::Unk0x004d85b0(float p_min, float p_max)
 {
-    m_unk0x50 = p_first;
-    m_unk0x54 = p_second;
+    m_unk0x50 = p_min;
+    m_unk0x54 = p_max;
     if (m_handle) {
-        SOUND_CALL(CUnkSoundCall3)(m_handle, p_second, p_first);
+        SOUND_CALL(CUnkSoundCallRange)(m_handle, p_max, p_min);
     }
 }
 

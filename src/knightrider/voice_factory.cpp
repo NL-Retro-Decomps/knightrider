@@ -81,7 +81,7 @@ class CUnkVoiceFactory {
 public:
     CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c, bool p_d);
     CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c, bool p_d);
-    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c);
+    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d76e0
@@ -104,7 +104,7 @@ CVoiceMusic* CUnkVoiceFactory::Unk0x004d7760(const DaviString& p_name, int p_voi
 
 // FUNCTION: KNIGHTRIDER 0x004d77e0
 CVoice3d* CUnkVoiceFactory::Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b,
-                                          int p_definition, int p_c)
+                                          int p_definition, bool p_c)
 {
     CDaviRCPtr<CSoundDef3d> definition =
         reinterpret_cast<CUnkResourceStore<CSoundDef3d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
