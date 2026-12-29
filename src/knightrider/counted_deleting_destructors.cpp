@@ -54,16 +54,22 @@ CUnkFontRef0x004a8f30::CUnkFontRef0x004a8f30()
 // SYNTHETIC: KNIGHTRIDER 0x004a8f30
 // CUnkFontRef0x004a8f30::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x006130ac
 class CDaviSoundProperty : public CDaviRC {
 public:
     CDaviSoundProperty();
 
-    char m_unk0x08[0x4];
+    bool m_unk0x08;
+    bool m_unk0x09;
+    bool m_unk0x0a;
+    bool m_unk0x0b;
     DaviString m_unk0x0c;
+    int m_unk0x10;
 };
 
-// Only so that the compiler writes the table.
+// FUNCTION: KNIGHTRIDER 0x004c0300
 CDaviSoundProperty::CDaviSoundProperty()
+    : m_unk0x08(false), m_unk0x09(false), m_unk0x0a(true), m_unk0x0b(true), m_unk0x0c(""), m_unk0x10(-1)
 {
 }
 
