@@ -33,9 +33,10 @@ CUnkObject0x004d7420::CUnkObject0x004d7420()
 }
 
 // VTABLE: KNIGHTRIDER 0x00615a84
-class CUnkObject0x0051e0c0 {
+// The game calls it CAppAIVehicleCollisionHandler (from its RTTI).
+class CAppAIVehicleCollisionHandler {
 public:
-    CUnkObject0x0051e0c0(void* p_owner);
+    CAppAIVehicleCollisionHandler(void* p_owner);
     virtual void Unk0x00() {}
 
     void* m_owner;
@@ -48,7 +49,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051e0c0
-CUnkObject0x0051e0c0::CUnkObject0x0051e0c0(void* p_owner)
+CAppAIVehicleCollisionHandler::CAppAIVehicleCollisionHandler(void* p_owner)
     : m_owner(p_owner), m_unk0x08(0), m_unk0x0c(60.0f), m_unk0x10(10.0f), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0)
 {
 }
