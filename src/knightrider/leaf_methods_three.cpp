@@ -4355,3 +4355,116 @@ void Unk0x00521650(CUnkPlacedThing* p_thing, const CUnkTriple3& p_from)
     p_thing->m_drawn = p_thing->m_now;
 }
 
+class CUnkHornedCar {
+public:
+    void Unk0x0040ac50(int p_unused, int p_state);
+
+    char m_unk0x00[0x14];
+    int m_listener; // 0x14
+    char m_unk0x18[4];
+    CameraStaticEffect* m_left;  // 0x1c
+    CameraStaticEffect* m_right; // 0x20
+    char m_unk0x24[4];
+    CUnkEngineVoice* m_alarm; // 0x28
+    CUnkHeardThing* m_horn;   // 0x2c
+    char m_unk0x30[0x50 - 0x30];
+    bool m_on; // 0x50
+    char m_unk0x51[7];
+    bool m_heard; // 0x58
+};
+
+// Silences the horn, the lights and the alarm.
+// FUNCTION: KNIGHTRIDER 0x0040ac50
+void CUnkHornedCar::Unk0x0040ac50(int p_unused, int p_state)
+{
+    if (m_on && p_state == 1) {
+        reinterpret_cast<CUnk0x0056f730*>(m_horn)->Unk0x0056f730();
+        reinterpret_cast<CUnk0x0056f730*>(m_horn)->Unk0x0056f730();
+        m_left->Unk0x004884d0();
+        m_right->Unk0x004884d0();
+        if (m_heard) {
+            m_horn->Unk0x005711b0(m_listener);
+            m_heard = false;
+        }
+        if (m_alarm) {
+            m_alarm->Unk0x0056f700(4);
+            reinterpret_cast<CUnk0x0056f730*>(m_alarm)->Unk0x0056f730();
+        }
+    }
+}
+
+struct CUnkPlayFlags {
+    bool m_on; // 0x00
+    char m_unk0x01[4];
+    bool m_muted;  // 0x05
+    bool m_placed; // 0x06
+};
+
+class CUnkPlayedVoice : public CUnkFreedItem {};
+
+class CUnkVoiceTaker {
+public:
+    void Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused);
+    void Unk0x004ab210(CUnkPlayedVoice* p_voice);
+
+    char m_unk0x00[0x2c];
+    CUnkPlayFlags* m_flags; // 0x2c
+    char m_unk0x30[8];
+    int* m_velocity; // 0x38
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ab210
+void CUnkVoiceTaker::Unk0x004ab210(CUnkPlayedVoice* p_voice)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004af6a0
+void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused)
+{
+    CUnkPlayFlags* flags = m_flags;
+    if (flags->m_on && flags->m_placed && !flags->m_muted) {
+        Unk0x004ab210(p_voice.Get());
+    }
+    else {
+        int* velocity = m_velocity;
+        velocity[0] = 0;
+        velocity[1] = 0;
+        velocity[2] = 0;
+    }
+    reinterpret_cast<CUnk0x0056f730*>(p_voice.Get())->Unk0x0056f730();
+}
+
+class CUnkLazyPage : public CDaviRC {
+public:
+    CUnkLazyPage(int p_unk);
+
+    char m_unk0x08[0xc0 - 8];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0048bad0
+CUnkLazyPage::CUnkLazyPage(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkPageOwner {
+public:
+    CDaviRCPtr<CUnkLazyPage> Unk0x0040b680(int p_unused);
+
+    char m_unk0x00[0x28];
+    CDaviRCPtr<CUnkLazyPage> m_page; // 0x28
+};
+
+// Gives the page, making it the first time.
+// FUNCTION: KNIGHTRIDER 0x0040b680
+CDaviRCPtr<CUnkLazyPage> CUnkPageOwner::Unk0x0040b680(int p_unused)
+{
+    if (!m_page.Get()) {
+        m_page = new CUnkLazyPage(0);
+    }
+    return m_page;
+}
+
