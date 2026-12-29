@@ -4269,6 +4269,7 @@ class CUnkOrders {
 public:
     void Unk0x004e59f0();
     void Unk0x004e5ab0(int p_index);
+    void Unk0x004e5a50();
 
     char m_unk0x00[0x6c];
     CUnkOrderSink* m_sink; // 0x6c
@@ -4278,6 +4279,7 @@ public:
     DaviArray<int> m_queued; // 0x298
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e59f0
 void CUnkOrders::Unk0x004e59f0()
 {
@@ -4288,6 +4290,7 @@ void CUnkOrders::Unk0x004e59f0()
     }
     m_waiting.Clear(true);
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e5ab0
 void CUnkOrders::Unk0x004e5ab0(int p_index)
@@ -5515,3 +5518,142 @@ void CDaviGameObjectGraphicalVehicle::Unk0x004977a0(void* p_unk)
     Unk0x004b74a0(p_unk);
     m_shadow->Unk0x00490e50(p_unk);
 }
+
+// FUNCTION: KNIGHTRIDER 0x004e5a50
+void CUnkOrders::Unk0x004e5a50()
+{
+    CUnkOrderSink* sink = m_sink;
+    int count = m_queued.Count();
+    for (int i = 0; i < count; i++) {
+        sink->Unk0x004e4d90(m_queued[i]);
+    }
+    m_queued.Clear(true);
+    Unk0x004e59f0();
+}
+
+class CEffectTextureJitter : public CDaviRC {
+public:
+    CEffectTextureJitter(); // member_constructors2.cpp
+
+    char m_unk0x08[0x18];
+};
+
+class CUnkJitterSettings {
+public:
+    void Unk0x004f9a00(IniSection* p_section);
+};
+
+class CUnk0x004f99e0 {
+public:
+    void Unk0x004f99e0(); // small_forwards.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f9a00
+void CUnkJitterSettings::Unk0x004f9a00(IniSection* p_section)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkJitterOwner {
+public:
+    void Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file);
+
+    char m_unk0x00[0x2c];
+    CDaviRCPtr<CEffectTextureJitter> m_jitter; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f6ed0
+void CUnkJitterOwner::Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file)
+{
+    m_jitter = new CEffectTextureJitter;
+    IniSection* section = p_file->FindSection("ParticleTextureJitter");
+    if (section) {
+        reinterpret_cast<CUnkJitterSettings*>(m_jitter.Get())->Unk0x004f9a00(section);
+    }
+    else {
+        reinterpret_cast<CUnk0x004f99e0*>(m_jitter.Get())->Unk0x004f99e0();
+    }
+}
+
+extern const float g_unk0x0060e420; // float_constants.cpp
+
+class CUnkFader {
+public:
+    virtual void Unused00();
+    virtual void Unk0x04(float p_passed);
+
+    void Unk0x00602110(float p_passed);
+
+    int m_unk0x04;
+    int m_state;      // 0x08
+    float m_rise;     // 0x0c
+    float m_fall;     // 0x10
+    char m_unk0x14[8];
+    float m_level; // 0x1c
+};
+
+// Raises or lowers the level between 0 and 1.
+// FUNCTION: KNIGHTRIDER 0x00602110
+void CUnkFader::Unk0x00602110(float p_passed)
+{
+    if (m_state == 1) {
+        m_level += p_passed * m_rise;
+    }
+    if (m_state == 3) {
+        m_level -= p_passed * m_fall;
+    }
+    if (m_level > 0.0f) {
+        if (m_level >= g_unk0x0060e420) {
+            m_state = 2;
+            m_level = 1.0f;
+        }
+    }
+    else {
+        m_level = 0.0f;
+    }
+    Unk0x04(p_passed);
+}
+
+class CLeaf0x00512b60 {
+public:
+    void Unk0x00512b60(); // leaf_getters_100b.cpp
+};
+
+class CUnkImpactKeeper {
+public:
+    void Unk0x00504a80(float p_time, const CUnkThree& p_place, bool p_play);
+    void Unk0x00504b00(float p_time, const CUnkThree& p_place);
+
+    char m_unk0x00[0x110];
+    int m_state; // 0x110
+    char m_unk0x114[0x118 - 0x114];
+    char m_voice[0x1bc - 0x118]; // 0x118
+    float m_strongest;           // 0x1bc
+    char m_unk0x1c0[8];
+    CUnkThree m_place; // 0x1c8
+    bool m_hit;        // 0x1d4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00504b00
+void CUnkImpactKeeper::Unk0x00504b00(float p_time, const CUnkThree& p_place)
+{
+}
+#pragma auto_inline(on)
+
+// Keeps the strongest impact and plays it when asked.
+// FUNCTION: KNIGHTRIDER 0x00504a80
+void CUnkImpactKeeper::Unk0x00504a80(float p_time, const CUnkThree& p_place, bool p_play)
+{
+    if (p_time > m_strongest) {
+        m_strongest = p_time;
+        m_hit = true;
+        m_place = p_place;
+    }
+    if (m_state == 1 && p_play) {
+        Unk0x00504b00(p_time, p_place);
+        reinterpret_cast<CLeaf0x00512b60*>(m_voice)->Unk0x00512b60();
+    }
+}
+
