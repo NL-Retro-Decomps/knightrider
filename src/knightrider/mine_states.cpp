@@ -81,6 +81,27 @@ public:
     CUnkMineProxy* m_proxy;
 };
 
+struct CUnkHeldCount {
+    int m_unk0x00;
+    int m_refs; // 0x04
+};
+
+// The part as far as its own reaction to an event shows it.
+class CUnkMinePartView {
+public:
+    virtual void V00();
+    virtual void V04(CUnkMineEvent* p_event);
+
+    char m_unk0x04[0x6c - 4];
+    CUnkHeldCount* m_held; // 0x6c
+    char m_unk0x70[0xa4 - 0x70];
+    bool m_unk0xa4;
+    int m_unk0xa8;
+    bool m_unk0xac;
+    char m_unk0xad[0xc1 - 0xad];
+    bool m_unk0xc1;
+};
+
 class CUnkMinePart {
 public:
     void Unk0x004b7510(CUnkMineEvent* p_event);
@@ -353,9 +374,17 @@ void CGOMine::Unk0x004248b0(void* p_object, float p_time)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004b7510
+// FUNCTION: KNIGHTRIDER 0x004b7510
 void CUnkMinePart::Unk0x004b7510(CUnkMineEvent* p_event)
 {
+    CUnkMinePartView* part = reinterpret_cast<CUnkMinePartView*>(this);
+    int* values = *reinterpret_cast<int**>(reinterpret_cast<char*>(p_event) + 0x0c);
+    if (part->m_unk0xac && !part->m_unk0xc1 && part->m_unk0xa8 != values[0x4c / 4]) {
+        part->m_held->m_refs++;
+        part->m_unk0xa8 = (*reinterpret_cast<int**>(reinterpret_cast<char*>(p_event) + 0x0c))[0x4c / 4];
+        part->V04(p_event);
+        part->m_unk0xa4 = false;
+    }
 }
 
 // STUB: KNIGHTRIDER 0x004e7340

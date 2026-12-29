@@ -106,7 +106,7 @@ CUnkCollisionPart0x0050c410::CUnkCollisionPart0x0050c410()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00491130
+// FUNCTION: KNIGHTRIDER 0x00491130
 CUnkAnimationRefBase::CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
     : m_animation(0), m_unk0x0c(p_unk0x0c), m_unk0x0d(p_unk0x0d), m_unk0x0e(p_unk0x0e)
 {

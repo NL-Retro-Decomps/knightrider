@@ -1286,3 +1286,192 @@ void CUnkTargetPasser::Unk0x004150e0(int p_unk0, int p_unk1)
     CUnkPassedTarget* target = Target().Get();
     reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
 }
+
+// The goal that rams an opponent. CAIGoalBashByOpponent is the game's name (from its RTTI). Its constructor takes
+// the two numbers two_argument_factories.cpp passes.
+class CAIGoalSettings522d90 {
+public:
+    void Unk0x00522d90(); // ai_goal_settings.cpp
+};
+
+// VTABLE: KNIGHTRIDER 0x00615c58
+class CAIGoalBashByOpponent : public CAIGoalBash {
+public:
+    CAIGoalBashByOpponent(int p_unk, int p_target);
+    virtual ~CAIGoalBashByOpponent();
+
+    int m_unk0x38;
+    int m_unk0x3c;
+    float m_unk0x40;
+    float m_unk0x44;
+    int m_unk0x48;
+    bool m_unk0x4c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00522d40
+CAIGoalBashByOpponent::CAIGoalBashByOpponent(int p_unk, int p_target)
+    : CAIGoalBash(reinterpret_cast<void*>(p_unk), reinterpret_cast<void*>(p_target)), m_unk0x38(2), m_unk0x3c(3),
+      m_unk0x40(800.0f), m_unk0x44(100.0f), m_unk0x48(1), m_unk0x4c(false)
+{
+    reinterpret_cast<CAIGoalSettings522d90*>(this)->Unk0x00522d90();
+}
+
+// The sound of a vehicle's turbo. CAudibleVehicleTurbo and CDaviSoundProperty are the game's names (from its RTTI).
+class CDaviSoundProperty : public CDaviRC {
+public:
+    CDaviSoundProperty(); // counted_deleting_destructors.cpp
+
+    char m_unk0x08[0x14 - 8];
+};
+
+class CAudibleVehicleTurbo : public CDaviSoundProperty {
+public:
+    CAudibleVehicleTurbo();
+    virtual ~CAudibleVehicleTurbo();
+
+    int m_unk0x14;
+    int m_unk0x18;
+    bool m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff200
+CAudibleVehicleTurbo::CAudibleVehicleTurbo() : m_unk0x14(-1), m_unk0x18(-1), m_unk0x1c(false), m_unk0x20(0)
+{
+}
+
+// Counted without the -1 on its release.
+class CUnkPlainCounted {
+public:
+    virtual ~CUnkPlainCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// Three texts and something counted; only the destructor is known.
+class CUnkThreeTexts {
+public:
+    ~CUnkThreeTexts();
+
+    DaviString m_first;           // 0x00
+    DaviString m_second;          // 0x04
+    DaviString m_third;           // 0x08
+    CDaviRCPtr<CUnkPlainCounted> m_object; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00490160
+CUnkThreeTexts::~CUnkThreeTexts()
+{
+}
+
+class CUnkKeptObject {
+public:
+    void Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object);
+
+    char m_unk0x00[0x18];
+    CDaviRCPtr<CDaviRC> m_object; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fcd0
+void CUnkKeptObject::Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object)
+{
+    m_object = p_object;
+}
+
+struct CUnkDirection {
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_w;
+};
+
+void Unk0x004d09a0(struct CUnkVector3& p_vector); // tiny_methods2.cpp
+
+struct CUnkDirectionTable {
+    char m_unk0x00[0xc4];
+    CUnkDirection* m_rows; // 0xc4
+};
+
+class CUnkDirectionReader {
+public:
+    void Unk0x004d1920();
+
+    int m_unk0x00;
+    CUnkDirectionTable* m_table; // 0x04
+    int m_index;                 // 0x08
+    int m_unk0x0c[2];
+    float m_x; // 0x14
+    float m_y;
+    float m_z;
+};
+
+// The direction of one row, made a unit vector.
+// FUNCTION: KNIGHTRIDER 0x004d1920
+void CUnkDirectionReader::Unk0x004d1920()
+{
+    CUnkDirection direction = m_table->m_rows[m_index + 0x75];
+    m_x = direction.m_x;
+    m_y = direction.m_y;
+    m_z = direction.m_z;
+    Unk0x004d09a0(*reinterpret_cast<CUnkVector3*>(&m_x));
+}
+
+class CUnkSwitched {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08(void* p_owner);
+
+    bool m_on; // 0x04
+};
+
+struct CUnkSwitchedEntry {
+    CUnkSwitched* m_switched;
+    int m_unk0x04[2];
+};
+
+class CUnkSwitchOwner {
+public:
+    void Unk0x004ba820();
+
+    char m_unk0x00[0x08];
+    bool m_active; // 0x08
+    char m_unk0x09[0x35 - 0x09];
+    bool m_unk0x35;
+    bool m_on; // 0x36
+    char m_unk0x37[0x3c - 0x37];
+    CUnkSwitchedEntry m_entries[2]; // 0x3c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ba820
+void CUnkSwitchOwner::Unk0x004ba820()
+{
+    if (!m_active) {
+        m_unk0x35 = false;
+        m_on = false;
+        for (int i = 0; i < 2; i++) {
+            CUnkSwitched* switched = m_entries[i].m_switched;
+            if (switched) {
+                switched->m_on = false;
+                switched->V08(0);
+            }
+        }
+    }
+    else {
+        bool on = m_on;
+        for (int i = 0; i < 2; i++) {
+            CUnkSwitched* switched = m_entries[i].m_switched;
+            if (switched) {
+                switched->m_on = on;
+                switched->V08(this);
+            }
+        }
+    }
+}

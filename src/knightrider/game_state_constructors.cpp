@@ -295,3 +295,51 @@ CMemoryCardGameState::CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHel
 {
     Unk0x00533920();
 }
+
+class CUnk0x004ddfc0 {
+public:
+    CUnk0x004ddfc0(); // davi_language.cpp
+
+    int m_unk0x00[3];
+};
+
+class CUnk0x005327f0 {
+public:
+    void Unk0x005327f0(); // small_methods2.cpp
+};
+
+extern const float g_unk0x00613b5c;
+
+class CUnkMember0x004ddf50 : public CUnk0x004ddfc0 {
+public:
+    ~CUnkMember0x004ddf50();
+};
+
+static inline float Unk0x00613b5cValue()
+{
+    return g_unk0x00613b5c;
+}
+
+// VTABLE: KNIGHTRIDER 0x00616744
+class CMCMessageGameState : public CDaviGameState {
+public:
+    CMCMessageGameState();
+
+    bool m_unk0x28;
+    int m_unk0x2c;
+    DaviString m_unk0x30;
+    bool m_unk0x34;
+    float m_unk0x38;
+    float m_unk0x3c;
+    float m_unk0x40;
+    bool m_unk0x44;
+    CUnkMember0x004ddf50 m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005323f0
+CMCMessageGameState::CMCMessageGameState()
+    : CDaviGameState(-1, CDaviRCPtr<CUnkHeld>()), m_unk0x28(false), m_unk0x2c(-1), m_unk0x34(false),
+      m_unk0x38(Unk0x00613b5cValue()), m_unk0x3c(g_unk0x00613b5c), m_unk0x40(1.0f), m_unk0x44(true)
+{
+    reinterpret_cast<CUnk0x005327f0*>(this)->Unk0x005327f0();
+}

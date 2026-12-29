@@ -166,3 +166,70 @@ void CMenuState::Unk0x0053c100(int p_unk)
     CUnkMenuWindow* window = m_window;
     reinterpret_cast<CUnk0x005323b0*>(window->m_flags)->Unk0x005323c0(window->m_shown);
 }
+
+class CUnk0x00532070 {
+public:
+    int Unk0x00532070(); // form_button_texts.cpp
+
+    int m_unk0x00[3];
+    int m_unk0x0c;
+    int m_unk0x10[2];
+    int m_mode; // 0x18
+};
+
+class CUnkPlayerSlot {
+public:
+    int Unk0x00530a30(); // form_button_texts.cpp
+
+    char m_unk0x00[0x28];
+    int m_unk0x28;
+};
+
+class CUnk0x00530ce0 {
+public:
+    CUnkPlayerSlot* Unk0x00530ce0();
+};
+
+struct CUnkMissionWindow {
+    char m_unk0x00[0x8c];
+    int m_mission; // 0x8c
+    int m_place;   // 0x90
+    char m_unk0x94[0xa8 - 0x94];
+    CUnk0x00532070 m_lists; // 0xa8
+    char m_unk0xc4[0x1b0 - 0xc4];
+    char m_slots[4]; // 0x1b0
+};
+
+class CUnkShownMission {
+public:
+    void Unk0x0053c0a0();
+
+    char m_unk0x00[0x64];
+    CUnkMissionWindow* m_window; // 0x64
+};
+
+// Puts the mission and its place in the window, from the campaign or from the slot.
+// FUNCTION: KNIGHTRIDER 0x0053c0a0
+void CUnkShownMission::Unk0x0053c0a0()
+{
+    CUnkPlayerSlot* slot = reinterpret_cast<CUnk0x00530ce0*>(&m_window->m_slots)->Unk0x00530ce0();
+    CUnk0x00532070* lists = &m_window->m_lists;
+    int mission;
+    int place;
+    switch (lists->m_mode) {
+    case 0:
+        mission = slot->Unk0x00530a30();
+        place = slot->m_unk0x28;
+        break;
+    case 1:
+        mission = lists->Unk0x00532070();
+        place = lists->m_unk0x0c;
+        break;
+    default:
+        mission = 1;
+        place = 1;
+        break;
+    }
+    m_window->m_mission = mission;
+    m_window->m_place = place;
+}

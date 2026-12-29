@@ -51,10 +51,7 @@ public:
     char m_unk0x34[0x14];
     CUnkMember0x004ddf50 m_unk0x48; // 0x48
 };
-CMCMessageGameState::CMCMessageGameState()
-{
-}
-
+// The constructor is in game_state_constructors.cpp.
 // SYNTHETIC: KNIGHTRIDER 0x00532450
 // CMCMessageGameState::`scalar deleting destructor'
 
