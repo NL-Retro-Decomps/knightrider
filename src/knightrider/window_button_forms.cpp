@@ -210,7 +210,7 @@ void CUnkButtonForm::Unk0x00546c20()
 // FUNCTION: KNIGHTRIDER 0x00548120
 void CUnkButtonForm::Unk0x00548120()
 {
-    CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00548280));
+    CallList(0x190)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00548280));
     CallList(0x178)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00541780));
     CallList(0x184)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4))) + 0x428)
@@ -260,7 +260,7 @@ void CUnkButtonForm::Unk0x0054aad0()
 void CUnkButtonForm::Unk0x0054c330()
 {
     CallList(0x178)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0054c870));
-    CallList(0x190)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x0054c730));
+    CallList(0x190)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0054c730));
     CallList(0x184)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x0054c8d0));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x324))) + 0x41c)
         ->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x0054bda0));
@@ -285,9 +285,9 @@ void CUnkButtonForm::Unk0x0054c330()
 // FUNCTION: KNIGHTRIDER 0x005439f0
 void CUnkButtonForm::Unk0x005439f0()
 {
-    CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543b70));
+    CallList(0x178)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00543b70));
     CallList(0x190)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00543b40));
-    CallList(0x178)->Add(new CUnkButtonCall(this, &CUnkButtonForm::On0x00543b70));
+    CallList(0x178)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00543b70));
     CallList(0x184)->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4b4))) + 0x428)
         ->Add(new CUnkButtonCall(this, (ButtonHandler) &CUnkButtonForm::On0x00543c80));
