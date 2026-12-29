@@ -74,16 +74,19 @@ public:
 class CUnkCallLists {
 public:
     void Unk0x004a18c0();
+    void Unk0x004a19b0();
 
     char m_unk0x00[0x08];
     int m_value; // 0x08
     char m_unk0x0c[0x14 - 0x0c];
     DaviArray<CDaviRCPtr<CUnkMethodCall> > m_always; // 0x14
-    char m_unk0x20[0x2c - 0x20];
+    DaviArray<CDaviRCPtr<CUnkMethodCall> > m_alwaysToo; // 0x20
     bool m_wasOn; // 0x2c
     bool m_on;    // 0x2d
     DaviArray<CDaviRCPtr<CUnkMethodCall> > m_whenOn;  // 0x30
-    DaviArray<CDaviRCPtr<CUnkMethodCall> > m_whenOff; // 0x3c
+    DaviArray<CDaviRCPtr<CUnkMethodCall> > m_whenOff;    // 0x3c
+    DaviArray<CDaviRCPtr<CUnkMethodCall> > m_whenOffToo; // 0x48
+    DaviArray<CDaviRCPtr<CUnkMethodCall> > m_whenOnToo;  // 0x54
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a18c0
@@ -115,6 +118,38 @@ void CUnkCallLists::Unk0x004a18c0()
         }
     }
     m_wasOn = m_on;
+}
+
+// The same over the other three lists.
+// Does not match yet: the original holds the entry of the last list on the stack and releases it by a call.
+// FUNCTION: KNIGHTRIDER 0x004a19b0
+void CUnkCallLists::Unk0x004a19b0()
+{
+    if (m_on) {
+        int value = m_value;
+        for (int i = 0; i < m_whenOnToo.Count(); i++) {
+            CUnkHeldCall call = m_whenOnToo[i];
+            if (call.m_object) {
+                call.m_object->Invoke(value);
+            }
+        }
+    }
+    else {
+        int value = m_value;
+        for (int i = 0; i < m_whenOffToo.Count(); i++) {
+            CUnkDroppedCall call = m_whenOffToo[i];
+            if (call.m_object) {
+                call.m_object->Invoke(value);
+            }
+        }
+    }
+    int value = m_value;
+    for (int i = 0; i < m_alwaysToo.Count(); i++) {
+        CDaviRCPtr<CUnkMethodCall> call = m_alwaysToo[i];
+        if (call.Get()) {
+            call->Invoke(value);
+        }
+    }
 }
 
 class CUnkListedMark : public CDaviRC {

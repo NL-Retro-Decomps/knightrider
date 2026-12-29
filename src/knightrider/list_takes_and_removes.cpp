@@ -229,13 +229,15 @@ struct CUnkPlacedHandle {
 class CUnkNearnessTest {
 public:
     void Unk0x00425a90(int p_unused);
+    void Unk0x00425b80(int p_unused);
 
     char m_unk0x00[0x94];
     bool m_used; // 0x94
     CUnkPlaced* m_object; // 0x98
     char m_unk0x9c[0xd4 - 0x9c];
     float m_nearSquared; // 0xd4
-    char m_unk0xd8[0xf4 - 0xd8];
+    float m_closeSquared; // 0xd8
+    char m_unk0xdc[0xf4 - 0xdc];
     CUnkPlacedHandle** m_others; // 0xf4
     int m_count;                 // 0xf8
 
@@ -256,6 +258,26 @@ void CUnkNearnessTest::Unk0x00425a90(int p_unused)
         CUnkPoint3 own = Object()->m_position;
         if ((other - own).SquaredLength() < m_nearSquared) {
             reinterpret_cast<CUnkHider*>(this)->Unk0x00425180(2);
+            return;
+        }
+    }
+}
+
+// Changes the state when any of the others is far away or very close.
+// Does not match yet: the two positions sit otherwise on the stack, as in the one above.
+// FUNCTION: KNIGHTRIDER 0x00425b80
+void CUnkNearnessTest::Unk0x00425b80(int p_unused)
+{
+    int count = m_count;
+    if (!count) {
+        return;
+    }
+    for (int i = 0; i < count; i++) {
+        CUnkPoint3 other = m_others[i]->Object()->m_position;
+        CUnkPoint3 own = Object()->m_position;
+        float distance = (other - own).SquaredLength();
+        if (distance > m_nearSquared || distance < m_closeSquared) {
+            reinterpret_cast<CUnkHider*>(this)->Unk0x00425180(3);
             return;
         }
     }
