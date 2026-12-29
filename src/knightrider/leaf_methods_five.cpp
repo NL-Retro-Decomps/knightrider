@@ -503,7 +503,7 @@ public:
     virtual void Unk0x4c();
     virtual void Unk0x50();
     virtual void Unk0x54();
-    virtual void Unk0x58();
+    virtual bool Unk0x58(int p_first, int p_second, int p_third); // name guessed
     virtual void Unk0x5c();
     virtual void Unk0x60();
     virtual void Unk0x64();
@@ -514,9 +514,19 @@ public:
     virtual bool Unk0x78(int p_first, int p_second);
     virtual CDaviMenuControl* Unk0x7c();
 
+    bool Unk0x004921a0(int p_first, int p_second, int p_third); // name guessed
     bool Unk0x00492220(int p_first, int p_second);
     bool Unk0x00492260(int p_first, int p_second);
 };
+
+// FUNCTION: KNIGHTRIDER 0x004921a0
+bool CDaviMenuControl::Unk0x004921a0(int p_first, int p_second, int p_third)
+{
+    if (Unk0x7c() && Unk0x7c() != this) {
+        return Unk0x7c()->Unk0x58(p_first, p_second, p_third);
+    }
+    return false;
+}
 
 // FUNCTION: KNIGHTRIDER 0x00492220
 bool CDaviMenuControl::Unk0x00492220(int p_first, int p_second)
