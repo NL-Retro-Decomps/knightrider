@@ -8955,3 +8955,89 @@ void CUnkFadeStarter::Unk0x00418bc0(int p_unused)
     m_step = 0;
     m_fade = Title("Fade Out");
 }
+
+class CUnkStateLabel {
+public:
+    CUnkStateLabel(); // game_state_constructors.cpp
+
+    DaviString m_text; // 0x00
+    int m_unk0x04;     // 0x04
+    int m_unk0x08;     // 0x08
+};
+
+struct CUnkLabelApp {
+    char m_unk0x00[0x3fc];
+    bool m_muted; // 0x3fc
+};
+
+struct CUnkLabelEvent {
+    char m_unk0x00[0x08];
+    CUnkLabelApp* m_app; // 0x08
+};
+
+class CUnkLabelledScreen {
+public:
+    void Unk0x00414310(CUnkLabelEvent* p_event);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00414310
+void CUnkLabelledScreen::Unk0x00414310(CUnkLabelEvent* p_event)
+{
+    if (!p_event->m_app->m_muted) {
+        CUnkStateLabel label;
+        if (reinterpret_cast<CUnkPlayingName*>(&label)->Unk0x0052e0d0()) {
+            reinterpret_cast<CUnkPlayingName*>(&label)->Unk0x0052e0e0();
+        }
+    }
+    reinterpret_cast<CUnkTargetScreen*>(this)->Unk0x00414360(p_event);
+}
+
+struct CUnkImpact {
+    int m_unk0x00;
+    float m_force; // 0x04
+    int m_unk0x08;
+    float m_angle; // 0x0c
+    char m_unk0x10[0x19 - 0x10];
+    bool m_ignored; // 0x19
+};
+
+struct CUnkImpactGear {
+    int m_index; // 0x00
+    char m_unk0x04[0x1c - 0x04];
+    float* m_values; // 0x1c
+
+    float Current() const { return m_values[m_index]; }
+};
+
+struct CUnkImpactEngine {
+    char m_unk0x00[0xb0];
+    CUnkImpactGear m_gear; // 0xb0
+};
+
+class CUnkImpactReceiver {
+public:
+    void Unk0x004ce210(const CUnkImpact* p_impact, int p_part);
+    void Unk0x004ce140(int p_kind, int p_part, float p_amount);
+
+    char m_unk0x00[0x118];
+    CUnkImpactEngine* m_engine; // 0x118
+    char m_unk0x11c[0x120 - 0x11c];
+    float m_speed; // 0x120
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ce140
+void CUnkImpactReceiver::Unk0x004ce140(int p_kind, int p_part, float p_amount)
+{
+}
+#pragma auto_inline(on)
+
+// Passes on a hard enough impact of a moving, driven car.
+// FUNCTION: KNIGHTRIDER 0x004ce210
+void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
+{
+    if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
+        && p_impact->m_angle > 0.5f) {
+        Unk0x004ce140(1, p_part, p_impact->m_force * 0.25f);
+    }
+}
