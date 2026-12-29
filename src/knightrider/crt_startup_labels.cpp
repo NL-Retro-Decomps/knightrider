@@ -19,3 +19,12 @@
 // read in the file, so it is not compared.
 // LIBRARY: KNIGHTRIDER 0x00557f36
 // _sprintf
+
+// LIBRARY: KNIGHTRIDER 0x00559067
+// _fclose
+
+// LIBRARY: KNIGHTRIDER 0x005597e3
+// _fopen
+
+// LIBRARY: KNIGHTRIDER 0x00559da0
+// __vsnprintf
