@@ -182,3 +182,66 @@ void CUnkLaunchPads::Unk0x004f64e0(void* p_unk, CDaviIniFile* p_file)
         m_pads[j]->Unk0x004f1420(m_unk0x14, m_unk0x10);
     }
 }
+
+// Looks the sounds of a vehicle up by their keys. The class name is not known.
+class CUnkVehicleSounds {
+public:
+    CUnkEventId Unk0x004fc4e0(CDaviSettingCategory* p_category, const DaviString& p_key, void** p_owner);
+    CUnkSoundHandle Unk0x004fc560(CDaviSettingCategory* p_category, const DaviString& p_key, void** p_owner);
+    bool Unk0x004fc430(CDaviSettingList* p_file, void** p_owner);
+
+    char m_unk0x00[0x24];
+    int m_water; // 0x24
+    int m_dust;  // 0x28
+};
+
+// auto_inline is off so that the caller below calls this method, as the original does.
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004fc4e0
+CUnkEventId CUnkVehicleSounds::Unk0x004fc4e0(
+    CDaviSettingCategory* p_category, const DaviString& p_key, void** p_owner)
+{
+    CUnkEventId sound;
+    sound.m_id = -1;
+    CDaviSettingInfo* info = reinterpret_cast<CDaviSettingInfo*>(
+        reinterpret_cast<IniSection*>(p_category)->FindEntry(p_key.Text()));
+    if (info) {
+        CUnkScriptSpeaker* speaker = ScriptSpeaker();
+        sound = speaker->Unk0x004e8500(info->Unk0x004dd850(), *p_owner);
+    }
+    return sound;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004fc560
+CUnkSoundHandle CUnkVehicleSounds::Unk0x004fc560(
+    CDaviSettingCategory* p_category, const DaviString& p_key, void** p_owner)
+{
+    CUnkSoundHandle sound;
+    sound.m_sound = -1;
+    CDaviSettingInfo* info = reinterpret_cast<CDaviSettingInfo*>(
+        reinterpret_cast<IniSection*>(p_category)->FindEntry(p_key.Text()));
+    if (info) {
+        CUnk0x004d2870* bank = g_unk0x0065b5f4;
+        sound = bank->Unk0x004d2ba0(info->Unk0x004dd850(), *p_owner, 0);
+    }
+    return sound;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fc430
+bool CUnkVehicleSounds::Unk0x004fc430(CDaviSettingList* p_file, void** p_owner)
+{
+    CDaviSettingCategory* general = p_file->Unk0x004dc210("General");
+    int dust = Unk0x004fc4e0(general, "Dust", p_owner).m_id;
+    if (dust == -1) {
+        return false;
+    }
+    m_dust = dust;
+    int water = Unk0x004fc4e0(general, "Water", p_owner).m_id;
+    if (water == -1) {
+        return false;
+    }
+    m_water = water;
+    return true;
+}
+
