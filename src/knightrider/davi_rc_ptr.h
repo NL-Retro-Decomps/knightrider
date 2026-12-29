@@ -47,6 +47,9 @@ public:
         m_object = p_other.m_object;
     }
 
+    // name guessed: drop the pointer without releasing it
+    void Clear() { m_object = 0; }
+
     bool operator!=(const T* p_other) const { return m_object != p_other; }
     T* operator->() const { return m_object; }
     T* Get() const { return m_object; }

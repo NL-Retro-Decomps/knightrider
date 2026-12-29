@@ -571,10 +571,12 @@ public:
     CDaviMenuControlState(void* p_unk, CDaviMenuControlStateType* p_type);
 
 private:
-    char m_unk0x00[0x28c];
+    char m_unk0x00[0x248];
+    int m_unk0x248[17]; // name guessed
 
 public:
     void* Unk0x0049da70();
+    DaviString Unk0x0049dbe0(int p_index); // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0049d8b0
@@ -871,6 +873,12 @@ extern CUnk0x0051e0a0 g_unk0x0065a9a0;
 void* CDaviMenuControlState::Unk0x0049da70()
 {
     return &g_unk0x0065a9a0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0049dbe0
+DaviString CDaviMenuControlState::Unk0x0049dbe0(int p_index)
+{
+    return DaviString::Format("%d", m_unk0x248[p_index]);
 }
 
 extern CUnk0x0051e0a0 g_unk0x0065a988;

@@ -103,6 +103,30 @@ void CFormSplash::Unk0x0054a1f0()
     Unk0x0053e730(2, 0);
 }
 
+// Keep Unk0x0054a2f0 out of line: 0x0054a3d0 calls it.
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0054a2f0
+void CFormSplash::Unk0x0054a2f0()
+{
+    m_unk0x284 = 0;
+    CUnkMessage message = Unk0x0053e390();
+    message.m_id = 0x384;
+    message.m_unk0x14 = 2;
+    Unk0x0053e420(message);
+    m_unk0x305 = true;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0054a3d0
+bool CFormSplash::Unk0x0054a3d0()
+{
+    if (m_unk0x304) {
+        reinterpret_cast<CUnkViewAt0xf4*>(this)->Unk0xec(0);
+        Unk0x0054a2f0();
+    }
+    return false;
+}
+
 // FUNCTION: KNIGHTRIDER 0x00544d60
 void CFormMissionCompleted::Unk0x00544d60()
 {
@@ -202,11 +226,11 @@ int CUnk0x00532070::Unk0x00532070()
 }
 #pragma auto_inline(on)
 
-// STUB: KNIGHTRIDER 0x00439c70
+// FUNCTION: KNIGHTRIDER 0x00439c70
 #pragma auto_inline(off)
 void* CUnk0x00439c70::Unk0x00439c70(int p_index)
 {
-    return 0;
+    return (*(void***)((char*)this + 8))[p_index];
 }
 #pragma auto_inline(on)
 
@@ -224,6 +248,17 @@ bool CFormSelectPlayerMessage::Unk0x00549650()
         Unk0x0053e420(message);
     }
     return true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00541c80
+void CFormDebriefMission::Unk0x00541c80()
+{
+    CFormDebriefMission* form = this;
+    reinterpret_cast<CUnkViewAt0xf4*>(form)->Unk0xcc(0);
+    if (form->m_unk0x28c == 0) {
+        form->m_unk0x284 = 4;
+    }
+    form->Unk0x0053e340();
 }
 
 // FUNCTION: KNIGHTRIDER 0x00541cf0

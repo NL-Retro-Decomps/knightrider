@@ -35,10 +35,28 @@ CDaviCameraPropertyDynamic::CDaviCameraPropertyDynamic() : CDaviCameraProperty("
 {
 }
 
+// name guessed: the class at [g_unk0x006591e4 + 0x08], the target of Unk0x004bd920.
+class CDaviGameObjectSkyBox {
+public:
+    void Unk0x004bd920(int p_unk, int p_unk2); // name guessed
+};
+
+// name guessed: the object pointed to by the global at 0x006591e4.
+struct CUnk0x006591e4 {
+    char m_unk0x00[0x8];
+    CDaviGameObjectSkyBox* m_unk0x08;
+};
+
+// Declared as CUnkOne in zeroed_globals.cpp; the mangled name includes the type,
+// so the declaration here must use the same type and reinterpret it as a pointer.
+struct CUnkOne;
+extern CUnkOne g_unk0x006591e4;
+
 // VTABLE: KNIGHTRIDER 0x0060ef10
 class CDaviCameraPropertyStaticSkyBox : public CDaviCameraPropertyStatic {
 public:
     CDaviCameraPropertyStaticSkyBox();
+    void Unk0x0041fb80(int p_unk, int p_unk2); // name guessed
 
 public:
     virtual ~CDaviCameraPropertyStaticSkyBox();
@@ -48,6 +66,22 @@ public:
 CDaviCameraPropertyStaticSkyBox::CDaviCameraPropertyStaticSkyBox() : CDaviCameraPropertyStatic("")
 {
 }
+
+// FUNCTION: KNIGHTRIDER 0x0041fb80
+void CDaviCameraPropertyStaticSkyBox::Unk0x0041fb80(int p_unk, int p_unk2)
+{
+    if (!p_unk2) {
+        (*reinterpret_cast<CUnk0x006591e4**>(&g_unk0x006591e4))->m_unk0x08->Unk0x004bd920(p_unk, 0);
+    }
+}
+
+// Keeps the STUB out of line, so Unk0x0041fb80 above calls it instead of inlining it.
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004bd920
+void CDaviGameObjectSkyBox::Unk0x004bd920(int p_unk, int p_unk2)
+{
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e9a20
 CEffectAnimationControllerType::CEffectAnimationControllerType() : CDaviGameObjectType("EffectAnimationController")
