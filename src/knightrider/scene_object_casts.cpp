@@ -2,6 +2,7 @@
 // its effects about something, and two menu and state handlers. The class names in the casts are the game's
 // (from its RTTI); what is declared of the classes, and all other names, are ours.
 
+#include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
@@ -198,9 +199,27 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052eb20
+// The trigger, as scene_children.cpp names it.
+class CDaviGameObjectTrigger {
+public:
+    void Unk0x0052ea40();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052eb20
 void CDaviGameObjectDestinationTrigger::Unk0x0052eb20(int p_unk)
 {
+    reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(*reinterpret_cast<const DaviString*>(p_unk));
+    if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x110)) {
+        float* passed = reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x114);
+        *passed += reinterpret_cast<const float*>(p_unk)[1];
+        if (*passed > *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10c)) {
+            if (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x118)) {
+                reinterpret_cast<CDaviGameObjectTrigger*>(this)->Unk0x0052ea40();
+            }
+            *passed = 0.0f;
+            *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x110) = false;
+        }
+    }
 }
 #pragma auto_inline(on)
 
