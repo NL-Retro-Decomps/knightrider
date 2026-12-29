@@ -7549,6 +7549,7 @@ public:
     int m_count;               // 0x40
 };
 
+#pragma auto_inline(off)
 // The entry of that name, whatever its case.
 // Does not match yet: the original uses other registers.
 // FUNCTION: KNIGHTRIDER 0x0041e3a0
@@ -7561,6 +7562,7 @@ CUnkTitledEntry* CUnkTitleList::Unk0x0041e3a0(const DaviString& p_name)
     }
     return 0;
 }
+#pragma auto_inline(on)
 
 class CUnkNodeSlot {
 public:
@@ -8919,4 +8921,37 @@ void* Unk0x004c5a90(const CUnkSortedTable* p_table)
     DaviString key("Corona");
     int index = p_table->Find(key);
     return index >= 0 ? p_table->m_items[index] : 0;
+}
+
+class CLeaf0x00420500 { // name guessed
+public:
+    int Unk0x00420500(); // name guessed
+};
+
+struct CUnkFadeOwner {
+    char m_unk0x00[0x38];
+    CLeaf0x00420500* m_titles; // 0x38
+};
+
+class CUnkFadeStarter {
+public:
+    void Unk0x00418bc0(int p_unused);
+    CUnkTitledEntry* Title(const char* p_name) const
+    {
+        return reinterpret_cast<CUnkTitleList*>(m_owner->m_titles->Unk0x00420500())->Unk0x0041e3a0(p_name);
+    }
+
+    char m_unk0x00[0x2c];
+    CUnkFadeOwner* m_owner; // 0x2c
+    char m_unk0x30[0x34 - 0x30];
+    CUnkTitledEntry* m_fade; // 0x34
+    int m_step;              // 0x38
+};
+
+// FUNCTION: KNIGHTRIDER 0x00418bc0
+void CUnkFadeStarter::Unk0x00418bc0(int p_unused)
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(4, CDaviRCPtr<CUnkHeld>());
+    m_step = 0;
+    m_fade = Title("Fade Out");
 }

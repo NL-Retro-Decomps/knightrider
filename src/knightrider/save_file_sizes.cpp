@@ -26,6 +26,29 @@ extern CUnkTableSlot g_unk0x0065a534[32];
 
 void Unk0x004816e0(int p_error, const char* p_message);
 
+// GLOBAL: KNIGHTRIDER 0x00638174
+bool g_unk0x00638174 = true;
+
+// Does not match yet: the original keeps the offset of the slot, not its address.
+// FUNCTION: KNIGHTRIDER 0x00481360
+int Unk0x00481360(int p_slot, const void* p_buffer, unsigned int p_count)
+{
+    if (!g_unk0x00638174) {
+        Unk0x004816e0(-8, "Writing is not allowed.");
+        return -1;
+    }
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
+        if (reinterpret_cast<CUnkTableSlot*>(reinterpret_cast<int*>(g_unk0x0065a534) - 1)[p_slot].m_id == 1) {
+            Unk0x004816e0(0, "");
+            return _write(g_unk0x0065a534[p_slot].m_id, p_buffer, p_count);
+        }
+        Unk0x004816e0(-7, "Unsupported");
+        return -1;
+    }
+    Unk0x004816e0(-6, "Invalid handle");
+    return -1;
+}
+
 // FUNCTION: KNIGHTRIDER 0x00481240
 long Unk0x00481240(int p_slot)
 {
