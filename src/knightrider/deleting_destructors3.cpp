@@ -3,6 +3,10 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
 #include "shared_bases.h"
 
 #pragma auto_inline(off)
@@ -247,14 +251,30 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004d3aa0
 // CSndSource3d::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00613a74
 class CVoice {
 public:
+    CVoice();
     virtual ~CVoice();
+
+    CDaviRCPtr<CDaviRC> m_unk0x04;
+    int m_unk0x08;
+    bool m_unk0x0c;
+    bool m_unk0x0d;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
 };
 
-// STUB: KNIGHTRIDER 0x004d7e10
+// FUNCTION: KNIGHTRIDER 0x004d7dc0
+CVoice::CVoice() : m_unk0x08(1), m_unk0x0c(false), m_unk0x0d(false), m_unk0x10(100), m_unk0x14(0), m_unk0x18(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d7e10
 CVoice::~CVoice()
 {
+    m_unk0x04 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d7df0
@@ -389,12 +409,21 @@ CAICheapTrafficGenerator::~CAICheapTrafficGenerator()
 // SYNTHETIC: KNIGHTRIDER 0x0051ef60
 // CAICheapTrafficGenerator::`scalar deleting destructor'
 
+struct CUnkTrafficName {
+    DaviString m_unk0x00;
+    DaviString m_unk0x04;
+    char m_unk0x08[0xc];
+};
+
 class CAITrafficGeneratorBase {
 public:
     virtual ~CAITrafficGeneratorBase();
+
+    char m_unk0x04[0x1c];
+    DaviArray<CUnkTrafficName> m_unk0x20;
 };
 
-// STUB: KNIGHTRIDER 0x005266f0
+// FUNCTION: KNIGHTRIDER 0x005266f0
 CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 {
 }

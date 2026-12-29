@@ -705,14 +705,20 @@ void CMemoryCardGameState::VUnk0x08(int p_unk0, int p_unk1)
     reinterpret_cast<CMemoryCardTarget*>(m_unk0x34.Get())->Unk0x004be9a0(p_unk0, p_unk1);
 }
 
-class CMenuSoundManager {
+class CMenuSoundManager : public CDaviObjectVirtual {
 public:
     virtual ~CMenuSoundManager();
+    void Unk0x0053b750();
+
+    int m_unk0x04;
+    DaviString m_unk0x08;
+    DaviString m_unk0x0c;
 };
 
-// STUB: KNIGHTRIDER 0x0053b630
+// FUNCTION: KNIGHTRIDER 0x0053b630
 CMenuSoundManager::~CMenuSoundManager()
 {
+    Unk0x0053b750();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b610

@@ -395,38 +395,6 @@ CLeaf0x004d3460* CLeaf0x004d3460::Unk0x004d3460()
     return this;
 }
 
-class CLeaf0x004d7dc0 { // name guessed
-public:
-    CLeaf0x004d7dc0* Unk0x004d7dc0(); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-    unsigned char m_unk0x0c; // name guessed
-    unsigned char m_unk0x0d; // name guessed
-    char m_unk0x0e[0x2];
-    int m_unk0x10; // name guessed
-    int m_unk0x14; // name guessed
-    int m_unk0x18; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004d7dc0
-CLeaf0x004d7dc0* CLeaf0x004d7dc0::Unk0x004d7dc0()
-{
-    m_unk0x04 = 0;
-    m_unk0x08 = 1;
-    m_unk0x0c = 0;
-    m_unk0x0d = 0;
-    m_unk0x10 = 0x64;
-    m_unk0x14 = 0;
-    m_unk0x18 = 0;
-    *(int*)this = 0x613a74;;
-    return this;
-}
-
-
-
-
 class CLeaf0x004e23e0 { // name guessed
 public:
     CLeaf0x004e23e0* Unk0x004e23e0(); // name guessed
@@ -735,34 +703,6 @@ CLeaf0x00481750* CLeaf0x00481750::Unk0x00481750()
     m_unk0x0c = 0;
     return this;
 }
-
-class CLeaf0x00439ae0 { // name guessed
-public:
-    CLeaf0x00439ae0* Unk0x00439ae0(int p_unk); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-    int m_unk0x0c; // name guessed
-    int m_unk0x10; // name guessed
-    int m_unk0x14; // name guessed
-    int m_unk0x18; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x00439ae0
-CLeaf0x00439ae0* CLeaf0x00439ae0::Unk0x00439ae0(int p_unk)
-{
-    m_unk0x04 = 0;
-    m_unk0x08 = 0;
-    m_unk0x0c = 0;
-    m_unk0x10 = 0;
-    m_unk0x14 = 0;
-    m_unk0x18 = p_unk;
-    *(int*)this = 0x60fba0;;
-    return this;
-}
-
-
 
 class CLeaf0x00490050 { // name guessed
 public:
