@@ -397,14 +397,6 @@ public:
     virtual ~CVehicleParticleSystemAdapter();
 };
 
-// STUB: KNIGHTRIDER 0x00513860
-CVehicleParticleSystemAdapter::~CVehicleParticleSystemAdapter()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00513840
-// CVehicleParticleSystemAdapter::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00615460
 class CAIGoalComponent {
 public:
