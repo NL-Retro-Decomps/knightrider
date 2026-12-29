@@ -75,9 +75,9 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x0061648c
-class CUnkObject0x0052e610 : public CDaviGameObjectWithPhysics {
+class CDaviGameObjectCollisionFilter : public CDaviGameObjectWithPhysics {
 public:
-    CUnkObject0x0052e610(int p_unk, void* p_owner);
+    CDaviGameObjectCollisionFilter(int p_unk, void* p_owner);
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f36c
@@ -122,7 +122,7 @@ CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052e610
-CUnkObject0x0052e610::CUnkObject0x0052e610(int p_unk, void* p_owner)
+CDaviGameObjectCollisionFilter::CDaviGameObjectCollisionFilter(int p_unk, void* p_owner)
     : CDaviGameObjectWithPhysics(reinterpret_cast<void*>(p_unk),
                                  static_cast<CDaviGameObjectSPOStartEndType*>(p_owner))
 {

@@ -18,9 +18,9 @@ public:
     char m_unk0x00[0xd0];
 };
 
-class CUnkObject0x0052e610 {
+class CDaviGameObjectCollisionFilter {
 public:
-    CUnkObject0x0052e610(int p_unk, void* p_owner);
+    CDaviGameObjectCollisionFilter(int p_unk, void* p_owner);
 
     char m_unk0x00[0xdc];
 };
@@ -117,13 +117,13 @@ CUnkObject0x0052de90* CUnk0x0052db50::Unk0x0052db50(int p_unk)
 
 class CUnk0x0052e850 {
 public:
-    CUnkObject0x0052e610* Unk0x0052e850(int p_unk);
+    CDaviGameObjectCollisionFilter* Unk0x0052e850(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052e850
-CUnkObject0x0052e610* CUnk0x0052e850::Unk0x0052e850(int p_unk)
+CDaviGameObjectCollisionFilter* CUnk0x0052e850::Unk0x0052e850(int p_unk)
 {
-    return new CUnkObject0x0052e610(p_unk, this);
+    return new CDaviGameObjectCollisionFilter(p_unk, this);
 }
 
 class CUnk0x0052e9b0 {

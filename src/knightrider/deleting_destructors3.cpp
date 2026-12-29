@@ -127,11 +127,6 @@ public:
     virtual ~CGOMineType();
 };
 
-// STUB: KNIGHTRIDER 0x004231a0
-CGOMineType::~CGOMineType()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00423180
 // CGOMineType::`scalar deleting destructor'
 
@@ -246,11 +241,6 @@ public:
     virtual ~CSndSourceMusic();
 };
 
-// STUB: KNIGHTRIDER 0x004d3900
-CSndSourceMusic::~CSndSourceMusic()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004d38e0
 // CSndSourceMusic::`scalar deleting destructor'
 
@@ -258,11 +248,6 @@ class CSndSource3d {
 public:
     virtual ~CSndSource3d();
 };
-
-// STUB: KNIGHTRIDER 0x004d3ac0
-CSndSource3d::~CSndSource3d()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x004d3aa0
 // CSndSource3d::`scalar deleting destructor'

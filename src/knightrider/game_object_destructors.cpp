@@ -111,3 +111,53 @@ CGOHull::~CGOHull()
 CStaticCamera::~CStaticCamera()
 {
 }
+
+// Defined elsewhere; declared here as members and a base.
+class CDaviGameObjectPhysics {
+public:
+    virtual ~CDaviGameObjectPhysics();
+};
+
+class CRaceGameObjectEntityType {
+public:
+    virtual ~CRaceGameObjectEntityType();
+};
+
+class CUnkMember0x00488cf0 {
+public:
+    ~CUnkMember0x00488cf0();
+};
+
+class CDaviGameObjectCollisionFilter : public CDaviGameObject {
+public:
+    virtual ~CDaviGameObjectCollisionFilter();
+
+    char m_unk0x04[0xc4 - 4];
+    CDaviGameObjectPhysics m_unk0xc4;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f15c
+class CGOMineType : public CRaceGameObjectEntityType {
+public:
+    virtual ~CGOMineType();
+
+    char m_unk0x04[0x34 - 4];
+    CUnkMember0x00488cf0 m_unk0x34;
+};
+
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x00488cf0
+CUnkMember0x00488cf0::~CUnkMember0x00488cf0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e650
+CDaviGameObjectCollisionFilter::~CDaviGameObjectCollisionFilter()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004231a0
+CGOMineType::~CGOMineType()
+{
+}
