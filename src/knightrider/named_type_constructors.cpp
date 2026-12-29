@@ -1,5 +1,8 @@
 // Constructors of types that pass their name to the base. The class names are the game's (from its RTTI); the order of the classes is ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
+#include "davi_array.h"
 #include "shared_bases.h"
 #include "unk_bases.h"
 #include "object_types.h"
@@ -132,10 +135,6 @@ CUnkIpionMember::CUnkIpionMember()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004be3b0
-CDaviGameObjectWithPhysics::CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052daf0
@@ -296,22 +295,33 @@ class CDaviGameObjectTrigger;
 // keeps the constructor out of line. data/classes.tsv lists CDaviGameObjectPhantom as the first
 // base; its constructor (0x004bb070) is not matched yet either, so the base part stays padding.
 #pragma auto_inline(off)
+// The base of triggers; its constructor is not written yet.
+class CDaviGameObjectPhantom {
+public:
+    CDaviGameObjectPhantom(void* p_unk, void* p_type);
+    virtual ~CDaviGameObjectPhantom();
+
+    char m_unk0x04[0xe4];
+};
+
+// The object that a trigger keeps to tell about what enters it. The game's name (from its RTTI).
+// VTABLE: KNIGHTRIDER 0x0060e834
+class CTriggerInformant : public CDaviRC {
+public:
+    virtual ~CTriggerInformant();
+};
+
 // VTABLE: KNIGHTRIDER 0x00616160
-class CDaviGameObjectTrigger {
+class CDaviGameObjectTrigger : public CDaviGameObjectPhantom {
 public:
     CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type);
     virtual ~CDaviGameObjectTrigger();
 
 private:
-    char m_unk0x04[0xe4];
-    int m_unk0xe8;
-    int m_unk0xec;
-    int m_unk0xf0;
-    int m_unk0xf4;
+    DaviArray<void*> m_unk0xe8;
+    CDaviRCPtr<CTriggerInformant> m_informant; // 0xf4
     DaviString m_unk0xf8;
-    int m_unk0xfc;
-    int m_unk0x100;
-    int m_unk0x104;
+    DaviArray<void*> m_unk0xfc;
     DaviString m_unk0x108;
 };
 
@@ -321,9 +331,16 @@ CDaviGameObjectTrigger* CDaviGameObjectTriggerType::Unk0x0052b800(void* p_unk)
     return new CDaviGameObjectTrigger(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052b830
-CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
+// STUB: KNIGHTRIDER 0x004bb070
+CDaviGameObjectPhantom::CDaviGameObjectPhantom(void* p_unk, void* p_type)
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052b830
+CDaviGameObjectTrigger::CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type)
+    : CDaviGameObjectPhantom(p_unk, p_type)
+{
+    m_informant = new CTriggerInformant;
 }
 #pragma auto_inline(on)
 
@@ -363,17 +380,49 @@ CGOTimeControllerAnimationType::CGOTimeControllerAnimationType() : CDaviGameObje
 {
 }
 
-// The constructor of CGOTimeControllerAnimation (0x0052d1a0) is not matched yet, so it stays a stub
-// and the new in the factory below pairs with it. auto_inline is off for the stub so the new
-// keeps the constructor out of line.
+// auto_inline is off so that the new in the factory keeps the constructor out of line.
 #pragma auto_inline(off)
 // name guessed
-class CGOTimeControllerAnimation {
+class CDaviGameObject {
+public:
+    CDaviGameObject(void* p_a, void* p_b);
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xc0];
+};
+
+// -1.0, kept in memory; defined in form_constants.cpp
+extern const float g_unk0x00613b5c;
+
+// four members that are set together
+struct CUnkSteering {
+    CUnkSteering(float p_a) : m_unk0xd4(p_a), m_unk0xd8(g_unk0x00613b5c), m_unk0xdc(1.0f), m_unk0xe0(true)
+    {
+    }
+
+    float m_unk0xd4;
+    float m_unk0xd8;
+    float m_unk0xdc;
+    bool m_unk0xe0;
+};
+
+// VTABLE: KNIGHTRIDER 0x00616310
+class CGOTimeControllerAnimation : public CDaviGameObject {
 public:
     CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type);
 
 private:
-    char m_unk0x00[0xf8];
+    int m_unk0xc4;
+    int m_unk0xc8;
+    int m_unk0xcc;
+    bool m_unk0xd0;
+    bool m_unk0xd1;
+    CUnkSteering m_steering;
+    int m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052d170
@@ -382,8 +431,20 @@ CGOTimeControllerAnimation* CGOTimeControllerAnimationType::Unk0x0052d170(void* 
     return new CGOTimeControllerAnimation(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052d1a0
+// FUNCTION: KNIGHTRIDER 0x0052d1a0
 CGOTimeControllerAnimation::CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type)
+    : CDaviGameObject(p_unk, p_type),
+      m_unk0xc4(0),
+      m_unk0xc8(0),
+      m_unk0xcc(0),
+      m_unk0xd0(false),
+      m_unk0xd1(false),
+      m_steering(g_unk0x00613b5c),
+      m_unk0xe4(0),
+      m_unk0xe8(0),
+      m_unk0xec(4),
+      m_unk0xf0(0),
+      m_unk0xf4(0)
 {
 }
 
@@ -407,10 +468,6 @@ CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e280(void* p_unk)
     return new CDGOTriggerVehicle(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052e2c0
-CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // Deleting destructors. A destructor marked STUB is not matched yet.

@@ -31,6 +31,16 @@ struct CUnkPlainObject {
 typedef CDaviRCPtr<CUnkPlainObject> CUnkPlainValue;
 
 // The table pointer of the object is a member here, so that the destructors stay as callers know them.
+class CUnkMenuPair {
+public:
+    ~CUnkMenuPair();
+
+    CDaviObjectVirtual m_object;
+    char m_unk0x04[8];
+    DaviString m_unk0x0c;
+    int m_unk0x10;
+};
+
 class CUnkProperty0x00495380 {
 public:
     ~CUnkProperty0x00495380();
@@ -68,5 +78,10 @@ CUnkProperty0x00495380::~CUnkProperty0x00495380()
 
 // FUNCTION: KNIGHTRIDER 0x00495440
 CUnkProperty0x00495440::~CUnkProperty0x00495440()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00491e20
+CUnkMenuPair::~CUnkMenuPair()
 {
 }

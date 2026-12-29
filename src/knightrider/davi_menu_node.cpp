@@ -21,11 +21,6 @@ void CDaviMenuNode::Unk0x004a10c0()
 // The callee is not decompiled yet; keep the call so the function shape matches.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004b6ee0
-CDaviGameObject::CDaviGameObject(void* p_a, void* p_b)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004b7330
 void CDaviGameObject::Unk0x004b7330()
 {

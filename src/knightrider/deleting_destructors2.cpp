@@ -3,6 +3,7 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -642,6 +643,60 @@ CDaviNiDynamicProjectedShadowQuad::~CDaviNiDynamicProjectedShadowQuad()
 
 // SYNTHETIC: KNIGHTRIDER 0x006007a0
 // CDaviNiDynamicProjectedShadowQuad::`scalar deleting destructor'
+
+struct CUnkShadowCounted { // name guessed
+    char m_unk0x00[4];
+    int m_refs; // 0x04
+};
+
+struct CUnkShadowInner { // name guessed
+    virtual void Unk0x00(int p_count); // vtable+0x00
+    CUnkShadowCounted* m_unk0x04;      // 0x04
+};
+
+class CUnkShadowOuter { // name guessed
+public:
+    virtual ~CUnkShadowOuter(); // vtable+0x00
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            DeleteThis();
+        }
+    }
+    void DeleteThis()
+    {
+        m_refs = -1;
+        delete this;
+    }
+
+    int m_refs;                  // 0x04
+    CUnkShadowInner* m_unk0x08; // 0x08
+};
+
+class CDaviNiDynamicShadow {
+public:
+    virtual ~CDaviNiDynamicShadow();
+
+    char m_unk0x00[0x44];
+    CDaviRCPtr<CUnkShadowOuter> m_unk0x48; // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x00600850
+CDaviNiDynamicShadow::~CDaviNiDynamicShadow()
+{
+    CUnkShadowOuter* outer = m_unk0x48.Get();
+    if (outer) {
+        CUnkShadowInner* inner = outer->m_unk0x08;
+        if (inner) {
+            if (inner->m_unk0x04) {
+                if (inner->m_unk0x04->m_refs - 1 == 1) {
+                    inner->Unk0x00(inner->m_unk0x04->m_refs - 1);
+                }
+            }
+        }
+    }
+}
 
 class CDaviNiDynamicShadowMap {
 public:

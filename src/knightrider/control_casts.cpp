@@ -18,22 +18,12 @@ public:
     char m_unk0x00[0xd0];
 };
 
-// STUB: KNIGHTRIDER 0x0052de90
-CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
-{
-}
-
 class CUnkObject0x0052e610 {
 public:
     CUnkObject0x0052e610(int p_unk, void* p_owner);
 
     char m_unk0x00[0xdc];
 };
-
-// STUB: KNIGHTRIDER 0x0052e610
-CUnkObject0x0052e610::CUnkObject0x0052e610(int p_unk, void* p_owner)
-{
-}
 
 class CUnkObject0x0052e9e0 {
 public:
@@ -42,22 +32,12 @@ public:
     char m_unk0x00[0x11c];
 };
 
-// STUB: KNIGHTRIDER 0x0052e9e0
-CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
-{
-}
-
 class CUnkObject0x0052ece0 {
 public:
     CUnkObject0x0052ece0(int p_unk, void* p_owner);
 
     char m_unk0x00[0x130];
 };
-
-// STUB: KNIGHTRIDER 0x0052ece0
-CUnkObject0x0052ece0::CUnkObject0x0052ece0(int p_unk, void* p_owner)
-{
-}
 
 class CUnkObject0x005427c0 {
 public:

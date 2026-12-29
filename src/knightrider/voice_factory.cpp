@@ -19,12 +19,30 @@ public:
     char m_unk0x00[0x18];
 };
 
-class CVoice2d {
+// What the voices share, as far as used here.
+// its constructor is the function matched in leaf_getters_100c.cpp
+class CLeaf0x004d7dc0 {
+public:
+    CLeaf0x004d7dc0* Unk0x004d7dc0();
+};
+
+class __declspec(novtable) CUnkVoiceBase {
+public:
+    CUnkVoiceBase() { reinterpret_cast<CLeaf0x004d7dc0*>(this)->Unk0x004d7dc0(); }
+    virtual ~CUnkVoiceBase();
+
+    int m_unk0x04;
+    int m_unk0x08;
+    char m_unk0x0c[0x10];
+    int m_unk0x1c;
+};
+
+class CVoice2d : public CUnkVoiceBase {
 public:
     CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
     virtual ~CVoice2d();
 
-    char m_unk0x04[0x24 - 0x04];
+    int m_unk0x20;
 };
 
 class CVoiceMusic : public CVoice2d {
@@ -32,11 +50,27 @@ public:
     CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk);
 };
 
-class CVoice3d {
+class CVoice3d : public CUnkVoiceBase {
 public:
     CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk);
+    virtual ~CVoice3d();
 
-    char m_unk0x00[0x68];
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    float m_unk0x3c;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    float m_unk0x50;
+    float m_unk0x54;
+    float m_unk0x58;
+    char m_unk0x5c[0xc];
 };
 
 struct CUnkSoundBank {
@@ -107,14 +141,25 @@ CUnkSoundBank* Unk0x004d6cc0()
     return g_unk0x0065b5fc;
 }
 
-// STUB: KNIGHTRIDER 0x004d7f00
+// FUNCTION: KNIGHTRIDER 0x004d7f00
 CVoice2d::CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk)
 {
+    // the definition is kept where the base has its word at 0x04
+    reinterpret_cast<CDaviRCPtr<CSoundDef2d>&>(m_unk0x04) = p_definition.Get();
+    m_unk0x08 = p_unk;
+    m_unk0x1c = 0;
 }
 
 
-// STUB: KNIGHTRIDER 0x004d8110
+// FUNCTION: KNIGHTRIDER 0x004d8110
 CVoice3d::CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk)
+    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(1.0f), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0)
 {
+    reinterpret_cast<CDaviRCPtr<CSoundDef3d>&>(m_unk0x04) = p_definition.Get();
+    m_unk0x08 = p_unk;
+    m_unk0x1c = 0;
+    m_unk0x50 = 500.0f;
+    m_unk0x54 = 1000.0f;
+    m_unk0x58 = -1.0f;
 }
 #pragma auto_inline(on)
