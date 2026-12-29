@@ -178,23 +178,100 @@ void CFormEnterName::Unk0x00542af0(int p_unk)
     }
 }
 
+// The type record that NetImmerse keeps for a class, as in button_form.h.
+struct CUnkTypeRecord {
+    const char* m_name;           // 0x00
+    const CUnkTypeRecord* m_base; // 0x04
+};
+
+// A control that is checked or not.
+class CUnkCheck {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual const CUnkTypeRecord* GetType() const; // vtable+0x3c
+
+    bool IsKindOf(const CUnkTypeRecord* p_type) const
+    {
+        const CUnkTypeRecord* type = GetType();
+        while (type) {
+            if (type == p_type) {
+                return true;
+            }
+            type = type->m_base;
+        }
+        return false;
+    }
+
+    char m_unk0x04[0x176 - 0x04];
+    bool m_checked; // 0x176
+};
+
+inline CUnkCheck* CastCheck(const CUnkTypeRecord* p_type, CUnkCheck* p_control)
+{
+    return p_control ? (p_control->IsKindOf(p_type) ? p_control : 0) : 0;
+}
+
+extern CUnk0x0051e0a0 g_unk0x0065a9e0;
+
 // Not reconstructed yet; the stubs give these their names.
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053e390
+// FUNCTION: KNIGHTRIDER 0x0053e390
 CUnkMessage CUnkButtonForm::Unk0x0053e390()
 {
-    return CUnkMessage();
+    CUnkMessage message;
+    message.m_unk0x00 = 0x69;
+    message.m_unk0x04 = 0x6a;
+    message.m_id = 0x65;
+    message.m_unk0x0c = "";
+    return message;
 }
 
-// STUB: KNIGHTRIDER 0x0053e420
+// FUNCTION: KNIGHTRIDER 0x0053e420
 void CUnkButtonForm::Unk0x0053e420(CUnkMessage p_message)
 {
+    *reinterpret_cast<CUnkMessage*>(reinterpret_cast<char*>(this) + 0x294) = p_message;
+    *reinterpret_cast<int*>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x288) + 0x30) = 0;
 }
 
-// STUB: KNIGHTRIDER 0x0053e820
+// FUNCTION: KNIGHTRIDER 0x0053e820
 bool CUnkButtonForm::Unk0x0053e820(int p_unk)
 {
-    return false;
+    bool checked = false;
+    switch (p_unk) {
+    case 2:
+        checked = CastCheck(
+                   reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0),
+                   *reinterpret_cast<CUnkCheck**>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x2ac) + 0x2ac))
+            ->m_checked;
+        break;
+    case 1:
+        checked = CastCheck(
+                   reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0),
+                   *reinterpret_cast<CUnkCheck**>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x2ac) + 0x2c0))
+            ->m_checked;
+        break;
+    case 0:
+        checked = CastCheck(
+                   reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0),
+                   *reinterpret_cast<CUnkCheck**>(*reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x2ac) + 0x2d4))
+            ->m_checked;
+        break;
+    }
+    return checked;
 }
 #pragma auto_inline(on)
 
