@@ -9375,3 +9375,146 @@ void CUnkExtraDataHolder::Unk0x004b7c90(bool p_attached)
         m_data = 0;
     }
 }
+
+class CUnkTimedItem {
+public:
+    void Unk0x00517470(float p_delta);
+};
+
+class CUnkTimedList {
+public:
+    void Unk0x00517720(const float* p_time, int p_unused);
+
+    char m_unk0x00[0x0c];
+    CUnkTimedItem** m_items; // 0x0c
+    int m_count;             // 0x10
+    char m_unk0x14[0x24 - 0x14];
+    float m_last; // 0x24
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00517470
+void CUnkTimedItem::Unk0x00517470(float p_delta)
+{
+}
+#pragma auto_inline(on)
+
+// Passes the time since the last call to every item.
+// Does not match yet: the original copies the time through the floating-point unit.
+// FUNCTION: KNIGHTRIDER 0x00517720
+void CUnkTimedList::Unk0x00517720(const float* p_time, int p_unused)
+{
+    float delta = *p_time - m_last;
+    m_last = *p_time;
+    for (int i = 0; i < m_count; i++) {
+        m_items[i]->Unk0x00517470(delta);
+    }
+}
+
+// As DaviArray, but its Reserve does nothing when there is room enough.
+class CUnkGrowingList {
+public:
+    void Unk0x004b3850(int p_capacity);
+
+    void** m_items; // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b3850
+void CUnkGrowingList::Unk0x004b3850(int p_capacity)
+{
+    if (p_capacity > m_capacity) {
+        void** items = static_cast<void**>(operator new(p_capacity * sizeof(void*)));
+        void** target = items;
+        for (void** source = m_items; source != m_items + m_count; source++, target++) {
+            new (target) void*(*source);
+        }
+        operator delete(m_items);
+        m_items = items;
+        m_capacity = p_capacity;
+    }
+}
+
+class CUnkMatchedPart : public CDaviRC {
+public:
+    DaviString m_name; // 0x08
+};
+
+struct CUnkPieceMatchSet {
+    char m_unk0x00[0x10];
+    DaviArray<CUnkMatchedPart*> m_parts; // 0x10
+};
+
+class CUnkScenePiece {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual void Unk0x7c();
+    virtual void Unk0x80();
+    virtual DaviString Name();
+};
+
+struct CUnkPieceHolder {
+    char m_unk0x00[0x08];
+    CUnkScenePiece* m_piece; // 0x08
+};
+
+class CUnkPieceMatchFinder {
+public:
+    CUnkMatchedPart* Unk0x004a85d0();
+
+    char m_unk0x00[0x08];
+    CUnkPieceMatchSet* m_set; // 0x08
+    char m_unk0x0c[0x10 - 0x0c];
+    CUnkPieceHolder* m_holder; // 0x10
+};
+
+// The part that has the name of the piece, whatever its case.
+// Does not match yet: the original keeps the index and the zero in one register.
+// FUNCTION: KNIGHTRIDER 0x004a85d0
+CUnkMatchedPart* CUnkPieceMatchFinder::Unk0x004a85d0()
+{
+    if (!m_holder) {
+        return 0;
+    }
+    CUnkScenePiece* piece = m_holder->m_piece;
+    CUnkPieceMatchSet* set = m_set;
+    const DaviString& wanted = piece->Name();
+    for (int i = 0; i < set->m_parts.Count(); i++) {
+        int order = _stricmp(DaviString(set->m_parts[i]->m_name).Text(), wanted.Text());
+        if (order == 0) {
+            return set->m_parts[i];
+        }
+    }
+    return 0;
+}
