@@ -1,12 +1,169 @@
 // The handlers of the buttons of menu forms. The names are ours. A STUB is not written yet.
 
 #include "button_form.h"
+#include "davi_string.h"
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0041b390
-void CUnkButtonForm::On0x0041b390()
+class CUnk0x0051e0a0;
+extern CUnk0x0051e0a0 g_unk0x0065a898;
+extern CUnk0x0051e0a0 g_unk0x0065a9a0;
+extern CUnk0x0051e0a0 g_unk0x0065a9e0;
+extern CUnk0x0051e0a0 g_unk0x0065aa20;
+
+class CUnk0x0051e0a0;
+extern CUnk0x0051e0a0 g_unk0x0065aa78;
+
+// A control that may hold a picked number.
+struct CUnkPicker {
+    char m_unk0x00[0x94];
+    bool m_picked; // 0x94
+    int m_value;   // 0x98
+};
+
+void __cdecl Unk0x0051dc10(int p_value);
+
+// The table of the form, as far as the slots that are called here and have no name in its class.
+struct CUnkHandlerSlots {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual void V0f();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V1a();
+    virtual void V1b();
+    virtual void V1c();
+    virtual void V1d();
+    virtual void V1e();
+    virtual void V1f();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void Unk0xa8();
+    virtual void V2b();
+    virtual void V2c();
+    virtual void V2d();
+    virtual void V2e();
+    virtual void V2f();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V3a();
+    virtual void V3b();
+    virtual void V3c();
+    virtual void V3d();
+    virtual void V3e();
+    virtual void V3f();
+    virtual void Unk0x100();
+    virtual void V41();
+    virtual void V42();
+    virtual void V43();
+    virtual int Unk0x110();
+    virtual DaviString Unk0x114(int p_index);
+};
+
+struct CUnkRangeOwner {
+    char m_unk0x00[0x174];
+    int m_low;  // 0x174
+    int m_high; // 0x178
+};
+
+// A control with a number between nought and a largest one.
+struct CUnkRange {
+    char m_unk0x00[0x404];
+    int m_max; // 0x404
+    char m_unk0x408[0x434 - 0x408];
+    int m_chosen; // 0x434
+    char m_unk0x438[4];
+    int m_value; // 0x43c
+};
+
+// The table of a control, as far as the slot that is called here.
+struct CUnkToggled {
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V0a();
+    virtual void V0b();
+    virtual void V0c();
+    virtual void V0d();
+    virtual void V0e();
+    virtual void V0f();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V1a();
+    virtual void V1b();
+    virtual void V1c();
+    virtual void V1d();
+    virtual void V1e();
+    virtual void V1f();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void Unk0x8c(bool p_value);
+    virtual void V24();
+    virtual void Unk0x94(bool p_value);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041b390
+void CUnkButtonForm::On0x0041b390(void* p_sender)
 {
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a898), Control(0x2a0)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a898), Control(0x2b4)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a898), Control(0x2a0)))->Unk0x94(true);
+    Int(0x300) = 0;
+    Int(0x2fc) = 0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041b4d0
@@ -51,14 +208,22 @@ void CUnkButtonForm::On0x0041b9c0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0041bdd0
-void CUnkButtonForm::On0x0041bdd0()
+// FUNCTION: KNIGHTRIDER 0x0041bdd0
+void CUnkButtonForm::On0x0041bdd0(void* p_sender)
 {
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2b4)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2dc)))->Unk0x8c(true);
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x318)))->Unk0x8c(true);
 }
 
-// STUB: KNIGHTRIDER 0x0041bf00
-void CUnkButtonForm::On0x0041bf00()
+// FUNCTION: KNIGHTRIDER 0x0041bf00
+void CUnkButtonForm::On0x0041bf00(void* p_sender)
 {
+    if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c))) {
+        CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)));
+        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00540660
@@ -66,9 +231,13 @@ void CUnkButtonForm::On0x00540660()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00540770
-void CUnkButtonForm::On0x00540770()
+// FUNCTION: KNIGHTRIDER 0x00540770
+void CUnkButtonForm::On0x00540770(void* p_sender)
 {
+    if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298))) {
+        CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)));
+        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00541570
@@ -129,9 +298,24 @@ void CUnkButtonForm::On0x00542470(void* p_sender)
     Unk0xb8();
 }
 
-// STUB: KNIGHTRIDER 0x00544740
-void CUnkButtonForm::On0x00544740()
+// FUNCTION: KNIGHTRIDER 0x00544740
+void CUnkButtonForm::On0x00544740(void* p_sender)
 {
+    Unk0xac();
+    if (!reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053ba40(13)) {
+        reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053b9e0();
+        reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053ba00(13);
+    }
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540820(2);
+        CUnkButtonForm* page1 = Unk0x0053e660();
+        page1->Unk0x00540820(1);
+    }
+    CUnkRangeOwner* range = reinterpret_cast<CUnkRangeOwner*>(Pointer(0x2c4));
+    int high = range->m_high;
+    reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053baa0(static_cast<float>(range->m_low));
+    reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053baf0(static_cast<float>(high));
 }
 
 // FUNCTION: KNIGHTRIDER 0x005447e0
@@ -207,29 +391,55 @@ void CUnkButtonForm::On0x00545910()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00545a80
-void CUnkButtonForm::On0x00545a80()
+// FUNCTION: KNIGHTRIDER 0x00545a80
+void CUnkButtonForm::On0x00545a80(void* p_sender)
 {
+    Int(0x284) = 4;
+    CUnkToggled* list = reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)));
+    list->Unk0x8c(reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x110() > 0);
 }
 
-// STUB: KNIGHTRIDER 0x00545af0
-void CUnkButtonForm::On0x00545af0()
+// FUNCTION: KNIGHTRIDER 0x00545af0
+void CUnkButtonForm::On0x00545af0(void* p_sender)
 {
+    reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x100();
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->Unk0x8c(false);
+    Unk0x0053e730(0, false);
+    Unk0x0053e730(1, false);
+    Unk0x0053e730(2, false);
 }
 
-// STUB: KNIGHTRIDER 0x00545b70
-void CUnkButtonForm::On0x00545b70()
+// FUNCTION: KNIGHTRIDER 0x00545b70
+void CUnkButtonForm::On0x00545b70(void* p_sender)
 {
+    int current = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_value;
+    Unk0x0053e570(Unk0x00545da0(current), reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x114(current));
 }
 
-// STUB: KNIGHTRIDER 0x00545bf0
-void CUnkButtonForm::On0x00545bf0()
+// FUNCTION: KNIGHTRIDER 0x00545bf0
+void CUnkButtonForm::On0x00545bf0(void* p_sender)
 {
+    CUnkControl* control = Control(0x43c);
+    if (control) {
+        control->IsKindOf(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20)); // the answer is not used
+    }
+    int chosen = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))->m_chosen;
+    if (chosen >= 0 && chosen < reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x110()) {
+        Unk0x00545da0(chosen)->Unk0x0049bdf0();
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00546f60
-void CUnkButtonForm::On0x00546f60()
+// FUNCTION: KNIGHTRIDER 0x00546f60
+void CUnkButtonForm::On0x00546f60(void* p_sender)
 {
+    Pointer(0x34)[0x8c] = 1;
+    Unk0xac();
+    Pointer(0x34)[0x8c] = 0;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(1);
+    }
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a898), Control(0x2d4)))->Unk0x94(true);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00546ff0
@@ -240,9 +450,17 @@ void CUnkButtonForm::On0x00546ff0(void* p_sender)
     Int(0x284) = 0xc;
 }
 
-// STUB: KNIGHTRIDER 0x00547020
-void CUnkButtonForm::On0x00547020()
+// FUNCTION: KNIGHTRIDER 0x00547020
+void CUnkButtonForm::On0x00547020(void* p_sender)
 {
+    reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0xa8();
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540980(1);
+    }
+    Unk0x0053e730(0, false);
+    Unk0x0053e730(1, false);
+    Unk0x0053e730(2, false);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00547070
@@ -324,19 +542,45 @@ void CUnkButtonForm::On0x00549b20()
     Unk0xb8();
 }
 
-// STUB: KNIGHTRIDER 0x0054a020
-void CUnkButtonForm::On0x0054a020()
+// FUNCTION: KNIGHTRIDER 0x0054a020
+void CUnkButtonForm::On0x0054a020(void* p_sender)
 {
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540980(2);
+        CUnkButtonForm* page1 = Unk0x0053e660();
+        page1->Unk0x00540980(1);
+    }
+    CUnkRangeOwner* range = reinterpret_cast<CUnkRangeOwner*>(Pointer(0x2c4));
+    int high = range->m_high;
+    reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053baa0(static_cast<float>(range->m_low));
+    reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053baf0(static_cast<float>(high));
 }
 
-// STUB: KNIGHTRIDER 0x0054a090
-void CUnkButtonForm::On0x0054a090()
+// FUNCTION: KNIGHTRIDER 0x0054a090
+void CUnkButtonForm::On0x0054a090(void* p_sender)
 {
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540820(2);
+    }
+    Int(0x284) = 0;
+    Unk0x0053e5c0(1);
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x304) = true;
+    Int(0x308) = 0;
 }
 
-// STUB: KNIGHTRIDER 0x0054ae70
-void CUnkButtonForm::On0x0054ae70()
+// FUNCTION: KNIGHTRIDER 0x0054ae70
+void CUnkButtonForm::On0x0054ae70(void* p_sender)
 {
+    Pointer(0x34)[0x8c] = 1;
+    Unk0xac();
+    Pointer(0x34)[0x8c] = 0;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(1);
+    }
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x2d4)))->Unk0x94(true);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0054af00
@@ -366,14 +610,25 @@ void CUnkButtonForm::On0x0054c730()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0054c870
-void CUnkButtonForm::On0x0054c870()
+// FUNCTION: KNIGHTRIDER 0x0054c870
+void CUnkButtonForm::On0x0054c870(void* p_sender)
 {
+    Int(0x284) = 0xc;
+    reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x324)))->Unk0x94(true);
 }
 
-// STUB: KNIGHTRIDER 0x0054c8d0
-void CUnkButtonForm::On0x0054c8d0()
+// FUNCTION: KNIGHTRIDER 0x0054c8d0
+void CUnkButtonForm::On0x0054c8d0(void* p_sender)
 {
+    reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0xa8();
+    *reinterpret_cast<int*>(Pointer(0x2c4) + 0x80) = 2;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540980(1);
+    }
+    Unk0x0053e730(0, false);
+    Unk0x0053e730(1, false);
+    Unk0x0053e730(2, false);
 }
 
 #pragma auto_inline(off)
@@ -450,21 +705,32 @@ void CUnkButtonForm::Unk0x00540980(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0054b730
+// FUNCTION: KNIGHTRIDER 0x0054b730
 int CUnkButtonForm::Unk0x0054b730()
 {
-    return 0;
+    int value = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x2d4)))->m_value;
+    CUnkRange* range = reinterpret_cast<CUnkRange*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x2d4)));
+    return static_cast<int>(static_cast<float>(value) / range->m_max * 100.0f);
 }
 
-// STUB: KNIGHTRIDER 0x0054b8d0
+// FUNCTION: KNIGHTRIDER 0x0054b8d0
 int CUnkButtonForm::Unk0x0054b8d0()
 {
-    return 0;
+    int value = reinterpret_cast<CUnkRange*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x2e8)))->m_value;
+    CUnkRange* range = reinterpret_cast<CUnkRange*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), Control(0x2e8)));
+    return static_cast<int>(static_cast<float>(value) / range->m_max * 100.0f);
 }
 
-// STUB: KNIGHTRIDER 0x00543b40
-void CUnkButtonForm::On0x00543b40()
+// FUNCTION: KNIGHTRIDER 0x00543b40
+void CUnkButtonForm::On0x00543b40(void* p_sender)
 {
+    Int(0x284) = 2;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page0 = Unk0x0053e660();
+        page0->Unk0x00540820(2);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x00543b70
@@ -495,3 +761,33 @@ void CUnkButtonForm::On0x005499c0(void* p_unk)
     reinterpret_cast<CLeaf0x005499e0*>(this)->Unk0x005499e0();
     *(int*)((char*)this + 0x2ac) = 1;
 }
+
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x0053b9e0
+void CUnkFormSlider::Unk0x0053b9e0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0053ba00
+void CUnkFormSlider::Unk0x0053ba00(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0049bdf0
+void CUnkFormItem::Unk0x0049bdf0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0053e570
+void CUnkButtonForm::Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_text)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00545da0
+CUnkFormItem* CUnkButtonForm::Unk0x00545da0(int p_index)
+{
+    return 0;
+}
+
+#pragma auto_inline(on)

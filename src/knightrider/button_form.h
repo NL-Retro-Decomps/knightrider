@@ -86,7 +86,17 @@ public:
     void Unk0x0053baa0(float p_value);
     void Unk0x0053baf0(float p_value);
     void Unk0x0053bbb0();
+    bool Unk0x0053ba40(int p_unk);
+    void Unk0x0053b9e0();
+    void Unk0x0053ba00(int p_unk);
 };
+
+class CUnkFormItem {
+public:
+    void Unk0x0049bdf0();
+};
+
+class DaviString;
 
 class CUnkButtonForm {
 public:
@@ -162,13 +172,15 @@ public:
     void Unk0x0053e5c0(char p_unk);
     void Unk0x005439f0();
     void Unk0x00549980();
-    void On0x00543b40();
+    void On0x00543b40(void* p_sender);
     void On0x00543b70();
     void On0x00543c80(void* p_unk);;
     void On0x005499c0(void* p_unk);;
     CUnkButtonForm* Unk0x0053e660();
     void Unk0x0053e730(int p_unk1, bool p_unk2);
     void Unk0x00540820(int p_unk);
+    CUnkFormItem* Unk0x00545da0(int p_index);
+    void Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_text);
     void Unk0x00540980(int p_unk);
     int Unk0x0054b730();
     int Unk0x0054b8d0();
@@ -179,16 +191,16 @@ public:
     CUnkCallList* CallList(int p_offset) { return reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(this) + p_offset); }
     CUnkControl* Control(int p_offset) { return *reinterpret_cast<CUnkControl**>(reinterpret_cast<char*>(this) + p_offset); }
 
-    void On0x0041b390();
+    void On0x0041b390(void* p_sender);
     void On0x0041b4d0(void* p_sender);
     void On0x0041b500(void* p_sender);
     void On0x0041b530(void* p_sender);
     void On0x0041b560(void* p_sender);
     void On0x0041b9c0();
-    void On0x0041bdd0();
-    void On0x0041bf00();
+    void On0x0041bdd0(void* p_sender);
+    void On0x0041bf00(void* p_sender);
     void On0x00540660();
-    void On0x00540770();
+    void On0x00540770(void* p_sender);
     void On0x00541570();
     void On0x00541780(void* p_sender);
     void On0x00542360(void* p_sender);
@@ -196,7 +208,7 @@ public:
     void On0x005423f0(void* p_sender);
     void On0x00542430(void* p_sender);
     void On0x00542470(void* p_sender);
-    void On0x00544740();
+    void On0x00544740(void* p_sender);
     void On0x005447e0(void* p_sender);
     void On0x00544800(void* p_sender);
     void On0x00544840(void* p_sender);
@@ -206,13 +218,13 @@ public:
     void On0x00544d20(void* p_sender);
     void On0x00544d30(void* p_sender);
     void On0x00545910();
-    void On0x00545a80();
-    void On0x00545af0();
-    void On0x00545b70();
-    void On0x00545bf0();
-    void On0x00546f60();
+    void On0x00545a80(void* p_sender);
+    void On0x00545af0(void* p_sender);
+    void On0x00545b70(void* p_sender);
+    void On0x00545bf0(void* p_sender);
+    void On0x00546f60(void* p_sender);
     void On0x00546ff0(void* p_sender);
-    void On0x00547020();
+    void On0x00547020(void* p_sender);
     void On0x00547070(void* p_sender);
     void On0x00547090(void* p_sender);
     void On0x005470b0(void* p_sender);
@@ -226,17 +238,17 @@ public:
     void On0x00549b00();
     void On0x00549b10();
     void On0x00549b20();
-    void On0x0054a020();
-    void On0x0054a090();
-    void On0x0054ae70();
+    void On0x0054a020(void* p_sender);
+    void On0x0054a090(void* p_sender);
+    void On0x0054ae70(void* p_sender);
     void On0x0054af00(void* p_sender);
     void On0x0054af40(void* p_sender);
     void On0x0054af80(void* p_sender);
     void On0x0054b0b0(void* p_sender);
     void On0x0054bda0();
     void On0x0054c730();
-    void On0x0054c870();
-    void On0x0054c8d0();
+    void On0x0054c870(void* p_sender);
+    void On0x0054c8d0(void* p_sender);
     void On0x0054c930(void* p_sender);
     void On0x0054ca70(void* p_sender);
     void On0x0054cbc0(void* p_sender);
