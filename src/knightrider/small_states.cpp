@@ -105,7 +105,6 @@ bool CUnkParts::Unk0x00529fc0()
     return false;
 }
 
-// GLOBAL: KNIGHTRIDER 0x00613b5c
 extern const float g_unk0x00613b5c;
 
 class CUnkFader {

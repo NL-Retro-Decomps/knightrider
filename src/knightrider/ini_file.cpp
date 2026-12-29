@@ -66,7 +66,6 @@ bool CDaviIniDiskFile::Save()
 // FUNCTION: KNIGHTRIDER 0x004db330
 void CDaviIniFile::WriteComments(CDaviIniFileWriterInterface* p_writer, const DaviString& p_text)
 {
-    // STRING: KNIGHTRIDER 0x00659468
     DaviString line("");
     if (p_text.Length() > 0) {
         p_writer->WriteLine("");
