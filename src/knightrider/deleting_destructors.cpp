@@ -9,6 +9,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "davi_array.h"
 
 #pragma auto_inline(off)
 
@@ -308,12 +309,16 @@ CAppGameStateLoading::~CAppGameStateLoading()
 // SYNTHETIC: KNIGHTRIDER 0x0040e830
 // CAppGameStateLoading::`scalar deleting destructor'
 
-class CAppGameStateMain {
+class CAppGameStateMain : public CAppGameState {
 public:
     virtual ~CAppGameStateMain();
+
+    CDaviRCPtr<CDaviRC> m_unk0x2c;
+    int m_unk0x30;
+    DaviString m_unk0x34;
 };
 
-// STUB: KNIGHTRIDER 0x00413eb0
+// FUNCTION: KNIGHTRIDER 0x00413eb0
 CAppGameStateMain::~CAppGameStateMain()
 {
 }
@@ -503,12 +508,15 @@ CKITTTurboBoostSystem::~CKITTTurboBoostSystem()
 // SYNTHETIC: KNIGHTRIDER 0x0042b3e0
 // CKITTTurboBoostSystem::`scalar deleting destructor'
 
-class CVehicleController {
+class CVehicleController : public CDaviObjectVirtual {
 public:
     virtual ~CVehicleController();
+
+    int m_unk0x04[2];
+    CDaviRCPtr<CDaviRC> m_unk0x0c;
 };
 
-// STUB: KNIGHTRIDER 0x0050b810
+// FUNCTION: KNIGHTRIDER 0x0050b810
 CVehicleController::~CVehicleController()
 {
 }
@@ -946,14 +954,35 @@ NiDaviPhysicsStreamable::~NiDaviPhysicsStreamable()
 // SYNTHETIC: KNIGHTRIDER 0x004d1e30
 // NiDaviPhysicsStreamable::`scalar deleting destructor'
 
+class CUnkActuator {
+public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void Unk0x18(int p_flags);
+};
+
+// VTABLE: KNIGHTRIDER 0x00613930
 class CForceSystemActuators {
 public:
     virtual ~CForceSystemActuators();
+
+    int m_unk0x04;
+    DaviArray<CUnkActuator*> m_actuators; // 0x08
 };
 
-// STUB: KNIGHTRIDER 0x004d2210
+// FUNCTION: KNIGHTRIDER 0x004d2210
 CForceSystemActuators::~CForceSystemActuators()
 {
+    for (int i = 0; i < m_actuators.Count(); i++) {
+        CUnkActuator* actuator = m_actuators[i];
+        if (actuator) {
+            actuator->Unk0x18(1);
+        }
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d21f0
@@ -988,9 +1017,11 @@ CVoiceManager::~CVoiceManager()
 // VTABLE: KNIGHTRIDER 0x00613af8
 class CSoundDef : public CDaviObjectVirtual {
 public:
+    CSoundDef(void* p_unk1, void* p_unk2);
     virtual ~CSoundDef();
 
-    int m_unk0x04[2];
+    int m_unk0x04;
+    void* m_sound; // 0x08
     DaviString m_unk0x0c;
     DaviString m_unk0x10;
 };
@@ -1003,49 +1034,62 @@ CSoundDef::~CSoundDef()
 // SYNTHETIC: KNIGHTRIDER 0x004d8e50
 // CSoundDef::`scalar deleting destructor'
 
+// Frees what the sound definition loaded: a function of the sound library, called through its pointer.
+// GLOBAL: KNIGHTRIDER 0x006adec0
+void(__stdcall* g_unk0x006adec0)(void*);
+
 // VTABLE: KNIGHTRIDER 0x00613b04
-class CSoundDef2d : public CUnkBase0x004d8d50 {
+class CSoundDef2d : public CSoundDef {
 public:
     CSoundDef2d(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDef2d();
 };
 
-// STUB: KNIGHTRIDER 0x004d8f90
+// FUNCTION: KNIGHTRIDER 0x004d8f90
 CSoundDef2d::~CSoundDef2d()
 {
+    if (m_sound) {
+        g_unk0x006adec0(m_sound);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d8f70
 // CSoundDef2d::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00613b10
-class CSoundDefMusic : public CUnkBase0x004d8d50 {
+class CSoundDefMusic : public CSoundDef {
 public:
     CSoundDefMusic(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDefMusic();
 };
 
-// STUB: KNIGHTRIDER 0x004d9000
+// FUNCTION: KNIGHTRIDER 0x004d9000
 CSoundDefMusic::~CSoundDefMusic()
 {
+    if (m_sound) {
+        g_unk0x006adec0(m_sound);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d8fe0
 // CSoundDefMusic::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00613b1c
-class CSoundDef3d : public CUnkBase0x004d8d50 {
+class CSoundDef3d : public CSoundDef {
 public:
     CSoundDef3d(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDef3d();
 };
 
-// STUB: KNIGHTRIDER 0x004d9090
+// FUNCTION: KNIGHTRIDER 0x004d9090
 CSoundDef3d::~CSoundDef3d()
 {
+    if (m_sound) {
+        g_unk0x006adec0(m_sound);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d9070
@@ -1278,21 +1322,21 @@ void NiParticleSystemNode::Unk0x00581360(float p_unk1, int p_unk2)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d8f50
-CSoundDef2d::CSoundDef2d(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+CSoundDef2d::CSoundDef2d(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
 {
 }
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d8fc0
-CSoundDefMusic::CSoundDefMusic(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+CSoundDefMusic::CSoundDefMusic(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
 {
 }
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d9050
-CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CUnkBase0x004d8d50(p_unk1, p_unk2)
+CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
 {
 }
 

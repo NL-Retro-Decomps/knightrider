@@ -9,12 +9,6 @@ class DaviString;
 class CKittVehicle;
 class CPlayerVehicle;
 
-class CUnkBase0x004d8d50 {
-public:
-    CUnkBase0x004d8d50(void* p_unk1, void* p_unk2);
-    virtual ~CUnkBase0x004d8d50();
-};
-
 class CUnkBase0x0050ed30 {
 public:
     CUnkBase0x0050ed30(void* p_unk);
