@@ -1,4 +1,10 @@
+<div align="center">
+
 # Knight Rider: The Game
+
+[![Build and compare](https://github.com/NL-Retro-Decomps/knightrider/actions/workflows/build.yml/badge.svg)](https://github.com/NL-Retro-Decomps/knightrider/actions/workflows/build.yml)
+[![CI](https://github.com/NL-Retro-Decomps/knightrider/actions/workflows/ci.yml/badge.svg)](https://github.com/NL-Retro-Decomps/knightrider/actions/workflows/ci.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 <!-- status -->
 | Matching | Port | Progress |
@@ -6,9 +12,12 @@
 | 3,184 of 7,664 functions, 11.9% of the bytes | Not started | [knightrider.retrodecomps.nl](https://knightrider.retrodecomps.nl) |
 <!-- /status -->
 
-**The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.
+<img src="docs/media/cover.jpg" width="220" alt="Box cover of Knight Rider: The Game: a black car with its headlights on, against a background that goes from black to red">
 
-<img src="docs/media/cover.jpg" align="right" width="200" alt="Box cover of Knight Rider: The Game: a black car with its headlights on, against a background that goes from black to red">
+</div>
+
+> [!IMPORTANT]
+> **The game is not included.** You need your own copy of the Knight Rider: The Game CD. Nothing here changes or redistributes the original files.
 
 A matching decompilation of **Knight Rider: The Game** (Davilex, 2002, Windows, the American release): its source code, written again until it compiles to exactly the same machine code as the program on the CD.
 
@@ -18,13 +27,25 @@ The game is one program, `Knight Rider.exe`, written in C++ and compiled with Vi
 
 There is no port yet: see [the plan](docs/PLAN.md).
 
+## How it works
+
+```mermaid
+flowchart LR
+    SRC["src/knightrider/ (C++ source)"]
+    VC6["Visual C++ 6.0 SP3 (Wine)"]
+    CMP["reccmp vs orig/Knight Rider.exe"]
+    SCOPE["Davilex code: 7,435 functions (1,127,055 bytes)"]
+
+    SRC --> VC6 --> CMP --> SCOPE
+```
+
+What counts is Davilex's own code: 1,127,055 bytes in 7,435 functions. NetImmerse, Ipion and Microsoft's runtime do not count. Neither do 20 KB that the disc's copy protection scrambled, because nobody can compare those with this disc. [docs/research/discoveries.md](docs/research/discoveries.md) has the borders and the evidence.
+
 ## Matching decompilation
 
 ```sh
 tools/check.sh      # build, compare every function with the original, print the progress
 ```
-
-What counts is Davilex's own code: 1,127,055 bytes in 7,435 functions. NetImmerse, Ipion and Microsoft's runtime do not count. Neither do 20 KB that the disc's copy protection scrambled, because nobody can compare those with this disc. [docs/research/discoveries.md](docs/research/discoveries.md) has the borders and the evidence.
 
 ## Setup
 
@@ -52,13 +73,16 @@ tools/setup.sh      # says what is still missing, and checks that your version o
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to help, and [docs/PLAN.md](docs/PLAN.md) what is next.
 
-## Credits
+<details>
+<summary><strong>Credits</strong></summary>
 
 - The game: Davilex Games, 2002, under license from Universal.
 - The box cover belongs to its rights holders and is shown to identify the game. The picture comes from the web shop bol.com.
 - [reccmp](https://github.com/isledecomp/reccmp), from the LEGO Island decompilation, compares our build with the original. We use [our fork](https://github.com/NL-Retro-Decomps/reccmp).
 - The build, the function finder and the library matching come from [Vakantie Racer](https://github.com/NL-Retro-Decomps/vakantieracer), [Grachten Racer](https://github.com/NL-Retro-Decomps/grachtenracer) and [A2 Racer II](https://github.com/NL-Retro-Decomps/a2racer2).
 - [Capstone](https://www.capstone-engine.org) disassembles, and [Wine](https://www.winehq.org) runs the compiler.
+
+</details>
 
 ## License
 
