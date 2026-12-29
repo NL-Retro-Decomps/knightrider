@@ -1,3 +1,7 @@
+#include "davi_string.h"
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
+#include "davi_array.h"
 #include "menu_control_field.h"
 
 // Constructors of four classes of menu objects that hold a value. The class names are not known; these and
@@ -96,3 +100,97 @@ CUnkValue0x004a81b0::CUnkValue0x004a81b0(const DaviString& p_name, int p_value, 
     : CUnkNamedValue(p_name, p_flag), m_held(p_value)
 {
 }
+
+// The elements' destructor is called, not put in place.
+class CFixedProperty;
+
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr();
+
+    CFixedProperty* m_object;
+};
+
+// Two of the menu properties (CDaviMenuProperty<T> in the game), only as far as their destructors go.
+// VTABLE: KNIGHTRIDER 0x006110f4
+class CDaviMenuPropertyInt : public CDaviObjectVirtual {
+public:
+    CDaviMenuPropertyInt();
+
+    int m_unk0x04[2];
+    DaviString m_name; // 0x0c
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
+    int m_values[3]; // 0x2c
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviMenuPropertyInt::CDaviMenuPropertyInt()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00499cf0
+// CDaviMenuPropertyInt::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006111b8
+class CDaviMenuPropertyString : public CDaviObjectVirtual {
+public:
+    CDaviMenuPropertyString();
+
+    int m_unk0x04[2];
+    DaviString m_name; // 0x0c
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
+    DaviString m_values[3]; // 0x2c
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviMenuPropertyString::CDaviMenuPropertyString()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00491b40
+// CDaviMenuPropertyString::`scalar deleting destructor'
+
+// Only the reference count of the node, as in menu_property_node.cpp.
+class NiNode {
+public:
+    virtual ~NiNode();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// VTABLE: KNIGHTRIDER 0x006115e8
+class CDaviMenuPropertyNode : public CDaviObjectVirtual {
+public:
+    CDaviMenuPropertyNode();
+
+    int m_unk0x04[2];
+    DaviString m_name; // 0x0c
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
+    CDaviRCPtr<NiNode> m_values[3]; // 0x2c
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviMenuPropertyNode::CDaviMenuPropertyNode()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a87e0
+// CDaviMenuPropertyNode::`scalar deleting destructor'

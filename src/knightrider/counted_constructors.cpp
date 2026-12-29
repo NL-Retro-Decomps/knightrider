@@ -42,27 +42,54 @@ CVehicleSireneAdapter::CVehicleSireneAdapter(const DaviString& p_name)
 {
 }
 
+class CDaviGameObject;
+
+// The rows' elements are destroyed by a call.
+template <class T>
+class CDaviObjectPtr;
+
+template <>
+class CDaviObjectPtr<CDaviGameObject> {
+public:
+    ~CDaviObjectPtr();
+
+    void* m_proxy;
+};
+
+// What the lantern's owner pointer counts; its release does not mark the count.
+class CUnkLanternOwner {
+public:
+    virtual ~CUnkLanternOwner();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x006162a0
 class CGOLantern : public CDaviRC {
 public:
     CGOLantern(CDaviRC* p_owner, void* p_unk);
-    virtual ~CGOLantern();
 
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
+    DaviArray<int> m_unk0x08;
+    DaviArray<CDaviObjectPtr<CDaviGameObject> > m_unk0x14;
     void* m_unk0x20;
     int m_unk0x24;
-    CDaviRCPtr<CDaviRC> m_owner; // 0x28
+    CDaviRCPtr<CUnkLanternOwner> m_owner; // 0x28
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0052c810
+// CGOLantern::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0052c7d0
 CGOLantern::CGOLantern(CDaviRC* p_owner, void* p_unk)
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(p_unk),
-      m_unk0x24(0), m_owner(p_owner)
+    : m_unk0x20(p_unk), m_unk0x24(0), m_owner(reinterpret_cast<CUnkLanternOwner*>(p_owner))
 {
 }
 

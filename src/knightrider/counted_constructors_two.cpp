@@ -76,21 +76,22 @@ CScore::CScore(const DaviString& p_name, int p_value) : m_name(p_name), m_value(
 class CFixedTable : public CDaviRC {
 public:
     CFixedTable(const DaviString& p_name);
-    virtual ~CFixedTable();
+    // Does not match yet: the rows' release is put in place here.
 
     DaviString m_name; // 0x08
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x0c;
+    CDaviRCPtr<CDaviRC> m_unk0x18;
     DaviString m_unk0x1c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043fb40
 CFixedTable::CFixedTable(const DaviString& p_name)
-    : m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
+    : m_name(p_name)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x0043fb80
+// CFixedTable::`scalar deleting destructor'
 
 class CUnkVendorItem {
 public:
