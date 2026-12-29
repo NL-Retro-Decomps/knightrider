@@ -3,7 +3,6 @@
 
 #include <math.h>
 #include <string.h>
-#include <typeinfo.h>
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -2223,5 +2222,142 @@ void CUnkLazyRow::Unk0x004d1ef0()
 {
     if (!m_row) {
         m_row = reinterpret_cast<CUnkEmptyRow*>(new DaviArray<int>);
+    }
+}
+
+class CUnkStopped {
+public:
+    void Unk0x0058ff70();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0058ff70
+void CUnkStopped::Unk0x0058ff70()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkVoice : public CUnkFreedItem {
+public:
+    CUnkStopped* m_sound; // 0x08
+};
+
+class CUnkThreeVoices {
+public:
+    void Unk0x00480a00();
+
+    char m_unk0x00[0x90];
+    CUnkVoice* m_voices[3]; // 0x90
+};
+
+// Stops the three voices and lets go of them.
+// FUNCTION: KNIGHTRIDER 0x00480a00
+void CUnkThreeVoices::Unk0x00480a00()
+{
+    for (int i = 0; i < 3; i++) {
+        if (m_voices[i]) {
+            m_voices[i]->m_sound->Unk0x0058ff70();
+        }
+        if (m_voices[i]) {
+            m_voices[i]->Release();
+        }
+        m_voices[i] = 0;
+    }
+}
+
+void Unk0x00574250(void* p_sound, int p_first, int p_on, int p_last);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00574250
+void Unk0x00574250(void* p_sound, int p_first, int p_on, int p_last)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkSwitched {
+public:
+    void Unk0x004e74a0(bool p_on);
+    void* Sound() const { return m_has ? m_sound : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_has; // 0x94
+    char m_unk0x95[3];
+    void* m_sound; // 0x98
+    char m_unk0x9c[0x114 - 0x9c];
+    bool m_on; // 0x114
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e74a0
+void CUnkSwitched::Unk0x004e74a0(bool p_on)
+{
+    if (m_on != p_on) {
+        Unk0x00574250(Sound(), 1, p_on != 0, 1);
+        m_on = p_on;
+    }
+}
+
+struct CUnkFullRecord {
+    CUnkFullRecord(const CUnkFullRecord& p_other);
+
+    CUnkTagged m_tag; // 0x00
+    int m_unk0x04;
+    DaviString m_name; // 0x08
+    CUnkThree m_place; // 0x0c
+    int m_unk0x18;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00518080
+CUnkFullRecord::CUnkFullRecord(const CUnkFullRecord& p_other)
+    : m_tag(p_other.m_tag), m_unk0x04(p_other.m_unk0x04), m_name(p_other.m_name), m_place(p_other.m_place),
+      m_unk0x18(p_other.m_unk0x18)
+{
+}
+
+class CUnkMinePart {
+public:
+    void Unk0x004e7340(int p_unk); // mine_states.cpp
+};
+
+class CUnkDrawn {
+public:
+    void Unk0x004e7440(); // leaf_methods_six.cpp
+};
+
+class CUnkRedrawn {
+public:
+    void Unk0x004e7280(bool p_now);
+
+    char m_unk0x00[0x104];
+    bool m_shown; // 0x104
+    char m_unk0x105[0x1e4 - 0x105];
+    bool m_dirty; // 0x1e4
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e7280
+void CUnkRedrawn::Unk0x004e7280(bool p_now)
+{
+    if (p_now) {
+        if (!m_shown || m_dirty) {
+            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(0);
+            reinterpret_cast<CUnkDrawn*>(this)->Unk0x004e7440();
+            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(1);
+        }
+    }
+    else {
+        m_dirty = true;
+    }
+}
+
+struct CUnkRowOwner {
+    CDaviRCPtr<CUnkFreedItem> m_owner; // 0x00
+    DaviArray<int> m_row;              // 0x04
+};
+
+// Takes apart a row of them.
+// FUNCTION: KNIGHTRIDER 0x004b42f0
+void Unk0x004b42f0(CUnkRowOwner* p_from, CUnkRowOwner* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CUnkRowOwner();
     }
 }
