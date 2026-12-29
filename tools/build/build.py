@@ -97,14 +97,10 @@ def build(name):
         return True
     linked.unlink(missing_ok=True)
     exe.unlink(missing_ok=True)
-    # The objects go to LINK in a response file: with a few hundred of them the command line passes the
-    # 32767 characters Windows allows, and LINK then fails without a message.
-    response = out / 'obj' / 'link.rsp'
-    response.write_text(''.join(f'"{winpath(o)}"\n' for o in objs))
     # /FORCE:UNRESOLVED: a partly written program links, so that its functions can be compared.
     r = subprocess.run([str(MSVC), 'LINK', '/SUBSYSTEM:WINDOWS', '/DEBUG', '/DEBUGTYPE:CV', '/INCREMENTAL:NO',
                         '/FORCE:UNRESOLVED', '/PDB:' + winpath(exe.with_suffix('.pdb')), '/OUT:' + winpath(exe),
-                        '@' + winpath(response), *conf['libs']], capture_output=True, text=True)
+                        *map(winpath, objs), *conf['libs']], capture_output=True, text=True)
     lines = [x for x in (r.stdout + r.stderr).splitlines() if x.strip()]
     missing = [x for x in lines if 'LNK2001' in x or 'LNK2019' in x]
     print('\n'.join(x for x in lines if x not in missing and 'LNK4088' not in x))
