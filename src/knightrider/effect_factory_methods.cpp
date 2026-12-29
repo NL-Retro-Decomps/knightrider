@@ -348,9 +348,36 @@ void Unk0x004e9200(CDaviGameState* p_node, int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f8e50
-void __cdecl Unk0x004f8e50()
+struct CUnkFadeInfo;
+
+class CUnkFader {
+public:
+    void Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info); // effect_updates.cpp
+};
+
+// The effect a body belongs to, as far as the callback reads it.
+class CUnkBodyEffect {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38();
+    virtual bool V3c();
+
+
+    char m_unk0x04[0xe0 - 4];
+    CUnkFader m_fader; // 0xe0
+};
+
+struct CUnkCollidingBody {
+    char m_unk0x00[0x30];
+    CUnkBodyEffect* m_effect; // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f8e50
+void __cdecl Unk0x004f8e50(int p_unk, const CUnkCollidingBody* p_body)
 {
+    CUnkBodyEffect* effect = p_body->m_effect;
+    effect->m_fader.Unk0x004f0850(p_unk, reinterpret_cast<const CUnkFadeInfo*>(p_body));
+    reinterpret_cast<CAppGameObjectDedicated*>(effect)->Unk0x004b7b40(effect->V3c());
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f8e80

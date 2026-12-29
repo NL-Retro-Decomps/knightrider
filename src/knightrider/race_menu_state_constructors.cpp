@@ -69,10 +69,28 @@ CRaceMenuStateBase::CRaceMenuStateBase(int p_state, CDaviRCPtr<CUnkHeld> p_held)
 }
 #pragma auto_inline(on)
 
-// STUB: KNIGHTRIDER 0x0051d610
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held); // matched in small_methods2.cpp
+};
+
+// The window the state shows, as far as the call below shows it.
+class CUnkShownWindow {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54(), V58(), V5c();
+    virtual void V60(), V64(), V68(), V6c(), V70(), V74(), V78(), V7c(), V80(), V84(), V88();
+    virtual void V8c(int p_unk);
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0051d610
 void CRaceMenuStateWindow::Unk0x0051d610()
 {
+    reinterpret_cast<CUnkShownWindow*>(m_unk0x2c)->V8c(1);
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0051d1b0
 CRaceMenuStateRequester::CRaceMenuStateRequester(CRaceMenuStateWindow* p_window, int p_unk)

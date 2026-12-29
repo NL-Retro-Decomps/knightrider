@@ -263,6 +263,7 @@ struct CUnkPlayerSettingsPart {
 class CUnkPickingForm {
 public:
     void Unk0x00549520();
+    void Unk0x005494f0(int p_unk);
 };
 
 static inline CUnk0x00530ce0* Unk0x00549520Slots(CUnkSoundSettings* p_settings)
@@ -270,6 +271,19 @@ static inline CUnk0x00530ce0* Unk0x00549520Slots(CUnkSoundSettings* p_settings)
     return reinterpret_cast<CUnk0x00530ce0*>(&p_settings->m_unk0x1b0);
 }
 
+// FUNCTION: KNIGHTRIDER 0x005494f0
+void CUnkPickingForm::Unk0x005494f0(int p_unk)
+{
+    int& state = reinterpret_cast<int*>(this)[0x284 / 4];
+    if (state == 11) {
+        state = 4;
+        if (p_unk == 1) {
+            Unk0x00549520();
+        }
+    }
+}
+
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00549520
 void CUnkPickingForm::Unk0x00549520()
 {
@@ -280,6 +294,7 @@ void CUnkPickingForm::Unk0x00549520()
     form->m_view->m_unk0x8c = false;
     reinterpret_cast<CUnkPlayerSettingsPart*>(form->m_settings)->m_state = 3;
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00548e90
 void CUnkButtonForm::On0x00548e90(void* p_sender)

@@ -336,10 +336,22 @@ int CUnkPlayerSlot::Unk0x00530a30()
     return reinterpret_cast<CUnk0x00530cd0*>(*reinterpret_cast<void**>(slot->m_unk0x08))->Unk0x00530cd0();
 }
 
-// STUB: KNIGHTRIDER 0x0043fc80
+class CUnk0x0043fc20 {
+public:
+    int Unk0x0043fc20(int p_number); // leaf_methods_lookups.cpp
+};
+
+struct CUnkMissionRows {
+    char m_unk0x00[0x0c];
+    CUnkMissionRef* m_rows; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fc80
 CUnkMissionRef CUnk0x0043fc80::Unk0x0043fc80(int p_id)
 {
-    return CUnkMissionRef();
+    int index = reinterpret_cast<CUnk0x0043fc20*>(this)->Unk0x0043fc20(p_id);
+    CUnkMissionRef* row = &reinterpret_cast<CUnkMissionRows*>(this)->m_rows[index];
+    return *row;
 }
 
 struct CUnkCampaignStore {

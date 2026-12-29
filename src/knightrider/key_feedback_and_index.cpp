@@ -2,6 +2,8 @@
 
 #pragma auto_inline(off)
 
+#include "ini_file.h"
+
 class CDaviInputManager {
 public:
     bool Unk0x004c71a0(unsigned short p_unk1, unsigned short p_unk2);
@@ -137,4 +139,33 @@ void Unk0x004dfa30(CUnkSixValues* p_first, CUnkSixValues* p_last, CUnkSixValues*
     while (p_first != p_last) {
         *--p_end = *--p_last;
     }
+}
+
+struct CUnkKeyed;
+
+class CUnkKeyedList {
+public:
+    CUnkKeyed* Unk0x00531ee0(int p_key); // leaf_methods_five.cpp
+};
+
+// Looks up the list of times and then the time in it. The linker folded the list's getter with
+// CDaviIniFile::SectionCount.
+class CUnkTimeTables {
+public:
+    bool Unk0x00531f20(unsigned int p_time);
+    bool Unk0x00531f40(int p_key, unsigned int p_time);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00531f20
+bool CUnkTimeTables::Unk0x00531f20(unsigned int p_time)
+{
+    return reinterpret_cast<CUnkTimeList*>(reinterpret_cast<const CDaviIniFile*>(this)->SectionCount())
+        ->Unk0x005319b0(p_time, reinterpret_cast<int*>(&p_time));
+}
+
+// FUNCTION: KNIGHTRIDER 0x00531f40
+bool CUnkTimeTables::Unk0x00531f40(int p_key, unsigned int p_time)
+{
+    return reinterpret_cast<CUnkTimeList*>(reinterpret_cast<CUnkKeyedList*>(this)->Unk0x00531ee0(p_key))
+        ->Unk0x005319b0(p_time, reinterpret_cast<int*>(&p_time));
 }

@@ -749,9 +749,27 @@ void CUnkCallList::Add(CUnkButtonCall* p_call)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d36b0
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // car_settings.cpp
+
+class CUnkBankUser {
+public:
+    bool Unk0x004d3700(); // leaf_methods_lookups.cpp
+};
+
+// The sound as far as the call below shows it.
+class CUnkStartedSound {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14();
+    virtual void V18();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d36b0
 void CUnkFormSound::Unk0x004d36b0()
 {
+    if (reinterpret_cast<bool*>(g_unk0x0065b5f4)[0x38] && reinterpret_cast<CUnkBankUser*>(this)->Unk0x004d3700()) {
+        reinterpret_cast<CUnkStartedSound*>(this)->V18();
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00531740
