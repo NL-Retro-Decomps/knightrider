@@ -240,3 +240,71 @@ CGOSpecialZoneTrigger::CGOSpecialZoneTrigger(void* p_unk, CGOSpecialZoneTriggerT
       m_unk0x120(0), m_unk0x128(0), m_unk0x12c(0), m_unk0x134(0)
 {
 }
+
+class CGOHullType;
+
+class CGOHull : public CDaviGameObject {
+public:
+    CGOHull(void* p_unk, CGOHullType* p_type);
+
+    DaviString m_unk0xc4;
+    bool m_unk0xc8;
+    int m_unk0xcc;
+    bool m_unk0xd0;
+    int m_unk0xd4;
+    float m_unk0xd8;
+    int m_unk0xdc;
+    float m_unk0xe0;
+    float m_unk0xe4;
+    float m_unk0xe8;
+    float m_unk0xec;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00436b20
+CGOHull::CGOHull(void* p_unk, CGOHullType* p_type)
+    : CDaviGameObject(p_unk, p_type), m_unk0xc4("NoName"), m_unk0xc8(true), m_unk0xcc(0), m_unk0xd0(false),
+      m_unk0xd4(0), m_unk0xd8(0.75f), m_unk0xdc(0), m_unk0xe0(5.0f), m_unk0xe4(1.0f), m_unk0xe8(1.0f),
+      m_unk0xec(1.0f)
+{
+}
+
+extern const float g_unk0x00613b5c;
+
+class CEffectAnimationControllerType;
+
+// VTABLE: KNIGHTRIDER 0x006140ac
+class CEffectAnimationController : public CEffect {
+public:
+    CEffectAnimationController(void* p_unk, CEffectAnimationControllerType* p_type);
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    bool m_unk0xe0;
+    bool m_unk0xe1;
+    bool m_unk0xe2;
+    bool m_unk0xe3;
+    int m_unk0xe4;
+    float m_unk0xe8;
+    float m_unk0xec;
+    float m_unk0xf0;
+    bool m_unk0xf4;
+    int m_unk0xf8;
+    int m_unk0xfc;
+    int m_unk0x100;
+    int m_unk0x104;
+    int m_unk0x108;
+    int m_unk0x10c;
+    int m_unk0x110;
+    int m_unk0x114;
+    int m_unk0x118;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e9b60
+CEffectAnimationController::CEffectAnimationController(void* p_unk, CEffectAnimationControllerType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(true), m_unk0xe1(true),
+      m_unk0xe2(true), m_unk0xe3(false), m_unk0xe4(0), m_unk0xe8(g_unk0x00613b5c), m_unk0xec(g_unk0x00613b5c),
+      m_unk0xf0(1.0f), m_unk0xf4(true), m_unk0xf8(0), m_unk0xfc(0), m_unk0x100(0), m_unk0x104(-1), m_unk0x108(0),
+      m_unk0x10c(-1), m_unk0x110(4), m_unk0x114(0), m_unk0x118(0)
+{
+}
