@@ -13,6 +13,7 @@ class CKittVehicle {
 public:
     CKittVehicle(void* p_unk, CKittVehicleType* p_type);
     virtual ~CKittVehicle();
+    void Unk0x0042d7f0(int p_unk);
 };
 
 class CGeneralVehicle {
@@ -37,6 +38,7 @@ public:
     void Unk0x00439830(int p_unk); // motion_recorder_and_casts.cpp
     CVehicleMotionRecorder(); // leaf_constructors_engine.cpp
     virtual ~CVehicleMotionRecorder();
+    virtual void Unk0x04(int p_first, void* p_second); // name guessed
 };
 
 class CDaviCameraPropertyStatic {
@@ -83,6 +85,7 @@ public:
     CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type);
     virtual ~CRecordedVehicle();
     void Unk0x0043a2d0();
+    void Unk0x0043a300(int p_unk); // name guessed
 
     char m_unk0x04[0x594 - 4];
     DaviString m_unk0x594;
@@ -130,6 +133,12 @@ public:
     char m_unk0x04[8];
     CDaviRCPtr<CUnkHeld> m_unk0x0c;
 };
+
+#pragma auto_inline(off) // keep this STUB out of line so the caller still calls it
+// STUB: KNIGHTRIDER 0x0042d7f0
+void CKittVehicle::Unk0x0042d7f0(int p_unk)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00438d90
 CAppCameraPropertyStaticDisableKitt::CAppCameraPropertyStaticDisableKitt() : CDaviCameraPropertyStatic("")
@@ -199,6 +208,13 @@ void CRecordedVehicle::Unk0x0043a2d0()
         reinterpret_cast<CUnk0x00439800*>(&m_unk0x598)->Unk0x00439800();
         m_unk0x598.Unk0x00439830(reinterpret_cast<int>(&m_unk0x594));
     }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0043a300 // name guessed
+void CRecordedVehicle::Unk0x0043a300(int p_unk)
+{
+    Unk0x0042d7f0(p_unk);
+    m_unk0x598.Unk0x04(p_unk, this);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a670
