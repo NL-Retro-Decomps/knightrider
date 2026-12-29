@@ -1176,13 +1176,7 @@ public:
     virtual ~CAudibleVehicleEngine();
 };
 
-// STUB: KNIGHTRIDER 0x004fd2b0
-CAudibleVehicleEngine::~CAudibleVehicleEngine()
-{
-}
 
-// SYNTHETIC: KNIGHTRIDER 0x004fd290
-// CAudibleVehicleEngine::`scalar deleting destructor'
 
 class CUnk0x0051e0a0;
 extern CUnk0x0051e0a0 g_unk0x0065ad38;
