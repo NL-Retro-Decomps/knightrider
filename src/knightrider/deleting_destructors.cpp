@@ -203,19 +203,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
 
-class CAppGameStateBriefing {
-public:
-    virtual ~CAppGameStateBriefing();
-};
-
-// STUB: KNIGHTRIDER 0x0040b8e0
-CAppGameStateBriefing::~CAppGameStateBriefing()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0040b8c0
-// CAppGameStateBriefing::`scalar deleting destructor'
-
 class CAppGameStateGame {
 public:
     virtual ~CAppGameStateGame();
@@ -676,19 +663,6 @@ NiDynamicEffectState::~NiDynamicEffectState()
 // SYNTHETIC: KNIGHTRIDER 0x004a9a50
 // NiDynamicEffectState::`scalar deleting destructor'
 
-class CDaviRaceChunk {
-public:
-    virtual ~CDaviRaceChunk();
-};
-
-// STUB: KNIGHTRIDER 0x004ad120
-CDaviRaceChunk::~CDaviRaceChunk()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ad100
-// CDaviRaceChunk::`scalar deleting destructor'
-
 class CDaviRaceChunkSystem {
 public:
     virtual ~CDaviRaceChunkSystem();
@@ -1092,19 +1066,6 @@ CRaceGameLevel::~CRaceGameLevel()
 // SYNTHETIC: KNIGHTRIDER 0x004e7c70
 // CRaceGameLevel::`scalar deleting destructor'
 
-class CEffectDeformer {
-public:
-    virtual ~CEffectDeformer();
-};
-
-// STUB: KNIGHTRIDER 0x004ef460
-CEffectDeformer::~CEffectDeformer()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ef440
-// CEffectDeformer::`scalar deleting destructor'
-
 class CEffectParticleNiCache {
 public:
     virtual ~CEffectParticleNiCache();
@@ -1215,13 +1176,7 @@ public:
     virtual ~CAudibleVehicleEngine();
 };
 
-// STUB: KNIGHTRIDER 0x004fd2b0
-CAudibleVehicleEngine::~CAudibleVehicleEngine()
-{
-}
 
-// SYNTHETIC: KNIGHTRIDER 0x004fd290
-// CAudibleVehicleEngine::`scalar deleting destructor'
 
 class CUnk0x0051e0a0;
 extern CUnk0x0051e0a0 g_unk0x0065ad38;
