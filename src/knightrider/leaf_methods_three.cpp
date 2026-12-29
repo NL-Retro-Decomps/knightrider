@@ -6180,12 +6180,48 @@ void CUnkMovingSound::Unk0x004d4370(const CUnkTriple3& p_position, const CUnkTri
 
 class CVoice2d;
 
+// A row whose block comes from the pools.
+template <class T>
+struct CUnkVoiceRow {
+    T* m_items;     // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+
+    void Free()
+    {
+        for (T* item = m_items; item != m_items + m_count; item++) {
+            item->~T();
+        }
+        T* items = m_items;
+        int capacity = m_capacity;
+        DaviMemory::Get()->Free(items, capacity * sizeof(void*));
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+};
+
 class CUnkVoiceFactory {
 public:
+    int m_unk0x00;
+    CUnkVoiceRow<void*> m_first;  // 0x04
+    CUnkVoiceRow<void*> m_second; // 0x10
+    CUnkVoiceRow<void*> m_third;  // 0x1c
+
     void Unk0x004d7630();
     CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c,
                             bool p_d);
 };
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d7630
+void CUnkVoiceFactory::Unk0x004d7630()
+{
+    m_first.Free();
+    m_second.Free();
+    m_third.Free();
+}
+#pragma auto_inline(on)
 
 struct CUnkSoundBank;
 
@@ -9638,3 +9674,29 @@ struct CUnkSelfDeleting {
 // TEMPLATE: KNIGHTRIDER 0x004c5970
 // DaviArray<CDaviRCPtr<CUnkSelfDeleting> >::Clear
 template class DaviArray<CDaviRCPtr<CUnkSelfDeleting> >;
+
+class CDaviInputDevice {
+public:
+    virtual bool Unk0x004c6770(int p_unk1, int p_unk2, int p_unk3, int p_unk4); // CDaviInputDevice.cpp
+};
+
+class CDaviDirectInputDevice {
+public:
+    bool Unk0x004c61e0(int p_first, int p_second, int p_third, int p_fourth);
+    void Unk0x004c61b0(int p_first);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c61b0
+void CDaviDirectInputDevice::Unk0x004c61b0(int p_first)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c61e0
+bool CDaviDirectInputDevice::Unk0x004c61e0(int p_first, int p_second, int p_third, int p_fourth)
+{
+    Unk0x004c61b0(p_first);
+    return reinterpret_cast<CDaviInputDevice*>(this)->CDaviInputDevice::Unk0x004c6770(
+        p_first, p_second, p_third, p_fourth);
+}
