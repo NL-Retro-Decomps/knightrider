@@ -2,6 +2,7 @@
 // class names, member names and method names are ours unless a comment says otherwise.
 
 #include <math.h>
+#include <string.h>
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -1589,4 +1590,264 @@ void CUnkModes::Unk0x00429470(int p_first, int p_second)
         Unk0x00429290(p_first, p_second);
         break;
     }
+}
+
+void Unk0x004f0340(void* p_target, float p_value); // effect_updates.cpp
+
+class CUnkPitched {
+public:
+    void Unk0x00529e10(float p_pitch);
+    void Unk0x00529a30();
+    void* Sound() const { return m_hasSound ? m_sound : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasSound; // 0x94
+    char m_unk0x95[3];
+    void* m_sound; // 0x98
+    char m_unk0x9c[0x120 - 0x9c];
+    float m_pitch; // 0x120
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00529a30
+void CUnkPitched::Unk0x00529a30()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00529e10
+void CUnkPitched::Unk0x00529e10(float p_pitch)
+{
+    if (p_pitch != m_pitch) {
+        m_pitch = p_pitch;
+        void* sound = Sound();
+        if (sound) {
+            Unk0x00529a30();
+            Unk0x004f0340(sound, p_pitch);
+        }
+    }
+}
+
+// The first member of the records below: a flag and a number in the same room. Its copy writes both.
+struct CUnkTagged {
+    CUnkTagged() {}
+    CUnkTagged(const CUnkTagged& p_other)
+    {
+        m_flag = p_other.m_flag;
+        m_number = p_other.m_number;
+    }
+
+    union {
+        char m_flag;
+        int m_number;
+    };
+};
+
+struct CUnkThree {
+    int m_x;
+    int m_y;
+    int m_z;
+};
+
+struct CUnkTaggedPlace {
+    CUnkTaggedPlace(const CUnkTaggedPlace& p_other);
+
+    CUnkTagged m_tag;                    // 0x00
+    CUnkThree m_place;                   // 0x04
+    int m_unk0x10;
+    CDaviRCPtr<CUnkFreedItem> m_owner; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b1ef0
+CUnkTaggedPlace::CUnkTaggedPlace(const CUnkTaggedPlace& p_other)
+    : m_tag(p_other.m_tag), m_place(p_other.m_place), m_unk0x10(p_other.m_unk0x10), m_owner(p_other.m_owner)
+{
+}
+
+struct CUnkTaggedName {
+    CUnkTagged m_tag;  // 0x00
+    DaviString m_name; // 0x04
+};
+
+// Moves tagged names to fresh room.
+// FUNCTION: KNIGHTRIDER 0x0043ca20
+CUnkTaggedName* Unk0x0043ca20(CUnkTaggedName* p_from, CUnkTaggedName* p_end, CUnkTaggedName* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkTaggedName(*p_from);
+        p_from->~CUnkTaggedName();
+        p_to++;
+    }
+    return p_to;
+}
+
+
+class CUnkFlagShower {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void Unk0x14(char p_on);
+
+    void Unk0x004a1b40(CDaviSettingInfo* p_setting);
+
+    char m_unk0x04[0x28];
+    char m_first;  // 0x2c
+    char m_second; // 0x2d
+    char m_third;  // 0x2e
+};
+
+// Does not match yet: the original reads the first letter in one instruction.
+// FUNCTION: KNIGHTRIDER 0x004a1b40
+void CUnkFlagShower::Unk0x004a1b40(CDaviSettingInfo* p_setting)
+{
+    char on = p_setting->Unk0x004dd850().Text()[0];
+    Unk0x14(on);
+    m_first = on;
+    m_second = on;
+    m_third = on;
+}
+
+class CUnkLoadSource {
+public:
+    CUnkFreedItem* Unk0x0058be40();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0058be40
+CUnkFreedItem* CUnkLoadSource::Unk0x0058be40()
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+extern int g_unk0x0065d208; // defined elsewhere: how the next object is loaded
+
+// Loads an object with the flag set for the time of the load.
+// FUNCTION: KNIGHTRIDER 0x0048e860
+CDaviRCPtr<CUnkFreedItem> Unk0x0048e860(CUnkLoadSource* p_source)
+{
+    int before = g_unk0x0065d208;
+    g_unk0x0065d208 = 1;
+    CDaviRCPtr<CUnkFreedItem> loaded = p_source->Unk0x0058be40();
+    g_unk0x0065d208 = before;
+    return loaded;
+}
+
+struct CUnkNamedRecord {
+    DaviString m_unk0x00[8];
+    DaviString m_name; // 0x20
+    int m_unk0x24[3];
+};
+
+class CUnkNamedRecords {
+public:
+    CUnkNamedRecord* Unk0x004d4480(const DaviString& p_name) const;
+
+    CUnkNamedRecord* m_records; // 0x00
+    int m_count;                // 0x04
+};
+
+// The record with a name, in any case of letters.
+// Does not match yet: the two names are read into other registers.
+// FUNCTION: KNIGHTRIDER 0x004d4480
+CUnkNamedRecord* CUnkNamedRecords::Unk0x004d4480(const DaviString& p_name) const
+{
+    for (int i = 0; i < m_count; i++) {
+        if (!_strcmpi(p_name.Text(), m_records[i].m_name.Text())) {
+            return &m_records[i];
+        }
+    }
+    return 0;
+}
+
+class CUnkNumberedA : public CDaviRC {
+public:
+    float Unk0x004c7780(int p_value);
+};
+
+class CUnkRoundRobinOwner {
+public:
+    CDaviRCPtr<CUnkNumberedA> Unk0x004c68b0(int p_number); // round_robin_rows.cpp
+    float Unk0x004c6610(int p_number, int p_value);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c7780
+float CUnkNumberedA::Unk0x004c7780(int p_value)
+{
+    return 0.0f;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c6610
+float CUnkRoundRobinOwner::Unk0x004c6610(int p_number, int p_value)
+{
+    CDaviRCPtr<CUnkNumberedA> item = Unk0x004c68b0(p_number);
+    return item->Unk0x004c7780(p_value);
+}
+
+struct CUnkTwoWords {
+    int m_first;
+    int m_second;
+};
+
+class CUnkWordList {
+public:
+    void Unk0x004d6770(const CUnkWordList& p_other);
+
+    CUnkTwoWords* m_items; // 0x00
+    int m_count;           // 0x04
+    int m_room;            // 0x08
+};
+
+// Fills an empty list with a copy of another.
+// FUNCTION: KNIGHTRIDER 0x004d6770
+void CUnkWordList::Unk0x004d6770(const CUnkWordList& p_other)
+{
+    int count = p_other.m_count;
+    if (count) {
+        m_items = static_cast<CUnkTwoWords*>(operator new(count * sizeof(CUnkTwoWords)));
+        m_room = count;
+        CUnkTwoWords* to = m_items;
+        const CUnkTwoWords* end = p_other.m_items + p_other.m_count;
+        for (const CUnkTwoWords* from = p_other.m_items; from != end; from++) {
+            new (to) CUnkTwoWords(*from);
+            to++;
+        }
+        m_count = p_other.m_count;
+    }
+}
+
+class CUnkBuiltPart;
+
+class CUnkPartHolder {
+public:
+    void Unk0x0050fab0(int p_unused, int p_value);
+
+    char m_unk0x00[0x280];
+    CDaviRCPtr<CDaviRC> m_part; // 0x280
+};
+
+class CUnkBuiltPart : public CDaviRC {
+public:
+    CUnkBuiltPart(CUnkPartHolder* p_holder, int p_value);
+
+    char m_unk0x08[0x70 - 0x08];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00514cd0
+CUnkBuiltPart::CUnkBuiltPart(CUnkPartHolder* p_holder, int p_value)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0050fab0
+void CUnkPartHolder::Unk0x0050fab0(int p_unused, int p_value)
+{
+    CUnkBuiltPart* part = new CUnkBuiltPart(this, p_value);
+    m_part = part;
 }
