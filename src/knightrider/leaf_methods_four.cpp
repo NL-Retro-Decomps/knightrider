@@ -515,3 +515,65 @@ void CUnkContactSender::Unk0x004cd410(CUnkContactEvent* p_event)
         other->m_callback(&contact, other);
     }
 }
+
+struct CUnkGlyph {
+    CUnkGlyph() : m_left(0), m_top(0), m_right(0), m_bottom(0), m_unk0x10(false), m_unk0x11(false) {}
+
+    float m_left;
+    float m_top;
+    float m_right;
+    float m_bottom;
+    bool m_unk0x10;
+    bool m_unk0x11;
+};
+
+extern float g_unk0x00610d7c;
+
+// VTABLE: KNIGHTRIDER 0x00610ed0
+class CDaviNiFont : public CDaviRC {
+public:
+    CDaviNiFont();
+    virtual ~CDaviNiFont();
+
+    DaviString m_unk0x08;
+    CUnkGlyph m_glyphs[0x100]; // 0x0c
+    DaviString m_unk0x140c;
+    DaviString m_unk0x1410;
+    int m_unk0x1414;
+    int m_unk0x1418;
+    int m_unk0x141c;
+    int m_unk0x1420;
+    int m_unk0x1424;
+    int m_unk0x1428;
+    float m_unk0x142c;
+    float m_unk0x1430;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486310
+CDaviNiFont::CDaviNiFont()
+    : m_unk0x1414(0), m_unk0x1418(0), m_unk0x141c(0), m_unk0x1420(0), m_unk0x1424(0), m_unk0x1428(0),
+      m_unk0x142c(g_unk0x00610d7c), m_unk0x1430(0.75f)
+{
+}
+
+// The name of a language by its number.
+class CUnkLanguages {
+public:
+    DaviString Unk0x0041a890(int p_language) const;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041a890
+DaviString CUnkLanguages::Unk0x0041a890(int p_language) const
+{
+    switch (p_language) {
+    case 0:
+        return "dutch";
+    case 1:
+        return "english";
+    case 2:
+        return "french";
+    case 3:
+        return "german";
+    }
+    return "";
+}
