@@ -47,6 +47,15 @@ void CListenerObject::Unk0x004cbb60(CUnkListenerArgument* p_unk) // name guessed
     }
 }
 
+// FUNCTION: KNIGHTRIDER 0x004cbb80
+void CListenerObject::Unk0x004cbb80(CUnkListenerArgument* p_unk) // name guessed
+{
+    CUnkPhysicalObject* object = p_unk->m_unk0x04->m_unk0xa4;
+    if (object) {
+        object->Unk0x004cd160(1);
+    }
+}
+
 // STUB: KNIGHTRIDER 0x004cd160
 void CUnkPhysicalObject::Unk0x004cd160(char p_unk)
 {
