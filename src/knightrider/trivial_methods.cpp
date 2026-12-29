@@ -1683,8 +1683,13 @@ bool CUnk0x005323b0::Unk0x005323b0()
     return m_unk0x14;
 }
 
+class CUnkCardMessageState {
+public:
+    float Unk0x005326c0();
+};
+
 // FUNCTION: KNIGHTRIDER 0x005326c0
-float Unk0x005326c0()
+float CUnkCardMessageState::Unk0x005326c0()
 {
     return g_unk0x00616620;
 }
