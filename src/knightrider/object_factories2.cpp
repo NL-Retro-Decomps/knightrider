@@ -57,9 +57,16 @@ CGOControllerChopper* CGOControllerChopperType::Unk0x00435ab0(void* p_unk)
 
 class CGOTogglePresenceType;
 
-class CGOTogglePresence {
+class CAppGameObjectDedicated {
+public:
+    virtual ~CAppGameObjectDedicated();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060fa90
+class CGOTogglePresence : public CAppGameObjectDedicated {
 public:
     CGOTogglePresence(void* p_unk, CGOTogglePresenceType* p_type);
+    void Unk0x00436420(int p_unk);
 
 private:
     char m_unk0x04[0x138];
@@ -119,7 +126,13 @@ bool CUnk0x00436cc0::Unk0x00436cc0(int p_unk0, int p_unk1)
 
 class CBattleVehicleType;
 
-class CBattleVehicle {
+class CGeneralVehicle {
+public:
+    virtual ~CGeneralVehicle();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060fbe4
+class CBattleVehicle : public CGeneralVehicle {
 public:
     CBattleVehicle(void* p_unk, CBattleVehicleType* p_type);
 
@@ -908,7 +921,7 @@ CGOControllerChopper::~CGOControllerChopper()
 // SYNTHETIC: KNIGHTRIDER 0x00435df0
 // CGOControllerChopper::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004363a0
+// FUNCTION: KNIGHTRIDER 0x004363a0
 CGOTogglePresence::~CGOTogglePresence()
 {
 }
@@ -932,7 +945,7 @@ CBattleVehicleType::~CBattleVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x00439f60
 // CBattleVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a070
+// FUNCTION: KNIGHTRIDER 0x0043a070
 CBattleVehicle::~CBattleVehicle()
 {
 }

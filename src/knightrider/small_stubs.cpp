@@ -68,4 +68,3 @@ void* __fastcall Unk0x004cbb00(void* p_this)
     *(void**)p_this = (void*)0x6135cc;
     return p_this;
 }
-

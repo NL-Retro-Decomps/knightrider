@@ -531,9 +531,10 @@ void CUnk0x00532ff0::Unk0x00533dc0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00533fa0
+// FUNCTION: KNIGHTRIDER 0x00533fa0
 void CUnk0x00532ff0::Unk0x00533fa0()
 {
+    Unk0x004be8a0(0x23, CDaviRCPtr<CUnkHeld>());
 }
 
 // STUB: KNIGHTRIDER 0x00534060
@@ -541,9 +542,10 @@ void CUnk0x00532ff0::Unk0x00534060()
 {
 }
 
-// STUB: KNIGHTRIDER 0x005340c0
+// FUNCTION: KNIGHTRIDER 0x005340c0
 void CUnk0x00532ff0::Unk0x005340c0()
 {
+    Unk0x004be8a0(0x29, CDaviRCPtr<CUnkHeld>());
 }
 
 class CUnk0x00533e50 { // name guessed
