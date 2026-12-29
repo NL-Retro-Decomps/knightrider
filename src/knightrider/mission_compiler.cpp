@@ -733,9 +733,55 @@ void CUnkScriptTrack::Unk0x0052d750()
     *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0xe0) = true;
 }
 
-// STUB: KNIGHTRIDER 0x0052df60
+// Matched in time_controller.cpp.
+class TimeController {
+public:
+    void SetAll(float p_value);
+};
+
+struct CUnkTimeControllerLink {
+    char m_unk0x00[8];
+    TimeController* m_target; // 0x08
+};
+
+struct CUnkTimeControllerRef {
+    TimeController* Get() const { return !m_link ? 0 : m_link->m_target; }
+
+    CUnkTimeControllerLink* m_link;
+};
+
+class CAppGameObjectDedicated : public CDaviGameObject {
+public:
+    char m_unk0x04[0x100 - 0x04];
+    CUnkTimeControllerRef m_timeController; // 0x100
+};
+
+struct CUnkGameObjectLink {
+    char m_unk0x00[8];
+    CDaviGameObject* m_object; // 0x08
+};
+
+struct CUnkGameObjectRef {
+    CDaviGameObject* Get() const
+    {
+        CDaviGameObject* object = reinterpret_cast<CDaviGameObject*>(m_link);
+        if (object) {
+            object = m_link->m_object;
+        }
+        return object;
+    }
+
+    CUnkGameObjectLink* m_link;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052df60
 void CGOController::Unk0x0052df60(float p_time)
 {
+    CUnkGameObjectRef& ref = *reinterpret_cast<CUnkGameObjectRef*>(reinterpret_cast<char*>(this) + 0xc8);
+    CAppGameObjectDedicated& object = dynamic_cast<CAppGameObjectDedicated&>(*ref.Get());
+    if (object.m_timeController.Get()) {
+        object.m_timeController.Get()->SetAll(p_time);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00437ac0
