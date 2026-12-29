@@ -66,6 +66,7 @@ public:
 class CGOTogglePresence : public CAppGameObjectDedicated {
 public:
     CGOTogglePresence(void* p_unk, CGOTogglePresenceType* p_type);
+    void Unk0x00436420(int p_unk);
 
 private:
     char m_unk0x04[0x138];

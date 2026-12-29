@@ -442,6 +442,7 @@ public:
     virtual ~CForceSystem();
 };
 
+// VTABLE: KNIGHTRIDER 0x0060f628
 class CKITTTurboBoostSystem : public CForceSystem {
 public:
     virtual ~CKITTTurboBoostSystem();
@@ -764,12 +765,22 @@ CDaviInputManager::~CDaviInputManager()
 // SYNTHETIC: KNIGHTRIDER 0x004c6ab0
 // CDaviInputManager::`scalar deleting destructor'
 
-class CDaviIOAction {
+// VTABLE: KNIGHTRIDER 0x006134a0
+class CDaviIOAction : public CDaviRC {
 public:
+    CDaviIOAction();
     virtual ~CDaviIOAction();
+
+    DaviString m_name; // 0x08
+    int m_id;          // 0x0c
 };
 
-// STUB: KNIGHTRIDER 0x004c7840
+// FUNCTION: KNIGHTRIDER 0x004c77f0
+CDaviIOAction::CDaviIOAction() : m_name(""), m_id(-1)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004c7840
 CDaviIOAction::~CDaviIOAction()
 {
 }

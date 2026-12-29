@@ -3,10 +3,14 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "davi_string.h"
+
 #pragma auto_inline(off)
 
-#include "davi_rc.h"
-#include "davi_string.h"
+class CDaviObjectVirtual {
+public:
+    virtual ~CDaviObjectVirtual() { }
+};
 
 class CAudibleVehicleEngineOnFire {
 public:
@@ -22,11 +26,11 @@ CAudibleVehicleEngineOnFire::~CAudibleVehicleEngineOnFire()
 // CAudibleVehicleEngineOnFire::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00614b88
-class CAudibleVehicleHorn : public CDaviRC {
+class CAudibleVehicleHorn : public CDaviObjectVirtual {
 public:
     virtual ~CAudibleVehicleHorn();
 
-    int m_unk0x08;
+    char m_unk0x04[8];
     DaviString m_unk0x0c;
 };
 
@@ -53,11 +57,11 @@ CAudibleVehicleSkid::~CAudibleVehicleSkid()
 // CAudibleVehicleSkid::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00614bbc
-class CAudibleVehicleTurbo : public CDaviRC {
+class CAudibleVehicleTurbo : public CDaviObjectVirtual {
 public:
     virtual ~CAudibleVehicleTurbo();
 
-    int m_unk0x08;
+    char m_unk0x04[8];
     DaviString m_unk0x0c;
 };
 
@@ -257,14 +261,27 @@ CRaceMenuWindowTree::~CRaceMenuWindowTree()
 // SYNTHETIC: KNIGHTRIDER 0x0051bcd0
 // CRaceMenuWindowTree::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00615594
 class CRaceMenuNavigator {
 public:
+    CRaceMenuNavigator();
     virtual ~CRaceMenuNavigator();
+
+    int m_unk0x04;
+    int m_unk0x08;
 };
 
-// STUB: KNIGHTRIDER 0x0051c7e0
+// FUNCTION: KNIGHTRIDER 0x0051c7a0
+CRaceMenuNavigator::CRaceMenuNavigator() : m_unk0x04(0)
+{
+    m_unk0x08 = -1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0051c7e0
 CRaceMenuNavigator::~CRaceMenuNavigator()
 {
+    m_unk0x04 = 0;
+    m_unk0x08 = -1;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051c7c0
@@ -311,9 +328,13 @@ private:
     CRaceMenuStateRequesterTarget* m_unk0x2c;
 };
 
-// STUB: KNIGHTRIDER 0x0051d220
+// FUNCTION: KNIGHTRIDER 0x0051d220
 CRaceMenuStateRequester::~CRaceMenuStateRequester()
 {
+    *(int*)((char*)this + 0x28) = 0;
+    *(int*)((char*)this + 0x30) = -1;
+    *(int*)((char*)this + 0x2c) = 0;
+
 }
 
 // name guessed

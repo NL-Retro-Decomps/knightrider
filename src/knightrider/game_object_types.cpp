@@ -2,6 +2,7 @@
 // names of the parameters and members are ours. The first constructor is small enough for the compiler to
 // put it in place in the others, as the original does.
 
+#include "davi_menu_node.h"
 #include "shared_bases.h"
 
 // FUNCTION: KNIGHTRIDER 0x004bdda0
@@ -13,6 +14,26 @@ CDaviGameObjectType::CDaviGameObjectType(const DaviString& p_name)
 // FUNCTION: KNIGHTRIDER 0x004b9a20
 CDaviGameObjectEntityType::CDaviGameObjectEntityType(const DaviString& p_name) : CDaviGameObjectType(p_name)
 {
+}
+
+// VTABLE: KNIGHTRIDER 0x00613068
+class CDaviGameObjectEntity : public CDaviGameObject {
+public:
+    CDaviGameObjectEntity(void* p_unk, CDaviGameObjectEntityType* p_type)
+        : CDaviGameObject(p_unk, p_type), m_unk0xc4(0), m_unk0xc8(0)
+    {
+    }
+
+private:
+    char m_unk0x04[0xc4 - 0x04];
+    void* m_unk0xc4; // 0xc4
+    void* m_unk0xc8; // 0xc8
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b9a70
+CDaviGameObjectEntity* CDaviGameObjectEntityType::Unk0x004b9a70(void* p_unk)
+{
+    return new CDaviGameObjectEntity(p_unk, this);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004bad90

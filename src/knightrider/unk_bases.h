@@ -25,7 +25,18 @@ public:
 #include "object_types.h"
 
 // VTABLE: KNIGHTRIDER 0x00614f0c
-class CPlayerVehicleType : public CUnkBase0x0050ed30 {
+class CVehicle;
+class CVehicleType {
+public:
+    CVehicleType(void* p_unk);
+    CVehicle* Unk0x0050ed60(void* p_unk);
+
+public:
+    virtual ~CVehicleType();
+};
+
+// VTABLE: KNIGHTRIDER 0x00614f0c
+class CPlayerVehicleType : public CVehicleType {
 public:
     CPlayerVehicleType(void* p_unk);
 public:

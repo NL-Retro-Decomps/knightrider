@@ -81,9 +81,15 @@ public:
     char m_unk0x00[0xb0];
 };
 
+extern const float g_unk0x00614968;
+extern const float g_unk0x0061496c;
+
 class CUnkBase0x0050a2a0 {
 public:
     CUnkBase0x0050a2a0();
+
+    float m_unk0x00;
+    float m_unk0x04;
 };
 
 class CUnkTable0x24 {
@@ -222,6 +228,9 @@ CUnkBase0x0052a040::CUnkBase0x0052a040()
 // As in deleting_destructors2.cpp.
 class CMemoryCardTarget {
 public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08(int p_unk0, int p_unk1);
     void Unk0x004be9a0(int p_unk0, int p_unk1);
 };
 
@@ -245,9 +254,10 @@ void CUnkHeld::Unk0x004be940(CDaviRCPtr<CUnkHeld> p_next)
     m_next = p_next;
 }
 
-// STUB: KNIGHTRIDER 0x004be9a0
+// FUNCTION: KNIGHTRIDER 0x004be9a0
 void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
 {
+    V08(p_unk0, p_unk1);
 }
 
 // STUB: KNIGHTRIDER 0x004c87d0

@@ -54,7 +54,6 @@ public:
     int m_unk0x44;
 };
 
-// VTABLE: KNIGHTRIDER 0x0060f628
 class CKITTTurboBoostSystem : public CForceSystem {
 public:
     CKITTTurboBoostSystem(int p_unk, const DaviString& p_name, CForceSystemType* p_type);

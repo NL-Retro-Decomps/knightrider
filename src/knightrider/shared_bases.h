@@ -6,10 +6,13 @@
 
 #include "object_types.h"
 
+class CDaviGameObjectEntity;
+
 // VTABLE: KNIGHTRIDER 0x00612e9c
 class CDaviGameObjectEntityType : public CDaviGameObjectType {
 public:
     CDaviGameObjectEntityType(const DaviString& p_name);
+    CDaviGameObjectEntity* Unk0x004b9a70(void* p_unk); // name guessed: vtable slot 5
 };
 
 // VTABLE: KNIGHTRIDER 0x00613f9c
