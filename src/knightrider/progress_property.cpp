@@ -72,9 +72,6 @@ public:
     CUnkControlRef* m_parent; // 0x2b0
 };
 
-// GLOBAL: KNIGHTRIDER 0x00633b28
-// ??_R0?AVCDaviMenuControl@@@8
-
 // GLOBAL: KNIGHTRIDER 0x00639d68
 // ??_R0?AVCDaviMenuControlProgressItem@@@8
 

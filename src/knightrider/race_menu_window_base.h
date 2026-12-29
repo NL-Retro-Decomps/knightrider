@@ -16,7 +16,6 @@ public:
     void Unk0x004a5bf0(CDaviMenuControlField* p_field);
 };
 
-// VTABLE: KNIGHTRIDER 0x0061596c
 class CRaceMenuWindowBase : public CDaviMenuWindow {
 public:
     virtual ~CRaceMenuWindowBase();

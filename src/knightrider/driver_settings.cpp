@@ -5,7 +5,6 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
-// GLOBAL: KNIGHTRIDER 0x00613b5c
 extern const float g_unk0x00613b5c;
 
 float Unk0x004de9a0(float p_from, float p_to);

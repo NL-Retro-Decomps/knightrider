@@ -280,7 +280,7 @@ struct CUnkTriple3;
 extern CUnkTriple3 g_unk0x0065ce60;
 
 // GLOBAL: KNIGHTRIDER 0x00612864
-float g_unk0x00612864;
+float g_unk0x00612864 = 10000.0f;
 
 struct CUnkSlotData {
     int m_unk0x04;

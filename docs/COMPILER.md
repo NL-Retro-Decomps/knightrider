@@ -62,6 +62,14 @@ Without `COMMON` the program still builds and the functions that match still mat
 - **`#pragma auto_inline(off)` must wrap the callee's definition, not the caller's.** `/Ob2` inlines a small same-file function unless the pragma is in scope where it is defined. Wrapping only the `new` factory left the constructor inlined; moving the pragma to the constructor's definition took 0x53ecf0 from 36.36% to 89.47% (`CFormButtonRequester`, constructor 0x53ed20).
 - **A `bool` that is made before a temporary is destroyed.** `cmp dword ptr [eax], 0` and `setne bl`, then the destructor, then `test bl, bl`, came from `state->GetChild() != 0` with `CDaviRCPtr::operator!=`. `GetChild().Get() != 0` kept the pointer in a register instead (`game_state_tree.cpp`, 0x4bec10).
 - **What is put in place is a matter of budget, so small forms count.** In the same walks, `return false` inside the loop (not `break`) and a `while` with the step at its end (not a `for`) decided which `Release` stayed a call of `CDaviRC::DeleteThis`. Read the flags through an inline `bool` method: it gives `mov`, `shr`, `test cl, 1`, a direct test of the bit field gives `test byte ptr`.
+- **`setge al` kept, then `setne dl`.** An inline function that returns `bool` through `if (a >= b) return true; return false;`, followed by `!= 0`, gives both (0x5154d0).
+- **`sete cl` with no `xor` before it** means that the value goes into a `bool` parameter (0x49b820).
+- **A loop count that stays in a register** was copied to a local first; used as a member, it is read on every round (0x4c6950).
+- **A source pointer that moves along** was written `*p++`, not `p[i]` (0x4c9da0).
+- **`add ecx, N`, `push esi` and a copy into the pointer argument** is a struct returned by value (0x4d3a60).
+- **`fld` and `fstp` for a `float` that is only copied** came from passing it through an inline function with a `float` parameter (0x510a20).
+- **`mov eax, 1` before the test** is a result that is set first and cleared in the `if` (0x4bbee0).
+- **A value, a default and the previous value stored in that order** came from a small template that holds a value, used as a member (0x4a6ce0).
 
 What did not match with any of these is in [compiler problems](research/compiler-problems.md).
 - **A `static` in an inline function has symbols too.** Where the function of the original is not virtual, put the `static` in an `inline` function next to it: it gets `?name@?1??Function@@...`, its guard `??_B...@51` and its `atexit` function `...$AV1@A`. Inlined, the code is the same, and a `// GLOBAL:` or `// SYNTHETIC:` with the symbol under it pairs them (0x4de250, `davi_language.cpp`).
