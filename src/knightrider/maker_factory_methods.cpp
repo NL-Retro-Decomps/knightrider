@@ -2,6 +2,8 @@
 // game's (from its RTTI); names with Unk in them, the members and the functions are ours.
 
 #include "app_game_object_dedicated.h"
+#include "davi_memory.h"
+#include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_setting.h"
 #include "davi_string.h"
@@ -145,6 +147,8 @@ class CDaviGameObject {
 public:
     char m_unk0x00[0x3c];
     int m_unk0x3c; // 0x3c
+
+    void Unk0x004b9740(void* p_unk, bool p_value);
 };
 
 class CUnk0x004bdeb0 {
@@ -520,6 +524,10 @@ public:
 
     void Unk0x004f43f0(void* p_state, CDaviIniFile* p_file, int p_a, int p_unk);
     void Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file);
+    void Unk0x004ec850(void* p_state);
+    void Unk0x004ec920(void* p_state);
+    void Unk0x004eca10(void* p_state, CDaviIniFile* p_file);
+    void Unk0x004f0bf0(void* p_state);
 
     char m_unk0x04[0xcc - 0x04];
     int m_unk0xcc;                  // 0xcc
@@ -605,3 +613,144 @@ CUnkEffectObject* CEffectTrailType::Unk0x004f9f40(
     return object;
 }
 
+// The reader of the bolt's points, at 0x118.
+class CUnkBoltPoints {
+public:
+    void Unk0x004ec1b0(CDaviIniFile* p_file);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ec1b0
+void CUnkBoltPoints::Unk0x004ec1b0(CDaviIniFile* p_file)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ec850
+void CUnkEffectObject::Unk0x004ec850(void* p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ec920
+void CUnkEffectObject::Unk0x004ec920(void* p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004eca10
+void CUnkEffectObject::Unk0x004eca10(void* p_state, CDaviIniFile* p_file)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004f0bf0
+void CUnkEffectObject::Unk0x004f0bf0(void* p_state)
+{
+}
+#pragma auto_inline(on)
+
+
+class CUnkModeUser {
+public:
+    int Unk0x004e9980() const; // tiny_methods2.cpp
+};
+
+class CUnkGlowEffect {
+public:
+    void Unk0x004f0f00(); // effect_updates.cpp
+};
+
+class CUnkReadThenDone {
+public:
+    void Unk0x004b8340(IniSection* p_section, void* p_unk); // tiny_calls2.cpp
+};
+
+// The animation of a texture's glow; its constructor is not written yet.
+class CUnkGlowAnimation : public CDaviRC {
+public:
+    CUnkGlowAnimation();
+
+    void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+
+    char m_unk0x08[0x1c - 0x08];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004b86b0
+CUnkGlowAnimation::CUnkGlowAnimation()
+{
+}
+#pragma auto_inline(on)
+
+class CEffectBoltType : public CUnk0x004bdeb0 {
+public:
+    CUnkEffectObject* Unk0x004ebea0(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CEffectRealTimeEnvMapType : public CUnk0x004bdeb0 {
+public:
+    CUnkEffectObject* Unk0x004f95e0(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CEffectGlowableTextureType : public CUnk0x004bdeb0 {
+public:
+    CUnkEffectObject* Unk0x004f0980(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+// Does not match yet: the mode is made a bool before it is passed on.
+// FUNCTION: KNIGHTRIDER 0x004ebea0
+CUnkEffectObject* CEffectBoltType::Unk0x004ebea0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    Unk0x004e9570(p_state.Get(), p_file);
+    CUnkEffectObject* object = static_cast<CUnkEffectObject*>(
+        Unk0x14(AddressOfName(DaviString::Format("EffectBolt%d", Number()))));
+    object->Unk0x40(p_state.Get(), p_file);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
+    reinterpret_cast<CUnkBoltPoints*>(reinterpret_cast<char*>(object) + 0x118)->Unk0x004ec1b0(p_file);
+    object->Unk0x004ec850(p_state.Get());
+    object->Unk0x004ec920(p_state.Get());
+    object->Unk0x004eca10(p_state.Get(), p_file);
+    if (object->m_unk0xd8.Get()) {
+        reinterpret_cast<CDaviGameObject*>(object)->Unk0x004b9740(object->m_unk0xd8.Get(), true);
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(
+        reinterpret_cast<CUnkModeUser*>(object)->Unk0x004e9980() != 0);
+    return object;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f95e0
+CUnkEffectObject* CEffectRealTimeEnvMapType::Unk0x004f95e0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    Unk0x004e9570(p_state.Get(), p_file);
+    CUnkEffectObject* object = static_cast<CUnkEffectObject*>(
+        Unk0x14(AddressOfName(DaviString::Format("EffectRealTimeEnvMap%d", Number()))));
+    object->Unk0x40(p_state.Get(), p_file);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
+    reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->Unk0x44());
+    return object;
+}
+
+// Does not match yet: the section and the animation are kept in each other's registers.
+// FUNCTION: KNIGHTRIDER 0x004f0980
+CUnkEffectObject* CEffectGlowableTextureType::Unk0x004f0980(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    Unk0x004e9570(p_state.Get(), p_file);
+    CUnkEffectObject* object = static_cast<CUnkEffectObject*>(
+        Unk0x14(AddressOfName(DaviString::Format("EffectGlowableTexture%d", Number()))));
+    object->Unk0x40(p_state.Get(), p_file);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
+    IniSection* section = p_file->FindSection("GlowAnimation");
+    if (section) {
+        CUnkGlowAnimation* animation = new CUnkGlowAnimation;
+        *reinterpret_cast<CDaviRCPtr<CUnkGlowAnimation>*>(&object->m_unk0xd4) = animation;
+        reinterpret_cast<CUnkReadThenDone*>(animation)->Unk0x004b8340(section, p_state.Get());
+        object->Unk0x004f0bf0(p_state.Get());
+        reinterpret_cast<CUnkGlowEffect*>(object)->Unk0x004f0f00();
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->Unk0x44());
+    return object;
+}
