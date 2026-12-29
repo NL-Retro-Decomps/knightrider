@@ -161,3 +161,17 @@ CUnkTarget* CGOTargetType::Unk0x004333a0(CDaviRCPtr<CDaviGameState> p_state, CDa
     return target;
 }
 
+class CUnk0x00517370 { // name guessed
+public:
+    ~CUnk0x00517370();
+
+    CUnkHullPart* m_object; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x00517370
+CUnk0x00517370::~CUnk0x00517370()
+{
+    if (m_object) {
+        m_object->Release();
+    }
+}

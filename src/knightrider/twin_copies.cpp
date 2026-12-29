@@ -1,0 +1,196 @@
+// Further copies of functions that other files already hold: the compiler wrote the same code more than
+// once. All names are ours unless noted; the class names of the classes with a virtual table are the game's.
+
+#include <stddef.h>
+
+#include "davi_rc.h"
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+// GLOBAL: KNIGHTRIDER 0x0065a878
+int g_unk0x0065a878;
+
+// GLOBAL: KNIGHTRIDER 0x0065a87c
+int g_unk0x0065a87c;
+
+// GLOBAL: KNIGHTRIDER 0x0065a880
+int g_unk0x0065a880;
+
+// FUNCTION: KNIGHTRIDER 0x0048fbb0
+void Unk0x0048fbb0()
+{
+    ::operator delete((void*)g_unk0x0065a878);
+    g_unk0x0065a880 = 0;
+    g_unk0x0065a87c = 0;
+    g_unk0x0065a878 = 0;
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065ab08
+int g_unk0x0065ab08;
+
+// GLOBAL: KNIGHTRIDER 0x0065ab0c
+int g_unk0x0065ab0c;
+
+// GLOBAL: KNIGHTRIDER 0x0065ab10
+int g_unk0x0065ab10;
+
+// FUNCTION: KNIGHTRIDER 0x004ab090
+void Unk0x004ab090()
+{
+    ::operator delete((void*)g_unk0x0065ab08);
+    g_unk0x0065ab10 = 0;
+    g_unk0x0065ab0c = 0;
+    g_unk0x0065ab08 = 0;
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065bc18
+int g_unk0x0065bc18;
+
+// GLOBAL: KNIGHTRIDER 0x0065bc1c
+int g_unk0x0065bc1c;
+
+// GLOBAL: KNIGHTRIDER 0x0065bc20
+int g_unk0x0065bc20;
+
+// FUNCTION: KNIGHTRIDER 0x004e6df0
+void Unk0x004e6df0()
+{
+    ::operator delete((void*)g_unk0x0065bc18);
+    g_unk0x0065bc20 = 0;
+    g_unk0x0065bc1c = 0;
+    g_unk0x0065bc18 = 0;
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065bd20
+int g_unk0x0065bd20;
+
+// GLOBAL: KNIGHTRIDER 0x0065bd24
+int g_unk0x0065bd24;
+
+// GLOBAL: KNIGHTRIDER 0x0065bd28
+int g_unk0x0065bd28;
+
+// FUNCTION: KNIGHTRIDER 0x0051b540
+void Unk0x0051b540()
+{
+    ::operator delete((void*)g_unk0x0065bd20);
+    g_unk0x0065bd28 = 0;
+    g_unk0x0065bd24 = 0;
+    g_unk0x0065bd20 = 0;
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065bd08
+int g_unk0x0065bd08;
+
+// GLOBAL: KNIGHTRIDER 0x0065bd0c
+int g_unk0x0065bd0c;
+
+// GLOBAL: KNIGHTRIDER 0x0065bd10
+int g_unk0x0065bd10;
+
+// FUNCTION: KNIGHTRIDER 0x0051b560
+void Unk0x0051b560()
+{
+    ::operator delete((void*)g_unk0x0065bd08);
+    g_unk0x0065bd10 = 0;
+    g_unk0x0065bd0c = 0;
+    g_unk0x0065bd08 = 0;
+}
+
+// VTABLE: KNIGHTRIDER 0x00612d9c
+class CDaviGameLevelVizMgr : public CDaviRC {
+public:
+    virtual ~CDaviGameLevelVizMgr();
+
+    DaviString m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b6be0
+CDaviGameLevelVizMgr::~CDaviGameLevelVizMgr()
+{
+}
+
+int __cdecl Unk0x00559ef2(int p_value);
+
+// FUNCTION: KNIGHTRIDER 0x004de5c0
+int __stdcall Unk0x004de5c0(int p_value)
+{
+    return Unk0x00559ef2(p_value);
+}
+
+bool Unk0x00432d80();
+bool Unk0x0054d990();
+
+// FUNCTION: KNIGHTRIDER 0x00432d60
+bool Unk0x00432d60()
+{
+    if (Unk0x00432d80()) {
+        return 1;
+    }
+    return Unk0x0054d990();
+}
+
+class CUnkIpionMember {
+public:
+    CUnkIpionMember(); // 0x00441270
+};
+
+class CUnk0x004cc150 : public CUnkIpionMember {
+public:
+    CUnk0x004cc150();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cc150
+CUnk0x004cc150::CUnk0x004cc150()
+{
+}
+
+class CUnk0x004e5240Copy {
+public:
+    void Unk0x00500540(int p_unused);
+    void Unk0x00500510();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00500540
+void CUnk0x004e5240Copy::Unk0x00500540(int p_unused)
+{
+    Unk0x00500510();
+}
+
+class CLeaf0x004229c0 {
+public:
+    unsigned char Unk0x004229c0();
+};
+
+class CUnk0x0043a7d0 { // name guessed
+public:
+    unsigned char Unk0x0043a7d0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a7d0
+unsigned char CUnk0x0043a7d0::Unk0x0043a7d0()
+{
+    return reinterpret_cast<CLeaf0x004229c0*>(this)->Unk0x004229c0() | 8;
+}
+
+class CUnk0x0056f730 { // name guessed
+public:
+    void Unk0x0056f730();
+};
+
+class CUnk0x004081e0 { // name guessed
+public:
+    void Unk0x004081e0(int p_unused, int p_value);
+
+    char m_unk0x00[0x10];
+    CUnk0x0056f730* m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004081e0
+void CUnk0x004081e0::Unk0x004081e0(int p_unused, int p_value)
+{
+    if (p_value == 1) {
+        m_unk0x10->Unk0x0056f730();
+    }
+}
