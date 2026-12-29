@@ -342,3 +342,17 @@ public:
 NiParticleSystemNode::NiParticleSystemNode(int p_value) : m_value(p_value)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x006166ec
+class CScore : public CDaviRC {
+public:
+    CScore();
+
+    DaviString m_unk0x08; // 0x08
+    int m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00531670
+CScore::CScore() : m_unk0x08("player"), m_unk0x0c(0)
+{
+}

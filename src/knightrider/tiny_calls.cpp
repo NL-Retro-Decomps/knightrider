@@ -522,3 +522,17 @@ bool CUnkDirtyControl::Unk0x00492b00(int p_a, int p_b, int p_c)
     Unk0x94(1);
     return false;
 }
+
+struct CUnkIdTextLong { // name guessed
+    int m_unk0x00[2];
+    DaviString m_text; // 0x08
+    int m_unk0x0c[4];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00518ae0
+void Unk0x00518ae0(CUnkIdTextLong* p_first, CUnkIdTextLong* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkIdTextLong();
+    }
+}

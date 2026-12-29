@@ -521,9 +521,11 @@ void CUnk0x00532ff0::Unk0x00533b60()
     Unk0x004be8a0(10, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
-// STUB: KNIGHTRIDER 0x00533d60
+// FUNCTION: KNIGHTRIDER 0x00533d60
 void CUnk0x00532ff0::Unk0x00533d60()
 {
+    reinterpret_cast<CUnkDatabase*>(m_unk0x34.m_object)->Unk0x005324b0(0xca);
+    Unk0x004be8a0(0x17, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_unk0x34)->Unk0x004a6b10()));
 }
 
 // STUB: KNIGHTRIDER 0x00533dc0

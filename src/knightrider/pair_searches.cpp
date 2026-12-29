@@ -66,3 +66,4 @@ CUnkNamedFlag& CUnkNamedFlag::Unk0x0053aa70(const CUnkNamedFlag& p_other)
     m_flag = p_other.m_flag;
     return *this;
 }
+
