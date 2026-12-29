@@ -479,6 +479,45 @@ void CUnk0x00509940::Unk0x00509940()
     m_unk0x3ac = 1;
 }
 
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+struct CUnk0x0050a630Global {
+    char m_unk0x00[0x38];
+    bool m_unk0x38;
+};
+
+class CUnk0x0050a630Target {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void Unk0x10(int p_unk);
+};
+
+class CUnk0x0050a630 {
+public:
+    void Unk0x0050a630(int p_unk);
+
+    char m_unk0x00[0x274];
+    CUnkTable0x8_250* m_unk0x274;
+    CUnk0x0050a630Target* m_unk0x278;
+    char m_unk0x27c[0x9a];
+    bool m_unk0x316;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050a630 // name guessed
+void CUnk0x0050a630::Unk0x0050a630(int p_unk)
+{
+    if (m_unk0x316) {
+        if (reinterpret_cast<CUnk0x0050a630Global*>(g_unk0x0065b5f4)->m_unk0x38) {
+            m_unk0x278->Unk0x10(p_unk);
+        }
+        m_unk0x274->Unk0x8(p_unk);
+    }
+}
+
 class CUnk0x0050a740 {
 public:
     void Unk0x0050a740(int p_unk);
