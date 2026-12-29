@@ -90,3 +90,16 @@ public:
 CAppCameraPropertyAnimation::CAppCameraPropertyAnimation() : m_unk0x28(0)
 {
 }
+
+class CDaviCameraPropertyDynamicFollowInside : public CDaviCameraPropertyDynamicFollow {
+public:
+    CDaviCameraPropertyDynamicFollowInside();
+    virtual ~CDaviCameraPropertyDynamicFollowInside();
+
+    CUnkTriple3 m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041e650
+CDaviCameraPropertyDynamicFollowInside::CDaviCameraPropertyDynamicFollowInside() : m_unk0x10(g_unk0x0065ce60)
+{
+}
