@@ -1,0 +1,114 @@
+// Deleting destructors of classes whose members release themselves. The class names are the game's (from its
+// RTTI); the member names are ours and many types are not known. The constructors have no address: they are
+// only here so that the compiler writes the virtual tables.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+// What the pointers below release. name guessed
+class CUnkCounted {
+public:
+    virtual ~CUnkCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// VTABLE: KNIGHTRIDER 0x00610ea4
+class CDaviNiDeviceDesc : public CDaviRC {
+public:
+    CDaviNiDeviceDesc();
+    virtual ~CDaviNiDeviceDesc() { m_unk0x08 = 0; }
+
+    int m_unk0x08;
+    DaviString m_unk0x0c;
+};
+
+CDaviNiDeviceDesc::CDaviNiDeviceDesc()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00485ef0
+// CDaviNiDeviceDesc::`scalar deleting destructor'
+
+class CEnvMapModifier : public CDaviRC {
+public:
+    CEnvMapModifier();
+
+    DaviString m_unk0x08;
+    char m_unk0x0c[8];
+    CDaviRCPtr<CUnkCounted> m_unk0x14;
+};
+
+CEnvMapModifier::CEnvMapModifier()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0048f240
+// CEnvMapModifier::`scalar deleting destructor'
+
+class CVehicleType {
+public:
+    class CCreateArgs : public CDaviRC {
+    public:
+        CCreateArgs();
+
+        int m_unk0x08;
+        DaviString m_unk0x0c;
+        char m_unk0x10[8];
+        CDaviRCPtr<CUnkCounted> m_unk0x18;
+    };
+};
+
+CVehicleType::CCreateArgs::CCreateArgs()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0050f540
+// CVehicleType::CCreateArgs::`scalar deleting destructor'
+
+class CDaviGameLevelVizMgr {
+public:
+    class CEffectCone : public CDaviRC {
+    public:
+        CEffectCone();
+
+        CDaviRCPtr<CUnkCounted> m_unk0x08;
+    };
+};
+
+CDaviGameLevelVizMgr::CEffectCone::CEffectCone()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b6e50
+// CDaviGameLevelVizMgr::CEffectCone::`scalar deleting destructor'
+
+class CAppTargetTracker {
+public:
+    class CTarget : public CDaviRC {
+    public:
+        CTarget();
+
+        int m_unk0x08;
+        int m_unk0x0c;
+        DaviString m_unk0x10;
+        DaviString m_unk0x14;
+        int m_unk0x18;
+        DaviString m_unk0x1c;
+    };
+};
+
+CAppTargetTracker::CTarget::CTarget()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041dca0
+// CAppTargetTracker::CTarget::`scalar deleting destructor'
