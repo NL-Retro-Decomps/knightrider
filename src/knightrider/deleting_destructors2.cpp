@@ -25,18 +25,72 @@ CAudibleVehicleEngineOnFire::~CAudibleVehicleEngineOnFire()
 // SYNTHETIC: KNIGHTRIDER 0x004fe8e0
 // CAudibleVehicleEngineOnFire::`scalar deleting destructor'
 
+struct CUnkHornSound { // name guessed
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30(int p_value);
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c(int p_value);
+};
+
+struct CUnkHornBank { // name guessed
+    char m_unk0x00[0x1c];
+    CUnkHornSound** m_sounds; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
 // VTABLE: KNIGHTRIDER 0x00614b88
 class CAudibleVehicleHorn : public CDaviObjectVirtual {
 public:
     virtual ~CAudibleVehicleHorn();
+    // name guessed
+    virtual void Unk0x04();
+    // name guessed
+    virtual void Unk0x08();
+    // name guessed
+    virtual void Unk0x004feef0(int p_value);
+    // name guessed
+    virtual void Unk0x004fef20(int p_value);
 
     char m_unk0x04[8];
     DaviString m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    bool m_unk0x18;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004feda0
 CAudibleVehicleHorn::~CAudibleVehicleHorn()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x004feef0
+void CAudibleVehicleHorn::Unk0x004feef0(int p_value)
+{
+    if (m_unk0x18) {
+        reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[m_unk0x14]->Unk0x30(p_value);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fef20
+void CAudibleVehicleHorn::Unk0x004fef20(int p_value)
+{
+    if (m_unk0x18) {
+        reinterpret_cast<CUnkHornBank*>(g_unk0x0065b5f4)->m_sounds[m_unk0x14]->Unk0x3c(p_value);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fed80
