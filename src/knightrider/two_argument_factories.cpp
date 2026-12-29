@@ -27,17 +27,17 @@ CAIGoalBackup* NewUnk0x005224a0(int p_first, int p_second)
     return new CAIGoalBackup(p_first, p_second);
 }
 
-class CUnk0x00522d40 {
+class CAIGoalBashByOpponent {
 public:
-    CUnk0x00522d40(int p_first, int p_second);
+    CAIGoalBashByOpponent(int p_first, int p_second);
 
     char m_unk0x00[0x50];
 };
 
 // FUNCTION: KNIGHTRIDER 0x00522fd0
-CUnk0x00522d40* NewUnk0x00522fd0(int p_first, int p_second)
+CAIGoalBashByOpponent* NewUnk0x00522fd0(int p_first, int p_second)
 {
-    return new CUnk0x00522d40(p_first, p_second);
+    return new CAIGoalBashByOpponent(p_first, p_second);
 }
 
 class CAIGoalBreakFree {

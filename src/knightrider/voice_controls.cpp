@@ -266,6 +266,11 @@ inline CUnkFormSound* Sound(int p_index)
     return reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[p_index];
 }
 
+class CUnkBankUser {
+public:
+    bool Unk0x004d3700(); // leaf_methods_lookups.cpp
+};
+
 class CUnkListedSound {
 public:
     void Unk0x004d5b20();
@@ -284,9 +289,17 @@ void CUnkFormSound::Unk0x004d3590(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d5430
+// FUNCTION: KNIGHTRIDER 0x004d5430
 void CUnkListedSound::Unk0x004d5430(bool p_on)
 {
+    if (!p_on) {
+        bool started = m_started;
+        Unk0x004d5b60();
+        m_started = started;
+    }
+    else if (m_started && !reinterpret_cast<CUnkBankUser*>(Sound(m_index))->Unk0x004d3700()) {
+        Unk0x004d5b20();
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d5b20

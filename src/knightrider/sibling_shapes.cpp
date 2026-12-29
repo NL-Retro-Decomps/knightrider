@@ -1286,3 +1286,101 @@ void CUnkTargetPasser::Unk0x004150e0(int p_unk0, int p_unk1)
     CUnkPassedTarget* target = Target().Get();
     reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
 }
+
+// The goal that rams an opponent. CAIGoalBashByOpponent is the game's name (from its RTTI). Its constructor takes
+// the two numbers two_argument_factories.cpp passes.
+class CAIGoalSettings522d90 {
+public:
+    void Unk0x00522d90(); // ai_goal_settings.cpp
+};
+
+// VTABLE: KNIGHTRIDER 0x00615c58
+class CAIGoalBashByOpponent : public CAIGoalBash {
+public:
+    CAIGoalBashByOpponent(int p_unk, int p_target);
+    virtual ~CAIGoalBashByOpponent();
+
+    int m_unk0x38;
+    int m_unk0x3c;
+    float m_unk0x40;
+    float m_unk0x44;
+    int m_unk0x48;
+    bool m_unk0x4c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00522d40
+CAIGoalBashByOpponent::CAIGoalBashByOpponent(int p_unk, int p_target)
+    : CAIGoalBash(reinterpret_cast<void*>(p_unk), reinterpret_cast<void*>(p_target)), m_unk0x38(2), m_unk0x3c(3),
+      m_unk0x40(800.0f), m_unk0x44(100.0f), m_unk0x48(1), m_unk0x4c(false)
+{
+    reinterpret_cast<CAIGoalSettings522d90*>(this)->Unk0x00522d90();
+}
+
+// The sound of a vehicle's turbo. CAudibleVehicleTurbo and CDaviSoundProperty are the game's names (from its RTTI).
+class CDaviSoundProperty : public CDaviRC {
+public:
+    CDaviSoundProperty(); // counted_deleting_destructors.cpp
+
+    char m_unk0x08[0x14 - 8];
+};
+
+class CAudibleVehicleTurbo : public CDaviSoundProperty {
+public:
+    CAudibleVehicleTurbo();
+    virtual ~CAudibleVehicleTurbo();
+
+    int m_unk0x14;
+    int m_unk0x18;
+    bool m_unk0x1c;
+    int m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff200
+CAudibleVehicleTurbo::CAudibleVehicleTurbo() : m_unk0x14(-1), m_unk0x18(-1), m_unk0x1c(false), m_unk0x20(0)
+{
+}
+
+// Counted without the -1 on its release.
+class CUnkPlainCounted {
+public:
+    virtual ~CUnkPlainCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// Three texts and something counted; only the destructor is known.
+class CUnkThreeTexts {
+public:
+    ~CUnkThreeTexts();
+
+    DaviString m_first;           // 0x00
+    DaviString m_second;          // 0x04
+    DaviString m_third;           // 0x08
+    CDaviRCPtr<CUnkPlainCounted> m_object; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00490160
+CUnkThreeTexts::~CUnkThreeTexts()
+{
+}
+
+class CUnkKeptObject {
+public:
+    void Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object);
+
+    char m_unk0x00[0x18];
+    CDaviRCPtr<CDaviRC> m_object; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fcd0
+void CUnkKeptObject::Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object)
+{
+    m_object = p_object;
+}

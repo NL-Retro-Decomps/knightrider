@@ -41,10 +41,14 @@ CDaviNiDeviceDesc::CDaviNiDeviceDesc()
 class CEnvMapModifier : public CDaviRC {
 public:
     CEnvMapModifier();
+    CEnvMapModifier(const char* p_path, CDaviRC* p_object, int p_unk0, bool p_unk1, bool p_unk2);
 
     DaviString m_unk0x08;
     char m_unk0x0c[8];
     CDaviRCPtr<CUnkCounted> m_unk0x14;
+    int m_unk0x18;
+    bool m_unk0x1c;
+    bool m_unk0x1d;
 };
 
 CEnvMapModifier::CEnvMapModifier()
