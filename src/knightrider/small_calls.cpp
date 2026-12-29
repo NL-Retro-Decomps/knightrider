@@ -49,16 +49,20 @@ void CUnk0x004cd390::Unk0x004cd390(int p_unk0, int p_unk1)
     Unk0x004cc7e0(p_unk0, p_unk1);
 }
 
+class CDaviMenuLevel {
+public:
+    void Unk0x004b5060(int p_unk0, int p_unk1);
+};
+
 class CUnk0x004e7e80 {
 public:
     void Unk0x004e7e80(int p_unk0, int p_unk1);
-    void Unk0x004b5060(int p_unk0, int p_unk1);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004e7e80
 void CUnk0x004e7e80::Unk0x004e7e80(int p_unk0, int p_unk1)
 {
-    Unk0x004b5060(p_unk0, p_unk1);
+    reinterpret_cast<CDaviMenuLevel*>(this)->Unk0x004b5060(p_unk0, p_unk1);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d2870
