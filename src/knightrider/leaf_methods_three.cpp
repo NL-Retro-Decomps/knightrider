@@ -2361,3 +2361,215 @@ void Unk0x004b42f0(CUnkRowOwner* p_from, CUnkRowOwner* p_end)
         p_from->~CUnkRowOwner();
     }
 }
+
+class CUnkQueued {
+public:
+    void Unk0x0044a530();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0044a530
+void CUnkQueued::Unk0x0044a530()
+{
+}
+#pragma auto_inline(on)
+
+class CUnkHandleQueue {
+public:
+    void Unk0x004d1250();
+
+    char m_unk0x00[0x78];
+    DaviArray<CUnkQueued*> m_handles; // 0x78
+};
+
+// Tells every queued item and drops it, the first one each time.
+// FUNCTION: KNIGHTRIDER 0x004d1250
+void CUnkHandleQueue::Unk0x004d1250()
+{
+    for (int i = m_handles.Count(); i > 0; i--) {
+        m_handles[0]->Unk0x0044a530();
+        m_handles.Remove(0, 1);
+    }
+}
+
+class CUnkShownRows {
+public:
+    void Unk0x004e6e10();
+    void Unk0x004e5f10();
+
+    char m_unk0x00[0x144];
+    int m_rows; // 0x144
+    char m_unk0x148[0x290 - 0x148];
+    int m_places;          // 0x290
+    int m_unk0x294;        // 0x294
+    DaviArray<int> m_list; // 0x298
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e5f10
+void CUnkShownRows::Unk0x004e5f10()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004e6e10
+void CUnkShownRows::Unk0x004e6e10()
+{
+    m_list.Clear(true);
+    Unk0x004e5f10();
+    m_places = m_rows * 6;
+}
+
+class CUnkHeldList {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual CDaviRCPtr<CUnkFreedItem> Unk0xa4(int p_index);
+
+    char m_unk0x04[0xec - 4];
+    int m_count; // 0xec
+};
+
+// Asks a list for every item, from the last one.
+// FUNCTION: KNIGHTRIDER 0x0051dc10
+bool Unk0x0051dc10(CUnkHeldList* p_list)
+{
+    if (!p_list) {
+        return false;
+    }
+    for (int i = p_list->m_count - 1; i >= 0; i--) {
+        p_list->Unk0xa4(i);
+    }
+    return true;
+}
+
+struct CUnkNamedEntry {
+    int m_unk0x00[2];
+    DaviString m_name; // 0x08
+};
+
+class CUnkNamedRow {
+public:
+    CUnkNamedEntry* Unk0x00487080(const DaviString& p_name);
+
+    char m_unk0x00[8];
+    DaviArray<CUnkNamedEntry*> m_rows; // 0x08
+};
+
+// Finds an entry by its name.
+// FUNCTION: KNIGHTRIDER 0x00487080
+CUnkNamedEntry* CUnkNamedRow::Unk0x00487080(const DaviString& p_name)
+{
+    int count = m_rows.Count();
+    for (int i = 0; i < count; i++) {
+        const char* text = m_rows[i]->m_name.Text();
+        if (!_stricmp(p_name.Text(), text)) {
+            return m_rows[i];
+        }
+    }
+    return 0;
+}
+
+class CUnkReader {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void Read(void* p_to, int p_size);
+    virtual void Write(const void* p_from, int p_size);
+};
+
+class CUnkArchive {
+public:
+    void Unk0x0059aec0(int* p_value);
+    void Unk0x0059af30(int* p_value);
+
+    char m_unk0x00[0x48];
+    CUnkReader* m_in;  // 0x48
+    CUnkReader* m_out; // 0x4c
+};
+
+char* Unk0x0044b270(int p_size, int p_flags);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0059aec0
+void CUnkArchive::Unk0x0059aec0(int* p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0059af30
+void CUnkArchive::Unk0x0059af30(int* p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0044b270
+char* Unk0x0044b270(int p_size, int p_flags)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+struct CUnkStoredText {
+    void Unk0x004d1d60(CUnkArchive* p_archive);
+    void Unk0x004d1db0(CUnkArchive* p_archive);
+
+    char* m_text;  // 0x00, its length is in the word at 0x1c of it, above the flags
+    int m_unk0x04; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d1d60
+void CUnkStoredText::Unk0x004d1d60(CUnkArchive* p_archive)
+{
+    int size;
+    p_archive->m_in->Read(&size, 4);
+    m_text = Unk0x0044b270(size, 0x10);
+    p_archive->m_in->Read(m_text, size);
+    p_archive->Unk0x0059aec0(&m_unk0x04);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d1db0
+void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
+{
+    int size = reinterpret_cast<int*>(m_text)[7] >> 8;
+    p_archive->m_out->Write(&size, 4);
+    p_archive->m_out->Write(m_text, size);
+    p_archive->Unk0x0059af30(&m_unk0x04);
+}
