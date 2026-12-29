@@ -319,6 +319,7 @@ CMemoryCardGameState::CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHel
 class CUnk0x004ddfc0 {
 public:
     CUnk0x004ddfc0(); // davi_language.cpp
+    virtual ~CUnk0x004ddfc0();
 
     int m_unk0x00[3];
 };
@@ -329,11 +330,6 @@ public:
 };
 
 extern const float g_unk0x00613b5c;
-
-class CUnkMember0x004ddf50 : public CUnk0x004ddfc0 {
-public:
-    ~CUnkMember0x004ddf50();
-};
 
 static inline float Unk0x00613b5cValue()
 {
@@ -353,7 +349,7 @@ public:
     float m_unk0x3c;
     float m_unk0x40;
     bool m_unk0x44;
-    CUnkMember0x004ddf50 m_unk0x48;
+    CUnk0x004ddfc0 m_unk0x48;
 };
 
 #pragma auto_inline(off)
@@ -372,7 +368,7 @@ public:
     CAppGameStateMCMessage();
     virtual ~CAppGameStateMCMessage();
 
-    char m_unk0x54[0x68 - 0x54];
+    char m_unk0x58[0x68 - 0x58];
     int m_unk0x68;
     int m_unk0x6c;
     int m_unk0x70;

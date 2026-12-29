@@ -267,6 +267,7 @@ class CUnkLogFile {
 public:
     void Unk0x004c5140();
     void Unk0x004c5160();
+    void Unk0x004c51a0(const DaviString& p_line);
 
     DaviString m_path; // 0x00
     FILE* m_file;      // 0x04
@@ -291,6 +292,31 @@ void CUnkLogFile::Unk0x004c5160()
         m_file = fopen(m_path.Text(), "a+");
         if (!m_file) {
             m_enabled = false;
+        }
+    }
+}
+
+// Writes one line, and closes the file after more than ten.
+// FUNCTION: KNIGHTRIDER 0x004c51a0
+void CUnkLogFile::Unk0x004c51a0(const DaviString& p_line)
+{
+    if (g_unk0x0065ad65) {
+        if (!m_file && m_enabled) {
+            m_unk0x08 = 0;
+            m_file = fopen(m_path.Text(), "a+");
+            if (!m_file) {
+                m_enabled = false;
+            }
+        }
+        if (m_file) {
+            fprintf(m_file, "%s\n", p_line.Text());
+            if (m_unk0x08 > 10) {
+                if (m_file) {
+                    fclose(m_file);
+                    m_file = 0;
+                }
+                m_unk0x08 = 0;
+            }
         }
     }
 }
