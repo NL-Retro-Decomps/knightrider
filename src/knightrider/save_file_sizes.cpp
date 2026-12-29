@@ -226,3 +226,31 @@ long CUnkSaveArchive::Unk0x00481cc0(int p_file, long p_offset, int p_origin)
 {
     return 0;
 }
+
+// Closes the file of a slot and frees the slot.
+// FUNCTION: KNIGHTRIDER 0x004814a0
+int Unk0x004814a0(int p_slot)
+{
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a534[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
+        int result;
+        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+        case 1:
+            result = _close(file);
+            break;
+        case 0:
+            result = archive->Unk0x00481b80(file);
+            if (result < 0) {
+                Unk0x004816e0(-7, reinterpret_cast<const char*>(archive) + 0xc);
+            }
+            break;
+        }
+        g_unk0x0065a534[p_slot].m_id = -1;
+        g_unk0x0065a534[p_slot].m_first = 0;
+        return result;
+    }
+    Unk0x004816e0(-6, "Invalid handle");
+    return -1;
+}
+
