@@ -471,6 +471,18 @@ public:
     CUnkObject0x004d2600() { }
 };
 
+// VTABLE: KNIGHTRIDER 0x00613958
+class CUnkObject0x004d2630 : public CUnk0x004cc580 { // name guessed
+public:
+    CUnkObject0x004d2630() { }
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d2630
+CUnkObject0x004d2630* Unk0x004d2630()
+{
+    return new CUnkObject0x004d2630;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004d2600
 CUnkObject0x004d2600* Unk0x004d2600()
 {

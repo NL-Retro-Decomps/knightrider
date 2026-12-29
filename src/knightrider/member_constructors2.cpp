@@ -262,3 +262,18 @@ public:
 CMissionResults::CMissionResults() : m_unk0x08(0x0), m_unk0x10(0x0), m_unk0x11(0x0), m_unk0x12(0x0)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x00614dd0
+class CGearboxStrategy {
+public:
+    CGearboxStrategy(void* p_unk);
+    virtual ~CGearboxStrategy();
+
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502ad0
+CGearboxStrategy::CGearboxStrategy(void* p_unk) : m_unk0x04(0x0), m_unk0x08(reinterpret_cast<int>(p_unk))
+{
+}
