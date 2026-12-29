@@ -8,10 +8,11 @@
 extern const float g_unk0x00613b5c;
 extern const float g_unk0x0060e420;
 
+// The game calls it CVoiceManager (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00613a6c
-class CUnkObject0x004d7420 {
+class CVoiceManager {
 public:
-    CUnkObject0x004d7420();
+    CVoiceManager();
     virtual void Unk0x00() {}
 
     int m_unk0x04;
@@ -27,7 +28,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d7420
-CUnkObject0x004d7420::CUnkObject0x004d7420()
+CVoiceManager::CVoiceManager()
     : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0x7f)
 {
 }

@@ -174,28 +174,10 @@ CAppCameraPropertyStaticEventView::~CAppCameraPropertyStaticEventView()
 // SYNTHETIC: KNIGHTRIDER 0x00403590
 // CAppCameraPropertyStaticEventView::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticKnightVision {
-public:
-    virtual ~CAppCameraPropertyStaticKnightVision();
-};
-
-// STUB: KNIGHTRIDER 0x00404b80
-CAppCameraPropertyStaticKnightVision::~CAppCameraPropertyStaticKnightVision()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00404b60
-// CAppCameraPropertyStaticKnightVision::`scalar deleting destructor'
-
 class CAppCameraPropertyStaticTargetInspect {
 public:
     virtual ~CAppCameraPropertyStaticTargetInspect();
 };
-
-// STUB: KNIGHTRIDER 0x00405ef0
-CAppCameraPropertyStaticTargetInspect::~CAppCameraPropertyStaticTargetInspect()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x00405ed0
 // CAppCameraPropertyStaticTargetInspect::`scalar deleting destructor'
@@ -210,11 +192,6 @@ public:
     virtual ~CAppCameraPropertyStaticTargetView();
 };
 
-// STUB: KNIGHTRIDER 0x00407560
-CAppCameraPropertyStaticTargetView::~CAppCameraPropertyStaticTargetView()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00407540
 // CAppCameraPropertyStaticTargetView::`scalar deleting destructor'
 
@@ -222,11 +199,6 @@ class CAppCameraPropertyStaticSubtitles {
 public:
     virtual ~CAppCameraPropertyStaticSubtitles();
 };
-
-// STUB: KNIGHTRIDER 0x004097f0
-CAppCameraPropertyStaticSubtitles::~CAppCameraPropertyStaticSubtitles()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
@@ -686,11 +658,6 @@ void CDaviMenuLevel::Unk0x004f060(int p_first, int p_second)
     Unk0x004b5060(p_first, p_second);
 }
 
-// STUB: KNIGHTRIDER 0x004a36f0
-CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004a36d0
 // CDaviMenuTextGenerator::`scalar deleting destructor'
 
@@ -971,19 +938,6 @@ CSndEngine::~CSndEngine()
 
 // SYNTHETIC: KNIGHTRIDER 0x004d2760
 // CSndEngine::`scalar deleting destructor'
-
-class CVoiceManager {
-public:
-    virtual ~CVoiceManager();
-};
-
-// STUB: KNIGHTRIDER 0x004d7470
-CVoiceManager::~CVoiceManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d7450
-// CVoiceManager::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00613af8
 class CSoundDef : public CDaviObjectVirtual {
