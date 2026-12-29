@@ -253,10 +253,30 @@ public:
 
     void Unk0x004a91c0(CUnkRef<CUnkCounted> p_object);
 
-    char m_unk0x04[0x2c - 0x04];
+    void Unk0x004a9160(bool p_play, CUnkRef<CUnkCounted> p_object);
+
+    char m_unk0x04[0x11 - 0x04];
+    bool m_unk0x11;
+    char m_unk0x12[0x2c - 0x12];
     CUnkRef<CUnkCounted> m_previous; // 0x2c
     CUnkRef<CUnkCounted> m_current;  // 0x30
 };
+
+// FUNCTION: KNIGHTRIDER 0x004a9160
+void CUnkHolder::Unk0x004a9160(bool p_play, CUnkRef<CUnkCounted> p_object)
+{
+    if (p_play) {
+        if (p_object.m_object != m_current.m_object) {
+            Unk0x10();
+            Unk0x004a91c0(p_object);
+            m_unk0x11 = p_play;
+        }
+    }
+    else {
+        m_unk0x11 = false;
+        Unk0x0c();
+    }
+}
 
 // FUNCTION: KNIGHTRIDER 0x004a91c0
 void CUnkHolder::Unk0x004a91c0(CUnkRef<CUnkCounted> p_object)

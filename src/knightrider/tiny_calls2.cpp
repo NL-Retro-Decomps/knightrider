@@ -20,7 +20,7 @@ public:
 
 class CUnk0x004c7610 {
 public:
-    void Unk0x004c7610(int p_unk1, int p_unk2);
+    void Unk0x004c7610(int p_unk1, float p_unk2);
 };
 
 class CUnk0x004c62a0 {
@@ -669,7 +669,7 @@ void CUnkTitled::Unk0x004c0830(DaviString p_title, int p_value)
 
 class CUnkPairList {
 public:
-    void Unk0x004c6920(int p_a, int p_b);
+    void Unk0x004c6920(int p_a, float p_b);
 
     char m_unk0x00[0x1c];
     CUnk0x004c7610** m_items; // 0x1c
@@ -677,7 +677,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c6920
-void CUnkPairList::Unk0x004c6920(int p_a, int p_b)
+void CUnkPairList::Unk0x004c6920(int p_a, float p_b)
 {
     int count = m_count;
     for (int i = 0; i < count; i++) {
