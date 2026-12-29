@@ -749,11 +749,6 @@ void CUnkCallList::Add(CUnkButtonCall* p_call)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d3680
-void CUnkFormSound::Unk0x004d3680(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004d36b0
 void CUnkFormSound::Unk0x004d36b0()
 {
