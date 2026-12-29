@@ -130,10 +130,9 @@ private:
     char m_unk0x00[0x100];
 };
 
-class CEffectParticleSystemType {
-public:
-    CEffectParticleSystem* Unk0x004f2db0(void* p_unk);
-};
+CEffectParticleSystemType::CEffectParticleSystemType() : CDaviGameObjectType("EffectParticleSystem")
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004f2db0
 CEffectParticleSystem* CEffectParticleSystemType::Unk0x004f2db0(void* p_unk)
