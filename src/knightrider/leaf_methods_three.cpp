@@ -2137,6 +2137,7 @@ void CUnkParticleSettings::Unk0x004e7af0(CDaviIniDiskFile* p_file)
 class CDaviGameObject {
 public:
     virtual ~CDaviGameObject();
+    void Unk0x004b7570(void* p_from, const DaviString& p_text); // scene_children.cpp
 };
 
 class CVehicle : public CDaviGameObject {
@@ -2761,3 +2762,281 @@ void CUnkTimed::Unk0x0052b450(float* p_time)
     }
     reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004be470(p_time);
 }
+
+class CUnkCountedRow {
+public:
+    void Unk0x004ddaf0();
+
+    DaviArray<CDaviRCPtr<CDaviRC> > m_rows; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ddaf0
+void CUnkCountedRow::Unk0x004ddaf0()
+{
+    if (m_rows.Count()) {
+        m_rows.Clear(true);
+    }
+}
+
+struct CUnkThreeTexts {
+    DaviString m_first;                  // 0x00
+    DaviString m_second;                 // 0x04
+    DaviString m_third;                  // 0x08
+    CDaviRCPtr<CUnkFreedItem> m_owner;   // 0x0c
+};
+
+class CUnkCallee0x00489640 {
+public:
+    void Unk0x00489640();
+
+    char m_unk0x00[0x18];
+    DaviArray<CUnkThreeTexts> m_rows; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00489640
+void CUnkCallee0x00489640::Unk0x00489640()
+{
+    m_rows.Clear(false);
+}
+
+class CUnkListedSlots {
+public:
+    void Unk0x004d23b0(int p_value, int p_index); // sibling_shapes.cpp
+};
+
+class CUnkSlotTaker {
+public:
+    void Unk0x0045c090(int p_value);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0045c090
+void CUnkSlotTaker::Unk0x0045c090(int p_value)
+{
+}
+#pragma auto_inline(on)
+
+struct CUnkTwelveBytes {
+    int m_values[3];
+};
+
+struct CUnkSlotSource {
+    CUnkTwelveBytes m_entries[13]; // 0x00
+    int m_values[3];               // 0x9c
+};
+
+class CUnkSlotFiller {
+public:
+    void Unk0x004d25a0(CUnkSlotSource* p_source);
+
+    char m_unk0x00[0x0c];
+    int m_count;              // 0x0c
+    int m_unk0x10;            // 0x10
+    CUnkSlotTaker* m_takers[3]; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d25a0
+void CUnkSlotFiller::Unk0x004d25a0(CUnkSlotSource* p_source)
+{
+    for (int i = 0; i < m_count; i++) {
+        reinterpret_cast<CUnkListedSlots*>(this)->Unk0x004d23b0(reinterpret_cast<int>(&p_source->m_entries[i]), i);
+    }
+    for (int j = 0; j < 3; j++) {
+        m_takers[j]->Unk0x0045c090(p_source->m_values[j]);
+    }
+}
+
+class CUnkBuiltThing {
+public:
+    CUnkBuiltThing(int p_value);
+
+    char m_unk0x00[0x100];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x005ac8d0
+CUnkBuiltThing::CUnkBuiltThing(int p_value)
+{
+}
+
+class CUnkBuiltOwner {
+public:
+    CUnkBuiltThing* Unk0x004f7770(int p_value, int p_a, int p_b, int p_c);
+    void Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, int p_c);
+};
+
+// STUB: KNIGHTRIDER 0x004f7670
+void CUnkBuiltOwner::Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, int p_c)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004f7770
+CUnkBuiltThing* CUnkBuiltOwner::Unk0x004f7770(int p_value, int p_a, int p_b, int p_c)
+{
+    CUnkBuiltThing* thing = new CUnkBuiltThing(p_value);
+    Unk0x004f7670(thing, p_a, p_b, p_c);
+    return thing;
+}
+
+struct CUnkDrawContext {
+    char m_unk0x00[0x0c];
+    int m_target; // 0x0c
+};
+
+class CUnkPassDrawer {
+public:
+    void Unk0x005110d0(int p_a, int p_b, CUnkDrawContext* p_context);
+    void Unk0x00511070(int p_target);
+    void Unk0x00510cd0(int p_a, int p_b, CUnkDrawContext* p_context);
+    void Unk0x00510f10(CUnkDrawContext* p_context);
+
+    char m_unk0x00[0x0d];
+    bool m_visible; // 0x0d
+    char m_unk0x0e[0x1c - 0x0e];
+    int m_built; // 0x1c
+    char m_unk0x20[0x5c - 0x20];
+    bool m_always; // 0x5c
+    bool m_after;  // 0x5d
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00511070
+void CUnkPassDrawer::Unk0x00511070(int p_target)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00510cd0
+void CUnkPassDrawer::Unk0x00510cd0(int p_a, int p_b, CUnkDrawContext* p_context)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00510f10
+void CUnkPassDrawer::Unk0x00510f10(CUnkDrawContext* p_context)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x005110d0
+void CUnkPassDrawer::Unk0x005110d0(int p_a, int p_b, CUnkDrawContext* p_context)
+{
+    if (!m_built) {
+        Unk0x00511070(p_context->m_target);
+    }
+    if (m_always || m_visible) {
+        Unk0x00510cd0(p_a, p_b, p_context);
+    }
+    if (m_after) {
+        Unk0x00510f10(p_context);
+    }
+}
+
+class CDaviGameObjectAnimationPropertyBase : public CDaviObjectVirtual {
+public:
+    CDaviGameObjectAnimationPropertyBase();
+    void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_target; // 0x08
+    char m_unk0x0c[0x1c - 0x0c];
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviGameObjectAnimationPropertyBase::CDaviGameObjectAnimationPropertyBase()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b8660
+// CDaviGameObjectAnimationPropertyBase::`scalar deleting destructor'
+
+class CUnkSoundOfCar {
+public:
+    void Unk0x0056f730();
+};
+
+struct CUnkCarPart {
+    int m_unk0x00[2];
+    CUnkSoundOfCar* m_sound; // 0x08
+};
+
+class CLeaf0x00485c40 {
+public:
+    int Unk0x00485c40(); // leaf_getters_50.cpp
+};
+
+class CUnk0x00430770 {
+public:
+    void Unk0x004b7740(int p_value, int p_on); // small_calls.cpp
+};
+
+class CUnkHorned {
+public:
+    void Unk0x004a5d20(int p_value, int p_on);
+
+    char m_unk0x00[0x218];
+    bool m_busy; // 0x218
+    char m_unk0x219[0x264 - 0x219];
+    CLeaf0x00485c40 m_row; // 0x264
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004b7740
+void CUnk0x00430770::Unk0x004b7740(int p_value, int p_on)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004a5d20
+void CUnkHorned::Unk0x004a5d20(int p_value, int p_on)
+{
+    if (!m_busy && !p_on) {
+        reinterpret_cast<CUnkCarPart*>(m_row.Unk0x00485c40())->m_sound->Unk0x0056f730();
+    }
+    reinterpret_cast<CUnk0x00430770*>(this)->Unk0x004b7740(p_value, p_on);
+}
+
+class CFixedPropIntList {
+public:
+    unsigned int Unk0x00556ea0(); // fixed_property.cpp
+};
+
+class CUnkChild0x30 {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void Unk0x30();
+};
+
+class CUnkParent {
+public:
+    void Unk0x0052c790(void* p_from, const DaviString& p_text);
+    CFixedPropIntList* Held() const { return m_has ? m_held : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_has; // 0x94
+    char m_unk0x95[3];
+    CFixedPropIntList* m_held; // 0x98
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052c790
+void CUnkParent::Unk0x0052c790(void* p_from, const DaviString& p_text)
+{
+    if (Held()) {
+        CUnkChild0x30* child = reinterpret_cast<CUnkChild0x30*>(Held()->Unk0x00556ea0());
+        if (child) {
+            child->Unk0x30();
+        }
+    }
+    reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(p_from, p_text);
+}
+
