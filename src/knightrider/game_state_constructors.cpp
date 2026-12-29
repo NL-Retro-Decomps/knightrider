@@ -223,3 +223,75 @@ CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
     m_unk0x2c = 0;
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
+
+class CDaviGameClock {
+public:
+    CDaviGameClock(int p_unk); // base_derived_constructors.cpp
+    virtual ~CDaviGameClock();
+
+    char m_unk0x04[0x34 - 4];
+};
+
+class CAppGameStatePause : public CAppGameState {
+public:
+    CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk);
+    virtual ~CAppGameStatePause();
+
+    void Unk0x00415750(int p_unk);
+
+    CDaviRCPtr<CUnkHeld> m_unk0x2c;
+    char m_unk0x30[8];
+    int m_unk0x38;
+    int m_unk0x3c;
+    CDaviGameClock m_clock; // 0x40
+    int m_unk0x74;
+    int m_unk0x78;
+    bool m_unk0x7c;
+    char m_unk0x7d[0xb0 - 0x7d];
+    int m_unk0xb0;
+};
+
+// STUB: KNIGHTRIDER 0x00415750
+void CAppGameStatePause::Unk0x00415750(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004152f0
+CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x38(0), m_unk0x3c(0), m_clock(0x3e4ccccd),
+      m_unk0x74(0), m_unk0x78(0), m_unk0x7c(false), m_unk0xb0(0)
+{
+    m_unk0x14 = false;
+    Unk0x00415750(p_unk);
+}
+
+class CMemoryCardGameState : public CDaviGameState {
+public:
+    CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHeld* p_unk2, int p_unk3);
+    virtual ~CMemoryCardGameState();
+
+    void Unk0x00533920();
+
+    bool m_unk0x28;
+    int m_unk0x2c;
+    CDaviRCPtr<CUnkHeld> m_unk0x30;
+    CDaviRCPtr<CUnkHeld> m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+    bool m_unk0x44;
+    int m_unk0x48;
+};
+
+// STUB: KNIGHTRIDER 0x00533920
+void CMemoryCardGameState::Unk0x00533920()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00532ba0
+CMemoryCardGameState::CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHeld* p_unk2, int p_unk3)
+    : CDaviGameState(-1, CDaviRCPtr<CUnkHeld>()), m_unk0x28(false), m_unk0x2c(p_unk0), m_unk0x30(p_unk1),
+      m_unk0x34(p_unk2), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(false), m_unk0x48(p_unk3)
+{
+    Unk0x00533920();
+}

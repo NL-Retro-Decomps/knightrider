@@ -935,3 +935,97 @@ CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_ty
       m_unk0x410(false), m_unk0x414(0)
 {
 }
+
+#include "davi_array.h"
+#include <stdlib.h>
+
+// The goal that rams the other car. CAIGoalBash is the game's name (from its RTTI).
+class CAIGoal {
+public:
+    CAIGoal(void* p_unk);
+    virtual ~CAIGoal();
+
+    char m_unk0x04[8];
+};
+
+class CAIGoalWithTarget : public CAIGoal {
+public:
+    CAIGoalWithTarget(void* p_unk, void* p_target); // base_derived_constructors.cpp
+    virtual ~CAIGoalWithTarget();
+
+    void* m_target; // 0x0c
+    int m_unk0x10;
+};
+
+class CAIGoalSettings522810 {
+public:
+    void Unk0x00522810(); // ai_goal_settings.cpp
+};
+
+class CAIGoalBash : public CAIGoalWithTarget {
+public:
+    CAIGoalBash(void* p_unk, void* p_target);
+    virtual ~CAIGoalBash();
+
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    float m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00522760
+CAIGoalBash::CAIGoalBash(void* p_unk, void* p_target)
+    : CAIGoalWithTarget(p_unk, p_target), m_unk0x14(100.0f), m_unk0x18(20.0f), m_unk0x1c(30.0f), m_unk0x20(5.0f),
+      m_unk0x24(50.0f), m_unk0x28(5.0f), m_unk0x2c((rand() % 1000) * 0.001f * m_unk0x20), m_unk0x30(0), m_unk0x34(0)
+{
+    reinterpret_cast<CAIGoalSettings522810*>(this)->Unk0x00522810();
+}
+
+// The settings of a particle trail. CEffectParticleTrailSettings and CEffectParticleSkinSettings are the game's names.
+class CEffectParticleSkinSettings : public CDaviRC {
+public:
+    CEffectParticleSkinSettings(); // member_constructors2.cpp
+
+    char m_unk0x08[0x28 - 8];
+};
+
+class CLeaf0x004f79b0 {
+public:
+    void Unk0x004f79b0(); // leaf_getters_50d.cpp
+};
+
+class CEffectParticleTrailSettings : public CDaviRC {
+public:
+    CEffectParticleTrailSettings();
+    virtual ~CEffectParticleTrailSettings();
+
+    float m_minDistance; // 0x08
+    float m_unk0x0c;
+    float m_maxAngle; // 0x10
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    int m_unk0x2c;
+    float m_unk0x30;
+    bool m_optimize; // 0x34
+    DaviArray<int> m_unk0x38;
+    CDaviRCPtr<CEffectParticleSkinSettings> m_skin; // 0x44
+    CDaviRCPtr<CDaviRC> m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f7860
+CEffectParticleTrailSettings::CEffectParticleTrailSettings()
+    : m_minDistance(0.01f), m_maxAngle(0.034906585f), m_unk0x18(0.05f), m_unk0x1c(4.0f), m_unk0x20(1.0f),
+      m_unk0x24(0.25f), m_unk0x28(1.0f), m_unk0x2c(0), m_unk0x30(1.0f), m_optimize(true),
+      m_skin(new CEffectParticleSkinSettings)
+{
+    reinterpret_cast<CLeaf0x004f79b0*>(this)->Unk0x004f79b0();
+}
