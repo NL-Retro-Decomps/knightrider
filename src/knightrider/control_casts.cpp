@@ -83,17 +83,6 @@ CUnkObject0x00549e20::CUnkObject0x00549e20(int p_unk, void* p_owner, int p_unk3,
 {
 }
 
-class CUnkObject0x00552a00 {
-public:
-    CUnkObject0x00552a00(int p_unk, void* p_owner);
-
-    char m_unk0x00[0xe8];
-};
-
-// STUB: KNIGHTRIDER 0x00552a00
-CUnkObject0x00552a00::CUnkObject0x00552a00(int p_unk, void* p_owner)
-{
-}
 
 // VTABLE: KNIGHTRIDER 0x006188bc
 class CUnkObject0x00552c90 : public CDaviMenuNode {
@@ -118,6 +107,21 @@ CUnkObject0x00552c90::CUnkObject0x00552c90(int p_unk, void* p_owner)
     m_unk0xcc = true;
     m_unk0xd0 = 1.0f;
     m_unk0xd8 = 1;
+}
+
+// VTABLE: KNIGHTRIDER 0x00618830
+class CUnkObject0x00552a00 : public CUnkObject0x00552c90 {
+public:
+    CUnkObject0x00552a00(int p_unk, void* p_owner);
+
+    int m_unk0xe0;
+    int m_unk0xe4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00552a00
+CUnkObject0x00552a00::CUnkObject0x00552a00(int p_unk, void* p_owner)
+    : CUnkObject0x00552c90(p_unk, p_owner), m_unk0xe0(0), m_unk0xe4(0)
+{
 }
 
 class CUnk0x0052db50 {
