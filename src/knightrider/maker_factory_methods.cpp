@@ -808,3 +808,130 @@ CUnkEffectController* CEffectAnimationControllerType::Unk0x004e9a60(
     return object;
 }
 
+// Three more object types that make their objects: water, a race animation and a time controller's animation.
+
+void Unk0x004b7f70(void* p_node);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004b7f70
+void Unk0x004b7f70(void* p_node)
+{
+}
+
+// The object of a time controller's animation, as far as it is set up here.
+class CUnkTimeAnimation : public CDaviGameObject {
+public:
+    void Unk0x0052d360(void* p_state);
+    void Unk0x0052d510(CDaviIniFile* p_file);
+};
+
+// STUB: KNIGHTRIDER 0x0052d360
+void CUnkTimeAnimation::Unk0x0052d360(void* p_state)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0052d510
+void CUnkTimeAnimation::Unk0x0052d510(CDaviIniFile* p_file)
+{
+}
+#pragma auto_inline(on)
+
+class CDaviRaceGameObjectAnimationType;
+
+class CDaviRaceGameObjectAnimation {
+public:
+    CDaviRaceGameObjectAnimation(void* p_name, CDaviRaceGameObjectAnimationType* p_type); // object_constructors.cpp
+
+    char m_unk0x00[0x3c];
+    int m_unk0x3c; // 0x3c
+    char m_unk0x40[0x94 - 0x40];
+    bool m_unk0x94;  // 0x94
+    void* m_unk0x98; // 0x98
+    char m_unk0x9c[0xc4 - 0x9c];
+
+    void* Unk0x98() const { return m_unk0x94 ? m_unk0x98 : 0; }
+};
+
+class CGOTimeControllerAnimationType : public CUnk0x004bdeb0 {
+public:
+    CUnkTimeAnimation* Unk0x0052d0e0(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CDaviRaceGameObjectAnimationType : public CUnk0x004bdeb0 {
+public:
+    CDaviRaceGameObjectAnimation* Unk0x0052c660(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052d0e0
+CUnkTimeAnimation* CGOTimeControllerAnimationType::Unk0x0052d0e0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s_%d", "GOTimeControllerAnimation", Number());
+    CUnkTimeAnimation* object = static_cast<CUnkTimeAnimation*>(Unk0x004bdeb0(reinterpret_cast<int>(&name)));
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0x3c);
+    object->Unk0x0052d360(p_state.Get());
+    object->Unk0x0052d510(p_file);
+    object->Unk0x004b9740(p_state.Get(), true);
+    return object;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052c660
+CDaviRaceGameObjectAnimation* CDaviRaceGameObjectAnimationType::Unk0x0052c660(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name;
+    name = DaviString::Format("Animation%d", Number());
+    CDaviRaceGameObjectAnimation* object = new CDaviRaceGameObjectAnimation(&name, this);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0x3c);
+    static_cast<CUnkSceneNode*>(object->Unk0x98())->Unk0x0056af70(0.0f, true);
+    Unk0x004b7f70(object->Unk0x98());
+    return object;
+}
+
+// What the water object is built from; its constructor is not written yet.
+struct CUnkWaterMaker {
+    CUnkWaterMaker(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d);
+
+    char m_unk0x00[0x3c];
+    int m_unk0x3c; // 0x3c
+    char m_unk0x40[0xf8 - 0x40];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052c100
+CUnkWaterMaker::CUnkWaterMaker(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d)
+{
+}
+#pragma auto_inline(on)
+
+class CDaviGameObjectWaterType : public CUnk0x004bdeb0 {
+public:
+    CUnkWaterMaker* Unk0x0052bff0(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CUnkStatics0x0052be50 {
+public:
+    static DaviString s_unk0x0065c37c; // static_members_52be50.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052bff0
+CUnkWaterMaker* CDaviGameObjectWaterType::Unk0x0052bff0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s%_d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    IniSection* settings = reinterpret_cast<IniSection*>(
+        reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210(CUnkStatics0x0052be50::s_unk0x0065c37c.Text()));
+    CUnkWaterMaker* object = new CUnkWaterMaker(&name,
+        this,
+        settings->GetFloatOrAdd("waveamp", 5.0f),
+        settings->GetFloatOrAdd("wavetime", 5.0f),
+        settings->GetFloatOrAdd("waveperiodX", 3.0f),
+        settings->GetFloatOrAdd("waveperiodY", 3.0f));
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0x3c);
+    reinterpret_cast<CDaviGameObject*>(object)->Unk0x004b9740(p_state.Get(), true);
+    return object;
+}
+
