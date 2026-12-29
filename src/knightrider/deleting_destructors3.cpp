@@ -78,8 +78,16 @@ IVP_Collision_Filter::~IVP_Collision_Filter()
 // VTABLE: KNIGHTRIDER 0x00613620
 class CPhysicalCollisionFilter : public IVP_Collision_Filter {
 public:
+    CPhysicalCollisionFilter(void* p_owner);
     virtual ~CPhysicalCollisionFilter();
+
+    void* m_owner; // 0x04
 };
+
+// FUNCTION: KNIGHTRIDER 0x004cc120
+CPhysicalCollisionFilter::CPhysicalCollisionFilter(void* p_owner) : m_owner(p_owner)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004cc0f0
 CPhysicalCollisionFilter::~CPhysicalCollisionFilter()
