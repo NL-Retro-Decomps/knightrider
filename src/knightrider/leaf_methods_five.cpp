@@ -409,7 +409,7 @@ struct CUnkPlayedSound {
     virtual void Unk0x2c();
     virtual void Unk0x30(int p_unk);
     virtual void Unk0x34();
-    virtual void Unk0x38();
+    virtual void Unk0x38(int p_first, int p_second);
     virtual void Unk0x3c(int p_unk);
 };
 
@@ -423,6 +423,7 @@ class CAudibleVehicleEngine {
 public:
     void Unk0x004fe650(int p_unk);
     void Unk0x004fe690(int p_unk);
+    void Unk0x004fe6d0(int p_first, int p_second);
 
     char m_unk0x00[0x58];
     int* m_sounds; // 0x58
@@ -442,6 +443,14 @@ void CAudibleVehicleEngine::Unk0x004fe690(int p_unk)
 {
     for (int i = 0; i < m_count; i++) {
         reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[m_sounds[i]]->Unk0x3c(p_unk);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fe6d0
+void CAudibleVehicleEngine::Unk0x004fe6d0(int p_first, int p_second)
+{
+    for (int i = 0; i < m_count; i++) {
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[m_sounds[i]]->Unk0x38(p_first, p_second);
     }
 }
 

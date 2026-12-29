@@ -1,9 +1,10 @@
 // Small leaf functions (batch 4). Class names are ours, marked guessed;
 // all function names and members are ours, marked guessed.
 
-extern int g_unk0x006593a0;
+#include "global_lists.h"
 
-extern int g_unk0x006593a4;
+extern CUnkGlobalList g_unk0x006593a0;
+
 
 extern int g_unk0x00675760;
 
@@ -163,9 +164,9 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00432aa0
 int CLeaf0x00432aa0::Unk0x00432aa0()
 {
-    int count = g_unk0x006593a4;
+    int count = g_unk0x006593a0.m_count;
     if (!count) return count;
-    return ((int*)g_unk0x006593a0)[count - 1];;
+    return ((int*)g_unk0x006593a0.m_items)[count - 1];;
 }
 
 
