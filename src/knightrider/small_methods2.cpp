@@ -74,11 +74,33 @@ public:
     char m_unk0x00[0x338];
 };
 
+// VTABLE: KNIGHTRIDER 0x0061539c
 class CUnkObject0x005168c0 {
 public:
     CUnkObject0x005168c0();
+    virtual ~CUnkObject0x005168c0();
+    void Unk0x00516a00();
 
-    char m_unk0x00[0xb0];
+    int m_unk0x4;
+    int m_unk0x8;
+    int m_unk0xc;
+    int m_unk0x10;
+    bool m_unk0x14;
+    char m_unk0x15[3];
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    char m_unk0x2c[0x34];
+    int m_unk0x60;
+    int m_unk0x64;
+    int m_unk0x68;
+    int m_unk0x6c;
+    int m_unk0x70;
+    char m_unk0x74[0x34];
+    int m_unk0xa8;
+    int m_unk0xac;
 };
 
 extern const float g_unk0x00614968;
@@ -270,9 +292,18 @@ CUnkObject0x004cf1d0::CUnkObject0x004cf1d0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x005168c0
-CUnkObject0x005168c0::CUnkObject0x005168c0()
+// STUB: KNIGHTRIDER 0x00516a00
+void CUnkObject0x005168c0::Unk0x00516a00()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x005168c0
+CUnkObject0x005168c0::CUnkObject0x005168c0()
+    : m_unk0x4(0), m_unk0x8(0), m_unk0xc(0), m_unk0x10(0), m_unk0x14(false), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+      m_unk0x24(0), m_unk0x28(0), m_unk0x60(0), m_unk0x64(0), m_unk0x68(0), m_unk0x6c(0), m_unk0x70(0), m_unk0xa8(0),
+      m_unk0xac(0)
+{
+    Unk0x00516a00();
 }
 
 // STUB: KNIGHTRIDER 0x0050a2a0
