@@ -103,3 +103,93 @@ CBatchGeom::CBatchGeom()
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9850
 // CBatchGeom::`scalar deleting destructor'
+
+// An interface of the video library: only its release is used here.
+class CUnkVideoInterface {
+public:
+    virtual long __stdcall QueryInterface(const void* p_id, void** p_object);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+};
+
+// VTABLE: KNIGHTRIDER 0x00613c90
+class CDaviVideoPlayerPC : public CDaviObjectVirtual {
+public:
+    CDaviVideoPlayerPC();
+    virtual ~CDaviVideoPlayerPC()
+    {
+        if (m_unk0x20) {
+            m_unk0x20->Release();
+            m_unk0x20 = 0;
+        }
+        if (m_unk0x1c) {
+            m_unk0x1c->Release();
+            m_unk0x1c = 0;
+        }
+        if (m_unk0x18) {
+            m_unk0x18->Release();
+            m_unk0x18 = 0;
+        }
+        if (m_unk0x14) {
+            m_unk0x14->Release();
+            m_unk0x14 = 0;
+        }
+    }
+
+    int m_unk0x04;
+    bool m_unk0x08;
+    bool m_unk0x09;
+    int m_unk0x0c[2];
+    CUnkVideoInterface* m_unk0x14;
+    CUnkVideoInterface* m_unk0x18;
+    CUnkVideoInterface* m_unk0x1c;
+    CUnkVideoInterface* m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e23e0
+CDaviVideoPlayerPC::CDaviVideoPlayerPC()
+    : m_unk0x04(0), m_unk0x08(false), m_unk0x09(false), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e2400
+// CDaviVideoPlayerPC::`scalar deleting destructor'
+
+// What the cell's second pointer counts; its release does not mark the count.
+class CUnkCellPart {
+public:
+    virtual ~CUnkCellPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// VTABLE: KNIGHTRIDER 0x00611a0c
+class CDaviMenuControlEditGridCell : public CDaviObjectVirtual {
+public:
+    CDaviMenuControlEditGridCell();
+    virtual ~CDaviMenuControlEditGridCell()
+    {
+        m_unk0x08 = 0;
+        m_unk0x0c = 0;
+    }
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_unk0x08;
+    CDaviRCPtr<CUnkCellPart> m_unk0x0c;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviMenuControlEditGridCell::CDaviMenuControlEditGridCell()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00497ac0
+// CDaviMenuControlEditGridCell::`scalar deleting destructor'
