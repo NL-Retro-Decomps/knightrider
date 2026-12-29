@@ -282,12 +282,34 @@ CVehicleEffect::~CVehicleEffect()
 // SYNTHETIC: KNIGHTRIDER 0x0050e1a0
 // CVehicleEffect::`scalar deleting destructor'
 
-class CVehicleLighting {
+// Counted objects that are released without marking them.
+class CUnkPlainCounted {
 public:
-    virtual ~CVehicleLighting();
+    virtual ~CUnkPlainCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00510790
+// VTABLE: KNIGHTRIDER 0x006152f4
+class CVehicleLighting : public CDaviObjectVirtual {
+public:
+    virtual ~CVehicleLighting();
+
+    int m_unk0x04;
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x08;
+    char m_unk0x0c[0x10];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00510790
 CVehicleLighting::~CVehicleLighting()
 {
 }
