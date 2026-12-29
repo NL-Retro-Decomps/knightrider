@@ -88,12 +88,52 @@ DaviString CDaviCameraPropertyDynamicFollow::Unk0x00401b40()
     return "Follow";
 }
 
-class CAppCameraPropertyFollowVehicle {
-public:
-    virtual ~CAppCameraPropertyFollowVehicle();
+// A reference to a user of an object, which deletes that object when only it and one other still use it.
+struct CUnkUseCount {
+    int m_unk0x00;
+    int m_count; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00401b80
+class CUnkUsed {
+public:
+    virtual void Unk0x00(int p_flags);
+
+    CUnkUseCount* m_uses; // 0x04
+};
+
+class CUnkUser : public CDaviRC {
+public:
+    CUnkUsed* m_used; // 0x08
+};
+
+struct CUnkTargetRef {
+    ~CUnkTargetRef()
+    {
+        if (m_user.Get() && m_user->m_used && m_user->m_used->m_uses && m_user->m_used->m_uses->m_count - 1 == 1) {
+            m_user->m_used->Unk0x00(1);
+        }
+    }
+
+    CDaviRCPtr<CUnkUser> m_user;
+};
+
+class CDaviCameraPropertyDynamicFollowOutside {
+public:
+    virtual ~CDaviCameraPropertyDynamicFollowOutside();
+
+    char m_unk0x04[0x24];
+};
+
+// VTABLE: KNIGHTRIDER 0x0060e3d4
+class CAppCameraPropertyFollowVehicle : public CDaviCameraPropertyDynamicFollowOutside {
+public:
+    virtual ~CAppCameraPropertyFollowVehicle();
+
+    CUnkTargetRef m_first;  // 0x28
+    CUnkTargetRef m_second; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00401b80
 CAppCameraPropertyFollowVehicle::~CAppCameraPropertyFollowVehicle()
 {
 }
@@ -362,11 +402,6 @@ CDaviCameraController::~CDaviCameraController()
 
 // SYNTHETIC: KNIGHTRIDER 0x0041dd60
 // CDaviCameraController::`scalar deleting destructor'
-
-class CDaviCameraPropertyDynamicFollowOutside {
-public:
-    virtual ~CDaviCameraPropertyDynamicFollowOutside();
-};
 
 // VTABLE: KNIGHTRIDER 0x0060ee94
 class CDaviCameraPropertyDynamicFollowRotate : public CDaviCameraPropertyDynamicFollowOutside {
