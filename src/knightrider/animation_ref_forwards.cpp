@@ -1,6 +1,8 @@
 // Passes a play or stop on from a menu animation property to what it animates, and a few other short forwards.
 // The names are ours.
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -32,18 +34,56 @@ public:
     ~CUnkRef()
     {
         if (m_object) {
-            m_object->Release();
+            if (--m_object->m_refs == 0) {
+                m_object->m_refs = -1;
+                delete m_object;
+            }
         }
     }
 
     T* m_object;
 };
 
+class CUnkPlayedObject : public CDaviRC {};
+
+class CUnkObjectPlayer {
+public:
+    void Unk0x004a90c0(CDaviRCPtr<CUnkPlayedObject> p_object); // sibling_shapes.cpp
+};
+
 class CUnkHolder {
 public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void Stop();
+    virtual void Reset();
+
     void Unk0x004a9160(bool p_play, CUnkRef<CUnkCounted> p_object);
     void Unk0x004a9060(bool p_play, CUnkRef<CUnkCounted> p_object);
+
+    char m_unk0x04[0x11 - 0x04];
+    bool m_playing; // 0x11
+    char m_unk0x12[0x30 - 0x12];
+    CUnkCounted* m_current; // 0x30
 };
+
+// FUNCTION: KNIGHTRIDER 0x004a9060
+void CUnkHolder::Unk0x004a9060(bool p_play, CUnkRef<CUnkCounted> p_object)
+{
+    if (p_play) {
+        if (p_object.m_object != m_current) {
+            Reset();
+            reinterpret_cast<CUnkObjectPlayer*>(this)->Unk0x004a90c0(
+                CDaviRCPtr<CUnkPlayedObject>(reinterpret_cast<CUnkPlayedObject*>(p_object.m_object)));
+            m_playing = p_play;
+        }
+    }
+    else {
+        m_playing = false;
+        Stop();
+    }
+}
 
 class CUnkTextTarget {
 public:
