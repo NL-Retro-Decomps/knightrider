@@ -506,11 +506,6 @@ public:
     virtual ~CAppCameraPropertyStaticTimeAndLapView();
 };
 
-// STUB: KNIGHTRIDER 0x004349f0
-CAppCameraPropertyStaticTimeAndLapView::~CAppCameraPropertyStaticTimeAndLapView()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004349d0
 // CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
 
