@@ -3687,9 +3687,11 @@ class CSndEngine {
 public:
     void Unk0x004d2f20(); // sound_engine_destructor.cpp
     void Unk0x004d2ec0();
+    CSndEngine(); // leaf_constructors_engine.cpp
 
     char m_unk0x00[0x1c];
     DaviArray<class CUnkEngineSound*> m_sounds; // 0x1c
+    char m_unk0x28[0x50 - 0x28];
 };
 
 class CUnkFormSlider {
@@ -9577,3 +9579,62 @@ void CUnkResultScreen::Unk0x0040b9d0()
         reinterpret_cast<CUnkTwinNames*>(m_parts->m_view)->Unk0x0040ad30();
     }
 }
+
+// FUNCTION: KNIGHTRIDER 0x004d2840
+void Unk0x004d2840()
+{
+    if (!g_unk0x0065b5f4) {
+        g_unk0x0065b5f4 = reinterpret_cast<CUnk0x004d2870*>(new CSndEngine);
+    }
+}
+
+// GLOBAL: KNIGHTRIDER 0x0063e9cc
+const char* g_unk0x0063e9cc[3] = {"Miles Fast 2D", "EAX 2", "A3D Interactive"};
+
+class CUnkProviderUser {
+public:
+    bool Unk0x004e85a0(int* p_provider);
+    bool Unk0x004e8630(const DaviString& p_name);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e8630
+bool CUnkProviderUser::Unk0x004e8630(const DaviString& p_name)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+// Picks the sound provider of that number, and the first one if that fails.
+// FUNCTION: KNIGHTRIDER 0x004e85a0
+bool CUnkProviderUser::Unk0x004e85a0(int* p_provider)
+{
+    if (*p_provider != 0 && *p_provider != 1 && *p_provider != 2) {
+        *p_provider = 0;
+    }
+    bool found = Unk0x004e8630(g_unk0x0063e9cc[*p_provider]);
+    if (!found && *p_provider != 0) {
+        *p_provider = 0;
+        Unk0x004e8630(g_unk0x0063e9cc[0]);
+        return false;
+    }
+    return true;
+}
+
+struct CUnkSelfDeleting {
+    virtual ~CUnkSelfDeleting();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004c5970
+// DaviArray<CDaviRCPtr<CUnkSelfDeleting> >::Clear
+template class DaviArray<CDaviRCPtr<CUnkSelfDeleting> >;
