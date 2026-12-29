@@ -1,0 +1,149 @@
+// Constructors that hand their arguments to a base and set a few members. Class names with "Unk" are ours, the
+// others are the game's (from its RTTI); member names are ours. The classes are declared here with their base,
+// and with their size only in the files that create them.
+
+#include "davi_string.h"
+
+class CDaviGameObjectSPOStartEndType;
+class CDaviGameObjectTriggerType;
+class CEnvironmentalSoundTriggerType;
+class CDGOTriggerVehicleType;
+
+class CDaviGameObject {
+public:
+    CDaviGameObject(void* p_a, void* p_b);
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[4];
+    bool m_unk0x08;
+    char m_unk0x09[0xbb];
+};
+
+class CDaviGameObjectPhantom {
+public:
+    CDaviGameObjectPhantom(void* p_unk, void* p_type);
+    virtual ~CDaviGameObjectPhantom();
+
+    char m_unk0x04[4];
+    bool m_unk0x08;
+    char m_unk0x09[0xdf];
+};
+
+class CDaviGameObjectWithPhysics {
+public:
+    CDaviGameObjectWithPhysics(void* p_unk, CDaviGameObjectSPOStartEndType* p_type);
+    virtual ~CDaviGameObjectWithPhysics();
+
+    char m_unk0x04[0xd8];
+};
+
+class CDaviGameObjectTrigger {
+public:
+    CDaviGameObjectTrigger(void* p_unk, CDaviGameObjectTriggerType* p_type);
+    virtual ~CDaviGameObjectTrigger();
+
+    char m_unk0x04[0x108];
+};
+
+class CDaviGameObjectEntity : public CDaviGameObject {
+public:
+    CDaviGameObjectEntity(void* p_unk, void* p_type);
+
+    int m_unk0xc4;
+    int m_unk0xc8;
+};
+
+// VTABLE: KNIGHTRIDER 0x0061402c
+class CEffect : public CDaviGameObject {
+public:
+    CEffect(void* p_unk, void* p_type);
+
+    bool m_unk0xc4;
+    DaviString m_unk0xc8;
+    int m_unk0xcc;
+    int m_unk0xd0;
+};
+
+// VTABLE: KNIGHTRIDER 0x00616388
+class CUnkObject0x0052de90 : public CDaviGameObject {
+public:
+    CUnkObject0x0052de90(int p_unk, void* p_owner);
+
+    DaviString m_unk0xc4;
+    int m_unk0xc8;
+    bool m_unk0xcc;
+};
+
+// VTABLE: KNIGHTRIDER 0x0061648c
+class CUnkObject0x0052e610 : public CDaviGameObjectWithPhysics {
+public:
+    CUnkObject0x0052e610(int p_unk, void* p_owner);
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f36c
+class CDGOTriggerVehicle : public CDaviGameObjectPhantom {
+public:
+    CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type);
+};
+
+class CEnvironmentalSoundTrigger : public CDaviGameObjectPhantom {
+public:
+    CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type);
+
+    int m_unk0xe8;
+};
+
+// VTABLE: KNIGHTRIDER 0x00616540
+class CUnkObject0x0052e9e0 : public CDaviGameObjectTrigger {
+public:
+    CUnkObject0x0052e9e0(int p_unk, void* p_owner);
+
+    int m_unk0x10c;
+    bool m_unk0x110;
+    int m_unk0x114;
+    int m_unk0x118;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b9ca0
+CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
+    : CDaviGameObject(p_unk, p_type), m_unk0xc4(0), m_unk0xc8(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e9000
+CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_unk0xc4(false), m_unk0xcc(2), m_unk0xd0(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052de90
+CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
+    : CDaviGameObject(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xc8(0), m_unk0xcc(false)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e610
+CUnkObject0x0052e610::CUnkObject0x0052e610(int p_unk, void* p_owner)
+    : CDaviGameObjectWithPhysics(reinterpret_cast<void*>(p_unk),
+                                 static_cast<CDaviGameObjectSPOStartEndType*>(p_owner))
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e2c0
+CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
+    : CDaviGameObjectPhantom(p_unk, p_type)
+{
+    m_unk0x08 = false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e580
+CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type)
+    : CDaviGameObjectPhantom(p_unk, p_type), m_unk0xe8(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0052e9e0
+CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
+    : CDaviGameObjectTrigger(reinterpret_cast<void*>(p_unk), static_cast<CDaviGameObjectTriggerType*>(p_owner)),
+      m_unk0x10c(0), m_unk0x110(false), m_unk0x114(0), m_unk0x118(0)
+{
+}
