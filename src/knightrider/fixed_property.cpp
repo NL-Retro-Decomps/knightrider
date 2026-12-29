@@ -5,6 +5,57 @@
 
 #include <string.h>
 
+// The rows grow here: through DaviArray's own Add the compiler does not inline the growing.
+class CUnkIntRow : public DaviArray<int> {
+public:
+    void Push(const int& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            int* items = (int*) operator new(capacity * sizeof(int));
+            int* to = items;
+            int* end = m_items + m_count;
+            for (int* from = m_items; from != end; from++) {
+                new (to) int(*from);
+                to++;
+            }
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+};
+
+class CUnkFloatRow : public DaviArray<float> {
+public:
+    void Push(const float& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            float* items = (float*) operator new(capacity * sizeof(float));
+            float* to = items;
+            float* end = m_items + m_count;
+            for (float* from = m_items; from != end; from++) {
+                new (to) float(*from);
+                to++;
+            }
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) float(p_item);
+        m_count++;
+    }
+};
+
 // GLOBAL: KNIGHTRIDER 0x00636c18
 // g_unk0x00636c18
 const char* g_unk0x00636c18 = "Empty";
@@ -71,7 +122,8 @@ int CFixedPropIntList::Unk0x0043f280(int p_index)
     return m_unk0x0c[p_index];
 }
 
-// STUB: KNIGHTRIDER 0x0043f290
+// Does not match yet: two argument loads go through other registers.
+// FUNCTION: KNIGHTRIDER 0x0043f290
 void CFixedPropIntList::Load(CDaviSettingCategory* p_category)
 {
     DaviString value =
@@ -80,12 +132,11 @@ void CFixedPropIntList::Load(CDaviSettingCategory* p_category)
         unsigned int count = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd910();
         for (unsigned int i = 0; i < count; i++) {
             int item = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd930(i).ToInt();
-            m_unk0x0c.Add(item);
+            static_cast<CUnkIntRow&>(m_unk0x0c).Push(item);
         }
+        return;
     }
-    else {
-        m_unk0x0c.Clear(false);
-    }
+    m_unk0x0c.Clear(false);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f440
@@ -102,7 +153,8 @@ float CFixedPropFloatList::Unk0x0043f4d0(int p_index)
     return m_unk0x0c[p_index];
 }
 
-// STUB: KNIGHTRIDER 0x0043f4e0
+// Does not match yet: two argument loads go through other registers.
+// FUNCTION: KNIGHTRIDER 0x0043f4e0
 void CFixedPropFloatList::Load(CDaviSettingCategory* p_category)
 {
     DaviString value =
@@ -111,12 +163,11 @@ void CFixedPropFloatList::Load(CDaviSettingCategory* p_category)
         unsigned int count = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0.0")->Unk0x004dd910();
         for (unsigned int i = 0; i < count; i++) {
             float item = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0.0")->Unk0x004dd930(i).ToFloat();
-            m_unk0x0c.Add(item);
+            static_cast<CUnkFloatRow&>(m_unk0x0c).Push(item);
         }
+        return;
     }
-    else {
-        m_unk0x0c.Clear(false);
-    }
+    m_unk0x0c.Clear(false);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043f690

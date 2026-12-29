@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """List functions of the game that nobody has matched and that are good to start with.
 
 Usage: python3 -I tools/starters.py [--all] [WORD]

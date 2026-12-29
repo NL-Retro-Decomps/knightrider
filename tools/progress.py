@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """Combine the function lists in data/ with reccmp's reports into the progress.
 
 Usage: python3 -I tools/progress.py [--update]      (tools/check.sh runs it)

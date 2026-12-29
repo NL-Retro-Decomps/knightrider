@@ -76,7 +76,19 @@ class CUnk0x004ec160 {
 public:
     CUnk0x004ec160();
 
-    char m_unk0x00[0x2c];
+    float m_unk0x00;
+    float m_unk0x04;
+    float m_unk0x08;
+    float m_unk0x0c;
+    int m_unk0x10;
+    bool m_unk0x14;
+    bool m_unk0x15;
+    bool m_unk0x16;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    float m_unk0x28;
 };
 
 void __cdecl Unk0x004ec430(CDaviIniFile* p_file);
@@ -181,9 +193,22 @@ int __cdecl Unk0x004f11d0(const DaviString& p_name)
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x004ec160
+// FUNCTION: KNIGHTRIDER 0x004ec160
 CUnk0x004ec160::CUnk0x004ec160()
 {
+    m_unk0x00 = 1.0f;
+    m_unk0x04 = 0.5f;
+    m_unk0x08 = 1.0f;
+    m_unk0x0c = 20.0f;
+    m_unk0x10 = 10;
+    m_unk0x14 = true;
+    m_unk0x15 = false;
+    m_unk0x16 = false;
+    m_unk0x18 = 1;
+    m_unk0x1c = 0;
+    m_unk0x20 = 0;
+    m_unk0x24 = 0;
+    m_unk0x28 = 1.0f;
 }
 
 // STUB: KNIGHTRIDER 0x004ec430

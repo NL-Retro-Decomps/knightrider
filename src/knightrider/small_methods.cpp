@@ -104,9 +104,11 @@ public:
     void Unk0x0054f9c0(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x004397e0
+// FUNCTION: KNIGHTRIDER 0x004397e0
 void CUnkCallee0x004397e0::Unk0x004397e0()
 {
+    *(unsigned char*)((char*)this + 4) = 1;
+    *(unsigned char*)((char*)this + 0x34) = 1;
 }
 
 // STUB: KNIGHTRIDER 0x004583d0
@@ -308,15 +310,22 @@ void CUnk0x004bcf10::Unk0x004bcf10(int p_unk)
     Unk0x8(p_unk);
 }
 
-class CUnk0x004bdeb0 : public CUnkTable0x14_250 {
+// Makes an object by the slot 0x14 of its table and gives it.
+class CUnk0x004bdeb0 {
 public:
-    void Unk0x004bdeb0(int p_unk);
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void* Unk0x14(int p_unk);
+    void* Unk0x004bdeb0(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004bdeb0
-void CUnk0x004bdeb0::Unk0x004bdeb0(int p_unk)
+void* CUnk0x004bdeb0::Unk0x004bdeb0(int p_unk)
 {
-    Unk0x14(p_unk);
+    return Unk0x14(p_unk);
 }
 
 class CUnk0x004c9ab0 {

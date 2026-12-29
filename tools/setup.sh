@@ -1,4 +1,7 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 # Check what this computer has for the matching decompilation. Changes nothing.
 # Exit 0 when everything is there. docs/COMPILER.md explains how to get what is missing.
 set -u

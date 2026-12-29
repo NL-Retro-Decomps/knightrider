@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """Write data/knightrider.csv: every function of Knight Rider.exe, and data/classes.tsv: its classes.
 
 Usage: .venv/bin/python -I tools/inventory.py

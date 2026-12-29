@@ -108,7 +108,9 @@ public:
     void Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file);
     void Unk0x004f8e80();
 
-    char m_unk0x04[0xe0 - 0x04];
+    char m_unk0x04[0xd8 - 0x04];
+    void* m_unk0xd8; // name guessed
+    char m_unk0xdc[0xe0 - 0xdc];
     CEffectPhysicsBody m_unk0xe0; // 0xe0
 };
 
@@ -306,9 +308,15 @@ void Unk0x004e9200(CDaviGameState* p_node, int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f8e80
+// STUB: KNIGHTRIDER 0x004f8e50
+void __cdecl Unk0x004f8e50()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f8e80
 void CEffectPhysics::Unk0x004f8e80()
 {
+    *(void**)((char*)m_unk0xd8 + 4) = (void*)Unk0x004f8e50;
 }
 
 // STUB: KNIGHTRIDER 0x004f0600
