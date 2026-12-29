@@ -6,6 +6,7 @@
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
 
 extern const float g_unk0x00613b5c;
 extern const float g_unk0x0060e420;
@@ -1136,4 +1137,264 @@ CUnkPair2 CUnkGauges::Unk0x00486d80(unsigned char p_index, float p_amount) const
             (m_unk0x1414 / m_unk0x1418) * m_unk0x1430 * result.m_y;
     }
     return result;
+}
+
+struct CUnkSpot {
+    CUnkSpot() {}
+    CUnkSpot(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    CUnkSpot operator+(const CUnkSpot& p_other) const
+    {
+        return CUnkSpot(m_x + p_other.m_x, m_y + p_other.m_y, m_z + p_other.m_z);
+    }
+    CUnkSpot operator-(const CUnkSpot& p_other) const
+    {
+        return CUnkSpot(m_x - p_other.m_x, m_y - p_other.m_y, m_z - p_other.m_z);
+    }
+    CUnkSpot operator*(float p_factor) const { return CUnkSpot(m_x * p_factor, m_y * p_factor, m_z * p_factor); }
+    float Dot(const CUnkSpot& p_other) const
+    {
+        return m_x * p_other.m_x + m_y * p_other.m_y + m_z * p_other.m_z;
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// A point part of the way from one point to another.
+// Does not match yet: the original writes the result through another register.
+// FUNCTION: KNIGHTRIDER 0x00512990
+CUnkSpot __stdcall Unk0x00512990(const CUnkSpot& p_from, const CUnkSpot& p_to, float p_part)
+{
+    return (p_to - p_from) * p_part + p_from;
+}
+
+struct CUnkBall {
+    char m_unk0x00[0x28];
+    float m_radius; // 0x28
+    char m_unk0x2c[0x84 - 0x2c];
+    CUnkSpot m_centre; // 0x84
+};
+
+struct CUnkWatcher {
+    char m_unk0x00[0x94];
+    bool m_hasBall; // 0x94
+    char m_unk0x95[3];
+    CUnkBall* m_ball; // 0x98
+};
+
+struct CUnkDistanceSteps {
+    char m_unk0x00[0x0c];
+    float m_step2; // 0x0c
+    int m_unk0x10;
+    float m_step3; // 0x14
+    int m_unk0x18;
+    float m_step4; // 0x1c
+    int m_unk0x20;
+    float m_step5; // 0x24
+};
+
+class CUnkStatics0x005161f0 {
+public:
+    static CDaviRCPtr<CDaviRC> s_unk0x0065bc80; // static_pointers_5161f0.cpp
+};
+
+static inline const CUnkDistanceSteps* Steps()
+{
+    return *reinterpret_cast<CUnkDistanceSteps**>(&CUnkStatics0x005161f0::s_unk0x0065bc80);
+}
+
+class CUnkDistanceGauge {
+public:
+    int Unk0x00515f80(const CUnkBall* p_ball) const;
+    CUnkBall* Ball() const { return m_watcher->m_hasBall ? m_watcher->m_ball : 0; }
+
+    char m_unk0x00[0x34];
+    CUnkWatcher* m_watcher; // 0x34
+};
+
+// Which of five distances an object is at.
+// FUNCTION: KNIGHTRIDER 0x00515f80
+int CUnkDistanceGauge::Unk0x00515f80(const CUnkBall* p_ball) const
+{
+    const CUnkBall* own = Ball();
+    CUnkSpot apart = p_ball->m_centre - own->m_centre;
+    float distance = apart.Dot(apart) - own->m_radius * own->m_radius;
+    if (Steps()->m_step5 > distance) {
+        return 5;
+    }
+    if (Steps()->m_step4 > distance) {
+        return 4;
+    }
+    if (Steps()->m_step3 > distance) {
+        return 3;
+    }
+    return Steps()->m_step2 > distance ? 2 : 1;
+}
+
+struct CUnkRingLink {
+    int m_unk0x00;
+    int m_to; // 0x04
+};
+
+struct CUnkRingItem {
+    char m_unk0x00[0x1c];
+    CUnkRingLink* m_link; // 0x1c
+    char m_unk0x20[0x44 - 0x20];
+    int m_steps; // 0x44
+};
+
+class CUnkRing {
+public:
+    void Unk0x004aef30();
+    bool Passes(int p_from, int p_to, int p_index) const;
+
+    char m_unk0x00[0x08];
+    CUnkRingItem** m_items; // 0x08
+    int m_count;            // 0x0c
+};
+
+inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
+{
+    if (p_from == -1 || p_to == -1) {
+        return false;
+    }
+    if (p_from > p_to) {
+        if (p_index < p_from && p_index > p_to) {
+            return true;
+        }
+        return false;
+    }
+    return p_index > p_to;
+}
+
+// Gives every item on the way round the ring the smallest number of steps to it.
+// Does not match yet: one jump of the test is laid out differently.
+// FUNCTION: KNIGHTRIDER 0x004aef30
+void CUnkRing::Unk0x004aef30()
+{
+    for (int i = 0; i < m_count; i++) {
+        CUnkRingLink* link = m_items[i]->m_link;
+        if (link) {
+            int to = link->m_to;
+            if (to < -2 || to >= 0) {
+                for (int j = 0; j < m_count; j++) {
+                    if (Passes(i, to, j)) {
+                        int steps = j > i ? j - i : m_count - i + j;
+                        if (steps < m_items[j]->m_steps) {
+                            m_items[j]->m_steps = steps;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// The first member of the record below; its copy writes it twice.
+struct CUnkRecordKind {
+    CUnkRecordKind(const CUnkRecordKind& p_other) : m_value(p_other.m_value) { m_value = p_other.m_value; }
+
+    char m_value;
+};
+
+// A record with three texts.
+struct CUnkTextRecord {
+    CUnkTextRecord(const CUnkTextRecord& p_other);
+
+    CUnkRecordKind m_kind; // 0x00
+    DaviString m_name; // 0x04
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    DaviString m_unk0x1c;
+    DaviString m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d63f0
+CUnkTextRecord::CUnkTextRecord(const CUnkTextRecord& p_other)
+    : m_kind(p_other.m_kind),
+      m_name(p_other.m_name),
+      m_unk0x08(p_other.m_unk0x08),
+      m_unk0x0c(p_other.m_unk0x0c),
+      m_unk0x10(p_other.m_unk0x10),
+      m_unk0x14(p_other.m_unk0x14),
+      m_unk0x18(p_other.m_unk0x18),
+      m_unk0x1c(p_other.m_unk0x1c),
+      m_unk0x20(p_other.m_unk0x20),
+      m_unk0x24(p_other.m_unk0x24),
+      m_unk0x28(p_other.m_unk0x28),
+      m_unk0x2c(p_other.m_unk0x2c)
+{
+}
+
+class CUnkBankUser {
+public:
+    void Unk0x004d36e0(); // tiny_methods2.cpp
+};
+
+// Who keeps a copy of a text record and acts on it.
+class CUnkRecordKeeper {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+
+    void Unk0x004d3510(const CUnkTextRecord& p_record, int p_unused);
+
+    CUnkTextRecord m_record; // 0x04
+    bool m_taken;            // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d3510
+void CUnkRecordKeeper::Unk0x004d3510(const CUnkTextRecord& p_record, int p_unused)
+{
+    Unk0x04();
+    m_record = p_record;
+    if (m_record.m_kind.m_value) {
+        reinterpret_cast<CUnkBankUser*>(this)->Unk0x004d36e0();
+    }
+    m_taken = true;
+}
+
+struct CUnkNamePair {
+    DaviString m_first;  // 0x00
+    DaviString m_second; // 0x04
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// Moves records of two texts to fresh room.
+// FUNCTION: KNIGHTRIDER 0x00528080
+CUnkNamePair* Unk0x00528080(CUnkNamePair* p_from, CUnkNamePair* p_end, CUnkNamePair* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkNamePair(*p_from);
+        p_from->~CUnkNamePair();
+        p_to++;
+    }
+    return p_to;
+}
+
+struct CUnkNamedPointer {
+    DaviString m_name;                   // 0x00
+    CDaviRCPtr<CUnkFreedItem> m_pointer; // 0x04
+};
+
+// Moves named counted pointers to fresh room.
+// FUNCTION: KNIGHTRIDER 0x00490720
+CUnkNamedPointer* Unk0x00490720(CUnkNamedPointer* p_from, CUnkNamedPointer* p_end, CUnkNamedPointer* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkNamedPointer(*p_from);
+        p_from->~CUnkNamedPointer();
+        p_to++;
+    }
+    return p_to;
 }
