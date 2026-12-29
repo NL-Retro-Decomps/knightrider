@@ -530,11 +530,27 @@ struct CUnkGlyph {
 
 extern float g_unk0x00610d7c;
 
+// What the font holds on to counts its references itself; its release does not mark the count.
+class CUnkFontPart {
+public:
+    virtual ~CUnkFontPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x00610ed0
 class CDaviNiFont : public CDaviRC {
 public:
     CDaviNiFont();
-    virtual ~CDaviNiFont();
+    virtual ~CDaviNiFont() {}
 
     DaviString m_unk0x08;
     CUnkGlyph m_glyphs[0x100]; // 0x0c
@@ -542,20 +558,22 @@ public:
     DaviString m_unk0x1410;
     int m_unk0x1414;
     int m_unk0x1418;
-    int m_unk0x141c;
-    int m_unk0x1420;
-    int m_unk0x1424;
-    int m_unk0x1428;
+    CDaviRCPtr<CUnkFontPart> m_unk0x141c;
+    CDaviRCPtr<CUnkFontPart> m_unk0x1420;
+    CDaviRCPtr<CUnkFontPart> m_unk0x1424;
+    CDaviRCPtr<CUnkFontPart> m_unk0x1428;
     float m_unk0x142c;
     float m_unk0x1430;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00486310
 CDaviNiFont::CDaviNiFont()
-    : m_unk0x1414(0), m_unk0x1418(0), m_unk0x141c(0), m_unk0x1420(0), m_unk0x1424(0), m_unk0x1428(0),
-      m_unk0x142c(g_unk0x00610d7c), m_unk0x1430(0.75f)
+    : m_unk0x1414(0), m_unk0x1418(0), m_unk0x142c(g_unk0x00610d7c), m_unk0x1430(0.75f)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x004863a0
+// CDaviNiFont::`scalar deleting destructor'
 
 // The name of a language by its number.
 class CUnkLanguages {

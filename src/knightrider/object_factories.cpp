@@ -43,17 +43,34 @@ CAppLegalTextWindow* CAppLegalTextWindowType::Unk0x00419410(void* p_unk)
     return new CAppLegalTextWindow(p_unk, this);
 }
 
-class CAppMenuWindowInGame {
+// VTABLE: KNIGHTRIDER 0x0060ec34
+class CAppMenuWindowInGame : public CDaviMenuWindow {
 public:
+    CAppMenuWindowInGame();
     CAppMenuWindowInGame(void* p_unk, CAppMenuWindowInGameType* p_type);
 
 private:
-    char m_unk0x00[0x30c];
+    char m_unk0x004[0x280];
+    CDaviMenuControlField m_unk0x284;
+    CDaviMenuControlField m_unk0x298;
+    CDaviMenuControlField m_unk0x2ac;
+    CDaviMenuControlField m_unk0x2c0;
+    CDaviMenuControlField m_unk0x2d4;
+    CDaviMenuControlField m_unk0x2e8;
+    char m_unk0x2fc[0x10];
 
 public:
     void* Unk0x004a5d60(void* p_unk);
     void* Unk0x0041b570(void* p_unk);
 };
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CAppMenuWindowInGame::CAppMenuWindowInGame()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041b1a0
+// CAppMenuWindowInGame::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0041afe0
 CAppMenuWindowInGame* CAppMenuWindowInGameType::Unk0x0041afe0(void* p_unk)
@@ -81,6 +98,9 @@ private:
     CDaviMenuControlField m_unk0x34c;
     int m_unk0x360;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0041b880
+// CAppMenuWindowLoadingScreen::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0041b690
 CAppMenuWindowLoadingScreen::CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type)
