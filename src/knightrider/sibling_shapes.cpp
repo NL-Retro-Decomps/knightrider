@@ -1029,3 +1029,95 @@ CEffectParticleTrailSettings::CEffectParticleTrailSettings()
 {
     reinterpret_cast<CLeaf0x004f79b0*>(this)->Unk0x004f79b0();
 }
+
+// An effect. CEffect, CEffectTrail and CEffectTrailType are the game's names (from its RTTI).
+class CEffectTrailType;
+
+class CEffect {
+public:
+    CEffect(void* p_unk, void* p_type); // object_constructors.cpp
+    virtual ~CEffect();
+
+    char m_unk0x04[0xd4 - 4];
+};
+
+struct CUnkTrailPoint {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// LIKELY NetImmerse's zero point.
+// GLOBAL: KNIGHTRIDER 0x0065cb00
+CUnkTrailPoint g_unk0x0065cb00;
+
+class CEffectTrail : public CEffect {
+public:
+    CEffectTrail(void* p_unk, CEffectTrailType* p_type);
+    virtual ~CEffectTrail();
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    float m_unk0xe0;
+    float m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    float m_unk0xfc;
+    int m_unk0x100[3];
+    CUnkTrailPoint m_unk0x10c;
+    int m_unk0x118;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fa060
+CEffectTrail::CEffectTrail(void* p_unk, CEffectTrailType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0.04f), m_unk0xe4(0.5f),
+      m_unk0xe8(0), m_unk0xec(0), m_unk0xf0(32), m_unk0xf4(8), m_unk0xf8(0), m_unk0xfc(50.0f),
+      m_unk0x10c(g_unk0x0065cb00), m_unk0x118(0)
+{
+}
+
+// The type of the dedicated objects. CAppGameObjectDedicatedType and CRaceGameObjectEntityType are the game's names.
+class CRaceGameObjectEntityType {
+public:
+    CRaceGameObjectEntityType(const DaviString& p_name); // derived_constructors.cpp
+    virtual ~CRaceGameObjectEntityType();
+
+    char m_unk0x04[0x34 - 4];
+};
+
+class CUnk0x0048f090 {
+public:
+    CUnk0x0048f090();
+
+    char m_unk0x00[0x18];
+};
+
+class CAppGameObjectDedicatedType : public CRaceGameObjectEntityType {
+public:
+    CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_unk);
+    virtual ~CAppGameObjectDedicatedType();
+
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    bool m_unk0x40;
+    CDaviRCPtr<CDaviRC> m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    CUnk0x0048f090 m_unk0x54;
+    int m_unk0x6c;
+    int m_unk0x70;
+    int m_unk0x74;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00529140
+CAppGameObjectDedicatedType::CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_unk)
+    : CRaceGameObjectEntityType("DedicatedObject"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(false),
+      m_unk0x44(p_unk), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0), m_unk0x70(0), m_unk0x74(0)
+{
+}

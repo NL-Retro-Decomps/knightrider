@@ -585,13 +585,32 @@ CUnkScaledValue CUnkScaled0x005192a0::Unk0x005192a0(int p_unk)
 
 #pragma auto_inline(off)
 // The class names are the game's (from its RTTI). Their deleting destructors are in pooled_deleting_destructors.cpp.
-// VTABLE: KNIGHTRIDER 0x00614314
-class CEffectColorJitterState : public CDaviRC {
+// The base of the two states, as far as their constructors show it.
+// VTABLE: KNIGHTRIDER 0x0061431c
+class CDaviRCCopyAble : public CDaviRC {
+};
+
+// What the two states' constructors share; the linker kept one function.
+class CUnkJitterState {
 public:
+    void Unk0x004f9d80();
+};
+
+// STUB: KNIGHTRIDER 0x004f9d80
+void CUnkJitterState::Unk0x004f9d80()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614314
+class CEffectColorJitterState : public CDaviRCCopyAble {
+public:
+    CEffectColorJitterState(CDaviRC* p_settings);
     virtual ~CEffectColorJitterState();
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
-    char m_unk0x08[0x1c - 0x08];
+    float m_time; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
+    int m_unk0x18;
     CDaviRCPtr<CDaviRC> m_object; // 0x1c
 };
 
@@ -601,12 +620,15 @@ CEffectColorJitterState::~CEffectColorJitterState()
 }
 
 // VTABLE: KNIGHTRIDER 0x00614860
-class CEffectTextureJitterState : public CDaviRC {
+class CEffectTextureJitterState : public CDaviRCCopyAble {
 public:
+    CEffectTextureJitterState(CDaviRC* p_settings);
     virtual ~CEffectTextureJitterState();
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
-    char m_unk0x08[0x1c - 0x08];
+    float m_time; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
+    int m_unk0x18;
     CDaviRCPtr<CDaviRC> m_object; // 0x1c
 };
 
@@ -614,4 +636,18 @@ public:
 CEffectTextureJitterState::~CEffectTextureJitterState()
 {
 }
+// FUNCTION: KNIGHTRIDER 0x004eece0
+CEffectColorJitterState::CEffectColorJitterState(CDaviRC* p_settings)
+    : m_time(-1.0f), m_unk0x18(0), m_object(p_settings)
+{
+    reinterpret_cast<CUnkJitterState*>(this)->Unk0x004f9d80();
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f9cd0
+CEffectTextureJitterState::CEffectTextureJitterState(CDaviRC* p_settings)
+    : m_time(-1.0f), m_unk0x18(0), m_object(p_settings)
+{
+    reinterpret_cast<CUnkJitterState*>(this)->Unk0x004f9d80();
+}
+
 #pragma auto_inline(on)
