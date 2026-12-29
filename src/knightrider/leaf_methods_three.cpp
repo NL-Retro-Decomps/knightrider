@@ -3107,6 +3107,7 @@ void CUnkLoadStarter::Unk0x0040dcd0(int p_unused)
 
 class CUnkSteps {
 public:
+    bool Unk0x004f6c60(); // leaf_methods_four.cpp
     void Unk0x0051ad00(float p_value);
     void Unk0x0051adb0(int p_step, int p_now);
 
@@ -5654,6 +5655,168 @@ void CUnkImpactKeeper::Unk0x00504a80(float p_time, const CUnkThree& p_place, boo
     if (m_state == 1 && p_play) {
         Unk0x00504b00(p_time, p_place);
         reinterpret_cast<CLeaf0x00512b60*>(m_voice)->Unk0x00512b60();
+    }
+}
+
+struct CUnkSixFields {
+    CUnkSixFields& operator=(const CUnkSixFields& p_other)
+    {
+        m_a = p_other.m_a;
+        m_b = p_other.m_b;
+        m_c = p_other.m_c;
+        m_d = p_other.m_d;
+        m_e = p_other.m_e;
+        m_f = p_other.m_f;
+        return *this;
+    }
+
+    int m_a;
+    int m_b;
+    int m_c;
+    int m_d;
+    int m_e;
+    int m_f;
+};
+
+void Unk0x004df9e0(const CUnkSixFields* p_value, int p_count, CUnkSixFields* p_out);
+
+// Writes a value a number of times one after the other.
+// FUNCTION: KNIGHTRIDER 0x004df9e0
+void Unk0x004df9e0(const CUnkSixFields* p_value, int p_count, CUnkSixFields* p_out)
+{
+    for (; p_count-- > 0; p_out++) {
+        *p_out = *p_value;
+    }
+}
+
+class CUnk0x00413f00 {
+public:
+    void Unk0x00413f00(char p_unk); // trivial_methods.cpp
+};
+
+class CUnkStateScreen {
+public:
+    void Unk0x00414a50(void* p_unk);
+    void Unk0x00415180();
+    void Unk0x00414d10(void* p_unk);
+    CDaviRCPtr<CUnkStateTarget> State() const { return m_shown; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkStateTarget> m_shown; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00415180
+void CUnkStateScreen::Unk0x00415180()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00414d10
+void CUnkStateScreen::Unk0x00414d10(void* p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original keeps the argument in a register.
+// FUNCTION: KNIGHTRIDER 0x00414a50
+void CUnkStateScreen::Unk0x00414a50(void* p_unk)
+{
+    State().Get()->Unk0x0041de70(p_unk);
+    bool wide = State().Get()->m_wide;
+    if (wide) {
+        Unk0x00415180();
+        reinterpret_cast<CUnk0x00413f00*>(this)->Unk0x00413f00(1);
+    }
+    Unk0x00414d10(p_unk);
+}
+
+class CUnkLazyLists {
+public:
+    void* Unk0x004c5660();
+    void Unk0x004c56b0(int p_unk);
+    void Unk0x004c5320(int p_item);
+
+    int m_source; // 0x00
+    char m_unk0x04[4];
+    int m_result; // 0x08
+    int m_count;  // 0x0c
+    char m_unk0x10[4];
+    DaviArray<int> m_pending; // 0x14
+    bool m_loaded;            // 0x20
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c56b0
+void CUnkLazyLists::Unk0x004c56b0(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004c5320
+void CUnkLazyLists::Unk0x004c5320(int p_item)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c5660
+void* CUnkLazyLists::Unk0x004c5660()
+{
+    if (!m_loaded) {
+        Unk0x004c56b0(m_source);
+        m_loaded = true;
+    }
+    if (!m_count) {
+        for (int i = 0; i < m_pending.Count(); i++) {
+            Unk0x004c5320(m_pending[i]);
+        }
+    }
+    return &m_result;
+}
+
+class CUnkSteppedEffect {
+public:
+    void Unk0x004f4d10(int p_unk);
+    void Unk0x004f48f0(int p_unk);
+
+    char m_unk0x00[0xc4];
+    bool m_on; // 0xc4
+    char m_unk0xc5[0xd8 - 0xc5];
+    int m_pending; // 0xd8
+    char m_unk0xdc[4];
+    class CUnkStepRunner* m_runner; // 0xe0
+};
+
+class CUnkStepRunner {
+public:
+    virtual void Unused00();
+    virtual void Unk0x04(int p_unk);
+
+    char m_unk0x04[0x70 - 4];
+    bool m_checks; // 0x70
+};
+
+class CUnkTreeNode {
+public:
+    void Unk0x004b7a60(); // leaf_methods_ten.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f48f0
+void CUnkSteppedEffect::Unk0x004f48f0(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004f4d10
+void CUnkSteppedEffect::Unk0x004f4d10(int p_unk)
+{
+    if (m_on) {
+        m_runner->Unk0x04(p_unk);
+        Unk0x004f48f0(p_unk);
+    }
+    reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
+    CUnkStepRunner* runner = m_runner;
+    if (runner->m_checks && reinterpret_cast<CUnkSteps*>(runner)->Unk0x004f6c60() && !m_pending) {
+        reinterpret_cast<CUnkTreeNode*>(this)->Unk0x004b7a60();
     }
 }
 
