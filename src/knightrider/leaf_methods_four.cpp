@@ -326,3 +326,28 @@ CUnkNamed0x00515370::CUnkNamed0x00515370(int p_value, const DaviString& p_name)
     : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_value), m_name(p_name)
 {
 }
+
+struct CUnkNumberedEntry {
+    char m_unk0x00[0x08];
+    int m_number; // 0x08
+};
+
+class CUnkNumberedEntries {
+public:
+    CUnkNumberedEntry* Unk0x0051c740(int p_number);
+
+    char m_unk0x00[0x30];
+    CUnkNumberedEntry** m_items; // 0x30
+    int m_count;                 // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051c740
+CUnkNumberedEntry* CUnkNumberedEntries::Unk0x0051c740(int p_number)
+{
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_number == p_number) {
+            return m_items[i];
+        }
+    }
+    return 0;
+}

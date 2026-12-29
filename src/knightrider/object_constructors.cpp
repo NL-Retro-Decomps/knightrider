@@ -240,3 +240,21 @@ CGOSpecialZoneTrigger::CGOSpecialZoneTrigger(void* p_unk, CGOSpecialZoneTriggerT
       m_unk0x120(0), m_unk0x128(0), m_unk0x12c(0), m_unk0x134(0)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00426690
+// CDGOTriggerVehicle::`scalar deleting destructor'
+
+class CDaviRaceGameObjectAnimationType;
+
+// VTABLE: KNIGHTRIDER 0x00616260
+class CDaviRaceGameObjectAnimation : public CDaviGameObject {
+public:
+    CDaviRaceGameObjectAnimation(void* p_unk, CDaviRaceGameObjectAnimationType* p_type);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052c730
+CDaviRaceGameObjectAnimation::CDaviRaceGameObjectAnimation(void* p_unk, CDaviRaceGameObjectAnimationType* p_type)
+    : CDaviGameObject(p_unk, p_type)
+{
+    m_unk0x08 = true;
+}
