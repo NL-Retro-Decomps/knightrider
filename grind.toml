@@ -1,20 +1,19 @@
-# grind (the grind-machine repository's app): runs tools/permute.py as a queued job, here (`grind run ADDR`)
-# or on the grind machine (`grind submit ADDR`, `status`, `pull`, `cancel`). Each run copies src/, tools/
-# and data/ (the tracked files) and orig/Knight Rider.exe into build/grind/NAME/repo/ and runs there.
+# grind (NL-Retro-Decomps/grind-machine): runs the org's shared MSVC permuter here (`grind run ADDR`)
+# or on the grind machine (`grind submit ADDR`, `status`, `pull`, `cancel`).
 [engine]
-kind = "command"
-files = ["src", "tools", "data"]
-extra = ["orig/Knight Rider.exe"]
-annotation = '//\s*(?:FUNCTION|STUB|TEMPLATE|LIBRARY|SYNTHETIC):\s*KNIGHTRIDER\s+0x0*{addr:x}\b'
-command = ["{python}", "-I", "tools/permute.py", "{addr:#010x}", "--minutes", "{minutes}", "--jobs", "{jobs}"]
-results = "build/permute/{addr:08x}"
-base = 'start: (\d+) differing lines'
-score_command = ["{python}", "-I", "tools/permute.py", "{addr:#010x}", "--score"]   # re-scores volunteers' finds
+kind = "msvc"
+files = ["src", "data"]
 
 [compiler]
 id = "msvc-6.0sp3"
 path = "toolchain/vs6sp3"
-env = "MSVC6_ROOT"
+flags = ["/O2", "/Ob2", "/ML", "/W3", "/Zi", "/DWIN32", "/DNDEBUG", "/D_WINDOWS", "/GR"]
+
+[target]
+exe = "orig/Knight Rider.exe"
+csv = "data/knightrider.csv"
+src = "src/knightrider"
+annotation = '//\s*(?:FUNCTION|STUB|TEMPLATE|LIBRARY|SYNTHETIC):\s*KNIGHTRIDER\s+0x0*{addr:x}\b'
 
 [volunteers]
 allow = true

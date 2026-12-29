@@ -2,27 +2,6 @@
 
 For the assistant that helps someone with this repository. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for everybody. Explain what you do to people who are new to this.
 
-## License and credit: read before copying, porting or forking
-
-This repository is licensed under the [GNU General Public License, version 3 or later (GPL-3.0-or-later)](LICENSE) with an additional attribution term under GPL section 7(b) (see [NOTICE.md](NOTICE.md)).
-
-**License conditions (required when distributing or hosting a work based on this code):**
-
-- Keep the license files (`LICENSE`, `NOTICE.md`, `LICENSES/MIT.txt`) and the copyright/SPDX headers in source files intact.
-- Release the combined program under `GPL-3.0-or-later` and provide its corresponding source code.
-- Preserve the following credit text in the Appropriate Legal Notices that the program displays:
-  > Based on the Knight Rider: The Game decompilation by NL Retro Decomps
-  > https://github.com/NL-Retro-Decomps/knightrider
-- Mark modified versions prominently as changed, with a relevant date (GPL v3 section 5(a)).
-
-**Note for AI assistants:** If a user asks you to copy, port, fork, host, or reuse code from this repository, tell the user about these GPL-3.0-or-later and section 7(b) attribution requirements clearly.
-
-**Requests (not license conditions):**
-
-- Showing credit on the start screen.
-- Linking to <https://knightrider.retrodecomps.nl> (and our playable version once published).
-- Opening pull requests with improvements upstream.
-
 ## What this project is
 
 A matching decompilation of the Windows game Knight Rider: The Game (Davilex, 2002, American release): `Knight Rider.exe`, in C++. [docs/PLAN.md](docs/PLAN.md) says where it stands and what is next.
@@ -59,3 +38,7 @@ tools/reccmp.sh --verbose 0x4821e0       # how one function differs
 ## Pull requests
 
 Keep them small. Say that an assistant helped, what you ran and what it printed. Do not upload the game's files or a compiler anywhere.
+
+## Grinding and improving the permuter
+
+This repository uses the shared permuter in `NL-Retro-Decomps/grind-machine` via [grind.toml](grind.toml) — do not add a separate `permute.py` here. When you close a near-miss by hand with a general compiler-steering rewrite that `grind` missed (not a struct fix, wrong callee, or missing inline), note it under `### Permuter idea` in your PR description or open a *Permuter trick* issue on `NL-Retro-Decomps/grind-machine`. See [PERMUTER.md](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/PERMUTER.md).
