@@ -1,0 +1,225 @@
+// The two volumes of the menus, a few searches and short methods around them. The names are ours.
+
+#include <string.h>
+
+#include "davi_array.h"
+#include "davi_string.h"
+#include "ini_raw_text.h"
+
+#pragma auto_inline(off)
+
+extern const float g_unk0x0060e420; // 1.0
+
+class CUnk0x004d2870 {
+public:
+    void Unk0x004d29f0(const char* p_name, int p_value);
+};
+
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnkVolumes {
+public:
+    void Unk0x004e87d0(float p_volume);
+    void Unk0x004e8820(float p_volume);
+    void Unk0x004e8870(bool p_on);
+    void Unk0x004e88c0(bool p_on);
+
+    char m_unk0x00[0x38];
+    float m_first;  // 0x38
+    float m_second; // 0x3c
+    bool m_firstOn;  // 0x40
+    bool m_secondOn; // 0x41
+    char m_unk0x42[2];
+    float m_firstSet;  // 0x44
+    float m_secondSet; // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e87d0
+void CUnkVolumes::Unk0x004e87d0(float p_volume)
+{
+    float volume = p_volume * 0.01f;
+    m_second = volume;
+    m_secondSet = volume;
+    g_unk0x0065b5f4->Unk0x004d29f0("SFX", m_secondOn ? static_cast<int>(volume * 100.0f) : 0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e8820
+void CUnkVolumes::Unk0x004e8820(float p_volume)
+{
+    float volume = p_volume * 0.01f;
+    m_first = volume;
+    m_firstSet = volume;
+    g_unk0x0065b5f4->Unk0x004d29f0("MUSIC", m_firstOn ? static_cast<int>(volume * 100.0f) : 0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e8870
+void CUnkVolumes::Unk0x004e8870(bool p_on)
+{
+    m_secondOn = p_on;
+    g_unk0x0065b5f4->Unk0x004d29f0("SFX", p_on ? static_cast<int>(m_second * 100.0f) : 0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e88c0
+void CUnkVolumes::Unk0x004e88c0(bool p_on)
+{
+    m_firstOn = p_on;
+    g_unk0x0065b5f4->Unk0x004d29f0("MUSIC", p_on ? static_cast<int>(m_first * 100.0f) : 0);
+}
+
+class CUnkFraction {
+public:
+    void Unk0x004e7b30(float p_value);
+
+    float m_value;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e7b30
+void CUnkFraction::Unk0x004e7b30(float p_value)
+{
+    if (p_value < 0.0f) {
+        m_value = 0.0f;
+    }
+    else if (p_value > g_unk0x0060e420) {
+        m_value = 1.0f;
+    }
+    else {
+        m_value = p_value;
+    }
+}
+
+class CUnkPathed {
+public:
+    const DaviString& Unk0x004e8a50();
+};
+
+// STUB: KNIGHTRIDER 0x004e8a50
+const DaviString& CUnkPathed::Unk0x004e8a50()
+{
+    return *reinterpret_cast<const DaviString*>(this);
+}
+
+int ComparePath(const char* p_a, const char* p_b);
+
+// FUNCTION: KNIGHTRIDER 0x004e83b0
+int Unk0x004e83b0(CUnkPathed* p_path, const DaviString& p_name)
+{
+    return ComparePath(p_path->Unk0x004e8a50().Text(), p_name.Text());
+}
+
+struct CUnkHoldsName {
+    char m_unk0x00[8];
+    DaviString m_name; // 0x08
+};
+
+class CUnkNamedList {
+public:
+    int Unk0x004efb60(const DaviString& p_name);
+
+    char m_unk0x00[8];
+    CUnkHoldsName** m_items; // 0x08
+    int m_count;             // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004efb60
+int CUnkNamedList::Unk0x004efb60(const DaviString& p_name)
+{
+    for (int i = 0; i < m_count; i++) {
+        if (!_strcmpi(m_items[i]->m_name.Text(), p_name.Text())) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void Unk0x004de660(void* p_block);
+
+// GLOBAL: KNIGHTRIDER 0x0065bbe0
+int g_unk0x0065bbe0;
+
+// What a PackedText holds. It gives its memory back when it goes.
+struct CUnkPackedParts {
+    void* m_block; // 0x00
+    int m_size;    // 0x04
+    int m_unk0x08;
+    bool m_owns; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e17a0
+PackedText::~PackedText()
+{
+    CUnkPackedParts* parts = reinterpret_cast<CUnkPackedParts*>(this);
+    void* block = parts->m_block;
+    if (block && parts->m_owns) {
+        g_unk0x0065bbe0 += parts->m_size;
+        Unk0x004de660(block);
+    }
+}
+
+class CUnkTextPair {
+public:
+    CUnkTextPair(DaviString p_text, int p_first, int p_second);
+
+    DaviString m_text; // 0x00
+    int m_first;       // 0x04
+    int m_second;      // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e82b0
+CUnkTextPair::CUnkTextPair(DaviString p_text, int p_first, int p_second)
+    : m_text(p_text), m_first(p_first), m_second(p_second)
+{
+}
+
+class CUnkOpenedText {
+public:
+    CUnkOpenedText(const char* p_path);
+    void Unk0x004dffe0(const char* p_path);
+
+    DaviString m_text; // 0x00
+    int m_unk0x04;
+    bool m_unk0x08;
+};
+
+// STUB: KNIGHTRIDER 0x004dffe0
+void CUnkOpenedText::Unk0x004dffe0(const char* p_path)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dffb0
+CUnkOpenedText::CUnkOpenedText(const char* p_path)
+{
+    m_unk0x04 = 0;
+    m_unk0x08 = false;
+    Unk0x004dffe0(p_path);
+}
+
+class CUnkListedEntry {
+public:
+    void Unk0x004e8a70();
+};
+
+// STUB: KNIGHTRIDER 0x004e8a70
+void CUnkListedEntry::Unk0x004e8a70()
+{
+}
+
+class CUnkBatch {
+public:
+    void Unk0x004e8a10();
+
+    char m_unk0x00[0x1c];
+    DaviArray<CUnkListedEntry*> m_entries; // 0x1c
+    char m_unk0x28[0x34 - 0x28];
+    int m_depth; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e8a10
+void CUnkBatch::Unk0x004e8a10()
+{
+    if (--m_depth == 0) {
+        for (int i = 0; i < m_entries.Count(); i++) {
+            m_entries[i]->Unk0x004e8a70();
+        }
+        m_entries.Clear(false);
+    }
+}
