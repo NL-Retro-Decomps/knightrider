@@ -757,11 +757,83 @@ public:
     int m_number;                     // 0x04
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0043c420
 CUnkNumberedItem::CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item)
 {
     m_item = p_item;
     m_number = 0;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043ba20
+CUnkNumberedItem* Unk0x0043ba20(CDaviRCPtr<CUnkFreedItem> p_item)
+{
+    CUnkNumberedItem* room = static_cast<CUnkNumberedItem*>(DaviMemory::Get()->Allocate(sizeof(CUnkNumberedItem)));
+    if (room) {
+        new (room) CUnkNumberedItem(p_item);
+        return room;
+    }
+    return 0;
+}
+
+// Who shares a counted object with a linked item, and can be told to let go.
+class CUnkLinkUser {
+public:
+    virtual void Unk0x00(int p_others);
+
+    CDaviRC* m_shared; // 0x04
+};
+
+// A counted item whose release first breaks the cycle with its user.
+class CUnkLinkedItem : public CDaviRC {
+public:
+    void LetGo()
+    {
+        if (m_user && m_user->m_shared) {
+            if (m_user->m_shared->Refs() - 1 == 1) {
+                m_user->Unk0x00(1);
+            }
+        }
+    }
+
+    void Release()
+    {
+        LetGo();
+        CDaviRC::Release();
+    }
+
+    CUnkLinkUser* m_user; // 0x08
+};
+
+// A number and a counted pointer.
+class CUnkKeyedPointer {
+public:
+    CUnkKeyedPointer(int p_key, CDaviRCPtr<CUnkLinkedItem> p_item);
+
+    int m_key;                         // 0x00
+    CDaviRCPtr<CUnkLinkedItem> m_item; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043b100
+CUnkKeyedPointer::CUnkKeyedPointer(int p_key, CDaviRCPtr<CUnkLinkedItem> p_item) : m_key(p_key), m_item(p_item)
+{
+}
+
+// Moves counted pointers to fresh room.
+// FUNCTION: KNIGHTRIDER 0x0043c720
+CDaviRCPtr<CDaviRC>* Unk0x0043c720(CDaviRCPtr<CDaviRC>* p_from, CDaviRCPtr<CDaviRC>* p_end, CDaviRCPtr<CDaviRC>* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CDaviRCPtr<CDaviRC>(*p_from);
+        CUnkLinkedItem* item = static_cast<CUnkLinkedItem*>(p_from->Get());
+        if (item) {
+            item->LetGo();
+        }
+        p_from->~CDaviRCPtr<CDaviRC>();
+        p_to++;
+    }
+    return p_to;
 }
 
 #pragma intrinsic(cos, sin)
