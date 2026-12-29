@@ -1851,3 +1851,122 @@ void CUnkPartHolder::Unk0x0050fab0(int p_unused, int p_value)
     CUnkBuiltPart* part = new CUnkBuiltPart(this, p_value);
     m_part = part;
 }
+
+// Two things that keep three lists and differ in what they keep before them. The destructors are what is
+// written here; the names are ours.
+class CUnkThreeListsA {
+public:
+    ~CUnkThreeListsA();
+
+    char m_unk0x00[0x14];
+    DaviArray<int> m_a; // 0x14
+    DaviArray<int> m_b; // 0x20
+    DaviArray<int> m_c; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9860
+CUnkThreeListsA::~CUnkThreeListsA()
+{
+    m_a.Clear(false);
+    m_b.Clear(false);
+}
+
+class CUnkThreeListsB {
+public:
+    ~CUnkThreeListsB();
+
+    char m_unk0x00[0x0c];
+    DaviArray<int> m_a; // 0x0c
+    DaviArray<int> m_b; // 0x18
+    DaviArray<int> m_c; // 0x24
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9c90
+CUnkThreeListsB::~CUnkThreeListsB()
+{
+    m_a.Clear(false);
+    m_b.Clear(false);
+    m_c.Clear(false);
+}
+
+// Lists of items of one and of two words, with their copies. The names are ours.
+class CUnkWordsCopy {
+public:
+    CUnkWordsCopy(const CUnkWordsCopy& p_other);
+
+    int* m_items; // 0x00
+    int m_count;    // 0x04
+    int m_room;     // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x005181d0
+CUnkWordsCopy::CUnkWordsCopy(const CUnkWordsCopy& p_other) : m_items(0), m_count(0), m_room(0)
+{
+    int count = p_other.m_count;
+    if (count) {
+        m_items = static_cast<int*>(operator new(count * sizeof(int)));
+        m_room = count;
+        CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+        m_count = p_other.m_count;
+    }
+}
+
+class CUnkPairsCopy {
+public:
+    CUnkPairsCopy(const CUnkPairsCopy& p_other);
+
+    CUnkTwoWords* m_items; // 0x00
+    int m_count;    // 0x04
+    int m_room;     // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d66b0
+CUnkPairsCopy::CUnkPairsCopy(const CUnkPairsCopy& p_other) : m_items(0), m_count(0), m_room(0)
+{
+    int count = p_other.m_count;
+    if (count) {
+        m_items = static_cast<CUnkTwoWords*>(operator new(count * sizeof(CUnkTwoWords)));
+        m_room = count;
+        CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+        m_count = p_other.m_count;
+    }
+}
+
+struct CUnkTriple {
+    int m_x;
+    int m_y;
+    int m_z;
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004b3e90
+// DaviArray<CUnkTriple>::Reserve
+template class DaviArray<CUnkTriple>;
+
+// The same with a list that starts with a flag in the room of the first pointer.
+class CUnkFlaggedPairs {
+public:
+    CUnkFlaggedPairs(const CUnkFlaggedPairs& p_other);
+
+    union {
+        char m_flag;
+        CUnkTwoWords* m_items; // 0x00
+    };
+    int m_count; // 0x04
+    int m_room;  // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d6960
+CUnkFlaggedPairs::CUnkFlaggedPairs(const CUnkFlaggedPairs& p_other)
+{
+    m_flag = p_other.m_flag;
+    m_items = 0;
+    m_count = 0;
+    m_room = 0;
+    int count = p_other.m_count;
+    if (count) {
+        m_items = static_cast<CUnkTwoWords*>(operator new(count * sizeof(CUnkTwoWords)));
+        m_room = count;
+        CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+        m_count = p_other.m_count;
+    }
+}
