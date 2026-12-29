@@ -1,14 +1,30 @@
 // Constructors of a form class and of an overlay element. CFormBaseRequester and
 // CDGOOverlayElementAnimableText are the game's names (from its RTTI); the bases' and members' names are ours.
 
+#include "davi_string.h"
+
 class CDGOOverlayElementAnimableTextType;
 
-class CUnkFormRequesterBase {
+// Its constructor is in forwarding_constructors_two.cpp.
+class CRaceMenuRequester {
+public:
+    CRaceMenuRequester(void* p_unk, void* p_type);
+    virtual ~CRaceMenuRequester();
+
+    char m_unk0x04[0x294];
+};
+
+// VTABLE: KNIGHTRIDER 0x00616f80
+class CUnkFormRequesterBase : public CRaceMenuRequester {
 public:
     CUnkFormRequesterBase(int p_unk0, int p_unk1);
     virtual ~CUnkFormRequesterBase();
 
-    char m_unk0x04[0x2a8];
+    DaviString m_unk0x298;
+    DaviString m_unk0x29c;
+    int m_unk0x2a0;
+    DaviString m_unk0x2a4;
+    int m_unk0x2a8;
 };
 
 // Matched in control_casts.cpp.
@@ -49,8 +65,9 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0053eab0
+// FUNCTION: KNIGHTRIDER 0x0053eab0
 CUnkFormRequesterBase::CUnkFormRequesterBase(int p_unk0, int p_unk1)
+    : CRaceMenuRequester(reinterpret_cast<void*>(p_unk0), reinterpret_cast<void*>(p_unk1))
 {
 }
 
