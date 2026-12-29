@@ -1475,3 +1475,29 @@ void CUnkSwitchOwner::Unk0x004ba820()
         }
     }
 }
+
+extern const float g_unk0x0060f610;
+
+// A value that follows the speed, between two points of the line through them.
+class CUnkSpeedCurve {
+public:
+    float Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const;
+
+    char m_unk0x00[0x240];
+    float m_speed; // 0x240
+    float m_top;   // 0x244
+};
+
+// FUNCTION: KNIGHTRIDER 0x00430150
+float CUnkSpeedCurve::Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const
+{
+    float value = m_speed / (m_top * g_unk0x0060f610);
+    if (value < p_from) {
+        return p_low;
+    }
+    if (value > p_to) {
+        return p_high;
+    }
+    float slope = (p_high - p_low) / (p_to - p_from);
+    return slope * value + (p_low - slope * p_from);
+}

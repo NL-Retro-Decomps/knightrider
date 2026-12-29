@@ -317,3 +317,39 @@ void CUnkMethodCall::Unk0x0049dca0(int p_value)
         (reinterpret_cast<CUnkCalledTarget*>(m_object + m_offset)->*m_method)(p_value);
     }
 }
+
+class CUnkStringValue {
+public:
+    void Unk0x0043bd80(DaviString p_value); // string_value_and_zone.cpp
+};
+
+class CUnkTextPlayer {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+
+    char m_unk0x04[0x11 - 4];
+    bool m_playing; // 0x11
+    char m_unk0x12[0x30 - 0x12];
+    DaviString m_text; // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8ff0
+void CUnkTextTarget::Unk0x004a8ff0(bool p_play, DaviString p_text)
+{
+    CUnkTextPlayer* player = reinterpret_cast<CUnkTextPlayer*>(this);
+    if (p_play) {
+        if (p_text != player->m_text) {
+            player->V10();
+            reinterpret_cast<CUnkStringValue*>(this)->Unk0x0043bd80(p_text);
+            player->m_playing = p_play;
+        }
+    }
+    else {
+        player->m_playing = false;
+        player->V0c();
+    }
+}

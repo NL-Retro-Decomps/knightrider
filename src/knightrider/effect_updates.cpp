@@ -242,9 +242,42 @@ public:
     CUnkPowered* m_powered; // 0xd4
 };
 
-// STUB: KNIGHTRIDER 0x004f0f00
+struct CUnkKeys {
+    char m_unk0x00[0x20];
+    float* m_values; // 0x20
+};
+
+// Where an effect is between two keys.
+struct CUnkKeyCursor {
+    char m_unk0x00[0x08];
+    CUnkKeys* m_keys; // 0x08
+    short m_index;    // 0x0c
+    short m_next;     // 0x0e
+    float m_blend;    // 0x10
+
+    float Value() const
+    {
+        if (m_next < 0) {
+            return m_keys->m_values[m_index];
+        }
+        float* from = &m_keys->m_values[m_index];
+        return (m_keys->m_values[m_next] - *from) * m_blend + *from;
+    }
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f0f00
 void CUnkGlowEffect::Unk0x004f0f00()
 {
+    CUnkKeyCursor* cursor = reinterpret_cast<CUnkKeyCursor*>(m_powered);
+    int value;
+    bool* on = reinterpret_cast<bool*>(&value);
+    if (cursor && cursor->Value() > 0.45f) {
+        *on = true;
+    }
+    else {
+        *on = false;
+    }
+    reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(value);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0f70
