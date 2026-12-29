@@ -239,6 +239,13 @@ struct CUnkCollisionData {
     float m_maxImpulse;                 // 0x08
     int m_unk0x0c;                      // 0x0c
     float m_minTime;                    // 0x10
+    float m_multiplier;                 // 0x14
+    bool m_useSections;                 // 0x18
+    float m_frontLine;                  // 0x1c
+    float m_backLine;                   // 0x20
+    float m_frontFactor;                // 0x24
+    float m_middleFactor;               // 0x28
+    float m_backFactor;                 // 0x2c
 };
 
 struct CUnkCollisionSettings {
@@ -267,13 +274,6 @@ public:
     int m_unk0x00;
     CUnkCollisionOwner* m_owner; // 0x04
     CUnkCollisionData m_data;    // 0x08
-    float m_multiplier;          // 0x1c
-    bool m_useSections;          // 0x20
-    float m_frontLine;           // 0x24
-    float m_backLine;            // 0x28
-    float m_frontFactor;         // 0x2c
-    float m_middleFactor;        // 0x30
-    float m_backFactor;          // 0x34
     CUnkCollisionList m_list;    // 0x38
     bool m_unk0x3c;              // 0x3c
     char m_unk0x3d[0x21f];
@@ -303,22 +303,22 @@ void CUnk0x0050b5c0::Unk0x0050b5c0(CDaviIniFile* p_file, int p_kind)
     float minImpulse = section->GetFloatOrAdd("MinImpulse", 0.0f);
     float maxImpulse = section->GetFloatOrAdd("MaxImpulse", 0.0f);
     float minTime = section->GetFloatOrAdd("MinTimeBetweenCollisions", 0.0f);
-    m_multiplier = section->GetFloatOrAdd("DamageMultiplier", 0.1f);
+    m_data.m_multiplier = section->GetFloatOrAdd("DamageMultiplier", 0.1f);
     m_data.m_owner = m_owner;
     m_data.m_minImpulse = minImpulse;
     m_data.m_maxImpulse = maxImpulse;
     m_data.m_minTime = minTime;
-    m_useSections = section->GetBoolOrAdd("UseDamageSection", false);
-    if (m_useSections) {
+    m_data.m_useSections = section->GetBoolOrAdd("UseDamageSection", false);
+    if (m_data.m_useSections) {
         float frontLine = section->GetFloatOrAdd("FrontLine", 0.0f);
         float backLine = section->GetFloatOrAdd("BackLine", 0.0f);
         float frontFactor = section->GetFloatOrAdd("FrontDamageFactor", 1.0f);
         float middleFactor = section->GetFloatOrAdd("MiddleDamageFactor", 1.0f);
-        m_backFactor = section->GetFloatOrAdd("BackDamageFactor", 1.0f);
-        m_frontLine = frontLine;
-        m_backLine = backLine;
-        m_frontFactor = frontFactor;
-        m_middleFactor = middleFactor;
+        m_data.m_backFactor = section->GetFloatOrAdd("BackDamageFactor", 1.0f);
+        m_data.m_frontLine = frontLine;
+        m_data.m_backLine = backLine;
+        m_data.m_frontFactor = frontFactor;
+        m_data.m_middleFactor = middleFactor;
     }
     m_list.Unk0x0050c4e0(&m_data);
     m_unk0x3c = m_owner->m_unk0x08 || m_owner->m_unk0x6c->m_unk0x14;
@@ -326,7 +326,21 @@ void CUnk0x0050b5c0::Unk0x0050b5c0(CDaviIniFile* p_file, int p_kind)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0050c4e0
+// Keeps a copy of the data, member by member.
+// FUNCTION: KNIGHTRIDER 0x0050c4e0
 void CUnkCollisionList::Unk0x0050c4e0(CUnkCollisionData* p_data)
 {
+    CUnkCollisionData* data = reinterpret_cast<CUnkCollisionData*>(reinterpret_cast<char*>(this) + 0x1e0);
+    data->m_owner = p_data->m_owner;
+    data->m_minImpulse = p_data->m_minImpulse;
+    data->m_maxImpulse = p_data->m_maxImpulse;
+    data->m_unk0x0c = p_data->m_unk0x0c;
+    data->m_minTime = p_data->m_minTime;
+    data->m_multiplier = p_data->m_multiplier;
+    data->m_useSections = p_data->m_useSections;
+    data->m_frontLine = p_data->m_frontLine;
+    data->m_backLine = p_data->m_backLine;
+    data->m_frontFactor = p_data->m_frontFactor;
+    data->m_middleFactor = p_data->m_middleFactor;
+    data->m_backFactor = p_data->m_backFactor;
 }

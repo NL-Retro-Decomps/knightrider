@@ -295,21 +295,59 @@ void CUnk0x0053e0d0::Unk0x0053e0d0(int p_unk)
     }
 }
 
-class CUnk0x00547230 {
-public:
-    void Unk0x00547230(int p_unk);
-    void Unk0x0053e670(int p_unk);
+// What the menu asks a window for, as far as used here.
+struct RaceMenuResult {
+    int m_unk0x00;
+    char m_unk0x04[8];
+    int m_unk0x0c;
+    int m_unk0x10;
 };
 
-// STUB: KNIGHTRIDER 0x0053e670
-void CUnk0x00547230::Unk0x0053e670(int p_unk)
+class CRaceMenuWindow {
+public:
+    void Unk0x0051dd80(RaceMenuResult* p_result);
+};
+
+class CUnk0x00547230 {
+public:
+    void Unk0x00547230(RaceMenuResult* p_result);
+    void Unk0x0053e670(RaceMenuResult* p_result);
+
+    char m_unk0x00[0x284];
+    unsigned int m_kind; // 0x284
+};
+
+// What kind of choice the window is for decides what it answers; the other kinds leave it to the base window.
+// FUNCTION: KNIGHTRIDER 0x0053e670
+void CUnk0x00547230::Unk0x0053e670(RaceMenuResult* p_result)
 {
+    switch (m_kind) {
+    case 1:
+        p_result->m_unk0x0c = 3;
+        p_result->m_unk0x10 = -1;
+        p_result->m_unk0x00 = 0;
+        break;
+    case 0:
+        p_result->m_unk0x00 = 4;
+        break;
+    case 2:
+    case 3:
+    case 12:
+        p_result->m_unk0x00 = 2;
+        break;
+    case 13:
+        p_result->m_unk0x00 = 3;
+        break;
+    default:
+        reinterpret_cast<CRaceMenuWindow*>(this)->Unk0x0051dd80(p_result);
+        break;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00547230
-void CUnk0x00547230::Unk0x00547230(int p_unk)
+void CUnk0x00547230::Unk0x00547230(RaceMenuResult* p_result)
 {
-    Unk0x0053e670(p_unk);
+    Unk0x0053e670(p_result);
 }
 
 class CUnk0x00552a30 {
