@@ -382,15 +382,56 @@ struct CUnkDriverModel {
 // CHumanVehicleDriver is the game's name (from its RTTI).
 class CHumanVehicleDriver {
 public:
-    void Unk0x005083b0(int p_unk);
+    virtual void Unk0x00();
+    virtual void Unk0x00508320(int p_unk); // name guessed
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58(int p_unk);
+    virtual void Unk0x5c(int p_unk);
 
-    char m_unk0x00[0xc4];
+    void Unk0x005083b0(int p_unk);
+    void Unk0x0050ddf0(int p_unk); // name guessed, not in src yet
+
+    char m_unk0x00[0xc0]; // 0x04, vptr at 0x00
     float m_limit; // 0xc4
     char m_unk0xc8[0xdc - 0xc8];
     CUnkDriverModel* m_model; // 0xdc
     char m_unk0xe0[0xf4 - 0xe0];
     float m_value; // 0xf4
+    char m_unk0xf8[0x198 - 0xf8];
+    bool m_unk0x198; // 0x198
+    bool m_unk0x199; // 0x199
 };
+
+// FUNCTION: KNIGHTRIDER 0x00508320
+void CHumanVehicleDriver::Unk0x00508320(int p_unk)
+{
+    if (m_unk0x198) {
+        Unk0x58(p_unk);
+    }
+    if (m_unk0x199) {
+        Unk0x5c(p_unk);
+    }
+    Unk0x0050ddf0(p_unk);
+}
 
 // FUNCTION: KNIGHTRIDER 0x005083b0
 void CHumanVehicleDriver::Unk0x005083b0(int p_unk)
