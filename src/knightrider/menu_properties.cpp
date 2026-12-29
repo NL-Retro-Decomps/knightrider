@@ -6,11 +6,6 @@
 // DaviArray<CUnkMenuValue>::Clear
 template void DaviArray<CUnkMenuValue>::Clear(bool);
 
-// STUB: KNIGHTRIDER 0x00491e20
-CUnkMenuPair::~CUnkMenuPair()
-{
-}
-
 // STUB: KNIGHTRIDER 0x00491e40
 CUnkBase0x00491e40::~CUnkBase0x00491e40()
 {

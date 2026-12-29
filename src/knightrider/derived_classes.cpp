@@ -184,16 +184,6 @@ CAppGameState::~CAppGameState()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004cab70
-CForceSystem::~CForceSystem()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004caac0
-CForceSystemType::~CForceSystemType()
-{
-}
-
 // STUB: KNIGHTRIDER 0x00441620
 IVP_Controller_Motion::~IVP_Controller_Motion()
 {
