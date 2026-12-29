@@ -261,6 +261,25 @@ void CUnkResettable::Unk0x004f1f60()
 // GLOBAL: KNIGHTRIDER 0x0065ce60
 CUnkTriple3 g_unk0x0065ce60;
 
+struct CUnkPoolEntry16 {
+    CUnkPoolEntry16();
+
+    CUnkTriple3 m_vector; // 0x00
+    int m_unk0x0c;
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0058eec0
+CUnkPoolEntry16::CUnkPoolEntry16() : m_vector(g_unk0x0065ce60), m_unk0x0c(0)
+{
+}
+
+// Every entry starts with the vector above.
+// GLOBAL: KNIGHTRIDER 0x00660b20
+// g_unk0x00660b20
+CUnkPoolEntry16 g_unk0x00660b20[2048];
+#pragma auto_inline(on)
+
 struct CUnkAxes {
     CUnkAxes();
 

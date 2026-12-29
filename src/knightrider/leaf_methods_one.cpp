@@ -365,14 +365,15 @@ struct CUnkPoolEntry12 {
 };
 
 struct CUnkPoolEntry16 {
+    CUnkPoolEntry16(); // in small_vectors.cpp
+
     int m_unk0x00[4];
 };
 
 // How many entries each pool holds is not known.
 // GLOBAL: KNIGHTRIDER 0x00668b30
 CUnkPoolEntry12 g_unk0x00668b30[1];
-// GLOBAL: KNIGHTRIDER 0x00660b20
-CUnkPoolEntry16 g_unk0x00660b20[1];
+extern CUnkPoolEntry16 g_unk0x00660b20[2048];
 
 // FUNCTION: KNIGHTRIDER 0x00602d50
 CUnkPoolEntry12* Unk0x00602d50(int p_count)
