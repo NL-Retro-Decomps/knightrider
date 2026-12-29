@@ -924,12 +924,17 @@ CVoiceManager::~CVoiceManager()
 // SYNTHETIC: KNIGHTRIDER 0x004d7450
 // CVoiceManager::`scalar deleting destructor'
 
-class CSoundDef {
+// VTABLE: KNIGHTRIDER 0x00613af8
+class CSoundDef : public CDaviObjectVirtual {
 public:
     virtual ~CSoundDef();
+
+    int m_unk0x04[2];
+    DaviString m_unk0x0c;
+    DaviString m_unk0x10;
 };
 
-// STUB: KNIGHTRIDER 0x004d8e70
+// FUNCTION: KNIGHTRIDER 0x004d8e70
 CSoundDef::~CSoundDef()
 {
 }

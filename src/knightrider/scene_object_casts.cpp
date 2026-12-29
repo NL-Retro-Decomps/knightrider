@@ -126,10 +126,25 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b7e90
+// A child of an effect, as far as used here.
+struct CUnkEffectChild {
+    int m_unk0x00[2];
+    CDaviGameObject* m_object; // 0x08
+};
+
+struct CUnkEffectChildren {
+    char m_unk0x00[0x84];
+    CUnkEffectChild** m_items; // 0x84
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b7e90
 CDaviGameObject* CEffect::Unk0x004b7e90(int p_index)
 {
-    return 0;
+    CUnkEffectChild*& child = reinterpret_cast<CUnkEffectChildren*>(this)->m_items[p_index];
+    if (!child) {
+        return 0;
+    }
+    return child->m_object;
 }
 #pragma auto_inline(on)
 

@@ -54,6 +54,21 @@ public:
     CUnkPropertyRef1 Unk0x0043fc60(int p_index);
 };
 
+// What the lookup above indexes.
+class CUnkPropertyTree {
+public:
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CFixedProperty>* m_items; // 0x0c
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0043fc60
+CUnkPropertyRef1 CUnk0x0043fc60::Unk0x0043fc60(int p_index)
+{
+    return static_cast<const CUnkPropertyRef1&>(reinterpret_cast<CUnkPropertyTree*>(this)->m_items[p_index]);
+}
+#pragma auto_inline(on)
+
 class CUnkListBar {
 public:
     virtual void Unk0x00();
