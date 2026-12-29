@@ -1,6 +1,10 @@
 // Constructors of reference counted classes and of the traffic generators. The class names are the game's (from
 // its RTTI); the member names are ours and many types are not known.
 
+// The release of the elements of CBatch calls CDaviRC::DeleteThis.
+#define DAVI_RC_CALLS_DELETE_THIS
+
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -75,27 +79,40 @@ CGOLantern::CGOLantern(CDaviRC* p_owner, void* p_unk)
 {
 }
 
+// What CBatch releases last. name guessed
+class CUnkBatchCounted {
+public:
+    virtual ~CUnkBatchCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x00612998
 class CBatch : public CDaviRC {
 public:
     CBatch(const int& p_unk0, int p_unk1);
-    virtual ~CBatch();
-
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x08;
     int m_unk0x14;
     int m_unk0x18;
     int m_unk0x1c;
     bool m_unk0x20;
-    int m_unk0x24;
+    CDaviRCPtr<CUnkBatchCounted> m_unk0x24;
     bool m_unk0x28;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004a98e0
+// CBatch::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004a98a0
 CBatch::CBatch(const int& p_unk0, int p_unk1)
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_unk0), m_unk0x18(p_unk1), m_unk0x1c(-1), m_unk0x20(false),
-      m_unk0x24(0), m_unk0x28(false)
+    : m_unk0x14(p_unk0), m_unk0x18(p_unk1), m_unk0x1c(-1), m_unk0x20(false), m_unk0x28(false)
 {
 }
 
