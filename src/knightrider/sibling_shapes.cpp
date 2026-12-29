@@ -1040,6 +1040,7 @@ class CEffect {
 public:
     CEffect(void* p_unk, void* p_type); // object_constructors.cpp
     virtual ~CEffect();
+    void Unk0x004e9050(bool p_on, bool p_children); // scene_object_casts.cpp
 
     char m_unk0x04[0xd4 - 4];
 };
@@ -1842,4 +1843,184 @@ void CUnkPooledChain::Unk0x004a6a90()
         m_head->Release();
     }
     m_head = 0;
+}
+
+// A countdown: the time to run, the time it was last seen and its speed.
+struct CUnkCountdown {
+    float m_time;     // 0x00
+    float m_previous; // 0x04
+    float m_speed;    // 0x08
+    bool m_running;   // 0x0c
+
+    void Start(float p_time)
+    {
+        m_time = p_time;
+        m_previous = g_unk0x00613b5c;
+        m_speed = 1.0f;
+        m_running = true;
+    }
+};
+
+class CUnkTreeNode {
+public:
+    void Unk0x004b7a60(); // leaf_methods_ten.cpp
+};
+
+class CUnkBlinking {
+public:
+    void Unk0x00529f10();
+
+    char m_unk0x00[0xc1];
+    bool m_unk0xc1; // 0xc1
+    char m_unk0xc2[0xe0 - 0xc2];
+    float m_first;  // 0xe0
+    float m_second; // 0xe4
+    char m_unk0xe8[0x11e - 0xe8];
+    bool m_enabled; // 0x11e
+    char m_unk0x11f[0x124 - 0x11f];
+    CUnkCountdown m_countdown; // 0x124
+    int m_phase;               // 0x134
+};
+
+// FUNCTION: KNIGHTRIDER 0x00529f10
+void CUnkBlinking::Unk0x00529f10()
+{
+    if (m_enabled && !m_phase && !m_unk0xc1) {
+        float time = m_first;
+        if (time > 0.0f) {
+            m_countdown.Start(time);
+            m_phase = 1;
+            return;
+        }
+        time = m_second;
+        if (time > 0.0f) {
+            m_countdown.Start(time);
+            m_phase = 2;
+            return;
+        }
+        reinterpret_cast<CUnkTreeNode*>(this)->Unk0x004b7a60();
+    }
+}
+
+extern const float g_unk0x0060e420;
+
+class CUnkFadingEffect {
+public:
+    void Unk0x004ea450();
+
+    char m_unk0x00[0xe4];
+    int m_phase;               // 0xe4
+    CUnkCountdown m_countdown; // 0xe8
+    float m_duration;          // 0xf8
+};
+
+// Starts the fade out, for what is left of it when it is still fading in.
+// FUNCTION: KNIGHTRIDER 0x004ea450
+void CUnkFadingEffect::Unk0x004ea450()
+{
+    float time = m_duration;
+    if (time > 0.0f) {
+        if (!m_phase) {
+            float left = m_countdown.m_speed;
+            left = g_unk0x0060e420 - left;
+            time *= left;
+        }
+        if (time > 0.0f) {
+            m_phase = 2;
+            m_countdown.Start(time);
+            return;
+        }
+    }
+    m_phase = 3;
+    m_countdown.Start(g_unk0x00613b5c);
+    reinterpret_cast<CEffect*>(this)->Unk0x004e9050(false, false);
+}
+
+// A range with what to do outside it.
+struct CUnkLimit {
+    float m_low;
+    float m_high;
+    int m_mode;
+
+    float Apply(float p_value) const
+    {
+        int side;
+        if (p_value < m_low) {
+            side = -1;
+        }
+        else if (p_value > m_high) {
+            side = 1;
+        }
+        else {
+            return p_value;
+        }
+        switch (m_mode) {
+        case 0:
+            p_value = 0.0f;
+            break;
+        case 1:
+            p_value = side == -1 ? m_low : m_high;
+            break;
+        default:
+            p_value = 0.0f;
+            break;
+        }
+        return p_value;
+    }
+};
+
+class CUnkFormula {
+public:
+    virtual float V00(float p_value);
+
+    float Unk0x004ded10(float p_value);
+
+    CUnkLimit m_input;  // 0x04
+    CUnkLimit m_output; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ded10
+float CUnkFormula::Unk0x004ded10(float p_value)
+{
+    return m_output.Apply(V00(m_input.Apply(p_value)));
+}
+
+// menu_control_field.h has the base and its vtable annotation.
+class CDaviMenuObject : public CDaviRC {
+public:
+    virtual void* Unk0x00490a70();
+};
+
+// VTABLE: KNIGHTRIDER 0x00610fc4
+class CDaviMenuAnimation : public CDaviMenuObject {
+public:
+    CDaviMenuAnimation(const DaviString& p_name, int p_first, int p_last, float p_duration);
+    virtual ~CDaviMenuAnimation();
+
+    DaviString m_name; // 0x08
+    bool m_forward;  // 0x0c
+    bool m_unk0x0d;  // 0x0d
+    int m_first;     // 0x10
+    int m_last;      // 0x14
+    float m_speed;   // 0x18
+    float m_duration; // 0x1c
+    int m_unk0x20;
+    float m_start; // 0x24
+    float m_end;   // 0x28
+};
+
+// FUNCTION: KNIGHTRIDER 0x00490f80
+CDaviMenuAnimation::CDaviMenuAnimation(const DaviString& p_name, int p_first, int p_last, float p_duration)
+    : m_name(p_name), m_unk0x0d(false), m_first(p_first), m_last(p_last), m_speed(1.0f),
+      m_duration(p_duration), m_unk0x20(0)
+{
+    m_start = p_first * (1.0f / 30.0f);
+    m_end = p_last * (1.0f / 30.0f);
+    m_forward = m_start <= m_end;
+    if (p_duration != 0.0f) {
+        int frames = abs(p_first - p_last);
+        if (frames > 0) {
+            m_speed = frames / (p_duration * 30.0f);
+        }
+    }
 }
