@@ -1384,3 +1384,94 @@ void CUnkKeptObject::Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object)
 {
     m_object = p_object;
 }
+
+struct CUnkDirection {
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_w;
+};
+
+void Unk0x004d09a0(struct CUnkVector3& p_vector); // tiny_methods2.cpp
+
+struct CUnkDirectionTable {
+    char m_unk0x00[0xc4];
+    CUnkDirection* m_rows; // 0xc4
+};
+
+class CUnkDirectionReader {
+public:
+    void Unk0x004d1920();
+
+    int m_unk0x00;
+    CUnkDirectionTable* m_table; // 0x04
+    int m_index;                 // 0x08
+    int m_unk0x0c[2];
+    float m_x; // 0x14
+    float m_y;
+    float m_z;
+};
+
+// The direction of one row, made a unit vector.
+// FUNCTION: KNIGHTRIDER 0x004d1920
+void CUnkDirectionReader::Unk0x004d1920()
+{
+    CUnkDirection direction = m_table->m_rows[m_index + 0x75];
+    m_x = direction.m_x;
+    m_y = direction.m_y;
+    m_z = direction.m_z;
+    Unk0x004d09a0(*reinterpret_cast<CUnkVector3*>(&m_x));
+}
+
+class CUnkSwitched {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08(void* p_owner);
+
+    bool m_on; // 0x04
+};
+
+struct CUnkSwitchedEntry {
+    CUnkSwitched* m_switched;
+    int m_unk0x04[2];
+};
+
+class CUnkSwitchOwner {
+public:
+    void Unk0x004ba820();
+
+    char m_unk0x00[0x08];
+    bool m_active; // 0x08
+    char m_unk0x09[0x35 - 0x09];
+    bool m_unk0x35;
+    bool m_on; // 0x36
+    char m_unk0x37[0x3c - 0x37];
+    CUnkSwitchedEntry m_entries[2]; // 0x3c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ba820
+void CUnkSwitchOwner::Unk0x004ba820()
+{
+    if (!m_active) {
+        m_unk0x35 = false;
+        m_on = false;
+        for (int i = 0; i < 2; i++) {
+            CUnkSwitched* switched = m_entries[i].m_switched;
+            if (switched) {
+                switched->m_on = false;
+                switched->V08(0);
+            }
+        }
+    }
+    else {
+        bool on = m_on;
+        for (int i = 0; i < 2; i++) {
+            CUnkSwitched* switched = m_entries[i].m_switched;
+            if (switched) {
+                switched->m_on = on;
+                switched->V08(this);
+            }
+        }
+    }
+}
