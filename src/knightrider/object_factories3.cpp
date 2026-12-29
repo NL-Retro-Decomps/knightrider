@@ -425,14 +425,6 @@ CPlayerVehicle::~CPlayerVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x00509790
 // CPlayerVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0050edb0
-CVehicleType::~CVehicleType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0050ed90
-// CVehicleType::`scalar deleting destructor'
-
 // STUB: KNIGHTRIDER 0x0050f690
 CVehicle::~CVehicle()
 {

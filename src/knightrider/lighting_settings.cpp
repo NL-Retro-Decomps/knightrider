@@ -1,6 +1,8 @@
 // The lighting settings of an object, and the shadow that they ask for. CDaviGameObjectLightingProperty and the
 // settings are the game's names; the other classes, the functions and the members are ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include "davi_setting.h"
 #include "davi_string.h"
 #include "ini_file.h"
@@ -37,9 +39,23 @@ public:
     void* Unk0x0048cbf0(const DaviString& p_path);
 };
 
+// The owner makes one of these when it is first asked for the bitmaps.
+class CDaviNiTextureCache : public CDaviRC {
+public:
+    CDaviNiTextureCache() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0) { m_refs = 0; }
+    virtual ~CDaviNiTextureCache();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
 class CUnkShadowOwner {
 public:
     CUnkBitmaps* Unk0x00605990();
+
+    char m_unk0x000[0x258];
+    CDaviRCPtr<CDaviNiTextureCache> m_cache; // 0x258
 };
 
 struct CUnkShadowDevice {
@@ -184,10 +200,13 @@ void* CUnkBitmaps::Unk0x0048cbf0(const DaviString& p_path)
     return reinterpret_cast<void*>(0x48cbf0);
 }
 
-// STUB: KNIGHTRIDER 0x00605990
+// FUNCTION: KNIGHTRIDER 0x00605990
 CUnkBitmaps* CUnkShadowOwner::Unk0x00605990()
 {
-    return reinterpret_cast<CUnkBitmaps*>(0x605990);
+    if (!m_cache.Get()) {
+        m_cache = new CDaviNiTextureCache;
+    }
+    return reinterpret_cast<CUnkBitmaps*>(m_cache.Get());
 }
 
 // STUB: KNIGHTRIDER 0x006003a0
