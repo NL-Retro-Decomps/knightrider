@@ -504,7 +504,7 @@ public:
     virtual void Unk0x50();
     virtual void Unk0x54();
     virtual bool Unk0x58(int p_first, int p_second, int p_third); // name guessed
-    virtual bool Unk0x5c(int p_first, int p_second, int p_third);
+    virtual bool Unk0x5c(int p_first, int p_second, int p_third); // name guessed
     virtual void Unk0x60();
     virtual void Unk0x64();
     virtual void Unk0x68();
@@ -515,7 +515,7 @@ public:
     virtual CDaviMenuControl* Unk0x7c();
 
     bool Unk0x004921a0(int p_first, int p_second, int p_third); // name guessed
-    bool Unk0x004921e0(int p_first, int p_second, int p_third);
+    bool Unk0x004921e0(int p_first, int p_second, int p_third); // name guessed
     bool Unk0x00492220(int p_first, int p_second);
     bool Unk0x00492260(int p_first, int p_second);
 };
