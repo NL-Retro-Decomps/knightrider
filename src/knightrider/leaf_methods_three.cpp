@@ -3687,9 +3687,11 @@ class CSndEngine {
 public:
     void Unk0x004d2f20(); // sound_engine_destructor.cpp
     void Unk0x004d2ec0();
+    CSndEngine(); // leaf_constructors_engine.cpp
 
     char m_unk0x00[0x1c];
     DaviArray<class CUnkEngineSound*> m_sounds; // 0x1c
+    char m_unk0x28[0x50 - 0x28];
 };
 
 class CUnkFormSlider {
@@ -6178,12 +6180,48 @@ void CUnkMovingSound::Unk0x004d4370(const CUnkTriple3& p_position, const CUnkTri
 
 class CVoice2d;
 
+// A row whose block comes from the pools.
+template <class T>
+struct CUnkVoiceRow {
+    T* m_items;     // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+
+    void Free()
+    {
+        for (T* item = m_items; item != m_items + m_count; item++) {
+            item->~T();
+        }
+        T* items = m_items;
+        int capacity = m_capacity;
+        DaviMemory::Get()->Free(items, capacity * sizeof(void*));
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+};
+
 class CUnkVoiceFactory {
 public:
+    int m_unk0x00;
+    CUnkVoiceRow<void*> m_first;  // 0x04
+    CUnkVoiceRow<void*> m_second; // 0x10
+    CUnkVoiceRow<void*> m_third;  // 0x1c
+
     void Unk0x004d7630();
     CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c,
                             bool p_d);
 };
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d7630
+void CUnkVoiceFactory::Unk0x004d7630()
+{
+    m_first.Free();
+    m_second.Free();
+    m_third.Free();
+}
+#pragma auto_inline(on)
 
 struct CUnkSoundBank;
 
@@ -9576,4 +9614,89 @@ void CUnkResultScreen::Unk0x0040b9d0()
         m_parts->m_view->Unk0x0040ad80();
         reinterpret_cast<CUnkTwinNames*>(m_parts->m_view)->Unk0x0040ad30();
     }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d2840
+void Unk0x004d2840()
+{
+    if (!g_unk0x0065b5f4) {
+        g_unk0x0065b5f4 = reinterpret_cast<CUnk0x004d2870*>(new CSndEngine);
+    }
+}
+
+// GLOBAL: KNIGHTRIDER 0x0063e9cc
+const char* g_unk0x0063e9cc[3] = {"Miles Fast 2D", "EAX 2", "A3D Interactive"};
+
+class CUnkProviderUser {
+public:
+    bool Unk0x004e85a0(int* p_provider);
+    bool Unk0x004e8630(const DaviString& p_name);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e8630
+bool CUnkProviderUser::Unk0x004e8630(const DaviString& p_name)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+// Picks the sound provider of that number, and the first one if that fails.
+// FUNCTION: KNIGHTRIDER 0x004e85a0
+bool CUnkProviderUser::Unk0x004e85a0(int* p_provider)
+{
+    if (*p_provider != 0 && *p_provider != 1 && *p_provider != 2) {
+        *p_provider = 0;
+    }
+    bool found = Unk0x004e8630(g_unk0x0063e9cc[*p_provider]);
+    if (!found && *p_provider != 0) {
+        *p_provider = 0;
+        Unk0x004e8630(g_unk0x0063e9cc[0]);
+        return false;
+    }
+    return true;
+}
+
+struct CUnkSelfDeleting {
+    virtual ~CUnkSelfDeleting();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004c5970
+// DaviArray<CDaviRCPtr<CUnkSelfDeleting> >::Clear
+template class DaviArray<CDaviRCPtr<CUnkSelfDeleting> >;
+
+class CDaviInputDevice {
+public:
+    virtual bool Unk0x004c6770(int p_unk1, int p_unk2, int p_unk3, int p_unk4); // CDaviInputDevice.cpp
+};
+
+class CDaviDirectInputDevice {
+public:
+    bool Unk0x004c61e0(int p_first, int p_second, int p_third, int p_fourth);
+    void Unk0x004c61b0(int p_first);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c61b0
+void CDaviDirectInputDevice::Unk0x004c61b0(int p_first)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c61e0
+bool CDaviDirectInputDevice::Unk0x004c61e0(int p_first, int p_second, int p_third, int p_fourth)
+{
+    Unk0x004c61b0(p_first);
+    return reinterpret_cast<CDaviInputDevice*>(this)->CDaviInputDevice::Unk0x004c6770(
+        p_first, p_second, p_third, p_fourth);
 }
