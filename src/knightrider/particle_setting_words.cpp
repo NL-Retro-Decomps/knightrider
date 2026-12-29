@@ -87,3 +87,30 @@ int Unk0x004f6490(const DaviString& p_text)
     }
     return 0;
 }
+
+DaviString Unk0x004f2be0(int p_value);
+DaviString Unk0x004f63b0(int p_value);
+
+// FUNCTION: KNIGHTRIDER 0x004f2c60
+int Unk0x004f2c60(const DaviString& p_text)
+{
+    for (int i = 0; i < 4; i++) {
+        int order = _strcmpi(p_text.Text(), Unk0x004f2be0(i).Text());
+        if (order == 0) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f6440
+int Unk0x004f6440(const DaviString& p_text)
+{
+    for (int i = 0; i < 2; i++) {
+        int order = _strcmpi(p_text.Text(), Unk0x004f63b0(i).Text());
+        if (order == 0) {
+            return i;
+        }
+    }
+    return 0;
+}

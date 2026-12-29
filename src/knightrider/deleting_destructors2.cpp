@@ -7,7 +7,6 @@
 
 #pragma auto_inline(off)
 
-// VTABLE: KNIGHTRIDER 0x0060e610
 class CDaviObjectVirtual {
 public:
     virtual ~CDaviObjectVirtual() { }
