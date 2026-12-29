@@ -3709,3 +3709,325 @@ bool CMenuSoundManager::Unk0x0053b750()
     return true;
 }
 
+class CListenerObject;
+extern CListenerObject g_listenerObject; // listener_object.cpp
+
+class CUnkOwnedThing {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void Unk0x10(int p_free);
+};
+
+class CUnkListenedBody {
+public:
+    void Unk0x00449ec0(CUnkOwnedThing* p_thing);
+    void Unk0x00449f00(CListenerObject* p_listener);
+
+    char m_unk0x00[0xa4];
+    int m_unk0xa4; // 0xa4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00449ec0
+void CUnkListenedBody::Unk0x00449ec0(CUnkOwnedThing* p_thing)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00449f00
+void CUnkListenedBody::Unk0x00449f00(CListenerObject* p_listener)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkBodyUser {
+public:
+    void Unk0x004cc770();
+
+    char m_unk0x00[0x0c];
+    CUnkListenedBody* m_body; // 0x0c
+    char m_unk0x10[0x20 - 0x10];
+    CUnkOwnedThing* m_thing; // 0x20
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cc770
+void CUnkBodyUser::Unk0x004cc770()
+{
+    m_body->Unk0x00449ec0(m_thing);
+    m_body->Unk0x00449f00(&g_listenerObject);
+    if (m_thing) {
+        m_thing->Unk0x10(1);
+        m_thing = 0;
+    }
+    m_body->m_unk0xa4 = 0;
+}
+
+struct CUnkFilterNames {
+    const char* m_section;
+    const char* m_general;
+    const char* m_kitt;
+};
+
+// GLOBAL: KNIGHTRIDER 0x0064349c
+// g_unk0x0064349c
+CUnkFilterNames g_unk0x0064349c = {"CollisionFilter", "CollideWithGeneralVehicles", "CollideWithKittVehicle"};
+
+int Unk0x004b9ac0(); // trivial_methods.cpp
+
+class CUnkFilterReader {
+public:
+    int Unk0x0052e880(CUnkIniBools* p_file);
+};
+
+// Reads which vehicles a thing collides with.
+// FUNCTION: KNIGHTRIDER 0x0052e880
+int CUnkFilterReader::Unk0x0052e880(CUnkIniBools* p_file)
+{
+    int flags = Unk0x004b9ac0();
+    bool general = p_file->Unk0x004dbe50(g_unk0x0064349c.m_section, g_unk0x0064349c.m_general, true);
+    bool kitt = p_file->Unk0x004dbe50(g_unk0x0064349c.m_section, g_unk0x0064349c.m_kitt, true);
+    if (!general) {
+        flags |= 0x10;
+    }
+    if (!kitt) {
+        flags |= 8;
+    }
+    return flags;
+}
+
+class CDaviNiObjectIterator {
+public:
+    CDaviNiObjectIterator();
+    virtual void Unk0x00() {}
+    virtual ~CDaviNiObjectIterator() {}
+
+    DaviArray<CDaviRCPtr<CUnkFreedItem> > m_found; // 0x04
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+// VTABLE: KNIGHTRIDER 0x0060e5e0
+// class CDaviNiObjectIterator
+
+CDaviNiObjectIterator::CDaviNiObjectIterator()
+{
+}
+
+// Shared with the other iterators.
+// SYNTHETIC: KNIGHTRIDER 0x004c0280
+// CDaviNiObjectIterator::`scalar deleting destructor'
+
+class CUnkDrivenList {
+public:
+    int Unk0x0050ddc0() const; // tiny_methods3.cpp
+};
+
+class CUnkTargetKeeper {
+public:
+    void Unk0x0050dcc0(void* p_driver); // menu_pages_and_goal_steps.cpp
+};
+
+class CUnkSeat {
+public:
+    void Unk0x0050db10(void* p_driver);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0050db10
+void CUnkSeat::Unk0x0050db10(void* p_driver)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkSeated {
+public:
+    bool Unk0x00524a60(CUnkSeat* p_seat, int p_limit);
+
+    char m_unk0x00[0x1a0];
+    CUnkSeat* m_seat; // 0x1a0
+};
+
+// Moves to another seat if few enough sit there.
+// FUNCTION: KNIGHTRIDER 0x00524a60
+bool CUnkSeated::Unk0x00524a60(CUnkSeat* p_seat, int p_limit)
+{
+    bool taken = false;
+    if (m_seat != p_seat) {
+        if (!p_seat || reinterpret_cast<CUnkDrivenList*>(p_seat)->Unk0x0050ddc0() < p_limit) {
+            if (m_seat) {
+                reinterpret_cast<CUnkTargetKeeper*>(m_seat)->Unk0x0050dcc0(this);
+            }
+            m_seat = p_seat;
+            if (p_seat) {
+                p_seat->Unk0x0050db10(this);
+                taken = true;
+            }
+        }
+    }
+    return taken;
+}
+
+class CUnk0x00433130 {
+public:
+    int Unk0x00433130(float* p_difference); // leaf_methods_updates.cpp
+};
+
+class CUnk0x004330e0 {
+public:
+    void Unk0x004330e0(int p_value); // small_math.cpp
+};
+
+class CUnkPlayerStrategy {
+public:
+    void Unk0x0050bdf0(int p_unk); // driver_and_wheel_methods.cpp
+};
+
+struct CUnkGearSettings {
+    char m_unk0x00[0xe0];
+    int m_manual; // 0xe0
+};
+
+struct CUnkDriverRecord {
+    char m_unk0x00[0x270];
+    CUnkGearSettings* m_gears; // 0x270
+};
+
+struct CUnkDriverLink {
+    char m_unk0x00[8];
+    CUnkDriverRecord* m_record; // 0x08
+};
+
+class CUnkGearShifter {
+public:
+    void Unk0x00433080(int p_time);
+    void Unk0x00433180(int p_gear, float p_difference, int p_time);
+
+    char m_unk0x00[0x28];
+    CUnkDriverLink* m_driver; // 0x28
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00433180
+void CUnkGearShifter::Unk0x00433180(int p_gear, float p_difference, int p_time)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original keeps the difference in the argument's place on the stack.
+// FUNCTION: KNIGHTRIDER 0x00433080
+void CUnkGearShifter::Unk0x00433080(int p_time)
+{
+    if (m_driver->m_record->m_gears->m_manual) {
+        float difference = 0.0f;
+        int gear = reinterpret_cast<CUnk0x00433130*>(this)->Unk0x00433130(&difference);
+        Unk0x00433180(gear, difference, p_time);
+        reinterpret_cast<CUnk0x004330e0*>(this)->Unk0x004330e0(p_time);
+        reinterpret_cast<CUnkPlayerStrategy*>(this)->Unk0x0050bdf0(p_time);
+    }
+}
+
+#pragma pack(push, 2)
+struct CUnkTenBytes {
+    int m_a;
+    int m_b;
+    short m_c;
+};
+#pragma pack(pop)
+
+// TEMPLATE: KNIGHTRIDER 0x004b3f70
+// DaviArray<CUnkTenBytes>::Reserve
+template class DaviArray<CUnkTenBytes>;
+
+bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
+
+// Applies the word of a command to a setting.
+// Does not match yet: the original leaves the upper part of eax alone at the last return.
+// FUNCTION: KNIGHTRIDER 0x004b7ec0
+bool Unk0x004b7ec0(bool p_value, const DaviString& p_word)
+{
+    if (!_stricmp(p_word.Text(), "Collide")) {
+        return p_value;
+    }
+    if (!_stricmp(p_word.Text(), "on")) {
+        return !p_value;
+    }
+    if (!_stricmp(p_word.Text(), "off")) {
+        return p_value;
+    }
+    return _stricmp(p_word.Text(), "toggle") == 0;
+}
+
+class CUnkStateTarget : public CDaviRC {
+public:
+    void Unk0x0041de70(void* p_unk); // menu_and_state_forwards.cpp
+
+    char m_unk0x08[0x14 - 8];
+    bool m_wide; // 0x14
+};
+
+class CUnkTargetScreen {
+public:
+    void Unk0x00414290(void* p_event);
+    void Unk0x004151c0(void* p_event);
+    void Unk0x00414360(void* p_event);
+    CDaviRCPtr<CUnkStateTarget> Target() const { return m_target; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkStateTarget> m_target; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004151c0
+void CUnkTargetScreen::Unk0x004151c0(void* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00414360
+void CUnkTargetScreen::Unk0x00414360(void* p_event)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00414290
+void CUnkTargetScreen::Unk0x00414290(void* p_event)
+{
+    Target()->Unk0x0041de70(p_event);
+    if (Target()->m_wide) {
+        Unk0x004151c0(p_event);
+        Unk0x00414360(p_event);
+    }
+}
+
+class CUnkVehiclePart : public CDaviRC {
+public:
+    void Unk0x00490e50(void* p_unk);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00490e50
+void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CDaviGameObjectGraphicalVehicle {
+public:
+    void Unk0x00494820(void* p_unk);
+    void* Unk0x004b74a0(void* p_unk); // object_factories3.cpp
+    CDaviRCPtr<CUnkVehiclePart> Body() const { return m_body; }
+
+    char m_unk0x00[0xc4];
+    CDaviRCPtr<CUnkVehiclePart> m_body; // 0xc4
+    char m_unk0xc8[0x3cc - 0xc8];
+    CUnkVehiclePart* m_shadow; // 0x3cc
+};
+
+// FUNCTION: KNIGHTRIDER 0x00494820
+void CDaviGameObjectGraphicalVehicle::Unk0x00494820(void* p_unk)
+{
+    Body()->Unk0x00490e50(p_unk);
+    m_shadow->Unk0x00490e50(p_unk);
+    Unk0x004b74a0(p_unk);
+}
+
