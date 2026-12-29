@@ -2566,6 +2566,7 @@ void CUnkStoredText::Unk0x004d1d60(CUnkArchive* p_archive)
     p_archive->Unk0x0059aec0(&m_unk0x04);
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d1db0
 void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
 {
@@ -2574,6 +2575,7 @@ void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
     p_archive->m_out->Write(m_text, size);
     p_archive->Unk0x0059af30(&m_unk0x04);
 }
+#pragma auto_inline(on)
 
 struct CUnkFourWords {
     int m_a;
@@ -4144,5 +4146,60 @@ void CUnkTimedSound::Unk0x004ebc40(CUnkStep0x04* p_step)
         Unk0x004ebba0();
     }
     reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
+}
+
+struct CUnkStoredTexts {
+    CUnkStoredText* m_items;
+    int m_count; // 0x04
+};
+
+class CUnkTextSaver {
+public:
+    void Unk0x004d2050(CUnkArchive* p_archive);
+    void Unk0x0056c4a0(CUnkArchive* p_archive);
+    int Count() const { return m_texts ? m_texts->m_count : 0; }
+
+    char m_unk0x00[0xe0];
+    CUnkStoredTexts* m_texts; // 0xe0
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056c4a0
+void CUnkTextSaver::Unk0x0056c4a0(CUnkArchive* p_archive)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original does not set the count to zero on its own branch.
+// FUNCTION: KNIGHTRIDER 0x004d2050
+void CUnkTextSaver::Unk0x004d2050(CUnkArchive* p_archive)
+{
+    Unk0x0056c4a0(p_archive);
+    int count = Count();
+    p_archive->m_out->Write(&count, 4);
+    for (int i = 0; i < count; i++) {
+        m_texts->m_items[i].Unk0x004d1db0(p_archive);
+    }
+}
+
+class CDaviGameObjectWaypoint {
+public:
+    bool Unk0x004ab890(int p_unk); // scene_object_casts.cpp
+};
+
+bool Unk0x0051b580(CDaviGameObjectWaypoint* p_from, float p_distance, CDaviGameObjectWaypoint* p_to, float p_limit,
+                  bool p_check, int p_id);
+
+// FUNCTION: KNIGHTRIDER 0x0051b580
+bool Unk0x0051b580(CDaviGameObjectWaypoint* p_from, float p_distance, CDaviGameObjectWaypoint* p_to, float p_limit,
+                  bool p_check, int p_id)
+{
+    if (!p_to) {
+        return true;
+    }
+    if (p_check && p_from->Unk0x004ab890(p_id) && !p_to->Unk0x004ab890(p_id)) {
+        return true;
+    }
+    return p_distance * 0.95f > p_limit ? 1 : 0;
 }
 
