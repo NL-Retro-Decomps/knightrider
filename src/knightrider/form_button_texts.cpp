@@ -359,6 +359,16 @@ inline bool CDaviGameObject::IsKindOf(const CUnk0x0051e0a0* p_type) const
     return false;
 }
 
+extern CUnk0x0051e0a0 g_unk0x0065a938;
+
+// FUNCTION: KNIGHTRIDER 0x00542be0
+void CFormEnterName::On0x00542be0(void* p_sender)
+{
+    CDaviGameObject* control = *reinterpret_cast<CDaviGameObject**>(reinterpret_cast<char*>(this) + 0x2e8);
+    m_unk0x284 = 2;
+    reinterpret_cast<CUnkViewAt0xf4*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)->Unk0x94(true);
+}
+
 class CDaviIniFile {
 public:
     int SectionCount() const;

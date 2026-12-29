@@ -255,8 +255,11 @@ class CFormEnterName : public CUnkButtonForm {
 public:
     void Unk0x00542f80();
     void Unk0x00542af0(int p_unk);
+    void On0x00542be0(void* p_sender); // name guessed
 
-    char m_unk0x00[0x28c];
+    char m_unk0x00[0x284];
+    int m_unk0x284; // 0x284
+    char m_unk0x288[0x28c - 0x288];
     int m_unk0x28c; // 0x28c
 };
 
