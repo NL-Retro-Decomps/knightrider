@@ -61,3 +61,25 @@ bool CUnkMenuSoundLoader::Unk0x0053b660(const DaviString& p_folder, const DaviSt
     reinterpret_cast<CUnkBatch*>(speaker)->Unk0x004e8a10();
     return true;
 }
+
+class CUnkMenuSfxLoader {
+public:
+    void Unk0x0053fd70();
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053fd70
+void CUnkMenuSfxLoader::Unk0x0053fd70()
+{
+    CUnkScriptSpeaker* speaker = Speaker();
+    reinterpret_cast<CLeaf0x004e8a00*>(speaker)->Unk0x004e8a00();
+    speaker->Unk0();
+    reinterpret_cast<CUnkVolumes*>(speaker)->Unk0x004e8870(true);
+    reinterpret_cast<CUnkVolumes*>(speaker)->Unk0x004e88c0(true);
+    {
+        DaviString folder("SoundMenu");
+        speaker->m_folder = folder;
+    }
+    speaker->Read("MenuSFX.ini", 0, 0);
+    reinterpret_cast<CUnkBatch*>(speaker)->Unk0x004e8a10();
+}
+
