@@ -3,6 +3,7 @@
 
 #include <math.h>
 #include <string.h>
+#include <typeinfo.h>
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -2029,5 +2030,198 @@ void CUnkThreeDistances::Unk0x004ab8c0(int p_unused)
     }
     if (m_first && m_from) {
         m_toFirst = Unk0x004ab940(m_from->m_position, m_way, m_first->m_position);
+    }
+}
+
+class CUnkRepeated {
+public:
+    void Unk0x00512c20(int p_value);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00512c20
+void CUnkRepeated::Unk0x00512c20(int p_value)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkThrice {
+public:
+    void Unk0x005069c0(int p_value);
+
+    char m_unk0x00[0x110];
+    int m_state; // 0x110
+    int m_unk0x114;
+    CUnkRepeated m_part; // 0x118
+};
+
+// FUNCTION: KNIGHTRIDER 0x005069c0
+void CUnkThrice::Unk0x005069c0(int p_value)
+{
+    if (m_state == 1) {
+        for (int i = 0; i < 3; i++) {
+            m_part.Unk0x00512c20(p_value);
+        }
+    }
+}
+
+class CDaviGameState;
+
+class CUnkTextNode {
+public:
+    void Unk0x004a3f20(CDaviGameState* p_node); // object_factory_methods.cpp
+};
+
+class CUnkShownThing {
+public:
+    void Unk0x0049ae80(int p_unused);
+    void Unk0x0049aeb0();
+    void* Held() const { return m_has ? m_held : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_has; // 0x94
+    char m_unk0x95[3];
+    void* m_held; // 0x98
+    char m_unk0x9c[0x21c - 0x9c];
+    char m_text[4]; // 0x21c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0049aeb0
+void CUnkShownThing::Unk0x0049aeb0()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0049ae80
+void CUnkShownThing::Unk0x0049ae80(int p_unused)
+{
+    reinterpret_cast<CUnkTextNode*>(m_text)->Unk0x004a3f20(static_cast<CDaviGameState*>(Held()));
+    Unk0x0049aeb0();
+}
+
+class CUnkIniBools {
+public:
+    bool Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004dbe50
+bool CUnkIniBools::Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+class CUnk0x004abed0 {
+public:
+    void Unk0x004abf90(CDaviIniDiskFile* p_file, bool p_save); // effect_settings.cpp
+};
+
+class CUnkParticleSettings {
+public:
+    void Unk0x004e7af0(CDaviIniDiskFile* p_file);
+
+    char m_unk0x00[0x34];
+    char m_inner[0x18]; // 0x34
+    bool m_colorMorph;  // 0x4c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e7af0
+void CUnkParticleSettings::Unk0x004e7af0(CDaviIniDiskFile* p_file)
+{
+    reinterpret_cast<CUnk0x004abed0*>(m_inner)->Unk0x004abf90(p_file, false);
+    m_colorMorph = reinterpret_cast<CUnkIniBools*>(p_file)->Unk0x004dbe50(
+        "ParticleSystem", "UseColorMorphByDefault", m_colorMorph);
+}
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+};
+
+class CVehicle : public CDaviGameObject {
+};
+
+CDaviGameObject* Unk0x004bb470(int p_unk); // scene_object_casts.cpp
+
+struct CUnkContact {
+    int m_unk0x00[3];
+    int m_body; // 0x0c
+};
+
+class CUnkVehicleSink {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void Unk0x4c(CVehicle* p_vehicle);
+    virtual void Unk0x50(CVehicle* p_vehicle);
+
+    void Unk0x0052e2f0(CUnkContact* p_contact, int p_unused);
+    void Unk0x0052e330(CUnkContact* p_contact, int p_unused);
+};
+
+// Does not match yet: the original drops the two calls' arguments at once.
+// FUNCTION: KNIGHTRIDER 0x0052e2f0
+void CUnkVehicleSink::Unk0x0052e2f0(CUnkContact* p_contact, int p_unused)
+{
+    if (p_contact) {
+        CVehicle* vehicle = dynamic_cast<CVehicle*>(Unk0x004bb470(p_contact->m_body));
+        if (vehicle) {
+            Unk0x4c(vehicle);
+        }
+    }
+}
+
+// Does not match yet: the original drops the two calls' arguments at once.
+// FUNCTION: KNIGHTRIDER 0x0052e330
+void CUnkVehicleSink::Unk0x0052e330(CUnkContact* p_contact, int p_unused)
+{
+    if (p_contact) {
+        CVehicle* vehicle = dynamic_cast<CVehicle*>(Unk0x004bb470(p_contact->m_body));
+        if (vehicle) {
+            Unk0x50(vehicle);
+        }
+    }
+}
+
+struct CUnkEmptyRow {
+    CUnkEmptyRow() : m_items(0), m_count(0), m_room(0) {}
+
+    int m_items;
+    int m_count;
+    int m_room;
+};
+
+class CUnkLazyRow {
+public:
+    void Unk0x004d1ef0();
+
+    char m_unk0x00[0xe0];
+    CUnkEmptyRow* m_row; // 0xe0
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d1ef0
+void CUnkLazyRow::Unk0x004d1ef0()
+{
+    if (!m_row) {
+        m_row = reinterpret_cast<CUnkEmptyRow*>(new DaviArray<int>);
     }
 }
