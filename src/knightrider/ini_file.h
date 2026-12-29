@@ -135,6 +135,11 @@ public:
     IniSection* Section(int p_index) const;
     int SectionCount() const;
     IniSection* FindSection(const char* p_name) const;
+    float GetFloat(const char* p_section, const char* p_key, float p_default) const;
+    int GetInt(const char* p_section, const char* p_key, int p_default) const;
+    bool GetBool(IniSection* p_section, const char* p_key, bool p_default) const;
+    DaviString ReadString(IniSection* p_section, const char* p_key, const char* p_default) const;
+    DaviString ReadString(const char* p_section, const char* p_key, const char* p_default) const;
     const DaviString& Name() const { return m_name; }
     void SetSystem(CDaviIniFileSystem* p_system) { m_system = p_system; }
 
