@@ -338,6 +338,21 @@ CAIGoalComponent::~CAIGoalComponent()
 {
 }
 
+// VTABLE: KNIGHTRIDER 0x00615438
+class CAIGoal : public CAIGoalComponent {
+public:
+    CAIGoal(void* p_unk);
+
+    void* m_unk0x04;
+    bool m_unk0x08;
+    bool m_unk0x09;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00519250
+CAIGoal::CAIGoal(void* p_unk) : m_unk0x04(p_unk), m_unk0x08(false), m_unk0x09(false)
+{
+}
+
 // SYNTHETIC: KNIGHTRIDER 0x005192d0
 // CAIGoalComponent::`scalar deleting destructor'
 

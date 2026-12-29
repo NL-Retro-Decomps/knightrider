@@ -54,9 +54,13 @@ class CDaviLzssCodec : public CDaviCodec {
 public:
     CDaviLzssCodec();
     virtual ~CDaviLzssCodec() { }
+
+    int m_unk0x04;
+    bool m_unk0x08;
 };
 
-CDaviLzssCodec::CDaviLzssCodec()
+// FUNCTION: KNIGHTRIDER 0x004e18c0
+CDaviLzssCodec::CDaviLzssCodec() : m_unk0x04(0x400), m_unk0x08(false)
 {
 }
 
