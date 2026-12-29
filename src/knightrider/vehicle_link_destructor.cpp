@@ -78,3 +78,13 @@ CUnkVehicleLink::~CUnkVehicleLink()
         object->Release();
     }
 }
+
+void Unk0x00518390(CUnkVehicleLink* p_first, CUnkVehicleLink* p_last);
+
+// FUNCTION: KNIGHTRIDER 0x00518390
+void Unk0x00518390(CUnkVehicleLink* p_first, CUnkVehicleLink* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkVehicleLink();
+    }
+}
