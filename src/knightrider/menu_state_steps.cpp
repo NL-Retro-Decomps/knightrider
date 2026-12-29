@@ -1,0 +1,114 @@
+// Small steps of the menu state. CMenuState is the game's name (from its RTTI); CUnk names and all members and
+// functions are ours.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+#pragma auto_inline(off)
+
+class CMemoryCardTarget {
+public:
+    void Unk0x004be9a0(int p_unk0, int p_unk1); // small_methods2.cpp
+};
+
+class CUnkMenuTarget : public CDaviRC {};
+
+class CUnkStateScreen {
+public:
+    void Unk0x0051cb10(int p_key); // leaf_methods_nine.cpp
+};
+
+class CUnk0x0053c690 {
+public:
+    int Unk0x0053c690(); // trivial_methods.cpp
+};
+
+class CUnk0x005323b0 {
+public:
+    void Unk0x005323c0(bool p_unk); // visitors.cpp
+};
+
+struct CUnkMenuWindow {
+    char m_unk0x00[0x198];
+    char m_flags[0x71]; // 0x198
+    bool m_shown;       // 0x209
+};
+
+class CUnkMenuButton {
+public:
+    CUnkMenuButton(CUnkMenuWindow* p_window, int p_unk);
+
+    char m_unk0x00[0x44];
+};
+
+class CMenuState {
+public:
+    CUnkMenuButton* Unk0x0053bce0();
+    void Unk0x0053bd30(int p_unk0, int p_unk1);
+    void Unk0x0053bd90(int p_key);
+    void Unk0x0053bdc0(int p_key);
+    void Unk0x0053c100(int p_unk);
+    void Unk0x0053c200(int p_unk);
+    void Unk0x0053c380(int p_unk0, int p_unk1);
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkMenuTarget> m_target; // 0x0c
+    CUnkStateScreen* m_screen;           // 0x10
+    char m_unk0x14[0x64 - 0x14];
+    CUnkMenuWindow* m_window; // 0x64
+};
+
+// STUB: KNIGHTRIDER 0x0053ad00
+CUnkMenuButton::CUnkMenuButton(CUnkMenuWindow* p_window, int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053bce0
+CUnkMenuButton* CMenuState::Unk0x0053bce0()
+{
+    return new CUnkMenuButton(m_window, reinterpret_cast<CUnk0x0053c690*>(this)->Unk0x0053c690());
+}
+
+// STUB: KNIGHTRIDER 0x0053c380
+void CMenuState::Unk0x0053c380(int p_unk0, int p_unk1)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053bd30
+void CMenuState::Unk0x0053bd30(int p_unk0, int p_unk1)
+{
+    if (m_screen) {
+        Unk0x0053c380(p_unk0, p_unk1);
+    } else {
+        CDaviRCPtr<CUnkMenuTarget> target = m_target;
+        reinterpret_cast<CMemoryCardTarget*>(target.Get())->Unk0x004be9a0(p_unk0, p_unk1);
+    }
+}
+
+// STUB: KNIGHTRIDER 0x0053bdc0
+void CMenuState::Unk0x0053bdc0(int p_key)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053bd90
+void CMenuState::Unk0x0053bd90(int p_key)
+{
+    if (m_screen) {
+        reinterpret_cast<CUnkStateScreen*>(this)->Unk0x0051cb10(p_key);
+    } else {
+        Unk0x0053bdc0(p_key);
+    }
+}
+
+// STUB: KNIGHTRIDER 0x0053c200
+void CMenuState::Unk0x0053c200(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053c100
+void CMenuState::Unk0x0053c100(int p_unk)
+{
+    Unk0x0053c200(p_unk);
+    CUnkMenuWindow* window = m_window;
+    reinterpret_cast<CUnk0x005323b0*>(window->m_flags)->Unk0x005323c0(window->m_shown);
+}
