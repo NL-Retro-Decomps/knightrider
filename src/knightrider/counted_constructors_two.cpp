@@ -160,7 +160,7 @@ CDaviNiCamera::~CDaviNiCamera()
 class CDaviNiFontTextMgr {
 public:
     CDaviNiFontTextMgr();
-    virtual ~CDaviNiFontTextMgr() {}
+    virtual ~CDaviNiFontTextMgr();
 
     DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x04;
     int m_unk0x10;
@@ -174,6 +174,11 @@ CDaviNiFontTextMgr::CDaviNiFontTextMgr()
 
 // SYNTHETIC: KNIGHTRIDER 0x00488a00
 // CDaviNiFontTextMgr::`scalar deleting destructor'
+
+// FUNCTION: KNIGHTRIDER 0x00488aa0
+CDaviNiFontTextMgr::~CDaviNiFontTextMgr()
+{
+}
 
 class CUnkShadowItem {
 public:
