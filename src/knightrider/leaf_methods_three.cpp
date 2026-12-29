@@ -5820,3 +5820,124 @@ void CUnkSteppedEffect::Unk0x004f4d10(int p_unk)
     }
 }
 
+struct CameraTargetState;
+
+class CDaviCameraPropertyStatic {
+public:
+    CameraTargetState* Unk0x004076e0(void* p_unk); // camera_property_static_base.h
+};
+
+struct CUnkWordCarrier {
+    char m_unk0x00[0x14];
+    char m_words[8]; // 0x14
+};
+
+struct CUnkWordedState {
+    char m_unk0x00[0x494];
+    CUnkWordCarrier* m_carrier; // 0x494
+};
+
+class CUnkWordedCamera {
+public:
+    void Unk0x00435250(void* p_unk);
+
+    char m_unk0x00[0x10];
+    CUnkCallee0x00488630* m_first;  // 0x10
+    CUnkCallee0x00488630* m_second; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x00435250
+void CUnkWordedCamera::Unk0x00435250(void* p_unk)
+{
+    CUnkWordCarrier* carrier = reinterpret_cast<CUnkWordedState*>(
+                                   reinterpret_cast<CDaviCameraPropertyStatic*>(this)->Unk0x004076e0(p_unk))
+                                   ->m_carrier;
+    m_first->Unk0x00488630(reinterpret_cast<const DaviString*>(carrier->m_words));
+    m_second->Unk0x00488630(reinterpret_cast<const DaviString*>(carrier->m_words + 4));
+}
+
+class CUnkDriveParser {
+public:
+    int Unk0x00519f60(const DaviString& p_word, int p_unk);
+};
+
+class CUnk0x005194f0;
+CUnk0x005194f0* NewUnk0x00519890(int p_first, int p_second); // two_argument_factories.cpp
+
+// FUNCTION: KNIGHTRIDER 0x00519f60
+int CUnkDriveParser::Unk0x00519f60(const DaviString& p_word, int p_unk)
+{
+    int result = 0;
+    if (strcmpi(p_word.Text(), "Drive") == 0) {
+        result = reinterpret_cast<int>(NewUnk0x00519890(p_unk, reinterpret_cast<int>(this)));
+    }
+    return result;
+}
+
+class CUnkSinkState {
+public:
+    void Unk0x004afb60();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004afb60
+void CUnkSinkState::Unk0x004afb60()
+{
+}
+#pragma auto_inline(on)
+
+struct CUnkSinkOwner {
+    char m_unk0x00[0x20];
+    CUnkIdleSink* m_sink; // 0x20
+    char m_unk0x24[0x34 - 0x24];
+    CUnkIdleOwner* m_owner; // 0x34
+};
+
+class CUnkSinkUser {
+public:
+    void Unk0x004b07a0();
+
+    char m_unk0x00[0x14];
+    CUnkSinkOwner* m_held; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b07a0
+void CUnkSinkUser::Unk0x004b07a0()
+{
+    CUnkSinkOwner* held = m_held;
+    held->m_sink->Unk0x9c(held->m_owner, 0);
+    reinterpret_cast<CUnkSceneNode*>(held->m_sink)->Unk0x0056af70(0.0f, true);
+    reinterpret_cast<CUnkSceneNodeTimer*>(held->m_sink)->Unk0x0056b1f0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(held->m_sink)->Unk0x0056b5b0();
+    reinterpret_cast<CUnkSinkState*>(m_held)->Unk0x004afb60();
+}
+
+class CUnkGoalItem : public CDaviRC {};
+
+CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f79d0
+CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+class CUnkGoalHolder {
+public:
+    void Unk0x004f7040(int p_name, int p_unused);
+
+    char m_unk0x00[0x08];
+    int m_owner; // 0x08
+    char m_unk0x0c[0x30 - 0x0c];
+    CDaviRCPtr<CUnkGoalItem> m_item; // 0x30
+};
+
+// Does not match yet: the argument is loaded one instruction early.
+// FUNCTION: KNIGHTRIDER 0x004f7040
+void CUnkGoalHolder::Unk0x004f7040(int p_name, int p_unused)
+{
+    m_item = Unk0x004f79d0(p_name, m_owner);
+}
+
