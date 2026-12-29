@@ -754,3 +754,57 @@ CUnkEffectObject* CEffectGlowableTextureType::Unk0x004f0980(
     reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->Unk0x44());
     return object;
 }
+
+class CUnk0x004e9ce0 {
+public:
+    void Unk0x004e9ce0(); // small_methods.cpp
+};
+
+// The controller of an effect's animation, seen as the object it is made into.
+class CUnkEffectController : public CUnkEffectObject {
+public:
+    void Unk0x004e9cf0(void* p_state, int p_a);
+    void Unk0x004e9fc0(CDaviIniFile* p_file, void* p_state);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004e9cf0
+void CUnkEffectController::Unk0x004e9cf0(void* p_state, int p_a)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004e9fc0
+void CUnkEffectController::Unk0x004e9fc0(CDaviIniFile* p_file, void* p_state)
+{
+}
+#pragma auto_inline(on)
+
+class CEffectAnimationControllerType : public CUnk0x004bdeb0 {
+public:
+    CUnkEffectController* Unk0x004e9a60(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e9a60
+CUnkEffectController* CEffectAnimationControllerType::Unk0x004e9a60(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    Unk0x004e9570(p_state.Get(), p_file);
+    DaviString name = DaviString::Format("%s_%d", "EffectAnimationController", Number());
+    CUnkEffectController* object =
+        static_cast<CUnkEffectController*>(Unk0x004bdeb0(reinterpret_cast<int>(&name)));
+    object->Unk0x40(p_state.Get(), p_file);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
+    object->Unk0x004e9cf0(p_state.Get(), p_a);
+    if (!object->m_unk0xd8.Get()) {
+        reinterpret_cast<CUnk0x004e9ce0*>(object)->Unk0x004e9ce0();
+    } else {
+        object->Unk0x004e9fc0(p_file, p_state.Get());
+    }
+    if (*(reinterpret_cast<const char*>(object) + 0xe3)) {
+        reinterpret_cast<CDaviGameObject*>(object)->Unk0x004b9740(p_state.Get(), true);
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->Unk0x44());
+    return object;
+}
+
