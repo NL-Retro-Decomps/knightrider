@@ -127,6 +127,20 @@ struct CUnkAdapterPair {
     int m_second;
 };
 
+// name guessed
+class CUnk0x004e72d0 {
+public:
+    void Unk0x004e72d0(char p_unk);
+
+    char m_unk0x00[0x104];
+    bool m_unk0x104;
+};
+
+struct CUnkParticleSystem {
+    int m_unk0x00[2];
+    CUnk0x004e72d0* m_unk0x08;
+};
+
 // VTABLE: KNIGHTRIDER 0x0061530c
 class CVehicleParticleSystemAdapter : public CDaviRC {
 public:
@@ -137,8 +151,10 @@ public:
     bool m_unk0x0c;
     int m_unk0x10;
     CUnkAdapterPair m_unk0x14;
-    int m_unk0x1c;
+    struct CUnkParticleSystem* m_unk0x1c;
     int m_unk0x20;
+
+    void Unk0x00513b00();
 };
 
 // FUNCTION: KNIGHTRIDER 0x005137f0
@@ -263,4 +279,13 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004a16d0
 CDaviMenuPropertyBase::CDaviMenuPropertyBase(const DaviString& p_name) : m_name(p_name)
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x00513b00
+void CVehicleParticleSystemAdapter::Unk0x00513b00()
+{
+    CUnk0x004e72d0* system = m_unk0x1c->m_unk0x08;
+    if (system->m_unk0x104) {
+        system->Unk0x004e72d0(1);
+    }
 }

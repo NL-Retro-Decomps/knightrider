@@ -43,3 +43,44 @@ public:
 CFormBaseRequesterType::CFormBaseRequesterType(void* p_unk) : CRaceMenuRequesterType(p_unk)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x00616d20
+class CAppDbFormRequesterBaseType : public CFormBaseRequesterType {
+public:
+    CAppDbFormRequesterBaseType(const DaviString& p_name, void* p_unk);
+
+    char m_unk0x04[0x48];
+    void* m_unk0x4c;
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0053e110
+CAppDbFormRequesterBaseType::CAppDbFormRequesterBaseType(const DaviString& p_name, void* p_unk)
+    : CFormBaseRequesterType(const_cast<DaviString*>(&p_name)), m_unk0x4c(p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// The two requesters with buttons differ in the form they load.
+class CFormButtonRequesterType : public CAppDbFormRequesterBaseType {
+public:
+    CFormButtonRequesterType(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053ecb0
+CFormButtonRequesterType::CFormButtonRequesterType(void* p_unk)
+    : CAppDbFormRequesterBaseType("M_RequesterOneButton", p_unk)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00617224
+class CFormTwoButtonRequesterType : public CAppDbFormRequesterBaseType {
+public:
+    CFormTwoButtonRequesterType(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053f260
+CFormTwoButtonRequesterType::CFormTwoButtonRequesterType(void* p_unk)
+    : CAppDbFormRequesterBaseType("M_RequesterTwoButton", p_unk)
+{
+}
