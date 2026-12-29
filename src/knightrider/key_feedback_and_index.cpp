@@ -169,3 +169,40 @@ bool CUnkTimeTables::Unk0x00531f40(int p_key, unsigned int p_time)
     return reinterpret_cast<CUnkTimeList*>(reinterpret_cast<CUnkKeyedList*>(this)->Unk0x00531ee0(p_key))
         ->Unk0x005319b0(p_time, reinterpret_cast<int*>(&p_time));
 }
+
+class CUnkShownList {
+public:
+    void Unk0x004c6950(bool p_shown); // tiny_methods.cpp
+};
+
+class CRaceMenuState {
+public:
+    void Unk0x0051ca60();
+};
+
+extern const unsigned short g_unk0x00613400;
+
+class CUnkKeyedState {
+public:
+    void Unk0x0053c2d0();
+
+    char m_unk0x00[0x50];
+    CDaviRCPtr<CDaviRC> m_unk0x50; // 0x50
+};
+
+// Hides what the keys show and leaves the state.
+// FUNCTION: KNIGHTRIDER 0x0053c2d0
+void CUnkKeyedState::Unk0x0053c2d0()
+{
+    CDaviInputManager* input = &reinterpret_cast<CUnkApplicationInput*>(Unk0x00484500())->m_input;
+    if (input->Unk0x004c71a0(g_unk0x006133fc, 0)) {
+        reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x006133fc, 0))->Unk0x004c6950(false);
+    }
+    for (int i = 0; i < 2; i++) {
+        if (input->Unk0x004c71a0(g_unk0x00613400, i)) {
+            reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x00613400, i))->Unk0x004c6950(false);
+        }
+    }
+    m_unk0x50 = 0;
+    reinterpret_cast<CRaceMenuState*>(this)->Unk0x0051ca60();
+}
