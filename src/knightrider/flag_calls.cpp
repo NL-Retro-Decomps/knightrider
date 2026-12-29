@@ -112,6 +112,7 @@ public:
     void Unk0x00533750();
     void Unk0x00533770();
     void Unk0x00533810();
+    void Unk0x00533070();
     void Unk0x00533830();
     void Unk0x005339f0();
     void Unk0x00533a30();
@@ -627,5 +628,40 @@ void CUnk0x00532ff0::Unk0x00533680()
     }
     if (m_unk0x34->m_unk0x14) {
         reinterpret_cast<CUnk0x00533e50*>(this)->Unk0x00533e50();
+    }
+}
+
+struct CUnkStateDevice {
+    virtual void V00();
+    virtual void V01();
+    virtual void* Unk0x08();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual bool Unk0x24();
+};
+
+struct CUnkStateOwner {
+    char m_unk0x00[0x38];
+    CUnkStateDevice* m_device; // 0x38
+    char m_unk0x3c[0x44 - 0x3c];
+    bool m_busy; // 0x44
+    char m_unk0x45[3];
+    bool* m_started; // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x00533070
+void CUnk0x00532ff0::Unk0x00533070()
+{
+    CUnkStateOwner* owner = reinterpret_cast<CUnkStateOwner*>(this);
+    if (!*owner->m_started && (!owner->m_device->Unk0x24() || !owner->m_busy)) {
+        Unk0x00533830();
+    }
+    else {
+        *owner->m_started = true;
+        Unk0x00533810();
     }
 }
