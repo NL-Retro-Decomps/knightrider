@@ -388,3 +388,179 @@ void CDaviGameObjectDestinationTrigger::Unk0x0052ed70(CUnkVehicleContact* p_cont
     }
 }
 
+// A device's axis mode, a pair of angles and a copied position.
+
+struct CUnkPropertyHeader {
+    int m_size;
+    int m_headerSize;
+    int m_object;
+    int m_how;
+};
+
+struct CUnkPropertyValue {
+    CUnkPropertyHeader m_header;
+    int m_data;
+};
+
+// The part of IDirectInputDevice that is used here.
+struct CUnkAxisDevice {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual void __stdcall V4();
+    virtual void __stdcall V5();
+    virtual int __stdcall SetProperty(int p_property, const CUnkPropertyHeader* p_value); // vtable+0x18
+};
+
+class CUnk0x004c62a0 {
+public:
+    int Unk0x004c62a0(); // trivial_methods.cpp
+    void Unk0x004c9250();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9250
+void CUnk0x004c62a0::Unk0x004c9250()
+{
+    CUnkPropertyValue value;
+    value.m_header.m_size = sizeof(value);
+    value.m_header.m_headerSize = sizeof(value.m_header);
+    value.m_header.m_object = 0;
+    value.m_header.m_how = 0;
+    value.m_data = 1;
+    reinterpret_cast<CUnkAxisDevice*>(Unk0x004c62a0())->SetProperty(2, &value.m_header);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00485440
+void Unk0x00485440(const float* p_bounds, float* p_first, float* p_second)
+{
+    *p_first = (float)atan2(fabs(p_bounds[1] - p_bounds[0]), 2.0) * 114.59155f;
+    *p_second = (float)atan2(fabs(p_bounds[3] - p_bounds[2]), 2.0) * 114.59155f;
+}
+
+struct CUnkPosition {
+    CUnkPosition(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPositionSource {
+    char m_unk0x00[8];
+    const float* m_position; // 0x08
+};
+
+class CUnkPositioned {
+public:
+    CUnkPosition Unk0x004cc050() const;
+
+    CUnkPositionSource* m_source; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cc050
+CUnkPosition CUnkPositioned::Unk0x004cc050() const
+{
+    const float* position = m_source->m_position;
+    CUnkPosition result(position[0], position[1], position[2]);
+    return result;
+}
+
+// A gauge's event passed on to each part, and a recorded vehicle's step.
+
+struct CUnkGaugeEvent;
+
+class CUnkGaugeSaver {
+public:
+    void Unk0x00415b20(const CUnkGaugeEvent* p_event); // timed_steps_and_sound_calls.cpp
+};
+
+class CLeaf0x00415b00 {
+public:
+    void Unk0x00415b00(void* p_unk); // leaf_getters_50f.cpp
+};
+
+class CUnk0x004155b0 {
+public:
+    void Unk0x004155b0(); // driver_states.cpp
+};
+
+class CUnkHornButton {
+public:
+    void Unk0x00415a20(int p_unk); // timed_steps_and_sound_calls.cpp
+};
+
+class CLeaf0x00415ae0 {
+public:
+    void Unk0x00415ae0(); // leaf_getters_50.cpp
+};
+
+class CLeaf0x0041b580 {
+public:
+    void Unk0x0041b580(); // leaf_getters_50f.cpp
+};
+
+class CUnkGauge {
+public:
+    void Unk0x00415440(CUnkGaugeEvent* p_event);
+
+    char m_unk0x00[0x3c];
+    CLeaf0x0041b580* m_unk0x3c; // 0x3c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00415440
+void CUnkGauge::Unk0x00415440(CUnkGaugeEvent* p_event)
+{
+    reinterpret_cast<CUnkGaugeSaver*>(this)->Unk0x00415b20(p_event);
+    reinterpret_cast<CLeaf0x00415b00*>(this)->Unk0x00415b00(p_event);
+    reinterpret_cast<CUnk0x004155b0*>(this)->Unk0x004155b0();
+    reinterpret_cast<CUnkHornButton*>(this)->Unk0x00415a20(reinterpret_cast<int>(p_event));
+    reinterpret_cast<CLeaf0x00415ae0*>(this)->Unk0x00415ae0();
+    if (m_unk0x3c) {
+        m_unk0x3c->Unk0x0041b580();
+    }
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(2, 0);
+}
+
+class CVehicleMotionRecorder {
+public:
+    void Unk0x00439810(int p_unk); // motion_recorder_and_casts.cpp
+};
+
+class CLeaf0x004397d0 {
+public:
+    void Unk0x004397d0(); // leaf_getters_100.cpp
+};
+
+class CUnkListenedTo {
+public:
+    void Unk0x004b7d40(); // level_node_and_log_methods.cpp
+};
+
+struct CUnkRecordedState {
+    char m_unk0x00[0x14];
+    unsigned short m_active : 1; // 0x14
+};
+
+class CUnkRecordedPart {
+public:
+    void Unk0x0043a610();
+
+    CUnkRecordedState* State() const { return m_hasState ? m_state : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasState;                 // 0x94
+    CUnkRecordedState* m_state;      // 0x98
+    char m_unk0x9c[0x3c8 - 0x9c];
+    int m_unk0x3c8;                  // 0x3c8
+    char m_recorder[4];              // 0x3cc
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a610
+void CUnkRecordedPart::Unk0x0043a610()
+{
+    reinterpret_cast<CVehicleMotionRecorder*>(m_recorder)->Unk0x00439810(reinterpret_cast<int>(&m_unk0x3c8));
+    reinterpret_cast<CLeaf0x004397d0*>(m_recorder)->Unk0x004397d0();
+    State()->m_active = 0;
+    reinterpret_cast<CUnkListenedTo*>(this)->Unk0x004b7d40();
+}
