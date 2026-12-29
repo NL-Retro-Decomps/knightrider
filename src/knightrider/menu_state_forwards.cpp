@@ -284,3 +284,52 @@ void CRaceMenuStateRequester::Unk0x0051d410(int p_unk)
         m_unk0x14 = true;
     }
 }
+
+// The requester passes an event on according to its kind. The functions of its table are declared here only as
+// far as this one needs them.
+struct CUnkRequesterTable {
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c(), V30(), V34(),
+        V38(), V3c();
+    virtual void V40(int p_event);
+    virtual void V44(int p_event);
+    virtual void V48(int p_event);
+    virtual void V4c(int p_event);
+};
+
+class CUnk0x0051da00 {
+public:
+    void Unk0x0051da00(); // small_methods2.cpp
+};
+
+class CUnkRequesterDispatch {
+public:
+    void Unk0x0051d290(int p_event);
+
+    CUnkRequesterTable* Table() { return reinterpret_cast<CUnkRequesterTable*>(this); }
+
+    char m_unk0x00[0x10];
+    unsigned int m_kind; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051d290
+void CUnkRequesterDispatch::Unk0x0051d290(int p_event)
+{
+    switch (m_kind) {
+    case 0:
+        reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+        break;
+    case 1:
+        Table()->V40(p_event);
+        reinterpret_cast<CRaceMenuStateRequester*>(this)->Unk0x0051d240(p_event);
+        break;
+    case 2:
+        Table()->V44(p_event);
+        break;
+    case 3:
+        Table()->V48(p_event);
+        break;
+    case 4:
+        Table()->V4c(p_event);
+        break;
+    }
+}

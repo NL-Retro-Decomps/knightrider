@@ -599,3 +599,55 @@ CUnkMissionData* CUnkMissionKeeper::Unk0x00417750(int p_id)
 {
     return m_missions->Unk0x0043fc80(p_id).Get();
 }
+
+class CUnk0x0048d0d0 {
+public:
+    void Unk0x0048d0d0(int p_index); // form_sound_texts.cpp
+};
+
+// The parts of a mission form that the two functions below use.
+struct CUnkMissionLists {
+    char m_unk0x00[0x198];
+    CUnk0x00439c70 m_records; // 0x198
+};
+
+class CUnkMissionForm {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c(), V30(), V34(),
+        V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54(), V58(), V5c(), V60(), V64(), V68(), V6c(), V70(),
+        V74(), V78(), V7c(), V80(), V84(), V88(), V8c(), V90(), V94(), V98(), V9c(), Va0(), Va4(), Va8(), Vac(),
+        Vb0(), Vb4(), Vb8(), Vbc(), Vc0(), Vc4(), Vc8();
+    virtual void Vcc(int p_unk);
+
+    void Unk0x00548e10(int p_unused);
+    bool Unk0x00548600();
+
+    char m_unk0x04[0x2c4 - 4];
+    CUnkMissionLists* m_lists; // 0x2c4
+    char m_unk0x2c8[0x324 - 0x2c8];
+    CDaviGameObject* m_control; // 0x324
+    char m_unk0x328[0x4a4 - 0x328];
+    CDaviGameObject* m_choice; // 0x4a4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00548e10
+void CUnkMissionForm::Unk0x00548e10(int p_unused)
+{
+    reinterpret_cast<CUnk0x0048d0d0*>(reinterpret_cast<char*>(m_lists) + 0x1b0)
+        ->Unk0x0048d0d0(CastMissionControl(m_control)->m_index);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(0, 0);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(1, 0);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(2, 0);
+}
+
+// Does not match yet.
+// FUNCTION: KNIGHTRIDER 0x00548600
+bool CUnkMissionForm::Unk0x00548600()
+{
+    const char* record = static_cast<const char*>(m_lists->m_records.Unk0x00439c70(CastMissionControl(m_choice)->m_index));
+    if (record[4] || !record[5]) {
+        Vcc(0);
+        return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    }
+    return false;
+}

@@ -2,6 +2,7 @@
 // names, member names and method names are ours unless a comment says otherwise.
 
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 class CUnkSide {
@@ -384,4 +385,195 @@ CAppSaveGame::CAppSaveGame(int p_owner) : CUnkSaveBase(p_owner)
 {
     m_name = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())
                  ->Unk0x004844c0(DaviString("savegame.usr"), DaviString("Common"));
+}
+
+class CUnkZeroed0x005118f0 {
+public:
+    CUnkZeroed0x005118f0();
+
+    int m_unk0x00[0xf];
+};
+
+// VTABLE: KNIGHTRIDER 0x00614d98
+class CDaviVehicleLODInfo : public CDaviRC {
+public:
+    CDaviVehicleLODInfo();
+    virtual ~CDaviVehicleLODInfo();
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    bool m_unk0x18;
+    int m_unk0x1c;
+    bool m_unk0x20;
+    CUnkZeroed0x005118f0 m_unk0x24; // 0x24
+    int m_unk0x60;
+    DaviString m_unk0x64;
+    DaviString m_unk0x68;
+    DaviString m_unk0x6c;
+    DaviString m_unk0x70;
+    int m_unk0x74;
+    int m_unk0x78;
+    int m_unk0x7c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005026e0
+CDaviVehicleLODInfo::CDaviVehicleLODInfo()
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false), m_unk0x1c(0), m_unk0x20(false),
+      m_unk0x60(0), m_unk0x64(""), m_unk0x68(""), m_unk0x6c(""), m_unk0x70(""), m_unk0x74(0), m_unk0x78(0),
+      m_unk0x7c(0)
+{
+}
+
+class CUnkStartable;
+
+class CUnkCloner {
+public:
+    CUnkStartable* Unk0x004b84d0(); // tiny_calls2.cpp
+};
+
+// Holds a counted copy of what it is given.
+class CUnkCopyHolder {
+public:
+    void Unk0x004f1420(CUnkCloner* p_source, int p_unk);
+
+    char m_unk0x00[0x74];
+    int m_unk0x74; // 0x74
+    int m_unk0x78;
+    CDaviRCPtr<CDaviRC> m_copy; // 0x7c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f1420
+void CUnkCopyHolder::Unk0x004f1420(CUnkCloner* p_source, int p_unk)
+{
+    if (p_source) {
+        m_copy = reinterpret_cast<CDaviRC*>(p_source->Unk0x004b84d0());
+    }
+    else {
+        m_copy = 0;
+    }
+    m_unk0x74 = p_unk;
+}
+
+struct CUnkContactSide {
+    char m_unk0x00[0xa4];
+    struct CUnkContactUser* m_user; // 0xa4
+};
+
+struct CUnkContactUser {
+    char m_unk0x00[0x24];
+    void (*m_callback)(const void* p_contact, CUnkContactUser* p_user); // 0x24
+};
+
+struct CUnkContactPair {
+    char m_unk0x00[0x30];
+    CUnkContactSide* m_first;  // 0x30
+    CUnkContactSide* m_second; // 0x34
+};
+
+struct CUnkContactEvent {
+    char m_unk0x00[8];
+    CUnkContactPair* m_pair; // 0x08
+};
+
+class CUnk0x004cbf90 {
+public:
+    CUnk0x004cbf90(void* p_value);
+
+    void* m_unk0x00;
+};
+
+class CUnkContactSender {
+public:
+    void Unk0x004cd410(CUnkContactEvent* p_event);
+
+    char m_unk0x00[8];
+    CUnkContactSide* m_side; // 0x08
+};
+
+// Tells both sides of a contact about it, this object's own side first.
+// FUNCTION: KNIGHTRIDER 0x004cd410
+void CUnkContactSender::Unk0x004cd410(CUnkContactEvent* p_event)
+{
+    CUnk0x004cbf90 contact(p_event);
+    CUnkContactUser* own;
+    CUnkContactUser* other;
+    CUnkContactPair* pair = p_event->m_pair;
+    if (m_side == pair->m_first) {
+        own = pair->m_first->m_user;
+        other = pair->m_second->m_user;
+    }
+    else {
+        own = pair->m_second->m_user;
+        other = pair->m_first->m_user;
+    }
+    if (own && own->m_callback) {
+        own->m_callback(&contact, own);
+    }
+    if (other && other->m_callback) {
+        other->m_callback(&contact, other);
+    }
+}
+
+struct CUnkGlyph {
+    CUnkGlyph() : m_left(0), m_top(0), m_right(0), m_bottom(0), m_unk0x10(false), m_unk0x11(false) {}
+
+    float m_left;
+    float m_top;
+    float m_right;
+    float m_bottom;
+    bool m_unk0x10;
+    bool m_unk0x11;
+};
+
+extern float g_unk0x00610d7c;
+
+// VTABLE: KNIGHTRIDER 0x00610ed0
+class CDaviNiFont : public CDaviRC {
+public:
+    CDaviNiFont();
+    virtual ~CDaviNiFont();
+
+    DaviString m_unk0x08;
+    CUnkGlyph m_glyphs[0x100]; // 0x0c
+    DaviString m_unk0x140c;
+    DaviString m_unk0x1410;
+    int m_unk0x1414;
+    int m_unk0x1418;
+    int m_unk0x141c;
+    int m_unk0x1420;
+    int m_unk0x1424;
+    int m_unk0x1428;
+    float m_unk0x142c;
+    float m_unk0x1430;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486310
+CDaviNiFont::CDaviNiFont()
+    : m_unk0x1414(0), m_unk0x1418(0), m_unk0x141c(0), m_unk0x1420(0), m_unk0x1424(0), m_unk0x1428(0),
+      m_unk0x142c(g_unk0x00610d7c), m_unk0x1430(0.75f)
+{
+}
+
+// The name of a language by its number.
+class CUnkLanguages {
+public:
+    DaviString Unk0x0041a890(int p_language) const;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041a890
+DaviString CUnkLanguages::Unk0x0041a890(int p_language) const
+{
+    switch (p_language) {
+    case 0:
+        return "dutch";
+    case 1:
+        return "english";
+    case 2:
+        return "french";
+    case 3:
+        return "german";
+    }
+    return "";
 }

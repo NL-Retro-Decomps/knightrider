@@ -2063,6 +2063,7 @@ public:
     CUnkAxisDevice* Device() { return reinterpret_cast<CUnkAxisDevice*>(reinterpret_cast<CUnk0x004c62a0*>(this)->Unk0x004c62a0()); }
 };
 
+#pragma auto_inline(off)
 // Asks for the range of an axis; an axis that will not say gets -1000 to 1000.
 // FUNCTION: KNIGHTRIDER 0x004c7cb0
 void CUnkAxisOwner::Unk0x004c7cb0(int p_object, long* p_min, long* p_max)
@@ -2215,4 +2216,97 @@ void Unk0x005290f0(int p_unk, CUnkTickEvent* p_event)
         reinterpret_cast<CUnkBlinking*>(object)->Unk0x00529f10();
     }
     reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->V3c());
+}
+
+#pragma auto_inline(on)
+
+// What DIDEVCAPS says about an input device.
+struct CUnkDeviceCaps {
+    unsigned long m_size;
+    unsigned long m_flags;
+    unsigned long m_type;
+    unsigned long m_axes;
+    unsigned long m_buttons;
+    unsigned long m_povs;
+    unsigned long m_unk0x18[5];
+};
+
+class CUnkDeviceSetup {
+public:
+    void Unk0x004c7d70();
+
+    CUnkAxisOwner* Axes() { return reinterpret_cast<CUnkAxisOwner*>(this); }
+
+    char m_unk0x00[0x50];
+    CUnkDeviceCaps m_caps; // 0x50
+    char m_unk0x7c[0xd8 - 0x7c];
+    long m_xMin; // 0xd8
+    long m_xMax; // 0xdc
+    long m_yMin; // 0xe0
+    long m_yMax; // 0xe4
+    char m_unk0xe8[0xfc - 0xe8];
+    unsigned long m_buttonCount; // 0xfc
+    unsigned long m_deviceType;  // 0x100
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c7d70
+void CUnkDeviceSetup::Unk0x004c7d70()
+{
+    CUnkDeviceCaps caps = m_caps;
+    if (caps.m_axes > 0) {
+        Axes()->Unk0x004c7cb0(0, &m_xMin, &m_xMax);
+    }
+    if (caps.m_axes > 1) {
+        Axes()->Unk0x004c7cb0(4, &m_yMin, &m_yMax);
+    }
+    m_buttonCount = caps.m_buttons;
+    m_deviceType = caps.m_type;
+}
+
+struct CUnkEngineData {
+    float Ratio() const { return m_revs / (m_maxRevs * g_unk0x0060f610); }
+
+    char m_unk0x00[0x240];
+    float m_revs;    // 0x240
+    float m_maxRevs; // 0x244
+};
+
+struct CUnkEngineLink {
+    char m_unk0x00[8];
+    CUnkEngineData* m_data; // 0x08
+};
+
+struct CUnkEngineOwner {
+    char m_unk0x00[0x28];
+    CUnkEngineLink* m_link; // 0x28
+};
+
+// A value that falls off between two parts of the engine's range. Does not match yet.
+class CUnkRevCurve {
+public:
+    float Unk0x0042ab00() const;
+
+    char m_unk0x00[8];
+    CUnkEngineOwner* m_owner; // 0x08
+    char m_unk0x0c[0x20 - 0x0c];
+    float m_low;   // 0x20
+    float m_high;  // 0x24
+    float m_from;  // 0x28
+    float m_until; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0042ab00
+float CUnkRevCurve::Unk0x0042ab00() const
+{
+    CUnkEngineData* data = m_owner->m_link->m_data;
+    float ratio = data->Ratio();
+    if (ratio < m_from) {
+        return m_low;
+    }
+    if (ratio > m_until) {
+        return m_high;
+    }
+    float t = (ratio - m_from) / (float)fabs(m_until - m_from);
+    float low = m_low;
+    return low - (float)fabs(low - m_high) * t;
 }
