@@ -69,6 +69,7 @@ public:
     void Unk0x00540820(int p_unk);
     CUnkMessage Unk0x0053e390();
     void Unk0x0053e420(CUnkMessage p_message);
+    void Unk0x0053e490(CUnkMessage p_message);
     bool Unk0x0053e820(int p_unk);
 };
 
