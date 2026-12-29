@@ -577,3 +577,43 @@ DaviString CUnkLanguages::Unk0x0041a890(int p_language) const
     }
     return "";
 }
+
+// The menu manager puts the menu folder in front of a file name. Does not match yet.
+class CUnkMenuFiles {
+public:
+    void Unk0x0053b530(DaviString& p_file);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053b530
+void CUnkMenuFiles::Unk0x0053b530(DaviString& p_file)
+{
+    p_file = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_file, DaviString("menu"));
+}
+
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+
+struct CUnkVector3 {
+    CUnkVector3() {}
+    CUnkVector3(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+// Points down by as much as keeps the length at one. Does not match yet.
+class CUnkAim {
+public:
+    CUnkVector3 Unk0x00429050(float p_x);
+
+    char m_unk0x00[0x164];
+    CUnkVector3 m_direction; // 0x164
+};
+
+// FUNCTION: KNIGHTRIDER 0x00429050
+CUnkVector3 CUnkAim::Unk0x00429050(float p_x)
+{
+    m_direction = CUnkVector3(p_x, 0.0f, -(float)sqrt(1.0f - p_x * p_x));
+    return m_direction;
+}
