@@ -1344,6 +1344,7 @@ CUnkTextRecord::CUnkTextRecord(const CUnkTextRecord& p_other)
 
 class CUnkBankUser {
 public:
+    bool Unk0x004d3700(); // leaf_methods_lookups.cpp
     void Unk0x004d36e0(); // tiny_methods2.cpp
 };
 
@@ -8486,4 +8487,215 @@ float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
     CUnkTextSize size;
     size = m_font->Unk0x00486e00(p_text, m_style);
     return (m_font->m_spacing + m_tracking) * length + size.m_width;
+}
+
+float __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk); // small_families.cpp
+
+class CUnkSeparatedText {
+public:
+    CUnkSeparatedText(const DaviString& p_text);
+    float Number(int p_index) const { return Unk0x004dea20(m_text.Text(), m_separator, p_index); }
+
+    DaviString m_text; // 0x00
+    char m_separator;  // 0x04
+};
+
+struct CUnkReadPoint {
+    CUnkReadPoint(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+// Reads three numbers separated by commas.
+// FUNCTION: KNIGHTRIDER 0x0048ba30
+CUnkReadPoint Unk0x0048ba30(const DaviString& p_text)
+{
+    CUnkSeparatedText text(p_text);
+    return CUnkReadPoint(text.Number(0), text.Number(1), text.Number(2));
+}
+
+class CUnkGauge {
+public:
+    float Unk0x0042f260() const; // leaf_methods_nine.cpp
+};
+
+class CUnk0x004d3640 {
+public:
+    void Unk0x004d3640(int p_volume); // leaf_methods_settings.cpp
+};
+
+struct CUnkGearSounds {
+    char m_unk0x00[0x1c];
+    char** m_items; // 0x1c
+
+    char* Item(int p_index) const { return m_items[p_index]; }
+};
+
+class CUnkGearAudio {
+public:
+    void Unk0x0042eb40();
+
+    char m_unk0x00[0x42c];
+    int m_top;  // 0x42c
+    int m_gear; // 0x430
+};
+
+// Does not match yet: the original uses other registers for the second sound.
+// FUNCTION: KNIGHTRIDER 0x0042eb40
+void CUnkGearAudio::Unk0x0042eb40()
+{
+    float revs = reinterpret_cast<CUnkGauge*>(this)->Unk0x0042f260();
+    char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_gear);
+    reinterpret_cast<CUnk0x004d3640*>(sound)->Unk0x004d3640(static_cast<int>(revs * 100.0f));
+    reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3590(50 - static_cast<int>(revs * -50.0f));
+    if (revs > 0.9f) {
+        char* top = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_top);
+        if (reinterpret_cast<CUnkBankUser*>(top)->Unk0x004d3700()) {
+            reinterpret_cast<CUnkFormSound*>(top)->Unk0x004d36b0();
+        }
+    }
+}
+
+class CUnkListedThing {
+public:
+    void* m_vtable;
+    int m_refs; // 0x04
+    char m_unk0x08[0x1c - 0x08];
+    unsigned char m_flags; // 0x1c
+};
+
+class CUnkOwnCounted {
+public:
+    void Unk0x00403d90(); // copy_methods.cpp
+};
+
+struct CUnkThingRef {
+    CUnkThingRef(CUnkListedThing* p_thing) : m_thing(p_thing)
+    {
+        if (m_thing) {
+            m_thing->m_refs++;
+        }
+    }
+    ~CUnkThingRef()
+    {
+        if (m_thing) {
+            reinterpret_cast<CUnkOwnCounted*>(m_thing)->Unk0x00403d90();
+        }
+    }
+
+    CUnkListedThing* m_thing;
+};
+
+class CUnkThingList {
+public:
+    void Unk0x0043b3f0(CUnkThingRef& p_thing);
+};
+
+struct CUnkThingWorld {
+    char m_unk0x00[0x180];
+    CUnkThingList m_list; // 0x180
+};
+
+class CUnkThingSink {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void Unk0x9c(CUnkListedThing* p_thing, bool p_on);
+};
+
+struct CUnkThingEntry {
+    CUnkListedThing* m_thing; // 0x00
+    CUnkListedThing* m_other; // 0x04
+    bool m_on;               // 0x08
+};
+
+class CUnkThingShower {
+public:
+    void Unk0x00488590();
+
+    char m_unk0x00[0x08];
+    CUnkThingWorld* m_world; // 0x08
+    CUnkThingSink* m_sink;   // 0x0c
+    char m_unk0x10[0x5c - 0x10];
+    CUnkThingEntry* m_entries; // 0x5c
+    int m_count;               // 0x60
+    char m_unk0x64[0x70 - 0x64];
+    int m_mode; // 0x70
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0043b3f0
+void CUnkThingList::Unk0x0043b3f0(CUnkThingRef& p_thing)
+{
+}
+#pragma auto_inline(on)
+
+// Shows every entry that is switched on, in the way the mode asks for.
+// Does not match yet: the original keeps the index and the offset in each other's registers.
+// FUNCTION: KNIGHTRIDER 0x00488590
+void CUnkThingShower::Unk0x00488590()
+{
+    for (int i = 0; i < m_count; i++) {
+        CUnkThingEntry& entry = m_entries[i];
+        if (entry.m_on) {
+            switch (m_mode) {
+            case 0: {
+                CUnkListedThing* thing = entry.m_thing;
+                {
+                    CUnkThingRef held(thing);
+                    m_world->m_list.Unk0x0043b3f0(held);
+                }
+                thing->m_flags |= 1;
+                break;
+            }
+            case 1:
+                m_sink->Unk0x9c(entry.m_other, true);
+                break;
+            }
+        }
+    }
+    if (m_mode == 1) {
+        reinterpret_cast<CUnkSceneNode*>(m_sink)->Unk0x0056af70(0.0f, true);
+        reinterpret_cast<CUnkSceneNodeTimer*>(m_sink)->Unk0x0056b1f0();
+        reinterpret_cast<CUnkSceneNodeTimer*>(m_sink)->Unk0x0056b5b0();
+    }
 }
