@@ -395,11 +395,6 @@ CDaviCameraPropertyStaticSkyBox::~CDaviCameraPropertyStaticSkyBox()
 // SYNTHETIC: KNIGHTRIDER 0x0041fa30
 // CDaviCameraPropertyStaticSkyBox::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0052e6d0
-CDaviGameObjectCollisionFilterType::~CDaviGameObjectCollisionFilterType()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0052e6b0
 // CDaviGameObjectCollisionFilterType::`scalar deleting destructor'
 

@@ -26,11 +26,6 @@ void CSndSource2d::Unk0x004d37f0(void* p_unk)
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004d3790
-CSndSource2d::~CSndSource2d()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004d3770
 // CSndSource2d::`scalar deleting destructor'
 
