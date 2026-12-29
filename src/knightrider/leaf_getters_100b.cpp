@@ -149,22 +149,6 @@ void CLeaf0x004177e0::Unk0x004177e0(CRefCounted** p_out)
     if (value) value->m_unk0x04++;;
 }
 
-class CLeaf0x004bebf0 { // name guessed
-public:
-    void Unk0x004bebf0(CRefCounted** p_out); // name guessed
-
-    char m_unk0x00[0xc];
-    CRefCounted* m_unk0x0c; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004bebf0
-void CLeaf0x004bebf0::Unk0x004bebf0(CRefCounted** p_out)
-{
-    CRefCounted* value = m_unk0x0c;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
-}
-
 class CLeaf0x0053de60 { // name guessed
 public:
     void Unk0x0053de60(CRefCounted** p_out); // name guessed
@@ -288,24 +272,6 @@ int CLeaf0x00518940::Unk0x00518940(int p_unk)
     int offset = delta < m_unk0x04 ? m_unk0x04 : delta;
     int result = m_unk0x04 + offset;
     if (result > 0x7ffffff) return 0x7ffffff;
-    return result;;
-}
-
-class CLeaf0x0052ef10 { // name guessed
-public:
-    int Unk0x0052ef10(int p_unk); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x0052ef10
-int CLeaf0x0052ef10::Unk0x0052ef10(int p_unk)
-{
-    int delta = p_unk - m_unk0x04;
-    int offset = delta < m_unk0x04 ? m_unk0x04 : delta;
-    int result = m_unk0x04 + offset;
-    if (result > 0x1fffffff) return 0x1fffffff;
     return result;;
 }
 
@@ -575,8 +541,3 @@ float CLeaf0x004c8e10::Unk0x004c8e10()
 {
     return (g_unk0x0061342c - g_unk0x00613428) * m_unk0xc0 + g_unk0x00613428;;
 }
-
-
-
-
-

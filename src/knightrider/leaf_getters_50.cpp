@@ -17,7 +17,7 @@ unsigned char g_unk0x0065aaf0;
 unsigned char g_unk0x0065aaf1;
 
 // GLOBAL: KNIGHTRIDER 0x0063b0b4
-int g_unk0x0063b0b4;
+int g_unk0x0063b0b4 = 0x800;
 
 // GLOBAL: KNIGHTRIDER 0x0065bc58
 int g_unk0x0065bc58;
@@ -32,7 +32,7 @@ int g_unk0x00675748;
 int g_unk0x00675744;
 
 // GLOBAL: KNIGHTRIDER 0x0060f610
-extern const float g_unk0x0060f610 = 0.0f;
+extern const float g_unk0x0060f610 = 0.2777778f;
 
 extern const float g_unk0x00614968;
 extern const float g_unk0x0061496c;
@@ -313,19 +313,6 @@ void* CLeaf0x0043b0f0::Unk0x0043b0f0(int p_unk)
     return (char*)m_unk0x00 + p_unk * 24;
 }
 
-class CLeaf0x0043c410 { // name guessed
-public:
-    void* Unk0x0043c410(int p_unk); // name guessed
-
-    void* m_unk0x00; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x0043c410
-void* CLeaf0x0043c410::Unk0x0043c410(int p_unk)
-{
-    return (char*)m_unk0x00 + p_unk * 12;
-}
-
 class CLeaf0x00484da0 { // name guessed
 public:
     void Unk0x00484da0(); // name guessed
@@ -380,19 +367,6 @@ public:
 void CLeaf0x004b04b0::Unk0x004b04b0()
 {
     g_unk0x0065aaf0 = 1; g_unk0x0065aaf1 = 0;
-}
-
-class CLeaf0x004b4340 { // name guessed
-public:
-    void Unk0x004b4340(CRefCounted** p_unk); // name guessed
-
-    CRefCounted* m_unk0x00; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004b4340
-void CLeaf0x004b4340::Unk0x004b4340(CRefCounted** p_unk)
-{
-    m_unk0x00 = *p_unk; if (m_unk0x00) m_unk0x00->m_unk0x04++;
 }
 
 class CLeaf0x004b5ea0 { // name guessed
@@ -1067,4 +1041,3 @@ void CLeaf0x00602d70::Unk0x00602d70()
 {
     g_unk0x00675748 = 0; g_unk0x00675744 = 0;
 }
-

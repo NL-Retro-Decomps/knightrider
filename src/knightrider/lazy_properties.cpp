@@ -66,17 +66,20 @@ public:
 
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
 
-    void Unk0x004bf8f0(bool p_set, int p_bit);
+    void Unk0x004bf8f0(bool p_set, unsigned char p_bit);
 
     int m_unk0x18; // 0x18
 };
 
 #pragma auto_inline(off)
-// LIBRARY: KNIGHTRIDER 0x004bf8f0
-// CUnkPropertyA::Unk0x004bf8f0
-
-void CUnkPropertyA::Unk0x004bf8f0(bool p_set, int p_bit)
+// FUNCTION: KNIGHTRIDER 0x004bf8f0
+void CUnkPropertyA::Unk0x004bf8f0(bool p_set, unsigned char p_bit)
 {
+    if (p_set) {
+        m_flags |= (unsigned short)(1 << p_bit);
+    } else {
+        m_flags &= (unsigned short)~(1 << p_bit);
+    }
 }
 #pragma auto_inline(on)
 
