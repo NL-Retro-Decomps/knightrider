@@ -785,3 +785,158 @@ void CUnk0x00533ef0::Unk0x00533ef0()
 {
     Unk0x004be8a0(33, 0);
 }
+
+// The level of the car's board: what 0x0042f4e0 switches.
+class CUnkBoardDisplay {
+public:
+    char m_unk0x00[0xdc];
+    CUnk0x0050b910* m_unk0xdc;
+    char m_unk0xe0[0x198 - 0xe0];
+    bool m_unk0x198;
+    bool m_unk0x199;
+};
+
+struct CUnkBoardOptions {
+    char m_unk0x00[0x16c];
+    int m_unk0x16c;
+};
+
+struct CUnkBoardGame {
+    char m_unk0x00[0x3ac];
+    CUnkBoardOptions* m_unk0x3ac;
+};
+
+struct CUnkBoardSource {
+    char m_unk0x00[0x08];
+    CUnkBoardGame* m_game;
+};
+
+class CUnk0x0042f4e0 {
+public:
+    void Unk0x0042f4e0(CUnkBoardSource* p_source, bool p_off);
+
+    char m_unk0x00[0x270];
+    CUnkBoardDisplay* m_unk0x270;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0042f4e0
+void CUnk0x0042f4e0::Unk0x0042f4e0(CUnkBoardSource* p_source, bool p_off)
+{
+    CUnkBoardGame& game = *p_source->m_game;
+    CUnkBoardDisplay* display = m_unk0x270;
+    display->m_unk0x198 = !p_off;
+    display->m_unk0x199 = !p_off && game.m_unk0x3ac->m_unk0x16c == 1;
+    reinterpret_cast<CUnk0x0050b9d0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9d0(*reinterpret_cast<int*>(&p_off));
+    float level = p_off ? 1.0f : 0.0f;
+    reinterpret_cast<CUnk0x0050b950*>(m_unk0x270->m_unk0xdc)->Unk0x0050b950(*reinterpret_cast<int*>(&level));
+    reinterpret_cast<CUnk0x0050b930*>(m_unk0x270->m_unk0xdc)->Unk0x0050b930(0);
+    reinterpret_cast<CUnk0x0050b9b0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9b0(1);
+}
+
+struct CUnkCullPlane {
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_distance;
+};
+
+// A rectangle with planes: whether a sphere can be seen through it.
+class CUnk0x00482b70 {
+public:
+    bool Unk0x00482b70(const float* p_center, float p_radius);
+
+    char m_unk0x00[0x08];
+    float m_left;   // 0x08
+    float m_right;  // 0x0c
+    float m_bottom; // 0x10
+    float m_top;    // 0x14
+    CUnkCullPlane* m_planes; // 0x18
+    int m_planeCount;        // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00482b70
+bool CUnk0x00482b70::Unk0x00482b70(const float* p_center, float p_radius)
+{
+    if (m_left - p_radius <= p_center[0] && m_bottom - p_radius <= p_center[1] && p_radius + m_right >= p_center[0]
+        && p_radius + m_top >= p_center[1]) {
+        for (int i = 0; i < m_planeCount; i++) {
+            if (p_center[0] * m_planes[i].m_x + p_center[1] * m_planes[i].m_y + p_center[2] * m_planes[i].m_z
+                    - m_planes[i].m_distance
+                <= -p_radius) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+struct CUnkScaledPoint {
+    CUnkScaledPoint() {}
+    CUnkScaledPoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+    CUnkScaledPoint Scaled(float p_factor)
+    {
+        return CUnkScaledPoint(m_x * p_factor, m_y * p_factor, m_z * p_factor);
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPointHolder {
+    char m_unk0x00[0x84];
+    CUnkScaledPoint m_point; // 0x84
+};
+
+// A sound with a place.
+class CUnkFormSound {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void SetPosition(CUnkScaledPoint* p_position); // 0x30
+
+    void Unk0x004d3680(int p_unk);
+};
+
+struct CUnkPlacedList {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_objects; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnk0x0052ac20 {
+public:
+    void Unk0x0052ac20(int p_index);
+
+    char m_unk0x00[0x94];
+    bool m_unk0x94;
+    CUnkPointHolder* m_unk0x98;
+};
+
+// Puts one of the sounds where the holder is, at a tenth of the scale. Does not match yet: the scheduling of
+// the multiplications differs.
+// FUNCTION: KNIGHTRIDER 0x0052ac20
+void CUnk0x0052ac20::Unk0x0052ac20(int p_index)
+{
+    if (p_index != -1) {
+        CUnkFormSound* object = reinterpret_cast<CUnkPlacedList*>(g_unk0x0065b5f4)->m_objects[p_index];
+        CUnkPointHolder* holder = m_unk0x94 ? m_unk0x98 : 0;
+        CUnkScaledPoint point = holder->m_point;
+        point = point.Scaled(0.1f);
+        object->SetPosition(&point);
+        object->Unk0x004d3680(0);
+    }
+}
