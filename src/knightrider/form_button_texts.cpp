@@ -1,3 +1,5 @@
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "form_texts.h"
 
 // The methods that give the buttons of the forms their text and state.
@@ -290,11 +292,48 @@ CUnkPlayerSlot* CUnk0x00530ce0::Unk0x00530ce0()
 }
 #pragma auto_inline(on)
 
+// Matched in fixed_property.cpp.
+class CFixedPropFKList {
+public:
+    int Unk0x0043f7e0(int p_index);
+};
+
+// The tree of properties that a slot is looked up in.
+class CUnkSlotProperty : public CDaviRC {
+public:
+    char m_unk0x08[0x18 - 0x08];
+    CFixedPropFKList* m_list; // 0x18
+
+    CUnkSlotProperty* Child(int p_index) const
+    {
+        return reinterpret_cast<CUnkSlotProperty*>(m_list->Unk0x0043f7e0(p_index));
+    }
+};
+
+class CUnkSlotPropertyRef : public CDaviRCPtr<CUnkSlotProperty> {
+public:
+    CUnkSlotProperty* Property() const { return Get(); }
+};
+
+class CUnk0x0043fc60 {
+public:
+    CUnkSlotPropertyRef Unk0x0043fc60(int p_index);
+};
+
+struct CUnkSlotStore {
+    char m_unk0x00[0x10];
+    CUnk0x0043fc60* m_tree; // 0x10
+};
+
 // STUB: KNIGHTRIDER 0x00530a30
 #pragma auto_inline(off)
 int CUnkPlayerSlot::Unk0x00530a30()
 {
-    return 0;
+    CUnkSlotProperty* root =
+        (*reinterpret_cast<CUnkSlotStore**>(m_unk0x00 + 8))->m_tree->Unk0x0043fc60(0).Property();
+    CUnkSlotProperty* slot = root->Child(*reinterpret_cast<int*>(m_unk0x18 + 8))
+                                 ->Child(*reinterpret_cast<int*>(m_unk0x18 + 12));
+    return reinterpret_cast<CUnk0x00530cd0*>(*reinterpret_cast<void**>(slot->m_unk0x08))->Unk0x00530cd0();
 }
 
 // STUB: KNIGHTRIDER 0x0043fc80
