@@ -30,7 +30,6 @@ public:
     virtual void Unk0x00();
 };
 
-// VTABLE: KNIGHTRIDER 0x006115e8
 class CDaviMenuPropertyNode : public CUnkMenuPropertyOfNode {
 public:
     CDaviMenuPropertyNode(CDaviMenuObject* p_owner, CDaviRCPtr<NiNode> p_node, int p_unk);
