@@ -23,7 +23,9 @@ struct CUnkPicker {
     int m_value;   // 0x98
 };
 
-void __cdecl Unk0x0051dc10(int p_value);
+class CUnkHeldList;
+
+bool Unk0x0051dc10(CUnkHeldList* p_list); // leaf_methods_three.cpp
 
 // An object with controls of its own.
 struct CUnkControlHolder {
@@ -262,7 +264,7 @@ void CUnkButtonForm::On0x0041bf00(void* p_sender)
 {
     if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c))) {
         CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)));
-        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+        Unk0x0051dc10(reinterpret_cast<CUnkHeldList*>(picker->m_picked ? picker->m_value : 0));
     }
 }
 
@@ -296,7 +298,7 @@ void CUnkButtonForm::On0x00540770(void* p_sender)
 {
     if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298))) {
         CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)));
-        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+        Unk0x0051dc10(reinterpret_cast<CUnkHeldList*>(picker->m_picked ? picker->m_value : 0));
     }
 }
 
