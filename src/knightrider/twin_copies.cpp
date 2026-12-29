@@ -195,14 +195,39 @@ void CUnk0x004081e0::Unk0x004081e0(int p_unused, int p_value)
     }
 }
 
+extern const float g_unk0x00613b5c;
+
 class CUnk0x0054a4d0 { // name guessed
 public:
     void Unk0x0054a4d0(int p_value);
     void Unk0x0054a4f0(int p_value);
 
-    char m_unk0x00[0x300];
+    void Start(int p_state, const float& p_target)
+    {
+        m_unk0x308 = p_state;
+        m_unk0x2f4 = p_target;
+        m_unk0x2fc = 1.0f;
+        m_unk0x2f8 = g_unk0x00613b5c;
+        m_unk0x300 = true;
+    }
+
+    char m_unk0x00[0x2e8];
+    float m_unk0x2e8;
+    float m_unk0x2ec;
+    char m_unk0x2f0[4];
+    float m_unk0x2f4;
+    float m_unk0x2f8;
+    float m_unk0x2fc;
     bool m_unk0x300;
+    char m_unk0x301[7];
+    int m_unk0x308;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0054a4f0
+void CUnk0x0054a4d0::Unk0x0054a4f0(int p_value)
+{
+    Start(2, m_unk0x2e8);
+}
 
 // FUNCTION: KNIGHTRIDER 0x0054a4d0
 void CUnk0x0054a4d0::Unk0x0054a4d0(int p_value)
@@ -217,9 +242,32 @@ public:
     void Unk0x0054a530(int p_value);
     void Unk0x0054a590(int p_value);
 
-    char m_unk0x00[0x300];
+    void Start(int p_state, const float& p_target)
+    {
+        m_unk0x308 = p_state;
+        m_unk0x2f4 = p_target;
+        m_unk0x2fc = 1.0f;
+        m_unk0x2f8 = g_unk0x00613b5c;
+        m_unk0x300 = true;
+    }
+
+    char m_unk0x00[0x2e8];
+    float m_unk0x2e8;
+    float m_unk0x2ec;
+    char m_unk0x2f0[4];
+    float m_unk0x2f4;
+    float m_unk0x2f8;
+    float m_unk0x2fc;
     bool m_unk0x300;
+    char m_unk0x301[7];
+    int m_unk0x308;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0054a590
+void CUnk0x0054a530::Unk0x0054a590(int p_value)
+{
+    Start(3, m_unk0x2ec);
+}
 
 // FUNCTION: KNIGHTRIDER 0x0054a530
 void CUnk0x0054a530::Unk0x0054a530(int p_value)
