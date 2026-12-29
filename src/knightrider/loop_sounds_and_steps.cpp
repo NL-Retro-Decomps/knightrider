@@ -3,6 +3,8 @@
 
 #include "davi_string.h"
 
+#include <math.h>
+
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_volume); // voice_controls.cpp
@@ -181,3 +183,59 @@ bool CUnkStepLoader::Unk0x00553440(const DaviString& p_path)
     }
     return true;
 }
+
+struct CUnkPulsedProperty {
+    char m_unk0x00[0x50];
+    float m_value; // 0x50
+    int m_changes; // 0x54
+};
+
+class CUnkPulse {
+public:
+    void Unk0x00436c00(const CUnkFrameTime* p_time);
+
+    CUnkSceneNode* Node() const { return m_hasNode ? m_node : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasNode;        // 0x94
+    CUnkSceneNode* m_node; // 0x98
+    char m_unk0x9c[0xc8 - 0x9c];
+    bool m_on;                       // 0xc8
+    CUnkPulsedProperty* m_property;  // 0xcc
+    bool m_halfWave;                 // 0xd0
+    float m_phase;                   // 0xd4
+    float m_high;                    // 0xd8
+    float m_low;                     // 0xdc
+    int m_unk0xe0;
+    int m_unk0xe4;
+    float m_speed; // 0xe8
+};
+
+extern float g_unk0x0065cca0; // LIKELY pi
+
+// The property follows either the upper half of a sine or a whole, raised cosine.
+// Does not match yet: the phase is moved on at another point.
+// FUNCTION: KNIGHTRIDER 0x00436c00
+void CUnkPulse::Unk0x00436c00(const CUnkFrameTime* p_time)
+{
+    if (!m_on) {
+        return;
+    }
+    float angle = (g_unk0x0065cca0 + g_unk0x0065cca0) * m_phase;
+    float wave;
+    if (m_halfWave) {
+        wave = static_cast<float>(sin(angle));
+        if (wave < 0.0f) {
+            wave = 0.0f;
+        }
+    }
+    else {
+        wave = g_unk0x0060e420 - (static_cast<float>(cos(angle)) + g_unk0x0060e420) * 0.5f;
+    }
+    float value = (m_high - m_low) * wave + m_low;
+    m_phase += p_time->m_seconds * m_speed;
+    m_property->m_value = value;
+    m_property->m_changes++;
+    Node()->Unk0x0056af70(-1.0f, true);
+}
+
