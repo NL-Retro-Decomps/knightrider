@@ -11,7 +11,21 @@ public:
     void Unk0x004be9a0(int p_unk0, int p_unk1); // small_methods2.cpp
 };
 
-class CUnkMenuTarget : public CDaviRC {};
+class CUnkMenuTarget : public CDaviRC {
+public:
+    char m_unk0x08[0x14 - 0x08];
+    bool m_leaving; // 0x14
+};
+
+class CUnkStateTarget {
+public:
+    void Unk0x0041de70(void* p_unk); // leaf_getters_50f.cpp
+};
+
+class CRaceMenuState {
+public:
+    void Unk0x0051ca30(); // state_dispatchers.cpp
+};
 
 class CUnkStateScreen {
 public:
@@ -85,9 +99,17 @@ void CMenuState::Unk0x0053bd30(int p_unk0, int p_unk1)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053bdc0
+// FUNCTION: KNIGHTRIDER 0x0053bdc0
 void CMenuState::Unk0x0053bdc0(int p_key)
 {
+    {
+        CDaviRCPtr<CUnkMenuTarget> target = m_target;
+        reinterpret_cast<CUnkStateTarget*>(target.Get())->Unk0x0041de70(reinterpret_cast<void*>(p_key));
+    }
+    bool leaving = CDaviRCPtr<CUnkMenuTarget>(m_target)->m_leaving;
+    if (leaving) {
+        reinterpret_cast<CRaceMenuState*>(this)->Unk0x0051ca30();
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053bd90
