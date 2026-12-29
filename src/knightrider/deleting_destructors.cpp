@@ -179,11 +179,6 @@ public:
     virtual ~CAppCameraPropertyStaticTargetInspect();
 };
 
-// STUB: KNIGHTRIDER 0x00405ef0
-CAppCameraPropertyStaticTargetInspect::~CAppCameraPropertyStaticTargetInspect()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00405ed0
 // CAppCameraPropertyStaticTargetInspect::`scalar deleting destructor'
 
@@ -661,11 +656,6 @@ void CDaviMenuLevel::Unk0x004f060(int p_first, int p_second)
         m_unk0x94->Unk0x10(p_first, p_second);
     }
     Unk0x004b5060(p_first, p_second);
-}
-
-// STUB: KNIGHTRIDER 0x004a36f0
-CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
-{
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004a36d0
