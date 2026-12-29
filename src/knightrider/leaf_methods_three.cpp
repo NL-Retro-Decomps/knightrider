@@ -757,11 +757,83 @@ public:
     int m_number;                     // 0x04
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0043c420
 CUnkNumberedItem::CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item)
 {
     m_item = p_item;
     m_number = 0;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043ba20
+CUnkNumberedItem* Unk0x0043ba20(CDaviRCPtr<CUnkFreedItem> p_item)
+{
+    CUnkNumberedItem* room = static_cast<CUnkNumberedItem*>(DaviMemory::Get()->Allocate(sizeof(CUnkNumberedItem)));
+    if (room) {
+        new (room) CUnkNumberedItem(p_item);
+        return room;
+    }
+    return 0;
+}
+
+// Who shares a counted object with a linked item, and can be told to let go.
+class CUnkLinkUser {
+public:
+    virtual void Unk0x00(int p_others);
+
+    CDaviRC* m_shared; // 0x04
+};
+
+// A counted item whose release first breaks the cycle with its user.
+class CUnkLinkedItem : public CDaviRC {
+public:
+    void LetGo()
+    {
+        if (m_user && m_user->m_shared) {
+            if (m_user->m_shared->Refs() - 1 == 1) {
+                m_user->Unk0x00(1);
+            }
+        }
+    }
+
+    void Release()
+    {
+        LetGo();
+        CDaviRC::Release();
+    }
+
+    CUnkLinkUser* m_user; // 0x08
+};
+
+// A number and a counted pointer.
+class CUnkKeyedPointer {
+public:
+    CUnkKeyedPointer(int p_key, CDaviRCPtr<CUnkLinkedItem> p_item);
+
+    int m_key;                         // 0x00
+    CDaviRCPtr<CUnkLinkedItem> m_item; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043b100
+CUnkKeyedPointer::CUnkKeyedPointer(int p_key, CDaviRCPtr<CUnkLinkedItem> p_item) : m_key(p_key), m_item(p_item)
+{
+}
+
+// Moves counted pointers to fresh room.
+// FUNCTION: KNIGHTRIDER 0x0043c720
+CDaviRCPtr<CDaviRC>* Unk0x0043c720(CDaviRCPtr<CDaviRC>* p_from, CDaviRCPtr<CDaviRC>* p_end, CDaviRCPtr<CDaviRC>* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CDaviRCPtr<CDaviRC>(*p_from);
+        CUnkLinkedItem* item = static_cast<CUnkLinkedItem*>(p_from->Get());
+        if (item) {
+            item->LetGo();
+        }
+        p_from->~CDaviRCPtr<CDaviRC>();
+        p_to++;
+    }
+    return p_to;
 }
 
 #pragma intrinsic(cos, sin)
@@ -872,4 +944,196 @@ void CUnkScroller::Unk0x00509490(const CUnkTick& p_tick)
     if (m_position < m_length * width - width / 2) {
         m_position += width;
     }
+}
+
+// The scene graph: a group keeps its children in an array. The names are ours.
+class CUnkSceneBranch : public CUnkKindObject {
+public:
+    char m_unk0x04[0xe4 - 0x04];
+    CUnkKindObject** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_size; // 0xec
+    unsigned int m_used; // 0xf0
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+// GLOBAL: KNIGHTRIDER 0x0065cd90
+CUnkRtti g_unk0x0065cd90;
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+int CompareText(const char* p_a, const char* p_b, int p_exact); // text_util.cpp
+
+static inline bool IsKindIn(const CUnkKindObject* p_object, const void* p_kind)
+{
+    for (const CUnkRtti* kind = p_object->GetKind(); kind; kind = kind->m_base) {
+        if (kind == p_kind) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkKindObject* CastKind(const void* p_kind, CUnkKindObject* p_object)
+{
+    return p_object ? (IsKindIn(p_object, p_kind) ? p_object : 0) : 0;
+}
+
+static inline const char* NameOf(CUnkKindObject* p_object)
+{
+    return reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_object)->Unk0x004820c0());
+}
+
+// FUNCTION: KNIGHTRIDER 0x0048e5a0
+CUnkKindObject* Unk0x0048e5a0(CUnkKindObject* p_object, const char* p_name, int p_exact)
+{
+    if (p_object) {
+        if (!CompareText(NameOf(p_object), p_name, p_exact)) {
+            return p_object;
+        }
+        CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(CastKind(&g_unk0x0065cdb0, p_object));
+        if (branch) {
+            for (unsigned int i = 0; i < branch->m_size; i++) {
+                CUnkKindObject* found = Unk0x0048e5a0(branch->m_children[i], p_name, p_exact);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// Counts the objects of one kind in a branch of the scene.
+// FUNCTION: KNIGHTRIDER 0x00415b60
+void Unk0x00415b60(CUnkKindObject* p_object, int* p_count)
+{
+    if (p_object) {
+        CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(CastKind(&g_unk0x0065cdb0, p_object));
+        if (branch) {
+            for (unsigned int i = 0; i < branch->m_used; i++) {
+                Unk0x00415b60(branch->m_children[i], p_count);
+            }
+        }
+        p_object = CastKind(&g_unk0x0065cd90, p_object);
+        if (p_object) {
+            ++*p_count;
+        }
+    }
+}
+
+// Who looks the shadow up in a branch of the scene.
+class CUnkPartFinder {
+public:
+    CUnkKindObject* Unk0x00504520(CUnkKindObject* p_object);
+};
+
+// Does not match yet: the original tests the result of the cast once more.
+// FUNCTION: KNIGHTRIDER 0x00504520
+CUnkKindObject* CUnkPartFinder::Unk0x00504520(CUnkKindObject* p_object)
+{
+    if (!CompareText(NameOf(p_object), "shadownode", 0)) {
+        return p_object;
+    }
+    CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(p_object);
+    for (unsigned int i = 0; i < branch->m_size; i++) {
+        CUnkKindObject* child = branch->m_children[i];
+        if (child) {
+            child = CastKind(&g_unk0x0065cdb0, child);
+            if (child) {
+                CUnkKindObject* found = Unk0x00504520(child);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// An object of the scene that counts the pointers to it.
+class CUnkRefKind {
+public:
+    virtual ~CUnkRefKind();
+    virtual const CUnkRtti* GetKind() const;
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// A link of a list of counted objects.
+struct CUnkKindLink {
+    CUnkRefKind* m_object; // 0x00
+    CUnkKindLink* m_next;  // 0x04
+};
+
+// GLOBAL: KNIGHTRIDER 0x0065c948
+CUnkRtti g_unk0x0065c948;
+
+// The first object of one kind in a list.
+// FUNCTION: KNIGHTRIDER 0x004c50d0
+CUnkKindObject* Unk0x004c50d0(CUnkKindLink* p_link)
+{
+    for (; p_link; p_link = p_link->m_next) {
+        CUnkKindObject* found;
+        {
+            CDaviRCPtr<CUnkRefKind> object = p_link->m_object;
+            found = CastKind(&g_unk0x0065c948, reinterpret_cast<CUnkKindObject*>(object.Get()));
+        }
+        if (found) {
+            return found;
+        }
+    }
+    return 0;
+}
+
+struct CUnkPair2 {
+    float m_x;
+    float m_y;
+};
+
+struct CUnkGaugeEntry {
+    float m_unk0x00;
+    float m_unk0x04;
+    float m_unk0x08;
+    float m_unk0x0c;
+    bool m_unk0x10;
+    bool m_on; // 0x11
+};
+
+class CUnkGauges {
+public:
+    CUnkPair2 Unk0x00486d80(unsigned char p_index, float p_amount) const;
+
+    char m_unk0x00[0x0c];
+    CUnkGaugeEntry m_entries[256]; // 0x0c
+    int m_unk0x140c;
+    int m_unk0x1410;
+    float m_unk0x1414;
+    float m_unk0x1418;
+    char m_unk0x141c[0x1430 - 0x141c];
+    float m_unk0x1430;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00486d80
+CUnkPair2 CUnkGauges::Unk0x00486d80(unsigned char p_index, float p_amount) const
+{
+    CUnkPair2 result = {0.0f, 0.0f};
+    const CUnkGaugeEntry& entry = m_entries[p_index];
+    if (entry.m_on) {
+        result.m_y = 0.0333f * p_amount;
+        result.m_x = (entry.m_unk0x08 - entry.m_unk0x00) / (entry.m_unk0x0c - entry.m_unk0x04) *
+            (m_unk0x1414 / m_unk0x1418) * m_unk0x1430 * result.m_y;
+    }
+    return result;
 }
