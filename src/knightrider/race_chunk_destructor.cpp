@@ -27,9 +27,54 @@ public:
     virtual ~CUnkChunkMesh();
 };
 
-// Destroy the items of the two rows: functions of the original that are not written here.
-void Unk0x004a8db0(void* p_first, void* p_last);
-void Unk0x004b3f10(void* p_first, void* p_last);
+struct CUnkChunkCount {
+    int m_unk0x00;
+    int m_count; // 0x04
+};
+
+class CUnkChunkUsed {
+public:
+    virtual void Unk0x00(int p_flags);
+
+    CUnkChunkCount* m_uses; // 0x04
+};
+
+class CUnkChunkUser : public CDaviRC {
+public:
+    CUnkChunkUsed* m_used; // 0x08
+};
+
+// The items of the first row: counted pointers.
+typedef CDaviRCPtr<CDaviRC> CUnkChunkHeld;
+
+// The items of the second row: the used object goes when only this user and one other still use it.
+struct CUnkChunkPart {
+    ~CUnkChunkPart()
+    {
+        CUnkChunkUser* user = m_user.Get();
+        if (user && user->m_used && user->m_used->m_uses && user->m_used->m_uses->m_count - 1 == 1) {
+            user->m_used->Unk0x00(user->m_used->m_uses->m_count - 1);
+        }
+    }
+
+    CDaviRCPtr<CUnkChunkUser> m_user;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004a8db0
+void Unk0x004a8db0(CUnkChunkHeld* p_first, CUnkChunkHeld* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkChunkHeld();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004b3f10
+void Unk0x004b3f10(CUnkChunkPart* p_first, CUnkChunkPart* p_last)
+{
+    for (; p_first != p_last; ++p_first) {
+        p_first->~CUnkChunkPart();
+    }
+}
 
 struct CUnkChunkFirstRow {
     ~CUnkChunkFirstRow()
@@ -41,7 +86,7 @@ struct CUnkChunkFirstRow {
         m_items = 0;
     }
 
-    void** m_items;
+    CUnkChunkHeld* m_items;
     int m_count;
     int m_capacity;
 };
@@ -56,7 +101,7 @@ struct CUnkChunkSecondRow {
         m_items = 0;
     }
 
-    void** m_items;
+    CUnkChunkPart* m_items;
     int m_count;
     int m_capacity;
 };

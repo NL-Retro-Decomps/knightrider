@@ -137,16 +137,24 @@ CShadowSkinTriangles::CShadowSkinTriangles() : m_unk0x04(0x0)
 {
 }
 
+class CUnkWaypointEntry {
+public:
+    virtual ~CUnkWaypointEntry();
+};
+
 // VTABLE: KNIGHTRIDER 0x00612af4
-class CDaviWaypointSystem {
+class CDaviWaypointSystem : public CDaviObjectVirtual {
 public:
     CDaviWaypointSystem();
-    virtual ~CDaviWaypointSystem();
+    virtual ~CDaviWaypointSystem()
+    {
+        for (int i = 0; i < m_unk0x08.Count(); i++) {
+            delete m_unk0x08[i];
+        }
+    }
 
     int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    DaviArray<CUnkWaypointEntry*> m_unk0x08;
     char m_unk0x14;
     char m_unk0x15[0x3];
     int m_unk0x18;
@@ -154,9 +162,12 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b1200
-CDaviWaypointSystem::CDaviWaypointSystem() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x1), m_unk0x1c(0x0)
+CDaviWaypointSystem::CDaviWaypointSystem() : m_unk0x04(0x0), m_unk0x14(0x0), m_unk0x18(0x1), m_unk0x1c(0x0)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x004b1230
+// CDaviWaypointSystem::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0061331c
 class CDaviMemoryCard : public CDaviRC {

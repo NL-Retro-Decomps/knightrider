@@ -23,6 +23,9 @@ private:
     CUnkFormRange m_unk0x2b0; // 0x2b0
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00419560
+// CAppLegalTextWindow::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004194a0
 CAppLegalTextWindow::CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type)
     : CDaviMenuWindow(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c)
