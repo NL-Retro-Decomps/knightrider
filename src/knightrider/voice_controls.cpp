@@ -1,0 +1,384 @@
+// What a playing voice is told (volume, place and the like), and the sounds of a list. CVoice2d, CVoice3d and
+// CSndSource3d are the game's names (from its RTTI); the other names and all members are ours. The sound library is
+// reached through one pointer (deleting_destructors.cpp declares it); what it takes differs by call.
+
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+extern void(__stdcall* g_unk0x006adec0)(void*);
+
+typedef void(__stdcall* CUnkSoundCall1)(int);
+typedef void(__stdcall* CUnkSoundCall2)(int, int);
+typedef void(__stdcall* CUnkSoundCallF)(int, float);
+typedef void(__stdcall* CUnkSoundCall3)(int, int, int);
+typedef void(__stdcall* CUnkSoundCallVector)(int, int, int, int);
+typedef void(__stdcall* CUnkSoundCallPlace)(int, float, float, float);
+typedef int(__stdcall* CUnkSoundLoad1)(const char*);
+typedef int(__stdcall* CUnkSoundLoad2)(const char*, int);
+
+extern const float g_unk0x0060e420; // 1.0
+
+#define SOUND_CALL(type) (reinterpret_cast<type>(g_unk0x006adec0))
+
+struct CUnkTriple {
+    int x;
+    int y;
+    int z;
+};
+
+struct CUnkFloatTriple {
+    float x;
+    float y;
+    float z;
+};
+
+struct CUnkVoiceOwner {
+    char m_unk0x00[0x1c];
+    int m_rate; // 0x1c
+};
+
+class CUnkVoiceFactory {
+public:
+    void Unk0x004d7aa0(int p_handle);
+    void Unk0x004d7ab0(int p_handle);
+};
+
+struct CUnkSoundBank;
+CUnkSoundBank* Unk0x004d6cc0();
+
+inline CUnkVoiceFactory* Voices()
+{
+    return reinterpret_cast<CUnkVoiceFactory*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268);
+}
+
+class CVoice2d {
+public:
+    void Unk0x004d8030();
+    void Unk0x004d8070(int p_value);
+    void Unk0x004d8090(int p_volume);
+
+    int m_unk0x00;
+    CUnkVoiceOwner* m_owner; // 0x04
+    char m_unk0x08[4];
+    bool m_playing; // 0x0c
+    char m_unk0x0d[0x1c - 0x0d];
+    int m_handle; // 0x1c
+};
+
+class CVoice3d {
+public:
+    void Unk0x004d8370();
+    void Unk0x004d83b0(int p_value);
+    void Unk0x004d83d0(int p_volume);
+    void Unk0x004d8400(int p_volume);
+    void Unk0x004d85b0(int p_first, int p_second);
+    void Unk0x004d85e0(const CUnkTriple& p_value);
+    void Unk0x004d8620(const CUnkFloatTriple& p_place);
+
+    int m_unk0x00;
+    CUnkVoiceOwner* m_owner; // 0x04
+    char m_unk0x08[4];
+    bool m_playing; // 0x0c
+    char m_unk0x0d[0x1c - 0x0d];
+    int m_handle; // 0x1c
+    CUnkTriple m_unk0x20;
+    CUnkFloatTriple m_place; // 0x2c
+    char m_unk0x38[0x50 - 0x38];
+    int m_unk0x50;
+    int m_unk0x54;
+};
+
+// STUB: KNIGHTRIDER 0x004d7aa0
+void CUnkVoiceFactory::Unk0x004d7aa0(int p_handle)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d7ab0
+void CUnkVoiceFactory::Unk0x004d7ab0(int p_handle)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8030
+void CVoice2d::Unk0x004d8030()
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall1)(m_handle);
+        Voices()->Unk0x004d7aa0(m_handle);
+        m_handle = 0;
+    }
+    m_playing = false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8070
+void CVoice2d::Unk0x004d8070(int p_value)
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall2)(m_handle, p_value);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8090
+void CVoice2d::Unk0x004d8090(int p_volume)
+{
+    int handle = m_handle;
+    if (handle) {
+        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + g_unk0x0060e420) * m_owner->m_rate));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8370
+void CVoice3d::Unk0x004d8370()
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall1)(m_handle);
+        Voices()->Unk0x004d7ab0(m_handle);
+        m_handle = 0;
+    }
+    m_playing = false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d83b0
+void CVoice3d::Unk0x004d83b0(int p_value)
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall2)(m_handle, p_value);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d83d0
+void CVoice3d::Unk0x004d83d0(int p_volume)
+{
+    int handle = m_handle;
+    if (handle) {
+        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + g_unk0x0060e420) * m_owner->m_rate));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8400
+void CVoice3d::Unk0x004d8400(int p_volume)
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCallF)(m_handle, p_volume * (1.0f / 127.0f));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d85b0
+void CVoice3d::Unk0x004d85b0(int p_first, int p_second)
+{
+    m_unk0x50 = p_first;
+    m_unk0x54 = p_second;
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall3)(m_handle, p_second, p_first);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d85e0
+void CVoice3d::Unk0x004d85e0(const CUnkTriple& p_value)
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCallVector)(m_handle, p_value.x, p_value.y, p_value.z);
+    }
+    m_unk0x20 = p_value;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8620
+void CVoice3d::Unk0x004d8620(const CUnkFloatTriple& p_place)
+{
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCallPlace)(m_handle, p_place.x * 0.001f, p_place.y * 0.001f, p_place.z * 0.001f);
+    }
+    m_place = p_place;
+}
+
+class CUnkSoundPair {
+public:
+    void Unk0x004d9020();
+
+    char m_unk0x00[8];
+    int m_first; // 0x08
+    DaviString m_name; // 0x0c
+    char m_unk0x10[8];
+    int m_second; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d9020
+void CUnkSoundPair::Unk0x004d9020()
+{
+    m_first = SOUND_CALL(CUnkSoundLoad2)(m_name.Text(), 0);
+    m_second = SOUND_CALL(CUnkSoundLoad1)(m_name.Text());
+}
+
+class CSndSource3d {
+public:
+    void Unk0x004d4340(const CUnkTriple& p_value);
+    void Unk0x004d43d0(const CUnkTriple& p_value);
+    void Unk0x004d3c50();
+    void Unk0x004d3fb0();
+
+    char m_unk0x00[0x4c];
+    CUnkTriple m_unk0x4c;
+    char m_unk0x58[0x70 - 0x58];
+    CUnkTriple m_unk0x70;
+};
+
+// STUB: KNIGHTRIDER 0x004d3c50
+void CSndSource3d::Unk0x004d3c50()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d3fb0
+void CSndSource3d::Unk0x004d3fb0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d4340
+void CSndSource3d::Unk0x004d4340(const CUnkTriple& p_value)
+{
+    m_unk0x4c = p_value;
+    Unk0x004d3c50();
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d43d0
+void CSndSource3d::Unk0x004d43d0(const CUnkTriple& p_value)
+{
+    m_unk0x70 = p_value;
+    Unk0x004d3fb0();
+}
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3590(int p_unk);
+    void Unk0x004d3680(int p_unk);
+    void Unk0x004d36b0();
+};
+
+struct CUnkPlayedSounds {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_sounds; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+inline CUnkFormSound* Sound(int p_index)
+{
+    return reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[p_index];
+}
+
+class CUnkListedSound {
+public:
+    void Unk0x004d5b20();
+    void Unk0x004d5b60();
+    void Unk0x004d5430(bool p_on);
+
+    char m_unk0x00[0x18];
+    int m_index;    // 0x18
+    bool m_used;    // 0x1c
+    bool m_started; // 0x1d
+    char m_unk0x1e[2];
+};
+
+// STUB: KNIGHTRIDER 0x004d3590
+void CUnkFormSound::Unk0x004d3590(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d5430
+void CUnkListedSound::Unk0x004d5430(bool p_on)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d5b20
+void CUnkListedSound::Unk0x004d5b20()
+{
+    if (m_used) {
+        CUnkFormSound* sound = Sound(m_index);
+        sound->Unk0x004d3590(0);
+        sound->Unk0x004d3680(1);
+    }
+    m_started = true;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d5b60
+void CUnkListedSound::Unk0x004d5b60()
+{
+    Sound(m_index)->Unk0x004d36b0();
+    m_started = false;
+}
+
+class CUnkSoundList {
+public:
+    void Unk0x004d62d0();
+    void Unk0x004d63b0(bool p_on);
+
+    CUnkListedSound* m_items; // 0x00
+    int m_count;              // 0x04
+    char m_unk0x08[0x34 - 0x08];
+    void* m_bank; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d62d0
+void CUnkSoundList::Unk0x004d62d0()
+{
+    if (m_bank) {
+        for (int i = 0; i < m_count; i++) {
+            m_items[i].Unk0x004d5b20();
+        }
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d63b0
+void CUnkSoundList::Unk0x004d63b0(bool p_on)
+{
+    if (m_bank) {
+        for (int i = 0; i < m_count; i++) {
+            m_items[i].Unk0x004d5430(p_on);
+        }
+    }
+}
+
+class CUnkPlayingPart {
+public:
+    void Unk0x004d7ec0();
+};
+
+class CUnkPlayingParts {
+public:
+    void Unk0x004d7d90(int p_value);
+
+    char m_unk0x00[0x1c];
+    CUnkPlayingPart** m_items; // 0x1c
+    int m_count;               // 0x20
+    int m_unk0x24;
+    int m_value; // 0x28
+};
+
+// STUB: KNIGHTRIDER 0x004d7ec0
+void CUnkPlayingPart::Unk0x004d7ec0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d7d90
+void CUnkPlayingParts::Unk0x004d7d90(int p_value)
+{
+    m_value = p_value;
+    for (int i = 0; i < m_count; i++) {
+        m_items[i]->Unk0x004d7ec0();
+    }
+}
+
+void* Unk0x00480fc0(int p_unk0, int p_unk1, int p_unk2);
+
+// STUB: KNIGHTRIDER 0x00480fc0
+void* Unk0x00480fc0(int p_unk0, int p_unk1, int p_unk2)
+{
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d6b10
+int __stdcall Unk0x004d6b10(int p_unk, void** p_made)
+{
+    *p_made = Unk0x00480fc0(p_unk, 0, -1);
+    return 1;
+}
