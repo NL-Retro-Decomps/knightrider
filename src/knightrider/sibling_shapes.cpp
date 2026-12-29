@@ -1636,3 +1636,43 @@ public:
 CUnk0x0048aff0::~CUnk0x0048aff0()
 {
 }
+
+struct CUnkShownValue {
+    char m_unk0x00[0x50];
+    float m_value; // 0x50
+};
+
+class CUnkShownCounter {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28();
+    virtual void V2c(int p_unk, const DaviString& p_text);
+
+    void Unk0x005295d0(int p_unk);
+
+    char m_unk0x04[0x34 - 4];
+    CUnkShownValue* m_source; // 0x34
+    char m_unk0x38[0x108 - 0x38];
+    CUnkShownList* m_listener;  // 0x108
+    char m_unk0x10c[0x114 - 0x10c];
+    float m_start;  // 0x114
+    float m_value;  // 0x118
+    bool m_started; // 0x11c
+    bool m_clear;   // 0x11d
+};
+
+// FUNCTION: KNIGHTRIDER 0x005295d0
+void CUnkShownCounter::Unk0x005295d0(int p_unk)
+{
+    float value = m_source->m_value;
+    m_value = value;
+    if (!m_started) {
+        m_start = value;
+    }
+    m_started = true;
+    if (m_clear) {
+        V2c(0, DaviString(""));
+    }
+    if (m_listener) {
+        m_listener->Unk0x0052d000();
+    }
+}
