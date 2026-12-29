@@ -462,14 +462,36 @@ void CGOTogglePresence::Unk0x00436400()
     }
 }
 
-// STUB: KNIGHTRIDER 0x00430710
+// FUNCTION: KNIGHTRIDER 0x00430710
 void CKittVehicle::Unk0x00430710(int p_unk)
 {
+    switch (p_unk) {
+    case 2:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4f8) = true;
+        break;
+    case 1:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4f0) = true;
+        break;
+    case 0:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4e8) = true;
+        break;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x00430740
+// FUNCTION: KNIGHTRIDER 0x00430740
 void CKittVehicle::Unk0x00430740(int p_unk)
 {
+    switch (p_unk) {
+    case 2:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4f8) = false;
+        break;
+    case 1:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4f0) = false;
+        break;
+    case 0:
+        *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x4e8) = false;
+        break;
+    }
 }
 
 // STUB: KNIGHTRIDER 0x0041d8f0
@@ -545,9 +567,13 @@ CUnkSoundHandle CUnkScriptSpeaker::Unk0x004e8550(const DaviString& p_name)
     return CUnkSoundHandle();
 }
 
-// STUB: KNIGHTRIDER 0x00430790
+// FUNCTION: KNIGHTRIDER 0x00430790
 void CKittVehicle::Unk0x00430790(const DaviString& p_name)
 {
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x40c) = true;
+    int sound = reinterpret_cast<int>(g_unk0x0065b5f4->Unk0x004d2b60(p_name, 0, 0).m_sound);
+    *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x3ec) = sound;
+    reinterpret_cast<CUnkScriptSoundBank*>(g_unk0x0065b5f4)->m_sounds[sound]->Unk0x004d3680(0);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004b7e80
