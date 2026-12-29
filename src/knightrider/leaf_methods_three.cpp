@@ -1398,3 +1398,64 @@ CUnkNamedPointer* Unk0x00490720(CUnkNamedPointer* p_from, CUnkNamedPointer* p_en
     }
     return p_to;
 }
+
+// An item, a number and a linked item that lets go before it is released.
+struct CUnkItemAndLink {
+    void Unk0x004b64f0();
+
+    CDaviRCPtr<CUnkFreedItem> m_item; // 0x00
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_link; // 0x08
+};
+
+// The destructor, written out so that the file can name it.
+// FUNCTION: KNIGHTRIDER 0x004b64f0
+void CUnkItemAndLink::Unk0x004b64f0()
+{
+    CUnkLinkedItem* link = static_cast<CUnkLinkedItem*>(m_link.Get());
+    if (link) {
+        link->LetGo();
+    }
+    m_link.~CDaviRCPtr<CDaviRC>();
+    m_item.~CDaviRCPtr<CUnkFreedItem>();
+}
+
+// Places for pointers, of which some are empty.
+class CUnkSlots {
+public:
+    void Unk0x004905f0(unsigned int p_room);
+
+    int m_unk0x00;
+    void** m_items;      // 0x04
+    unsigned int m_room; // 0x08
+    unsigned int m_size; // 0x0c
+    int m_used;          // 0x10
+};
+
+// Does not match yet: the room asked for and the old places are in each other's registers.
+// FUNCTION: KNIGHTRIDER 0x004905f0
+void CUnkSlots::Unk0x004905f0(unsigned int p_room)
+{
+    if (p_room == m_room) {
+        return;
+    }
+    if (p_room < m_size) {
+        for (unsigned int i = p_room; i < m_size; i++) {
+            if (m_items[i]) {
+                m_items[i] = 0;
+                m_used--;
+            }
+        }
+        m_size = p_room;
+    }
+    unsigned int oldRoom = m_room;
+    void** old = m_items;
+    m_room = p_room;
+    m_items = static_cast<void**>(DaviMemory::Get()->Allocate(p_room * sizeof(void*)));
+    for (unsigned int j = 0; j < m_size; j++) {
+        m_items[j] = old[j];
+    }
+    if (old) {
+        DaviMemory::Get()->Free(old, oldRoom * sizeof(void*));
+    }
+}
