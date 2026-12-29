@@ -575,6 +575,8 @@ int CUnkPaged::Unk0x004ffab0() const
     return m_page >= 0 && m_page < m_count;
 }
 
+#include "davi_game_object_skidmark.h"
+
 struct CUnkCarInfo {
     char m_unk0x00[0x104];
     int m_level; // 0x104
