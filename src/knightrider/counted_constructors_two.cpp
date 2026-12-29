@@ -2,15 +2,21 @@
 // class names are the game's (from its RTTI); the member names are ours and many types are not known.
 
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
+class CUnkRefProp : public CDaviRC {
+public:
+    int m_unk0x08; // 0x08
+};
+
 // The base of the pairs; its constructor (0x004da5b0) is in another file.
-class CDaviObjectWithRefProp {
+class CDaviObjectWithRefProp : public CDaviObjectVirtual {
 public:
     CDaviObjectWithRefProp();
     virtual ~CDaviObjectWithRefProp();
 
-    int m_unk0x04;
+    CDaviRCPtr<CUnkRefProp> m_prop; // 0x04
 };
 
 // VTABLE: KNIGHTRIDER 0x0060e9a8
@@ -291,3 +297,14 @@ void CVehicleParticleSystemAdapter::Unk0x00513b00()
         system->Unk0x004e72d0(1);
     }
 }
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004da640
+CDaviObjectWithRefProp::~CDaviObjectWithRefProp()
+{
+    if (m_prop.Get()) {
+        m_prop->m_unk0x08 = 0;
+        m_prop = 0;
+    }
+}
+#pragma auto_inline(on)
