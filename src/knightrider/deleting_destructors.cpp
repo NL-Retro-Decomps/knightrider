@@ -905,14 +905,6 @@ public:
     virtual ~CSndEngine();
 };
 
-// STUB: KNIGHTRIDER 0x004d2780
-CSndEngine::~CSndEngine()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d2760
-// CSndEngine::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613af8
 class CSoundDef : public CDaviObjectVirtual {
 public:
@@ -1270,14 +1262,6 @@ CAppCameraPropertyStaticTargetView::CLocator::~CLocator()
 
 // SYNTHETIC: KNIGHTRIDER 0x00408b90
 // CAppCameraPropertyStaticTargetView::CLocator::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x00434830
-CAppCameraPropertyStaticMiniMap::CTargetVisual::~CTargetVisual()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00434810
-// CAppCameraPropertyStaticMiniMap::CTargetVisual::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004fe780
 CAudibleVehicleEngine::CGearAudioSource::~CGearAudioSource()
