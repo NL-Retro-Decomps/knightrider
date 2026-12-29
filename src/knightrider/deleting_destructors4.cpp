@@ -35,8 +35,14 @@ CAppCameraPropertyStaticDummy::CAppCameraPropertyStaticDummy()
 // VTABLE: KNIGHTRIDER 0x00613c3c
 class CDaviCodec {
 public:
+    CDaviCodec();
     virtual ~CDaviCodec();
 };
+
+// FUNCTION: KNIGHTRIDER 0x004e2000
+CDaviCodec::CDaviCodec()
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004e2030
 CDaviCodec::~CDaviCodec()

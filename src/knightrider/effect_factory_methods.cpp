@@ -7,6 +7,11 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
+#include <string.h>
+
+// GLOBAL: KNIGHTRIDER 0x00643830
+// ??_R0?AVCDaviGameObjectSPOStartEnd@@@8
+
 // GLOBAL: KNIGHTRIDER 0x006363e0
 // ??_R0?AVCDaviGameObjectSPOSimWait@@@8
 
@@ -103,7 +108,9 @@ public:
     void Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file);
     void Unk0x004f8e80();
 
-    char m_unk0x04[0xe0 - 0x04];
+    char m_unk0x04[0xd8 - 0x04];
+    void* m_unk0xd8; // name guessed
+    char m_unk0xdc[0xe0 - 0xdc];
     CEffectPhysicsBody m_unk0xe0; // 0xe0
 };
 
@@ -207,7 +214,69 @@ CDaviGameObjectSPOSimWait* CDaviGameObjectSPOSimWaitType::Unk0x0052a7d0(CDaviRCP
     return object;
 }
 
+class CDaviGameObjectSPOStartEnd : public CDaviGameObject {
+public:
+    void Unk0x0052b170();
+
+    char m_unk0x04[0xdc - 0x04];
+    float m_unk0xdc;  // 0xdc: the force
+    float m_unk0xe0;  // 0xe0: the damping
+    float m_unk0xe4;  // 0xe4: the torque
+    float m_unk0xe8;  // 0xe8: the angular damping
+    char m_unk0xec[0x104 - 0xec];
+    int m_unk0x104;   // 0x104: 0 to translate, 1 to rotate
+    float m_unk0x108; // 0x108: x of the value
+    float m_unk0x10c; // 0x10c: y
+    float m_unk0x110; // 0x110: z
+    float m_unk0x114; // 0x114: the time until it starts again
+    bool m_unk0x118;  // 0x118: whether it comes back
+};
+
+class CDaviGameObjectSPOStartEndType : public CDaviGameObjectWithPhysicsType {
+public:
+    CDaviGameObjectSPOStartEnd* Unk0x0052ad20(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a,
+                                              int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052ad20
+CDaviGameObjectSPOStartEnd* CDaviGameObjectSPOStartEndType::Unk0x0052ad20(CDaviRCPtr<CDaviGameState> p_state,
+                                                                          CDaviIniFile* p_file, int p_a, int p_b)
+{
+    reinterpret_cast<IniEntry*>(
+        reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("Physics")->Unk0x004dca10("type", ""))
+        ->SetValue("");
+    CDaviGameObjectSPOStartEnd* object = dynamic_cast<CDaviGameObjectSPOStartEnd*>(
+        reinterpret_cast<CDaviGameObject*>(Unk0x004be160(p_state, p_file, p_a, p_b)));
+    if (object) {
+        CDaviSettingCategory* settings = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("SPOStartEnd");
+        object->m_unk0x108 = settings->Unk0x004dca10("xval", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0x10c = settings->Unk0x004dca10("yval", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0x110 = settings->Unk0x004dca10("zval", "0.0")->Unk0x004dd850().ToFloat();
+        DaviString type = settings->Unk0x004dca10("type", "translate")->Unk0x004dd850();
+        if (!strcmp(type.Text(), "translate")) {
+            object->m_unk0x104 = 0;
+        }
+        else if (!strcmp(type.Text(), "rotate")) {
+            object->m_unk0x104 = 1;
+        }
+        object->m_unk0x114 = settings->Unk0x004dca10("resettime", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0x118 = settings->Unk0x004dca10("respawn", "0")->Unk0x004dd850().ToInt() != 0;
+        object->m_unk0xdc = settings->Unk0x004dca10("force", "0.5")->Unk0x004dd850().ToFloat();
+        object->m_unk0xe0 = settings->Unk0x004dca10("damp", "1.5")->Unk0x004dd850().ToFloat();
+        object->m_unk0xe4 = settings->Unk0x004dca10("torque", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0xe8 = settings->Unk0x004dca10("angulardamp", "1.5")->Unk0x004dd850().ToFloat();
+        object->Unk0x0052b170();
+        reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7a00(1);
+    }
+    return object;
+}
+
 #pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052b170
+void CDaviGameObjectSPOStartEnd::Unk0x0052b170()
+{
+}
+
 // STUB: KNIGHTRIDER 0x00449b10
 void CUnkWheelTarget::Unk0x00449b10(int p_unk)
 {
@@ -239,9 +308,15 @@ void Unk0x004e9200(CDaviGameState* p_node, int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f8e80
+// STUB: KNIGHTRIDER 0x004f8e50
+void __cdecl Unk0x004f8e50()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f8e80
 void CEffectPhysics::Unk0x004f8e80()
 {
+    *(void**)((char*)m_unk0xd8 + 4) = (void*)Unk0x004f8e50;
 }
 
 // STUB: KNIGHTRIDER 0x004f0600

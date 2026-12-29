@@ -107,8 +107,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004397e0
 void CUnkCallee0x004397e0::Unk0x004397e0()
 {
-    *(char*)((char*)this + 4) = 1;
-    *(char*)((char*)this + 0x34) = 1;
+    *(unsigned char*)((char*)this + 4) = 1;
+    *(unsigned char*)((char*)this + 0x34) = 1;
 }
 
 // STUB: KNIGHTRIDER 0x004583d0
