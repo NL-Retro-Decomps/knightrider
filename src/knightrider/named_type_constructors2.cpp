@@ -36,9 +36,47 @@ CDaviCameraPropertyDynamic::CDaviCameraPropertyDynamic() : CDaviCameraProperty("
 }
 
 // name guessed: the class at [g_unk0x006591e4 + 0x08], the target of Unk0x004bd920.
+// An object of the scene, as far as used here: the bit hides it.
+struct CUnkSkyNode {
+    char m_unk0x00[0x14];
+    unsigned short m_hidden : 1; // 0x14
+    char m_unk0x16[2];
+    CUnkSkyNode* m_next; // 0x18
+};
+
+struct CUnkSkyState {
+    char m_unk0x00[0xc4];
+    CUnkSkyNode* m_first; // 0xc4
+    char m_unk0xc8[0x1c];
+    CUnkSkyNode** m_nodes; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+class CUnk0x0056f730 { // name guessed
+public:
+    void Unk0x0056f730();
+};
+
+struct CUnkSkyPart {
+    char m_unk0x00[8];
+    CUnkSkyState* m_state; // 0x08
+};
+
+struct CUnkSkyCamera {
+    char m_unk0x00[0x44];
+    CUnkSkyPart* m_unk0x44;
+};
+
 class CDaviGameObjectSkyBox {
 public:
     void Unk0x004bd920(int p_unk, int p_unk2); // name guessed
+
+    char m_unk0x00[0x6c];
+    CUnkSkyCamera* m_unk0x6c; // 0x6c
+    char m_unk0x70[0x54];
+    CUnkSkyPart* m_unk0xc4; // 0xc4
+    CUnkSkyPart* m_unk0xc8; // 0xc8
 };
 
 // name guessed: the object pointed to by the global at 0x006591e4.
@@ -77,9 +115,31 @@ void CDaviCameraPropertyStaticSkyBox::Unk0x0041fb80(int p_unk, int p_unk2)
 
 // Keeps the STUB out of line, so Unk0x0041fb80 above calls it instead of inlining it.
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004bd920
+// Hides the box, shows what the camera looks at, has that updated and shows the box again.
+// FUNCTION: KNIGHTRIDER 0x004bd920
 void CDaviGameObjectSkyBox::Unk0x004bd920(int p_unk, int p_unk2)
 {
+    if (!p_unk2 && m_unk0xc8) {
+        CUnkSkyState* state = m_unk0xc4->m_state;
+        unsigned int i;
+        for (i = 0; i < state->m_count; i++) {
+            CUnkSkyNode* node = state->m_nodes[i];
+            if (node) {
+                node->m_hidden = 1;
+            }
+        }
+        for (CUnkSkyNode* shown = m_unk0x6c->m_unk0x44->m_state->m_first; shown; shown = shown->m_next) {
+            shown->m_hidden = 0;
+        }
+        reinterpret_cast<CUnk0x0056f730*>(m_unk0xc8->m_state)->Unk0x0056f730();
+        state = m_unk0xc4->m_state;
+        for (i = 0; i < state->m_count; i++) {
+            CUnkSkyNode* node = state->m_nodes[i];
+            if (node) {
+                node->m_hidden = 0;
+            }
+        }
+    }
 }
 #pragma auto_inline(on)
 

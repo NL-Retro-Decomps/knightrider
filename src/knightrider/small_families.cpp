@@ -1,5 +1,6 @@
 // Small families of functions. The class and function names are ours; a STUB is not written yet.
 
+#include <stdlib.h>
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -9,6 +10,8 @@
 #include <string.h>
 
 #pragma auto_inline(off)
+
+int ParseBool(const char* p_text);
 
 // FUNCTION: KNIGHTRIDER 0x00432430
 void __stdcall Unk0x00432430(CDaviSettingList* p_list)
@@ -295,21 +298,59 @@ void CUnk0x0053e0d0::Unk0x0053e0d0(int p_unk)
     }
 }
 
-class CUnk0x00547230 {
-public:
-    void Unk0x00547230(int p_unk);
-    void Unk0x0053e670(int p_unk);
+// What the menu asks a window for, as far as used here.
+struct RaceMenuResult {
+    int m_unk0x00;
+    char m_unk0x04[8];
+    int m_unk0x0c;
+    int m_unk0x10;
 };
 
-// STUB: KNIGHTRIDER 0x0053e670
-void CUnk0x00547230::Unk0x0053e670(int p_unk)
+class CRaceMenuWindow {
+public:
+    void Unk0x0051dd80(RaceMenuResult* p_result);
+};
+
+class CUnk0x00547230 {
+public:
+    void Unk0x00547230(RaceMenuResult* p_result);
+    void Unk0x0053e670(RaceMenuResult* p_result);
+
+    char m_unk0x00[0x284];
+    unsigned int m_kind; // 0x284
+};
+
+// What kind of choice the window is for decides what it answers; the other kinds leave it to the base window.
+// FUNCTION: KNIGHTRIDER 0x0053e670
+void CUnk0x00547230::Unk0x0053e670(RaceMenuResult* p_result)
 {
+    switch (m_kind) {
+    case 1:
+        p_result->m_unk0x0c = 3;
+        p_result->m_unk0x10 = -1;
+        p_result->m_unk0x00 = 0;
+        break;
+    case 0:
+        p_result->m_unk0x00 = 4;
+        break;
+    case 2:
+    case 3:
+    case 12:
+        p_result->m_unk0x00 = 2;
+        break;
+    case 13:
+        p_result->m_unk0x00 = 3;
+        break;
+    default:
+        reinterpret_cast<CRaceMenuWindow*>(this)->Unk0x0051dd80(p_result);
+        break;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00547230
-void CUnk0x00547230::Unk0x00547230(int p_unk)
+void CUnk0x00547230::Unk0x00547230(RaceMenuResult* p_result)
 {
-    Unk0x0053e670(p_unk);
+    Unk0x0053e670(p_result);
 }
 
 class CUnk0x00552a30 {
@@ -355,10 +396,40 @@ public:
     char* m_line;
 };
 
-// STUB: KNIGHTRIDER 0x004dea20
+inline void FieldOf(const char* p_text, char p_separator, int p_field, const char*& p_start, int& p_length)
+{
+    p_start = p_text;
+    for (int i = 0; i != p_field; i++) {
+        const char* found = strchr(p_start, p_separator);
+        if (!found) {
+            p_length = 0;
+            p_start = p_text + strlen(p_text);
+            return;
+        }
+        p_start = found + 1;
+    }
+    const char* end = p_start;
+    while (*end && *end != p_separator) {
+        end++;
+    }
+    p_length = end - p_start;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dea20
 float __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk)
 {
-    return 0;
+    char buffer[101];
+    const char* start;
+    int length;
+    FieldOf(p_text, p_separator, p_unk, start, length);
+    if (length >= 100) {
+        memcpy(buffer, start, 99);
+        buffer[100] = 0;
+    }
+    else {
+        memcpy(buffer, start, length + 1);
+    }
+    return static_cast<float>(atof(buffer));
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dd880
@@ -368,10 +439,21 @@ float CUnk0x004dd880::Unk0x004dd880(int p_unk)
     return Unk0x004dea20(value, ',', p_unk);
 }
 
-// STUB: KNIGHTRIDER 0x004dead0
+// FUNCTION: KNIGHTRIDER 0x004dead0
 int __cdecl Unk0x004dead0(const char* p_text, char p_separator, int p_unk)
 {
-    return 0;
+    char buffer[101];
+    const char* start;
+    int length;
+    FieldOf(p_text, p_separator, p_unk, start, length);
+    if (length >= 100) {
+        memcpy(buffer, start, 99);
+        buffer[100] = 0;
+    }
+    else {
+        memcpy(buffer, start, length + 1);
+    }
+    return atoi(buffer);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dd8b0
@@ -381,10 +463,22 @@ int CUnk0x004dd880::Unk0x004dd8b0(int p_unk)
     return Unk0x004dead0(value, ',', p_unk);
 }
 
-// STUB: KNIGHTRIDER 0x004deb80
+// FUNCTION: KNIGHTRIDER 0x004deb80
 int __cdecl Unk0x004deb80(const char* p_text, char p_separator, int p_unk)
 {
-    return 0;
+    char buffer[101];
+    const char* start;
+    int length;
+    FieldOf(p_text, p_separator, p_unk, start, length);
+    if (length >= 100) {
+        memcpy(buffer, start, 99);
+        buffer[100] = 0;
+    }
+    else {
+        memcpy(buffer, start, length + 1);
+    }
+    int value = ParseBool(buffer);
+    return value == 1 || value == 3;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dd8e0

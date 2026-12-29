@@ -2,6 +2,7 @@
 // its effects about something, and two menu and state handlers. The class names in the casts are the game's
 // (from its RTTI); what is declared of the classes, and all other names, are ours.
 
+#include "ini_file.h"
 #include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -300,9 +301,29 @@ void CVehicleDetectionPhantomObject::Unk0x0050d440(CUnkTriggerContact* p_contact
     }
 }
 
+// One step of an animation and the list of them, as far as used here.
+struct CUnkAnimationKey {
+    char m_unk0x00[0x24];
+    float m_start; // 0x24
+    float m_end;   // 0x28
+};
+
+class CUnkAnimationTrack : public CDaviRC {
+public:
+    char m_unk0x08[0xc];
+    int m_count; // 0x14
+};
+
 class CDGOOverlayElementAnimable : public CDaviGameObject {
 public:
     void Unk0x00552a50();
+
+    CDaviRCPtr<CUnkAnimationTrack>& Track()
+    {
+        return *reinterpret_cast<CDaviRCPtr<CUnkAnimationTrack>*>(reinterpret_cast<char*>(this) + 0xc4);
+    }
+
+    float& Time(int p_offset) { return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + p_offset); }
 };
 
 class CDaviGameState {
@@ -332,9 +353,22 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00552a50
+// Takes the start and the length of the first step. The index lookup is the folded copy of CDaviIniFile::Section.
+// FUNCTION: KNIGHTRIDER 0x00552a50
 void CDGOOverlayElementAnimable::Unk0x00552a50()
 {
+    CDaviRCPtr<CUnkAnimationTrack> track = Track();
+    if (!track.Get()) {
+        return;
+    }
+    if (track->m_count < 1) {
+        return;
+    }
+    CUnkAnimationKey* key =
+        reinterpret_cast<CUnkAnimationKey*>(reinterpret_cast<const CDaviIniFile*>(track.Get())->Section(0));
+    float start = key->m_start;
+    Time(0xe0) = start;
+    Time(0xe4) = key->m_end - start;
 }
 
 // STUB: KNIGHTRIDER 0x00552be0
