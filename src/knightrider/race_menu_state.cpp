@@ -106,20 +106,6 @@ private:
     int m_unk0x30;
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051d1b0
-CRaceMenuStateRequester::CRaceMenuStateRequester(CRaceMenuStateWindow* p_window, int p_unk)
-{
-}
-#pragma auto_inline(on)
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051d570
-CRaceMenuStateWindow::CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk)
-{
-}
-#pragma auto_inline(on)
-
 // name guessed
 // FUNCTION: KNIGHTRIDER 0x0051d710
 CRaceMenuStateRequester* CRaceMenuStateWindow::Unk0x0051d710()
