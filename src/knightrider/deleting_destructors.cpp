@@ -597,9 +597,28 @@ CDaviNiApplication::~CDaviNiApplication()
 // SYNTHETIC: KNIGHTRIDER 0x004838a0
 // CDaviNiApplication::`scalar deleting destructor'
 
+class CUnkMenuLevelTarget { // name guessed
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10(int p_first, int p_second);
+};
+
 class CDaviMenuLevel {
 public:
     virtual ~CDaviMenuLevel();
+    // name guessed
+    virtual void Unk0x08();
+    // name guessed
+    virtual void Unk0x0c();
+    // name guessed
+    virtual void Unk0x004f060(int p_first, int p_second);
+    void Unk0x004b5060(int p_first, int p_second);
+
+    char m_unk0x04[0x94 - 0x04];
+    CUnkMenuLevelTarget* m_unk0x94; // name guessed
 };
 
 // STUB: KNIGHTRIDER 0x0049e9f0
@@ -609,6 +628,15 @@ CDaviMenuLevel::~CDaviMenuLevel()
 
 // SYNTHETIC: KNIGHTRIDER 0x0049e9d0
 // CDaviMenuLevel::`scalar deleting destructor'
+
+// FUNCTION: KNIGHTRIDER 0x0049f060
+void CDaviMenuLevel::Unk0x004f060(int p_first, int p_second)
+{
+    if (m_unk0x94) {
+        m_unk0x94->Unk0x10(p_first, p_second);
+    }
+    Unk0x004b5060(p_first, p_second);
+}
 
 // STUB: KNIGHTRIDER 0x004a36f0
 CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
@@ -671,6 +699,11 @@ CDaviGameLevel::~CDaviGameLevel()
 
 // SYNTHETIC: KNIGHTRIDER 0x004b4790
 // CDaviGameLevel::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004b5060
+void CDaviMenuLevel::Unk0x004b5060(int p_first, int p_second)
+{
+}
 
 class CDaviGameObjectNiNodeExtraData {
 public:
