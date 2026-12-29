@@ -97,3 +97,31 @@ CGOController::~CGOController()
 
 // SYNTHETIC: KNIGHTRIDER 0x0052ded0
 // CGOController::`scalar deleting destructor'
+
+class CRaceMenuWindowBaseType {
+public:
+    virtual ~CRaceMenuWindowBaseType();
+
+    char m_unk0x04[0x40];
+};
+
+// VTABLE: KNIGHTRIDER 0x006155a0
+class CRaceMenuRequesterType : public CRaceMenuWindowBaseType {
+public:
+    virtual ~CRaceMenuRequesterType();
+    void Unk0x0051dd30();
+
+    int m_unk0x44;
+    int m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051c890
+CRaceMenuRequesterType::~CRaceMenuRequesterType()
+{
+    Unk0x0051dd30();
+    m_unk0x44 = 0;
+    m_unk0x48 = -1;
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0053e0f0
+// CRaceMenuRequesterType::`scalar deleting destructor'

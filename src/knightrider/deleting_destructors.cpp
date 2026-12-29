@@ -1222,6 +1222,10 @@ CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
 // SYNTHETIC: KNIGHTRIDER 0x004f78f0
 // CEffectParticleTrailSettings::`scalar deleting destructor'
 
+struct CUnkGearSample {
+    int m_unk0x00;
+};
+
 class CUnkGearItem {
 public:
     virtual ~CUnkGearItem();
@@ -1229,9 +1233,12 @@ public:
 
 class CAudibleVehicleEngine {
 public:
+    // VTABLE: KNIGHTRIDER 0x00614b4c
     class CGearAudioSource {
     public:
         virtual ~CGearAudioSource();
+
+        DaviArray<CUnkGearSample*> m_samples; // 0x04
     };
 
     // VTABLE: KNIGHTRIDER 0x00614b54
@@ -1356,9 +1363,15 @@ CAppCameraPropertyStaticMiniMap::CTargetVisual::~CTargetVisual()
 // SYNTHETIC: KNIGHTRIDER 0x00434810
 // CAppCameraPropertyStaticMiniMap::CTargetVisual::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004fe780
+// FUNCTION: KNIGHTRIDER 0x004fe780
 CAudibleVehicleEngine::CGearAudioSource::~CGearAudioSource()
 {
+    for (int i = 0; i < m_samples.Count(); i++) {
+        if (m_samples[i]) {
+            delete m_samples[i];
+        }
+    }
+    m_samples.Clear(true);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fe760

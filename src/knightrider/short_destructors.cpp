@@ -50,7 +50,7 @@ class CUnkVehiclePart {
 public:
     ~CUnkVehiclePart();
 
-    char m_unk0x00[0xc];
+    DaviArray<void*> m_unk0x00;
 };
 
 // VTABLE: KNIGHTRIDER 0x00614f48
@@ -70,7 +70,7 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x005190d0
+// FUNCTION: KNIGHTRIDER 0x005190d0
 CUnkVehiclePart::~CUnkVehiclePart()
 {
 }

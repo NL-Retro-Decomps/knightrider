@@ -431,14 +431,6 @@ CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 // SYNTHETIC: KNIGHTRIDER 0x005266d0
 // CAITrafficGeneratorBase::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0051c890
-CRaceMenuRequesterType::~CRaceMenuRequesterType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0053e0f0
-// CRaceMenuRequesterType::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x004fcf30
 CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::~CMaterialBasedDamageSndHandleGroup()
 {
