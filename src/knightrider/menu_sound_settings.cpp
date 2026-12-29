@@ -10,9 +10,26 @@
 
 extern const float g_unk0x0060e420; // 1.0
 
+class CUnkNamedValues {
+public:
+    void Unk0x004d3400(const char* p_name, int p_value); // sound_sources_and_lookups.cpp
+
+    char m_unk0x00[0x0c];
+};
+
+class CUnkPair0x004d35a0 {
+public:
+    void Unk0x004d35a0(); // tiny_calls2.cpp
+};
+
 class CUnk0x004d2870 {
 public:
     void Unk0x004d29f0(const char* p_name, int p_value);
+
+    char m_unk0x00[0x10];
+    CUnkNamedValues m_values;     // 0x10
+    CUnkPair0x004d35a0** m_sounds; // 0x1c
+    int m_count;                  // 0x20
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
@@ -221,5 +238,15 @@ void CUnkBatch::Unk0x004e8a10()
             m_entries[i]->Unk0x004e8a70();
         }
         m_entries.Clear(false);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d29f0
+void CUnk0x004d2870::Unk0x004d29f0(const char* p_name, int p_value)
+{
+    m_values.Unk0x004d3400(p_name, p_value);
+    int count = m_count;
+    for (int i = 0; i < count; i++) {
+        m_sounds[i]->Unk0x004d35a0();
     }
 }

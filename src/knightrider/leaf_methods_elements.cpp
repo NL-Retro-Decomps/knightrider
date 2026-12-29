@@ -131,6 +131,7 @@ struct CUnkOwner {
     CUnkOwnerData* m_data; // 0x0c
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0041de40
 void Unk0x0041de40(CUnkOwner* p_owner)
 {
@@ -139,6 +140,7 @@ void Unk0x0041de40(CUnkOwner* p_owner)
     g_unk0x00659448 = reinterpret_cast<int>(found);
     g_unk0x00659444 = reinterpret_cast<int*>(found[2]);
 }
+#pragma auto_inline(on)
 
 class CLeaf0x004cc090 {
 public:
@@ -239,5 +241,66 @@ void CFormOptionsBase::Unk0x0054bd80(int* p_result)
     reinterpret_cast<CUnk0x00547230*>(this)->Unk0x0053e670(reinterpret_cast<RaceMenuResult*>(p_result));
     if (*p_result == 1) {
         *p_result = 2;
+    }
+}
+
+// Lists of listeners that are told something after the cursor of the owner is read again.
+class CUnkListener {
+public:
+    virtual void V00();
+    virtual void V04(CUnkOwner* p_owner);
+    virtual void V08(CUnkOwner* p_owner);
+    virtual void V0c(CUnkOwner* p_owner);
+    virtual void V10(CUnkOwner* p_owner, int p_unk);
+};
+
+struct CUnkListenerEntry {
+    CUnkListener* m_listener;
+    int m_unk0x04;
+};
+
+class CUnkListeners {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08(CUnkOwner* p_owner);
+
+    void Unk0x0041de80(CUnkOwner* p_owner);
+    void Unk0x0041df00(CUnkOwner* p_owner);
+    void Unk0x0041df40(CUnkOwner* p_owner, int p_unk);
+
+    char m_unk0x04[0x0c - 4];
+    CUnkListenerEntry* m_first; // 0x0c
+    int m_firstCount;           // 0x10
+    char m_unk0x14[0x24 - 0x14];
+    CUnkListenerEntry* m_second; // 0x24
+    int m_secondCount;           // 0x28
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041de80
+void CUnkListeners::Unk0x0041de80(CUnkOwner* p_owner)
+{
+    Unk0x0041de40(p_owner);
+    for (int i = 0; i < m_firstCount; i++) {
+        m_first[i].m_listener->V04(p_owner);
+    }
+    V08(p_owner);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0041df00
+void CUnkListeners::Unk0x0041df00(CUnkOwner* p_owner)
+{
+    Unk0x0041de40(p_owner);
+    for (int i = 0; i < m_firstCount; i++) {
+        m_first[i].m_listener->V0c(p_owner);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0041df40
+void CUnkListeners::Unk0x0041df40(CUnkOwner* p_owner, int p_unk)
+{
+    Unk0x0041de40(p_owner);
+    for (int i = 0; i < m_secondCount; i++) {
+        m_second[i].m_listener->V10(p_owner, p_unk);
     }
 }

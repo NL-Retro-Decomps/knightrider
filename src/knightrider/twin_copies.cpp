@@ -404,3 +404,38 @@ public:
 CScore::CScore() : m_unk0x08("player"), m_unk0x0c(0)
 {
 }
+
+struct CUnkBodyState {
+    char m_unk0x00[0x2e];
+    unsigned short m_unk0x2e;
+};
+
+struct CUnkBodyHolder {
+    char m_unk0x00[0xe8];
+    CUnkBodyState* m_state; // 0xe8
+};
+
+struct CUnkResetTarget {
+    char m_unk0x00[0x38];
+    bool m_unk0x38;
+};
+
+class CUnkResetUser {
+public:
+    void Unk0x00501310(bool p_unk);
+
+    char m_unk0x00[0x6c];
+    CUnkResetTarget* m_target; // 0x6c
+    char m_unk0x70[0xc4 - 0x70];
+    CUnkBodyHolder* m_body; // 0xc4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00501310
+void CUnkResetUser::Unk0x00501310(bool p_unk)
+{
+    m_body->m_state->m_unk0x2e = 0xffff;
+    m_target->m_unk0x38 = true;
+    if (p_unk) {
+        reinterpret_cast<CUnk0x004e5240Copy*>(m_target)->Unk0x00500510();
+    }
+}

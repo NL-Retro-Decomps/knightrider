@@ -151,7 +151,7 @@ void CUnk0x00546f50::Unk0x00546f50(int p_unk)
 
 class CUnkCallee0x0053b9a0 { // name guessed
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 class CUnk0x0053dff0 { // name guessed
@@ -488,9 +488,29 @@ int CUnk0x004dd880::Unk0x004dd8e0(int p_unk)
     return Unk0x004deb80(value, ',', p_unk);
 }
 
-// STUB: KNIGHTRIDER 0x0048f050
-void Unk0x0048f050()
+// An entry counted without the -1 on its release.
+class CUnkPlainEntry {
+public:
+    virtual ~CUnkPlainEntry();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe8 - 8];
+    unsigned int m_key; // 0xe8
+};
+
+// The comparison of one of the sorted lists: an entry's number with a key.
+// FUNCTION: KNIGHTRIDER 0x0048f050
+int Unk0x0048f050(CDaviRCPtr<CUnkPlainEntry> p_entry, const unsigned int& p_key)
 {
+    return p_key > p_entry->m_key ? -1 : p_key < p_entry->m_key;
 }
 
 class CUnk0x0048f090 {
@@ -512,7 +532,7 @@ CUnk0x0048f090::CUnk0x0048f090()
     m_unk0x04 = 0;
     m_unk0x08 = 0;
     m_unk0x0c = 0;
-    m_unk0x10 = Unk0x0048f050;
+    m_unk0x10 = reinterpret_cast<void (*)()>(Unk0x0048f050);
     m_unk0x14 = true;
 }
 
@@ -553,9 +573,11 @@ CUnk0x004d87f0::CUnk0x004d87f0()
     m_unk0x14 = true;
 }
 
-// STUB: KNIGHTRIDER 0x004dd980
-void Unk0x004dd980()
+// The comparison of a list sorted by address.
+// FUNCTION: KNIGHTRIDER 0x004dd980
+int Unk0x004dd980(CDaviRCPtr<CUnkSoundEntry> p_entry, const unsigned int& p_key)
 {
+    return p_key > reinterpret_cast<unsigned int>(p_entry.Get()) ? -1 : p_key < reinterpret_cast<unsigned int>(p_entry.Get());
 }
 
 class CUnk0x004dd960 {
@@ -577,6 +599,19 @@ CUnk0x004dd960::CUnk0x004dd960()
     m_unk0x04 = 0;
     m_unk0x08 = 0;
     m_unk0x0c = 0;
-    m_unk0x10 = Unk0x004dd980;
+    m_unk0x10 = reinterpret_cast<void (*)()>(Unk0x004dd980);
     m_unk0x14 = true;
+}
+
+class CUnkIdEntry : public CDaviRC {
+public:
+    char m_unk0x08[0x14 - 8];
+    unsigned int m_id; // 0x14
+};
+
+// The comparison of an entry's number with a key.
+// FUNCTION: KNIGHTRIDER 0x004a9cf0
+int Unk0x004a9cf0(CDaviRCPtr<CUnkIdEntry> p_entry, const unsigned int& p_key)
+{
+    return p_entry->m_id < p_key ? -1 : p_key < p_entry->m_id;
 }

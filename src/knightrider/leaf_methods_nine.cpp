@@ -455,3 +455,28 @@ float CUnkGauge::Unk0x0042f260() const
     }
     return 0.0f;
 }
+
+struct CUnkSpotSeeker {
+    int m_unk0x00;
+    int m_id;          // 0x04
+    float m_point[3];  // 0x08
+};
+
+struct CUnkFoundSpot {
+    char m_unk0x00[0x08];
+    int m_id; // 0x08
+    char m_unk0x0c[0x24 - 0x0c];
+    float m_point[3]; // 0x24
+};
+
+// The point of the closest spot that belongs to the seeker, or the seeker's own.
+// FUNCTION: KNIGHTRIDER 0x00430de0
+const float* __stdcall Unk0x00430de0(const CUnkSpotSeeker* p_seeker)
+{
+    CUnkFoundSpot* spot = reinterpret_cast<CUnkFoundSpot*>(
+        reinterpret_cast<const CUnkSpots*>(p_seeker)->Unk0x004ad2b0(p_seeker->m_point, -1));
+    if (spot && spot->m_id == p_seeker->m_id) {
+        return spot->m_point;
+    }
+    return p_seeker->m_point;
+}
