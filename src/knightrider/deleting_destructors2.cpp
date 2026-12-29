@@ -394,14 +394,27 @@ CAIGoal::CAIGoal(void* p_unk) : m_unk0x04(p_unk), m_unk0x08(false), m_unk0x09(fa
 // SYNTHETIC: KNIGHTRIDER 0x005192d0
 // CAIGoalComponent::`scalar deleting destructor'
 
-class CAIGoalComposite {
+class CUnkSubGoal {
 public:
-    virtual ~CAIGoalComposite();
+    virtual ~CUnkSubGoal();
 };
 
-// STUB: KNIGHTRIDER 0x005193a0
+class CAIGoalComposite : public CAIGoalComponent {
+public:
+    virtual ~CAIGoalComposite();
+
+    DaviArray<CUnkSubGoal*> m_goals;    // 0x04
+    DaviArray<DaviString> m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005193a0
 CAIGoalComposite::~CAIGoalComposite()
 {
+    for (int i = 0; i < m_goals.Count(); i++) {
+        delete m_goals[i];
+        m_goals[i] = 0;
+    }
+    m_goals.Clear(false);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00519380
@@ -883,14 +896,21 @@ CDaviNiDynamicShadowMap::~CDaviNiDynamicShadowMap()
 // SYNTHETIC: KNIGHTRIDER 0x006027a0
 // CDaviNiDynamicShadowMap::`scalar deleting destructor'
 
+void Unk0x004cbac0(int p_value);
+
+// VTABLE: KNIGHTRIDER 0x0061bbc0
 class CDaviNiPolygon {
 public:
     virtual ~CDaviNiPolygon();
+
+    int m_unk0x04;
+    int m_unk0x08;
 };
 
-// STUB: KNIGHTRIDER 0x00602fa0
+// FUNCTION: KNIGHTRIDER 0x00602fa0
 CDaviNiPolygon::~CDaviNiPolygon()
 {
+    Unk0x004cbac0(m_unk0x08);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00602da0
