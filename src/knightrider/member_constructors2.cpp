@@ -5,7 +5,9 @@
 #pragma auto_inline(off)
 
 // VTABLE: KNIGHTRIDER 0x00610e94
+#include "davi_array.h"
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 class CDaviNiFontMgr {
 public:
@@ -48,20 +50,35 @@ CDaviMenuAnimationManager::CDaviMenuAnimationManager() : m_unk0x04(0x0), m_unk0x
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00612a14
-class CChunkColorList {
+// What the pointers below release. name guessed
+class CUnkCounted {
 public:
-    CChunkColorList();
-    virtual ~CChunkColorList();
+    virtual ~CUnkCounted();
 
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
+// VTABLE: KNIGHTRIDER 0x00612a14
+class CChunkColorList : public CDaviObjectVirtual {
+public:
+    CChunkColorList();
+
+    int m_unk0x04;
+    DaviArray<int> m_unk0x08;
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x004aa530
+// CChunkColorList::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004aca70
-CChunkColorList::CChunkColorList() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0)
+CChunkColorList::CChunkColorList() : m_unk0x04(0x0)
 {
 }
 
@@ -176,22 +193,22 @@ CEffectParticleSkinSettings::CEffectParticleSkinSettings() : m_unk0x08(0x0), m_u
 }
 
 // VTABLE: KNIGHTRIDER 0x00614858
-class CEffectTextureJitter {
+class CEffectTextureJitter : public CDaviObjectVirtual {
 public:
     CEffectTextureJitter();
-    virtual ~CEffectTextureJitter();
 
     int m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
     int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
+    DaviArray<int> m_unk0x14;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004f98a0
+// CEffectTextureJitter::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004f9870
-CEffectTextureJitter::CEffectTextureJitter() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x3dcccccd), m_unk0x10(0x3e4ccccd), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0)
+CEffectTextureJitter::CEffectTextureJitter() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x3dcccccd), m_unk0x10(0x3e4ccccd)
 {
 }
 
@@ -238,24 +255,26 @@ CABSBrakingStrategy::CABSBrakingStrategy(int p_unk0) : CBrakingStrategy(p_unk0),
 }
 
 // VTABLE: KNIGHTRIDER 0x00614ddc
-class CGlowableObject {
+class CGlowableObject : public CDaviObjectVirtual {
 public:
     CGlowableObject();
-    virtual ~CGlowableObject();
 
     int m_unk0x04;
     char m_unk0x08;
     char m_unk0x09[0x3];
-    int m_unk0x0c;
+    CDaviRCPtr<CUnkCounted> m_unk0x0c;
     char m_unk0x10;
     char m_unk0x11[0x3];
-    int m_unk0x14;
+    CDaviRCPtr<CUnkCounted> m_unk0x14;
     int m_unk0x18;
     int m_unk0x1c;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00502ce0
+// CGlowableObject::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x00502cb0
-CGlowableObject::CGlowableObject() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x11)
+CGlowableObject::CGlowableObject() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x10(0x0), m_unk0x18(0x0), m_unk0x1c(0x11)
 {
 }
 
