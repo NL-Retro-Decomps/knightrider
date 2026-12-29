@@ -37,12 +37,18 @@ CVehicleDamageRegistration::~CVehicleDamageRegistration()
 // SYNTHETIC: KNIGHTRIDER 0x0050c470
 // CVehicleDamageRegistration::`scalar deleting destructor'
 
-class CDaviGameState {
+class CDaviGameState : public CDaviObjectVirtual {
 public:
     virtual ~CDaviGameState();
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_unk0x08;
+    CDaviRCPtr<CDaviRC> m_unk0x0c;
+    int m_unk0x10[2];
+    DaviArray<DaviString> m_unk0x18;
 };
 
-// STUB: KNIGHTRIDER 0x004be810
+// FUNCTION: KNIGHTRIDER 0x004be810
 CDaviGameState::~CDaviGameState()
 {
 }
@@ -1196,25 +1202,34 @@ CEffectParticle::~CEffectParticle()
 // SYNTHETIC: KNIGHTRIDER 0x004f2eb0
 // CEffectParticle::`scalar deleting destructor'
 
-class CEffectParticleSystemEvent {
+class CUnkOwnCounted {
 public:
-    virtual ~CEffectParticleSystemEvent();
+    void Unk0x00403d90();
 };
 
-// STUB: KNIGHTRIDER 0x004f59a0
-CEffectParticleSystemEvent::~CEffectParticleSystemEvent()
-{
-}
+struct CUnkTrailRef {
+    ~CUnkTrailRef()
+    {
+        if (m_object) {
+            m_object->Unk0x00403d90();
+        }
+    }
 
-// SYNTHETIC: KNIGHTRIDER 0x004f5980
-// CEffectParticleSystemEvent::`scalar deleting destructor'
+    CUnkOwnCounted* m_object;
+};
 
-class CEffectParticleTrailSettings {
+// VTABLE: KNIGHTRIDER 0x006146a8
+class CEffectParticleTrailSettings : public CDaviObjectVirtual {
 public:
     virtual ~CEffectParticleTrailSettings();
+
+    char m_unk0x04[0x34];
+    DaviArray<CUnkTrailRef> m_unk0x38;
+    CDaviRCPtr<CDaviRC> m_unk0x44;
+    CDaviRCPtr<CDaviRC> m_unk0x48;
 };
 
-// STUB: KNIGHTRIDER 0x004f7910
+// FUNCTION: KNIGHTRIDER 0x004f7910
 CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
 {
 }

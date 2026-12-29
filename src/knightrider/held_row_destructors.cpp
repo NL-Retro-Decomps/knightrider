@@ -120,3 +120,76 @@ CGameScore::~CGameScore()
 
 // SYNTHETIC: KNIGHTRIDER 0x00531ae0
 // CGameScore::`scalar deleting destructor'
+
+// A counted object whose release the original puts in place without the -1.
+class CUnkPlainRow {
+public:
+    virtual ~CUnkPlainRow();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// A reference to a user of an object, which deletes that object when only it and one other still use it.
+struct CUnkRowCount {
+    int m_unk0x00;
+    int m_count; // 0x04
+};
+
+class CUnkRowUsed {
+public:
+    virtual void Unk0x00(int p_flags);
+
+    CUnkRowCount* m_uses; // 0x04
+};
+
+class CUnkRowUser : public CDaviRC {
+public:
+    CUnkRowUsed* m_used; // 0x08
+};
+
+struct CUnkRowRef {
+    ~CUnkRowRef()
+    {
+        if (m_user.Get() && m_user->m_used && m_user->m_used->m_uses && m_user->m_used->m_uses->m_count - 1 == 1) {
+            m_user->m_used->Unk0x00(1);
+        }
+    }
+
+    CDaviRCPtr<CUnkRowUser> m_user;
+};
+
+// VTABLE: KNIGHTRIDER 0x00614694
+class CEffectParticleSystemEvent : public CDaviObjectVirtual {
+public:
+    CEffectParticleSystemEvent();
+    virtual ~CEffectParticleSystemEvent();
+
+    int m_unk0x04;
+    CDaviRCPtr<CUnkHeld> m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    CDaviRCPtr<CUnkPlainRow> m_unk0x14;
+    CDaviRCPtr<CUnkHeld> m_unk0x18;
+    CUnkRowRef m_unk0x1c;
+    CDaviRCPtr<CUnkHeld> m_unk0x20;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f5950
+CEffectParticleSystemEvent::CEffectParticleSystemEvent() : m_unk0x04(0), m_unk0x0c(0), m_unk0x10(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f59a0
+CEffectParticleSystemEvent::~CEffectParticleSystemEvent()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004f5980
+// CEffectParticleSystemEvent::`scalar deleting destructor'
