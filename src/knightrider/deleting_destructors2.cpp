@@ -3,16 +3,12 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
-#include "davi_rc_ptr.h"
 #include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
-
-class CDaviObjectVirtual {
-public:
-    virtual ~CDaviObjectVirtual() { }
-};
 
 // VTABLE: KNIGHTRIDER 0x00614b5c
 class CAudibleVehicleEngineOnFire : public CDaviObjectVirtual {
@@ -426,14 +422,30 @@ CAIGoalManagerBase::~CAIGoalManagerBase()
 // SYNTHETIC: KNIGHTRIDER 0x00519aa0
 // CAIGoalManagerBase::`scalar deleting destructor'
 
+class CUnkTreeItem {
+public:
+    virtual ~CUnkTreeItem();
+};
+
+// VTABLE: KNIGHTRIDER 0x0061554c
 class CRaceMenuWindowTree {
 public:
     virtual ~CRaceMenuWindowTree();
+
+    char m_unk0x04[0xc];
+    int m_unk0x10;
+    DaviArray<CUnkTreeItem*> m_items; // 0x14
 };
 
-// STUB: KNIGHTRIDER 0x0051bcf0
+// FUNCTION: KNIGHTRIDER 0x0051bcf0
 CRaceMenuWindowTree::~CRaceMenuWindowTree()
 {
+    m_unk0x10 = 0;
+    for (int i = 0; i < m_items.Count(); i++) {
+        delete m_items[i];
+        m_items[i] = 0;
+    }
+    m_items.Clear(true);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051bcd0
@@ -628,19 +640,6 @@ CAIGoalBash::~CAIGoalBash()
 // SYNTHETIC: KNIGHTRIDER 0x005227e0
 // CAIGoalBash::`scalar deleting destructor'
 
-class CGOController {
-public:
-    virtual ~CGOController();
-};
-
-// STUB: KNIGHTRIDER 0x0052def0
-CGOController::~CGOController()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0052ded0
-// CGOController::`scalar deleting destructor'
-
 #include "environmental_sound_trigger.h"
 
 // STUB: KNIGHTRIDER 0x004bb160
@@ -663,19 +662,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x0052e630
 // CDaviGameObjectCollisionFilter::`scalar deleting destructor'
 
-class CGameScore {
-public:
-    virtual ~CGameScore();
-};
-
-// STUB: KNIGHTRIDER 0x005317d0
-CGameScore::~CGameScore()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00531ae0
-// CGameScore::`scalar deleting destructor'
-
 // The class of the object that CMemoryCardGameState keeps at m_0x34. name guessed
 // As in small_methods2.cpp.
 class CMemoryCardTarget {
@@ -683,18 +669,30 @@ public:
     void Unk0x004be9a0(int p_unk0, int p_unk1);
 };
 
-class CMemoryCardGameState {
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    char m_unk0x04[0x2c];
+};
+
+// VTABLE: KNIGHTRIDER 0x006167a8
+class CMemoryCardGameState : public CDaviGameState {
 public:
     virtual ~CMemoryCardGameState();
     void VUnk0x08(int p_unk0, int p_unk1); // name guessed
 
-    char m_unk0x04[0x30]; // name guessed: the game's own members (0x00 is the vptr)
-    CMemoryCardTarget* m_unk0x34; // name guessed
+    CDaviRCPtr<CDaviRC> m_unk0x30;
+    CDaviRCPtr<CDaviRC> m_unk0x34;
+    CDaviRCPtr<CDaviRC> m_unk0x38;
+    char m_unk0x3c[0xc];
+    int m_unk0x48;
 };
 
-// STUB: KNIGHTRIDER 0x00532c20
+// FUNCTION: KNIGHTRIDER 0x00532c20
 CMemoryCardGameState::~CMemoryCardGameState()
 {
+    m_unk0x48 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00532c00
@@ -704,7 +702,7 @@ CMemoryCardGameState::~CMemoryCardGameState()
 // FUNCTION: KNIGHTRIDER 0x00532ca0
 void CMemoryCardGameState::VUnk0x08(int p_unk0, int p_unk1)
 {
-    m_unk0x34->Unk0x004be9a0(p_unk0, p_unk1);
+    reinterpret_cast<CMemoryCardTarget*>(m_unk0x34.Get())->Unk0x004be9a0(p_unk0, p_unk1);
 }
 
 class CMenuSoundManager {

@@ -93,15 +93,16 @@ CUnk0x0050e380::CUnk0x0050e380()
 
 class CGOControllerChopperType;
 
-class CUnkObject0x0052de90 {
+// The game calls it CGOController (from its RTTI).
+class CGOController {
 public:
-    CUnkObject0x0052de90(int p_unk, void* p_owner);
-    virtual ~CUnkObject0x0052de90();
+    CGOController(int p_unk, void* p_owner);
+    virtual ~CGOController();
 
     char m_unk0x04[0xcc];
 };
 
-class CGOControllerChopper : public CUnkObject0x0052de90 {
+class CGOControllerChopper : public CGOController {
 public:
     CGOControllerChopper(void* p_unk, CGOControllerChopperType* p_type);
     virtual ~CGOControllerChopper();
@@ -115,7 +116,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00435da0
 CGOControllerChopper::CGOControllerChopper(void* p_unk, CGOControllerChopperType* p_type)
-    : CUnkObject0x0052de90(reinterpret_cast<int>(p_unk), p_type), m_unk0xd0(-1), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
+    : CGOController(reinterpret_cast<int>(p_unk), p_type), m_unk0xd0(-1), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
 {
 }
 

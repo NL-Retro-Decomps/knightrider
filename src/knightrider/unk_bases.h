@@ -18,7 +18,6 @@ public:
 // The base of the respawn trigger's type (0x52e1d0) is a class of the program.
 #include "object_types.h"
 
-// VTABLE: KNIGHTRIDER 0x00614f0c
 class CVehicle;
 class CVehicleType {
 public:
