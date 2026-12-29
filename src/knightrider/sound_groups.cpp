@@ -43,6 +43,7 @@ class CUnkSoundGroups {
 public:
     void Unk0x004d3080(const DaviString& p_name);
     void Unk0x004d3140(CDaviSettingList* p_file);
+    void Unk0x0043bdd0(bool p_free);
 
     CUnkSoundGroup* m_items; // 0x00
     int m_count;             // 0x04
@@ -67,6 +68,24 @@ void CUnkSoundGroups::Unk0x004d3080(const DaviString& p_name)
     }
     new (m_items + m_count) CUnkSoundGroup(group);
     m_count++;
+}
+
+// FUNCTION: KNIGHTRIDER 0x0043bdd0
+void CUnkSoundGroups::Unk0x0043bdd0(bool p_free)
+{
+    CUnkSoundGroup* end = m_items + m_count;
+    for (CUnkSoundGroup* item = m_items; item != end; item++) {
+        item->~CUnkSoundGroup();
+    }
+    if (p_free) {
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+    else {
+        m_count = 0;
+    }
 }
 
 #pragma auto_inline(on)
