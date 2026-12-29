@@ -229,12 +229,20 @@ CDaviVehicleLODInfo::~CDaviVehicleLODInfo()
 // SYNTHETIC: KNIGHTRIDER 0x00502760
 // CDaviVehicleLODInfo::`scalar deleting destructor'
 
+class CVehicleDamageRegistration {
+public:
+    virtual ~CVehicleDamageRegistration();
+};
+
 class CVehicleCollisionHandler {
 public:
     virtual ~CVehicleCollisionHandler();
+
+    char m_unk0x04[0x34];
+    CVehicleDamageRegistration m_unk0x38;
 };
 
-// STUB: KNIGHTRIDER 0x0050b460
+// FUNCTION: KNIGHTRIDER 0x0050b460
 CVehicleCollisionHandler::~CVehicleCollisionHandler()
 {
 }
@@ -263,14 +271,65 @@ CVehicleControllerStrategy::~CVehicleControllerStrategy()
 // SYNTHETIC: KNIGHTRIDER 0x0050ba90
 // CVehicleControllerStrategy::`scalar deleting destructor'
 
-class CVehicleDriver {
-public:
-    virtual ~CVehicleDriver();
+struct CUnkDriverRecord {
+    int m_unk0x00;
 };
 
-// STUB: KNIGHTRIDER 0x0050da20
+struct CUnkDriverCount {
+    int m_unk0x00;
+    int m_count; // 0x04
+};
+
+class CUnkDriverUsed {
+public:
+    virtual void Unk0x00(int p_flags);
+
+    CUnkDriverCount* m_uses; // 0x04
+};
+
+class CUnkDriverUser : public CDaviRC {
+public:
+    CUnkDriverUsed* m_used; // 0x08
+};
+
+// A reference to a user of an object, which deletes that object when only it and one other still use it.
+struct CUnkDriverRef {
+    ~CUnkDriverRef()
+    {
+        if (m_user.Get() && m_user->m_used && m_user->m_used->m_uses && m_user->m_used->m_uses->m_count - 1 == 1) {
+            m_user->m_used->Unk0x00(1);
+        }
+    }
+
+    CDaviRCPtr<CUnkDriverUser> m_user;
+};
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xd4];
+};
+
+// VTABLE: KNIGHTRIDER 0x006151b8
+class CVehicleDriver : public CDaviGameObject {
+public:
+    virtual ~CVehicleDriver();
+
+    CUnkDriverRef m_unk0xd8;
+    CDaviRCPtr<CDaviRC> m_unk0xdc;
+    char m_unk0xe0[0x18];
+    DaviArray<CUnkDriverRecord*> m_records; // 0xf8
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050da20
 CVehicleDriver::~CVehicleDriver()
 {
+    for (int i = 0; i < m_records.Count(); i++) {
+        delete m_records[i];
+        m_records[i] = 0;
+    }
+    m_records.Clear(false);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0050da00
@@ -663,11 +722,6 @@ CAIGoalBash::~CAIGoalBash()
 
 #include "environmental_sound_trigger.h"
 
-// STUB: KNIGHTRIDER 0x004bb160
-CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
-{
-}
-
 CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger()
 {
 }
@@ -798,17 +852,53 @@ NiProperty::~NiProperty()
 // SYNTHETIC: KNIGHTRIDER 0x0053c570
 // NiProperty::`scalar deleting destructor'
 
-class CDaviNiCorona {
+// A counted object without the -1 on its release.
+class CUnkPlainShared {
 public:
-    virtual ~CDaviNiCorona();
+    virtual ~CUnkPlainShared();
 
-public:
-    void* Unk0x005ff140();
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x005ff170
+class CUnkCoronaPart {
+public:
+    void Unk0x005ffe20();
+};
+
+class CUnkNiBase0x0056ad60 {
+public:
+    virtual ~CUnkNiBase0x0056ad60();
+
+    char m_unk0x04[0xdc];
+};
+
+// VTABLE: KNIGHTRIDER 0x0061bad8
+class CDaviNiCorona : public CUnkNiBase0x0056ad60 {
+public:
+    virtual ~CDaviNiCorona();
+    void* Unk0x005ff140();
+
+    CUnkCoronaPart* m_parts[4]; // 0xe0
+    char m_unk0xf0[0x8c];
+    CDaviRCPtr<CUnkPlainShared> m_unk0x17c;
+    CDaviRCPtr<CUnkPlainShared> m_unk0x180;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005ff170
 CDaviNiCorona::~CDaviNiCorona()
 {
+    for (int i = 0; i < 4; i++) {
+        if (m_parts[i]) {
+            m_parts[i]->Unk0x005ffe20();
+        }
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x005ff150
@@ -915,21 +1005,6 @@ CDaviNiPolygon::~CDaviNiPolygon()
 
 // SYNTHETIC: KNIGHTRIDER 0x00602da0
 // CDaviNiPolygon::`scalar deleting destructor'
-
-// A counted object without the -1 on its release.
-class CUnkPlainShared {
-public:
-    virtual ~CUnkPlainShared();
-
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-};
 
 // VTABLE: KNIGHTRIDER 0x0061bbec
 class CDaviNiRealDynamicShadowMap : public CDaviNiDynamicShadowMap {
