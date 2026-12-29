@@ -2,6 +2,8 @@
 // others are the game's (from its RTTI); member names are ours. The classes are declared here with their base,
 // and with their size only in the files that create them.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include "davi_string.h"
 
 class CDaviGameObjectSPOStartEndType;
@@ -61,7 +63,7 @@ public:
     bool m_unk0xc4;
     DaviString m_unk0xc8;
     int m_unk0xcc;
-    int m_unk0xd0;
+    CDaviRCPtr<CDaviRC> m_unk0xd0;
 };
 
 // The game calls it CGOController (from its RTTI).
@@ -110,6 +112,9 @@ CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
     : CDaviGameObject(p_unk, p_type), m_unk0xc4(0), m_unk0xc8(0)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x004efa90
+// CEffect::`scalar deleting destructor'
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e9000
@@ -360,20 +365,38 @@ CEffectDeformer::CEffectDeformer(void* p_unk, CEffectDeformerType* p_type)
 {
 }
 
+// What this holds on to counts its references itself; its release does not mark the count.
+class CUnkPlanetPart {
+public:
+    virtual ~CUnkPlanetPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 class CEffectPlanetoidType;
 
 // VTABLE: KNIGHTRIDER 0x00614780
 class CEffectPlanetoid : public CEffect {
 public:
     CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type);
-    virtual ~CEffectPlanetoid();
 
-    int m_unk0xd4;
+    CDaviRCPtr<CUnkPlanetPart> m_unk0xd4;
     CUnkTriple3 m_unk0xd8;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004f9230
+// CEffectPlanetoid::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004f91e0
 CEffectPlanetoid::CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(g_unk0x0065ce60)
+    : CEffect(p_unk, p_type), m_unk0xd8(g_unk0x0065ce60)
 {
 }

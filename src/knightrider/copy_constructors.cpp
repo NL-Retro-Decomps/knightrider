@@ -1,6 +1,7 @@
 // Constructors with the same shape as ones matched elsewhere. CGOSafepointTrigger, CEffectAnimatedCorona and
 // CDaviStringPool are the game's names (from their RTTI); parameter types and members are ours.
 
+#include "davi_rc_ptr.h"
 #include "davi_rc.h"
 #include "davi_sorted_array.h"
 #include "davi_string.h"
@@ -20,12 +21,50 @@ public:
     char m_unk0x09[0xdf];
 };
 
-class CEffect {
+class CUnkCorona {
+public:
+    virtual void Delete(int p_flags);
+
+    CDaviRC* m_proxy; // 0x04
+};
+
+class CUnkCoronaProxy : public CDaviRC {
+public:
+    CUnkCorona* m_object; // 0x08
+};
+
+// A pointer to an object that empties when the object goes, as in menu_label_events.cpp.
+template <class T>
+class CDaviObjectPtr {
+public:
+    CDaviObjectPtr() {}
+    ~CDaviObjectPtr()
+    {
+        if (m_proxy.Get() && m_proxy->m_object) {
+            T* object = m_proxy->m_object;
+            if (object->m_proxy && object->m_proxy->Refs() - 1 == 1) {
+                object->Delete(1);
+            }
+        }
+    }
+
+    CDaviRCPtr<CUnkCoronaProxy> m_proxy; // 0x00
+};
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xc4];
+};
+
+class CEffect : public CDaviGameObject {
 public:
     CEffect(void* p_unk, void* p_type);
-    virtual ~CEffect();
 
-    char m_unk0x04[0xd0];
+    DaviString m_unk0xc8;
+    int m_unk0xcc;
+    CDaviRCPtr<CDaviRC> m_unk0xd0;
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f310
@@ -39,9 +78,12 @@ class CEffectAnimatedCorona : public CEffect {
 public:
     CEffectAnimatedCorona(void* p_unk, CEffectAnimatedCoronaType* p_type);
 
-    int m_unk0xd4;
-    int m_unk0xd8;
+    CDaviRCPtr<CDaviRC> m_unk0xd4;
+    CDaviObjectPtr<CUnkCorona> m_unk0xd8;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004ead50
+// CEffectAnimatedCorona::`scalar deleting destructor'
 
 struct CUnkPooledString;
 
@@ -72,7 +114,7 @@ CGOSafepointTrigger::CGOSafepointTrigger(void* p_unk, CGOSafepointTriggerType* p
 
 // FUNCTION: KNIGHTRIDER 0x004ead20
 CEffectAnimatedCorona::CEffectAnimatedCorona(void* p_unk, CEffectAnimatedCoronaType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0)
+    : CEffect(p_unk, p_type)
 {
 }
 

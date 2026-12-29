@@ -1,6 +1,7 @@
 // Constructors of reference counted classes: pairs, scores, tables, menu animation references and others. The
 // class names are the game's (from its RTTI); the member names are ours and many types are not known.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -91,6 +92,147 @@ CFixedTable::CFixedTable(const DaviString& p_name)
 {
 }
 
+class CUnkVendorItem {
+public:
+    virtual ~CUnkVendorItem();
+};
+
+// What the camera holds counts its references itself; its release does not mark the count.
+class CUnkCameraPart {
+public:
+    virtual ~CUnkCameraPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkCameraNode {
+public:
+    virtual ~CUnkCameraNode();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0x174];
+    CDaviRCPtr<CUnkCameraPart> m_unk0x17c;
+};
+
+// VTABLE: KNIGHTRIDER 0x00610ec4
+class CDaviNiCamera : public CDaviRC {
+public:
+    CDaviNiCamera();
+    virtual ~CDaviNiCamera();
+
+    CDaviRCPtr<CUnkCameraNode> m_unk0x08;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviNiCamera::CDaviNiCamera()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004853d0
+// CDaviNiCamera::`scalar deleting destructor'
+
+CDaviNiCamera::~CDaviNiCamera()
+{
+    CUnkCameraNode* node = m_unk0x08.Get();
+    if (node) {
+        node->m_unk0x17c = 0;
+    }
+}
+
+// VTABLE: KNIGHTRIDER 0x00610e9c
+class CDaviNiFontTextMgr {
+public:
+    CDaviNiFontTextMgr();
+    virtual ~CDaviNiFontTextMgr() {}
+
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x04;
+    int m_unk0x10;
+    CDaviRCPtr<CDaviRC> m_unk0x14;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviNiFontTextMgr::CDaviNiFontTextMgr()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00488a00
+// CDaviNiFontTextMgr::`scalar deleting destructor'
+
+class CUnkShadowItem {
+public:
+    virtual ~CUnkShadowItem();
+};
+
+class CUnkShadowTarget {
+public:
+    virtual void Delete(int p_flags);
+
+    CDaviRC* m_proxy; // 0x04
+};
+
+class CUnkShadowTargetProxy : public CDaviRC {
+public:
+    CUnkShadowTarget* m_object; // 0x08
+};
+
+// A pointer to an object that empties when the object goes, as in menu_label_events.cpp.
+template <class T>
+class CDaviObjectPtr {
+public:
+    ~CDaviObjectPtr()
+    {
+        if (m_proxy.Get() && m_proxy->m_object) {
+            T* object = m_proxy->m_object;
+            if (object->m_proxy && object->m_proxy->Refs() - 1 == 1) {
+                object->Delete(1);
+            }
+        }
+    }
+
+    CDaviRCPtr<CUnkShadowTargetProxy> m_proxy; // 0x00
+};
+
+// VTABLE: KNIGHTRIDER 0x006130d4
+class CDaviGameObjectLightingProperty : public CDaviObjectVirtual {
+public:
+    CDaviGameObjectLightingProperty();
+    virtual ~CDaviGameObjectLightingProperty();
+
+    char m_unk0x04[0x14];
+    CUnkShadowItem* m_shadow; // 0x18
+    char m_unk0x1c[0x40];
+    CDaviObjectPtr<CUnkShadowTarget> m_unk0x5c;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviGameObjectLightingProperty::CDaviGameObjectLightingProperty()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004ba0e0
+// CDaviGameObjectLightingProperty::`scalar deleting destructor'
+
+CDaviGameObjectLightingProperty::~CDaviGameObjectLightingProperty()
+{
+    delete m_shadow;
+}
+
 // VTABLE: KNIGHTRIDER 0x00610eac
 class CDaviNiDeviceVendor : public CDaviRC {
 public:
@@ -98,9 +240,7 @@ public:
     virtual ~CDaviNiDeviceVendor();
 
     DaviString m_name; // 0x08
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
+    DaviArray<CUnkVendorItem*> m_unk0x0c;
     int m_unk0x18;
     int m_unk0x1c;
     int m_unk0x20;
@@ -108,8 +248,20 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00486120
 CDaviNiDeviceVendor::CDaviNiDeviceVendor(const DaviString& p_name)
-    : m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+    : m_name(p_name), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
 {
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00486160
+// CDaviNiDeviceVendor::`scalar deleting destructor'
+
+CDaviNiDeviceVendor::~CDaviNiDeviceVendor()
+{
+    for (int i = 0; i < m_unk0x0c.Count(); i++) {
+        delete m_unk0x0c[i];
+        m_unk0x0c[i] = 0;
+    }
+    m_unk0x0c.Clear(false);
 }
 
 class CDaviGameLevelVizMgr : public CDaviRC {
@@ -192,29 +344,56 @@ CMenuSoundManager::CMenuSoundManager()
 {
 }
 
+// The elements' destructor is called, not put in place.
+class CFixedProperty;
+
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr();
+
+    CFixedProperty* m_object;
+};
+
+// What these hold counts its references itself; its release does not mark the count.
+class CUnkScenePart {
+public:
+    virtual ~CUnkScenePart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x00610ef0
 class CDaviNiScene : public CDaviRC {
 public:
     CDaviNiScene();
-    virtual ~CDaviNiScene();
+    virtual ~CDaviNiScene() {}
 
-    int m_unk0x08;
+    CDaviRCPtr<CUnkScenePart> m_unk0x08;
     int m_unk0x0c;
     bool m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    CDaviRCPtr<CUnkScenePart> m_unk0x20;
     bool m_unk0x24;
     bool m_unk0x25;
     float m_unk0x28;
     DaviString m_unk0x2c;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00489f90
+// CDaviNiScene::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x00489f40
 CDaviNiScene::CDaviNiScene()
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(false), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
-      m_unk0x24(true), m_unk0x25(true), m_unk0x28(10.0f)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(false), m_unk0x20(0), m_unk0x24(true), m_unk0x25(true), m_unk0x28(10.0f)
 {
 }
 
