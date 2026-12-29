@@ -8,6 +8,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "vehicle_sirene_adapter.h"
 
 extern int g_unk0x0065bc58; // defined in leaf_getters_50.cpp
 extern int g_unk0x0065bc5c;
@@ -33,20 +34,6 @@ CVehicleCoronaAdapter::CVehicleCoronaAdapter(const DaviString& p_name)
       m_unk0x1c(0)
 {
 }
-
-// VTABLE: KNIGHTRIDER 0x00615340
-class CVehicleSireneAdapter : public CDaviRC {
-public:
-    CVehicleSireneAdapter(const DaviString& p_name);
-    virtual ~CVehicleSireneAdapter();
-
-    DaviString m_name; // 0x08
-    bool m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
-};
 
 // FUNCTION: KNIGHTRIDER 0x00514ac0
 CVehicleSireneAdapter::CVehicleSireneAdapter(const DaviString& p_name)
