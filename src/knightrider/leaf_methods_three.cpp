@@ -2566,6 +2566,7 @@ void CUnkStoredText::Unk0x004d1d60(CUnkArchive* p_archive)
     p_archive->Unk0x0059aec0(&m_unk0x04);
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d1db0
 void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
 {
@@ -2574,6 +2575,7 @@ void CUnkStoredText::Unk0x004d1db0(CUnkArchive* p_archive)
     p_archive->m_out->Write(m_text, size);
     p_archive->Unk0x0059af30(&m_unk0x04);
 }
+#pragma auto_inline(on)
 
 struct CUnkFourWords {
     int m_a;
@@ -4029,5 +4031,175 @@ void CDaviGameObjectGraphicalVehicle::Unk0x00494820(void* p_unk)
     Body()->Unk0x00490e50(p_unk);
     m_shadow->Unk0x00490e50(p_unk);
     Unk0x004b74a0(p_unk);
+}
+
+class CUnkCallee0x00488630 {
+public:
+    bool Unk0x00488630(const DaviString* p_unk);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00488630
+bool CUnkCallee0x00488630::Unk0x00488630(const DaviString* p_unk)
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+class CUnkColoured {
+public:
+    bool Unk0x004888b0(float p_a, float p_b, float p_c, float p_d);
+
+    char m_unk0x00[0x1c];
+    DaviString m_text; // 0x1c
+    char m_unk0x20[0x4c - 0x20];
+    float m_a; // 0x4c
+    float m_b; // 0x50
+    float m_c; // 0x54
+    float m_d; // 0x58
+    char m_unk0x5c[0x68 - 0x5c];
+    bool m_changed; // 0x68
+};
+
+// Does not match yet: two registers are swapped.
+// FUNCTION: KNIGHTRIDER 0x004888b0
+bool CUnkColoured::Unk0x004888b0(float p_a, float p_b, float p_c, float p_d)
+{
+    bool result = true;
+    if (p_a != m_a || p_b != m_b || p_c != m_c || p_d != m_d) {
+        m_changed = result;
+        m_a = p_a;
+        m_b = p_b;
+        m_c = p_c;
+        m_d = p_d;
+        result = reinterpret_cast<CUnkCallee0x00488630*>(this)->Unk0x00488630(&m_text);
+    }
+    return result;
+}
+
+struct CUnkThirteen {
+    int m_values[13];
+};
+
+struct CUnkPlacedRecord {
+    CUnkPlacedRecord(const CUnkPlacedRecord& p_other);
+
+    CUnkTagged m_tag;    // 0x00
+    int m_unk0x04;
+    CUnkThirteen m_body; // 0x08
+    bool m_first;        // 0x3c
+    bool m_second;       // 0x3d
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    CUnkThree m_place; // 0x54
+};
+
+// Does not match yet: one address is computed earlier.
+// FUNCTION: KNIGHTRIDER 0x00518160
+CUnkPlacedRecord::CUnkPlacedRecord(const CUnkPlacedRecord& p_other)
+    : m_tag(p_other.m_tag), m_unk0x04(p_other.m_unk0x04), m_body(p_other.m_body), m_first(p_other.m_first),
+      m_second(p_other.m_second), m_unk0x40(p_other.m_unk0x40), m_unk0x44(p_other.m_unk0x44),
+      m_unk0x48(p_other.m_unk0x48), m_unk0x4c(p_other.m_unk0x4c), m_unk0x50(p_other.m_unk0x50),
+      m_place(p_other.m_place)
+{
+}
+
+class CUnk0x004e99b0 {
+public:
+    int Unk0x004e99a0(); // effect_updates.cpp
+};
+
+class CUnkTimedSound {
+public:
+    void Unk0x004ebc40(CUnkStep0x04* p_step);
+    void Unk0x004ebba0();
+
+    char m_unk0x00[0xc4];
+    bool m_on; // 0xc4
+    char m_unk0xc5[0xd4 - 0xc5];
+    int m_sound; // 0xd4
+    int m_unk0xd8;
+    float m_limit;  // 0xdc
+    float m_passed; // 0xe0
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ebba0
+void CUnkTimedSound::Unk0x004ebba0()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004ebc40
+void CUnkTimedSound::Unk0x004ebc40(CUnkStep0x04* p_step)
+{
+    if (m_on) {
+        if (m_sound != -1) {
+            m_passed += p_step->m_passed;
+            if (m_passed > m_limit && !(m_limit < 0.0f)) {
+                reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_sounds[m_sound]->Unk0x004d36b0();
+            }
+        }
+        Unk0x004ebba0();
+    }
+    reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
+}
+
+struct CUnkStoredTexts {
+    CUnkStoredText* m_items;
+    int m_count; // 0x04
+};
+
+class CUnkTextSaver {
+public:
+    void Unk0x004d2050(CUnkArchive* p_archive);
+    void Unk0x0056c4a0(CUnkArchive* p_archive);
+    int Count() const { return m_texts ? m_texts->m_count : 0; }
+
+    char m_unk0x00[0xe0];
+    CUnkStoredTexts* m_texts; // 0xe0
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056c4a0
+void CUnkTextSaver::Unk0x0056c4a0(CUnkArchive* p_archive)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original does not set the count to zero on its own branch.
+// FUNCTION: KNIGHTRIDER 0x004d2050
+void CUnkTextSaver::Unk0x004d2050(CUnkArchive* p_archive)
+{
+    Unk0x0056c4a0(p_archive);
+    int count = Count();
+    p_archive->m_out->Write(&count, 4);
+    for (int i = 0; i < count; i++) {
+        m_texts->m_items[i].Unk0x004d1db0(p_archive);
+    }
+}
+
+class CDaviGameObjectWaypoint {
+public:
+    bool Unk0x004ab890(int p_unk); // scene_object_casts.cpp
+};
+
+bool Unk0x0051b580(CDaviGameObjectWaypoint* p_from, float p_distance, CDaviGameObjectWaypoint* p_to, float p_limit,
+                  bool p_check, int p_id);
+
+// FUNCTION: KNIGHTRIDER 0x0051b580
+bool Unk0x0051b580(CDaviGameObjectWaypoint* p_from, float p_distance, CDaviGameObjectWaypoint* p_to, float p_limit,
+                  bool p_check, int p_id)
+{
+    if (!p_to) {
+        return true;
+    }
+    if (p_check && p_from->Unk0x004ab890(p_id) && !p_to->Unk0x004ab890(p_id)) {
+        return true;
+    }
+    return p_distance * 0.95f > p_limit ? 1 : 0;
 }
 

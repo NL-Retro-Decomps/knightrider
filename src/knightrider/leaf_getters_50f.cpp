@@ -9,7 +9,7 @@ bool Unk0x00432cd0();
 class CUnk0x00510320 { public: int Unk0x00510320(); };
 class CUnkCallee0x00489640 { public: void Unk0x00489640(); };
 class CUnkCallee0x004c7580 { public: void Unk0x004c7580(); };
-class CUnkCallee0x00488630 { public: void Unk0x00488630(const DaviString* p_unk); };
+class CUnkCallee0x00488630 { public: bool Unk0x00488630(const DaviString* p_unk); };
 
 
 class CLeaf0x00421ca0 { // name guessed
