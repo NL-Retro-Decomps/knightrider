@@ -3927,3 +3927,107 @@ void CUnkGearShifter::Unk0x00433080(int p_time)
     }
 }
 
+#pragma pack(push, 2)
+struct CUnkTenBytes {
+    int m_a;
+    int m_b;
+    short m_c;
+};
+#pragma pack(pop)
+
+// TEMPLATE: KNIGHTRIDER 0x004b3f70
+// DaviArray<CUnkTenBytes>::Reserve
+template class DaviArray<CUnkTenBytes>;
+
+bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
+
+// Applies the word of a command to a setting.
+// Does not match yet: the original leaves the upper part of eax alone at the last return.
+// FUNCTION: KNIGHTRIDER 0x004b7ec0
+bool Unk0x004b7ec0(bool p_value, const DaviString& p_word)
+{
+    if (!_stricmp(p_word.Text(), "Collide")) {
+        return p_value;
+    }
+    if (!_stricmp(p_word.Text(), "on")) {
+        return !p_value;
+    }
+    if (!_stricmp(p_word.Text(), "off")) {
+        return p_value;
+    }
+    return _stricmp(p_word.Text(), "toggle") == 0;
+}
+
+class CUnkStateTarget : public CDaviRC {
+public:
+    void Unk0x0041de70(void* p_unk); // menu_and_state_forwards.cpp
+
+    char m_unk0x08[0x14 - 8];
+    bool m_wide; // 0x14
+};
+
+class CUnkTargetScreen {
+public:
+    void Unk0x00414290(void* p_event);
+    void Unk0x004151c0(void* p_event);
+    void Unk0x00414360(void* p_event);
+    CDaviRCPtr<CUnkStateTarget> Target() const { return m_target; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkStateTarget> m_target; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004151c0
+void CUnkTargetScreen::Unk0x004151c0(void* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00414360
+void CUnkTargetScreen::Unk0x00414360(void* p_event)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00414290
+void CUnkTargetScreen::Unk0x00414290(void* p_event)
+{
+    Target()->Unk0x0041de70(p_event);
+    if (Target()->m_wide) {
+        Unk0x004151c0(p_event);
+        Unk0x00414360(p_event);
+    }
+}
+
+class CUnkVehiclePart : public CDaviRC {
+public:
+    void Unk0x00490e50(void* p_unk);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00490e50
+void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CDaviGameObjectGraphicalVehicle {
+public:
+    void Unk0x00494820(void* p_unk);
+    void* Unk0x004b74a0(void* p_unk); // object_factories3.cpp
+    CDaviRCPtr<CUnkVehiclePart> Body() const { return m_body; }
+
+    char m_unk0x00[0xc4];
+    CDaviRCPtr<CUnkVehiclePart> m_body; // 0xc4
+    char m_unk0xc8[0x3cc - 0xc8];
+    CUnkVehiclePart* m_shadow; // 0x3cc
+};
+
+// FUNCTION: KNIGHTRIDER 0x00494820
+void CDaviGameObjectGraphicalVehicle::Unk0x00494820(void* p_unk)
+{
+    Body()->Unk0x00490e50(p_unk);
+    m_shadow->Unk0x00490e50(p_unk);
+    Unk0x004b74a0(p_unk);
+}
+
