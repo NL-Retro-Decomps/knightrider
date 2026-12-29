@@ -97,3 +97,34 @@ CAppCameraPropertyStaticMissionResultView::~CAppCameraPropertyStaticMissionResul
 // CAppCameraPropertyStaticMissionResultView::`scalar deleting destructor'
 
 #pragma auto_inline(on)
+
+class CUnkCallee0x00488630 {
+public:
+    bool Unk0x00488630(const DaviString* p_unk);
+};
+
+class CUnkChunkView : public CDaviCameraPropertyStatic {
+public:
+    void Unk0x00404350(void* p_unk);
+
+    char m_unk0x0c[0x10 - sizeof(CDaviCameraPropertyStatic)];
+    CUnkCallee0x00488630* m_output; // 0x10
+};
+
+// Shows the number of the chunk the target is in, or "-" outside one.
+// FUNCTION: KNIGHTRIDER 0x00404350
+void CUnkChunkView::Unk0x00404350(void* p_unk)
+{
+    DaviString text("");
+    text += "Chunk: #";
+    char* state = reinterpret_cast<char*>(Unk0x004076e0(p_unk));
+    char* chunk = *reinterpret_cast<char**>(state + 0x254);
+    if (!chunk) {
+        text += "-";
+    }
+    else {
+        text += DaviString::Format("%d", *reinterpret_cast<int*>(chunk + 8));
+    }
+    m_output->Unk0x00488630(&text);
+}
+

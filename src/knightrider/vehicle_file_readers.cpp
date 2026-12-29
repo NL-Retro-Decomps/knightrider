@@ -93,3 +93,23 @@ void CUnkPlaceSaver::Unk0x00417b20(const CUnkPlaceRequest* p_request)
         reinterpret_cast<CDaviIniDiskFile*>(p_request->m_application->Unk0x00483ec0())->Save();
     }
 }
+
+struct CUnkTemplatedVehicle {
+    char m_unk0x00[0x294];
+    int m_number; // 0x294
+    char m_unk0x298[0x2a4 - 0x298];
+    DaviString m_name; // 0x2a4
+};
+
+// The physics template of a vehicle, of its own number or of number 0.
+// FUNCTION: KNIGHTRIDER 0x00410d00
+DaviString Unk0x00410d00(CUnkTemplatedVehicle* p_vehicle, bool p_numbered)
+{
+    DaviString name;
+    name = p_vehicle->m_name;
+    int number = p_vehicle->m_number;
+    DaviString result;
+    Unk0x004c0d40(name, p_numbered ? number : 0, result);
+    return result;
+}
+
