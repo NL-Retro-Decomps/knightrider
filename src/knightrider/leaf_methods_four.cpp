@@ -289,10 +289,12 @@ public:
     int m_unk0x10;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00530880
 CUnkNamed0x00530880::CUnkNamed0x00530880() : m_name(""), m_unk0x0c(2), m_unk0x10(0)
 {
 }
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x00614494
 class CUnkNamed0x004efae0 : public CDaviRC {
@@ -350,4 +352,36 @@ CUnkNumberedEntry* CUnkNumberedEntries::Unk0x0051c740(int p_number)
         }
     }
     return 0;
+}
+
+// Between the named object and the saved game there is a class that only keeps these three.
+class CUnkSaveBase : public CUnkNamed0x00530880 {
+public:
+    CUnkSaveBase(int p_owner) : m_unk0x14(false), m_unk0x18(0x2e), m_owner(p_owner) {}
+
+    bool m_unk0x14;
+    int m_unk0x18;
+    int m_owner; // 0x1c
+};
+
+int Unk0x00484500();
+
+class CUnk0x004844c0 {
+public:
+    DaviString Unk0x004844c0(const DaviString& p_name, const DaviString& p_folder); // car_settings.cpp
+};
+
+// VTABLE: KNIGHTRIDER 0x0061662c
+class CAppSaveGame : public CUnkSaveBase {
+public:
+    CAppSaveGame(int p_owner);
+    virtual ~CAppSaveGame();
+};
+
+// The file is savegame.usr in the common folder. Does not match yet: the strings get other places on the stack.
+// FUNCTION: KNIGHTRIDER 0x0052f1a0
+CAppSaveGame::CAppSaveGame(int p_owner) : CUnkSaveBase(p_owner)
+{
+    m_name = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())
+                 ->Unk0x004844c0(DaviString("savegame.usr"), DaviString("Common"));
 }

@@ -74,3 +74,44 @@ CStaticCameraTarget::CStaticCameraTarget(void* p_name, CStaticCameraTargetType* 
     : CDaviGameObject(p_name, p_type), m_unk0xc4(g_unk0x00631e44)
 {
 }
+
+class CGOPopUpMarkerType;
+
+struct CUnkMarkerSettings {
+    CUnkMarkerSettings()
+        : m_unk0x00(true), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(10), m_unk0x10(10.0f), m_unk0x14(5.0f), m_unk0x18(-1)
+    {
+    }
+
+    bool m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    float m_unk0x10;
+    float m_unk0x14;
+    int m_unk0x18;
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f218
+class CGOPopUpMarker : public CDaviGameObject {
+public:
+    CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type);
+    virtual ~CGOPopUpMarker();
+
+    CUnkMarkerSettings m_settings; // 0xc4
+    int m_unk0xe0;
+    bool m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    int m_unk0xfc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00425030
+CGOPopUpMarker::CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type)
+    : CDaviGameObject(p_name, p_type), m_unk0xe0(0), m_unk0xe4(false), m_unk0xe8(0), m_unk0xec(0), m_unk0xf0(0),
+      m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0)
+{
+}
