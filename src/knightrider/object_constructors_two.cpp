@@ -91,11 +91,6 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004c6160
-CDaviDirectInputDevice::CDaviDirectInputDevice()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004c87d0
 CDaviKeyboardDevice::CDaviKeyboardDevice() : m_unk0x80(0), m_unk0x184(false)
 {

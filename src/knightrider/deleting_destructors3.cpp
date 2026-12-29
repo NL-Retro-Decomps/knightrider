@@ -78,8 +78,16 @@ IVP_Collision_Filter::~IVP_Collision_Filter()
 // VTABLE: KNIGHTRIDER 0x00613620
 class CPhysicalCollisionFilter : public IVP_Collision_Filter {
 public:
+    CPhysicalCollisionFilter(void* p_owner);
     virtual ~CPhysicalCollisionFilter();
+
+    void* m_owner; // 0x04
 };
+
+// FUNCTION: KNIGHTRIDER 0x004cc120
+CPhysicalCollisionFilter::CPhysicalCollisionFilter(void* p_owner) : m_owner(p_owner)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004cc0f0
 CPhysicalCollisionFilter::~CPhysicalCollisionFilter()
@@ -113,14 +121,21 @@ public:
 
 class CDaviGameObjectPhysics {
 public:
+    CDaviGameObjectPhysics();
     virtual ~CDaviGameObjectPhysics();
 
     int m_unk0x04;
-    int m_unk0x08;
+    bool m_unk0x08;
     CUnkPhysicsShape* m_shape; // 0x0c
     int m_unk0x10;
     CUnkPhysicsBody* m_body; // 0x14
 };
+
+// FUNCTION: KNIGHTRIDER 0x004bb490
+CDaviGameObjectPhysics::CDaviGameObjectPhysics()
+    : m_unk0x04(0), m_unk0x08(false), m_shape(0), m_unk0x10(0), m_body(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004bb4b0
 CDaviGameObjectPhysics::~CDaviGameObjectPhysics()
@@ -136,8 +151,19 @@ CDaviGameObjectPhysics::~CDaviGameObjectPhysics()
 // VTABLE: KNIGHTRIDER 0x00615ea0
 class CCheapPhysicalVehicle : public CDaviGameObjectPhysics {
 public:
+    CCheapPhysicalVehicle();
     virtual ~CCheapPhysicalVehicle();
+
+    int m_unk0x18[6];
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
 };
+
+// FUNCTION: KNIGHTRIDER 0x00527830
+CCheapPhysicalVehicle::CCheapPhysicalVehicle() : m_unk0x30(0), m_unk0x34(0), m_unk0x38(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00527870
 CCheapPhysicalVehicle::~CCheapPhysicalVehicle()

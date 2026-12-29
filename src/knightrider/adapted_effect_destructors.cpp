@@ -95,6 +95,7 @@ CFormBaseRequester::CFormBaseRequester()
 
 class CRaceMenuWindowBaseType {
 public:
+    CRaceMenuWindowBaseType(const DaviString& p_name); // effect_gearbox_constructors.cpp
     virtual ~CRaceMenuWindowBaseType();
 
     char m_unk0x04[0x40];
@@ -108,11 +109,17 @@ public:
 // VTABLE: KNIGHTRIDER 0x00615848
 class CRaceMenuWindowType : public CRaceMenuWindowBaseType {
 public:
+    CRaceMenuWindowType(const DaviString& p_name);
     virtual ~CRaceMenuWindowType();
 
     int m_unk0x44;
     int m_unk0x48;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0051dc60
+CRaceMenuWindowType::CRaceMenuWindowType(const DaviString& p_name) : CRaceMenuWindowBaseType(p_name), m_unk0x44(0), m_unk0x48(-1)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0051dc90
 CRaceMenuWindowType::~CRaceMenuWindowType()

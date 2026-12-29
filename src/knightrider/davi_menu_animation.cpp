@@ -173,6 +173,55 @@ void CDaviMenuProperty<T>::Animate(T p_value)
     }
 }
 
+// NetImmerse's smart pointer; only what the program shows of it.
+template <class T>
+class NiPointer {
+public:
+    NiPointer(const NiPointer<T>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_references++;
+        }
+    }
+    ~NiPointer()
+    {
+        if (m_object && --m_object->m_references == 0) {
+            delete m_object;
+        }
+    }
+
+    T* m_object;
+};
+
+class NiNode {
+public:
+    virtual ~NiNode();
+
+    int m_references; // 0x04
+};
+
+class CDaviNiFont : public CDaviRC {};
+
+// The constructors that no property of this file calls.
+template class CDaviMenuAnimationPropertyRef<int>;
+template class CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >;
+template class CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >;
+
+// VTABLE: KNIGHTRIDER 0x0061280c
+// class CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont>>
+
+// VTABLE: KNIGHTRIDER 0x00612824
+// class CDaviMenuAnimationPropertyRef<NiPointer<NiNode>>
+
+// TEMPLATE: KNIGHTRIDER 0x004a8590
+// CDaviMenuAnimationPropertyRef<int>::CDaviMenuAnimationPropertyRef<int>
+
+// TEMPLATE: KNIGHTRIDER 0x004a8be0
+// CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >::CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >
+
+// TEMPLATE: KNIGHTRIDER 0x004a8cf0
+// CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >::CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >
+
 // VTABLE: KNIGHTRIDER 0x00612608
 // class CDaviMenuAnimationPropertyRef<bool>
 
