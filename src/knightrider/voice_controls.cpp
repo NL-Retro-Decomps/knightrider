@@ -340,7 +340,14 @@ void CUnkSoundList::Unk0x004d63b0(bool p_on)
 
 class CUnkPlayingPart {
 public:
+    virtual void V0();
+    virtual void V1();
+    virtual void SetVolume(int p_volume); // vtable+0x08
+
     void Unk0x004d7ec0();
+
+    char m_unk0x04[0x18 - 4];
+    int m_volume; // 0x18
 };
 
 class CUnkPlayingParts {
@@ -354,9 +361,11 @@ public:
     int m_value; // 0x28
 };
 
-// STUB: KNIGHTRIDER 0x004d7ec0
+// FUNCTION: KNIGHTRIDER 0x004d7ec0
 void CUnkPlayingPart::Unk0x004d7ec0()
 {
+    int master = *reinterpret_cast<int*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x290);
+    SetVolume(m_volume * master / 127);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d7d90
