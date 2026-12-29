@@ -289,18 +289,8 @@ CMovieCameraTriggerType::~CMovieCameraTriggerType()
 // SYNTHETIC: KNIGHTRIDER 0x00431380
 // CMovieCameraTriggerType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00432690
-CStaticCamera::~CStaticCamera()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00432670
 // CStaticCamera::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x004329d0
-CStaticCameraTarget::~CStaticCameraTarget()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x004329b0
 // CStaticCameraTarget::`scalar deleting destructor'

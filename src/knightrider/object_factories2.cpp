@@ -904,11 +904,6 @@ void* CDaviMenuControlStateType::Unk0x0049d8a0()
 // Deleting destructors. A destructor marked STUB is not matched yet.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00433560
-CGOTarget::~CGOTarget()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x00433540
 // CGOTarget::`scalar deleting destructor'
 
@@ -927,11 +922,6 @@ CGOTogglePresence::~CGOTogglePresence()
 
 // SYNTHETIC: KNIGHTRIDER 0x00436380
 // CGOTogglePresence::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x00436bc0
-CGOHull::~CGOHull()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x00436ba0
 // CGOHull::`scalar deleting destructor'
@@ -960,11 +950,6 @@ CRecordedVehicleType::~CRecordedVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x0043a160
 // CRecordedVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a290
-CRecordedVehicle::~CRecordedVehicle()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0043a270
 // CRecordedVehicle::`scalar deleting destructor'
 
@@ -976,18 +961,8 @@ CPlayedBackVehicleType::~CPlayedBackVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x0043a350
 // CPlayedBackVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0043a5b0
-CPlayedBackVehicle::~CPlayedBackVehicle()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0043a590
 // CPlayedBackVehicle::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x0043ae20
-CDaviGameObjectIntroCameraAnimation::~CDaviGameObjectIntroCameraAnimation()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0043ae00
 // CDaviGameObjectIntroCameraAnimation::`scalar deleting destructor'
