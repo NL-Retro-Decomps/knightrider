@@ -3107,6 +3107,7 @@ void CUnkLoadStarter::Unk0x0040dcd0(int p_unused)
 
 class CUnkSteps {
 public:
+    bool Unk0x004f6c60(); // leaf_methods_four.cpp
     void Unk0x0051ad00(float p_value);
     void Unk0x0051adb0(int p_step, int p_now);
 
@@ -4269,6 +4270,7 @@ class CUnkOrders {
 public:
     void Unk0x004e59f0();
     void Unk0x004e5ab0(int p_index);
+    void Unk0x004e5a50();
 
     char m_unk0x00[0x6c];
     CUnkOrderSink* m_sink; // 0x6c
@@ -4278,6 +4280,7 @@ public:
     DaviArray<int> m_queued; // 0x298
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e59f0
 void CUnkOrders::Unk0x004e59f0()
 {
@@ -4288,6 +4291,7 @@ void CUnkOrders::Unk0x004e59f0()
     }
     m_waiting.Clear(true);
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e5ab0
 void CUnkOrders::Unk0x004e5ab0(int p_index)
@@ -5515,3 +5519,304 @@ void CDaviGameObjectGraphicalVehicle::Unk0x004977a0(void* p_unk)
     Unk0x004b74a0(p_unk);
     m_shadow->Unk0x00490e50(p_unk);
 }
+
+// FUNCTION: KNIGHTRIDER 0x004e5a50
+void CUnkOrders::Unk0x004e5a50()
+{
+    CUnkOrderSink* sink = m_sink;
+    int count = m_queued.Count();
+    for (int i = 0; i < count; i++) {
+        sink->Unk0x004e4d90(m_queued[i]);
+    }
+    m_queued.Clear(true);
+    Unk0x004e59f0();
+}
+
+class CEffectTextureJitter : public CDaviRC {
+public:
+    CEffectTextureJitter(); // member_constructors2.cpp
+
+    char m_unk0x08[0x18];
+};
+
+class CUnkJitterSettings {
+public:
+    void Unk0x004f9a00(IniSection* p_section);
+};
+
+class CUnk0x004f99e0 {
+public:
+    void Unk0x004f99e0(); // small_forwards.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f9a00
+void CUnkJitterSettings::Unk0x004f9a00(IniSection* p_section)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkJitterOwner {
+public:
+    void Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file);
+
+    char m_unk0x00[0x2c];
+    CDaviRCPtr<CEffectTextureJitter> m_jitter; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f6ed0
+void CUnkJitterOwner::Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file)
+{
+    m_jitter = new CEffectTextureJitter;
+    IniSection* section = p_file->FindSection("ParticleTextureJitter");
+    if (section) {
+        reinterpret_cast<CUnkJitterSettings*>(m_jitter.Get())->Unk0x004f9a00(section);
+    }
+    else {
+        reinterpret_cast<CUnk0x004f99e0*>(m_jitter.Get())->Unk0x004f99e0();
+    }
+}
+
+extern const float g_unk0x0060e420; // float_constants.cpp
+
+class CUnkFader {
+public:
+    virtual void Unused00();
+    virtual void Unk0x04(float p_passed);
+
+    void Unk0x00602110(float p_passed);
+
+    int m_unk0x04;
+    int m_state;      // 0x08
+    float m_rise;     // 0x0c
+    float m_fall;     // 0x10
+    char m_unk0x14[8];
+    float m_level; // 0x1c
+};
+
+// Raises or lowers the level between 0 and 1.
+// FUNCTION: KNIGHTRIDER 0x00602110
+void CUnkFader::Unk0x00602110(float p_passed)
+{
+    if (m_state == 1) {
+        m_level += p_passed * m_rise;
+    }
+    if (m_state == 3) {
+        m_level -= p_passed * m_fall;
+    }
+    if (m_level > 0.0f) {
+        if (m_level >= g_unk0x0060e420) {
+            m_state = 2;
+            m_level = 1.0f;
+        }
+    }
+    else {
+        m_level = 0.0f;
+    }
+    Unk0x04(p_passed);
+}
+
+class CLeaf0x00512b60 {
+public:
+    void Unk0x00512b60(); // leaf_getters_100b.cpp
+};
+
+class CUnkImpactKeeper {
+public:
+    void Unk0x00504a80(float p_time, const CUnkThree& p_place, bool p_play);
+    void Unk0x00504b00(float p_time, const CUnkThree& p_place);
+
+    char m_unk0x00[0x110];
+    int m_state; // 0x110
+    char m_unk0x114[0x118 - 0x114];
+    char m_voice[0x1bc - 0x118]; // 0x118
+    float m_strongest;           // 0x1bc
+    char m_unk0x1c0[8];
+    CUnkThree m_place; // 0x1c8
+    bool m_hit;        // 0x1d4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00504b00
+void CUnkImpactKeeper::Unk0x00504b00(float p_time, const CUnkThree& p_place)
+{
+}
+#pragma auto_inline(on)
+
+// Keeps the strongest impact and plays it when asked.
+// FUNCTION: KNIGHTRIDER 0x00504a80
+void CUnkImpactKeeper::Unk0x00504a80(float p_time, const CUnkThree& p_place, bool p_play)
+{
+    if (p_time > m_strongest) {
+        m_strongest = p_time;
+        m_hit = true;
+        m_place = p_place;
+    }
+    if (m_state == 1 && p_play) {
+        Unk0x00504b00(p_time, p_place);
+        reinterpret_cast<CLeaf0x00512b60*>(m_voice)->Unk0x00512b60();
+    }
+}
+
+struct CUnkSixFields {
+    CUnkSixFields& operator=(const CUnkSixFields& p_other)
+    {
+        m_a = p_other.m_a;
+        m_b = p_other.m_b;
+        m_c = p_other.m_c;
+        m_d = p_other.m_d;
+        m_e = p_other.m_e;
+        m_f = p_other.m_f;
+        return *this;
+    }
+
+    int m_a;
+    int m_b;
+    int m_c;
+    int m_d;
+    int m_e;
+    int m_f;
+};
+
+void Unk0x004df9e0(const CUnkSixFields* p_value, int p_count, CUnkSixFields* p_out);
+
+// Writes a value a number of times one after the other.
+// FUNCTION: KNIGHTRIDER 0x004df9e0
+void Unk0x004df9e0(const CUnkSixFields* p_value, int p_count, CUnkSixFields* p_out)
+{
+    for (; p_count-- > 0; p_out++) {
+        *p_out = *p_value;
+    }
+}
+
+class CUnk0x00413f00 {
+public:
+    void Unk0x00413f00(char p_unk); // trivial_methods.cpp
+};
+
+class CUnkStateScreen {
+public:
+    void Unk0x00414a50(void* p_unk);
+    void Unk0x00415180();
+    void Unk0x00414d10(void* p_unk);
+    CDaviRCPtr<CUnkStateTarget> State() const { return m_shown; }
+
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkStateTarget> m_shown; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00415180
+void CUnkStateScreen::Unk0x00415180()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00414d10
+void CUnkStateScreen::Unk0x00414d10(void* p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// Does not match yet: the original keeps the argument in a register.
+// FUNCTION: KNIGHTRIDER 0x00414a50
+void CUnkStateScreen::Unk0x00414a50(void* p_unk)
+{
+    State().Get()->Unk0x0041de70(p_unk);
+    bool wide = State().Get()->m_wide;
+    if (wide) {
+        Unk0x00415180();
+        reinterpret_cast<CUnk0x00413f00*>(this)->Unk0x00413f00(1);
+    }
+    Unk0x00414d10(p_unk);
+}
+
+class CUnkLazyLists {
+public:
+    void* Unk0x004c5660();
+    void Unk0x004c56b0(int p_unk);
+    void Unk0x004c5320(int p_item);
+
+    int m_source; // 0x00
+    char m_unk0x04[4];
+    int m_result; // 0x08
+    int m_count;  // 0x0c
+    char m_unk0x10[4];
+    DaviArray<int> m_pending; // 0x14
+    bool m_loaded;            // 0x20
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004c56b0
+void CUnkLazyLists::Unk0x004c56b0(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004c5320
+void CUnkLazyLists::Unk0x004c5320(int p_item)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004c5660
+void* CUnkLazyLists::Unk0x004c5660()
+{
+    if (!m_loaded) {
+        Unk0x004c56b0(m_source);
+        m_loaded = true;
+    }
+    if (!m_count) {
+        for (int i = 0; i < m_pending.Count(); i++) {
+            Unk0x004c5320(m_pending[i]);
+        }
+    }
+    return &m_result;
+}
+
+class CUnkSteppedEffect {
+public:
+    void Unk0x004f4d10(int p_unk);
+    void Unk0x004f48f0(int p_unk);
+
+    char m_unk0x00[0xc4];
+    bool m_on; // 0xc4
+    char m_unk0xc5[0xd8 - 0xc5];
+    int m_pending; // 0xd8
+    char m_unk0xdc[4];
+    class CUnkStepRunner* m_runner; // 0xe0
+};
+
+class CUnkStepRunner {
+public:
+    virtual void Unused00();
+    virtual void Unk0x04(int p_unk);
+
+    char m_unk0x04[0x70 - 4];
+    bool m_checks; // 0x70
+};
+
+class CUnkTreeNode {
+public:
+    void Unk0x004b7a60(); // leaf_methods_ten.cpp
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f48f0
+void CUnkSteppedEffect::Unk0x004f48f0(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004f4d10
+void CUnkSteppedEffect::Unk0x004f4d10(int p_unk)
+{
+    if (m_on) {
+        m_runner->Unk0x04(p_unk);
+        Unk0x004f48f0(p_unk);
+    }
+    reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
+    CUnkStepRunner* runner = m_runner;
+    if (runner->m_checks && reinterpret_cast<CUnkSteps*>(runner)->Unk0x004f6c60() && !m_pending) {
+        reinterpret_cast<CUnkTreeNode*>(this)->Unk0x004b7a60();
+    }
+}
+
