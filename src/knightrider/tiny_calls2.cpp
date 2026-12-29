@@ -608,12 +608,12 @@ void CUnkVoiceUser::Unk0x004c0430(int p_unused)
     }
 }
 
-// Does not match yet: the order in which the bank and the voice are loaded.
 // FUNCTION: KNIGHTRIDER 0x004c0460
 void CUnkVoiceUser::Unk0x004c0460(int p_value)
 {
     if (m_loaded && m_playing) {
-        Unk0x0065b5f4Voices()->Voice(m_voice)->Unk0x30(p_value);
+        CUnkVoiceBank* bank = reinterpret_cast<CUnkVoiceBank*>(g_unk0x0065b5f4);
+        bank->m_voices[m_voice]->Unk0x30(p_value);
     }
 }
 
