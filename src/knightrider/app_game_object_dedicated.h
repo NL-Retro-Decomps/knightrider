@@ -6,6 +6,47 @@
 
 class CAppGameObjectDedicatedType;
 
+// A node of an intrusive list, and whoever holds the head of one.
+struct CUnkListNode {
+    int m_unk0x00;
+    CUnkListNode* m_next;     // 0x04
+    CUnkListNode* m_previous; // 0x08
+};
+
+struct CUnkListHolder {
+    void Put(CUnkListNode* p_node, bool p_add)
+    {
+        if (p_add) {
+            if (!m_head) {
+                p_node->m_next = 0;
+                p_node->m_previous = 0;
+                m_head = p_node;
+                return;
+            }
+            p_node->m_next = m_head;
+            p_node->m_previous = 0;
+            m_head->m_previous = p_node;
+            m_head = p_node;
+        }
+        else {
+            CUnkListNode* previous = p_node->m_previous;
+            CUnkListNode* next = p_node->m_next;
+            if (previous) {
+                previous->m_next = next;
+            }
+            if (next) {
+                next->m_previous = previous;
+            }
+            if (p_node == m_head) {
+                m_head = next;
+            }
+        }
+    }
+
+    char m_unk0x00[0x30];
+    CUnkListNode* m_head; // 0x30
+};
+
 class CAppGameObjectDedicated {
 public:
     CAppGameObjectDedicated(void* p_unk, CAppGameObjectDedicatedType* p_type);
@@ -33,7 +74,15 @@ public:
 
 private:
 
-    char m_unk0x04[0x134];
+    char m_unk0x04[0x34 - 0x04];
+    CUnkListHolder* m_fallback; // 0x34
+    char m_unk0x38[0x48 - 0x38];
+    CUnkListNode m_node; // 0x48
+    char m_unk0x54[0xa0 - 0x54];
+    CUnkListHolder* m_holder; // 0xa0
+    char m_unk0xa4[0xac - 0xa4];
+    bool m_listed; // 0xac
+    char m_unk0xad[0x138 - 0xad];
 
 public:
     virtual ~CAppGameObjectDedicated();

@@ -1,0 +1,405 @@
+// Two more object type methods that make an object, give it a name and read its settings. The class names are the
+// game's (from its RTTI); names with Unk in them, the members and the functions are ours.
+
+#include "app_game_object_dedicated.h"
+#include "davi_rc_ptr.h"
+#include "davi_setting.h"
+#include "davi_string.h"
+#include "ini_file.h"
+
+// The setting names, defined in static_names_split.cpp.
+extern DaviString g_unk0x00659348;
+
+// GLOBAL: KNIGHTRIDER 0x00631e40
+const char* g_unk0x00631e40 = "StaticCamera01";
+
+// GLOBAL: KNIGHTRIDER 0x00631e44
+const char* g_unk0x00631e44 = "StaticCameraTarget01";
+
+// VTABLE: KNIGHTRIDER 0x006130fc
+// class CUnkPhantomCallback
+
+// GLOBAL: KNIGHTRIDER 0x0063b0bc
+bool g_unk0x0063b0bc = true;
+
+DaviString Unk0x0048dda0(void* p_node);
+
+class CDaviGameState;
+
+// The node of the scene that a camera moves.
+class CUnkSceneNode {
+public:
+    virtual ~CUnkSceneNode();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    void Unk0x0056af70(float p_time, bool p_unk);
+    void Attach(CDaviGameState* p_child, bool p_unk) { Unk0x9c(p_child, p_unk); }
+
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual void Unk0x7c();
+    virtual void Unk0x80();
+    virtual void Unk0x84();
+    virtual void Unk0x88();
+    virtual void Unk0x8c();
+    virtual void Unk0x90();
+    virtual void Unk0x94();
+    virtual void Unk0x98();
+    virtual void Unk0x9c(CDaviGameState* p_child, bool p_unk);
+
+    int m_refs; // 0x04
+};
+
+struct CUnkPlace {
+    float x;
+    float y;
+    float z;
+};
+
+struct CUnkTurn {
+    float m_unk0x00[9];
+};
+
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0x18 - 0x08];
+    CUnkSceneNode* m_unk0x18; // 0x18
+    char m_unk0x1c[0x2c - 0x1c];
+    CUnkTurn m_unk0x2c;  // 0x2c
+    CUnkPlace m_unk0x50; // 0x50
+    char m_unk0x5c[0x60 - 0x5c];
+    CUnkTurn m_unk0x60;  // 0x60
+    CUnkPlace m_unk0x84; // 0x84
+};
+
+// A node that is only there to be looked at.
+class CUnkMarkerNode : public CDaviGameState {
+public:
+    CUnkMarkerNode();
+
+    char m_unk0x90[0x110 - 0x90];
+};
+
+// The linker kept one copy of equal copy constructors: they are declared here.
+template <>
+CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other);
+template <>
+CDaviRCPtr<CUnkSceneNode>::CDaviRCPtr(const CDaviRCPtr<CUnkSceneNode>& p_other);
+
+void Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node);
+bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk);
+
+class CDaviGameObjectSPOSimWait {
+public:
+    void Unk0x004b7a00(int p_unk);
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk);
+};
+
+class CDaviGameObject {
+public:
+    char m_unk0x00[0x3c];
+    int m_unk0x3c; // 0x3c
+};
+
+class CUnk0x004bdeb0 {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void* Unk0x14(int p_unk);
+    void* Unk0x004bdeb0(int p_unk);
+    int Number() const { return m_unk0x0c; }
+
+    char m_unk0x04[0x0c - 0x04];
+    int m_unk0x0c; // 0x0c: the number of the next object
+};
+
+// A callback that a phantom's body is given.
+class CUnkPhantomCallback {
+public:
+    CUnkPhantomCallback(void* p_owner) { m_owner = p_owner; }
+    virtual void Unk0x00();
+
+    void* m_owner; // 0x04
+};
+
+struct CUnkPhantomShape {
+    CUnkPhantomShape();
+
+    int m_unk0x00; // 0x00
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c; // 0x0c
+    int m_unk0x10; // 0x10
+};
+
+class CUnkPhantomWorld {
+public:
+    void Unk0x0045a960(CUnkPhantomCallback* p_callback);
+};
+
+class CUnkPhantomBody {
+public:
+    void Unk0x0044af90(CUnkPhantomShape* p_shape);
+    void Unk0x00449ca0(bool p_unk);
+
+    char m_unk0x00[0x1c];
+    CUnkPhantomWorld* m_unk0x1c; // 0x1c
+};
+
+struct CUnkPhantomHolder {
+    char m_unk0x00[0x0c];
+    CUnkPhantomBody* m_unk0x0c; // 0x0c
+};
+
+class CUnkPhantom : public CDaviGameObject {
+public:
+    char m_unk0x40[0xd8 - 0x40];
+    CUnkPhantomHolder* m_unk0xd8;    // 0xd8
+    CUnkPhantomCallback* m_callback; // 0xdc
+};
+
+class CDaviGameObjectPhantomType : public CUnk0x004bdeb0 {
+public:
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30(void* p_object, CDaviIniFile* p_file, int p_a, int p_b);
+
+    CUnkPhantom* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CUnkCameraTarget : public CDaviGameObject {
+public:
+    char m_unk0x40[0xc4 - 0x40];
+    DaviString m_name; // 0xc4
+};
+
+class CStaticCameraTargetType : public CUnk0x004bdeb0 {
+public:
+    CUnkCameraTarget* Unk0x004327a0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+class CUnkCollisionPart {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08(void* p_object, CDaviIniFile* p_file, int p_a, int p_b, int p_unk);
+
+    bool Unk0x004bc650();
+};
+
+class CUnkCollisionObject : public CDaviGameObject {
+public:
+    char m_unk0x40[0xc4 - 0x40];
+    CUnkCollisionPart m_part; // 0xc4
+};
+
+class CDaviGameObjectCollisionFilterType : public CUnk0x004bdeb0 {
+public:
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual int Unk0x34(CDaviIniFile* p_file);
+
+    CUnkCollisionObject* Unk0x0052e730(
+        CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052e730
+CUnkCollisionObject* CDaviGameObjectCollisionFilterType::Unk0x0052e730(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s_%d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    CUnkCollisionObject* object = static_cast<CUnkCollisionObject*>(Unk0x004bdeb0(reinterpret_cast<int>(&name)));
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), 2);
+    object->m_part.Unk0x08(object, p_file, p_a, p_b, Unk0x34(p_file));
+    if (Unk0x004c01a0(p_state, false)) {
+        reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(0, object->m_unk0x3c);
+    }
+    if (object->m_part.Unk0x004bc650()) {
+        reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(false);
+        if (g_unk0x0063b0bc) {
+            reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7a00(3);
+        } else {
+            reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7a00(2);
+        }
+    }
+    return object;
+}
+
+class CUnkCamera {
+public:
+    char m_unk0x00[0xc4];
+    CDaviRCPtr<CDaviGameState> m_node; // 0xc4
+    DaviString m_name;                 // 0xc8
+    DaviString m_targetName;           // 0xcc
+};
+
+class CStaticCameraType : public CUnk0x004bdeb0 {
+public:
+    CUnkCamera* Unk0x004324b0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004324b0
+CUnkCamera* CStaticCameraType::Unk0x004324b0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s_%d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    CUnkCamera* camera = static_cast<CUnkCamera*>(Unk0x004bdeb0(reinterpret_cast<int>(&name)));
+    CDaviSettingCategory* settings = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("StaticCamera");
+    camera->m_name = settings->Unk0x004dca10("Name", g_unk0x00631e40)->Unk0x004dd850();
+    camera->m_targetName = settings->Unk0x004dca10("TargetName", g_unk0x00659348.Text())->Unk0x004dd850();
+    camera->m_node = p_state.Get();
+    CDaviRCPtr<CUnkSceneNode> scene(p_state->m_unk0x18);
+    Unk0x0048deb0(scene, p_state.Get());
+    scene->Unk0x0056af70(0.0f, true);
+    return camera;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004327a0
+CUnkCameraTarget* CStaticCameraTargetType::Unk0x004327a0(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s_%d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    CUnkCameraTarget* target = static_cast<CUnkCameraTarget*>(Unk0x004bdeb0(reinterpret_cast<int>(&name)));
+    CDaviSettingCategory* settings =
+        reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("StaticCameraTarget");
+    target->m_name = settings->Unk0x004dca10("Name", g_unk0x00631e44)
+                         ->Unk0x004dd850();
+    CDaviRCPtr<CDaviGameState> node(new CUnkMarkerNode);
+    node->m_unk0x84 = p_state->m_unk0x84;
+    node->m_unk0x50 = p_state->m_unk0x50;
+    node->m_unk0x60 = p_state->m_unk0x60;
+    node->m_unk0x2c = p_state->m_unk0x2c;
+    CDaviRCPtr<CUnkSceneNode> scene(p_state->m_unk0x18);
+    scene->Attach(node.Get(), false);
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(target)->Unk0x004b7820(node.Get(), target->m_unk0x3c);
+    Unk0x0048deb0(scene, p_state.Get());
+    scene->Unk0x0056af70(0.0f, true);
+    return target;
+}
+
+// Does not match yet: the phantom's data is loaded before the three fields of the shape are set.
+// FUNCTION: KNIGHTRIDER 0x004baf30
+CUnkPhantom* CDaviGameObjectPhantomType::Unk0x004baf30(
+    CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    DaviString name = DaviString::Format("%s_%d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    CUnkPhantom* phantom = static_cast<CUnkPhantom*>(Unk0x14(reinterpret_cast<int>(&name)));
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(phantom)->Unk0x004b7820(p_state.Get(), 2);
+    Unk0x30(phantom, p_file, p_a, p_b);
+    CUnkPhantomShape shape;
+    shape.m_unk0x00 = 1;
+    shape.m_unk0x0c = 0;
+    shape.m_unk0x10 = 0;
+    CUnkPhantomBody* body = phantom->m_unk0xd8->m_unk0x0c;
+    body->Unk0x0044af90(&shape);
+    CUnkPhantomCallback* callback = new CUnkPhantomCallback(phantom);
+    phantom->m_callback = callback;
+    body->m_unk0x1c->Unk0x0045a960(callback);
+    body->Unk0x00449ca0(true);
+    if (Unk0x004c01a0(p_state, true)) {
+        reinterpret_cast<CDaviGameObjectSPOSimWait*>(phantom)->Unk0x004b7820(0, phantom->m_unk0x3c);
+    }
+    return phantom;
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004bc650
+bool CUnkCollisionPart::Unk0x004bc650()
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x004c01a0
+bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk)
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x0048deb0
+void Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00580770
+CUnkMarkerNode::CUnkMarkerNode()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0045a940
+CUnkPhantomShape::CUnkPhantomShape()
+{
+}
+
+// STUB: KNIGHTRIDER 0x0045a960
+void CUnkPhantomWorld::Unk0x0045a960(CUnkPhantomCallback* p_callback)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0044af90
+void CUnkPhantomBody::Unk0x0044af90(CUnkPhantomShape* p_shape)
+{
+}
+
+// STUB: KNIGHTRIDER 0x00449ca0
+void CUnkPhantomBody::Unk0x00449ca0(bool p_unk)
+{
+}
+#pragma auto_inline(on)

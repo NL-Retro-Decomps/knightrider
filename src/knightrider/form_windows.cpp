@@ -443,6 +443,7 @@ CFormSelectMission::CFormSelectMission(int p_unk0, int p_unk1, int p_unk2, int p
 class CFormDebriefMission : public CAppDbMenuWindowBase {
 public:
     CFormDebriefMission(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+    bool Unk0x0053e340();
 
 private:
     CDaviMenuControlField m_unk0x2cc;
@@ -817,8 +818,6 @@ public:
     virtual void Unk0x0053dff0(int p_value); // vtable+0xcc
 
 private:
-    void Unk0x0053e340();
-
     CDaviMenuControlField m_unk0x2cc;
     CDaviMenuControlField m_unk0x2e0;
     CDaviMenuControlField m_unk0x2f4;
@@ -846,7 +845,7 @@ CFormMissionCompleted::CFormMissionCompleted(int p_unk0, int p_unk1, int p_unk2,
 void CFormMissionCompleted::Unk0x00544f10()
 {
     Unk0x0053dff0(0);
-    Unk0x0053e340();
+    reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00544bb0
@@ -1130,8 +1129,9 @@ bool CFormDifficulty::Unk0x0053e320()
 }
 
 // STUB: KNIGHTRIDER 0x0053e340
-void CFormMissionCompleted::Unk0x0053e340()
+bool CFormDebriefMission::Unk0x0053e340()
 {
+    return true;
 }
 
 // Slot 47 (vtable+0xbc) of the menu window vtables; no direct calls, it is reached through the table.

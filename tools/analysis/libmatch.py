@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """libmatch.py: find the modules of a COFF library (VC 5.0's LIBC.LIB, ...) in a game's .text.
 
 usage: libmatch.py PROG LIB [-v] [--tsv FILE]

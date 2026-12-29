@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 # Build environment. It has only free software: the compiler and the game are not in it.
 # docker/run.sh mounts them.
 FROM ubuntu:24.04

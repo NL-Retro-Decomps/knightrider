@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 The knightrider contributors
+# Additional attribution term under GPL section 7(b): see NOTICE.md
 """Build the program from src/ with Visual C++ 6.0 SP3 under Wine.
 
 Usage: python3 -I tools/build/build.py

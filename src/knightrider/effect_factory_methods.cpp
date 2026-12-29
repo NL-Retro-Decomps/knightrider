@@ -7,6 +7,9 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
+// GLOBAL: KNIGHTRIDER 0x006363e0
+// ??_R0?AVCDaviGameObjectSPOSimWait@@@8
+
 // GLOBAL: KNIGHTRIDER 0x00634c90
 // ??_R0?AVCGOSoundTrigger@@@8
 
@@ -100,12 +103,50 @@ public:
     void Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file);
     void Unk0x004f8e80();
 
-    char m_unk0x04[0xe0 - 0x04];
+    char m_unk0x04[0xd8 - 0x04];
+    void* m_unk0xd8; // name guessed
+    char m_unk0xdc[0xe0 - 0xdc];
     CEffectPhysicsBody m_unk0xe0; // 0xe0
 };
 
 void Unk0x004e9570(void* p_unk, CDaviIniFile* p_file);
 void Unk0x004e9200(CDaviGameState* p_node, int p_unk);
+
+class CUnkWheelTarget {
+public:
+    int Unk0x00449c90();
+    void Unk0x00449b10(int p_unk);
+};
+
+struct CUnkSimWaitBody {
+    char m_unk0x00[0x0c];
+    CUnkWheelTarget* m_unk0x0c; // 0x0c
+};
+
+class CDaviGameObjectSPOSimWait : public CDaviGameObject {
+public:
+    CUnkWheelTarget* Target() const { return m_unk0xd8->m_unk0x0c; }
+    void Unk0x004b7a00(int p_unk);
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk);
+
+    char m_unk0x04[0x3c - 0x04];
+    int m_unk0x3c; // 0x3c
+    char m_unk0x40[0xd8 - 0x40];
+    CUnkSimWaitBody* m_unk0xd8; // 0xd8
+    DaviString m_unk0xdc;       // 0xdc: its identifier
+    float m_unk0xe0;            // 0xe0: the force
+    float m_unk0xe4;            // 0xe4: by how much it differs
+    float m_unk0xe8;            // 0xe8: x of the direction
+    float m_unk0xec;            // 0xec: y
+    float m_unk0xf0;            // 0xf0: z
+};
+
+struct CUnkTriggerSounds;
+
+class CUnk0x0052a6e0 {
+public:
+    void Unk0x0052a6e0(CUnkTriggerSounds* p_sounds, CDaviIniFile* p_file);
+};
 
 class CDaviGameObjectWithPhysicsType {
 public:
@@ -139,7 +180,50 @@ CEffectPhysics* CEffectPhysicsType::Unk0x004f8c90(CDaviRCPtr<CDaviGameState> p_s
     return 0;
 }
 
+class CDaviGameObjectSPOSimWaitType : public CDaviGameObjectWithPhysicsType {
+public:
+    CDaviGameObjectSPOSimWait* Unk0x0052a7d0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a,
+                                             int p_b);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052a7d0
+CDaviGameObjectSPOSimWait* CDaviGameObjectSPOSimWaitType::Unk0x0052a7d0(CDaviRCPtr<CDaviGameState> p_state,
+                                                                        CDaviIniFile* p_file, int p_a, int p_b)
+{
+    CDaviGameObjectSPOSimWait* object = dynamic_cast<CDaviGameObjectSPOSimWait*>(
+        reinterpret_cast<CDaviGameObject*>(Unk0x004be160(p_state, p_file, p_a, p_b)));
+    if (object) {
+        CDaviSettingCategory* settings = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("SPOSimWait");
+        object->m_unk0xdc = settings->Unk0x004dca10("identifier", "NoName")->Unk0x004dd850();
+        object->m_unk0xe0 = settings->Unk0x004dca10("force", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0xe4 = settings->Unk0x004dca10("forcedelta", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0xe8 = settings->Unk0x004dca10("xdir", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0xec = settings->Unk0x004dca10("ydir", "0.0")->Unk0x004dd850().ToFloat();
+        object->m_unk0xf0 = settings->Unk0x004dca10("zdir", "0.0")->Unk0x004dd850().ToFloat();
+        object->Target()->Unk0x00449b10(1);
+        object->Target()->Unk0x00449c90();
+        object->Unk0x004b7a00(1);
+        reinterpret_cast<CUnk0x0052a6e0*>(this)->Unk0x0052a6e0(reinterpret_cast<CUnkTriggerSounds*>(object), p_file);
+        object->Unk0x004b7820(p_state.Get(), object->m_unk0x3c);
+    }
+    return object;
+}
+
 #pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00449b10
+void CUnkWheelTarget::Unk0x00449b10(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004b7a00
+void CDaviGameObjectSPOSimWait::Unk0x004b7a00(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004b7820
+void CDaviGameObjectSPOSimWait::Unk0x004b7820(CDaviGameState* p_node, int p_unk)
+{
+}
 // STUB: KNIGHTRIDER 0x004be160
 CEffectPhysics* CDaviGameObjectWithPhysicsType::Unk0x004be160(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file,
                                                              int p_a, int p_b)
@@ -157,9 +241,15 @@ void Unk0x004e9200(CDaviGameState* p_node, int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f8e80
+// STUB: KNIGHTRIDER 0x004f8e50
+void __cdecl Unk0x004f8e50()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f8e80
 void CEffectPhysics::Unk0x004f8e80()
 {
+    *(void**)((char*)m_unk0xd8 + 4) = (void*)Unk0x004f8e50;
 }
 
 // STUB: KNIGHTRIDER 0x004f0600
