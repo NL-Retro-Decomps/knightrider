@@ -10,7 +10,8 @@
 
 #pragma auto_inline(off)
 
-class CAudibleVehicleEngineOnFire {
+// VTABLE: KNIGHTRIDER 0x00614b5c
+class CAudibleVehicleEngineOnFire : public CDaviObjectVirtual {
 public:
     virtual ~CAudibleVehicleEngineOnFire();
     // name guessed
@@ -23,15 +24,16 @@ public:
     virtual void Unk0x004fec00(int p_value);
     void Unk0x004fec40(int p_first, int p_second);
 
-    char m_unk0x04[0x10];
-    int* m_unk0x14; // name guessed
-    char m_unk0x18[8];
+    char m_unk0x04[8];
+    DaviString m_unk0x0c;
+    char m_unk0x10[4];
+    DaviArray<int> m_unk0x14; // name guessed
     int m_unk0x20; // name guessed
     char m_unk0x24[4];
     bool m_unk0x28; // name guessed
 };
 
-// STUB: KNIGHTRIDER 0x004fe900
+// FUNCTION: KNIGHTRIDER 0x004fe900
 CAudibleVehicleEngineOnFire::~CAudibleVehicleEngineOnFire()
 {
 }
@@ -266,12 +268,21 @@ CVehicleDriver::~CVehicleDriver()
 // SYNTHETIC: KNIGHTRIDER 0x0050da00
 // CVehicleDriver::`scalar deleting destructor'
 
-class CVehicleEffect {
-public:
-    virtual ~CVehicleEffect();
+struct CUnk0x00509d40 {
+    ~CUnk0x00509d40();
+
+    char m_unk0x00[0x10];
 };
 
-// STUB: KNIGHTRIDER 0x0050e1c0
+class CVehicleEffect : public CDaviObjectVirtual {
+public:
+    virtual ~CVehicleEffect();
+
+    int m_unk0x04[2];
+    CUnk0x00509d40 m_targets[4]; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050e1c0
 CVehicleEffect::~CVehicleEffect()
 {
 }
@@ -572,9 +583,12 @@ CRaceMenuStateWindow::~CRaceMenuStateWindow()
 class CAppAIVehicleCollisionHandler {
 public:
     virtual ~CAppAIVehicleCollisionHandler();
+
+    char m_unk0x04[0x10];
+    DaviArray<int> m_unk0x14;
 };
 
-// STUB: KNIGHTRIDER 0x0051e110
+// FUNCTION: KNIGHTRIDER 0x0051e110
 CAppAIVehicleCollisionHandler::~CAppAIVehicleCollisionHandler()
 {
 }
@@ -582,14 +596,31 @@ CAppAIVehicleCollisionHandler::~CAppAIVehicleCollisionHandler()
 // SYNTHETIC: KNIGHTRIDER 0x0051e0f0
 // CAppAIVehicleCollisionHandler::`scalar deleting destructor'
 
-class CAppAIVehicleDriver {
+class CUnkOwnedHandler {
 public:
-    virtual ~CAppAIVehicleDriver();
+    virtual ~CUnkOwnedHandler();
 };
 
-// STUB: KNIGHTRIDER 0x0051e480
+class CAIVehicleDriver {
+public:
+    virtual ~CAIVehicleDriver();
+
+    char m_unk0x04[0x1a0];
+};
+
+// VTABLE: KNIGHTRIDER 0x00615a90
+class CAppAIVehicleDriver : public CAIVehicleDriver {
+public:
+    virtual ~CAppAIVehicleDriver();
+
+    CUnkOwnedHandler* m_handler; // 0x1a4
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e480
 CAppAIVehicleDriver::~CAppAIVehicleDriver()
 {
+    delete m_handler;
+    m_handler = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051e460

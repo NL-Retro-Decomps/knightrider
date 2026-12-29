@@ -363,11 +363,11 @@ void CLeaf0x004d18c0::Unk0x004d18c0(float p_unk)
     ((float*)((char*)m_unk0x04->m_unk0xc4 + 0x5c))[m_unk0x08 * 35] = p_unk;;
 }
 
-class CLeaf0x004d21d0 { // name guessed
+class CForceSystemActuators {
 public:
-    CLeaf0x004d21d0* Unk0x004d21d0(int p_unk); // name guessed
+    CForceSystemActuators(int p_unk);
+    virtual ~CForceSystemActuators();
 
-    char m_unk0x00[0x4];
     int m_unk0x04; // name guessed
     int m_unk0x08; // name guessed
     int m_unk0x0c; // name guessed
@@ -375,14 +375,9 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d21d0
-CLeaf0x004d21d0* CLeaf0x004d21d0::Unk0x004d21d0(int p_unk)
+CForceSystemActuators::CForceSystemActuators(int p_unk) : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0)
 {
-    m_unk0x08 = 0;
-    m_unk0x0c = 0;
-    m_unk0x10 = 0;
-    *(int*)this = 0x613930;
-    m_unk0x04 = p_unk;;
-    return this;
+    m_unk0x04 = p_unk;
 }
 
 
