@@ -472,10 +472,6 @@ CDGOTriggerVehicle* CDGOTriggerVehicleType::Unk0x0052e280(void* p_unk)
     return new CDGOTriggerVehicle(p_unk, this);
 }
 
-// STUB: KNIGHTRIDER 0x0052e2c0
-CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
-{
-}
 #pragma auto_inline(on)
 
 // Deleting destructors. A destructor marked STUB is not matched yet.
