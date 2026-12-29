@@ -308,3 +308,21 @@ CEffectAnimationController::CEffectAnimationController(void* p_unk, CEffectAnima
       m_unk0x10c(-1), m_unk0x110(4), m_unk0x114(0), m_unk0x118(0)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00426690
+// CDGOTriggerVehicle::`scalar deleting destructor'
+
+class CDaviRaceGameObjectAnimationType;
+
+// VTABLE: KNIGHTRIDER 0x00616260
+class CDaviRaceGameObjectAnimation : public CDaviGameObject {
+public:
+    CDaviRaceGameObjectAnimation(void* p_unk, CDaviRaceGameObjectAnimationType* p_type);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052c730
+CDaviRaceGameObjectAnimation::CDaviRaceGameObjectAnimation(void* p_unk, CDaviRaceGameObjectAnimationType* p_type)
+    : CDaviGameObject(p_unk, p_type)
+{
+    m_unk0x08 = true;
+}
