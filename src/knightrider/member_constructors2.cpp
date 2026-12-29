@@ -103,6 +103,22 @@ CDaviNiTextureCache::CDaviNiTextureCache() : m_unk0x04(0x0), m_unk0x08(0x0), m_u
 {
 }
 
+// Released with CDaviRC::DeleteThis put in place, which CDaviRC itself does not do in this file. name guessed
+class CUnkDeletedInPlace {
+public:
+    virtual ~CUnkDeletedInPlace();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x00612988
 class CShadowSkinTriangles : public CDaviObjectVirtual {
 public:
@@ -110,7 +126,7 @@ public:
 
     int m_unk0x04;
     DaviArray<int> m_unk0x08;
-    CDaviRCPtr<CDaviRC> m_unk0x14;
+    CDaviRCPtr<CUnkDeletedInPlace> m_unk0x14;
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9750
