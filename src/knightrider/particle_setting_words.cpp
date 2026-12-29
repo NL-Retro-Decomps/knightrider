@@ -91,6 +91,18 @@ int Unk0x004f6490(const DaviString& p_text)
 DaviString Unk0x004f2be0(int p_value);
 DaviString Unk0x004f63b0(int p_value);
 
+// FUNCTION: KNIGHTRIDER 0x004f63b0
+DaviString Unk0x004f63b0(int p_value)
+{
+    switch (p_value) {
+    case 1:
+        return "CIRCULAR";
+    case 0:
+    default:
+        return "NONE";
+    }
+}
+
 // FUNCTION: KNIGHTRIDER 0x004f2c60
 int Unk0x004f2c60(const DaviString& p_text)
 {

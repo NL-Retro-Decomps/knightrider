@@ -1,0 +1,328 @@
+// Small functions that had no stub yet: list searches, comparisons and constructors with strings. The class
+// names, member names and method names are ours unless a comment says otherwise.
+
+#include "davi_rc.h"
+#include "davi_string.h"
+
+class CUnkSide {
+public:
+    int Unk0x004ad610(const float* p_point) const;
+
+    char m_unk0x00[0x08];
+    float m_x; // 0x08
+    char m_unk0x0c[0x04];
+    float m_z; // 0x10
+    char m_unk0x14[0x50 - 0x14];
+    float m_alongX; // 0x50
+    float m_alongZ; // 0x54
+};
+
+// Which side of a line in the ground plane the point is on.
+// FUNCTION: KNIGHTRIDER 0x004ad610
+int CUnkSide::Unk0x004ad610(const float* p_point) const
+{
+    if ((p_point[0] - m_x) * m_alongZ - (p_point[2] - m_z) * m_alongX > 0.0f) {
+        return 1;
+    }
+    return 0;
+}
+
+struct CUnkSaved {
+    virtual ~CUnkSaved();
+
+    int m_first;  // 0x04
+    int m_second; // 0x08
+    int m_unk0x0c;
+    CUnkSaved* m_next; // 0x10
+};
+
+class CUnkSavedStack {
+public:
+    void Unk0x004ad740();
+
+    int m_unk0x00;
+    int m_first;  // 0x04
+    int m_second; // 0x08
+    int m_unk0x0c;
+    CUnkSaved* m_next; // 0x10
+};
+
+// Takes the newest saved pair back.
+// FUNCTION: KNIGHTRIDER 0x004ad740
+void CUnkSavedStack::Unk0x004ad740()
+{
+    CUnkSaved* saved = m_next;
+    if (saved) {
+        m_next = saved->m_next;
+        m_second = saved->m_second;
+        m_first = saved->m_first;
+        delete saved;
+    }
+    else {
+        m_next = 0;
+        m_first = -2;
+        m_second = -2;
+    }
+}
+
+struct CUnkCurveKey {
+    short m_index; // 0x00
+    short m_next;  // 0x02
+    float m_weight;
+};
+
+class CUnkCurve {
+public:
+    float Unk0x004fae90(const CUnkCurveKey* p_key) const;
+
+    char m_unk0x00[0x20];
+    float* m_values; // 0x20
+};
+
+// The value at a key, between two entries of the table when the key names a second one.
+// FUNCTION: KNIGHTRIDER 0x004fae90
+float CUnkCurve::Unk0x004fae90(const CUnkCurveKey* p_key) const
+{
+    short next = p_key->m_next;
+    if (next < 0) {
+        return m_values[p_key->m_index];
+    }
+    return (m_values[next] - m_values[p_key->m_index]) * p_key->m_weight + m_values[p_key->m_index];
+}
+
+struct CUnkTagged {
+    char m_unk0x00[0x48];
+    int m_tag; // 0x48
+};
+
+class CUnkTaggedList {
+public:
+    CUnkTagged* Unk0x0051c6c0(int p_tag);
+
+    char m_unk0x00[0x18];
+    CUnkTagged** m_items; // 0x18
+    int m_count;          // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051c6c0
+CUnkTagged* CUnkTaggedList::Unk0x0051c6c0(int p_tag)
+{
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_tag == p_tag) {
+            return m_items[i];
+        }
+    }
+    return 0;
+}
+
+struct CUnkPoint {
+    int Unk0x00521b10(const CUnkPoint& p_other) const;
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00521b10
+int CUnkPoint::Unk0x00521b10(const CUnkPoint& p_other) const
+{
+    return m_x == p_other.m_x && m_y == p_other.m_y && m_z == p_other.m_z;
+}
+
+struct CUnkStep {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual bool Unk0x10();
+};
+
+class CUnkSteps {
+public:
+    bool Unk0x004f6c60();
+
+    char m_unk0x00[0xa4];
+    CUnkStep** m_items; // 0xa4
+    int m_count;        // 0xa8
+};
+
+// Whether every step is done.
+// FUNCTION: KNIGHTRIDER 0x004f6c60
+bool CUnkSteps::Unk0x004f6c60()
+{
+    for (int i = 0; i < m_count; i++) {
+        if (!m_items[i]->Unk0x10()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+struct CUnkWheel {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual float Unk0x10();
+};
+
+struct CUnkWheelSet {
+    char m_unk0x00[0xd8];
+    CUnkWheel* m_wheels[1]; // 0xd8
+};
+
+class CUnkWheelSpeeds {
+public:
+    void Unk0x004ca080();
+
+    int m_count; // 0x00
+    char m_unk0x04[0x18];
+    CUnkWheelSet* m_set; // 0x1c
+    char m_unk0x20[0x0c];
+    float* m_speeds; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ca080
+void CUnkWheelSpeeds::Unk0x004ca080()
+{
+    for (int i = 0; i < m_count; i++) {
+        float speed = m_set->m_wheels[i]->Unk0x10();
+        // Radians per second to turns per minute.
+        m_speeds[i] = -speed * 0.15915494f * 60.0f;
+    }
+}
+
+struct CUnkScale {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+class CUnkScales {
+public:
+    void Unk0x00512b20(float* p_vector, int p_index) const;
+
+    char m_unk0x00[0x2c];
+    CUnkScale* m_scales; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00512b20
+void CUnkScales::Unk0x00512b20(float* p_vector, int p_index) const
+{
+    p_vector[0] = m_scales[p_index].m_x * p_vector[0];
+    p_vector[1] = m_scales[p_index].m_y * p_vector[1];
+    p_vector[2] = m_scales[p_index].m_z * p_vector[2];
+}
+
+struct CUnkTyre {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34(int p_unk);
+};
+
+struct CUnkTyreSet {
+    char m_unk0x00[0xd8];
+    CUnkTyre* m_tyres[4]; // 0xd8
+};
+
+struct CUnkTyreBody {
+    char m_unk0x00[0x14];
+    CUnkTyreSet* m_set; // 0x14
+};
+
+class CUnkTyreValues {
+public:
+    void Unk0x0050fee0();
+
+    char m_unk0x00[0xc4];
+    CUnkTyreBody* m_body; // 0xc4
+    char m_unk0xc8[0x2e8 - 0xc8];
+    int m_values[4]; // 0x2e8
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050fee0
+void CUnkTyreValues::Unk0x0050fee0()
+{
+    for (int i = 0; i < 4; i++) {
+        m_body->m_set->m_tyres[i]->Unk0x34(m_values[i]);
+    }
+}
+
+struct CUnkTwoNames {
+    CUnkTwoNames(const DaviString& p_first, int p_second, int p_third, int p_fourth, const DaviString& p_fifth);
+
+    DaviString m_unk0x00;
+    DaviString m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00526650
+CUnkTwoNames::CUnkTwoNames(const DaviString& p_first, int p_second, int p_third, int p_fourth,
+                           const DaviString& p_fifth)
+    : m_unk0x00(p_first), m_unk0x04(p_fifth)
+{
+    m_unk0x0c = p_third;
+    m_unk0x08 = p_second;
+    m_unk0x10 = p_fourth;
+}
+
+// VTABLE: KNIGHTRIDER 0x006166a0
+class CUnkNamed0x00530880 : public CDaviRC {
+public:
+    CUnkNamed0x00530880();
+
+    DaviString m_name; // 0x08
+    int m_unk0x0c;
+    int m_unk0x10;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00530880
+CUnkNamed0x00530880::CUnkNamed0x00530880() : m_name(""), m_unk0x0c(2), m_unk0x10(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614494
+class CUnkNamed0x004efae0 : public CDaviRC {
+public:
+    CUnkNamed0x004efae0(const DaviString& p_first, const DaviString& p_second);
+
+    DaviString m_first;  // 0x08
+    DaviString m_second; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004efae0
+CUnkNamed0x004efae0::CUnkNamed0x004efae0(const DaviString& p_first, const DaviString& p_second)
+    : m_first(p_first), m_second(p_second)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061535c
+class CUnkNamed0x00515370 : public CDaviRC {
+public:
+    CUnkNamed0x00515370(int p_value, const DaviString& p_name);
+
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    DaviString m_name; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00515370
+CUnkNamed0x00515370::CUnkNamed0x00515370(int p_value, const DaviString& p_name)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_value), m_name(p_name)
+{
+}

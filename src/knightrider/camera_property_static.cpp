@@ -32,14 +32,22 @@ void CAppCameraPropertyStaticDebugInfo::Unk0x004043e0(int p_unused, int p_value)
 // VTABLE: KNIGHTRIDER 0x0060e674
 class CAppCameraPropertyStaticMissionResultView : public CDaviCameraPropertyStatic {
 public:
+    CAppCameraPropertyStaticMissionResultView();
     void Unk0x0040b460(int p_unused, int p_value);
 
 private:
     CDaviRCPtr<CDaviRC> m_unk0x0c; // 0x0c: a CameraStaticEffect
+    bool m_unk0x10;
 
 public:
     virtual ~CAppCameraPropertyStaticMissionResultView();
 };
+
+// FUNCTION: KNIGHTRIDER 0x0040aef0
+CAppCameraPropertyStaticMissionResultView::CAppCameraPropertyStaticMissionResultView()
+    : CDaviCameraPropertyStatic(""), m_unk0x10(false)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0040b460
 void CAppCameraPropertyStaticMissionResultView::Unk0x0040b460(int p_unused, int p_value)

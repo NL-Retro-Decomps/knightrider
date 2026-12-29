@@ -35,6 +35,7 @@ public:
 
 class CDaviCameraPropertyStatic {
 public:
+    CDaviCameraPropertyStatic(const DaviString& p_name);
     virtual ~CDaviCameraPropertyStatic();
 };
 
@@ -107,6 +108,7 @@ public:
 // VTABLE: KNIGHTRIDER 0x0060fb5c
 class CAppCameraPropertyStaticDisableKitt : public CDaviCameraPropertyStatic {
 public:
+    CAppCameraPropertyStaticDisableKitt();
     virtual ~CAppCameraPropertyStaticDisableKitt();
 
     char m_unk0x04[8];
@@ -121,6 +123,11 @@ public:
     char m_unk0x04[8];
     CDaviRCPtr<CUnkHeld> m_unk0x0c;
 };
+
+// FUNCTION: KNIGHTRIDER 0x00438d90
+CAppCameraPropertyStaticDisableKitt::CAppCameraPropertyStaticDisableKitt() : CDaviCameraPropertyStatic("")
+{
+}
 
 #pragma auto_inline(off)
 

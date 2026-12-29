@@ -110,10 +110,12 @@ CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
 {
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e9000
 CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_unk0xc4(false), m_unk0xcc(2), m_unk0xd0(0)
 {
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052de90
 CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
@@ -128,12 +130,14 @@ CDaviGameObjectCollisionFilter::CDaviGameObjectCollisionFilter(int p_unk, void* 
 {
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0052e2c0
 CDGOTriggerVehicle::CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type)
     : CDaviGameObjectPhantom(p_unk, p_type)
 {
     m_unk0x08 = false;
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052e580
 CEnvironmentalSoundTrigger::CEnvironmentalSoundTrigger(void* p_unk, CEnvironmentalSoundTriggerType* p_type)
@@ -146,4 +150,42 @@ CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
     : CDaviGameObjectTrigger(reinterpret_cast<void*>(p_unk), static_cast<CDaviGameObjectTriggerType*>(p_owner)),
       m_unk0x10c(0), m_unk0x110(false), m_unk0x114(0), m_unk0x118(0)
 {
+}
+
+class CEffectGlowableTextureType;
+class CDGOTriggerVehicleRespawnType;
+
+// The two class names are the game's (from its RTTI); the factories in object_factories3.cpp make them.
+// VTABLE: KNIGHTRIDER 0x006144d8
+class CEffectGlowableTexture : public CEffect {
+public:
+    CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type);
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    int m_unk0xe0;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f0a90
+CEffectGlowableTexture::CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00615efc
+class CDGOTriggerVehicleRespawn : public CDGOTriggerVehicle {
+public:
+    CDGOTriggerVehicleRespawn(void* p_unk, CDGOTriggerVehicleRespawnType* p_type);
+
+    int m_unk0xe8;
+    int m_unk0xec;
+    bool m_unk0xf0;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00527ec0
+CDGOTriggerVehicleRespawn::CDGOTriggerVehicleRespawn(void* p_unk, CDGOTriggerVehicleRespawnType* p_type)
+    : CDGOTriggerVehicle(p_unk, reinterpret_cast<CDGOTriggerVehicleType*>(p_type)), m_unk0xe8(-1), m_unk0xec(-1), m_unk0xf0(true)
+{
+    m_unk0x08 = false;
 }
