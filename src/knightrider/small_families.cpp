@@ -205,6 +205,24 @@ void CUnk0x0053e030::Unk0x0053e030(int p_unk)
     }
 }
 
+class CUnk0x0053e050 { // name guessed
+public:
+    void Unk0x0053e050(int p_unk);
+
+    char m_unk0x00[0x176];
+    bool m_ready; // 0x176
+    char m_unk0x177[0x2c8 - 0x177];
+    CUnkCallee0x0053b9a0* m_unk0x2c8; // 0x2c8
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053e050
+void CUnk0x0053e050::Unk0x0053e050(int p_unk)
+{
+    if (m_ready) {
+        m_unk0x2c8->Unk0x0053b9a0(2);
+    }
+}
+
 class CUnk0x00547230 {
 public:
     void Unk0x00547230(int p_unk);
