@@ -229,6 +229,7 @@ private:
         m_files.Remove(p_index, 1);
     }
 
+public:
     static CDaviIniFileSystem* Default()
     {
         if (!s_default) {
@@ -237,6 +238,7 @@ private:
         return s_default;
     }
 
+private:
     CDaviIniFile* FindFile(const DaviString& p_name) const
     {
         for (int i = 0; i < m_files.Count(); i++) {
