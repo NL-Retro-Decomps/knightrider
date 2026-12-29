@@ -939,19 +939,6 @@ CSndEngine::~CSndEngine()
 // SYNTHETIC: KNIGHTRIDER 0x004d2760
 // CSndEngine::`scalar deleting destructor'
 
-class CVoiceManager {
-public:
-    virtual ~CVoiceManager();
-};
-
-// STUB: KNIGHTRIDER 0x004d7470
-CVoiceManager::~CVoiceManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d7450
-// CVoiceManager::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613af8
 class CSoundDef : public CDaviObjectVirtual {
 public:
