@@ -21,15 +21,10 @@ public:
 
 // What the voices share, as far as used here.
 // its constructor is the function matched in leaf_getters_100c.cpp
-class CLeaf0x004d7dc0 {
+class CVoice {
 public:
-    CLeaf0x004d7dc0* Unk0x004d7dc0();
-};
-
-class __declspec(novtable) CUnkVoiceBase {
-public:
-    CUnkVoiceBase() { reinterpret_cast<CLeaf0x004d7dc0*>(this)->Unk0x004d7dc0(); }
-    virtual ~CUnkVoiceBase();
+    CVoice();
+    virtual ~CVoice();
 
     int m_unk0x04;
     int m_unk0x08;
@@ -37,7 +32,7 @@ public:
     int m_unk0x1c;
 };
 
-class CVoice2d : public CUnkVoiceBase {
+class CVoice2d : public CVoice {
 public:
     CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
     virtual ~CVoice2d();
@@ -50,7 +45,7 @@ public:
     CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk);
 };
 
-class CVoice3d : public CUnkVoiceBase {
+class CVoice3d : public CVoice {
 public:
     CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk);
     virtual ~CVoice3d();

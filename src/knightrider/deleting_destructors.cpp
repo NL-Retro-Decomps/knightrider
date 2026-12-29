@@ -142,12 +142,25 @@ CAppCameraPropertyFollowVehicle::~CAppCameraPropertyFollowVehicle()
 // SYNTHETIC: KNIGHTRIDER 0x00401b60
 // CAppCameraPropertyFollowVehicle::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticEventView {
+class CDaviCameraPropertyStatic {
 public:
-    virtual ~CAppCameraPropertyStaticEventView();
+    virtual ~CDaviCameraPropertyStatic();
+
+    char m_unk0x04[8];
 };
 
-// STUB: KNIGHTRIDER 0x004035b0
+class CAppCameraPropertyStaticEventView : public CDaviCameraPropertyStatic {
+public:
+    virtual ~CAppCameraPropertyStaticEventView();
+
+    CUnkTargetRef m_unk0x0c;
+    CDaviRCPtr<CDaviRC> m_unk0x10;
+    CDaviRCPtr<CDaviRC> m_unk0x14;
+    int m_unk0x18;
+    DaviString m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004035b0
 CAppCameraPropertyStaticEventView::~CAppCameraPropertyStaticEventView()
 {
 }
@@ -538,13 +551,6 @@ public:
     int m_refs; // 0x04
 };
 
-class CDaviCameraPropertyStatic {
-public:
-    virtual ~CDaviCameraPropertyStatic();
-
-    char m_unk0x04[8];
-};
-
 class CAppCameraPropertyStaticFadeOut : public CDaviCameraPropertyStatic {
 public:
     virtual ~CAppCameraPropertyStaticFadeOut();
@@ -561,31 +567,50 @@ CAppCameraPropertyStaticFadeOut::~CAppCameraPropertyStaticFadeOut()
 // SYNTHETIC: KNIGHTRIDER 0x00438ed0
 // CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
 
-class CVehicleMotionRecorder {
+// VTABLE: KNIGHTRIDER 0x0060fba0
+class CVehicleMotionBuffer : public CDaviObjectVirtual {
 public:
-    virtual ~CVehicleMotionRecorder();
+    CVehicleMotionBuffer(int p_unk);
+    virtual ~CVehicleMotionBuffer();
+    void Unk0x00439b70();
+
+    int m_unk0x04;
+    DaviArray<int> m_unk0x08;
+    int m_unk0x14;
+    int m_unk0x18;
 };
 
-// STUB: KNIGHTRIDER 0x00439420
-CVehicleMotionRecorder::~CVehicleMotionRecorder()
+// FUNCTION: KNIGHTRIDER 0x00439ae0
+CVehicleMotionBuffer::CVehicleMotionBuffer(int p_unk) : m_unk0x04(0), m_unk0x14(0), m_unk0x18(p_unk)
 {
 }
 
-// SYNTHETIC: KNIGHTRIDER 0x00439400
-// CVehicleMotionRecorder::`scalar deleting destructor'
-
-class CVehicleMotionBuffer {
-public:
-    virtual ~CVehicleMotionBuffer();
-};
-
-// STUB: KNIGHTRIDER 0x00439b30
+// FUNCTION: KNIGHTRIDER 0x00439b30
 CVehicleMotionBuffer::~CVehicleMotionBuffer()
 {
+    Unk0x00439b70();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00439b10
 // CVehicleMotionBuffer::`scalar deleting destructor'
+
+class CVehicleMotionRecorder {
+public:
+    virtual ~CVehicleMotionRecorder();
+    void Unk0x00439440();
+
+    int m_unk0x04;
+    CVehicleMotionBuffer m_buffer; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x00439420
+CVehicleMotionRecorder::~CVehicleMotionRecorder()
+{
+    Unk0x00439440();
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00439400
+// CVehicleMotionRecorder::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0060fe5c
 class CAppCameraPropertyAnimation : public CDaviCameraPropertyDynamicFollowOutside {
@@ -1141,14 +1166,31 @@ CEffectParticleNiCache::~CEffectParticleNiCache()
 // SYNTHETIC: KNIGHTRIDER 0x004f20b0
 // CEffectParticleNiCache::`scalar deleting destructor'
 
-class CEffectParticle {
+class CLeaf0x004eeda0 {
 public:
-    virtual ~CEffectParticle();
+    void Unk0x004eeda0();
 };
 
-// STUB: KNIGHTRIDER 0x004f2ed0
+// VTABLE: KNIGHTRIDER 0x00614640
+class CEffectParticle : public CDaviObjectVirtual {
+public:
+    virtual ~CEffectParticle();
+
+    char m_unk0x04[0x80];
+    CDaviRCPtr<CDaviRC> m_unk0x84;
+    CDaviRCPtr<CDaviRC> m_unk0x88;
+    CDaviRCPtr<CDaviRC> m_unk0x8c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2ed0
 CEffectParticle::~CEffectParticle()
 {
+    if (m_unk0x84.Get()) {
+        reinterpret_cast<CLeaf0x004eeda0*>(m_unk0x84.Get())->Unk0x004eeda0();
+    }
+    if (m_unk0x88.Get()) {
+        reinterpret_cast<CLeaf0x004eeda0*>(m_unk0x88.Get())->Unk0x004eeda0();
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004f2eb0
@@ -1180,6 +1222,10 @@ CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
 // SYNTHETIC: KNIGHTRIDER 0x004f78f0
 // CEffectParticleTrailSettings::`scalar deleting destructor'
 
+struct CUnkGearSample {
+    int m_unk0x00;
+};
+
 class CUnkGearItem {
 public:
     virtual ~CUnkGearItem();
@@ -1187,9 +1233,12 @@ public:
 
 class CAudibleVehicleEngine {
 public:
+    // VTABLE: KNIGHTRIDER 0x00614b4c
     class CGearAudioSource {
     public:
         virtual ~CGearAudioSource();
+
+        DaviArray<CUnkGearSample*> m_samples; // 0x04
     };
 
     // VTABLE: KNIGHTRIDER 0x00614b54
@@ -1314,9 +1363,15 @@ CAppCameraPropertyStaticMiniMap::CTargetVisual::~CTargetVisual()
 // SYNTHETIC: KNIGHTRIDER 0x00434810
 // CAppCameraPropertyStaticMiniMap::CTargetVisual::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004fe780
+// FUNCTION: KNIGHTRIDER 0x004fe780
 CAudibleVehicleEngine::CGearAudioSource::~CGearAudioSource()
 {
+    for (int i = 0; i < m_samples.Count(); i++) {
+        if (m_samples[i]) {
+            delete m_samples[i];
+        }
+    }
+    m_samples.Clear(true);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fe760
