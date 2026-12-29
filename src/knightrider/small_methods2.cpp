@@ -41,9 +41,9 @@ public:
     char m_unk0x00[0x4c];
 };
 
-class CUnkObject0x004c87d0 {
+class CDaviKeyboardDevice {
 public:
-    CUnkObject0x004c87d0();
+    CDaviKeyboardDevice();
 
     char m_unk0x00[0x188];
 };
@@ -260,11 +260,6 @@ void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
     V08(p_unk0, p_unk1);
 }
 
-// STUB: KNIGHTRIDER 0x004c87d0
-CUnkObject0x004c87d0::CUnkObject0x004c87d0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x004c8c70
 CUnkObject0x004c8c70::CUnkObject0x004c8c70()
 {
@@ -292,11 +287,6 @@ CUnkObject0x005168c0::CUnkObject0x005168c0()
 
 // STUB: KNIGHTRIDER 0x0050a2a0
 CUnkBase0x0050a2a0::CUnkBase0x0050a2a0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x00519350
-CUnkObject0x00519350::CUnkObject0x00519350()
 {
 }
 
@@ -424,12 +414,12 @@ void CUnk0x004c7610::Unk0x004c7610(int p_unk1, int p_unk2)
     m_unk0x28 = p_unk2;
 }
 
-CUnkObject0x004c87d0* Unk0x004c9380();
+CDaviKeyboardDevice* Unk0x004c9380();
 
 // FUNCTION: KNIGHTRIDER 0x004c9380
-CUnkObject0x004c87d0* Unk0x004c9380()
+CDaviKeyboardDevice* Unk0x004c9380()
 {
-    return new CUnkObject0x004c87d0;
+    return new CDaviKeyboardDevice;
 }
 
 CUnkObject0x004c8c70* Unk0x004c93a0();
