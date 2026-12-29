@@ -5,6 +5,8 @@
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
+#include "ini_file.h"
+#include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
@@ -97,11 +99,13 @@ public:
     float m_unk0x20;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004f1000
 CUnkObject0x004f1000::CUnkObject0x004f1000()
     : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(3.1415927f), m_unk0x14(-3.1415927f), m_unk0x18(3.1415927f), m_unk0x1c(0), m_unk0x20(5.0f)
 {
 }
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x0061430c
 class CUnkObject0x004ee6a0 {
@@ -1457,5 +1461,132 @@ void CUnkSlots::Unk0x004905f0(unsigned int p_room)
     }
     if (old) {
         DaviMemory::Get()->Free(old, oldRoom * sizeof(void*));
+    }
+}
+
+class CUnk0x004f1220 {
+public:
+    void Unk0x004f1220(IniSection* p_section); // launch_settings.cpp
+};
+
+// Makes the object and reads it from a section.
+// FUNCTION: KNIGHTRIDER 0x004f1030
+CUnk0x004f1220* Unk0x004f1030(IniSection* p_section)
+{
+    CUnk0x004f1220* shape = reinterpret_cast<CUnk0x004f1220*>(new CUnkObject0x004f1000);
+    shape->Unk0x004f1220(p_section);
+    return shape;
+}
+
+class CUnk0x00483ec0 {
+public:
+    CDaviSettingList* Unk0x00483ec0(); // render_options.cpp
+};
+
+struct CUnkApplicationHolder {
+    int m_unk0x00[2];
+    CUnk0x00483ec0* m_application; // 0x08
+};
+
+extern int g_unk0x00659434; // defined elsewhere: how often the dump was asked for
+
+// FUNCTION: KNIGHTRIDER 0x00416650
+void __stdcall Unk0x00416650(CUnkApplicationHolder* p_holder)
+{
+    if (g_unk0x00659434 == 10) {
+        reinterpret_cast<IniSection*>(p_holder->m_application->Unk0x00483ec0()->Unk0x004dc210("General"))
+            ->GetBoolOrAdd("DumpSG", false);
+    }
+    g_unk0x00659434++;
+}
+
+// Who passes a pair on to two others.
+class CUnkTwoReceivers {
+public:
+    void Unk0x004d29c0(int p_first, int p_second);
+
+    int m_unk0x00;
+    char m_unk0x04[0x0c];
+    char m_unk0x10[4];
+};
+
+class CUnk0x004d31d0 {
+public:
+    void Unk0x004d31d0(int p_first, int p_second);
+};
+
+class CUnk0x004d4790 {
+public:
+    void Unk0x004d4790(int p_first, int p_second, void* p_other);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d31d0
+void CUnk0x004d31d0::Unk0x004d31d0(int p_first, int p_second)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004d4790
+void CUnk0x004d4790::Unk0x004d4790(int p_first, int p_second, void* p_other)
+{
+}
+
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004d29c0
+void CUnkTwoReceivers::Unk0x004d29c0(int p_first, int p_second)
+{
+    reinterpret_cast<CUnk0x004d31d0*>(m_unk0x10)->Unk0x004d31d0(p_first, p_second);
+    reinterpret_cast<CUnk0x004d4790*>(m_unk0x04)->Unk0x004d4790(p_first, p_second, m_unk0x10);
+}
+
+class CUnkShortKeeper {
+public:
+    void Unk0x004ff8d0(short p_value);
+
+    char m_unk0x00[0x10c];
+    short* m_value; // 0x10c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff8d0
+void CUnkShortKeeper::Unk0x004ff8d0(short p_value)
+{
+    m_value = new short(p_value);
+}
+
+class CUnkModes {
+public:
+    void Unk0x00429470(int p_first, int p_second);
+    void Unk0x00429290(int p_first, int p_second);
+    void Unk0x004293d0(int p_first, int p_second);
+
+    char m_unk0x00[0xa0];
+    int m_mode; // 0xa0
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00429290
+void CUnkModes::Unk0x00429290(int p_first, int p_second)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004293d0
+void CUnkModes::Unk0x004293d0(int p_first, int p_second)
+{
+}
+
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00429470
+void CUnkModes::Unk0x00429470(int p_first, int p_second)
+{
+    switch (m_mode) {
+    case 0:
+        Unk0x004293d0(p_first, p_second);
+        break;
+    case 1:
+    case 2:
+        Unk0x00429290(p_first, p_second);
+        break;
     }
 }
