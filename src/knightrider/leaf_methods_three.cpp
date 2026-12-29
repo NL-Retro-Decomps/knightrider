@@ -3880,6 +3880,42 @@ bool CUnkSeated::Unk0x00524a60(CUnkSeat* p_seat, int p_limit)
     return taken;
 }
 
+class CUnkSeatWish {
+public:
+    virtual void Unk0();
+    virtual void Unk1();
+    virtual void Unk2();
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual void Unk5();
+    virtual void Unk6();
+    virtual void Unk7();
+    virtual void Unk8();
+    virtual void Unk9();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual int Limit();
+
+    void Unk0x005264f0(int p_unused);
+
+    char m_unk0x04[0x0c - 0x04];
+    CUnkSeated* m_seated; // 0x0c
+    CUnkSeat* m_wanted;   // 0x10
+};
+
+// Gives up the wish when the move to the wanted seat is not possible.
+// FUNCTION: KNIGHTRIDER 0x005264f0
+void CUnkSeatWish::Unk0x005264f0(int p_unused)
+{
+    CUnkSeat* wanted = m_wanted;
+    CUnkSeated* seated = m_seated;
+    if (!seated->Unk0x00524a60(wanted, Limit())) {
+        m_wanted = 0;
+    }
+}
+
 class CUnk0x00433130 {
 public:
     int Unk0x00433130(float* p_difference); // leaf_methods_updates.cpp
