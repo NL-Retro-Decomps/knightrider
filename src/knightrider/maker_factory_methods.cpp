@@ -132,7 +132,7 @@ CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other
 template <>
 CDaviRCPtr<CUnkSceneNode>::CDaviRCPtr(const CDaviRCPtr<CUnkSceneNode>& p_other);
 
-void Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node);
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node);
 bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk);
 
 class CDaviGameObjectSPOSimWait {
@@ -374,11 +374,6 @@ bool CUnkCollisionPart::Unk0x004bc650()
 bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk)
 {
     return false;
-}
-
-// STUB: KNIGHTRIDER 0x0048deb0
-void Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node)
-{
 }
 
 // STUB: KNIGHTRIDER 0x00580770

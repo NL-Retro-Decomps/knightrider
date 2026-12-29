@@ -50,6 +50,16 @@ public:
     virtual void Unk0x98();
     virtual void Unk0x9c();
     virtual CDaviRCPtr<CDaviGameState> Unk0xa0(CDaviGameState* p_child);
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
 class CDaviGameState {
@@ -219,3 +229,15 @@ void CDaviGameObjectStartPositionType::Unk0x00501740(int p_value)
     }
 }
 #pragma auto_inline(on)
+
+// Takes the node from its parent; says whether it had one.
+// FUNCTION: KNIGHTRIDER 0x0048deb0
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node)
+{
+    bool found = false;
+    if (p_node->m_unk0x18) {
+        p_node->Detach();
+        found = true;
+    }
+    return found;
+}

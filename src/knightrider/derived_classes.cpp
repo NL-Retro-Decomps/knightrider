@@ -234,3 +234,35 @@ IVP_Controller_Motion::~IVP_Controller_Motion()
 // CPhysicalControllerMotion::`scalar deleting destructor'
 
 #pragma auto_inline(on)
+
+class CUnk0x0042a7e0 {
+public:
+    void Unk0x0042a7e0();
+};
+
+// VTABLE: KNIGHTRIDER 0x0060f604
+class CKITTSteeringStrategy : public CKRSteeringStrategy {
+public:
+    CKITTSteeringStrategy(int p_unk0x04);
+    virtual ~CKITTSteeringStrategy();
+
+    char m_unk0x04[0x0c - 4];
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    char m_unk0x1c[0x30 - 0x1c];
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    int m_unk0x40;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0042a790
+CKITTSteeringStrategy::CKITTSteeringStrategy(int p_unk0x04)
+    : CKRSteeringStrategy(p_unk0x04), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x30(0),
+      m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0)
+{
+    reinterpret_cast<CUnk0x0042a7e0*>(this)->Unk0x0042a7e0();
+}
