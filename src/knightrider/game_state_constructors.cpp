@@ -180,3 +180,19 @@ CAppGameStateGame::CAppGameStateGame()
       m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x54(0), m_unk0x58(0)
 {
 }
+
+// VTABLE: KNIGHTRIDER 0x00613c4c
+class CDaviVideoGameState : public CDaviGameState {
+public:
+    CDaviVideoGameState(const DaviString& p_video);
+
+    DaviString m_video; // 0x28
+    int m_unk0x2c;
+    int m_unk0x30;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e2040
+CDaviVideoGameState::CDaviVideoGameState(const DaviString& p_video)
+    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_video(p_video), m_unk0x2c(0), m_unk0x30(0)
+{
+}

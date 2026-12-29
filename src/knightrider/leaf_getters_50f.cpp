@@ -116,16 +116,23 @@ int CLeaf0x004329f0::Unk0x004329f0() {
 }
 
 
+class DaviString;
+
+// The search is in leaf_methods_lookups.cpp.
+class CUnkTextList {
+public:
+    int Unk0x00421dc0(const DaviString& p_text);
+};
+
 class CLeaf0x00421e00 { // name guessed
 public:
-    void Unk0x00421dc0(void* p_unk); // name guessed
     void Unk0x00421e00(); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00421e00
 void CLeaf0x00421e00::Unk0x00421e00() {
-    Unk0x00421dc0((void*)((char*)this + 0x1c));
+    reinterpret_cast<CUnkTextList*>(this)->Unk0x00421dc0(*reinterpret_cast<DaviString*>((char*)this + 0x1c));
 }
 
 
