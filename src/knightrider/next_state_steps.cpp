@@ -159,3 +159,34 @@ void CUnkStateOwner414840::Unk0x00414770(const CUnkSavingSource* p_source)
         Unk0x004148c0(const_cast<CUnkSavingSource*>(p_source));
     }
 }
+
+class CRaceMenuState {
+public:
+    void Unk0x0051ca30(); // state_dispatchers.cpp
+};
+
+class CUnkCardScreen {
+public:
+    void Unk0x0053be30();
+
+    char m_unk0x00[0x64];
+    CUnkSavingCar* m_car; // 0x64
+};
+
+// The same for a screen that knows the car itself.
+// Does not match yet: as 0x00414770.
+// FUNCTION: KNIGHTRIDER 0x0053be30
+void CUnkCardScreen::Unk0x0053be30()
+{
+    if (m_car->m_request != -1) {
+        CMemoryCardGameState* state = new CMemoryCardGameState(
+            m_car->m_request, new CAppSaveGame(reinterpret_cast<int>(m_car)), new CAppGameStateMCMessage,
+            Slot(m_car));
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(0, state);
+        m_car->m_request = -1;
+    }
+    else {
+        reinterpret_cast<CRaceMenuState*>(this)->Unk0x0051ca30();
+    }
+}
+

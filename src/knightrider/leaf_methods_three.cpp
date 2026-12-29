@@ -8839,6 +8839,49 @@ public:
     bool m_checked[4]; // 0x3f8
 };
 
+struct CUnkStatics0x00492d50 {
+    static DaviString s_unk0x0065a978;
+};
+
+class CUnkItemControl {
+public:
+    DaviString Unk0x00493240(int p_index) const;
+    DaviString Picture(int p_index) const
+    {
+        if (m_disabled[p_index]) {
+            return CUnkStatics0x00499950::s_unk0x0065aa98;
+        }
+        if (m_active[p_index]) {
+            if (m_focused[p_index]) {
+                return CUnkStatics0x00491270::s_unk0x0065aa14;
+            }
+            return CUnkStatics0x00491270::s_unk0x0065a920;
+        }
+        return CUnkStatics0x00491270::s_unk0x0065a940;
+    }
+
+    char m_unk0x00[0x114];
+    bool m_focused[4]; // 0x114
+    char m_unk0x118[0x174 - 0x118];
+    bool m_active[4]; // 0x174
+    char m_unk0x178[0x248 - 0x178];
+    bool m_disabled[4]; // 0x248
+    char m_unk0x24c[0x3f8 - 0x24c];
+    int m_item[4]; // 0x3f8
+};
+
+// The name of the picture to show, with the number of the item while it is active.
+// FUNCTION: KNIGHTRIDER 0x00493240
+DaviString CUnkItemControl::Unk0x00493240(int p_index) const
+{
+    DaviString picture = Picture(p_index);
+    if (m_active[p_index]) {
+        return DaviString::Format("%s_%s%d", picture.Text(), CUnkStatics0x00492d50::s_unk0x0065a978.Text(),
+            m_item[p_index]);
+    }
+    return picture;
+}
+
 // The name of the picture to show, with a suffix when the box is checked.
 // FUNCTION: KNIGHTRIDER 0x004960a0
 DaviString CUnkCheckedControl::Unk0x004960a0(int p_index) const
