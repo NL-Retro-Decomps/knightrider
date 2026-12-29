@@ -1522,16 +1522,14 @@ public:
 class CUnk0x004d4790 {
 public:
     void Unk0x004d4790(int p_first, int p_second, void* p_other);
+    void Unk0x004d4600(class CDaviIniFile* p_file, const class DaviString& p_folder, void* p_other);
+
+    char m_unk0x00;
 };
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004d31d0
 void CUnk0x004d31d0::Unk0x004d31d0(int p_first, int p_second)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004d4790
-void CUnk0x004d4790::Unk0x004d4790(int p_first, int p_second, void* p_other)
 {
 }
 
@@ -2992,10 +2990,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b7740
-void CUnk0x00430770::Unk0x004b7740(int p_value, int p_on)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004a5d20
@@ -6684,3 +6678,183 @@ DaviString CUnkNamedRoot::Unk0x00484060()
     DaviString name = Unk0xd0(&m_root, "root");
     return name;
 }
+
+struct CUnkTickInfo {
+    char m_unk0x00[0x4c];
+    int m_time; // 0x4c
+};
+
+struct CUnkTickSource {
+    char m_unk0x00[0x0c];
+    CUnkTickInfo* m_info; // 0x0c
+};
+
+class CUnkTicked {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void Unk0x08(CUnkTickSource* p_source, int p_channel);
+
+    char m_unk0x04[0xb4 - 0x04];
+    bool m_changed[4]; // 0xb4
+    int m_times[2];    // 0xb8
+    bool m_enabled;    // 0xc0
+    bool m_frozen;     // 0xc1
+};
+
+struct CUnkTickedList {
+    char m_unk0x00[0x24];
+    CUnkTicked** m_items; // 0x24
+    int m_count;          // 0x28
+};
+
+#pragma auto_inline(off)
+// Brings every ticked object of a channel up to date.
+// FUNCTION: KNIGHTRIDER 0x004b7740
+void CUnk0x00430770::Unk0x004b7740(int p_value, int p_on)
+{
+    CUnkTickedList* list = reinterpret_cast<CUnkTickedList*>(this);
+    CUnkTickSource* source = reinterpret_cast<CUnkTickSource*>(p_value);
+    for (CUnkTicked** it = list->m_items; it != list->m_items + list->m_count; ++it) {
+        CUnkTicked* item = *it;
+        if (item->m_enabled && !item->m_frozen && item->m_times[p_on] != source->m_info->m_time) {
+            item->Unk0x08(source, p_on);
+            item->m_changed[p_on] = false;
+            item->m_times[p_on] = source->m_info->m_time;
+        }
+    }
+}
+#pragma auto_inline(on)
+
+int Unk0x00484500(); // car_settings.cpp
+
+class CUnk0x004844c0 {
+public:
+    DaviString Unk0x004844c0(const DaviString& p_name, const DaviString& p_folder);
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004d4790
+void CUnk0x004d4790::Unk0x004d4790(int p_first, int p_second, void* p_other)
+{
+    const DaviString& name = *reinterpret_cast<const DaviString*>(p_first);
+    const DaviString& folder = *reinterpret_cast<const DaviString*>(p_second);
+    DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(name, folder);
+    CDaviRCPtr<CDaviIniFile> file = CDaviIniFileSystem::OpenDefault(path);
+    Unk0x004d4600(file.Get(), folder, p_other);
+}
+#pragma auto_inline(on)
+
+class CUnkTextured {
+public:
+    void Unk0x00511a90();
+    void Unk0x00511d50(CDaviRCPtr<CDaviRC> p_texture);
+
+    char m_unk0x00[0x10];
+    CDaviRCPtr<CDaviRC> m_base;   // 0x10
+    CDaviRCPtr<CDaviRC> m_damage; // 0x14
+    CDaviRCPtr<CDaviRC> m_extra;  // 0x18
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00511d50
+void CUnkTextured::Unk0x00511d50(CDaviRCPtr<CDaviRC> p_texture)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00511a90
+void CUnkTextured::Unk0x00511a90()
+{
+    if (Unk0x0065bcc8Options()->m_damageModel) {
+        Unk0x00511d50(m_damage);
+    }
+    Unk0x00511d50(m_base);
+    Unk0x00511d50(m_extra);
+}
+
+class CUnkChannelTarget;
+
+class CUnkClock {
+public:
+    void Unk0x004b44f0(); // leaf_methods_thirteen.cpp
+
+    char m_unk0x00[0x20];
+    float m_now;  // 0x20
+    float m_step; // 0x24
+    char m_unk0x28[0x34 - 0x28];
+};
+
+struct CUnkFrameTime {
+    CUnkFrameTime() {}
+    CUnkFrameTime(float p_now, float p_step) : m_now(p_now), m_step(p_step) {}
+
+    float m_now;
+    float m_step;
+};
+
+struct CUnkDriveMessage {
+    CUnkFrameTime m_time; // 0x00
+    int m_value;          // 0x08
+    void* m_target;       // 0x0c
+    void* m_sender;       // 0x10
+};
+
+class CUnkDriveListener {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void Unk0x0c(const CUnkDriveMessage& p_message);
+};
+
+struct CUnkDriveState {
+    char m_unk0x00[0x2fc];
+    int m_mode; // 0x2fc
+};
+
+struct CUnkDriveArgument {
+    char m_unk0x00[0x08];
+    int m_value; // 0x08
+};
+
+class CUnkDriveSender {
+public:
+    void Unk0x00415530(CUnkDriveArgument* p_argument);
+
+    char m_unk0x00[0x14];
+    bool m_done; // 0x14
+    char m_unk0x15[0x34 - 0x15];
+    int m_result; // 0x34
+    CUnkDriveListener* m_listener; // 0x38
+    CUnkDriveState* m_state;       // 0x3c
+    CUnkClock m_clock;             // 0x40
+};
+// Does not match yet: the original copies the two times in another way.
+// FUNCTION: KNIGHTRIDER 0x00415530
+void CUnkDriveSender::Unk0x00415530(CUnkDriveArgument* p_argument)
+{
+    if (!m_listener) {
+        return;
+    }
+    m_clock.Unk0x004b44f0();
+    float now = m_clock.m_now;
+    float step = m_clock.m_step;
+    CUnkDriveMessage message;
+    message.m_time = CUnkFrameTime(now, step);
+    message.m_value = p_argument->m_value;
+    message.m_target = m_listener;
+    message.m_sender = this;
+    m_listener->Unk0x0c(message);
+    switch (m_state->m_mode) {
+    case 1:
+        m_done = true;
+        m_result = 0;
+        break;
+    case 2:
+        m_done = true;
+        m_result = 1;
+        break;
+    }
+}
+
