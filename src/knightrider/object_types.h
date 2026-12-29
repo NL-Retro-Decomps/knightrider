@@ -37,20 +37,6 @@ class CGOTarget;
 class CStaticCamera;
 class CStaticCameraTarget;
 
-// Declared only as far as needed here: its constructor is not matched yet.
-class CDaviGameObjectWithPhysicsType {
-public:
-    CDaviGameObjectWithPhysicsType(const DaviString& p_name);
-    virtual ~CDaviGameObjectWithPhysicsType();
-};
-
-// VTABLE: KNIGHTRIDER 0x00616038
-class CDaviGameObjectSPOSimWaitType : public CDaviGameObjectWithPhysicsType {
-public:
-    CDaviGameObjectSPOSimWaitType();
-    CDaviGameObjectSPOSimWait* Unk0x0052a9d0(void* p_unk);
-};
-
 // The member at 0x18 has a constructor of its own, at 0x004dd960. Its class is not known.
 class CUnk0x004dd960 {
 public:
@@ -108,6 +94,33 @@ public:
     bool m_unk0x15;           // 0x15
     CUnk0x004dd960 m_unk0x18; // 0x18
     int m_unk0x30;            // 0x30
+};
+
+// Its constructor is at 0x0048f090, in small_families.cpp.
+class CUnk0x0048f090 {
+public:
+    CUnk0x0048f090();
+
+    char m_unk0x00[0x18];
+};
+
+// The type of an object that takes part in the physics. Without a name it is called Physics.
+// VTABLE: KNIGHTRIDER 0x0061322c
+class CDaviGameObjectWithPhysicsType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectWithPhysicsType();
+    CDaviGameObjectWithPhysicsType(const DaviString& p_name);
+    virtual ~CDaviGameObjectWithPhysicsType();
+
+    CUnk0x0048f090 m_physics; // 0x34
+    bool m_unk0x4c;           // 0x4c
+};
+
+// VTABLE: KNIGHTRIDER 0x00616038
+class CDaviGameObjectSPOSimWaitType : public CDaviGameObjectWithPhysicsType {
+public:
+    CDaviGameObjectSPOSimWaitType();
+    CDaviGameObjectSPOSimWait* Unk0x0052a9d0(void* p_unk);
 };
 
 // Declared only as far as needed here. The classes between these and CDaviGameObjectType are left out,

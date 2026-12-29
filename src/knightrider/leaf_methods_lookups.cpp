@@ -112,6 +112,7 @@ int CUnk0x0043fc20::Unk0x0043fc20(int p_number)
 class CUnkFormSound {
 public:
     void Unk0x004d3680(int p_unk);
+    void Unk0x004d36b0(); // window_button_handlers.cpp
 };
 
 class CUnkBankUser {
@@ -182,4 +183,28 @@ void CAudibleVehicleHorn::Unk0x004feeb0(int p_unused)
     if (m_on && reinterpret_cast<CUnkBankUser*>(SOUND(m_sound))->Unk0x004d3700()) {
         SOUND(m_sound)->Unk0x004d3680(0);
     }
+}
+
+class CUnkSoundPicker {
+public:
+    void Unk0x0042ebd0();
+
+    char m_unk0x00[0x428];
+    int m_first;    // 0x428
+    int m_unk0x42c; // 0x42c
+    int m_second;   // 0x430
+    int m_third;    // 0x434
+};
+
+// FUNCTION: KNIGHTRIDER 0x0042ebd0
+void CUnkSoundPicker::Unk0x0042ebd0()
+{
+    CUnkFormSound* sound = SOUND(m_first);
+    if (reinterpret_cast<CUnkBankUser*>(sound)->Unk0x004d3700()) {
+        sound->Unk0x004d36b0();
+    }
+    else {
+        SOUND(m_third)->Unk0x004d3680(0);
+    }
+    SOUND(m_second)->Unk0x004d36b0();
 }

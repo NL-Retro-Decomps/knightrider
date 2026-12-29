@@ -43,13 +43,6 @@ CGOSpawner::CGOSpawner(void* p_name, void* p_type, const CUnkPlace3& p_place, co
     m_target = p_target;
 }
 
-class CUnk0x0048f090 {
-public:
-    CUnk0x0048f090();
-
-    char m_unk0x00[0x18];
-};
-
 // VTABLE: KNIGHTRIDER 0x00615fb0
 class CAppGameObjectDedicatedType : public CRaceGameObjectEntityType {
 public:

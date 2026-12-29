@@ -12,12 +12,6 @@ struct CUnkObject0x00488e60 {
     char m_unk0x00[0x24];
 };
 
-struct CUnk0x0048f090 {
-    CUnk0x0048f090(); // in small_families.cpp
-
-    char m_unk0x00[0x18];
-};
-
 class CGOMineType : public CDaviGameObjectType {
 public:
     CGOMineType();
