@@ -2600,6 +2600,7 @@ class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk); // voice_controls.cpp
     void Unk0x004d36b0(); // window_button_handlers.cpp
+    void Unk0x004d3680(int p_unk); // leaf_methods_lookups.cpp
 };
 
 struct CUnkSoundTable {
@@ -5700,6 +5701,7 @@ public:
     void Unk0x00414a50(void* p_unk);
     void Unk0x00415180();
     void Unk0x00414d10(void* p_unk);
+    void Unk0x00414c80(int p_step);
     CDaviRCPtr<CUnkStateTarget> State() const { return m_shown; }
 
     char m_unk0x00[0x0c];
@@ -9039,5 +9041,337 @@ void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
     if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
         && p_impact->m_angle > 0.5f) {
         Unk0x004ce140(1, p_part, p_impact->m_force * 0.25f);
+    }
+}
+
+class CUnkMissionData : public CDaviRC {};
+
+class CUnkMissionRef : public CDaviRCPtr<CUnkMissionData> {};
+
+class CUnk0x0043fc80 {
+public:
+    CUnkMissionRef Unk0x0043fc80(int p_id); // form_button_texts.cpp
+};
+
+struct CUnkRevBox {
+    char m_unk0x00[0x30];
+    CUnk0x004308f0* m_sound; // 0x30
+};
+
+class CUnkRevvingCar {
+public:
+    void Unk0x00429220(int p_first, int p_second, int p_third);
+    void Unk0x00429150();
+    void Unk0x00428dd0(int p_first);
+    void Unk0x004294b0(int p_second, int p_third);
+    void Unk0x00428ce0();
+
+    char m_unk0x00[0x9c];
+    CUnkRevBox* m_box; // 0x9c
+    int m_state;       // 0xa0
+    char m_unk0xa4[0xc1 - 0xa4];
+    bool m_running; // 0xc1
+    char m_unk0xc2[0xc4 - 0xc2];
+    int m_revs; // 0xc4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00429150
+void CUnkRevvingCar::Unk0x00429150()
+{
+}
+
+// STUB: KNIGHTRIDER 0x00428dd0
+void CUnkRevvingCar::Unk0x00428dd0(int p_first)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004294b0
+void CUnkRevvingCar::Unk0x004294b0(int p_second, int p_third)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00429220
+void CUnkRevvingCar::Unk0x00429220(int p_first, int p_second, int p_third)
+{
+    Unk0x00429150();
+    Unk0x00428dd0(p_first);
+    if (!m_running) {
+        Unk0x004294b0(p_second, p_third);
+    }
+    else {
+        m_state = 0;
+        m_box->m_sound->Unk0x004308f0(0);
+        reinterpret_cast<CUnkIdler*>(this)->Unk0x00428ce0();
+        m_revs = 0;
+    }
+}
+
+class CUnkMissionSource {
+public:
+    CDaviRCPtr<CDaviRC> Unk0x0043ebb0(int p_first);
+    CUnkMissionRef Unk0x0043ee60(int p_first, int p_second);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0043ebb0
+CDaviRCPtr<CDaviRC> CUnkMissionSource::Unk0x0043ebb0(int p_first)
+{
+    return CDaviRCPtr<CDaviRC>();
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043ee60
+CUnkMissionRef CUnkMissionSource::Unk0x0043ee60(int p_first, int p_second)
+{
+    return reinterpret_cast<CUnk0x0043fc80*>(Unk0x0043ebb0(p_first).Get())->Unk0x0043fc80(p_second);
+}
+
+struct CUnkTuneApp {
+    char m_unk0x00[0x2c];
+    CUnk0x0043fc80* m_missions; // 0x2c
+};
+
+struct CUnkTuneState {
+    char m_unk0x00[0x3ac];
+    CUnkTuneApp* m_app; // 0x3ac
+};
+
+struct CUnkTuneEvent {
+    char m_unk0x00[0x08];
+    CUnkTuneState* m_state; // 0x08
+};
+
+struct CUnkTune {
+    int m_sound;
+};
+
+class CUnkTunePlayer {
+public:
+    void Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission);
+    void Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission);
+    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind);
+
+    char m_unk0x00[0x41c];
+    int m_previous; // 0x41c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0042f590
+CUnkTune CUnkTunePlayer::Unk0x0042f590(CUnkMissionData* p_mission, int p_kind)
+{
+    CUnkTune tune;
+    tune.m_sound = 0;
+    return tune;
+}
+#pragma auto_inline(on)
+
+// Starts the tune of the mission and stops the one before it.
+// Does not match yet: the original loads the arguments and the sound table into other registers.
+// FUNCTION: KNIGHTRIDER 0x0042f7f0
+void CUnkTunePlayer::Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission)
+{
+    CUnkMissionData* mission = p_event->m_state->m_app->m_missions->Unk0x0043fc80(p_mission).Get();
+    char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 2).m_sound);
+    reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
+    if (m_previous != -1) {
+        reinterpret_cast<CUnkFormSound*>(reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(m_previous))
+            ->Unk0x004d36b0();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00414c80
+void CUnkStateScreen::Unk0x00414c80(int p_step)
+{
+    State().Get()->Unk0x0041de70(reinterpret_cast<void*>(p_step));
+    bool wide = State().Get()->m_wide;
+    if (wide) {
+        Unk0x00415180();
+        reinterpret_cast<CUnk0x00413f00*>(this)->Unk0x00413f00(1);
+        reinterpret_cast<CUnkDefaulted*>(this)->Unk0x00414600(p_step, 1);
+    }
+}
+
+// Plays the tune of the mission and then the one that comes back.
+// Does not match yet: as 0x0042f7f0.
+// FUNCTION: KNIGHTRIDER 0x0042f750
+void CUnkTunePlayer::Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission)
+{
+    CUnkMissionData* mission = p_event->m_state->m_app->m_missions->Unk0x0043fc80(p_mission).Get();
+    char* sound = reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(Unk0x0042f590(mission, 0).m_sound);
+    reinterpret_cast<CUnkFormSound*>(sound)->Unk0x004d3680(0);
+    int repeated = Unk0x0042f590(mission, 1).m_sound;
+    m_previous = repeated;
+    reinterpret_cast<CUnkFormSound*>(reinterpret_cast<CUnkGearSounds*>(g_unk0x0065b5f4)->Item(repeated))
+        ->Unk0x004d3680(1);
+}
+
+class CUnkTableItem {
+public:
+    void Unk0x0043fd40(int p_value);
+};
+
+class CUnkTableRefresher {
+public:
+    virtual int Value(CUnkTableItem* p_item);
+
+    void Unk0x0043eeb0();
+    void Unk0x0043ec50();
+
+    CUnkTableItem** m_items; // 0x04
+    int m_count;             // 0x08
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0043fd40
+void CUnkTableItem::Unk0x0043fd40(int p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0043ec50
+void CUnkTableRefresher::Unk0x0043ec50()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0043eeb0
+void CUnkTableRefresher::Unk0x0043eeb0()
+{
+    for (int i = 0; i < m_count; i++) {
+        CUnkTableItem* item = m_items[i];
+        item->Unk0x0043fd40(Value(item));
+    }
+    Unk0x0043ec50();
+}
+
+struct CUnkDeviceName {
+    int m_unk0x00;
+    char* m_text; // 0x04
+};
+
+class CUnkDeviceVendor {
+public:
+    void Unk0x00485f30();
+
+    char m_unk0x00[0x08];
+    CUnkDeviceName* m_name; // 0x08
+    DaviString m_vendor;    // 0x0c
+};
+
+// The vendor is what follows " on " in the name of the device.
+// FUNCTION: KNIGHTRIDER 0x00485f30
+void CUnkDeviceVendor::Unk0x00485f30()
+{
+    const char* found = strstr(m_name->m_text, " on ");
+    if (found) {
+        m_vendor = found + 4;
+    }
+}
+
+class CUnkChunkAdder {
+public:
+    void Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk);
+};
+
+class CUnkChunkForwarder {
+public:
+    void Unk0x004b0f60(CDaviRCPtr<CDaviRC> p_chunk);
+
+    char m_unk0x00[0x14];
+    CUnkChunkAdder* m_adder; // 0x14
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004af700
+void CUnkChunkAdder::Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004b0f60
+void CUnkChunkForwarder::Unk0x004b0f60(CDaviRCPtr<CDaviRC> p_chunk)
+{
+    m_adder->Unk0x004af700(p_chunk);
+}
+
+struct CUnkExtraData;
+class CUnkExtraDataHolder;
+
+struct CUnkExtraNode {
+    char m_unk0x00[0x38];
+    CUnkExtraData* m_first; // 0x38
+
+    void Add(CUnkExtraData* p_data);
+};
+
+struct CUnkExtraData {
+    CUnkExtraData(CUnkExtraDataHolder* p_holder) : m_holder(p_holder), m_unk0x0c(false), m_unk0x0d(false) {}
+
+    CUnkExtraDataHolder* m_holder; // 0x00
+    CUnkExtraData* m_next;         // 0x04
+    CUnkExtraData* m_previous;     // 0x08
+    bool m_unk0x0c;                // 0x0c
+    bool m_unk0x0d;                // 0x0d
+};
+
+inline void CUnkExtraNode::Add(CUnkExtraData* p_data)
+{
+    if (!m_first) {
+        p_data->m_next = 0;
+        p_data->m_previous = 0;
+        m_first = p_data;
+    }
+    else {
+        p_data->m_next = m_first;
+        p_data->m_previous = 0;
+        m_first->m_previous = p_data;
+        m_first = p_data;
+    }
+}
+
+class CUnkExtraDataHolder {
+public:
+    void Unk0x004b7c90(bool p_attached);
+    bool Attached() const { return m_data != 0; }
+
+    char m_unk0x00[0x34];
+    CUnkExtraNode* m_node; // 0x34
+    char m_unk0x38[0x44 - 0x38];
+    CUnkExtraData* m_data; // 0x44
+};
+
+// Hangs a record for the object in the list of its node, or takes it out.
+// FUNCTION: KNIGHTRIDER 0x004b7c90
+void CUnkExtraDataHolder::Unk0x004b7c90(bool p_attached)
+{
+    if (Attached() == p_attached) {
+        return;
+    }
+    if (p_attached) {
+        m_data = new CUnkExtraData(this);
+        CUnkExtraNode* node = m_node;
+        if (node) {
+            node->Add(m_data);
+        }
+    }
+    else {
+        CUnkExtraNode* node = m_node;
+        if (node) {
+            CUnkExtraData* data = m_data;
+            CUnkExtraData* previous = data->m_previous;
+            CUnkExtraData* next = data->m_next;
+            if (previous) {
+                previous->m_next = next;
+            }
+            if (next) {
+                next->m_previous = previous;
+            }
+            if (data == node->m_first) {
+                node->m_first = next;
+            }
+        }
+        delete m_data;
+        m_data = 0;
     }
 }
