@@ -19,6 +19,7 @@ public:
     virtual void Unk0x14(int p_unk);
 
     void Unk0x00421130(int p_unk);
+    void Unk0x00421180(int p_unk);
 
     char m_unk0x04[0x98];
     int m_count; // 0x9c
@@ -158,4 +159,17 @@ public:
 void CUnk0x005176d0::Unk0x005176d0(CDaviRCPtr<CUnkPlainCounted> p_value)
 {
     m_object = p_value;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00421180
+void CDebugMenuItemToggleList::Unk0x00421180(int p_unk)
+{
+    if (m_count <= 0) {
+        m_chosen = -1;
+    }
+    else if (++m_chosen >= m_count) {
+        m_chosen = 0;
+    }
+    reinterpret_cast<CUnkChoice*>(this)->Unk0x004210c0();
+    Unk0x14(p_unk);
 }
