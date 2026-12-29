@@ -1,6 +1,7 @@
 // Small functions that had no stub yet: constructors of small objects and methods that go through a list. The
 // class names, member names and method names are ours unless a comment says otherwise.
 
+#include <math.h>
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -761,4 +762,114 @@ CUnkNumberedItem::CUnkNumberedItem(CDaviRCPtr<CUnkFreedItem> p_item)
 {
     m_item = p_item;
     m_number = 0;
+}
+
+#pragma intrinsic(cos, sin)
+
+// Turns a vector about one of the three axes.
+// FUNCTION: KNIGHTRIDER 0x004cd6f0
+void Unk0x004cd6f0(float* p_vector, int p_axis, float p_angle)
+{
+    int axes[5] = {0, 1, 2, 0, 1};
+    float cosine = cos(p_angle);
+    float sine = sin(p_angle);
+    int* pair = &axes[p_axis];
+    float turned = cosine * p_vector[pair[1]] - sine * p_vector[pair[2]];
+    p_vector[pair[2]] = sine * p_vector[pair[1]] + cosine * p_vector[pair[2]];
+    p_vector[pair[1]] = turned;
+}
+
+// What a list of children is asked about: whether those there are are all of a given class.
+class CUnkRtti {
+public:
+    const char* m_name;
+    const CUnkRtti* m_base;
+};
+
+class CUnkKindObject {
+public:
+    virtual void Unk0x00();
+    virtual const CUnkRtti* GetKind() const; // 0x04
+};
+
+struct CUnkKindList {
+    char m_unk0x00[0xe4];
+    CUnkKindObject** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+extern CUnkRtti g_unk0x0065cd78; // defined in leaf_methods_eleven.cpp
+
+static inline bool IsKind0x0065cd78(const CUnkKindObject* p_object)
+{
+    for (const CUnkRtti* kind = p_object->GetKind(); kind; kind = kind->m_base) {
+        if (kind == &g_unk0x0065cd78) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004b5ec0
+bool Unk0x004b5ec0(CUnkKindList* p_list)
+{
+    bool found = false;
+    for (unsigned int i = 0; i < p_list->m_count; i++) {
+        CUnkKindObject* child = p_list->m_children[i];
+        if (child) {
+            if (!IsKind0x0065cd78(child)) {
+                return false;
+            }
+            found = true;
+        }
+    }
+    return found;
+}
+
+struct CUnkFrameShape {
+    char m_unk0x00[0x0c];
+    int m_width; // 0x0c
+};
+
+struct CUnkFrameSet {
+    char m_unk0x00[0x14];
+    CUnkFrameShape* m_shape; // 0x14
+};
+
+struct CUnkFrameOwner {
+    char m_unk0x00[0x64];
+    CUnkFrameSet* m_frames; // 0x64
+};
+
+struct CUnkTick {
+    float Time() const { return m_time; }
+
+    float m_time; // 0x00
+    char m_unk0x04[0x08];
+    CUnkFrameOwner* m_owner; // 0x0c
+};
+
+class CUnkScroller {
+public:
+    void Unk0x00509490(const CUnkTick& p_tick);
+
+    char m_unk0x00[0x5c];
+    float m_time; // 0x5c
+    char m_unk0x60[0x08];
+    int m_position; // 0x68
+    char m_unk0x6c[0x14];
+    int m_length; // 0x80
+    int m_unk0x84;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00509490
+void CUnkScroller::Unk0x00509490(const CUnkTick& p_tick)
+{
+    m_time = p_tick.Time();
+    m_unk0x84 = 0;
+    int width = p_tick.m_owner->m_frames->m_shape->m_width;
+    if (m_position < m_length * width - width / 2) {
+        m_position += width;
+    }
 }
