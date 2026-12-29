@@ -908,16 +908,6 @@ void CUnkButtonForm::On0x005499c0(void* p_unk)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0053b9e0
-void CUnkFormSlider::Unk0x0053b9e0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0053ba00
-void CUnkFormSlider::Unk0x0053ba00(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x0049bdf0
 void CUnkFormItem::Unk0x0049bdf0()
 {

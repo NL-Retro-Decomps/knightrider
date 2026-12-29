@@ -234,17 +234,20 @@ int Unk0x0043c700(int p_value)
 class CUnkCounted : public CDaviRC {};
 
 // VTABLE: KNIGHTRIDER 0x0060f9a4
-// class CUnkHolder0x004347e0
+// class CAppCameraPropertyStaticMiniMap::CTargetVisual
 
-class CUnkHolder0x004347e0 : public CDaviRC {
+class CAppCameraPropertyStaticMiniMap {
 public:
-    CUnkHolder0x004347e0(CUnkCounted* p_object);
+    class CTargetVisual : public CDaviRC {
+    public:
+        CTargetVisual(CUnkCounted* p_object);
 
-    CDaviRCPtr<CUnkCounted> m_object; // 0x08
+        CDaviRCPtr<CUnkCounted> m_object; // 0x08
+    };
 };
 
 // FUNCTION: KNIGHTRIDER 0x004347e0
-CUnkHolder0x004347e0::CUnkHolder0x004347e0(CUnkCounted* p_object) : m_object(p_object)
+CAppCameraPropertyStaticMiniMap::CTargetVisual::CTargetVisual(CUnkCounted* p_object) : m_object(p_object)
 {
 }
 

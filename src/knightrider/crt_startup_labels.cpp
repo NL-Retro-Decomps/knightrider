@@ -9,6 +9,9 @@
 // GLOBAL: KNIGHTRIDER 0x00631d20
 // ___xc_z
 
+// LIBRARY: KNIGHTRIDER 0x00558060
+// __CIpow
+
 // LIBRARY: KNIGHTRIDER 0x005574fd
 // _atexit
 
@@ -16,3 +19,12 @@
 // read in the file, so it is not compared.
 // LIBRARY: KNIGHTRIDER 0x00557f36
 // _sprintf
+
+// LIBRARY: KNIGHTRIDER 0x00559067
+// _fclose
+
+// LIBRARY: KNIGHTRIDER 0x005597e3
+// _fopen
+
+// LIBRARY: KNIGHTRIDER 0x00559da0
+// __vsnprintf

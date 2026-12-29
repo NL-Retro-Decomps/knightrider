@@ -5,12 +5,22 @@
 #ifndef RACE_MENU_STATE_WINDOW_LOADER_H
 #define RACE_MENU_STATE_WINDOW_LOADER_H
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 class CRaceMenuState;
 
-class CRaceMenuStateWindowLoader {
+// What a state holds on to, as in game_state_constructors.cpp.
+class CUnkHeld : public CDaviRC {
 public:
-    // name guessed
-    CRaceMenuStateWindowLoader(CRaceMenuState* p_state);
+    CDaviRCPtr<CUnkHeld> m_next; // 0x08
+};
+
+// The base of the race menu's states, as far as the loader uses it. Its constructor is in
+// race_menu_state_constructors.cpp.
+class CRaceMenuStateBase {
+public:
+    CRaceMenuStateBase(int p_state, CDaviRCPtr<CUnkHeld> p_held);
 
     virtual void V00();
     virtual void V04();
@@ -31,13 +41,20 @@ public:
     virtual void V40(void* p_unk);
     virtual void V44(void* p_unk);
 
+    char m_unk0x04[0x0c];
+    int m_unk0x10;
+    bool m_unk0x14;
+    char m_unk0x15[0x13];
+};
+
+class CRaceMenuStateWindowLoader : public CRaceMenuStateBase {
+public:
+    // name guessed
+    CRaceMenuStateWindowLoader(CRaceMenuState* p_state);
+
     void Unk0x0051da20(void* p_unk);
 
 private:
-    char m_unk0x04[0x0c];
-    int m_unk0x10;
-    char m_unk0x14;
-    char m_unk0x15[0x13];
     CRaceMenuState* m_unk0x28;
     int m_unk0x2c;
     void* m_unk0x30;

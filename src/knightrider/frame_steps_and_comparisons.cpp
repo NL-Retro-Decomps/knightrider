@@ -1,0 +1,149 @@
+// A debug print that goes nowhere, a car's steps of one frame and two string comparisons for sorting. The names
+// are ours.
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+// FUNCTION: KNIGHTRIDER 0x004d0290
+void Unk0x004d0290(const char* p_format, ...)
+{
+    char text[0x800];
+    va_list arguments;
+    va_start(arguments, p_format);
+    text[0x7ff] = 0;
+    _vsnprintf(text, 0x7ff, p_format, arguments);
+    va_end(arguments);
+}
+
+struct CUnkNamedRow {
+    DaviString m_name; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d0410
+int Unk0x004d0410(const CUnkNamedRow* p_left, const CUnkNamedRow* p_right)
+{
+    return _strcmpi(p_left->m_name.Text(), p_right->m_name.Text());
+}
+
+struct CUnkLaterNamedRow {
+    char m_unk0x00[0x1c];
+    DaviString m_name; // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d0430
+int Unk0x004d0430(const CUnkLaterNamedRow* p_left, const CUnkNamedRow* p_right)
+{
+    return _strcmpi(p_left->m_name.Text(), p_right->m_name.Text());
+}
+
+class CUnkFrameParts {
+public:
+    void Unk0x004c98e0();
+};
+
+class CUnkWheelSpeeds {
+public:
+    void Unk0x004ca080();
+};
+
+class CUnkEffectSetup {
+public:
+    void Unk0x004ca2a0();
+};
+
+class CUnkFrameCar {
+public:
+    void Unk0x004ca040(int p_value);
+    void Unk0x004ca0c0();
+    void Unk0x004ca160(int p_value);
+    void Unk0x004ca210();
+
+    char m_unk0x00[0x108];
+    CUnkFrameParts m_parts; // 0x108
+};
+
+// STUB: KNIGHTRIDER 0x004c98e0
+void CUnkFrameParts::Unk0x004c98e0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ca0c0
+void CUnkFrameCar::Unk0x004ca0c0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ca160
+void CUnkFrameCar::Unk0x004ca160(int p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ca210
+void CUnkFrameCar::Unk0x004ca210()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ca040
+void CUnkFrameCar::Unk0x004ca040(int p_value)
+{
+    reinterpret_cast<CUnkWheelSpeeds*>(this)->Unk0x004ca080();
+    Unk0x004ca0c0();
+    reinterpret_cast<CUnkEffectSetup*>(this)->Unk0x004ca2a0();
+    Unk0x004ca160(p_value);
+    m_parts.Unk0x004c98e0();
+    Unk0x004ca210();
+}
+
+class CUnkTwoWays {
+public:
+    void Unk0x004ce600(int p_value);
+    void Unk0x004ce7d0(int p_value);
+    void Unk0x004cea20(int p_value);
+
+    char m_unk0x00[0x30c];
+    bool m_off; // 0x30c
+};
+
+// STUB: KNIGHTRIDER 0x004ce7d0
+void CUnkTwoWays::Unk0x004ce7d0(int p_value)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004cea20
+void CUnkTwoWays::Unk0x004cea20(int p_value)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004ce600
+void CUnkTwoWays::Unk0x004ce600(int p_value)
+{
+    if (!m_off) {
+        Unk0x004ce7d0(p_value);
+        Unk0x004cea20(p_value);
+    }
+}
+
+class CUnkSlot {
+public:
+    void Unk0x004cbdb0(int p_value);
+};
+
+class CUnkSlotTable {
+public:
+    void Unk0x004cd300(int p_value, int p_index);
+
+    char m_unk0x00[0x14];
+    CUnkSlot** m_slots; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cd300
+void CUnkSlotTable::Unk0x004cd300(int p_value, int p_index)
+{
+    if (m_slots[p_index]) {
+        m_slots[p_index]->Unk0x004cbdb0(p_value);
+    }
+}

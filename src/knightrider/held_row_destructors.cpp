@@ -74,22 +74,37 @@ CDaviGameObjectCinematicDirector::~CDaviGameObjectCinematicDirector()
 // CDaviGameObjectCinematicDirector::`scalar deleting destructor'
 
 struct CUnk0x00487270 {
+    CUnk0x00487270(int p_unk);
     ~CUnk0x00487270();
 
-    char m_unk0x00[4];
+    char m_unk0x00[0x74];
 };
 
 // VTABLE: KNIGHTRIDER 0x0060efd8
 class CDebugMenuItem : public CDaviObjectVirtual {
 public:
+    CDebugMenuItem(const DaviString& p_text);
     virtual ~CDebugMenuItem();
 
     int m_unk0x04;
     DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x08;
-    int m_unk0x14;
+    bool m_unk0x14;
     DaviString m_unk0x18;
     CUnk0x00487270 m_unk0x1c;
+    int m_unk0x90;
+    int m_unk0x94;
 };
+
+// STUB: KNIGHTRIDER 0x004870d0
+CUnk0x00487270::CUnk0x00487270(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00420960
+CDebugMenuItem::CDebugMenuItem(const DaviString& p_text)
+    : m_unk0x04(0), m_unk0x14(false), m_unk0x18(p_text), m_unk0x1c(0), m_unk0x90(0), m_unk0x94(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004209e0
 CDebugMenuItem::~CDebugMenuItem()

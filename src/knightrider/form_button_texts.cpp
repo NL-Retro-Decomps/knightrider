@@ -310,14 +310,14 @@ public:
     }
 };
 
-class CUnkSlotPropertyRef : public CDaviRCPtr<CUnkSlotProperty> {
+class CUnkPropertyRef1 : public CDaviRCPtr<CUnkSlotProperty> {
 public:
     CUnkSlotProperty* Property() const { return Get(); }
 };
 
 class CUnk0x0043fc60 {
 public:
-    CUnkSlotPropertyRef Unk0x0043fc60(int p_index);
+    CUnkPropertyRef1 Unk0x0043fc60(int p_index);
 };
 
 struct CUnkSlotStore {
@@ -325,7 +325,7 @@ struct CUnkSlotStore {
     CUnk0x0043fc60* m_tree; // 0x10
 };
 
-// STUB: KNIGHTRIDER 0x00530a30
+// FUNCTION: KNIGHTRIDER 0x00530a30
 #pragma auto_inline(off)
 int CUnkPlayerSlot::Unk0x00530a30()
 {
@@ -342,10 +342,24 @@ CUnkMissionRef CUnk0x0043fc80::Unk0x0043fc80(int p_id)
     return CUnkMissionRef();
 }
 
-// STUB: KNIGHTRIDER 0x00532070
+struct CUnkCampaignStore {
+    char m_unk0x00[0x34];
+    CUnk0x0043fc60* m_tree; // 0x34
+};
+
+struct CUnkNumberOwner {
+    char m_unk0x00[8];
+    CUnkCampaignStore* m_store; // 0x08
+    char m_unk0x0c[4];
+    int m_index; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x00532070
 int CUnk0x00532070::Unk0x00532070()
 {
-    return 0;
+    CUnkNumberOwner* owner = reinterpret_cast<CUnkNumberOwner*>(this);
+    CUnkSlotProperty* root = owner->m_store->m_tree->Unk0x0043fc60(0).Property();
+    return reinterpret_cast<CFixedPropIntList*>(root->m_list)->Unk0x0043f280(owner->m_index);
 }
 #pragma auto_inline(on)
 

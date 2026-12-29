@@ -1,0 +1,352 @@
+// The sounds of a vehicle are switched on and off, and a few other short methods of the game's side. CAudibleVehicle,
+// CAudibleVehicleEngine and CAudibleVehicleEngineOnFire are the game's names (from its RTTI) and are not declared
+// here; the names below are ours.
+
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3590(int p_unk);
+    void Unk0x004d3680(int p_unk);
+    void Unk0x004d36b0();
+};
+
+struct CUnkPlayedSounds {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_sounds; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+inline CUnkPlayedSounds* Bank()
+{
+    return reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4);
+}
+
+class CUnkHornedVehicle {
+public:
+    void Unk0x004fcf50(bool p_on);
+    void Unk0x004fcfb0(bool p_on);
+
+    char m_unk0x00[0x20];
+    bool m_first;  // 0x20
+    bool m_second; // 0x21
+    bool m_shown;  // 0x22
+    char m_unk0x23;
+    int m_firstSound;  // 0x24
+    int m_secondSound; // 0x28
+    char m_unk0x2c[0x19d - 0x2c];
+    bool m_heard; // 0x19d
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fcf50
+void CUnkHornedVehicle::Unk0x004fcf50(bool p_on)
+{
+    m_first = p_on;
+    if (m_heard) {
+        if (m_firstSound != -1 && p_on == true) {
+            Bank()->m_sounds[m_firstSound]->Unk0x004d3680(1);
+        }
+        else {
+            Bank()->m_sounds[m_firstSound]->Unk0x004d36b0();
+        }
+        m_shown = p_on;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fcfb0
+void CUnkHornedVehicle::Unk0x004fcfb0(bool p_on)
+{
+    m_second = p_on;
+    if (m_heard) {
+        if (m_secondSound != -1 && p_on == true) {
+            Bank()->m_sounds[m_secondSound]->Unk0x004d3680(1);
+        }
+        else {
+            Bank()->m_sounds[m_secondSound]->Unk0x004d36b0();
+        }
+        m_shown = p_on;
+    }
+}
+
+struct CUnkSoundChoice {
+    int m_sound;
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
+class CUnkEngineFire {
+public:
+    void Unk0x004feb90(bool p_unk);
+    void Unk0x004fed00(bool p_on);
+
+    char m_unk0x00[0x14];
+    CUnkSoundChoice* m_choices; // 0x14
+    char m_unk0x18[8];
+    int m_choice; // 0x20
+    char m_unk0x24[4];
+    bool m_on; // 0x28
+};
+
+// FUNCTION: KNIGHTRIDER 0x004feb90
+void CUnkEngineFire::Unk0x004feb90(bool p_unk)
+{
+    if (m_on && m_choice != -1) {
+        Bank()->m_sounds[m_choices[m_choice].m_sound]->Unk0x004d3680(1);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fed00
+void CUnkEngineFire::Unk0x004fed00(bool p_on)
+{
+    if (m_on && !p_on && m_choice != -1) {
+        int sound = m_choices[m_choice].m_sound;
+        if (sound != -1) {
+            Bank()->m_sounds[sound]->Unk0x004d36b0();
+        }
+    }
+}
+
+class CUnkOneSound {
+public:
+    void Unk0x004ff1d0(bool p_on);
+
+    int m_unk0x00;
+    int m_sound; // 0x04
+    bool m_used; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ff1d0
+void CUnkOneSound::Unk0x004ff1d0(bool p_on)
+{
+    if (m_used && !p_on) {
+        Bank()->m_sounds[m_sound]->Unk0x004d36b0();
+    }
+}
+
+class CUnkEnginePart {
+public:
+    void Unk0x004fee60();
+};
+
+class CUnk0x004ff340 {
+public:
+    void Unk0x004ff340(); // in leaf_methods_vehicles.cpp
+};
+
+class CUnkVehicleSounds {
+public:
+    void Unk0x004fd080();
+    void Unk0x004fd0c0();
+    void Unk0x004fd100();
+
+    int m_unk0x00;
+    bool m_active; // 0x04
+    char m_unk0x05[0x12c - 5];
+    CUnkEnginePart m_engine; // 0x12c
+    char m_unk0x12d[0x174 - 0x12d];
+    CUnk0x004ff340 m_siren; // 0x174
+    char m_unk0x175[0x198 - 0x175];
+    bool m_heard;    // 0x198
+    bool m_muted;    // 0x199
+    bool m_quiet;    // 0x19a
+    char m_unk0x19b[0x1a0 - 0x19b];
+    bool m_hasEngine; // 0x1a0
+    char m_unk0x1a1[2];
+    bool m_hasSiren; // 0x1a3
+};
+
+// STUB: KNIGHTRIDER 0x004fee60
+void CUnkEnginePart::Unk0x004fee60()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fd080
+void CUnkVehicleSounds::Unk0x004fd080()
+{
+    if (m_active && m_heard && !m_muted && m_hasEngine) {
+        m_engine.Unk0x004fee60();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fd0c0
+void CUnkVehicleSounds::Unk0x004fd0c0()
+{
+    if (m_active && m_heard && !m_muted && !m_quiet && m_hasSiren) {
+        m_siren.Unk0x004ff340();
+    }
+}
+
+class CUnkVehicleEngine {
+public:
+    void Unk0x004fe620(const float* p_speed);
+    void Unk0x004fe710(bool p_on);
+    void Unk0x004fe3a0(const float* p_speed);
+    void Unk0x004fe170();
+    void Unk0x004fe220();
+    void Unk0x004fe2c0();
+    void Unk0x004fe110();
+    void SetSpeed(float p_speed) { m_speed = p_speed; }
+
+    char m_unk0x00[0x38];
+    bool m_on; // 0x38
+    char m_unk0x39[0x48 - 0x39];
+    float m_speed; // 0x48
+    int m_unk0x4c;
+    int m_kind; // 0x50
+};
+
+// STUB: KNIGHTRIDER 0x004fe3a0
+void CUnkVehicleEngine::Unk0x004fe3a0(const float* p_speed)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004fe170
+void CUnkVehicleEngine::Unk0x004fe170()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004fe220
+void CUnkVehicleEngine::Unk0x004fe220()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004fe2c0
+void CUnkVehicleEngine::Unk0x004fe2c0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fe620
+void CUnkVehicleEngine::Unk0x004fe620(const float* p_speed)
+{
+    if (m_on) {
+        SetSpeed(*p_speed);
+        switch (m_kind) {
+        case 1:
+            Unk0x004fe3a0(p_speed);
+            break;
+        }
+        Unk0x004fe170();
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fe710
+void CUnkVehicleEngine::Unk0x004fe710(bool p_on)
+{
+    if (m_on) {
+        if (p_on) {
+            switch (m_kind) {
+            case 1:
+                Unk0x004fe2c0();
+                break;
+            default:
+                Unk0x004fe220();
+                break;
+            }
+        }
+        else {
+            Unk0x004fe110();
+        }
+    }
+}
+
+class CUnkThrottle {
+public:
+    void Unk0x00502270(float p_value);
+    void Unk0x005022a0(float p_change);
+    void Unk0x00501df0(int p_up);
+
+    char m_unk0x00[8];
+    float m_value; // 0x08
+    float m_limit; // 0x0c
+};
+
+// STUB: KNIGHTRIDER 0x00501df0
+void CUnkThrottle::Unk0x00501df0(int p_up)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00502270
+void CUnkThrottle::Unk0x00502270(float p_value)
+{
+    m_value = p_value;
+    Unk0x00501df0(p_value > m_limit ? 1 : 0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x005022a0
+void CUnkThrottle::Unk0x005022a0(float p_change)
+{
+    float value = m_value + p_change;
+    if (value < 0.0f) {
+        value = 0.0f;
+    }
+    Unk0x00502270(value);
+}
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp
+};
+
+int CompareText(const char* p_a, const char* p_b, int p_exact);
+
+// FUNCTION: KNIGHTRIDER 0x005024b0
+bool Unk0x005024b0(CUnk0x004820c0* p_left, CUnk0x004820c0* p_right)
+{
+    return CompareText(reinterpret_cast<const char*>(p_left->Unk0x004820c0()),
+                       reinterpret_cast<const char*>(p_right->Unk0x004820c0()), 0)
+               ? false
+               : true;
+}
+
+class CUnkFourWords {
+public:
+    CUnkFourWords(int p_unk);
+    void Unk0x00502600(int p_unk);
+
+    int m_unk0x00[4];
+};
+
+// STUB: KNIGHTRIDER 0x00502600
+void CUnkFourWords::Unk0x00502600(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x005025a0
+CUnkFourWords::CUnkFourWords(int p_unk)
+{
+    m_unk0x00[0] = 0;
+    m_unk0x00[1] = 0;
+    m_unk0x00[2] = 0;
+    m_unk0x00[3] = 0;
+    Unk0x00502600(p_unk);
+}
+
+class CUnkKeyedStore {
+public:
+    void* Unk0x00500410(int p_key);
+    void Unk0x00500300(int p_key, int p_value);
+    void Unk0x005003e0(int p_key, int p_value);
+};
+
+// STUB: KNIGHTRIDER 0x00500410
+void* CUnkKeyedStore::Unk0x00500410(int p_key)
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x00500300
+void CUnkKeyedStore::Unk0x00500300(int p_key, int p_value)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x005003e0
+void CUnkKeyedStore::Unk0x005003e0(int p_key, int p_value)
+{
+    if (!Unk0x00500410(p_key)) {
+        Unk0x00500300(p_key, p_value);
+    }
+}

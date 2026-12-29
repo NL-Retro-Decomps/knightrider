@@ -85,8 +85,16 @@ public:
     void Unk0x00530ac0();
 
     void* m_unk0x08;
-    int m_unk0x0c;
+    bool m_unk0x0c;
     DaviString m_unk0x10;
+    char m_unk0x14[0x28 - 0x10 - sizeof(DaviString)];
+    int m_unk0x28;
+    int m_unk0x2c;
+};
+
+class CLeaf0x00530aa0 {
+public:
+    void Unk0x00530aa0();
 };
 
 // Only so that the compiler writes the table.
@@ -95,9 +103,14 @@ CCampaign::CCampaign()
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00530ac0
+// FUNCTION: KNIGHTRIDER 0x00530ac0
 void CCampaign::Unk0x00530ac0()
 {
+    m_unk0x0c = true;
+    m_unk0x10 = "";
+    m_unk0x28 = 1;
+    m_unk0x2c = 0;
+    reinterpret_cast<CLeaf0x00530aa0*>(this)->Unk0x00530aa0();
 }
 #pragma auto_inline(on)
 

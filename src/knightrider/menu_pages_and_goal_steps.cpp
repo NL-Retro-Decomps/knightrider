@@ -1,0 +1,285 @@
+// What a race menu state passes on to its page, two steps of AI goals and a few forwards of vehicles and menus.
+// CRaceMenuState, CAIGoalRam, CAIGoalCruise, CAIGoalBash and CAICheapTrafficVehicle are the game's names (from its
+// RTTI); CUnk names and all members and functions are ours.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+class CDaviObjectNoCopy {
+public:
+    virtual ~CDaviObjectNoCopy(); // deleting_destructors.cpp
+};
+
+class CDaviSettingInfo {
+public:
+    void Unk0x004b9a60(const DaviString& p_help);
+};
+
+class CUnkShadowOwner {
+public:
+    void Unk0x004b51e0(); // level_node_and_log_methods.cpp
+};
+
+class CUnkStatePage : public CDaviRC {
+public:
+    void Unk0x0049f0e0(int p_unk);
+    void Unk0x004b5210(int p_unk);
+};
+
+// STUB: KNIGHTRIDER 0x0049f0e0
+void CUnkStatePage::Unk0x0049f0e0(int p_unk)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004b5210
+void CUnkStatePage::Unk0x004b5210(int p_unk)
+{
+}
+
+struct CUnkStateData {
+    int m_unk0x00;
+    CDaviRCPtr<CUnkStatePage> m_page; // 0x04
+
+    CDaviRCPtr<CUnkStatePage> Page() const { return m_page; }
+    void Unk0x0051c670();
+};
+
+// STUB: KNIGHTRIDER 0x0051c670
+void CUnkStateData::Unk0x0051c670()
+{
+}
+
+class CRaceMenuState {
+public:
+    void Unk0x0051cc40();
+    void Unk0x0051ccc0(int p_unk);
+    void Unk0x0051d0e0(int p_unk);
+
+    char m_unk0x00[0x28];
+    CUnkStateData* m_data; // 0x28
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051cc40
+void CRaceMenuState::Unk0x0051cc40()
+{
+    if (m_data && m_data->Page() != 0) {
+        reinterpret_cast<CUnkShadowOwner*>(m_data->Page().Get())->Unk0x004b51e0();
+    }
+    reinterpret_cast<CDaviObjectNoCopy*>(this)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
+}
+
+// FUNCTION: KNIGHTRIDER 0x0051ccc0
+void CRaceMenuState::Unk0x0051ccc0(int p_unk)
+{
+    if (m_data && m_data->Page() != 0) {
+        m_data->Page()->Unk0x004b5210(p_unk);
+    }
+    reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(*reinterpret_cast<const DaviString*>(p_unk));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0051d0e0
+void CRaceMenuState::Unk0x0051d0e0(int p_unk)
+{
+    m_data->Page()->Unk0x0049f0e0(p_unk);
+    m_data->Unk0x0051c670();
+}
+
+class CAIGoalRam {
+public:
+    CAIGoalRam(int p_first, int p_second, int p_third); // two_value_goal_constructors.cpp
+
+    char m_unk0x00[0x2c];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00525810
+CAIGoalRam* Unk0x00525810(int p_first, int p_second, int p_third)
+{
+    return new CAIGoalRam(p_first, p_second, p_third);
+}
+
+class CUnkOvertake {
+public:
+    bool Unk0x0051e680(); // small_vectors.cpp
+};
+
+float Unk0x004de9a0(float p_from, float p_to);
+
+class CAIGoalCruise {
+public:
+    float Unk0x00523f90(int p_unk);
+
+    char m_unk0x00[0x0c];
+    CUnkOvertake* m_overtake; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00523f90
+float CAIGoalCruise::Unk0x00523f90(int p_unk)
+{
+    float result = 1.0f;
+    if (m_overtake->Unk0x0051e680()) {
+        result = Unk0x004de9a0(0.5f, 0.8f);
+    }
+    return result;
+}
+
+class CUnkTargetKeeper {
+public:
+    void Unk0x0050dcc0(void* p_driver);
+};
+
+// STUB: KNIGHTRIDER 0x0050dcc0
+void CUnkTargetKeeper::Unk0x0050dcc0(void* p_driver)
+{
+}
+
+struct CUnkGoalDriver {
+    char m_unk0x00[0x1a0];
+    CUnkTargetKeeper* m_keeper; // 0x1a0
+};
+
+class CAIGoalBash {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void Unk0x38();
+
+    void Unk0x00526560(int p_unk);
+
+    char m_unk0x04[8];
+    CUnkGoalDriver* m_driver; // 0x0c
+    int m_state;              // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x00526560
+void CAIGoalBash::Unk0x00526560(int p_unk)
+{
+    CUnkGoalDriver* driver = m_driver;
+    m_state = 0;
+    Unk0x38();
+    if (driver->m_keeper) {
+        driver->m_keeper->Unk0x0050dcc0(driver);
+        driver->m_keeper = 0;
+    }
+}
+
+class CUnkVehicleLink {
+public:
+    void Unk0x00516870(void* p_target); // vehicle_link_destructor.cpp
+
+    char m_unk0x00[0x38];
+};
+
+class CAICheapTrafficVehicle {
+public:
+    void Unk0x00521880();
+
+    char m_unk0x00[0x250];
+    CUnkVehicleLink m_first;  // 0x250
+    CUnkVehicleLink m_second; // 0x288
+};
+
+// FUNCTION: KNIGHTRIDER 0x00521880
+void CAICheapTrafficVehicle::Unk0x00521880()
+{
+    m_first.Unk0x00516870(0);
+    m_second.Unk0x00516870(0);
+}
+
+int Unk0x004de960(int p_from, int p_to);
+
+// STUB: KNIGHTRIDER 0x004de960
+int Unk0x004de960(int p_from, int p_to)
+{
+    return 0;
+}
+
+class CUnkCallee0x004ffad0 {
+public:
+    void Unk0x004ffad0(int p_index); // small_methods.cpp
+};
+
+struct CUnkCounted0x00520b10 : public CUnkCallee0x004ffad0 {
+    char m_unk0x00[0xd0];
+    int m_count; // 0xd0
+};
+
+class CUnkPicker {
+public:
+    void Unk0x00520b10();
+
+    char m_unk0x00[0xd0];
+    CUnkCounted0x00520b10* m_list; // 0xd0
+};
+
+// FUNCTION: KNIGHTRIDER 0x00520b10
+void CUnkPicker::Unk0x00520b10()
+{
+    m_list->Unk0x004ffad0(Unk0x004de960(0, m_list->m_count - 1));
+}
+
+class CUnkColorArgs {
+public:
+    DaviString Unk0x005208a0(struct CUnkColorSource* p_source, int p_unk);
+
+    char m_unk0x00[0x5c];
+    int m_color; // 0x5c
+};
+
+struct CUnkColorSource {
+    char m_unk0x00[0xd0];
+    int m_colors; // 0xd0
+};
+
+// FUNCTION: KNIGHTRIDER 0x005208a0
+DaviString CUnkColorArgs::Unk0x005208a0(CUnkColorSource* p_source, int p_unk)
+{
+    if (p_source->m_colors > 0) {
+        m_color = Unk0x004de960(0, p_source->m_colors - 1);
+        return DaviString::Format("Color%d", m_color);
+    }
+    m_color = -1;
+    return "";
+}
+
+class CUnkSizedItem {
+public:
+    int m_unk0x00;
+    int m_size; // 0x04
+};
+
+class CUnkShrunk {
+public:
+    void Unk0x0051e250(int p_limit);
+
+    char m_unk0x00[0x10];
+    float m_limit;          // 0x10
+    CUnkSizedItem** m_items; // 0x14
+    int m_count;            // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e250
+void CUnkShrunk::Unk0x0051e250(int p_limit)
+{
+    m_limit = static_cast<float>(p_limit);
+    for (int i = 0; i < m_count; i++) {
+        CUnkSizedItem* item = m_items[i];
+        if (item->m_size > m_limit) {
+            item->m_size = static_cast<int>(m_limit);
+        }
+    }
+}

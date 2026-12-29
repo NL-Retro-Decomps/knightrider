@@ -35,8 +35,11 @@ CGOMineType::CGOMineType() : CDaviGameObjectType("Mine"), m_unk0x34(false, false
 class CDaviGameObjectWaypointType : public CDaviGameObjectType {
 public:
     CDaviGameObjectWaypointType();
-    virtual ~CDaviGameObjectWaypointType();
+    virtual ~CDaviGameObjectWaypointType() {}
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004ab4b0
+// CDaviGameObjectWaypointType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004ab450
 CDaviGameObjectWaypointType::CDaviGameObjectWaypointType() : CDaviGameObjectType(g_unk0x0063a770)

@@ -422,15 +422,15 @@ CUnk0x004c5860::CUnk0x004c5860()
 
 class CUnk0x004c7610 {
 public:
-    void Unk0x004c7610(int p_unk1, int p_unk2);
+    void Unk0x004c7610(int p_unk1, float p_unk2);
 
     char m_unk0x00[0x24];
     int m_unk0x24;
-    int m_unk0x28;
+    float m_unk0x28;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c7610
-void CUnk0x004c7610::Unk0x004c7610(int p_unk1, int p_unk2)
+void CUnk0x004c7610::Unk0x004c7610(int p_unk1, float p_unk2)
 {
     m_unk0x24 = p_unk1;
     m_unk0x28 = p_unk2;

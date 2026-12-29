@@ -1,0 +1,1123 @@
+// Functions with the shape of one that already matches: another adapter's factory, another setting that is read, and
+// a few forwards. CAICheapTrafficVehicleUpdateState, CHumanVehicleDriver, CVehicleSireneAdapter and the CForm classes
+// are the game's names (from its RTTI); the CUnk names and all members and functions are ours.
+
+#include <math.h>
+#include <stdio.h>
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default);
+
+// FUNCTION: KNIGHTRIDER 0x005025c0
+bool Unk0x005025c0(void* p_unk)
+{
+    return Unk0x0048e3d0(p_unk, "general", "texturechange", "false").ToBool();
+}
+
+// FUNCTION: KNIGHTRIDER 0x00482080
+int Unk0x00482080(FILE* p_file)
+{
+    return fclose(p_file);
+}
+
+class CUnkListedSlot {
+public:
+    void Unk0x004cbdb0(int p_value); // frame_steps_and_comparisons.cpp
+};
+
+class CUnkListedSlots {
+public:
+    void Unk0x004d23b0(int p_value, int p_index);
+
+    char m_unk0x00[8];
+    CUnkListedSlot** m_slots; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d23b0
+void CUnkListedSlots::Unk0x004d23b0(int p_value, int p_index)
+{
+    if (m_slots[p_index]) {
+        m_slots[p_index]->Unk0x004cbdb0(p_value);
+    }
+}
+
+class CUnk0x00515680 {
+public:
+    void Unk0x00515680(int p_value);
+};
+
+class CUnkLimitUser {
+public:
+    void Unk0x00521d50(int p_value);
+};
+
+class CAICheapTrafficVehicleUpdateState {
+public:
+    void Unk0x00521fb0(int p_value);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00521fb0
+void CAICheapTrafficVehicleUpdateState::Unk0x00521fb0(int p_value)
+{
+    reinterpret_cast<CUnk0x00515680*>(this)->Unk0x00515680(p_value);
+    reinterpret_cast<CUnkLimitUser*>(this)->Unk0x00521d50(p_value);
+}
+
+class CUnk0x004ff340 {
+public:
+    void Unk0x004ff370(); // leaf_methods_vehicles.cpp
+};
+
+class CUnkSirenSounds {
+public:
+    void Unk0x004fd100();
+
+    char m_unk0x00[4];
+    bool m_active; // 0x04
+    char m_unk0x05[0x174 - 5];
+    CUnk0x004ff340 m_siren; // 0x174
+    char m_unk0x175[0x198 - 0x175];
+    bool m_heard;    // 0x198
+    bool m_muted;    // 0x199
+    bool m_quiet;    // 0x19a
+    char m_unk0x19b[0x1a3 - 0x19b];
+    bool m_hasSiren; // 0x1a3
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fd100
+void CUnkSirenSounds::Unk0x004fd100()
+{
+    if (m_active && m_heard && !m_muted && !m_quiet && m_hasSiren) {
+        m_siren.Unk0x004ff370();
+    }
+}
+
+class CUnkHeld : public CDaviRC {};
+
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held); // game_state_tree.cpp
+};
+
+class CUnkMarkedState {
+public:
+    void Unk0x005327d0();
+
+    char m_unk0x00[0x14];
+    bool m_unk0x14; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x005327d0
+void CUnkMarkedState::Unk0x005327d0()
+{
+    m_unk0x14 = true;
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, 0);
+}
+
+struct CUnkPairOfNone {
+    CUnkPairOfNone();
+
+    int m_first;  // 0x00
+    int m_second; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d4810
+CUnkPairOfNone::CUnkPairOfNone() : m_first(-1), m_second(-1)
+{
+}
+
+class CUnkVehicleSounds {
+public:
+    void Unk0x004fd080(); // vehicle_sound_switches.cpp
+};
+
+class CUnkSoundOwner {
+public:
+    void Unk0x0050a770();
+
+    char m_unk0x00[0x278];
+    CUnkVehicleSounds* m_sounds; // 0x278
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050a770
+void CUnkSoundOwner::Unk0x0050a770()
+{
+    if (m_sounds) {
+        m_sounds->Unk0x004fd080();
+    }
+}
+
+class CUnkDefaulted {
+public:
+    void Unk0x004145f0(int p_value);
+    void Unk0x00414600(int p_value, int p_unk);
+};
+
+// STUB: KNIGHTRIDER 0x00414600
+void CUnkDefaulted::Unk0x00414600(int p_value, int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004145f0
+void CUnkDefaulted::Unk0x004145f0(int p_value)
+{
+    Unk0x00414600(p_value, 0);
+}
+
+class CHumanVehicleDriver {
+public:
+    void Unk0x00508400(int p_unk);
+
+private:
+    void Unk0x0050e070(int p_unk, float p_value);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00508400
+void CHumanVehicleDriver::Unk0x00508400(int p_unk)
+{
+    Unk0x0050e070(p_unk, 0.0f);
+}
+
+class CVehicleSireneAdapter {
+public:
+    CVehicleSireneAdapter(const DaviString& p_name); // counted_constructors.cpp
+
+    char m_unk0x00[0x20];
+};
+
+// FUNCTION: KNIGHTRIDER 0x00514b80
+CVehicleSireneAdapter* Unk0x00514b80(const DaviString& p_name)
+{
+    return new CVehicleSireneAdapter(p_name);
+}
+
+class CUnkDriverGoal {
+public:
+    CUnkDriverGoal(int p_first, int p_second, int p_third);
+
+    char m_unk0x00[0x80];
+};
+
+// STUB: KNIGHTRIDER 0x00523990
+CUnkDriverGoal::CUnkDriverGoal(int p_first, int p_second, int p_third)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00523f60
+CUnkDriverGoal* Unk0x00523f60(int p_first, int p_second, int p_third)
+{
+    return new CUnkDriverGoal(p_first, p_second, p_third);
+}
+
+class CFormDifficulty {
+    friend class CUnkShownForm;
+    bool Unk0x0053e320();
+};
+
+class CUnkShownForm {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void Unk0xec(int p_unk);
+
+    void Unk0x00549790();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00549790
+void CUnkShownForm::Unk0x00549790()
+{
+    Unk0xec(0);
+    reinterpret_cast<CFormDifficulty*>(this)->Unk0x0053e320();
+}
+
+// Forwards, a trigger's contact and a steering value, whose callees already match. CAidedSteeringStrategy,
+// CDaviGameObjectDestinationTrigger and CGOSpecialZoneTrigger are the game's names (from its RTTI).
+
+int Unk0x00481400(int p_slot, void* p_buffer, unsigned int p_count); // save_file_sizes.cpp
+long Unk0x00481530(int p_slot, long p_offset, int p_origin);         // save_file_sizes.cpp
+float Unk0x004cbad0(float p_value, float p_low, float p_high);
+
+extern const float g_unk0x00614928;
+extern const float g_unk0x0061492c;
+
+// FUNCTION: KNIGHTRIDER 0x004d6b40
+long __stdcall Unk0x004d6b40(int p_slot, long p_offset, int p_origin)
+{
+    return Unk0x00481530(p_slot, p_offset, p_origin);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d6b60
+int __stdcall Unk0x004d6b60(int p_slot, void* p_buffer, unsigned int p_count)
+{
+    return Unk0x00481400(p_slot, p_buffer, p_count);
+}
+
+struct CUnkSteeringValues {
+    char m_unk0x00[8];
+    float m_speed; // 0x08
+    char m_unk0x0c[0x34 - 0xc];
+    float m_factor; // 0x34
+};
+
+class CAidedSteeringStrategy {
+public:
+    void Unk0x004fb940(void* p_unk);
+
+    char m_unk0x00[8];
+    CUnkSteeringValues* m_values; // 0x08
+};
+
+static inline float Unk0x004fb940Size(float p_value)
+{
+    return (float)fabs(p_value);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004fb940
+void CAidedSteeringStrategy::Unk0x004fb940(void* p_unk)
+{
+    CUnkSteeringValues* values = m_values;
+    values->m_factor = Unk0x004cbad0(Unk0x004fb940Size(values->m_speed), g_unk0x00614928, g_unk0x0061492c);
+}
+
+class CUnkVehicleContact;
+
+class CGOSpecialZoneTrigger {
+public:
+    void Unk0x0052eaf0(CUnkVehicleContact* p_contact, int p_unk); // vehicle_factories.cpp
+};
+
+class CDaviGameObjectDestinationTrigger {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual bool Unk0x4c(CUnkVehicleContact* p_contact);
+
+    void Unk0x0052ed70(CUnkVehicleContact* p_contact, int p_unk);
+
+    char m_unk0x04[0x11c - 4];
+    bool m_reached;                // 0x11c
+    CUnkVehicleContact* m_contact; // 0x120
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052ed70
+void CDaviGameObjectDestinationTrigger::Unk0x0052ed70(CUnkVehicleContact* p_contact, int p_unk)
+{
+    reinterpret_cast<CGOSpecialZoneTrigger*>(this)->Unk0x0052eaf0(p_contact, p_unk);
+    if (Unk0x4c(p_contact)) {
+        m_reached = true;
+        m_contact = p_contact;
+    }
+}
+
+// A device's axis mode, a pair of angles and a copied position.
+
+struct CUnkPropertyHeader {
+    int m_size;
+    int m_headerSize;
+    int m_object;
+    int m_how;
+};
+
+struct CUnkPropertyValue {
+    CUnkPropertyHeader m_header;
+    int m_data;
+};
+
+// The part of IDirectInputDevice that is used here.
+struct CUnkAxisDevice {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual void __stdcall V4();
+    virtual void __stdcall V5();
+    virtual int __stdcall SetProperty(int p_property, const CUnkPropertyHeader* p_value); // vtable+0x18
+};
+
+class CUnk0x004c62a0 {
+public:
+    int Unk0x004c62a0(); // trivial_methods.cpp
+    void Unk0x004c9250();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9250
+void CUnk0x004c62a0::Unk0x004c9250()
+{
+    CUnkPropertyValue value;
+    value.m_header.m_size = sizeof(value);
+    value.m_header.m_headerSize = sizeof(value.m_header);
+    value.m_header.m_object = 0;
+    value.m_header.m_how = 0;
+    value.m_data = 1;
+    reinterpret_cast<CUnkAxisDevice*>(Unk0x004c62a0())->SetProperty(2, &value.m_header);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00485440
+void Unk0x00485440(const float* p_bounds, float* p_first, float* p_second)
+{
+    *p_first = (float)atan2(fabs(p_bounds[1] - p_bounds[0]), 2.0) * 114.59155f;
+    *p_second = (float)atan2(fabs(p_bounds[3] - p_bounds[2]), 2.0) * 114.59155f;
+}
+
+struct CUnkPosition {
+    CUnkPosition(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPositionSource {
+    char m_unk0x00[8];
+    const float* m_position; // 0x08
+};
+
+class CUnkPositioned {
+public:
+    CUnkPosition Unk0x004cc050() const;
+
+    CUnkPositionSource* m_source; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cc050
+CUnkPosition CUnkPositioned::Unk0x004cc050() const
+{
+    const float* position = m_source->m_position;
+    CUnkPosition result(position[0], position[1], position[2]);
+    return result;
+}
+
+// A gauge's event passed on to each part, and a recorded vehicle's step.
+
+struct CUnkGaugeEvent;
+
+class CUnkGaugeSaver {
+public:
+    void Unk0x00415b20(const CUnkGaugeEvent* p_event); // timed_steps_and_sound_calls.cpp
+};
+
+class CLeaf0x00415b00 {
+public:
+    void Unk0x00415b00(void* p_unk); // leaf_getters_50f.cpp
+};
+
+class CUnk0x004155b0 {
+public:
+    void Unk0x004155b0(); // driver_states.cpp
+};
+
+class CUnkHornButton {
+public:
+    void Unk0x00415a20(int p_unk); // timed_steps_and_sound_calls.cpp
+};
+
+class CLeaf0x00415ae0 {
+public:
+    void Unk0x00415ae0(); // leaf_getters_50.cpp
+};
+
+class CLeaf0x0041b580 {
+public:
+    void Unk0x0041b580(); // leaf_getters_50f.cpp
+};
+
+class CUnkGauge {
+public:
+    void Unk0x00415440(CUnkGaugeEvent* p_event);
+
+    char m_unk0x00[0x3c];
+    CLeaf0x0041b580* m_unk0x3c; // 0x3c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00415440
+void CUnkGauge::Unk0x00415440(CUnkGaugeEvent* p_event)
+{
+    reinterpret_cast<CUnkGaugeSaver*>(this)->Unk0x00415b20(p_event);
+    reinterpret_cast<CLeaf0x00415b00*>(this)->Unk0x00415b00(p_event);
+    reinterpret_cast<CUnk0x004155b0*>(this)->Unk0x004155b0();
+    reinterpret_cast<CUnkHornButton*>(this)->Unk0x00415a20(reinterpret_cast<int>(p_event));
+    reinterpret_cast<CLeaf0x00415ae0*>(this)->Unk0x00415ae0();
+    if (m_unk0x3c) {
+        m_unk0x3c->Unk0x0041b580();
+    }
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(2, 0);
+}
+
+class CVehicleMotionRecorder {
+public:
+    CVehicleMotionRecorder();      // leaf_constructors_engine.cpp
+    void Unk0x00439810(int p_unk); // motion_recorder_and_casts.cpp
+
+    char m_unk0x00[0x3c];
+};
+
+class CLeaf0x004397d0 {
+public:
+    void Unk0x004397d0(); // leaf_getters_100.cpp
+};
+
+class CUnkListenedTo {
+public:
+    void Unk0x004b7d40(); // level_node_and_log_methods.cpp
+};
+
+struct CUnkRecordedState {
+    char m_unk0x00[0x14];
+    unsigned short m_active : 1; // 0x14
+};
+
+class CUnkRecordedPart {
+public:
+    void Unk0x0043a610();
+
+    CUnkRecordedState* State() const { return m_hasState ? m_state : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasState;                 // 0x94
+    CUnkRecordedState* m_state;      // 0x98
+    char m_unk0x9c[0x3c8 - 0x9c];
+    int m_unk0x3c8;                  // 0x3c8
+    char m_recorder[4];              // 0x3cc
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a610
+void CUnkRecordedPart::Unk0x0043a610()
+{
+    reinterpret_cast<CVehicleMotionRecorder*>(m_recorder)->Unk0x00439810(reinterpret_cast<int>(&m_unk0x3c8));
+    reinterpret_cast<CLeaf0x004397d0*>(m_recorder)->Unk0x004397d0();
+    State()->m_active = 0;
+    reinterpret_cast<CUnkListenedTo*>(this)->Unk0x004b7d40();
+}
+
+// A legal text's key, a video's frame, a backup goal's speed, a traffic generator's timer and the reset of a
+// vehicle's marks. CDaviVideoPlayerPC, CAIGoalBackup, CAppGameStateLegalText and CAICheapTrafficGenerator are the
+// game's names (from its RTTI).
+
+class CUnkStageUser {
+public:
+    void Unk0x0040e530(int p_value); // tiny_calls.cpp
+};
+
+class CUnk0x004196f0 {
+public:
+    void Unk0x004196f0(); // leaf_methods_settings.cpp
+};
+
+struct CUnkTextEvent {
+    float m_x;
+    float m_y;
+    int m_key;
+
+    float X() const { return m_x; }
+    float Y() const { return m_y; }
+};
+
+class CAppGameStateLegalText;
+
+struct CUnkTextMessage {
+    float m_x;
+    float m_y;
+    int m_key;
+    int m_text;
+    CAppGameStateLegalText* m_sender;
+};
+
+class CAppGameStateLegalText {
+public:
+    void Unk0x0040e4c0(const CUnkTextEvent* p_event);
+
+    char m_unk0x00[0x10];
+    int m_stage; // 0x10
+    char m_unk0x14[0x30 - 0x14];
+    int m_text;           // 0x30
+    CUnk0x004196f0* m_unk0x34; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040e4c0
+void CAppGameStateLegalText::Unk0x0040e4c0(const CUnkTextEvent* p_event)
+{
+    CUnkTextMessage message;
+    message.m_x = p_event->X();
+    message.m_y = p_event->Y();
+    message.m_key = p_event->m_key;
+    message.m_text = m_text;
+    message.m_sender = this;
+    switch (m_stage) {
+    case 2:
+        reinterpret_cast<CUnkStageUser*>(this)->Unk0x0040e530(reinterpret_cast<int>(&message));
+        break;
+    case 1:
+        if (m_unk0x34) {
+            m_unk0x34->Unk0x004196f0();
+        }
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(2, 0);
+        break;
+    }
+}
+
+// The parts of DirectShow's multimedia stream and stream sample that are used here.
+struct CUnkMediaStream {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual void __stdcall V4();
+    virtual void __stdcall V5();
+    virtual void __stdcall V6();
+    virtual int __stdcall SetState(int p_state); // vtable+0x1c
+    virtual void __stdcall V8();
+    virtual void __stdcall V9();
+    virtual int __stdcall Seek(__int64 p_time); // vtable+0x28
+};
+
+struct CUnkStreamSample {
+    virtual void __stdcall V0();
+    virtual void __stdcall V1();
+    virtual void __stdcall V2();
+    virtual void __stdcall V3();
+    virtual void __stdcall V4();
+    virtual void __stdcall V5();
+    virtual int __stdcall Update(int p_flags, void* p_event, void* p_routine, int p_data); // vtable+0x18
+};
+
+class CDaviVideoPlayerPC {
+public:
+    void Unk0x004e2820();
+
+    char m_unk0x00[8];
+    bool m_ended;   // 0x08
+    bool m_running; // 0x09
+    char m_unk0x0a[0x14 - 0x0a];
+    CUnkMediaStream* m_stream; // 0x14
+    char m_unk0x18[8];
+    CUnkStreamSample* m_sample; // 0x20
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e2820
+void CDaviVideoPlayerPC::Unk0x004e2820()
+{
+    if (!m_running) {
+        if (m_stream) {
+            m_stream->Seek(0);
+            m_stream->SetState(1);
+        }
+        m_running = true;
+    }
+    int result = m_sample->Update(0, 0, 0, 0);
+    if (result) {
+        m_stream->SetState(0);
+        m_running = false;
+        if (result == 0x40003) {
+            m_ended = true;
+        }
+    }
+}
+
+class CUnkOvertake {
+public:
+    bool Unk0x0051e680(); // small_vectors.cpp
+
+    char m_unk0x00[0x1a8];
+    bool m_unk0x1a8; // 0x1a8
+};
+
+float Unk0x004de9a0(float p_from, float p_to); // driver_settings.cpp
+
+extern const float g_unk0x0060e420;
+
+class CAIGoalBackup {
+public:
+    float Unk0x005224d0(int p_unk);
+
+    char m_unk0x00[8];
+    bool m_active; // 0x08
+    char m_unk0x09[3];
+    CUnkOvertake* m_driver; // 0x0c
+    char m_unk0x10[0x44 - 0x10];
+    int m_phase; // 0x44
+};
+
+// FUNCTION: KNIGHTRIDER 0x005224d0
+float CAIGoalBackup::Unk0x005224d0(int p_unk)
+{
+    float speed = 0.0f;
+    if (m_active) {
+        if (m_phase == 4) {
+            m_driver->m_unk0x1a8 = false;
+            return 0.0f;
+        }
+        m_phase = 1;
+        return g_unk0x0060e420;
+    }
+    if (m_driver->Unk0x0051e680()) {
+        return Unk0x004de9a0(0.4f, 0.52f);
+    }
+    return speed;
+}
+
+struct CUnkTrafficState {
+    char m_unk0x00[0xa8];
+    int m_mode; // 0xa8
+};
+
+struct CUnkTrafficTick {
+    int m_unk0x00;
+    float m_delta; // 0x04
+    int m_unk0x08;
+    CUnkTrafficState* m_state; // 0x0c
+
+    float Delta() const { return m_delta; }
+};
+
+class CAICheapTrafficGenerator {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void Spawn(CUnkTrafficTick* p_tick, int p_unk); // vtable+0x10
+    virtual void Update(CUnkTrafficTick* p_tick);           // vtable+0x14
+    virtual float Scale();                                  // vtable+0x18
+
+    void Unk0x005271f0(CUnkTrafficTick* p_tick);
+
+    bool m_enabled; // 0x04
+    char m_unk0x05[0x14 - 5];
+    float m_from; // 0x14
+    float m_to;   // 0x18
+    int m_unk0x1c;
+    char m_unk0x20[0x2c - 0x20];
+    float m_wait; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x005271f0
+void CAICheapTrafficGenerator::Unk0x005271f0(CUnkTrafficTick* p_tick)
+{
+    if (m_enabled) {
+        Update(p_tick);
+        if (p_tick->m_state->m_mode == 1) {
+            if ((m_wait -= p_tick->Delta()) <= 0.0f) {
+                Spawn(p_tick, m_unk0x1c);
+                float scale = Scale();
+                m_wait = Unk0x004de9a0(m_from, m_to) * scale;
+            }
+        }
+    }
+}
+
+struct CUnkMark {
+    int m_unk0x00[3];
+    int m_value; // 0x0c
+};
+
+struct CUnkMarkList {
+    char m_unk0x00[0x24];
+    CUnkMark* m_marks; // 0x24
+    char m_unk0x28[0x2e - 0x28];
+    short m_last; // 0x2e
+};
+
+struct CUnkMarkedVehicle {
+    char m_unk0x00[0xe8];
+    CUnkMarkList* m_list; // 0xe8
+    char m_unk0xec[0x104 - 0xec];
+    int m_used; // 0x104
+};
+
+extern const float g_unk0x00613b5c;
+extern const float g_unk0x00614944;
+
+class CUnk0x00501550 {
+public:
+    void Unk0x00501550();
+};
+
+static inline float Unk0x005012a0Delay()
+{
+    return g_unk0x00614944;
+}
+
+class CUnkMarker {
+public:
+    void Unk0x005012a0();
+
+    char m_unk0x00[0xc4];
+    CUnkMarkedVehicle* m_vehicle; // 0xc4
+    char m_unk0xc8[8];
+    float m_unk0xd0;
+    float m_unk0xd4;
+    float m_unk0xd8;
+    bool m_unk0xdc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005012a0
+void CUnkMarker::Unk0x005012a0()
+{
+    CUnkMarkedVehicle* vehicle = m_vehicle;
+    if (vehicle->m_used > 0) {
+        CUnkMark* mark = &vehicle->m_list->m_marks[vehicle->m_used + 1];
+        mark->m_value = 0;
+        mark[-1].m_value = 0;
+        m_vehicle->m_list->m_last = -1;
+        m_unk0xd0 = Unk0x005012a0Delay();
+        m_unk0xd4 = g_unk0x00613b5c;
+        m_unk0xd8 = 1.0f;
+        m_unk0xdc = true;
+    } else {
+        reinterpret_cast<CUnk0x00501550*>(this)->Unk0x00501550();
+    }
+}
+
+// The constructors along the chain of vehicles. CVehicle, CPlayerVehicle, CGeneralVehicle and CPlayedBackVehicle are
+// the game's names (from its RTTI). Their destructors, in other files, divide the members differently.
+
+class CVehicleType;
+class CPlayerVehicleType;
+class CGeneralVehicleType;
+class CPlayedBackVehicleType;
+
+class CVehicle {
+public:
+    CVehicle(void* p_unk, CVehicleType* p_type);
+    virtual ~CVehicle();
+
+    char m_unk0x04[0x318 - 4];
+};
+
+// STUB: KNIGHTRIDER 0x0050f590
+CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
+{
+}
+
+class CUnkRecord {
+public:
+    CUnkRecord(); // small_defaults.cpp
+    virtual void Unk0x00();
+
+    char m_unk0x04[0x84];
+};
+
+class CPlayerVehicle : public CVehicle {
+public:
+    CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type);
+    virtual ~CPlayerVehicle();
+
+    bool m_unk0x318;
+    int m_unk0x31c;
+    DaviString m_unk0x320;
+    CUnkRecord m_unk0x324;
+    bool m_unk0x3ac;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00509730
+CPlayerVehicle::CPlayerVehicle(void* p_unk, CPlayerVehicleType* p_type)
+    : CVehicle(p_unk, reinterpret_cast<CVehicleType*>(p_type)), m_unk0x318(false), m_unk0x31c(0), m_unk0x320(""),
+      m_unk0x3ac(false)
+{
+}
+
+class CGeneralVehicle : public CPlayerVehicle {
+public:
+    CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type);
+    virtual ~CGeneralVehicle();
+
+    bool m_unk0x3b0;
+    bool m_unk0x3b1;
+    int m_unk0x3b4;
+    int m_unk0x3b8;
+    int m_unk0x3bc;
+    int m_unk0x3c0;
+    int m_unk0x3c4;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00422450
+CGeneralVehicle::CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type)
+    : CPlayerVehicle(p_unk, reinterpret_cast<CPlayerVehicleType*>(p_type)), m_unk0x3b0(true), m_unk0x3b1(true),
+      m_unk0x3b4(0), m_unk0x3b8(0), m_unk0x3bc(0), m_unk0x3c0(0), m_unk0x3c4(0)
+{
+}
+
+class CPlayedBackVehicle : public CGeneralVehicle {
+public:
+    CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type);
+    virtual ~CPlayedBackVehicle();
+
+    DaviString m_unk0x3c8;
+    CVehicleMotionRecorder m_unk0x3cc;
+    int m_unk0x408;
+    int m_unk0x40c;
+    bool m_unk0x410;
+    int m_unk0x414;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a530
+CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type)
+    : CGeneralVehicle(p_unk, reinterpret_cast<CGeneralVehicleType*>(p_type)), m_unk0x408(5), m_unk0x40c(10),
+      m_unk0x410(false), m_unk0x414(0)
+{
+}
+
+#include "davi_array.h"
+#include <stdlib.h>
+
+// The goal that rams the other car. CAIGoalBash is the game's name (from its RTTI).
+class CAIGoal {
+public:
+    CAIGoal(void* p_unk);
+    virtual ~CAIGoal();
+
+    char m_unk0x04[8];
+};
+
+class CAIGoalWithTarget : public CAIGoal {
+public:
+    CAIGoalWithTarget(void* p_unk, void* p_target); // base_derived_constructors.cpp
+    virtual ~CAIGoalWithTarget();
+
+    void* m_target; // 0x0c
+    int m_unk0x10;
+};
+
+class CAIGoalSettings522810 {
+public:
+    void Unk0x00522810(); // ai_goal_settings.cpp
+};
+
+class CAIGoalBash : public CAIGoalWithTarget {
+public:
+    CAIGoalBash(void* p_unk, void* p_target);
+    virtual ~CAIGoalBash();
+
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    float m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00522760
+CAIGoalBash::CAIGoalBash(void* p_unk, void* p_target)
+    : CAIGoalWithTarget(p_unk, p_target), m_unk0x14(100.0f), m_unk0x18(20.0f), m_unk0x1c(30.0f), m_unk0x20(5.0f),
+      m_unk0x24(50.0f), m_unk0x28(5.0f), m_unk0x2c((rand() % 1000) * 0.001f * m_unk0x20), m_unk0x30(0), m_unk0x34(0)
+{
+    reinterpret_cast<CAIGoalSettings522810*>(this)->Unk0x00522810();
+}
+
+// The settings of a particle trail. CEffectParticleTrailSettings and CEffectParticleSkinSettings are the game's names.
+class CEffectParticleSkinSettings : public CDaviRC {
+public:
+    CEffectParticleSkinSettings(); // member_constructors2.cpp
+
+    char m_unk0x08[0x28 - 8];
+};
+
+class CLeaf0x004f79b0 {
+public:
+    void Unk0x004f79b0(); // leaf_getters_50d.cpp
+};
+
+class CEffectParticleTrailSettings : public CDaviRC {
+public:
+    CEffectParticleTrailSettings();
+    virtual ~CEffectParticleTrailSettings();
+
+    float m_minDistance; // 0x08
+    float m_unk0x0c;
+    float m_maxAngle; // 0x10
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    float m_unk0x28;
+    int m_unk0x2c;
+    float m_unk0x30;
+    bool m_optimize; // 0x34
+    DaviArray<int> m_unk0x38;
+    CDaviRCPtr<CEffectParticleSkinSettings> m_skin; // 0x44
+    CDaviRCPtr<CDaviRC> m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f7860
+CEffectParticleTrailSettings::CEffectParticleTrailSettings()
+    : m_minDistance(0.01f), m_maxAngle(0.034906585f), m_unk0x18(0.05f), m_unk0x1c(4.0f), m_unk0x20(1.0f),
+      m_unk0x24(0.25f), m_unk0x28(1.0f), m_unk0x2c(0), m_unk0x30(1.0f), m_optimize(true),
+      m_skin(new CEffectParticleSkinSettings)
+{
+    reinterpret_cast<CLeaf0x004f79b0*>(this)->Unk0x004f79b0();
+}
+
+// An effect. CEffect, CEffectTrail and CEffectTrailType are the game's names (from its RTTI).
+class CEffectTrailType;
+
+class CEffect {
+public:
+    CEffect(void* p_unk, void* p_type); // object_constructors.cpp
+    virtual ~CEffect();
+
+    char m_unk0x04[0xd4 - 4];
+};
+
+struct CUnkTrailPoint {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// LIKELY NetImmerse's zero point.
+// GLOBAL: KNIGHTRIDER 0x0065cb00
+CUnkTrailPoint g_unk0x0065cb00;
+
+class CEffectTrail : public CEffect {
+public:
+    CEffectTrail(void* p_unk, CEffectTrailType* p_type);
+    virtual ~CEffectTrail();
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    float m_unk0xe0;
+    float m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    float m_unk0xfc;
+    int m_unk0x100[3];
+    CUnkTrailPoint m_unk0x10c;
+    int m_unk0x118;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fa060
+CEffectTrail::CEffectTrail(void* p_unk, CEffectTrailType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0.04f), m_unk0xe4(0.5f),
+      m_unk0xe8(0), m_unk0xec(0), m_unk0xf0(32), m_unk0xf4(8), m_unk0xf8(0), m_unk0xfc(50.0f),
+      m_unk0x10c(g_unk0x0065cb00), m_unk0x118(0)
+{
+}
+
+// The type of the dedicated objects. CAppGameObjectDedicatedType and CRaceGameObjectEntityType are the game's names.
+class CRaceGameObjectEntityType {
+public:
+    CRaceGameObjectEntityType(const DaviString& p_name); // derived_constructors.cpp
+    virtual ~CRaceGameObjectEntityType();
+
+    char m_unk0x04[0x34 - 4];
+};
+
+class CUnk0x0048f090 {
+public:
+    CUnk0x0048f090();
+
+    char m_unk0x00[0x18];
+};
+
+class CAppGameObjectDedicatedType : public CRaceGameObjectEntityType {
+public:
+    CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_unk);
+    virtual ~CAppGameObjectDedicatedType();
+
+    int m_unk0x34;
+    int m_unk0x38;
+    int m_unk0x3c;
+    bool m_unk0x40;
+    CDaviRCPtr<CDaviRC> m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    CUnk0x0048f090 m_unk0x54;
+    int m_unk0x6c;
+    int m_unk0x70;
+    int m_unk0x74;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00529140
+CAppGameObjectDedicatedType::CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_unk)
+    : CRaceGameObjectEntityType("DedicatedObject"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(false),
+      m_unk0x44(p_unk), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0), m_unk0x70(0), m_unk0x74(0)
+{
+}
