@@ -335,6 +335,48 @@ CUnkCameraTarget* CStaticCameraTargetType::Unk0x004327a0(
     return target;
 }
 
+// The mover that the phantom's physics part is built with. Its constructor is the stub at 0x004cc400.
+class CUnkPhysicsMover {
+public:
+    CUnkPhysicsMover();
+    virtual ~CUnkPhysicsMover();
+
+    char m_unk0x04[0x10 - 0x04];
+    int m_unk0x10; // 0x10
+    char m_unk0x14[0xbc - 0x14];
+};
+
+// The part at 0xc4 of a phantom object that builds with a mover. Names guessed.
+class CUnkPhantomPhysicsPart {
+public:
+    virtual void Unk0x00(int p_a);
+    virtual void Unk0x04(void* p_object, CDaviIniFile* p_file, int p_a, int p_b, int p_unk);
+
+    void* m_unk0x04; // 0x04
+    char m_unk0x08[0x0c - 0x08];
+    CUnkPhysicsMover* m_mover; // 0x0c
+};
+
+class CUnkPhantomWithPhysics {
+public:
+    char m_unk0x00[0xc4];
+    CUnkPhantomPhysicsPart m_physics; // 0xc4
+};
+
+// Builds the phantom's physics part with a mover that lasts only as long as the building.
+// FUNCTION: KNIGHTRIDER 0x004baeb0
+void CDaviGameObjectPhantomType::Unk0x30(void* p_object, CDaviIniFile* p_file, int p_a, int p_b)
+{
+    CUnkPhantomPhysicsPart* physics = &reinterpret_cast<CUnkPhantomWithPhysics*>(p_object)->m_physics;
+    physics->m_unk0x04 = p_object;
+    physics->m_mover = new CUnkPhysicsMover;
+    physics->Unk0x04(p_object, p_file, p_a, p_b, 0);
+    physics->m_mover->m_unk0x10 = 1;
+    physics->Unk0x00(p_a);
+    delete physics->m_mover;
+    physics->m_mover = 0;
+}
+
 // Does not match yet: the phantom's data is loaded before the three fields of the shape are set.
 // FUNCTION: KNIGHTRIDER 0x004baf30
 CUnkPhantom* CDaviGameObjectPhantomType::Unk0x004baf30(
