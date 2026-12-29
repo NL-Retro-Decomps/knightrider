@@ -195,3 +195,55 @@ CDaviGameObjectPhantom::~CDaviGameObjectPhantom()
         delete m_unk0xe4;
     }
 }
+
+// The next two have their destructor only through CDaviGameObjectPhysics.
+class CDaviGameObjectWithPhysics : public CDaviGameObject {
+public:
+    CDaviGameObjectWithPhysics();
+
+    CDaviGameObjectPhysics m_physics; // 0xc4
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviGameObjectWithPhysics::CDaviGameObjectWithPhysics()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004be400
+// CDaviGameObjectWithPhysics::`scalar deleting destructor'
+
+class CDaviGameObjectPhantomPhysics : public CDaviGameObjectPhysics {
+public:
+    CDaviGameObjectPhantomPhysics();
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviGameObjectPhantomPhysics::CDaviGameObjectPhantomPhysics()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004bb410
+// CDaviGameObjectPhantomPhysics::`scalar deleting destructor'
+
+class CUnkChildOwner {
+public:
+    void Unk0x00605c10(); // start_position.cpp
+};
+
+// VTABLE: KNIGHTRIDER 0x006131b8
+class CDaviGameObjectSun : public CDaviGameObject {
+public:
+    CDaviGameObjectSun();
+    virtual ~CDaviGameObjectSun() { m_unk0xc4->Unk0x00605c10(); }
+
+    CUnkChildOwner* m_unk0xc4;
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviGameObjectSun::CDaviGameObjectSun()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004bdd60
+// CDaviGameObjectSun::`scalar deleting destructor'
+

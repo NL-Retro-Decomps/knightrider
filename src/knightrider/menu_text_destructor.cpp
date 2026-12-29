@@ -4,6 +4,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "davi_menu_node.h"
 
 #pragma auto_inline(off)
 
@@ -49,3 +50,19 @@ CDaviMenuTextGenerator::~CDaviMenuTextGenerator()
     m_unk0x90 = 0;
     m_unk0x94 = 0;
 }
+
+// VTABLE: KNIGHTRIDER 0x006124d4
+class CDaviMenuText : public CDaviMenuNode {
+public:
+    CDaviMenuText();
+
+    CDaviMenuTextGenerator m_generator; // 0xc8
+};
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CDaviMenuText::CDaviMenuText() : CDaviMenuNode(0, 0)
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a34d0
+// CDaviMenuText::`scalar deleting destructor'
