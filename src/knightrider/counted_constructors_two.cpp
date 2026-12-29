@@ -381,7 +381,7 @@ public:
 class CDaviNiScene : public CDaviRC {
 public:
     CDaviNiScene();
-    virtual ~CDaviNiScene() {}
+    virtual ~CDaviNiScene();
 
     CDaviRCPtr<CUnkScenePart> m_unk0x08;
     int m_unk0x0c;
@@ -396,6 +396,11 @@ public:
 
 // SYNTHETIC: KNIGHTRIDER 0x00489f90
 // CDaviNiScene::`scalar deleting destructor'
+
+// FUNCTION: KNIGHTRIDER 0x0048a040
+CDaviNiScene::~CDaviNiScene()
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00489f40
 CDaviNiScene::CDaviNiScene()

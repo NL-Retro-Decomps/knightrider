@@ -3,6 +3,7 @@
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "davi_array.h"
 #include "davi_memory.h"
@@ -4884,6 +4885,7 @@ public:
 };
 
 // Clears the word of both lights.
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0040ad30
 void CUnkTwinNames::Unk0x0040ad30()
 {
@@ -4896,6 +4898,7 @@ void CUnkTwinNames::Unk0x0040ad30()
         m_second->Unk0x00488630(&word);
     }
 }
+#pragma auto_inline(on)
 
 class CUnkTaggedWorker {
 public:
@@ -9517,4 +9520,60 @@ CUnkMatchedPart* CUnkPieceMatchFinder::Unk0x004a85d0()
         }
     }
     return 0;
+}
+
+int CompareMemory(const void* p_a, unsigned int p_sizeA, const void* p_b, unsigned int p_sizeB,
+    int p_exact); // text_util.cpp
+
+// The number between the brackets of a chunk called ChunkRoot[n], or -1.
+// FUNCTION: KNIGHTRIDER 0x004ad240
+int Unk0x004ad240(const DaviString& p_name)
+{
+    if (p_name.Length() >= 12 && !CompareMemory(p_name.Text(), 9, "ChunkRoot", 9, 1)) {
+        const unsigned char* text = reinterpret_cast<const unsigned char*>(p_name.Text() + 9);
+        if (*text++ == '[') {
+            int number = atoi(reinterpret_cast<const char*>(text));
+            if (number >= 0) {
+                int digits = 0;
+                while (*text >= '0' && *text <= '9') {
+                    text++;
+                    digits++;
+                }
+                if (digits && *text == ']') {
+                    return number;
+                }
+            }
+        }
+    }
+    return -1;
+}
+
+class CUnk0x0040ad80 {
+public:
+    void Unk0x0040ad80(); // small_methods.cpp
+};
+
+struct CUnkViewParts {
+    char m_unk0x00[0x58];
+    CUnk0x0040ad80* m_view; // 0x58
+};
+
+class CUnkResultScreen {
+public:
+    void Unk0x0040b9d0();
+
+    char m_unk0x00[0x2c];
+    CUnkViewParts* m_parts; // 0x2c
+    char m_unk0x30[0x90 - 0x30];
+    int m_shown; // 0x90
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040b9d0
+void CUnkResultScreen::Unk0x0040b9d0()
+{
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
+    if (m_shown > 0) {
+        m_parts->m_view->Unk0x0040ad80();
+        reinterpret_cast<CUnkTwinNames*>(m_parts->m_view)->Unk0x0040ad30();
+    }
 }
