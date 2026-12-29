@@ -210,6 +210,33 @@ CBrakingStrategy::CBrakingStrategy(int p_unk0) : m_unk0x04(0x0), m_unk0x08(p_unk
 {
 }
 
+// VTABLE: KNIGHTRIDER 0x00614da0
+class CDefaultBrakingStrategy : public CBrakingStrategy {
+public:
+    CDefaultBrakingStrategy(int p_unk0);
+
+    bool m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x005028b0
+CDefaultBrakingStrategy::CDefaultBrakingStrategy(int p_unk0) : CBrakingStrategy(p_unk0), m_unk0x0c(false)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00614ac4
+class CABSBrakingStrategy : public CBrakingStrategy {
+public:
+    CABSBrakingStrategy(int p_unk0);
+
+    bool m_unk0x0c;
+    bool m_unk0x0d;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004fb7a0
+CABSBrakingStrategy::CABSBrakingStrategy(int p_unk0) : CBrakingStrategy(p_unk0), m_unk0x0c(false), m_unk0x0d(false)
+{
+}
+
 // VTABLE: KNIGHTRIDER 0x00614ddc
 class CGlowableObject {
 public:
@@ -243,6 +270,20 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0052f3c0
 CGameDataVisitor::CGameDataVisitor() : m_unk0x04(0x0)
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x00616688
+class CSizeOfVisitor : public CGameDataVisitor {
+public:
+    CSizeOfVisitor(void* p_sizer);
+
+    void* m_sizer; // 0x08
+    int m_size;    // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0052f410
+CSizeOfVisitor::CSizeOfVisitor(void* p_sizer) : m_sizer(p_sizer), m_size(0)
 {
 }
 

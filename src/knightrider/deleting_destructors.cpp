@@ -787,6 +787,21 @@ CDaviIOAction::CDaviIOAction() : m_name(""), m_id(-1)
 {
 }
 
+// VTABLE: KNIGHTRIDER 0x00613434
+class CDaviBindedAction : public CDaviIOAction {
+public:
+    CDaviBindedAction();
+
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c5e50
+CDaviBindedAction::CDaviBindedAction() : m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
+{
+}
+
 // FUNCTION: KNIGHTRIDER 0x004c7840
 CDaviIOAction::~CDaviIOAction()
 {
