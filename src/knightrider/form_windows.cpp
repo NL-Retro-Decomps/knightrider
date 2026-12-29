@@ -32,6 +32,12 @@ public:
 class CFormBaseRequester : public CRaceMenuWindowBase {
 public:
     CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2);
+
+    char m_unk0x004[0x294];
+    DaviString m_unk0x298;
+    DaviString m_unk0x29c;
+    int m_unk0x2a0;
+    DaviString m_unk0x2a4;
 };
 
 // The form of the options for the controls: 73 fields.
@@ -1009,10 +1015,13 @@ public:
     CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2);
 
 private:
-    char m_unk0x004[0x2ac];
+    char m_unk0x2a8[8];
     CDaviMenuControlField m_unk0x2b0;
     CDaviMenuControlField m_unk0x2c4;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0053f330
+// CFormButtonRequester::`scalar deleting destructor'
 
 // name guessed
 // VTABLE: KNIGHTRIDER 0x0061703c
@@ -1048,7 +1057,7 @@ public:
     CFormTwoButtonRequester(int p_unk0, int p_unk1, int p_unk2);
 
 private:
-    char m_unk0x004[0x2ac];
+    char m_unk0x2a8[8];
     CDaviMenuControlField m_unk0x2b0;
     CDaviMenuControlField m_unk0x2c4;
 };
