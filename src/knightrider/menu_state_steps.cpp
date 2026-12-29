@@ -48,16 +48,39 @@ struct CUnkMenuWindow {
     bool m_shown;       // 0x209
 };
 
-class CUnkMenuButton {
+class CRaceMenuManager {
 public:
-    CUnkMenuButton(CUnkMenuWindow* p_window, int p_unk);
+    CRaceMenuManager();
+    virtual ~CRaceMenuManager();
 
-    char m_unk0x00[0x44];
+    char m_unk0x04[0x38];
+};
+
+// The volumes the manager starts its sounds with.
+struct CUnkSoundVolumes {
+    char m_unk0x00[0x174];
+    int m_music;  // 0x174
+    int m_effect; // 0x178
+};
+
+class CUnkFormSlider {
+public:
+    void Unk0x0053baa0(float p_value);
+    void Unk0x0053baf0(float p_value);
+};
+
+class CAppMenuManager : public CRaceMenuManager {
+public:
+    CAppMenuManager(CUnkMenuWindow* p_settings, int p_sounds);
+    virtual ~CAppMenuManager();
+
+    CUnkSoundVolumes* m_volumes; // 0x3c
+    CUnkFormSlider* m_sounds;    // 0x40
 };
 
 class CMenuState {
 public:
-    CUnkMenuButton* Unk0x0053bce0();
+    CAppMenuManager* Unk0x0053bce0();
     void Unk0x0053bd30(int p_unk0, int p_unk1);
     void Unk0x0053bd90(int p_key);
     void Unk0x0053bdc0(int p_key);
@@ -72,15 +95,24 @@ public:
     CUnkMenuWindow* m_window; // 0x64
 };
 
-// STUB: KNIGHTRIDER 0x0053ad00
-CUnkMenuButton::CUnkMenuButton(CUnkMenuWindow* p_window, int p_unk)
+// STUB: KNIGHTRIDER 0x0051bde0
+CRaceMenuManager::CRaceMenuManager()
 {
 }
 
-// FUNCTION: KNIGHTRIDER 0x0053bce0
-CUnkMenuButton* CMenuState::Unk0x0053bce0()
+// FUNCTION: KNIGHTRIDER 0x0053ad00
+CAppMenuManager::CAppMenuManager(CUnkMenuWindow* p_settings, int p_sounds)
+    : m_volumes(reinterpret_cast<CUnkSoundVolumes*>(p_settings)),
+      m_sounds(reinterpret_cast<CUnkFormSlider*>(p_sounds))
 {
-    return new CUnkMenuButton(m_window, reinterpret_cast<CUnk0x0053c690*>(this)->Unk0x0053c690());
+    reinterpret_cast<CUnkFormSlider*>(p_sounds)->Unk0x0053baa0(static_cast<float>(m_volumes->m_music));
+    m_sounds->Unk0x0053baf0(static_cast<float>(m_volumes->m_effect));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053bce0
+CAppMenuManager* CMenuState::Unk0x0053bce0()
+{
+    return new CAppMenuManager(m_window, reinterpret_cast<CUnk0x0053c690*>(this)->Unk0x0053c690());
 }
 
 // STUB: KNIGHTRIDER 0x0053c380

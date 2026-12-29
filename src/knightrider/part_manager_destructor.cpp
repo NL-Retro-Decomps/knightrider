@@ -15,6 +15,8 @@ class CUnkPlainPart {
 public:
     virtual ~CUnkPlainPart();
 
+    void AddRef() { m_refs++; }
+
     void Release()
     {
         if (--m_refs == 0) {
@@ -33,13 +35,22 @@ public:
 // VTABLE: KNIGHTRIDER 0x006153ac
 class CAnimatableVehiclePartManager : public CDaviObjectVirtual {
 public:
+    CAnimatableVehiclePartManager();
     virtual ~CAnimatableVehiclePartManager();
 
     int m_unk0x04;
     CDaviRCPtr<CUnkPlainPart> m_unk0x08;
     DaviArray<CUnk0x00517370*> m_parts; // 0x0c
     DaviArray<DaviString> m_names;      // 0x18
+    int m_unk0x24;                      // 0x24
 };
+
+// FUNCTION: KNIGHTRIDER 0x005175a0
+CAnimatableVehiclePartManager::CAnimatableVehiclePartManager() : m_unk0x04(0)
+{
+    m_unk0x08 = 0;
+    m_unk0x24 = 0;
+}
 
 // FUNCTION: KNIGHTRIDER 0x00517610
 CAnimatableVehiclePartManager::~CAnimatableVehiclePartManager()

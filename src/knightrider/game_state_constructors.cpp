@@ -196,3 +196,30 @@ CDaviVideoGameState::CDaviVideoGameState(const DaviString& p_video)
     : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_video(p_video), m_unk0x2c(0), m_unk0x30(0)
 {
 }
+
+class CAppGameStateLegalText : public CAppGameState {
+public:
+    CAppGameStateLegalText(int p_unk);
+    virtual ~CAppGameStateLegalText();
+
+    void Unk0x0040e5b0(int p_unk);
+
+    int m_unk0x2c;
+    CDaviRCPtr<CDaviRC> m_text; // 0x30
+    int m_unk0x34;
+};
+
+// STUB: KNIGHTRIDER 0x0040e5b0
+void CAppGameStateLegalText::Unk0x0040e5b0(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0040e3e0
+CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x34(0)
+{
+    m_unk0x14 = false;
+    Unk0x0040e5b0(p_unk);
+    m_unk0x2c = 0;
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
+}
