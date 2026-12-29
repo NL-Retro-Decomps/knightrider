@@ -1,0 +1,183 @@
+// A pair of sounds whose volumes follow a level, a fading effect and a load made of several steps. The names are
+// ours.
+
+#include "davi_string.h"
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3590(int p_volume); // voice_controls.cpp
+    void Unk0x004d3680(int p_unk);
+    void Unk0x004d36b0(); // window_button_handlers.cpp
+};
+
+class CUnk0x004d3640 {
+public:
+    void Unk0x004d3640(int p_volume);
+};
+
+struct CUnkSoundList {
+    char m_unk0x00[0x1c];
+    void** m_sounds; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // car_settings.cpp
+
+inline void* Sound(int p_index)
+{
+    return reinterpret_cast<CUnkSoundList*>(g_unk0x0065b5f4)->m_sounds[p_index];
+}
+
+class CUnkLevelPair {
+public:
+    void Unk0x004ff0c0(int p_unused);
+
+    int m_unk0x00;
+    int m_sound;    // 0x04
+    bool m_active;  // 0x08
+    float m_level;  // 0x0c
+    float m_volumeFrom; // 0x10
+    float m_volumeTo;   // 0x14
+    float m_otherFrom;  // 0x18
+    float m_otherTo;    // 0x1c
+    bool m_playing;     // 0x20
+    float m_threshold;  // 0x24
+};
+
+// Plays the loop above the threshold, with both volumes set by the level.
+// Does not match yet: the sound is looked up in another order.
+// FUNCTION: KNIGHTRIDER 0x004ff0c0
+void CUnkLevelPair::Unk0x004ff0c0(int p_unused)
+{
+    if (!m_active) {
+        return;
+    }
+    if (m_level > m_threshold) {
+        reinterpret_cast<CUnkFormSound*>(Sound(m_sound))
+            ->Unk0x004d3590(static_cast<int>((m_volumeTo - m_volumeFrom) * m_level + m_volumeFrom));
+        reinterpret_cast<CUnk0x004d3640*>(Sound(m_sound))
+            ->Unk0x004d3640(static_cast<int>((m_otherTo - m_otherFrom) * m_level + m_otherFrom));
+        reinterpret_cast<CUnkFormSound*>(Sound(m_sound))->Unk0x004d3680(1);
+        m_playing = true;
+    }
+    else {
+        reinterpret_cast<CUnkFormSound*>(Sound(m_sound))->Unk0x004d36b0();
+        m_playing = false;
+    }
+}
+
+class CUnkTwinNames {
+public:
+    void Unk0x0040ad30();
+};
+
+class CUnkSceneNode {
+public:
+    void Unk0x0056af70(float p_time, bool p_unk); // maker_factory_methods.cpp
+};
+
+struct CUnkFrameTime {
+    int m_unk0x00;
+    float m_seconds; // 0x04
+};
+
+extern const float g_unk0x0060e420; // 1.0
+
+class CUnkFadingEffect {
+public:
+    void Unk0x00409a80(const CUnkFrameTime* p_time);
+
+    char m_unk0x00[0x24];
+    CUnkSceneNode* m_animation; // 0x24
+    char m_unk0x28[0x4c - 0x28];
+    float m_delay;   // 0x4c
+    bool m_running;  // 0x50
+    bool m_turning;  // 0x51
+    float m_angle;   // 0x54
+};
+
+// Does not match yet: the delay is counted down in another order.
+// FUNCTION: KNIGHTRIDER 0x00409a80
+void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
+{
+    if (!m_running) {
+        return;
+    }
+    if (m_delay > 0.0f) {
+        m_delay -= p_time->m_seconds;
+        if (m_delay < 0.0f) {
+            m_delay = 0.0f;
+            reinterpret_cast<CUnkTwinNames*>(this)->Unk0x0040ad30();
+        }
+    }
+    if (m_animation) {
+        if (m_turning) {
+            m_animation->Unk0x0056af70(m_angle, true);
+            m_angle += p_time->m_seconds * 0.2f;
+            if (m_angle > g_unk0x0060e420) {
+                m_angle -= g_unk0x0060e420;
+            }
+        }
+        else {
+            m_animation->Unk0x0056af70(0.0f, true);
+        }
+    }
+}
+
+class CUnkStepLoader {
+public:
+    bool Unk0x00553440(const DaviString& p_path);
+    bool Unk0x00553560(const DaviString& p_path, DaviString* p_text);
+    bool Unk0x005535d0(DaviString* p_text);
+    bool Unk0x00553d10();
+    bool Unk0x00555260();
+
+    char m_unk0x00[0x18];
+    DaviString m_path; // 0x18
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00553560
+bool CUnkStepLoader::Unk0x00553560(const DaviString& p_path, DaviString* p_text)
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x005535d0
+bool CUnkStepLoader::Unk0x005535d0(DaviString* p_text)
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x00553d10
+bool CUnkStepLoader::Unk0x00553d10()
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x00555260
+bool CUnkStepLoader::Unk0x00555260()
+{
+    return false;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00553440
+bool CUnkStepLoader::Unk0x00553440(const DaviString& p_path)
+{
+    m_path = p_path;
+    DaviString text;
+    if (!Unk0x00553560(p_path, &text)) {
+        return false;
+    }
+    if (!Unk0x005535d0(&text)) {
+        return false;
+    }
+    if (!Unk0x00553d10()) {
+        return false;
+    }
+    if (!Unk0x00555260()) {
+        return false;
+    }
+    return true;
+}
