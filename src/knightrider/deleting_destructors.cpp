@@ -223,25 +223,44 @@ CAppGameStateGame::~CAppGameStateGame()
 // SYNTHETIC: KNIGHTRIDER 0x0040db60
 // CAppGameStateGame::`scalar deleting destructor'
 
-class CAppGameStateLegalText {
+// As far as the destructors below show it; derived_classes.cpp has its own destructor.
+class CAppGameState {
 public:
-    virtual ~CAppGameStateLegalText();
+    virtual ~CAppGameState(); // 0x0040b640
+
+    char m_unk0x04[0x2c - 0x04];
 };
 
-// STUB: KNIGHTRIDER 0x0040e450
+// VTABLE: KNIGHTRIDER 0x0060e774
+class CAppGameStateLegalText : public CAppGameState {
+public:
+    virtual ~CAppGameStateLegalText();
+
+    int m_unk0x2c;
+    CDaviRCPtr<CDaviRC> m_text; // 0x30
+    int m_unk0x34;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0040e450
 CAppGameStateLegalText::~CAppGameStateLegalText()
 {
+    m_text = 0;
+    m_unk0x34 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0040e430
 // CAppGameStateLegalText::`scalar deleting destructor'
 
-class CAppGameStateLoading {
+// VTABLE: KNIGHTRIDER 0x0060e7b8
+class CAppGameStateLoading : public CAppGameState {
 public:
     virtual ~CAppGameStateLoading();
+
+    CDaviRCPtr<CDaviRC> m_first;  // 0x2c
+    CDaviRCPtr<CDaviRC> m_second; // 0x30
 };
 
-// STUB: KNIGHTRIDER 0x0040e850
+// FUNCTION: KNIGHTRIDER 0x0040e850
 CAppGameStateLoading::~CAppGameStateLoading()
 {
 }
@@ -262,19 +281,12 @@ CAppGameStateMain::~CAppGameStateMain()
 // SYNTHETIC: KNIGHTRIDER 0x00413e90
 // CAppGameStateMain::`scalar deleting destructor'
 
-// As far as the destructor below shows it; derived_classes.cpp has its own destructor.
-class CAppGameState {
-public:
-    virtual ~CAppGameState();
-
-    char m_unk0x04[0x30];
-};
-
 // VTABLE: KNIGHTRIDER 0x0060e908
 class CAppGameStatePlaying : public CAppGameState {
 public:
     virtual ~CAppGameStatePlaying();
 
+    char m_unk0x2c[0x34 - 0x2c];
     CDaviRCPtr<CDaviRC> m_unk0x34; // 0x34
 };
 
