@@ -762,7 +762,7 @@ void CMemoryCardGameState::VUnk0x08(int p_unk0, int p_unk1)
 class CMenuSoundManager : public CDaviObjectVirtual {
 public:
     virtual ~CMenuSoundManager();
-    void Unk0x0053b750();
+    bool Unk0x0053b750(); // leaf_methods_three.cpp
 
     int m_unk0x04;
     DaviString m_unk0x08;
