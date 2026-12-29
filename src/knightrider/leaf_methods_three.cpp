@@ -7858,3 +7858,265 @@ void CUnkCarPick::Unk0x0051de70()
         Unk0x00432b80();
     }
 }
+
+class CUnkChained {
+public:
+    void Unk0x004b7c10(bool p_linked); // small_lists.cpp
+};
+
+class CLeaf0x00506b90 { // name guessed
+public:
+    void Unk0x00506b90(unsigned char p_unk); // name guessed
+};
+
+class CUnkWatched {
+public:
+    void Unk0x00506bb0(float p_value);
+};
+
+class CUnkEngineShow {
+public:
+    void Unk0x00506b90(unsigned char p_on);
+    void Unk0x00506bb0(float p_speed);
+    void Unk0x00506460();
+};
+
+class CUnkShownEngine {
+public:
+    float Unk0x0050a760();
+
+    char m_unk0x00[0x44];
+    struct CUnkShownKind* m_kind; // 0x44
+    char m_unk0x48[0xd0 - 0x48];
+    CUnkEngineShow* m_show; // 0xd0
+    char m_unk0xd4[0xe8 - 0xd4];
+    unsigned char m_on; // 0xe8
+};
+
+struct CUnkShownKind {
+    char m_unk0x00[0x0d];
+    bool m_shown; // 0x0d
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00506460
+void CUnkEngineShow::Unk0x00506460()
+{
+}
+#pragma auto_inline(on)
+
+class CUnk0x0050a740 {
+public:
+    float Unk0x0050a760();
+};
+
+class CUnkEngineEffects {
+public:
+    void Unk0x0050e1f0(int p_unused, CUnkShownEngine* p_engine);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0050e1f0
+void CUnkEngineEffects::Unk0x0050e1f0(int p_unused, CUnkShownEngine* p_engine)
+{
+    if (p_engine->m_kind->m_shown && Unk0x0065bcc8Options()->m_particles) {
+        reinterpret_cast<CLeaf0x00506b90*>(p_engine->m_show)->Unk0x00506b90(p_engine->m_on);
+        CUnkEngineShow* show = p_engine->m_show;
+        reinterpret_cast<CUnkWatched*>(show)->Unk0x00506bb0(reinterpret_cast<CUnk0x0050a740*>(p_engine)->Unk0x0050a760());
+        p_engine->m_show->Unk0x00506460();
+    }
+}
+
+class CUnkDirector {
+public:
+    CUnkDirector(const DaviString& p_name, void* p_maker);
+
+    char m_unk0x00[0xf4];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004200d0
+CUnkDirector::CUnkDirector(const DaviString& p_name, void* p_maker)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkDirectorMaker {
+public:
+    CUnkDirector* Unk0x00420060(int p_unused);
+
+    char m_unk0x00[0x0c];
+    int m_number; // 0x0c
+};
+
+// Creates the director with the next name.
+// FUNCTION: KNIGHTRIDER 0x00420060
+CUnkDirector* CUnkDirectorMaker::Unk0x00420060(int p_unused)
+{
+    CUnkDirector* director = new CUnkDirector(DaviString::Format("CinematicDirector%d", m_number), this);
+    reinterpret_cast<CUnkChained*>(director)->Unk0x004b7c10(true);
+    return director;
+}
+
+class CUnkPlayingName {
+public:
+    bool Unk0x0052e0d0();
+    void Unk0x0052e0e0();
+    void Set(const DaviString& p_name) { m_name = p_name; }
+
+    DaviString m_name; // 0x00
+};
+
+struct CUnkNamePlace {
+    int m_first;
+    int m_second;
+};
+
+struct CUnkPlayingApp {
+    char m_unk0x00[0x3ac];
+    char* m_current; // 0x3ac
+    char m_unk0x3b0[0x3fc - 0x3b0];
+    bool m_muted; // 0x3fc
+};
+
+class CUnkNamePlayer {
+public:
+    void Unk0x00415120(CUnkNamePlace p_place);
+
+    char m_unk0x00[0x34];
+    CUnkPlayingName m_playing; // 0x34
+    CUnkNamePlace m_place;     // 0x38
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0052e0d0
+bool CUnkPlayingName::Unk0x0052e0d0()
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x0052e0e0
+void CUnkPlayingName::Unk0x0052e0e0()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00415120
+void CUnkNamePlayer::Unk0x00415120(CUnkNamePlace p_place)
+{
+    if (!reinterpret_cast<CUnkPlayingApp*>(Unk0x00484500())->m_muted) {
+        m_playing.Set(*reinterpret_cast<DaviString*>(
+            reinterpret_cast<CUnkPlayingApp*>(Unk0x00484500())->m_current + 0x190));
+        m_place = p_place;
+        if (m_playing.Unk0x0052e0d0()) {
+            m_playing.Unk0x0052e0e0();
+        }
+    }
+}
+
+class CUnkPhysicsMover {
+public:
+    CUnkPhysicsMover();
+    virtual ~CUnkPhysicsMover();
+
+    char m_unk0x04[0xbc - 0x04];
+};
+
+class CUnkPhysicsBuilder {
+public:
+    virtual void Unk0x00(int p_third);
+    virtual void Unk0x04(int p_first, int p_second, int p_third, int p_fourth, int p_fifth);
+
+    void Unk0x004bc050(int p_first, int p_second, int p_third, int p_fourth, int p_fifth);
+
+    int m_first;                // 0x04
+    char m_unk0x08[0x0c - 0x08];
+    CUnkPhysicsMover* m_mover; // 0x0c
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004cc400
+CUnkPhysicsMover::CUnkPhysicsMover()
+{
+}
+#pragma auto_inline(on)
+
+// Builds with a mover that lasts only as long as the building.
+// FUNCTION: KNIGHTRIDER 0x004bc050
+void CUnkPhysicsBuilder::Unk0x004bc050(int p_first, int p_second, int p_third, int p_fourth, int p_fifth)
+{
+    m_first = p_first;
+    m_mover = new CUnkPhysicsMover;
+    Unk0x04(p_first, p_second, p_third, p_fourth, p_fifth);
+    Unk0x00(p_third);
+    delete m_mover;
+    m_mover = 0;
+}
+
+class CGVDownForceSystemType {
+public:
+    CGVDownForceSystemType(); // type_constructors_two.cpp
+
+    char m_unk0x00[0x14];
+};
+
+class CUnkForceTarget {
+public:
+    void Unk0x004cacb0(void* p_type);
+    int Unk0x004ccaa0(const DaviString& p_name);
+};
+
+struct CUnkForceHolder {
+    char m_unk0x00[0x94];
+    CUnkForceTarget* m_target; // 0x94
+};
+
+struct CUnkForceBody {
+    char m_unk0x00[0xc0];
+    CUnkForceHolder* m_holder; // 0xc0
+    char m_unk0xc4[0x30c - 0xc4];
+    bool m_forced; // 0x30c
+};
+
+struct CUnkForceCar {
+    char m_unk0x00[0x14];
+    CUnkForceBody* m_body; // 0x14
+};
+
+class CUnkDownForceUser {
+public:
+    void Unk0x00422560();
+    void Unk0x00422900();
+
+    char m_unk0x00[0xc4];
+    CUnkForceCar* m_car; // 0xc4
+    char m_unk0xc8[0x3b4 - 0xc8];
+    int m_force; // 0x3b4
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004cacb0
+void CUnkForceTarget::Unk0x004cacb0(void* p_type)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004ccaa0
+int CUnkForceTarget::Unk0x004ccaa0(const DaviString& p_name)
+{
+    return 0;
+}
+
+// STUB: KNIGHTRIDER 0x00422900
+void CUnkDownForceUser::Unk0x00422900()
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00422560
+void CUnkDownForceUser::Unk0x00422560()
+{
+    m_car->m_body->m_forced = true;
+    CGVDownForceSystemType* type = new CGVDownForceSystemType;
+    m_car->m_body->m_holder->m_target->Unk0x004cacb0(type);
+    m_force = reinterpret_cast<CUnkForceTarget*>(m_car->m_body)->Unk0x004ccaa0("GVDownForce");
+    Unk0x00422900();
+}
