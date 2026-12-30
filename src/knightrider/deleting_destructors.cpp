@@ -595,16 +595,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004349d0
 // CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
 
-#include "mission_compiler.h"
-
-// STUB: KNIGHTRIDER 0x004374a0
-CAppMissionCompiler::~CAppMissionCompiler()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00437480
-// CAppMissionCompiler::`scalar deleting destructor'
-
 // Counted objects that are released without marking them.
 class CUnkPlainCounted {
 public:
@@ -733,14 +723,6 @@ public:
     CUnkMenuLevelTarget* m_unk0x94; // name guessed
 };
 
-// STUB: KNIGHTRIDER 0x0049e9f0
-CDaviMenuLevel::~CDaviMenuLevel()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0049e9d0
-// CDaviMenuLevel::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x0049f060
 void CDaviMenuLevel::Unk0x004f060(int p_first, int p_second)
 {
@@ -767,19 +749,6 @@ NiDynamicEffectState::~NiDynamicEffectState()
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9a50
 // NiDynamicEffectState::`scalar deleting destructor'
-
-class CDaviRaceChunkSystem {
-public:
-    virtual ~CDaviRaceChunkSystem();
-};
-
-// STUB: KNIGHTRIDER 0x004ad900
-CDaviRaceChunkSystem::~CDaviRaceChunkSystem()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ad8e0
-// CDaviRaceChunkSystem::`scalar deleting destructor'
 
 class CDaviGameLevel {
 public:
