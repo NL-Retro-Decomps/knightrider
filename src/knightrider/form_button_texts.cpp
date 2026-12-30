@@ -651,3 +651,53 @@ bool CUnkMissionForm::Unk0x00548600()
     }
     return false;
 }
+
+class CUnk0x0043fcc0 {
+public:
+    void* Unk0x0043fcc0(); // list_broadcast_and_points.cpp
+};
+
+struct CUnkTextRow {
+    char m_unk0x00[0x18];
+    CUnk0x0043fcc0* m_value; // 0x18
+};
+
+struct CUnkMissionTexts {
+    char m_unk0x00[0x28];
+    CFixedPropFKList* m_first;  // 0x28
+    CFixedPropFKList* m_second; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00546740
+DaviString CFormMissionInfo::Unk0x00546740(int p_index)
+{
+    CUnkPlayerForm* form = reinterpret_cast<CUnkPlayerForm*>(this);
+    form->m_unk0x2c4->Current();
+    DaviString text("");
+    int id;
+    switch (form->m_unk0x28c) {
+    case 0:
+    case 1:
+        id = form->m_unk0x2c4->Current()->Unk0x00530a30();
+        break;
+    case 2:
+    case 3:
+        id = form->m_unk0x2c4->Playing();
+        break;
+    }
+    CUnkMissionTexts* mission = reinterpret_cast<CUnkMissionTexts*>(form->m_unk0x2c4->Mission(id));
+    CUnkTextRow* row;
+    switch (form->m_unk0x28c) {
+    case 0:
+    case 2:
+        row = reinterpret_cast<CUnkTextRow*>(mission->m_first->Unk0x0043f7e0(p_index));
+        text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
+        break;
+    case 1:
+    case 3:
+        row = reinterpret_cast<CUnkTextRow*>(mission->m_second->Unk0x0043f7e0(p_index));
+        text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
+        break;
+    }
+    return text;
+}
