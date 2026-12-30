@@ -251,6 +251,9 @@ struct CUnkAttachedPtr {
 // TEMPLATE: KNIGHTRIDER 0x0043b6d0
 // DaviArray<CUnkAttachedPtr>::Clear
 
+// TEMPLATE: KNIGHTRIDER 0x004b38b0
+// DaviArray<CUnkAttachedPtr>::Add
+
 // SYNTHETIC: KNIGHTRIDER 0x00528020
 // CUnkAttachedPtr::`scalar deleting destructor'
 
