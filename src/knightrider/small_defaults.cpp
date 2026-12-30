@@ -241,12 +241,11 @@ struct CUnkText {
     CUnkTextData* m_data;
 };
 
-// Does not match yet: an effective match only.
 // FUNCTION: KNIGHTRIDER 0x0040c950
 int __stdcall Unk0x0040c950(const CUnkText& p_text)
 {
-    CUnkTextData* data = p_text.m_data;
     int words = 0;
+    CUnkTextData* data = p_text.m_data;
     unsigned int length = data->m_length;
     int state = 1;
     for (unsigned int i = 0; i < length; i++) {
