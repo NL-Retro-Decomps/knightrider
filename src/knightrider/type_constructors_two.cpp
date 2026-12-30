@@ -1,6 +1,7 @@
 // Constructors of types of game objects and force systems. The class names are the game's (from its RTTI), the
 // member names are ours. The vtables are annotated where the destructors are.
 
+#include "davi_array.h"
 #include "shared_bases.h"
 
 // GLOBAL: KNIGHTRIDER 0x0063a770
@@ -61,22 +62,21 @@ public:
     CDaviRaceGameObjectAnimationType(const DaviString& p_name);
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x0043a900
+// CDaviGameObjectIntroCameraAnimationType::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x0060fde8
 class CDaviGameObjectIntroCameraAnimationType : public CDaviRaceGameObjectAnimationType {
 public:
     CDaviGameObjectIntroCameraAnimationType();
-    virtual ~CDaviGameObjectIntroCameraAnimationType();
 
-    int m_unk0x34;
-    int m_unk0x38;
-    int m_unk0x3c;
+    DaviArray<int> m_unk0x34;
     bool m_unk0x40;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043a8c0
 CDaviGameObjectIntroCameraAnimationType::CDaviGameObjectIntroCameraAnimationType()
-    : CDaviRaceGameObjectAnimationType("IntroCameraAnimation"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0),
-      m_unk0x40(false)
+    : CDaviRaceGameObjectAnimationType("IntroCameraAnimation"), m_unk0x40(false)
 {
 }
 
