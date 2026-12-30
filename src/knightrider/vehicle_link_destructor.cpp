@@ -60,9 +60,26 @@ public:
     void Unk0x004ab6a0(CDaviObjectWithRefProp* p_object); // shadow_holder_add.cpp
 };
 
+// The object handed to a link, released like the link does it.
+struct CUnkLinkHandle {
+    __forceinline ~CUnkLinkHandle()
+    {
+        if (m_object && m_object->m_used && m_object->m_used->m_uses && m_object->m_used->m_uses->m_count - 1 == 1) {
+            m_object->m_used->Unk0x00(1);
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkLinked* m_object; // 0x00
+};
+
 class CUnkVehicleLink {
 public:
     ~CUnkVehicleLink();
+
+    void Unk0x005167b0(CUnkLinkHandle p_value);
 
     void Unk0x00516870(void* p_target);
 
@@ -91,6 +108,30 @@ void CUnkVehicleLink::Unk0x00516870(void* p_target)
             static_cast<CUnkHolderSet*>(p_target)->Unk0x004ab6a0(reinterpret_cast<CDaviObjectWithRefProp*>(Used()));
         }
     }
+}
+
+// Takes another object, and links that one to what the old one was linked to.
+// FUNCTION: KNIGHTRIDER 0x005167b0
+void CUnkVehicleLink::Unk0x005167b0(CUnkLinkHandle p_value)
+{
+    void* target = m_unk0x04;
+    Unk0x00516870(0);
+    if (reinterpret_cast<void*>(&p_value) != this) {
+        if (!p_value.m_object || !p_value.m_object->m_used) {
+            if (m_object) {
+                m_object->Release();
+            }
+            m_object = 0;
+        }
+        else {
+            p_value.m_object->m_refs++;
+            if (m_object) {
+                m_object->Release();
+            }
+            m_object = p_value.m_object;
+        }
+    }
+    Unk0x00516870(target);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00516730
