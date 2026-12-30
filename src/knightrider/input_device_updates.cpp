@@ -121,7 +121,7 @@ public:
 class CDaviKeyboardDevice : public CUnkInput {
 public:
     void Unk0x004c8a90(float p_time);
-    void Unk0x004c8920();
+    void Unk0x004c8920(); // keyboard_key_update.cpp
 };
 
 class CLeaf0x004c8e10 {
@@ -209,11 +209,6 @@ void CDaviJoystickDevice::Unk0x004c7b20()
     owner->Unk0x004c6610(1, stick->m_y);
     owner->Unk0x004c6610(2, stick->m_z);
     reinterpret_cast<CUnkStickSender*>(this)->Unk0x004c7a20();
-}
-
-// STUB: KNIGHTRIDER 0x004c8920
-void CDaviKeyboardDevice::Unk0x004c8920()
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c8ed0
