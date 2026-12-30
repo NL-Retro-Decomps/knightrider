@@ -44,3 +44,7 @@
 // LIKELY, from the wrapper around it and its arguments.
 // LIBRARY: KNIGHTRIDER 0x005599e8
 // _fseek
+
+// LIKELY: the arguments are those of _access.
+// LIBRARY: KNIGHTRIDER 0x00557ec6
+// __access

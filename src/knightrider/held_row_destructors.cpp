@@ -27,8 +27,13 @@ public:
 
 #pragma auto_inline(off)
 
+class CUnkNamedAt0x0c;
+int Unk0x0040b4d0(CDaviRCPtr<CUnkNamedAt0x0c> p_entry, const DaviString& p_key); // name_comparators.cpp
+typedef int (*CUnkNameCompare)(CDaviRCPtr<CUnkNamedAt0x0c>, const DaviString&);
+
 class CRaceGameLevel {
 public:
+    CRaceGameLevel(void* p_unk, int p_value); // 0x004e7ba0
     virtual ~CRaceGameLevel();
 
     char m_unk0x04[0xb0];
@@ -37,10 +42,22 @@ public:
 // VTABLE: KNIGHTRIDER 0x0060e68c
 class CAppGameLevel : public CRaceGameLevel {
 public:
+    CAppGameLevel(void* p_unk);
     virtual ~CAppGameLevel();
 
     DaviArray<CDaviRCPtr<CUnkHeld> > m_unk0xb4;
+    int m_descending; // 0xc0
+    CUnkNameCompare m_compare;
+    bool m_unique;
+    int m_unk0xcc;
 };
+
+// name_comparators.cpp
+// FUNCTION: KNIGHTRIDER 0x0040b480
+CAppGameLevel::CAppGameLevel(void* p_unk)
+    : CRaceGameLevel(p_unk, 0), m_descending(0), m_compare(Unk0x0040b4d0), m_unique(true), m_unk0xcc(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x0040b540
 CAppGameLevel::~CAppGameLevel()
