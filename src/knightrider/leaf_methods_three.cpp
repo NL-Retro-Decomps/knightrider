@@ -4534,6 +4534,60 @@ void CUnkOrders::Unk0x004e5ab0(int p_index)
     m_sink->Unk0x004e4d90(item);
 }
 
+// The property the adder makes; its constructor is in sound_input_and_control_constructors.cpp.
+class CDaviInputProperty : public CDaviRC {
+public:
+    CDaviInputProperty(int p_unk1, int p_unk2) throw();
+
+    char m_unk0x08[0x3c - 0x08];
+};
+
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(CDaviRCPtr<CDaviRC>* p_first, CDaviRCPtr<CDaviRC>* p_last,
+                                   CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+// The pointer the adder holds while the row takes it.
+struct CUnkAddedProperty {
+    CUnkAddedProperty(CDaviRC* p_object) : m_object(p_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkAddedProperty()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CDaviRC* m_object;
+};
+
+// The row of properties: it moves its pointers with a function of its own when it grows.
+struct CUnkPropertyRow {
+    void Add(const CUnkAddedProperty& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items =
+                reinterpret_cast<CDaviRCPtr<CDaviRC>*>(operator new(capacity * sizeof(CDaviRC*)));
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_capacity = capacity;
+            m_items = items;
+        }
+        new (m_items + m_count) CDaviRCPtr<CDaviRC>(p_item.m_object);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items; // 0x00
+    int m_count;                  // 0x04
+    int m_capacity;               // 0x08
+};
+
 class CUnkSettingAdder {
 public:
     void Unk0x004c7960();
@@ -4546,9 +4600,11 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004c6540
+// FUNCTION: KNIGHTRIDER 0x004c6540
 void CUnkSettingAdder::Unk0x004c6540(int p_setting)
 {
+    CUnkAddedProperty added(new CDaviInputProperty(reinterpret_cast<int>(this), p_setting));
+    reinterpret_cast<CUnkPropertyRow*>(reinterpret_cast<char*>(this) + 0x1c)->Add(added);
 }
 #pragma auto_inline(on)
 
