@@ -62,8 +62,22 @@ CUnkSoundBank* Unk0x004d6cc0(); // voice_factory.cpp
 // The import of the sound library.
 extern "C" __declspec(dllimport) void* __stdcall AIL_allocate_sample_handle(void* p_driver);
 
+class CUnkPriorityList {
+public:
+    void Unk0x004d79b0(int p_priority, float p_time); // sibling_shapes.cpp
+};
+
+// The import of the sound library.
+extern "C" __declspec(dllimport) void* __stdcall AIL_allocate_3D_sample_handle(void* p_provider);
+
+struct CUnkSoundProvider {
+    char m_unk0x00[0x220];
+    void* m_provider; // 0x220
+};
+
 class CUnkRankedList {
 public:
+    void* Unk0x004d7a60(int p_priority, float p_time);
     void Unk0x004d7970(int p_rank); // leaf_methods_three.cpp
     void* Unk0x004d7a20(int p_rank);
 };
@@ -79,4 +93,16 @@ void* CUnkRankedList::Unk0x004d7a20(int p_rank)
     }
     Unk0x004d7970(p_rank);
     return AIL_allocate_sample_handle(Unk0x004d6cc0()->m_driver);
+}
+
+// A new 3D sample handle, after the sample of a priority has made room for it.
+// FUNCTION: KNIGHTRIDER 0x004d7a60
+void* CUnkRankedList::Unk0x004d7a60(int p_priority, float p_time)
+{
+    void* sample = AIL_allocate_3D_sample_handle(reinterpret_cast<CUnkSoundProvider*>(Unk0x004d6cc0())->m_provider);
+    if (sample) {
+        return sample;
+    }
+    reinterpret_cast<CUnkPriorityList*>(this)->Unk0x004d79b0(p_priority, p_time);
+    return AIL_allocate_3D_sample_handle(reinterpret_cast<CUnkSoundProvider*>(Unk0x004d6cc0())->m_provider);
 }
