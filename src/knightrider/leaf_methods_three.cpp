@@ -2253,18 +2253,21 @@ struct CUnkEmptyRow {
 
 class CUnkLazyRow {
 public:
-    void Unk0x004d1ef0();
+    CUnkEmptyRow* Unk0x004d1ef0();
 
     char m_unk0x00[0xe0];
     CUnkEmptyRow* m_row; // 0xe0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d1ef0
-void CUnkLazyRow::Unk0x004d1ef0()
+CUnkEmptyRow* CUnkLazyRow::Unk0x004d1ef0()
 {
-    if (!m_row) {
-        m_row = reinterpret_cast<CUnkEmptyRow*>(new DaviArray<int>);
+    CUnkEmptyRow* row = m_row;
+    if (!row) {
+        row = reinterpret_cast<CUnkEmptyRow*>(new DaviArray<int>);
+        m_row = row;
     }
+    return row;
 }
 
 class CUnkStopped {
@@ -6403,18 +6406,13 @@ int CUnkTakenRing::Unk0x00603c60(unsigned short p_index)
     return 0;
 }
 
-struct CUnkLoadedText {
-    CUnkLoadedText() : m_key(0) {}
-
-    int m_key;
-    DaviString m_name; // 0x04
-};
+#include "loaded_text.h"
 
 class CUnkTextLoader {
 public:
     void Unk0x004d20b0(CUnkArchive* p_archive);
     void Unk0x0056c1c0(CUnkArchive* p_archive);
-    void Unk0x004d1f40(CUnkLoadedText* p_text);
+    void Unk0x004d1f40(CUnkLoadedText* p_text); // loaded_text_add.cpp
 };
 
 #pragma auto_inline(off)
@@ -6423,13 +6421,8 @@ void CUnkTextLoader::Unk0x0056c1c0(CUnkArchive* p_archive)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004d1f40
-void CUnkTextLoader::Unk0x004d1f40(CUnkLoadedText* p_text)
-{
-}
 #pragma auto_inline(on)
 
-// Does not match yet: the original calls the destructor of the whole record (0x004d1d50).
 // FUNCTION: KNIGHTRIDER 0x004d20b0
 void CUnkTextLoader::Unk0x004d20b0(CUnkArchive* p_archive)
 {

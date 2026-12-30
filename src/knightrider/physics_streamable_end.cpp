@@ -3,21 +3,16 @@
 
 void Unk0x0044b2a0(void* p_block); // leaf_methods_three.cpp
 
-class CLeaf0x004d1d50 {
-public:
-    void Unk0x004d1d50(); // leaf_getters_50d.cpp: the destructor of a row
-
-    char m_unk0x00[8];
-};
+#include "loaded_text.h"
 
 // The rows, which destroy themselves.
 struct CUnkStreamableRows {
     ~CUnkStreamableRows()
     {
-        CLeaf0x004d1d50* row = m_items;
-        CLeaf0x004d1d50* end = row + m_count;
+        CUnkLoadedText* row = m_items;
+        CUnkLoadedText* end = row + m_count;
         for (; row != end; row++) {
-            row->Unk0x004d1d50();
+            row->~CUnkLoadedText();
         }
         operator delete(m_items);
         m_capacity = 0;
@@ -25,7 +20,7 @@ struct CUnkStreamableRows {
         m_items = 0;
     }
 
-    CLeaf0x004d1d50* m_items; // 0x00
+    CUnkLoadedText* m_items;  // 0x00
     int m_count;              // 0x04
     int m_capacity;           // 0x08
 };
