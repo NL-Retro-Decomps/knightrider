@@ -994,14 +994,6 @@ CDaviMenuControlLabel::~CDaviMenuControlLabel()
 // SYNTHETIC: KNIGHTRIDER 0x0049aba0
 // CDaviMenuControlLabel::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004e34d0
-CParticleSystemType::~CParticleSystemType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004e34b0
-// CParticleSystemType::`scalar deleting destructor'
-
 // STUB: KNIGHTRIDER 0x004e5880
 CParticleSystem::~CParticleSystem()
 {
