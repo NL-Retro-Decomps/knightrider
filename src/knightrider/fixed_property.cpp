@@ -210,12 +210,12 @@ void CFixedPropFKList::Unk0x0043f7f0(int p_value, int p_index)
     m_unk0x1c[p_index] = p_value;
 }
 
-// STUB: KNIGHTRIDER 0x0043f810
+// FUNCTION: KNIGHTRIDER 0x0043f810
 void CFixedPropFKList::Load(CDaviSettingCategory* p_category)
 {
     CFixedPropIntList::Load(p_category);
     for (unsigned int i = 0; i < Unk0x00556ea0(); i++) {
-        m_unk0x1c.Add(0);
+        static_cast<CUnkIntRow&>(m_unk0x1c).Push(0);
     }
 }
 

@@ -1,6 +1,7 @@
 // Small functions of classes that hold a string, and one that sorts such holders. Which classes these are is not
 // known; the names are ours.
 
+#include "davi_array.h"
 #include "davi_string.h"
 
 class CUnkTitledPanel {
@@ -38,10 +39,15 @@ public:
     int m_shape; // 0x0c
 };
 
+class CUnkIdList {
+public:
+    bool Unk0x00505410(int p_id) const; // tiny_methods2.cpp
+};
+
 class CUnkFlagged {
 public:
     CUnkFlagged(const DaviString& p_name, bool p_prepared);
-    void Unk0x00505440(int p_kind, bool p_flag);
+    bool Unk0x00505440(int p_kind, bool p_flag);
 
     DaviString m_name; // 0x00
     int m_unk0x04;
@@ -112,9 +118,31 @@ int CUnkShapeHolder::Unk0x004cb4a0(const CUnkVector3* p_position, const CUnkVect
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00505440
-void CUnkFlagged::Unk0x00505440(int p_kind, bool p_flag)
+// The row of kinds grows here: through DaviArray's own Add the compiler does not put the growing in place.
+class CUnkKindRow : public DaviArray<int> {
+public:
+    void Push(const int& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            Reserve(capacity);
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+};
+
+// FUNCTION: KNIGHTRIDER 0x00505440
+bool CUnkFlagged::Unk0x00505440(int p_kind, bool p_flag)
 {
+    if (!p_flag && reinterpret_cast<CUnkIdList*>(this)->Unk0x00505410(p_kind)) {
+        return false;
+    }
+    reinterpret_cast<CUnkKindRow*>(&m_unk0x04)->Push(p_kind);
+    return true;
 }
 #pragma auto_inline(on)
 
