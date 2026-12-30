@@ -458,7 +458,7 @@ CUnkFourWords::CUnkFourWords(int p_unk)
 class CUnkKeyedStore {
 public:
     void* Unk0x00500410(int p_key);
-    void Unk0x00500300(int p_key, int p_value);
+    void* Unk0x00500300(int p_key, int p_value);
     void Unk0x005003e0(int p_key, int p_value);
 };
 
@@ -469,8 +469,9 @@ void* CUnkKeyedStore::Unk0x00500410(int p_key)
 }
 
 // STUB: KNIGHTRIDER 0x00500300
-void CUnkKeyedStore::Unk0x00500300(int p_key, int p_value)
+void* CUnkKeyedStore::Unk0x00500300(int p_key, int p_value)
 {
+    return 0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x005003e0
