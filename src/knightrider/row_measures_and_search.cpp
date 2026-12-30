@@ -60,6 +60,7 @@ public:
     char m_unk0x00[0x3c];
 };
 
+// GLOBAL: KNIGHTRIDER 0x00613528
 static const float c_limit = 2.0f;
 
 class CUnkAxleCurves {
@@ -79,7 +80,6 @@ public:
 };
 
 // The value through the curve of one axle, without its sign.
-// Does not match yet: the original leaves the two factors on the floating-point stack in another order.
 // FUNCTION: KNIGHTRIDER 0x004ce460
 float CUnkAxleCurves::Unk0x004ce460(float p_value, int p_wheel)
 {
@@ -87,8 +87,8 @@ float CUnkAxleCurves::Unk0x004ce460(float p_value, int p_wheel)
         p_value = c_limit;
     }
     float value;
-    float scale;
-    float offset;
+    double scale;
+    double offset;
     if ((m_wheels == 4 && (p_wheel == 0 || p_wheel == 1)) || (m_wheels == 2 && p_wheel == 0)) {
         value = m_front.Unk0x004ded10(p_value);
         scale = m_frontScale;
