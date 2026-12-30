@@ -369,6 +369,66 @@ CMCMessageGameState::CMCMessageGameState()
 }
 #pragma auto_inline(on)
 
+// The object a message keeps, which marks itself before it goes.
+struct CUnkMessageTarget {
+    virtual ~CUnkMessageTarget();
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkMessageTargetRef {
+    CUnkMessageTargetRef(CUnkMessageTarget* p_object) : m_object(p_object) {}
+    ~CUnkMessageTargetRef()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    void Reset()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = 0;
+    }
+
+    CUnkMessageTarget* m_object;
+};
+
+class CUnkScriptSpeaker {
+public:
+    CUnkScriptSpeaker(); // mission_compiler.cpp
+    void Unk0x004e83e0(); // leaf_methods_three.cpp
+
+    static CUnkScriptSpeaker* Get()
+    {
+        extern CUnkScriptSpeaker* g_unk0x0065bbf0;
+        if (!g_unk0x0065bbf0) {
+            g_unk0x0065bbf0 = new CUnkScriptSpeaker;
+        }
+        return g_unk0x0065bbf0;
+    }
+
+    char m_unk0x00[0x50];
+};
+
+class CSndEngine {
+public:
+    void Unk0x004d2f20(); // sound_engine_destructor.cpp
+    void Unk0x004d2ec0(); // leaf_methods_three.cpp
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
 // VTABLE: KNIGHTRIDER 0x00617324
 class CAppGameStateMCMessage : public CMCMessageGameState {
 public:
@@ -376,7 +436,7 @@ public:
     virtual ~CAppGameStateMCMessage();
 
     char m_unk0x58[0x68 - 0x58];
-    int m_unk0x68;
+    CUnkMessageTargetRef m_unk0x68; // 0x68
     int m_unk0x6c;
     int m_unk0x70;
     float m_unk0x74;
@@ -390,6 +450,23 @@ CAppGameStateMCMessage::CAppGameStateMCMessage()
     : m_unk0x68(0), m_unk0x6c(0), m_unk0x74(-1.0f), m_unk0x78(false), m_unk0x7c(-1), m_unk0x80(-1)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x0053f510
+// CAppGameStateMCMessage::`scalar deleting destructor'
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0053f530
+CAppGameStateMCMessage::~CAppGameStateMCMessage()
+{
+    m_unk0x68.Reset();
+    m_unk0x6c = 0;
+    if (m_unk0x78) {
+        CUnkScriptSpeaker::Get()->Unk0x004e83e0();
+        reinterpret_cast<CSndEngine*>(g_unk0x0065b5f4)->Unk0x004d2f20();
+        reinterpret_cast<CSndEngine*>(g_unk0x0065b5f4)->Unk0x004d2ec0();
+    }
+}
+#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x00612cec
 class CDaviGameLevelStateCreateObjects : public CDaviGameState {
