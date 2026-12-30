@@ -1,6 +1,8 @@
 // The destructor of CDaviGameObjectGraphicalVehicle. The class names with CDavi are the game's (from its RTTI);
 // the other names are ours. CDaviRC is declared here without bodies, so that DeleteThis stays a call.
 
+#pragma inline_depth(3)
+
 #include "davi_array.h"
 #include "davi_string.h"
 
@@ -139,9 +141,24 @@ struct CUnkVehicleHeld {
     int m_capacity;               // 0x08
 };
 
-class CUnkValueRow : public DaviArray<int> {
-public:
-    ~CUnkValueRow();
+// As DaviArray<int>, written without it, so that the compiler writes the same deleting destructor as in
+// row_growth_and_walks.cpp at this inline depth.
+struct CUnkNumberRow {
+    ~CUnkNumberRow()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    int* m_items;   // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+};
+
+class CUnkValueRow : public CUnkNumberRow {
 };
 
 class CDaviVehicleLODInfo {
