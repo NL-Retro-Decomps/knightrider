@@ -166,3 +166,6 @@ template class CUnkResourceStore<CSoundDefMusic>;
 
 // TEMPLATE: KNIGHTRIDER 0x004d8bf0
 // CUnkResourceStore<CSoundDefMusic>::FindOrAdd
+
+// TEMPLATE: KNIGHTRIDER 0x004b3b80
+// CUnkResourceStore<CSoundDef2d>::IndexOf

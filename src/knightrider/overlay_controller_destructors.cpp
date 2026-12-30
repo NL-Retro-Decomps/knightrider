@@ -166,7 +166,7 @@ struct CUnkHeldRc {
     CDaviRC* m_object;
 };
 
-class CUnkOverlayEntry;
+struct CUnkAttachedPtr; // row_growth_and_walks.cpp
 class CUnkOverlayShown;
 
 // The clearing of this row is a call in the original: it is only declared here.
@@ -194,7 +194,7 @@ public:
     int m_unk0x08;
     CUnkHeldRc m_unk0x0c;
     CDaviRCPtr<CUnkOverlayThing> m_unk0x10;
-    DaviArray<CUnkOverlayEntry*> m_unk0x14;
+    DaviArray<CUnkAttachedPtr> m_unk0x14;
     CDaviObjectPtr<CUnkOverlayShown> m_unk0x20;
 };
 

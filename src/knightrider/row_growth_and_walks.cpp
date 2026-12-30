@@ -248,6 +248,12 @@ struct CUnkAttachedPtr {
     CUnkAttached* m_object; // 0x00
 };
 
+// TEMPLATE: KNIGHTRIDER 0x0043b6d0
+// DaviArray<CUnkAttachedPtr>::Clear
+
+// SYNTHETIC: KNIGHTRIDER 0x00528020
+// CUnkAttachedPtr::`scalar deleting destructor'
+
 // TEMPLATE: KNIGHTRIDER 0x0043c220
 // DaviArray<CUnkAttachedPtr>::Reserve
 template class DaviArray<CUnkAttachedPtr>;
@@ -259,6 +265,9 @@ public:
 
     void Unk0x00518a80(const CUnkValueRow& p_other); // handlers_and_factories.cpp
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x00518d80
+// CUnkValueRow::`scalar deleting destructor'
 
 // TEMPLATE: KNIGHTRIDER 0x00518850
 // DaviArray<CUnkValueRow>::Reserve
@@ -353,6 +362,12 @@ struct CUnkNamedValues : public CUnkNoMembers {
     CUnkValueRow m_values; // 0x04
 };
 
+// TEMPLATE: KNIGHTRIDER 0x00518a10
+// DaviArray<CUnkNamedValues>::Clear
+
+// SYNTHETIC: KNIGHTRIDER 0x00518ec0
+// CUnkNamedValues::`scalar deleting destructor'
+
 // TEMPLATE: KNIGHTRIDER 0x00518960
 // DaviArray<CUnkNamedValues>::Reserve
 template class DaviArray<CUnkNamedValues>;
@@ -393,4 +408,102 @@ CUnkPointerRow* Unk0x004c94c0(CUnkPointerRow* p_from, CUnkPointerRow* p_end, CUn
         p_to++;
     }
     return p_to;
+}
+
+// The destructor is in vehicle_link_destructor.cpp.
+class CUnkVehicleLink {
+public:
+    CUnkVehicleLink(const CUnkVehicleLink& p_other) : m_target(p_other.m_target)
+    {
+        if (m_target) {
+            m_target->m_refs++;
+        }
+    }
+    ~CUnkVehicleLink();
+
+    CUnkHolderCount* m_target; // 0x00
+};
+
+struct CUnkLinkEntry : public CUnkNoMembers {
+    CUnkVehicleLink m_link; // 0x00
+    int m_unk0x04;
+};
+
+// TEMPLATE: KNIGHTRIDER 0x00518310
+// DaviArray<CUnkLinkEntry>::Reserve
+template class DaviArray<CUnkLinkEntry>;
+
+// An object that counts its own references, released by the function at 0x00403d90.
+class CUnkOwnCounted {
+public:
+    void Unk0x00403d90(); // tiny_calls.cpp
+
+    char m_unk0x00[4];
+    int m_refs; // 0x04
+};
+
+struct CUnkOwnedRef {
+    CUnkOwnedRef(const CUnkOwnedRef& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+    ~CUnkOwnedRef()
+    {
+        if (m_object) {
+            m_object->Unk0x00403d90();
+        }
+    }
+
+    CUnkOwnCounted* m_object; // 0x00
+};
+
+struct CUnkNumberAfterNothing {
+    CUnkNoMembers m_none;
+    int m_number;
+};
+
+// The copy is the function at 0x004fb390.
+struct CUnkNamedValue0x004fb390 {
+    CUnkNamedValue0x004fb390(const CUnkNamedValue0x004fb390& p_other);
+
+    DaviString m_name; // 0x00
+    int m_value;       // 0x04
+};
+
+struct CUnkOwnedPair {
+    CUnkOwnedRef m_first;              // 0x00
+    CUnkOwnedRef m_second;             // 0x04
+    CUnkNumberAfterNothing m_unk0x08;  // 0x08
+    CUnkNamedValue0x004fb390 m_unk0x10; // 0x10
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004fb2c0
+// DaviArray<CUnkOwnedPair>::Reserve
+template class DaviArray<CUnkOwnedPair>;
+
+struct CUnkFrame;
+
+// The function is in movie_sequence.cpp.
+class CUnkMovieSequence {
+public:
+    void Unk0x00432220(CUnkFrame* p_frame);
+};
+
+class CUnkSequenceSet {
+public:
+    void Unk0x00431ac0(CUnkFrame* p_frame);
+
+    char m_unk0x00[0x34];
+    DaviArray<CUnkAttachedPtr> m_items; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x00431ac0
+void CUnkSequenceSet::Unk0x00431ac0(CUnkFrame* p_frame)
+{
+    for (int i = 0; i < m_items.Count(); i++) {
+        CUnkAttachedPtr item = m_items[i];
+        reinterpret_cast<CUnkMovieSequence*>(item.m_object->m_holder)->Unk0x00432220(p_frame);
+    }
 }
