@@ -44,9 +44,9 @@ void CAppGameStateLegalText::Unk0x0040e560(const CUnkPoint0x0040e560& p_point, i
 {
     if (!p_button && m_listener) {
         CUnkClick0x0040e560 click;
+        click.Place(p_point.m_x, p_point.m_y, p_point.m_z);
         click.m_sender = this;
         click.m_listener = m_listener;
-        click.Place(p_point.m_x, p_point.m_y, p_point.m_z);
         m_listener->Unk0x10(&click, 0);
     }
 }
