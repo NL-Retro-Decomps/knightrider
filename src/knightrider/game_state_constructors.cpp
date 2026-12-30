@@ -304,10 +304,12 @@ public:
     int m_unk0x48;
 };
 
+#pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00533920
 void CMemoryCardGameState::Unk0x00533920()
 {
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00532ba0
 CMemoryCardGameState::CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHeld* p_unk2, int p_unk3)

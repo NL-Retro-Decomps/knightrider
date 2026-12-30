@@ -38,16 +38,18 @@ struct CUnk0x0051e390Entry {
     int m_unk0x04;
 };
 
+struct CUnkNumbered;
+
 class CUnkNumberedList {
 public:
     int Unk0x0051e390(int p_key);
-    CUnk0x0051e390Entry* Unk0x0051e210(int p_key);
+    CUnkNumbered* Unk0x0051e210(int p_key);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051e390
 int CUnkNumberedList::Unk0x0051e390(int p_key)
 {
-    CUnk0x0051e390Entry* entry = Unk0x0051e210(p_key);
+    CUnk0x0051e390Entry* entry = reinterpret_cast<CUnk0x0051e390Entry*>(Unk0x0051e210(p_key));
     if (entry) {
         return entry->m_unk0x04;
     }

@@ -62,8 +62,7 @@ void CUnkNodeUser::Unk0x0051c830(CUnkLookup* p_lookup)
     p_lookup->m_value1 = data->m_unk0x08;
 }
 
-class CUnkTagged {
-public:
+struct CUnkTagged {
     int m_unk0x00;
     int m_unk0x04;
     int m_unk0x08;

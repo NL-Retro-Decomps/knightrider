@@ -13,8 +13,7 @@ public:
     void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held); // matched in small_methods2.cpp
 };
 
-class CUnkTagged {
-public:
+struct CUnkTagged {
     char m_unk0x00[0x44];
     int m_unk0x44;
 };

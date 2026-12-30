@@ -157,13 +157,14 @@ public:
 };
 
 // name guessed
-int Unk0x00602d50(unsigned short p_value);
+struct CUnkPoolEntry12;
+CUnkPoolEntry12* Unk0x00602d50(int p_count); // leaf_methods_one.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00602f30
 void CDaviNiPolygon::Unk0x00602f30(unsigned short p_value, void* p_source, void* p_extra)
 {
     m_unk0x0c = p_value;
-    m_unk0x08 = Unk0x00602d50(p_value);
+    m_unk0x08 = reinterpret_cast<int>(Unk0x00602d50(p_value));
     memcpy((char*)this + 0x10, p_source, m_unk0x0c * 3 * sizeof(int));
     memcpy((char*)this + 0x10 + m_unk0x0c * 3 * sizeof(int), p_extra, sizeof(int) * 4);
 }
