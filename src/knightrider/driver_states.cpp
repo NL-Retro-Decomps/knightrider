@@ -170,7 +170,7 @@ public:
     float m_unk0x140; // 0x140
 };
 
-// Does not match yet: other registers, and a value that stays on the FPU stack in the original.
+// Does not match yet: effective match only (other registers).
 // FUNCTION: KNIGHTRIDER 0x00426e50
 void CUnk0x00426e50::Unk0x00426e50(CUnkDriverEvent* p_event)
 {
@@ -178,7 +178,9 @@ void CUnk0x00426e50::Unk0x00426e50(CUnkDriverEvent* p_event)
         CUnkDriverArray& drivers = p_event->m_unk0x0c->m_unk0x80;
         for (int i = 0; i < drivers.m_count; i++) {
             CVehicleDriver* driver = drivers.m_data[i].Get();
-            if (!_strcmpi(driver->m_unk0xdc->m_unk0x08->m_unk0x70.Text(), m_unk0x128.m_target->m_unk0x70.Text())) {
+            const char* driverText = driver->m_unk0xdc->m_unk0x08->m_unk0x70.Text();
+            const char* targetText = m_unk0x128.m_target->m_unk0x70.Text();
+            if (!_strcmpi(driverText, targetText)) {
                 m_unk0x12c = driver;
             }
         }
@@ -186,16 +188,18 @@ void CUnk0x00426e50::Unk0x00426e50(CUnkDriverEvent* p_event)
     switch (m_unk0x134) {
     case 1: {
         float current = m_unk0x128.m_sound->Unk0x0050a760();
-        float volume = p_event->m_unk0x04 * m_unk0x138 + current;
-        volume = Unk0x004cbad0(volume, 0.0f, 1.0f);
+        float rawVolume = (p_event->m_unk0x04) * m_unk0x138 + current;
+        float volume = Unk0x004cbad0(rawVolume, 0.0f, 1.0f);
         m_unk0x128.m_sound->Unk0x0050a740(*reinterpret_cast<int*>(&volume));
         break;
     }
     case 2: {
         bool on = m_unk0x124 < m_unk0x13c;
-        if (m_unk0x128.m_target->m_unk0x314) {
+        bool inverted = !on;
+        bool targetFlag = m_unk0x128.m_target->m_unk0x314;
+        if (targetFlag) {
             CHumanVehicleDriver* human = dynamic_cast<CHumanVehicleDriver*>(m_unk0x12c);
-            human->m_unk0x198 = !on;
+            human->m_unk0x198 = inverted;
             CVehicleDriver* vehicle = reinterpret_cast<CVehicleDriver*>(human);
             reinterpret_cast<CUnk0x0050b930*>(vehicle->m_unk0xdc)->Unk0x0050b930(0);
             reinterpret_cast<CUnk0x0050b9b0*>(vehicle->m_unk0xdc)->Unk0x0050b9b0(1);
