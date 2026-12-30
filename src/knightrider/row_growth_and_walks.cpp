@@ -306,16 +306,22 @@ CUnkPointRow* Unk0x00518bf0(CUnkPointRow* p_from, CUnkPointRow* p_end, CUnkPoint
     return p_to;
 }
 
-class CUnkKeptItem {
+class CRaceMenuWindowTree {
 public:
-    CUnkKeptItem(int p_unk0, int p_unk1, int p_unk2, int p_unk3); // 0x0051bc00
+    CRaceMenuWindowTree(int p_unk0, int p_unk1, int p_unk2, CRaceMenuWindowTree* p_parent); // 0x0051bc00
 
-    int m_unk0x00[8];
+    virtual void V00() {}
+
+    int m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    CRaceMenuWindowTree* m_parent;              // 0x10
+    DaviArray<CRaceMenuWindowTree*> m_children; // 0x14
 };
 
 // The growth is written here as the original has it in place.
 template <>
-inline int DaviArray<CUnkKeptItem*>::NextCapacity(int p_needed) const
+inline int DaviArray<CRaceMenuWindowTree*>::NextCapacity(int p_needed) const
 {
     int extra = p_needed - m_count;
     int capacity = m_count + (m_count > extra ? m_count : extra);
@@ -330,15 +336,16 @@ public:
     void Unk0x0051c3a0(int p_unk0, int p_unk1);
 
     int m_unk0x00[2];
-    CUnkKeptItem* m_last;                // 0x08
-    DaviArray<CUnkKeptItem*> m_items;    // 0x0c
+    CRaceMenuWindowTree* m_last;                // 0x08
+    DaviArray<CRaceMenuWindowTree*> m_items;    // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051c3a0
 void CUnkItemKeeper::Unk0x0051c3a0(int p_unk0, int p_unk1)
 {
-    m_last = new CUnkKeptItem(p_unk0, p_unk1, 0, 0);
-    m_items.Add(m_last);
+    CRaceMenuWindowTree* item = new CRaceMenuWindowTree(p_unk0, p_unk1, 0, 0);
+    m_last = item;
+    m_items.Add(item);
 }
 
 // A base without members, which this compiler still copies as one byte.
@@ -522,3 +529,15 @@ void CUnkSequenceSet::Unk0x00431ac0(CUnkFrame* p_frame)
         reinterpret_cast<CUnkMovieSequence*>(item.m_object->m_holder)->Unk0x00432220(p_frame);
     }
 }
+
+#pragma auto_inline(off)
+// An item adds itself to its parent.
+// FUNCTION: KNIGHTRIDER 0x0051bc00
+CRaceMenuWindowTree::CRaceMenuWindowTree(int p_unk0, int p_unk1, int p_unk2, CRaceMenuWindowTree* p_parent)
+    : m_unk0x04(p_unk0), m_unk0x08(p_unk1), m_unk0x0c(p_unk2), m_parent(p_parent)
+{
+    if (m_parent) {
+        m_parent->m_children.Add(this);
+    }
+}
+#pragma auto_inline(on)
