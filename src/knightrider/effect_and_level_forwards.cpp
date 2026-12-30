@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "davi_array.h"
 #include "davi_setting.h"
 #include "davi_string.h"
 #include "effect_animation_controller.h"
@@ -166,18 +167,44 @@ bool CUnkBatchedSounds::Unk0x004e8000(int p_unk0, int p_unk1, int p_unk2)
     return result;
 }
 
+// A row of texts of which the first additions have the new capacity worked out in place.
+class CUnkTextRow : public DaviArray<DaviString> {
+public:
+    void Push(const DaviString& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            Reserve(capacity);
+        }
+        new (m_items + m_count) DaviString(p_item);
+        m_count++;
+    }
+};
+
 class CUnkTimeOfDay {
 public:
     void Unk0x004e8ba0(CDaviSettingList* p_settings);
     void Unk0x004e8bd0();
 
-    char m_unk0x00[0x20];
-    bool m_night; // 0x20
+    char m_unk0x00[0x08];
+    CUnkTextRow m_names;  // 0x08
+    CUnkTextRow m_values; // 0x14
+    bool m_night;                   // 0x20
 };
 
-// STUB: KNIGHTRIDER 0x004e8bd0
+// Fills the names that are replaced in a level's texts with whether it is night.
+// FUNCTION: KNIGHTRIDER 0x004e8bd0
 void CUnkTimeOfDay::Unk0x004e8bd0()
 {
+    m_names.Clear(false);
+    m_values.Clear(false);
+    m_names.Push("<<NightTime>>");
+    m_values.Push(DaviString::Format("%d", m_night));
+    m_names.Add("<<DayTime>>");
+    m_values.Add(DaviString::Format("%d", !m_night));
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e8ba0
