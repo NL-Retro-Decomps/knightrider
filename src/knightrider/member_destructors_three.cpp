@@ -97,19 +97,88 @@ CEffectColorJitter::CEffectColorJitter()
 // SYNTHETIC: KNIGHTRIDER 0x004ee6e0
 // CEffectColorJitter::`scalar deleting destructor'
 
+// Four words, which small_vectors.cpp moves. The name is ours.
+struct CUnkQuad {
+    int m_unk0x00[4];
+};
+
+CUnkQuad* Unk0x004fb660(const CUnkQuad* p_first, const CUnkQuad* p_last, CUnkQuad* p_to); // small_vectors.cpp
+
+// A row of them, which moves its items through a function. It destroys itself as a DaviArray does.
+struct CUnkQuadRow {
+    CUnkQuadRow() : m_items(0), m_count(0), m_capacity(0) {}
+
+    ~CUnkQuadRow()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    void Add(const CUnkQuad& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = m_count + 1 - m_count;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x7ffffff) {
+                capacity = 0x7ffffff;
+            }
+            CUnkQuad* items = (CUnkQuad*) operator new(capacity * sizeof(CUnkQuad));
+            Unk0x004fb660(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CUnkQuad(p_item);
+        m_count++;
+    }
+
+    CUnkQuad* m_items; // 0x00
+    int m_count;       // 0x04
+    int m_capacity;    // 0x08
+};
+
+// What the morpher data is read from, as far as the constructor shows it. The names are ours.
+struct CUnkColorKeys {
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    virtual ~CUnkColorKeys();
+
+    int m_refs;                  // 0x04
+    unsigned short m_keyCount;   // 0x08
+    char m_unk0x0a[0x24 - 0x0a];
+    CUnkQuad* m_keys;            // 0x24
+};
+
 class DaviNiSceneColorMorpherData {
 public:
+    // VTABLE: KNIGHTRIDER 0x00612a1c
     class CGeomElement : public CDaviRC {
     public:
-        CGeomElement();
+        CGeomElement(CDaviRCPtr<CUnkColorKeys> p_keys);
 
-        CDaviRCPtr<CUnkCounted> m_unk0x08;
-        DaviArray<int> m_unk0x0c;
+        CDaviRCPtr<CUnkColorKeys> m_keys; // 0x08
+        CUnkQuadRow m_colors;             // 0x0c
     };
 };
 
-DaviNiSceneColorMorpherData::CGeomElement::CGeomElement()
+// FUNCTION: KNIGHTRIDER 0x004ac680
+DaviNiSceneColorMorpherData::CGeomElement::CGeomElement(CDaviRCPtr<CUnkColorKeys> p_keys) : m_keys(p_keys)
 {
+    if (m_keys->m_keys) {
+        for (int i = 0; i < m_keys->m_keyCount; i++) {
+            CUnkQuad* keys = m_keys->m_keys;
+            m_colors.Add(keys[i]);
+        }
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004ac7b0
