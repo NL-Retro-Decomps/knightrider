@@ -1,15 +1,5 @@
-// Two destructors that do little. The class names are the game's (from its RTTI); the other names are ours.
-
-// As in davi_rc.h, which is not used here: it would bring more destructors into this file.
-class CDaviObjectVirtual {
-public:
-    virtual ~CDaviObjectVirtual() {}
-};
-
-class CDaviIOProperty : public CDaviObjectVirtual {
-public:
-    virtual ~CDaviIOProperty();
-};
+// The destructor of CPhysicalRayController. The class name is the game's (from its RTTI); the other names are
+// ours.
 
 // The first base, named after the destructor that this one ends in.
 class CUnkBase0x005f7280 {
@@ -30,14 +20,6 @@ public:
 };
 
 #pragma auto_inline(off)
-
-// FUNCTION: KNIGHTRIDER 0x0050a050
-CDaviIOProperty::~CDaviIOProperty()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004c7880
-// CDaviIOProperty::`scalar deleting destructor'
 
 // STUB: KNIGHTRIDER 0x005f7280
 CUnkBase0x005f7280::~CUnkBase0x005f7280()
