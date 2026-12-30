@@ -6064,11 +6064,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004c56b0
-void CUnkLazyLists::Unk0x004c56b0(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004c5320
 void CUnkLazyLists::Unk0x004c5320(int p_item)
 {
