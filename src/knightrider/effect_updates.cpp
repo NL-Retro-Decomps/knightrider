@@ -218,7 +218,7 @@ void CUnkSteppedPart::Unk0x00502fe0(bool p_on)
 
 class CUnkSteppedParts {
 public:
-    void Unk0x004f0ec0(int p_value);
+    void Unk0x004f0ec0(bool p_value);
 
     char m_unk0x00[0xd8];
     CUnkSteppedPart** m_items; // 0xd8
@@ -226,7 +226,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f0ec0
-void CUnkSteppedParts::Unk0x004f0ec0(int p_value)
+void CUnkSteppedParts::Unk0x004f0ec0(bool p_value)
 {
     for (int i = 0; i < m_count; i++) {
         if (m_items[i]) {
