@@ -5172,10 +5172,12 @@ public:
     char m_unk0x08[0x18];
 };
 
+class CFixedProperty : public CDaviRC {};
+
 class CUnkScoresBase {
 public:
     CUnkScoresBase();
-    virtual ~CUnkScoresBase();
+    virtual ~CUnkScoresBase() {}
 
     int m_unk0x04;
 };
@@ -5191,17 +5193,24 @@ CUnkScoresBase::CUnkScoresBase()
 class CHighscores : public CUnkScoresBase {
 public:
     CHighscores();
+    virtual ~CHighscores();
 
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    CDaviRCPtr<CGameScore> m_score; // 0x14
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x08; // 0x08
+    CDaviRCPtr<CGameScore> m_score;                   // 0x14
 };
 
 // FUNCTION: KNIGHTRIDER 0x00531b00
-CHighscores::CHighscores() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0)
+CHighscores::CHighscores()
 {
     m_score = new CGameScore;
+}
+
+// Does not match yet: the two loops over the scores are written the other way around.
+// FUNCTION: KNIGHTRIDER 0x00531b70
+CHighscores::~CHighscores()
+{
+    m_unk0x08.Clear(false);
+    m_score = 0;
 }
 
 int Unk0x00484500(); // leaf_methods_four.cpp
