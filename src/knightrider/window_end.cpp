@@ -100,9 +100,9 @@ public:
 // Six arrays on a pair (CUnkMenuPropertySix of menu_properties.h): here its destructor is a call.
 class CUnkWindowSix {
 public:
-    ~CUnkWindowSix(); // at 0x00493110
+    virtual ~CUnkWindowSix(); // at 0x00493110
 
-    char m_unk0x00[0x60];
+    char m_unk0x04[0x5c];
 };
 
 // A list of numbers.
