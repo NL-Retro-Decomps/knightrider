@@ -101,6 +101,7 @@ void Unk0x0051b560()
 // VTABLE: KNIGHTRIDER 0x00612d9c
 class CDaviGameLevelVizMgr : public CDaviRC {
 public:
+    CDaviGameLevelVizMgr(const DaviString& p_name, bool p_unk);
     virtual ~CDaviGameLevelVizMgr();
 
     DaviString m_unk0x08;
@@ -440,15 +441,22 @@ void CUnkResetUser::Unk0x00501310(bool p_unk)
     }
 }
 
+struct CUnkChunkDescription {
+    bool m_unk0x00;
+    bool m_unk0x01;
+};
+
+// STUB: KNIGHTRIDER 0x004ad780
 class CUnkChunkViz {
 public:
+    CUnkChunkViz(bool p_unk);
     virtual ~CUnkChunkViz();
 };
 
 // VTABLE: KNIGHTRIDER 0x00612aa0
 class CDaviRaceChunkVizMgr : public CDaviGameLevelVizMgr {
 public:
-    CDaviRaceChunkVizMgr();
+    CDaviRaceChunkVizMgr(const CUnkChunkDescription* p_description);
     virtual ~CDaviRaceChunkVizMgr()
     {
         delete m_unk0x14;
@@ -457,13 +465,15 @@ public:
 
     char m_unk0x0c[8];
     CUnkChunkViz* m_unk0x14;
-    int m_unk0x18;
+    bool m_unk0x18;
     DaviString m_unk0x1c;
 };
 
-// Only here so that the compiler writes the table and the deleting destructor.
-CDaviRaceChunkVizMgr::CDaviRaceChunkVizMgr()
+// FUNCTION: KNIGHTRIDER 0x004b04c0
+CDaviRaceChunkVizMgr::CDaviRaceChunkVizMgr(const CUnkChunkDescription* p_description)
+    : CDaviGameLevelVizMgr("CRaceChunkVizMgr", p_description->m_unk0x01), m_unk0x18(true), m_unk0x1c("")
 {
+    m_unk0x14 = new CUnkChunkViz(p_description->m_unk0x00);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004b0540

@@ -60,8 +60,8 @@ private:
     char m_unk0x2fc[0x10];
 
 public:
-    void* Unk0x004a5d60(void* p_unk);
-    void* Unk0x0041b570(void* p_unk);
+    void Unk0x004a5d60(void* p_unk);
+    void Unk0x0041b570(void* p_unk);
 };
 
 // Only here so that the compiler writes the table and the deleting destructor.
@@ -329,8 +329,37 @@ CKittVehicleType::CKittVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
 }
 #pragma auto_inline(on)
 
+#pragma inline_depth(0)
+
 // FUNCTION: KNIGHTRIDER 0x0041b570
-void* CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
+void CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
 {
-    return Unk0x004a5d60(p_unk);
+    Unk0x004a5d60(p_unk);
 }
+
+#pragma inline_depth()
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+class CUnkVehiclePart : public CDaviRC {
+public:
+    void Unk0x00490e50(void* p_unk);
+};
+
+class CDaviGameObjectGraphicalVehicle {
+public:
+    void Unk0x004b74a0(void* p_unk);
+};
+
+#pragma auto_inline(off)
+
+// The part is held while it is told; the window then passes the same value on.
+// FUNCTION: KNIGHTRIDER 0x004a5d60
+void CAppMenuWindowInGame::Unk0x004a5d60(void* p_unk)
+{
+    CDaviRCPtr<CUnkVehiclePart>(*(CDaviRCPtr<CUnkVehiclePart>*) ((char*) this + 0xc4))->Unk0x00490e50(p_unk);
+    ((CDaviGameObjectGraphicalVehicle*) this)->Unk0x004b74a0(p_unk);
+}
+
+#pragma auto_inline(on)

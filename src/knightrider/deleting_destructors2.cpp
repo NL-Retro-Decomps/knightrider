@@ -1080,13 +1080,9 @@ void* MasterPropertyAccumulator::Unk0x0060a0e0()
 // VTABLE: KNIGHTRIDER 0x00615588
 class CRaceMenuNavigateTo : public CRaceMenuNavigator {
 public:
-    CRaceMenuNavigateTo();
+    CRaceMenuNavigateTo() { }
     virtual ~CRaceMenuNavigateTo() { }
 };
-
-CRaceMenuNavigateTo::CRaceMenuNavigateTo()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0051c0a0
 // CRaceMenuNavigateTo::`scalar deleting destructor'
@@ -1094,13 +1090,9 @@ CRaceMenuNavigateTo::CRaceMenuNavigateTo()
 // VTABLE: KNIGHTRIDER 0x0061557c
 class CRaceMenuNavigateNext : public CRaceMenuNavigator {
 public:
-    CRaceMenuNavigateNext();
+    CRaceMenuNavigateNext() { }
     virtual ~CRaceMenuNavigateNext() { }
 };
-
-CRaceMenuNavigateNext::CRaceMenuNavigateNext()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0051c0d0
 // CRaceMenuNavigateNext::`scalar deleting destructor'
@@ -1108,13 +1100,9 @@ CRaceMenuNavigateNext::CRaceMenuNavigateNext()
 // VTABLE: KNIGHTRIDER 0x00615570
 class CRaceMenuNavigateBack : public CRaceMenuNavigator {
 public:
-    CRaceMenuNavigateBack();
+    CRaceMenuNavigateBack() { }
     virtual ~CRaceMenuNavigateBack() { }
 };
-
-CRaceMenuNavigateBack::CRaceMenuNavigateBack()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0051c100
 // CRaceMenuNavigateBack::`scalar deleting destructor'
@@ -1186,4 +1174,25 @@ void CRaceMenuStateRequester::Unk0x0051d740(int p_unk)
     if (m_unk0x2c->m_unk0x175) {
         reinterpret_cast<CUnk0x0051d640*>(this)->Unk0x0051d640(p_unk);
     }
+}
+
+struct CUnkMember;
+
+class CUnkRegistry {
+public:
+    void Unk0x0051c2f0(int p_kind, CUnkMember* p_member);
+};
+
+class CRaceMenuManager {
+public:
+    void Unk0x0051c000();
+};
+
+// Makes the three ways to move through the race menu and hands them to the manager.
+// FUNCTION: KNIGHTRIDER 0x0051c000
+void CRaceMenuManager::Unk0x0051c000()
+{
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(0, (CUnkMember*) new CRaceMenuNavigateTo);
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(1, (CUnkMember*) new CRaceMenuNavigateNext);
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(2, (CUnkMember*) new CRaceMenuNavigateBack);
 }
