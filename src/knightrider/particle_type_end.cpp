@@ -1,14 +1,12 @@
 // The destructor of CParticleSystemType. The class names CParticleSystemType and CDaviGameObjectType are the
 // game's (from its RTTI); the other names are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
 struct IniEntry;
 class CUnkSelfDeleting;
-
-template <class T>
-class DaviArray;
 
 // The two kinds of list that are emptied through their own function, declared as a whole.
 template <>
@@ -113,21 +111,10 @@ struct CUnkParticlePicturePointer {
     CUnkParticlePicture* m_object;
 };
 
-// A list of values that need no destroying.
-struct CUnkParticleRows {
-    ~CUnkParticleRows() { Free(); }
-
-    void Free()
-    {
-        operator delete(m_items);
-        m_capacity = 0;
-        m_count = 0;
-        m_items = 0;
-    }
-
-    void** m_items; // 0x00
-    int m_count;    // 0x04
-    int m_capacity; // 0x08
+// The list of the blocks, which the destructor walks first.
+class CUnkParticleBlocks : public DaviArray<int> {
+public:
+    int Number() const { return Count(); }
 };
 
 class CDaviGameObjectType {
@@ -147,7 +134,7 @@ public:
     CUnkParticlePicturePointer m_material;  // 0x58
     CUnkParticlePicturePointer m_frames[4]; // 0x5c
     CUnkOwnedTable m_table;                 // 0x6c
-    CUnkParticleRows m_blocks;              // 0x7c
+    CUnkParticleBlocks m_blocks;            // 0x7c
     DaviArray<IniEntry*> m_names;           // 0x88
     DaviArray<IniEntry*> m_values;          // 0x94
     DaviArray<CDaviRCPtr<CUnkSelfDeleting> > m_effects; // 0xa0
@@ -156,10 +143,10 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004e34d0
 CParticleSystemType::~CParticleSystemType()
 {
-    int count = m_blocks.m_count;
+    int count = m_blocks.Number();
     for (int i = 0; i < count; i++) {
-        if (m_blocks.m_items[i]) {
-            operator delete(m_blocks.m_items[i]);
+        if (m_blocks[i]) {
+            operator delete(reinterpret_cast<void*>(m_blocks[i]));
         }
     }
     m_names.Free();
