@@ -141,7 +141,24 @@ struct CUnkVehicleHeld {
     int m_capacity;               // 0x08
 };
 
-class CUnkValueRow : public DaviArray<int> {
+// As DaviArray<int>, written without it, so that the compiler writes the same deleting destructor as in
+// row_growth_and_walks.cpp at this inline depth.
+struct CUnkNumberRow {
+    ~CUnkNumberRow()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    int* m_items;   // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+};
+
+class CUnkValueRow : public CUnkNumberRow {
 };
 
 class CDaviVehicleLODInfo {
@@ -277,9 +294,6 @@ CDaviGameObjectGraphicalVehicle::~CDaviGameObjectGraphicalVehicle()
         m_first.Set(0);
     }
 }
-
-// the depth is for the destructor alone: the functions of the rows are written with the usual one
-#pragma inline_depth()
 
 // SYNTHETIC: KNIGHTRIDER 0x00503300
 // CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
