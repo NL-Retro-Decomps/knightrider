@@ -95,10 +95,13 @@ struct CUnkLitNode {
 
 class CUnkLitMaker {
 public:
-    void Unk0x00605e20(void* p_listener, int p_unk);
+    void Unk0x00605e20(void* p_listener, float p_level);
 
     char m_unk0x00[0x10];
     CUnkLitNode m_sounds; // 0x10
+    char m_unk0x18[0x24 - 0x18];
+    CUnkLit* m_lits[9]; // 0x24, the first is not used
+    int m_flags;        // 0x48
 };
 
 struct CUnkLitSoundData {
@@ -125,14 +128,14 @@ public:
     bool m_on;    // 0x34
     bool m_shown; // 0x35
     char m_unk0x36[2];
-    int m_unk0x38; // 0x38
+    float m_level; // 0x38
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ba790
 void CDaviGameObjectLightingProperty::Unk0x004ba790(CUnkLitFrame* p_frame)
 {
     if (m_shown && m_on) {
-        m_maker->Unk0x00605e20(m_listener, m_unk0x38);
+        m_maker->Unk0x00605e20(m_listener, m_level);
         CUnkLitNode* node = &m_maker->m_sounds;
         if (node->m_next || node->m_item.m_shape) {
             for (; node; node = node->m_next) {
@@ -155,4 +158,15 @@ bool CUnkHeardShape::Unk0x00602aa0(void* p_listener)
 // STUB: KNIGHTRIDER 0x00578ab0
 void CUnkLit::Unk0x00578ab0(void* p_listener)
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x00605e20
+void CUnkLitMaker::Unk0x00605e20(void* p_listener, float p_level)
+{
+    if (m_lits[1] && (m_flags & 0x80000)) {
+        int index = static_cast<int>(p_level * 8.0f);
+        if (index) {
+            m_lits[index]->Unk0x00578ab0(p_listener);
+        }
+    }
 }
