@@ -8474,23 +8474,16 @@ void CUnkEngineEffects::Unk0x0050e1f0(int p_unused, CUnkShownEngine* p_engine)
     }
 }
 
-class CUnkDirector {
+class CDaviGameObjectCinematicDirector {
 public:
-    CUnkDirector(const DaviString& p_name, void* p_maker);
+    CDaviGameObjectCinematicDirector(const DaviString& p_name, void* p_maker);
 
     char m_unk0x00[0xf4];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004200d0
-CUnkDirector::CUnkDirector(const DaviString& p_name, void* p_maker)
-{
-}
-#pragma auto_inline(on)
-
 class CUnkDirectorMaker {
 public:
-    CUnkDirector* Unk0x00420060(int p_unused);
+    CDaviGameObjectCinematicDirector* Unk0x00420060(int p_unused);
 
     char m_unk0x00[0x0c];
     int m_number; // 0x0c
@@ -8498,9 +8491,9 @@ public:
 
 // Creates the director with the next name.
 // FUNCTION: KNIGHTRIDER 0x00420060
-CUnkDirector* CUnkDirectorMaker::Unk0x00420060(int p_unused)
+CDaviGameObjectCinematicDirector* CUnkDirectorMaker::Unk0x00420060(int p_unused)
 {
-    CUnkDirector* director = new CUnkDirector(DaviString::Format("CinematicDirector%d", m_number), this);
+    CDaviGameObjectCinematicDirector* director = new CDaviGameObjectCinematicDirector(DaviString::Format("CinematicDirector%d", m_number), this);
     reinterpret_cast<CUnkChained*>(director)->Unk0x004b7c10(true);
     return director;
 }
@@ -9076,6 +9069,32 @@ CUnkReadPoint Unk0x0048ba30(const DaviString& p_text)
 {
     CUnkSeparatedText text(p_text);
     return CUnkReadPoint(text.Number(0), text.Number(1), text.Number(2));
+}
+
+struct CUnkReadColour {
+    CUnkReadColour(float p_r, float p_g, float p_b, float p_a) : r(p_r), g(p_g), b(p_b), a(p_a) {}
+
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+// Reads a colour of four numbers. Mode 0 guesses from the values whether they run to 255;
+// mode 255 says they do.
+// FUNCTION: KNIGHTRIDER 0x0048b8a0
+CUnkReadColour Unk0x0048b8a0(const DaviString& p_text, int p_mode)
+{
+    CUnkSeparatedText text(p_text);
+    CUnkReadColour colour(text.Number(0), text.Number(1), text.Number(2), text.Number(3));
+    if (p_mode == 0 ? colour.r > 1.001f || colour.g > 1.001f || colour.b > 1.001f || colour.a > 1.001f
+                    : p_mode == 255) {
+        colour.r *= 1.0f / 255.0f;
+        colour.g *= 1.0f / 255.0f;
+        colour.b *= 1.0f / 255.0f;
+        colour.a *= 1.0f / 255.0f;
+    }
+    return colour;
 }
 
 class CUnkGauge {
