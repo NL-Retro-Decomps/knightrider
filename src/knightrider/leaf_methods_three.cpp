@@ -76,10 +76,10 @@ CAppAIVehicleCollisionHandler::CAppAIVehicleCollisionHandler(void* p_owner)
 }
 
 // VTABLE: KNIGHTRIDER 0x00610db4
-class CUnkObject0x00488e60 {
+class CDaviNiGeometryCache {
 public:
-    CUnkObject0x00488e60(bool p_first, bool p_second);
-    virtual void Unk0x00() {}
+    CDaviNiGeometryCache(bool p_first, bool p_second);
+    virtual ~CDaviNiGeometryCache(); // geometry_cache_end.cpp
 
     int m_unk0x04;
     int m_unk0x08;
@@ -93,7 +93,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00488e60
-CUnkObject0x00488e60::CUnkObject0x00488e60(bool p_first, bool p_second)
+CDaviNiGeometryCache::CDaviNiGeometryCache(bool p_first, bool p_second)
     : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
 {
 }

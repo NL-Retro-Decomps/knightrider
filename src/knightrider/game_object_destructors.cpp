@@ -127,9 +127,10 @@ public:
 class CRaceGameObjectEntityType : public CDaviGameObjectType {
 };
 
-class CUnkMember0x00488cf0 {
+// Its destructor is in geometry_cache_end.cpp.
+class CDaviNiGeometryCache {
 public:
-    ~CUnkMember0x00488cf0();
+    virtual ~CDaviNiGeometryCache();
 };
 
 class CDaviGameObjectCollisionFilter : public CDaviGameObject {
@@ -146,15 +147,10 @@ public:
     virtual ~CGOMineType();
 
     char m_unk0x04[0x34 - 4];
-    CUnkMember0x00488cf0 m_unk0x34;
+    CDaviNiGeometryCache m_unk0x34;
 };
 
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x00488cf0
-CUnkMember0x00488cf0::~CUnkMember0x00488cf0()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x0052e650
 CDaviGameObjectCollisionFilter::~CDaviGameObjectCollisionFilter()
