@@ -228,45 +228,6 @@ IVP_Listener_Object::~IVP_Listener_Object()
 // SYNTHETIC: KNIGHTRIDER 0x004cbb10
 // IVP_Listener_Object::`scalar deleting destructor'
 
-class CPhysicalObject {
-public:
-    virtual ~CPhysicalObject();
-};
-
-// STUB: KNIGHTRIDER 0x004cc650
-CPhysicalObject::~CPhysicalObject()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cc630
-// CPhysicalObject::`scalar deleting destructor'
-
-class CPhysicalVehicle {
-public:
-    virtual ~CPhysicalVehicle();
-};
-
-// STUB: KNIGHTRIDER 0x004cf310
-CPhysicalVehicle::~CPhysicalVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cf2f0
-// CPhysicalVehicle::`scalar deleting destructor'
-
-class CPhysicalWorldManager {
-public:
-    virtual ~CPhysicalWorldManager();
-};
-
-// STUB: KNIGHTRIDER 0x004d0470
-CPhysicalWorldManager::~CPhysicalWorldManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d0450
-// CPhysicalWorldManager::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613988
 class CSndSource {
 public:
@@ -448,19 +409,6 @@ CRaceMenuWindowBaseType::~CRaceMenuWindowBaseType()
 
 // SYNTHETIC: KNIGHTRIDER 0x0051dde0
 // CRaceMenuWindowBaseType::`scalar deleting destructor'
-
-class CAICheapTrafficGenerator {
-public:
-    virtual ~CAICheapTrafficGenerator();
-};
-
-// STUB: KNIGHTRIDER 0x0051ef80
-CAICheapTrafficGenerator::~CAICheapTrafficGenerator()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0051ef60
-// CAICheapTrafficGenerator::`scalar deleting destructor'
 
 struct CUnkTrafficName {
     DaviString m_unk0x00;
