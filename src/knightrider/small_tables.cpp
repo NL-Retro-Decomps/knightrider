@@ -194,8 +194,7 @@ struct CUnkSetting16 {
     int m_unk0x08[2];
 };
 
-// GLOBAL: KNIGHTRIDER 0x0065ad68
-CUnkSetting16 g_unk0x0065ad68[16];
+extern CUnkSetting16 g_unk0x0065ad68[]; // keyboard_keys.cpp
 
 class CUnkSettingTable {
 public:
