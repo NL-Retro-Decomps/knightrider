@@ -1,4 +1,4 @@
-// The end of CDaviMenuControlForm. The class name is the game's (from its RTTI); the other names are ours.
+// The making and the end of CDaviMenuControlForm. The class name is the game's (from its RTTI); the other names are ours.
 
 #pragma inline_depth(5)
 
@@ -188,6 +188,7 @@ struct CUnkTargetPointer {
 // VTABLE: KNIGHTRIDER 0x00611060
 class CUnkBase0x00491e40 : public CDaviMenuNode {
 public:
+    CUnkBase0x00491e40(void* p_unk, void* p_type); // 0x00491680
     virtual ~CUnkBase0x00491e40() {}
 
     DaviArray<CUnkAttachedPtr> m_unk0xc8;
@@ -198,17 +199,24 @@ public:
     CUnkFourRows m_unk0x148;
     CUnkPairNames m_unk0x1a8;
     CUnkPairTwo m_unk0x1e0;
+    int m_unk0x218;
 };
 
 // VTABLE: KNIGHTRIDER 0x00611b14
 class CDaviMenuControlForm : public CUnkBase0x00491e40 {
 public:
-    CDaviMenuControlForm();
+    CDaviMenuControlForm(void* p_unk, void* p_type) : CUnkBase0x00491e40(p_unk, p_type) {}
 };
 
-// Only here so that the compiler writes the table and the deleting destructor.
-CDaviMenuControlForm::CDaviMenuControlForm()
+class CDaviMenuControlFormType {
+public:
+    CDaviMenuControlForm* Unk0x00499750(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00499750
+CDaviMenuControlForm* CDaviMenuControlFormType::Unk0x00499750(void* p_unk)
 {
+    return new CDaviMenuControlForm(p_unk, this);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004997c0
