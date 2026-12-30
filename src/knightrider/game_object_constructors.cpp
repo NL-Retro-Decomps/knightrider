@@ -1,6 +1,8 @@
 // Constructors of game objects. The class names are the game's (from its RTTI); the member names are ours.
 
 #define DAVI_RC_CALLS_DELETE_THIS
+#pragma inline_depth(3)
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -12,16 +14,103 @@ public:
     char m_unk0x04[0xc0];
 };
 
+// An object with a count of its own, as far as CGOMine needs it.
+class CUnkMineCounted {
+public:
+    virtual ~CUnkMineCounted();
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// The names of the rows of texts (davi_string.h), with the destructor put in place.
+struct CUnkMineText {
+    ~CUnkMineText() { Release(); }
+    void Release();
+
+    void* m_data;
+};
+
+// It has no destructor of its own, so that the compiler calls the one it makes.
+class DaviString {
+public:
+    CUnkMineText m_text;
+};
+
+class CDaviGameObject;
+
+template <class T>
+class CDaviObjectPtr {
+public:
+    ~CDaviObjectPtr();
+
+    void* m_object;
+};
+
+// The members of CGOMine that its destructor ends. The names are ours.
+struct CUnkMineHeld {
+    CUnkMineHeld() : m_object(0) {}
+    ~CUnkMineHeld()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkMineCounted* m_object;
+};
+
+template <class T>
+struct CUnkMineRow {
+    CUnkMineRow() : m_items(0), m_count(0), m_capacity(0) {}
+    ~CUnkMineRow()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    T* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+// The row of object pointers ends its items by a call to their destructor.
+struct CUnkMineObjects {
+    CUnkMineObjects() : m_items(0), m_count(0), m_capacity(0) {}
+    ~CUnkMineObjects()
+    {
+        CDaviObjectPtr<CDaviGameObject>* end = m_items + m_count;
+        for (CDaviObjectPtr<CDaviGameObject>* p = m_items; p != end; ++p) {
+            p->~CDaviObjectPtr<CDaviGameObject>();
+        }
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    CDaviObjectPtr<CDaviGameObject>* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 // VTABLE: KNIGHTRIDER 0x0060f190
 class CGOMine : public CDaviGameObject {
 public:
     CGOMine(void* p_name, void* p_type);
 
     bool m_unk0xc4;
-    int m_unk0xc8;
-    int m_unk0xcc;
-    int m_unk0xd0;
-    int m_unk0xd4;
+    CUnkMineObjects m_unk0xc8;
+    CUnkMineHeld m_unk0xd4;
     int m_unk0xd8;
     int m_unk0xdc;
     int m_unk0xe0;
@@ -33,29 +122,21 @@ public:
     int m_unk0xf8;
     float m_unk0xfc;
     bool m_unk0x100;
-    int m_unk0x104;
-    int m_unk0x108;
-    int m_unk0x10c;
-    int m_unk0x110;
-    int m_unk0x114;
-    int m_unk0x118;
-    int m_unk0x11c;
-    int m_unk0x120;
-    int m_unk0x124;
-    int m_unk0x128;
-    int m_unk0x12c;
-    int m_unk0x130;
+    CUnkMineRow<DaviString> m_unk0x104;
+    CUnkMineRow<DaviString> m_unk0x110;
+    CUnkMineRow<int> m_unk0x11c;
+    CUnkMineRow<int> m_unk0x128;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00423b00
 CGOMine::CGOMine(void* p_name, void* p_type)
-    : CDaviGameObject(p_name, p_type), m_unk0xc4(true), m_unk0xc8(0), m_unk0xcc(0), m_unk0xd0(0), m_unk0xd4(0),
-      m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0), m_unk0xe8(0), m_unk0xf0(-1), m_unk0xf4(0),
-      m_unk0xf8(0), m_unk0xfc(0.1f), m_unk0x100(true), m_unk0x104(0), m_unk0x108(0), m_unk0x10c(0), m_unk0x110(0),
-      m_unk0x114(0), m_unk0x118(0), m_unk0x11c(0), m_unk0x120(0), m_unk0x124(0), m_unk0x128(0), m_unk0x12c(0),
-      m_unk0x130(0)
+    : CDaviGameObject(p_name, p_type), m_unk0xc4(true), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0),
+      m_unk0xe8(0), m_unk0xf0(-1), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0.1f), m_unk0x100(true)
 {
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x00423bd0
+// CGOMine::`scalar deleting destructor'
 
 class CGOCustomTrafficController : public CDaviGameObject {
 public:
