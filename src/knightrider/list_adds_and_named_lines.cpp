@@ -19,8 +19,33 @@ CDaviRCPtr<CDaviRC>* Unk0x004c9460(
     CDaviRCPtr<CDaviRC>* p_last,
     CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
 
+class CEffectParticle : public CDaviRC {
+public:
+    CEffectParticle(int p_first, int p_second); // deleting_destructors.cpp
+
+    char m_unk0x08[0x90 - 0x08];
+};
+
 // As DaviArray, with everything put in place.
 struct CUnkTableRow {
+    void Add(CEffectParticle* p_particle)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CEffectParticle>(p_particle);
+        m_count++;
+    }
+
     void Add(const CDaviRCPtr<CFixedTable>& p_table)
     {
         if (m_count + 1 > m_capacity) {
@@ -209,4 +234,21 @@ void CUnkReaderSet::Unk0x00492320(const CUnkIniLines* p_lines)
     }
     m_reading = false;
     Done(i);
+}
+
+class CUnkParticleSet {
+public:
+    CEffectParticle* Unk0x004f4620(int p_first, int p_second);
+
+    char m_unk0x00[0xd4];
+    CUnkTableRow m_particles; // 0xd4
+};
+
+// Makes a particle and keeps it.
+// FUNCTION: KNIGHTRIDER 0x004f4620
+CEffectParticle* CUnkParticleSet::Unk0x004f4620(int p_first, int p_second)
+{
+    CDaviRCPtr<CEffectParticle> particle(new CEffectParticle(p_first, p_second));
+    m_particles.Add(particle.Get());
+    return particle.Get();
 }

@@ -186,6 +186,7 @@ public:
     int Unk0x0054b730();
     int Unk0x0054b8d0();
 
+    void On0x00548c90(void* p_sender);
     int& Int(int p_offset) { return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + p_offset); }
     char* Pointer(int p_offset) { return *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + p_offset); }
 
