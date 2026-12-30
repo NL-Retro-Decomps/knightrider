@@ -70,7 +70,7 @@ void CUnkHornedVehicle::Unk0x004fcfb0(bool p_on)
         else {
             Bank()->m_sounds[m_secondSound]->Unk0x004d36b0();
         }
-        m_shown = p_on;
+        m_unk0x23 = p_on;
     }
 }
 

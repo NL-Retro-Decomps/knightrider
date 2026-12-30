@@ -276,8 +276,8 @@ CUnkTwoNames::CUnkTwoNames(const DaviString& p_first, int p_second, int p_third,
                            const DaviString& p_fifth)
     : m_unk0x00(p_first), m_unk0x04(p_fifth)
 {
-    m_unk0x0c = p_third;
     m_unk0x08 = p_second;
+    m_unk0x0c = p_third;
     m_unk0x10 = p_fourth;
 }
 
