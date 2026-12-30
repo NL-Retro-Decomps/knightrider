@@ -210,12 +210,11 @@ public:
     float m_level; // 0xbc
 };
 
-// Does not match yet: the order of the subtraction.
 // FUNCTION: KNIGHTRIDER 0x00437630
 void CUnkLevel::Unk0x00437630(const CUnkDrop* p_drop)
 {
     float amount = p_drop->m_amount;
-    m_level = -(amount - m_level);
+    m_level = m_level - amount;
     if (m_level < 0.0f) {
         m_level = 0.0f;
     }
