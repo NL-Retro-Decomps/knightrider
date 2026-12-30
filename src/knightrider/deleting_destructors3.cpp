@@ -357,14 +357,6 @@ public:
     virtual ~CAudibleVehicle();
 };
 
-// STUB: KNIGHTRIDER 0x004fbac0
-CAudibleVehicle::~CAudibleVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004fbaa0
-// CAudibleVehicle::`scalar deleting destructor'
-
 class CVehicleDetectionPhantomObjectType {
 public:
     virtual ~CVehicleDetectionPhantomObjectType();
