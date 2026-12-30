@@ -615,14 +615,36 @@ class CDaviRCCopyAble : public CDaviRC {
 };
 
 // What the two states' constructors share; the linker kept one function.
+struct CUnkJitterRange {
+    char m_unk0x00[0x0c];
+    float m_from; // 0x0c
+    float m_to;   // 0x10
+    int m_unk0x14;
+    int m_count; // 0x18
+};
+
+float Unk0x004de9a0(float p_from, float p_to);
+int Unk0x004de960(int p_from, int p_to);
+
 class CUnkJitterState {
 public:
     void Unk0x004f9d80();
+
+    char m_unk0x00[0x0c];
+    float m_unk0x0c; // 0x0c
+    float m_unk0x10; // 0x10
+    short m_unk0x14; // 0x14
+    bool m_unk0x16;  // 0x16
+    char m_unk0x17[0x1c - 0x17];
+    CUnkJitterRange* m_unk0x1c; // 0x1c
 };
 
-// STUB: KNIGHTRIDER 0x004f9d80
+// FUNCTION: KNIGHTRIDER 0x004f9d80
 void CUnkJitterState::Unk0x004f9d80()
 {
+    m_unk0x0c = m_unk0x10 = Unk0x004de9a0(m_unk0x1c->m_from, m_unk0x1c->m_to);
+    m_unk0x14 = Unk0x004de960(0, m_unk0x1c->m_count - 1);
+    m_unk0x16 = Unk0x004de960(0, 1) != 0;
 }
 
 // VTABLE: KNIGHTRIDER 0x00614314
@@ -6767,16 +6789,46 @@ public:
     int m_unk0x00;
 };
 
+class CUnkBase0x0052a040 {
+public:
+    CUnkBase0x0052a040(); // small_methods2.cpp
+};
+
+class CUnkWordCondition {
+public:
+    bool Unk0x004e0130(const DaviString& p_text) const; // word_condition.cpp
+};
+
+struct CUnkState;
+
+class CUnkStateSource {
+public:
+    int Unk0x0052a3f0(CUnkState* p_out, unsigned int* p_mask) const; // small_fills.cpp
+
+    char m_unk0x00[8];
+    CUnkWordCondition m_condition; // 0x08
+};
+
 class CUnkLampReader {
 public:
     bool Unk0x0052a640(int p_unk);
     void Unk0x0052a5e0(int p_unk, CUnkLampState* p_state, CUnk0x0052a030* p_extra);
+
+    char m_unk0x00[0x34];
+    CUnkStateSource** m_unk0x34; // 0x34
+    int m_unk0x38;               // 0x38
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052a5e0
+// FUNCTION: KNIGHTRIDER 0x0052a5e0
 void CUnkLampReader::Unk0x0052a5e0(int p_unk, CUnkLampState* p_state, CUnk0x0052a030* p_extra)
 {
+    reinterpret_cast<CUnkBase0x0052a040*>(p_extra)->CUnkBase0x0052a040::CUnkBase0x0052a040();
+    for (int i = 0; i < m_unk0x38; i++) {
+        if (m_unk0x34[i]->m_condition.Unk0x004e0130(*reinterpret_cast<const DaviString*>(p_unk))) {
+            m_unk0x34[i]->Unk0x0052a3f0(reinterpret_cast<CUnkState*>(p_state), reinterpret_cast<unsigned int*>(p_extra));
+        }
+    }
 }
 #pragma auto_inline(on)
 

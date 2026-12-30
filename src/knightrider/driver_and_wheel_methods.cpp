@@ -278,6 +278,8 @@ struct CUnkDrivenHolder {
     CUnkDrivenCar* m_car; // 0x08
 };
 
+int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
+
 class CUnkPlayerStrategy {
 public:
     void Unk0x00509a00(int p_unk);
@@ -289,10 +291,21 @@ public:
     CUnkDrivenHolder* m_holder; // 0x28
 };
 
-// STUB: KNIGHTRIDER 0x00509a40
+// FUNCTION: KNIGHTRIDER 0x00509a40
 int CUnkPlayerStrategy::Unk0x00509a40()
 {
-    return 0;
+    int sign = 0;
+    float difference = 0.0f;
+    char* vehicle = *reinterpret_cast<char**>(reinterpret_cast<char*>(m_holder) + 8);
+    float speed = *reinterpret_cast<float*>(vehicle + 0x240);
+    int result = Unk0x004c5070(speed, 0.0f, 2.5f, &difference);
+    if (result > 0) {
+        return 1;
+    }
+    if (result < 0) {
+        return -1;
+    }
+    return sign;
 }
 
 // STUB: KNIGHTRIDER 0x00509a90
