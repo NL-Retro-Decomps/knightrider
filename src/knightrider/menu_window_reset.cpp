@@ -9,7 +9,7 @@ public:
     int m_refs; // 0x04
 };
 
-struct CUnkMarked;
+class CUnkMarked;
 
 class CUnk0x004c5b50 {
 public:
