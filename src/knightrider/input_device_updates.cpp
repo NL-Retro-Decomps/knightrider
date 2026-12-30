@@ -54,7 +54,8 @@ public:
 
     char m_unk0x00[0x80];
     int m_count; // 0x80
-    char m_unk0x84[0x94 - 0x84];
+    char m_unk0x84[0x90 - 0x84];
+    int m_wheel;              // 0x90
     unsigned char m_state[1]; // 0x94
 };
 
@@ -90,9 +91,26 @@ void CDaviKeyboardDevice::Unk0x004c8920()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004c8ed0
+// FUNCTION: KNIGHTRIDER 0x004c8ed0
 void CDaviMouseDevice::Unk0x004c8ed0()
 {
+    float up;
+    float down;
+    float wheel = (float) m_wheel;
+    if (wheel == 0.0f) {
+        up = 0.0f;
+        down = 0.0f;
+    }
+    else if (wheel < 0.0f) {
+        down = 1.0f;
+        up = 0.0f;
+    }
+    else {
+        up = 1.0f;
+        down = 0.0f;
+    }
+    Unk0x004c6670(8, up);
+    Unk0x004c6670(9, down);
 }
 
 // STUB: KNIGHTRIDER 0x004c8f50

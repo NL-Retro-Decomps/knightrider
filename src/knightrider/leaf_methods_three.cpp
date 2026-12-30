@@ -5086,11 +5086,13 @@ public:
     void Unk0x004f0ec0(int p_value); // effect_updates.cpp
 };
 
+bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
+
 class CUnkToggledParts {
 public:
     void Unk0x004f0b90(int p_a, int p_b);
     const DaviString& Unk0x004e9960(int p_b);
-    void Unk0x004e90d0(int p_a, const DaviString& p_word);
+    void Unk0x004e90d0(int p_from, int p_b);
 
     char m_unk0x00[0xc4];
     bool m_on; // 0xc4
@@ -5103,10 +5105,6 @@ const DaviString& CUnkToggledParts::Unk0x004e9960(int p_b)
     return *static_cast<DaviString*>(0);
 }
 
-// STUB: KNIGHTRIDER 0x004e90d0
-void CUnkToggledParts::Unk0x004e90d0(int p_a, const DaviString& p_word)
-{
-}
 #pragma auto_inline(on)
 
 // Switches the parts when the word asks for the other state.
@@ -6210,15 +6208,30 @@ CUnkTrail* CUnkTrailKeeper::Unk0x00427390(int p_unk)
     return m_trail;
 }
 
+extern void(__stdcall* g_unk0x006adec0)(void*);
+
 class CUnkVectorVoice {
 public:
     void Unk0x004d8680(const CUnkTriple3* p_position, const CUnkTriple3* p_velocity);
+
+    char m_unk0x00[0x1c];
+    void* m_handle; // 0x1c
+    char m_unk0x20[0x38 - 0x20];
+    CUnkTriple3 m_position; // 0x38
+    CUnkTriple3 m_velocity; // 0x44
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d8680
+// FUNCTION: KNIGHTRIDER 0x004d8680
 void CUnkVectorVoice::Unk0x004d8680(const CUnkTriple3* p_position, const CUnkTriple3* p_velocity)
 {
+    if (m_handle) {
+        reinterpret_cast<void(__stdcall*)(void*, int, int, int, int, int, int)>(g_unk0x006adec0)(
+            m_handle, ((const int*) p_position)[0], ((const int*) p_position)[1], ((const int*) p_position)[2],
+            ((const int*) p_velocity)[0], ((const int*) p_velocity)[1], ((const int*) p_velocity)[2]);
+    }
+    m_position = *p_position;
+    m_velocity = *p_velocity;
 }
 #pragma auto_inline(on)
 
@@ -7137,6 +7150,7 @@ class CDaviGameObject;
 
 class CEffect {
 public:
+    void Unk0x004e9050(bool p_on, bool p_children); // scene_object_casts.cpp
     CDaviGameObject* Unk0x004b7e90(int p_index); // scene_object_casts.cpp
 };
 
@@ -9935,4 +9949,15 @@ int CUnkValueCurve::Unk0x004d4be0(int p_time)
         }
     }
     return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004e90d0
+void CUnkToggledParts::Unk0x004e90d0(int p_from, int p_b)
+{
+    const DaviString& word = Unk0x004e9960(p_b);
+    bool on = m_on;
+    if (Unk0x004b7ec0(on, word)) {
+        reinterpret_cast<CEffect*>(this)->Unk0x004e9050(!m_on, false);
+    }
+    reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(reinterpret_cast<void*>(p_from), word);
 }

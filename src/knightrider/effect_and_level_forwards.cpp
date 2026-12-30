@@ -18,14 +18,40 @@ public:
     bool Unk0x004d7070(int p_unk);
 };
 
+extern void(__stdcall* g_unk0x006adec0)(void*);
+
 class CUnkVoiceSlots {
 public:
     void Unk0x004d7010(int p_voice);
+
+    char m_unk0x00[8];
+    int m_voice; // 0x08
+    char m_unk0x0c[0x220 - 0x0c];
+    void* m_handle; // 0x220
 };
 
-// STUB: KNIGHTRIDER 0x004d7010
+// FUNCTION: KNIGHTRIDER 0x004d7010
 void CUnkVoiceSlots::Unk0x004d7010(int p_voice)
 {
+    int voice = p_voice;
+    switch (voice) {
+    case 0:
+        p_voice = 0;
+        break;
+    case 1:
+        p_voice = 3;
+        break;
+    case 2:
+        p_voice = 1;
+        break;
+    case 3:
+        p_voice = 2;
+        break;
+    }
+    m_voice = voice;
+    if (m_handle) {
+        reinterpret_cast<void(__stdcall*)(void*, int)>(g_unk0x006adec0)(m_handle, p_voice);
+    }
 }
 
 class CUnk0x004d2870 {

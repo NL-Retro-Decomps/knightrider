@@ -8,6 +8,11 @@
 
 #pragma auto_inline(off)
 
+class CUnkBankUser {
+public:
+    bool Unk0x004d3700(); // tiny_methods2.cpp
+};
+
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk);
@@ -132,6 +137,12 @@ void CUnkOneSound::Unk0x004ff1d0(bool p_on)
 class CUnkEnginePart {
 public:
     void Unk0x004fee60();
+    CUnkFormSound* Sound() const { return Bank()->m_sounds[m_sound]; }
+
+    char m_unk0x00[0x14];
+    int m_sound; // 0x14
+    bool m_used; // 0x18
+    char m_unk0x19[0x48 - 0x19];
 };
 
 class CUnk0x004ff340 {
@@ -149,7 +160,6 @@ public:
     bool m_active; // 0x04
     char m_unk0x05[0x12c - 5];
     CUnkEnginePart m_engine; // 0x12c
-    char m_unk0x12d[0x174 - 0x12d];
     CUnk0x004ff340 m_siren; // 0x174
     char m_unk0x175[0x198 - 0x175];
     bool m_heard;    // 0x198
@@ -161,9 +171,15 @@ public:
     bool m_hasSiren; // 0x1a3
 };
 
-// STUB: KNIGHTRIDER 0x004fee60
+// FUNCTION: KNIGHTRIDER 0x004fee60
 void CUnkEnginePart::Unk0x004fee60()
 {
+    if (m_used) {
+        if (reinterpret_cast<CUnkBankUser*>(Sound())->Unk0x004d3700()) {
+            Sound()->Unk0x004d36b0();
+        }
+        Sound()->Unk0x004d3680(0);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004fd080

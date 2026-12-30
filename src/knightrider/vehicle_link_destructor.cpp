@@ -47,6 +47,19 @@ public:
     CUnkLinkUsed* m_used; // 0x08
 };
 
+class CUnkEntryUsed;
+class CDaviObjectWithRefProp;
+
+class CUnkShadowHolders {
+public:
+    void Unk0x004ab780(CUnkEntryUsed* p_used); // shadow_entries.cpp
+};
+
+class CUnkHolderSet {
+public:
+    void Unk0x004ab6a0(CDaviObjectWithRefProp* p_object); // shadow_holder_add.cpp
+};
+
 class CUnkVehicleLink {
 public:
     ~CUnkVehicleLink();
@@ -55,11 +68,29 @@ public:
 
     CUnkLinked* m_object; // 0x00
     void* m_unk0x04;
+
+    CUnkLinkUsed* Used() const
+    {
+        if (!m_object) {
+            return 0;
+        }
+        return m_object->m_used;
+    }
 };
 
-// STUB: KNIGHTRIDER 0x00516870
+// FUNCTION: KNIGHTRIDER 0x00516870
 void CUnkVehicleLink::Unk0x00516870(void* p_target)
 {
+    if (m_object && m_object->m_used && m_unk0x04 != p_target) {
+        if (m_unk0x04) {
+            static_cast<CUnkShadowHolders*>(m_unk0x04)->Unk0x004ab780(
+                reinterpret_cast<CUnkEntryUsed*>(m_object->m_used));
+        }
+        m_unk0x04 = p_target;
+        if (p_target) {
+            static_cast<CUnkHolderSet*>(p_target)->Unk0x004ab6a0(reinterpret_cast<CDaviObjectWithRefProp*>(Used()));
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00516730
