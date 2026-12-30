@@ -480,6 +480,26 @@ public:
 class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
+class CUnkPathed;
+int Unk0x004e8390(DaviString* const& p_first, DaviString* const& p_second); // forwards_by_member.cpp
+int Unk0x004e83b0(CUnkPathed* p_path, const DaviString& p_name);             // menu_sound_settings.cpp
+
+// A table the speaker searches with a comparison of its own.
+template <class F>
+struct CUnkSpeakerTable {
+    CUnkSpeakerTable(F p_compare, bool p_flag)
+        : m_items(0), m_count(0), m_capacity(0), m_unk0x0c(0), m_compare(p_compare), m_flag(p_flag)
+    {
+    }
+
+    void** m_items; // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+    int m_unk0x0c;
+    F m_compare; // 0x10
+    bool m_flag; // 0x14
+};
+
 class CUnkScriptSpeaker {
 public:
     CUnkScriptSpeaker();
@@ -487,7 +507,18 @@ public:
 
     static CUnkScriptSpeaker* Get();
 
-    char m_unk0x00[0x50];
+    virtual ~CUnkScriptSpeaker();
+
+    CUnkSpeakerTable<int (*)(DaviString* const&, DaviString* const&)> m_sounds; // 0x04
+    CUnkSpeakerTable<int (*)(CUnkPathed*, const DaviString&)> m_paths;          // 0x1c
+    int m_unk0x34;
+    float m_unk0x38;
+    float m_unk0x3c;
+    bool m_unk0x40;
+    bool m_unk0x41;
+    float m_unk0x44;
+    float m_unk0x48;
+    DaviString m_unk0x4c; // 0x4c
 };
 
 // GLOBAL: KNIGHTRIDER 0x0065bbf0
@@ -726,9 +757,39 @@ Daemon::CArgument::~CArgument()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004e7ef0
+// FUNCTION: KNIGHTRIDER 0x004e7ef0
 CUnkScriptSpeaker::CUnkScriptSpeaker()
+    : m_sounds(Unk0x004e8390, true), m_paths(Unk0x004e83b0, false), m_unk0x34(0), m_unk0x38(1.0f), m_unk0x3c(1.0f),
+      m_unk0x40(true), m_unk0x41(true)
 {
+    m_unk0x44 = m_unk0x38;
+    m_unk0x48 = m_unk0x3c;
+}
+
+class CUnkVolumes {
+public:
+    void Unk0x004e87d0(float p_volume); // menu_sound_settings.cpp
+    void Unk0x004e8820(float p_volume); // menu_sound_settings.cpp
+};
+
+// The other handlers of the slider are in window_button_handlers.cpp. These two stand here, with the speaker's
+// accessor put in place.
+class CUnkFormSlider {
+public:
+    void Unk0x0053baa0(float p_value);
+    void Unk0x0053baf0(float p_value);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053baa0
+void CUnkFormSlider::Unk0x0053baa0(float p_value)
+{
+    reinterpret_cast<CUnkVolumes*>(CUnkScriptSpeaker::Get())->Unk0x004e8820(p_value);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053baf0
+void CUnkFormSlider::Unk0x0053baf0(float p_value)
+{
+    reinterpret_cast<CUnkVolumes*>(CUnkScriptSpeaker::Get())->Unk0x004e87d0(p_value);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e8550

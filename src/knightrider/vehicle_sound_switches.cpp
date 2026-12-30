@@ -455,16 +455,32 @@ CUnkFourWords::CUnkFourWords(int p_unk)
     Unk0x00502600(p_unk);
 }
 
+struct CUnkRevivalWords;
+
+class CUnkRevived {
+public:
+    void Unk0x00501580(const CUnkRevivalWords& p_place); // object_revival.cpp
+};
+
 class CUnkKeyedStore {
 public:
     void* Unk0x00500410(int p_key);
     void* Unk0x00500300(int p_key, int p_value);
     void Unk0x005003e0(int p_key, int p_value);
+
+    char m_unk0x00[0x44];
+    DaviArray<CUnkRevived*> m_waiting; // 0x44
 };
 
-// STUB: KNIGHTRIDER 0x00500410
+// FUNCTION: KNIGHTRIDER 0x00500410
 void* CUnkKeyedStore::Unk0x00500410(int p_key)
 {
+    if (m_waiting.Count() > 0) {
+        CUnkRevived* revived = m_waiting[m_waiting.Count() - 1];
+        m_waiting.Remove(m_waiting.Count() - 1, 1);
+        revived->Unk0x00501580(*reinterpret_cast<const CUnkRevivalWords*>(p_key));
+        return revived;
+    }
     return 0;
 }
 

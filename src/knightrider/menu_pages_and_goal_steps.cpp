@@ -24,6 +24,35 @@ public:
     void Unk0x004b51e0(); // level_node_and_log_methods.cpp
 };
 
+int Unk0x00484500(); // trivial_methods.cpp
+
+// The window the page makes on first use; its constructor is at 0x006057f0.
+class CUnkPageWindow {
+public:
+    CUnkPageWindow(int p_first, int p_second, int p_third) throw();
+
+    char m_unk0x00[0x25c];
+};
+
+struct CUnkStatePageData {
+    char m_unk0x00[0x5c];
+    CUnkPageWindow* m_unk0x5c; // 0x5c
+    int m_unk0x60;
+    int m_unk0x64; // 0x64
+};
+
+inline CUnkPageWindow* MakePageWindow(int p_kind)
+{
+    return new CUnkPageWindow(reinterpret_cast<int*>(Unk0x00484500())[3], p_kind, 0);
+}
+
+class CUnkPageSlots {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08(int p_unk);
+};
+
 class CUnkStatePage : public CDaviRC {
 public:
     void Unk0x0049f0e0(int p_unk);
@@ -35,9 +64,14 @@ void CUnkStatePage::Unk0x0049f0e0(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004b5210
+// FUNCTION: KNIGHTRIDER 0x004b5210
 void CUnkStatePage::Unk0x004b5210(int p_unk)
 {
+    CUnkStatePageData* page = reinterpret_cast<CUnkStatePageData*>(this);
+    if (!page->m_unk0x5c) {
+        page->m_unk0x5c = MakePageWindow(page->m_unk0x64);
+    }
+    reinterpret_cast<CUnkPageSlots*>(this)->Unk0x08(p_unk);
 }
 
 class CUnkCarPick {
