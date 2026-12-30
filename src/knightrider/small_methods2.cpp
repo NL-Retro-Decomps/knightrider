@@ -67,12 +67,7 @@ public:
     CUnkBase0x005f5db0();
 };
 
-class CUnkObject0x004cf1d0 {
-public:
-    CUnkObject0x004cf1d0();
-
-    char m_unk0x00[0x338];
-};
+class CPhysicalVehicle;
 
 // VTABLE: KNIGHTRIDER 0x0061539c
 class CUnkObject0x005168c0 {
@@ -285,11 +280,6 @@ void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
 
 // STUB: KNIGHTRIDER 0x005f5db0
 CUnkBase0x005f5db0::CUnkBase0x005f5db0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004cf1d0
-CUnkObject0x004cf1d0::CUnkObject0x004cf1d0()
 {
 }
 
@@ -511,12 +501,91 @@ CUnkObject0x004d2600* Unk0x004d2600()
     return new CUnkObject0x004d2600;
 }
 
-CUnkObject0x004cf1d0* Unk0x004d2660();
+// Its constructor is at 0x004dedd0, in small_constructors.cpp.
+class CDaviInterpolatedFormula {
+public:
+    CDaviInterpolatedFormula();
+
+    char m_unk0x00[0x3c];
+};
+
+// The vehicle of the physics: CPhysicalVehicle is the game's name (from its RTTI), the member names are ours.
+class CPhysicalVehicle : public CPhysicalObject {
+public:
+    CPhysicalVehicle();
+    virtual ~CPhysicalVehicle();
+
+    char m_unk0xc4[0x118 - 0xc4];
+    int m_unk0x118;
+    bool m_unk0x11c;
+    char m_unk0x11d[0x130 - 0x11d];
+    int m_unk0x130;
+    char m_unk0x134[0x15c - 0x134];
+    int m_unk0x15c;
+    char m_unk0x160[0x1b4 - 0x160];
+    int m_wheels; // 0x1b4
+    int m_unk0x1b8;
+    char m_unk0x1bc[0x1cc - 0x1bc];
+    int m_unk0x1cc;
+    int m_unk0x1d0;
+    int m_unk0x1d4;
+    int m_unk0x1d8;
+    bool m_unk0x1dc[4];
+    int m_unk0x1e0[4];
+    int m_unk0x1f0[4];
+    CDaviInterpolatedFormula m_unk0x200;
+    CDaviInterpolatedFormula m_unk0x23c;
+    float m_unk0x278[4];
+    float m_unk0x288[4];
+    float m_unk0x298[4];
+    float m_unk0x2a8;
+    float m_unk0x2ac;
+    char m_unk0x2b0[0x2b8 - 0x2b0];
+    int m_unk0x2b8;
+    int m_unk0x2bc;
+    int m_unk0x2c0;
+    int m_unk0x2c4;
+    int m_unk0x2c8;
+    int m_unk0x2cc;
+    int m_unk0x2d0;
+    int m_unk0x2d4;
+    char m_unk0x2d8[0x30c - 0x2d8];
+    bool m_unk0x30c;
+    char m_unk0x30d[0x338 - 0x30d];
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cf1d0
+CPhysicalVehicle::CPhysicalVehicle()
+    : m_unk0x118(0), m_unk0x11c(false), m_unk0x130(0), m_unk0x15c(0), m_wheels(4), m_unk0x1b8(0), m_unk0x1cc(0),
+      m_unk0x1d0(0), m_unk0x1d4(0), m_unk0x1d8(0), m_unk0x2b8(0), m_unk0x30c(false)
+{
+    int i;
+    for (i = 0; i < m_wheels; i++) {
+        m_unk0x1dc[i] = true;
+        m_unk0x1e0[i] = 0;
+        m_unk0x1f0[i] = 0;
+    }
+    m_unk0x2bc = 0;
+    m_unk0x2c0 = 0;
+    m_unk0x2c4 = 0;
+    m_unk0x2cc = 0;
+    m_unk0x2d0 = 0;
+    m_unk0x2d4 = 0;
+    for (i = 0; i < m_wheels; i++) {
+        m_unk0x278[i] = 15000.0f;
+        m_unk0x288[i] = 8000.0f;
+        m_unk0x298[i] = 1600.0f;
+    }
+    m_unk0x2a8 = 10000.0f;
+    m_unk0x2ac = 10000.0f;
+}
+
+CPhysicalVehicle* Unk0x004d2660();
 
 // FUNCTION: KNIGHTRIDER 0x004d2660
-CUnkObject0x004cf1d0* Unk0x004d2660()
+CPhysicalVehicle* Unk0x004d2660()
 {
-    return new CUnkObject0x004cf1d0;
+    return new CPhysicalVehicle;
 }
 
 CUnkObject0x005168c0* Unk0x005049d0();

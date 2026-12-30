@@ -956,11 +956,6 @@ public:
     void Unk0x0052d510(CDaviIniFile* p_file);
 };
 
-// STUB: KNIGHTRIDER 0x0052d360
-void CUnkTimeAnimation::Unk0x0052d360(void* p_state)
-{
-}
-
 // STUB: KNIGHTRIDER 0x0052d510
 void CUnkTimeAnimation::Unk0x0052d510(CDaviIniFile* p_file)
 {
