@@ -199,9 +199,61 @@ CAIGoalCutoff::CAIGoalCutoff()
 // SYNTHETIC: KNIGHTRIDER 0x00524ea0
 // ?s_name@?1??Unk0x00524e60@CAIGoalCutoff@@UAEABVDaviString@@XZ@$AV2@A
 
+// Finds the point to drive at and tells how far the other is ahead; of leaf_methods_eleven.cpp.
+class CUnkLead {
+public:
+    float Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused);
+};
+
+class CUnkEngineUser {
+public:
+    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, int p_a, float p_volume, float p_pitch,
+                       float p_range, int p_b); // leaf_methods_three.cpp
+};
+
+// The links between the objects, as far as the goal follows them.
+struct CUnkCatchupInfo {
+    char m_unk0x00[0x08];
+    void* m_unk0x08;
+};
+
+struct CUnkCatchupDriver {
+    char m_unk0x00[0xdc];
+    CUnkCatchupInfo* m_info; // 0xdc
+};
+
+struct CUnkCatchupOther {
+    char m_unk0x00[0x08];
+    CUnkCatchupDriver* m_driver; // 0x08
+};
+
+struct CUnkCatchupRace {
+    char m_unk0x00[0x8c];
+    CUnkCatchupOther** m_others; // 0x8c
+};
+
+struct CUnkCatchupCar {
+    char m_unk0x00[0x0c];
+    CUnkCatchupRace* m_race; // 0x0c
+};
+
+struct CUnkCatchupUser {
+    char m_unk0x00[0xdc];
+    CUnkCatchupInfo* m_info; // 0xdc
+    char m_unk0xe0[0x178 - 0xe0];
+    CUnkLead m_lead; // 0x178
+};
+
 class CAIGoalDriveWithCatchup {
 public:
 	CAIGoalDriveWithCatchup();
+    void Unk0x005259c0(CUnkCatchupCar* p_car);
+
+    char m_unk0x04[0x0c - 4];
+    CUnkCatchupUser* m_user; // 0x0c
+    char m_unk0x10[0x25 - 0x10];
+    bool m_loud;    // 0x25
+    bool m_catches; // 0x26
 
 	// FUNCTION: KNIGHTRIDER 0x005257c0
 	virtual const DaviString& Unk0x005257c0()
@@ -213,6 +265,27 @@ public:
 
 CAIGoalDriveWithCatchup::CAIGoalDriveWithCatchup()
 {
+}
+
+// Drives at the point between the lanes, faster when the other is ahead.
+// FUNCTION: KNIGHTRIDER 0x005259c0
+void CAIGoalDriveWithCatchup::Unk0x005259c0(CUnkCatchupCar* p_car)
+{
+    float ahead = 0.0f;
+    float volume = 1.0f;
+    float pitch = 1.0f;
+    if (m_catches) {
+        void* other = p_car->m_race->m_others[0]->m_driver->m_info->m_unk0x08;
+        void* own = m_user->m_info->m_unk0x08;
+        ahead = m_user->m_lead.Unk0x0051ee80(own, other, &volume, &pitch, 0);
+    }
+    int id = 0x250;
+    if (m_loud) {
+        id = 0x251;
+    }
+    bool urgent = ahead > 0.0f;
+    reinterpret_cast<CUnkEngineUser*>(m_user)->Unk0x0051adf0(p_car, reinterpret_cast<void*>(1), id, urgent, volume,
+                                                             pitch, 10000.0f, 1);
 }
 
 // GLOBAL: KNIGHTRIDER 0x0065bdac
