@@ -8,19 +8,12 @@
 class CUnkHeldFont : public CDaviRC {
 };
 
-// The base of the property; its constructor is not written yet.
+// The base of the property; its constructor is in menu_value_objects.cpp.
 class CUnkValue0x004a7fb0 {
 public:
     CUnkValue0x004a7fb0(const DaviString& p_name, CDaviRCPtr<CUnkHeldFont> p_value, bool p_flag);
     virtual ~CUnkValue0x004a7fb0();
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004a7fb0
-CUnkValue0x004a7fb0::CUnkValue0x004a7fb0(const DaviString& p_name, CDaviRCPtr<CUnkHeldFont> p_value, bool p_flag)
-{
-}
-#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x00611750
 class CDaviMenuPropertyFont : public CUnkValue0x004a7fb0 {
