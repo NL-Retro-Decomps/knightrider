@@ -510,7 +510,6 @@ public:
 };
 
 // The vehicle of the physics: CPhysicalVehicle is the game's name (from its RTTI), the member names are ours.
-// VTABLE: KNIGHTRIDER 0x00613740
 class CPhysicalVehicle : public CPhysicalObject {
 public:
     CPhysicalVehicle();
