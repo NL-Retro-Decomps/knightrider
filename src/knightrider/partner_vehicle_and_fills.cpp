@@ -149,12 +149,29 @@ public:
     int m_unk0x00[0xf];
 };
 
-class CVehicleControllerStrategy {
+// VTABLE: KNIGHTRIDER 0x006150d4
+class CVehicleControllerStrategy : public CDaviRC {
 public:
     CVehicleControllerStrategy(int p_unk);
     virtual ~CVehicleControllerStrategy();
 
-    char m_unk0x04[0x7c];
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    bool m_unk0x18;
+    float m_unk0x1c;
+    int m_unk0x20;
+    bool m_unk0x24;
+    bool m_unk0x25;
+    bool m_unk0x26;
+    int m_unk0x28;
+    CUnkQuad m_unk0x2c;
+    int m_unk0x68;
+    int m_unk0x6c;
+    int m_unk0x70;
+    int m_unk0x74;
+    CDaviRCPtr<CDaviRC> m_unk0x78[2];
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f8d8
@@ -179,7 +196,13 @@ CKRVehicleControllerStrategy::CKRVehicleControllerStrategy(int p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0050b9f0
+// FUNCTION: KNIGHTRIDER 0x0050b9f0
 CVehicleControllerStrategy::CVehicleControllerStrategy(int p_unk)
+    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false), m_unk0x1c(1.0f), m_unk0x20(0),
+      m_unk0x24(false), m_unk0x25(false), m_unk0x26(false), m_unk0x28(p_unk), m_unk0x68(0), m_unk0x6c(0),
+      m_unk0x70(0), m_unk0x74(1)
 {
+    for (int i = 0; i < 2; i++) {
+        m_unk0x78[i] = 0;
+    }
 }

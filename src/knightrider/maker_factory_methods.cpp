@@ -890,25 +890,18 @@ CDaviRaceGameObjectAnimation* CDaviRaceGameObjectAnimationType::Unk0x0052c660(
     return object;
 }
 
-// What the water object is built from; its constructor is not written yet.
-struct CUnkWaterMaker {
-    CUnkWaterMaker(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d);
+// The water object; its constructor is in davi_game_object_water.cpp.
+struct CDaviGameObjectWater {
+    CDaviGameObjectWater(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d);
 
     char m_unk0x00[0x3c];
     int m_unk0x3c; // 0x3c
     char m_unk0x40[0xf8 - 0x40];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052c100
-CUnkWaterMaker::CUnkWaterMaker(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d)
-{
-}
-#pragma auto_inline(on)
-
 class CDaviGameObjectWaterType : public CUnk0x004bdeb0 {
 public:
-    CUnkWaterMaker* Unk0x0052bff0(
+    CDaviGameObjectWater* Unk0x0052bff0(
         CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
@@ -918,13 +911,13 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052bff0
-CUnkWaterMaker* CDaviGameObjectWaterType::Unk0x0052bff0(
+CDaviGameObjectWater* CDaviGameObjectWaterType::Unk0x0052bff0(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
 {
     DaviString name = DaviString::Format("%s%_d", Unk0x0048dda0(p_state.Get()).Text(), Number());
     IniSection* settings = reinterpret_cast<IniSection*>(
         reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210(CUnkStatics0x0052be50::s_unk0x0065c37c.Text()));
-    CUnkWaterMaker* object = new CUnkWaterMaker(&name,
+    CDaviGameObjectWater* object = new CDaviGameObjectWater(&name,
         this,
         settings->GetFloatOrAdd("waveamp", 5.0f),
         settings->GetFloatOrAdd("wavetime", 5.0f),

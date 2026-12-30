@@ -24,18 +24,27 @@ struct CUnkWaterObject {
 
 class CDaviGameObject {
 public:
+    CDaviGameObject(void* p_name, void* p_type); // game_object_constructor.cpp
     virtual ~CDaviGameObject();
 };
 
 // VTABLE: KNIGHTRIDER 0x006161e8
 class CDaviGameObjectWater : public CDaviGameObject {
 public:
-    CDaviGameObjectWater(); // only so that the compiler writes the table
+    CDaviGameObjectWater(void* p_name, void* p_type, float p_a, float p_b, float p_c, float p_d);
 
     char m_unk0x04[0xc4 - 4];
-    char m_unk0xc4[0xd4 - 0xc4];
+    float m_unk0xc4;                        // name guessed
+    float m_unk0xc8;
+    float m_unk0xcc;
+    bool m_unk0xd0;
     DaviArray<void*> m_unk0xd4;             // name guessed
     CDaviRCPtr<CUnkWaterObject> m_unk0xe0;  // name guessed
+    int m_unk0xe4;
+    float m_unk0xe8;
+    float m_unk0xec;
+    float m_unk0xf0;
+    float m_unk0xf4;
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x0052c1a0
