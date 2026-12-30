@@ -113,7 +113,6 @@ struct CUnkWindowNumbers {
 };
 
 // The class between, whose destructor is put in place.
-// VTABLE: KNIGHTRIDER 0x00611060
 class CUnkWindowMiddle : public CDaviMenuNode {
 public:
     virtual ~CUnkWindowMiddle() {}
