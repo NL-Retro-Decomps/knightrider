@@ -85,6 +85,19 @@ float CLeaf0x004023f0::Unk0x004023f0()
     return sqrt(m_unk0x00 * m_unk0x00 + m_unk0x04 * m_unk0x04 + m_unk0x08 * m_unk0x08);;
 }
 
+class CLeaf0x00402420 { // name guessed
+public:
+    CLeaf0x00402420* Unk0x00402420(unsigned char p_flags); // name guessed
+};
+
+// FUNCTION: KNIGHTRIDER 0x00402420
+CLeaf0x00402420* CLeaf0x00402420::Unk0x00402420(unsigned char p_flags)
+{
+    *(int*)this = 0x60e42c;
+    if (p_flags & 1) operator delete(this);
+    return this;
+}
+
 
 
 
