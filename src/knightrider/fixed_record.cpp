@@ -2,6 +2,36 @@
 
 #include "fixed_record.h"
 
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(
+    CDaviRCPtr<CDaviRC>* p_first,
+    CDaviRCPtr<CDaviRC>* p_last,
+    CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+// The row of the properties, as DaviArray with everything put in place.
+struct CUnkPropertyRow {
+    void Add(const CDaviRCPtr<CFixedProperty>& p_property)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CFixedProperty>(p_property);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 #pragma auto_inline(off)
 
 // FUNCTION: KNIGHTRIDER 0x0043eef0
@@ -55,11 +85,11 @@ CFixedRecord::CFixedRecord()
     }
 }
 
-// STUB: KNIGHTRIDER 0x0043fa20
+// FUNCTION: KNIGHTRIDER 0x0043fa20
 CDaviRCPtr<CFixedProperty> CFixedRecord::Add(const DaviString& p_name, const CFixedPropertyType& p_type)
 {
     CDaviRCPtr<CFixedProperty> property = p_type.Create(p_name);
-    m_properties.Add(property);
+    reinterpret_cast<CUnkPropertyRow*>(&m_properties)->Add(property);
     return property;
 }
 
