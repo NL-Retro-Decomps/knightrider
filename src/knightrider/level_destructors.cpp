@@ -67,6 +67,14 @@ struct CUnkHolder {
 
 // The same as in row_growth_and_walks.cpp.
 struct CUnkAttachedPtr {
+    void Empty()
+    {
+        CDaviRC* object = reinterpret_cast<CDaviRC*>(m_object);
+        if (object) {
+            object->Release();
+        }
+        m_object = 0;
+    }
     ~CUnkAttachedPtr()
     {
         if (m_object) {
@@ -127,14 +135,10 @@ CGOSpawner::~CGOSpawner()
 {
     if (m_unk0xd4.m_object) {
         reinterpret_cast<CDaviRC*>(m_unk0xd4.m_object)->Release();
-        m_unk0xd4.m_object = 0;
     }
+    m_unk0xd4.m_object = 0;
     for (int i = 0; i < m_unk0xd8.Count(); i++) {
-        CUnkAttachedPtr& item = m_unk0xd8[i];
-        if (item.m_object) {
-            reinterpret_cast<CDaviRC*>(item.m_object)->Release();
-            item.m_object = 0;
-        }
+        m_unk0xd8[i].Empty();
     }
     m_unk0xd8.Clear(false);
 }
