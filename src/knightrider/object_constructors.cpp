@@ -2,6 +2,7 @@
 // others are the game's (from its RTTI); member names are ours. The classes are declared here with their base,
 // and with their size only in the files that create them.
 
+#include "davi_array.h"
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
 #include "davi_string.h"
@@ -53,6 +54,17 @@ public:
 
     int m_unk0xc4;
     int m_unk0xc8;
+};
+
+class CFixedProperty;
+
+// The counted pointer to a property; its destructor is called, not put in place.
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr();
+
+    CFixedProperty* m_object;
 };
 
 // VTABLE: KNIGHTRIDER 0x0061402c
@@ -163,21 +175,22 @@ CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
 class CEffectGlowableTextureType;
 class CDGOTriggerVehicleRespawnType;
 
+// SYNTHETIC: KNIGHTRIDER 0x004f0ad0
+// CEffectGlowableTexture::`scalar deleting destructor'
+
 // The two class names are the game's (from its RTTI); the factories in object_factories3.cpp make them.
 // VTABLE: KNIGHTRIDER 0x006144d8
 class CEffectGlowableTexture : public CEffect {
 public:
     CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type);
 
-    int m_unk0xd4;
-    int m_unk0xd8;
-    int m_unk0xdc;
-    int m_unk0xe0;
+    CDaviRCPtr<CDaviRC> m_unk0xd4;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0xd8;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f0a90
 CEffectGlowableTexture::CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
+    : CEffect(p_unk, p_type), m_unk0xd4(0)
 {
 }
 
@@ -278,6 +291,7 @@ extern const float g_unk0x00613b5c;
 
 class CEffectAnimationControllerType;
 
+// VTABLE: KNIGHTRIDER 0x006140ac
 // VTABLE: KNIGHTRIDER 0x006140ac
 class CEffectAnimationController : public CEffect {
 public:

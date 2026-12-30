@@ -1,6 +1,9 @@
 // Constructors of types that give their base a name. The class names are the game's (from its RTTI), except
 // the CUnk ones; the member names are ours and a 4 byte value is written as int.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "object_types.h"
 
 // three members that are set to zero together
@@ -14,8 +17,11 @@ class CGOLanternType : public CDaviGameObjectType {
 public:
     CGOLanternType();
 
-    CUnkZeros m_unk0x34;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x34;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0052cc80
+// CGOLanternType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0052cc40
 CGOLanternType::CGOLanternType() : CDaviGameObjectType("Lantern")
