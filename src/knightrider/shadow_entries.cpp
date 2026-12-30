@@ -130,3 +130,22 @@ void Unk0x004a8df0(DaviArray<CUnkShadowHolder>& p_row, int p_index, int p_count)
 }
 
 template class DaviArray<CUnkShadowHolder>;
+
+// VTABLE: KNIGHTRIDER 0x00612a04
+class CUnkShadowedPoint {
+public:
+    CUnkShadowedPoint();
+    virtual ~CUnkShadowedPoint() {}
+
+    char m_unk0x04[0x2c];
+    DaviArray<CUnkShadowHolder> m_holders;     // 0x30
+    CDaviRCPtr<CUnkPlainShadow> m_shape;       // 0x3c
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x004ab550
+// CUnkShadowedPoint::`scalar deleting destructor'
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CUnkShadowedPoint::CUnkShadowedPoint()
+{
+}
