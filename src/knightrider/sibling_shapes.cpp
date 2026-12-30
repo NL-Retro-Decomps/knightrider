@@ -1866,6 +1866,58 @@ struct CUnkCountdown {
         m_speed = 1.0f;
         m_running = true;
     }
+
+    // Gives false when the time is up. A time to run of -1 never ends.
+    __forceinline bool Step(float p_now)
+    {
+        bool running = true;
+        if (m_time != g_unk0x00613b5c) {
+            if (m_previous == g_unk0x00613b5c) {
+                m_previous = p_now + m_time;
+                m_speed = 1.0f;
+            }
+            else if (p_now > m_previous) {
+                m_speed = 0.0f;
+                running = false;
+            }
+            else if (m_time > 0.0f) {
+                m_speed = (m_previous - p_now) / m_time;
+            }
+            else {
+                m_speed = 0.0f;
+            }
+        }
+        m_running = running;
+        return running;
+    }
+};
+
+struct CUnkFadeTarget {
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60(void* p_from, int p_unk); // vtable+0x60
 };
 
 class CUnkTreeNode {
@@ -1914,12 +1966,38 @@ extern const float g_unk0x0060e420;
 class CUnkFadingEffect {
 public:
     void Unk0x004ea450();
+    void Unk0x004ea5d0(void* p_from, float p_now, bool p_show);
 
     char m_unk0x00[0xe4];
     int m_phase;               // 0xe4
     CUnkCountdown m_countdown; // 0xe8
     float m_duration;          // 0xf8
 };
+
+// Goes through the steps of the fade: in, full, out and gone.
+// FUNCTION: KNIGHTRIDER 0x004ea5d0
+void CUnkFadingEffect::Unk0x004ea5d0(void* p_from, float p_now, bool p_show)
+{
+    if (m_phase != 3) {
+        if (m_phase == 0) {
+            if (!m_countdown.Step(p_now)) {
+                m_phase = 1;
+                *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x108) = 0;
+                m_countdown.Start(g_unk0x00613b5c);
+            }
+        }
+        else if (m_phase == 2) {
+            if (!m_countdown.Step(p_now)) {
+                m_countdown.Start(g_unk0x00613b5c);
+                m_phase = 3;
+                reinterpret_cast<CEffect*>(this)->Unk0x004e9050(false, false);
+            }
+        }
+        if (p_show) {
+            (*reinterpret_cast<CUnkFadeTarget**>(reinterpret_cast<char*>(this) + 0x98))->Unk0x60(p_from, 1);
+        }
+    }
+}
 
 // Starts the fade out, for what is left of it when it is still fading in.
 // FUNCTION: KNIGHTRIDER 0x004ea450
