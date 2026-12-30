@@ -67,3 +67,5 @@ CUnkNamedFlag& CUnkNamedFlag::Unk0x0053aa70(const CUnkNamedFlag& p_other)
     return *this;
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x0043cab0
+// CUnkNumberedName::`scalar deleting destructor'
