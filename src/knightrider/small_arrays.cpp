@@ -2,8 +2,14 @@
 
 #include <string.h>
 
+// A method that does not use its object.
+class CUnkPlaceSaver {
+public:
+    int Unk0x004180e0(int p_level);
+};
+
 // FUNCTION: KNIGHTRIDER 0x004180e0
-int __stdcall Unk0x004180e0(int p_level)
+int CUnkPlaceSaver::Unk0x004180e0(int p_level)
 {
     switch (p_level) {
     case 0:
