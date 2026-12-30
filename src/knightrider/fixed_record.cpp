@@ -93,5 +93,9 @@ CDaviRCPtr<CFixedProperty> CFixedRecord::Add(const DaviString& p_name, const CFi
     return property;
 }
 
+// The deleting destructor inlines Clear and DestroyItems, but not the
+// CDaviRCPtr destructor inside the loop, at this depth.
+#pragma inline_depth(5)
+
 // SYNTHETIC: KNIGHTRIDER 0x0043f9a0
 // CFixedRecord::`scalar deleting destructor'
