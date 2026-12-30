@@ -8,6 +8,7 @@
 
 class CDaviGameState : public CDaviRC {
 public:
+    bool Unk0x004bec10(int p_unk0, int p_unk1, int p_unk2);
     bool Unk0x004bed80(int p_unk0, int p_unk1, int p_unk2);
     bool Unk0x004beef0(int p_unk0, int p_unk1, int p_unk2);
     bool Unk0x004bf070(int p_unk0, int p_unk1, int p_unk2);
@@ -41,7 +42,9 @@ public:
 
     bool Unk0x0041a370(int p_unk0);
     bool Unk0x0041a3a0(int p_unk0);
+    bool Unk0x0041ae00(int p_unk0, const CUnkEventRef& p_event);
     bool Unk0x0041ae50(int p_unk0, const CUnkEventRef& p_event);
+    bool Unk0x00483d60(int p_unk0, const CUnkEventRef& p_event);
     bool Unk0x0041ae90(int p_unk0, int p_unk1);
     bool Unk0x0041aec0(int p_unk0, int p_unk1);
     bool Unk0x0041aef0(int p_unk0, int p_unk1);
@@ -65,6 +68,16 @@ bool CUnkStateWindow::Unk0x0041a370(int p_unk0)
 bool CUnkStateWindow::Unk0x0041a3a0(int p_unk0)
 {
     return Unk0x00419eb0()->Unk0x004bf7b0(p_unk0, Unk0x0041a5b0(false));
+}
+
+// FUNCTION: KNIGHTRIDER 0x0041ae00
+bool CUnkStateWindow::Unk0x0041ae00(int p_unk0, const CUnkEventRef& p_event)
+{
+    if (p_event.m_kind->m_code == 0x28) {
+        return Unk0x00483d60(p_unk0, p_event);
+    }
+    Unk0x00419eb0()->Unk0x004bec10(p_unk0, reinterpret_cast<int>(&p_event), Unk0x0041a5b0(false));
+    return true;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041ae50
@@ -121,3 +134,12 @@ int CUnkStateWindow::Unk0x0041a5b0(bool p_unk)
 {
     return 0;
 }
+
+// Not written yet; here so that the call above has its name.
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00483d60
+bool CUnkStateWindow::Unk0x00483d60(int p_unk0, const CUnkEventRef& p_event)
+{
+    return false;
+}
+#pragma auto_inline(on)

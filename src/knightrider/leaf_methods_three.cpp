@@ -10466,3 +10466,30 @@ void CUnkToggledParts::Unk0x004e90d0(int p_from, const DaviString& p_name)
     reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(reinterpret_cast<void*>(p_from), word);
 }
 #pragma auto_inline(on)
+
+class CUnkVoiceSender {
+public:
+    void Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1);
+};
+
+class CUnkVoiceRelayTwo {
+public:
+    void Unk0x004b0830(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1);
+
+    char m_unk0x00[0x14];
+    CUnkVoiceSender* m_sender; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b0830
+void CUnkVoiceRelayTwo::Unk0x004b0830(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1)
+{
+    m_sender->Unk0x004aeb30(p_voice, p_unk0, p_unk1);
+}
+
+// Not written yet; here so that the call above has its name.
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004aeb30
+void CUnkVoiceSender::Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1)
+{
+}
+#pragma auto_inline(on)
