@@ -501,11 +501,6 @@ CGOSpawnerType::~CGOSpawnerType()
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052b8f0
-CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0052ea20
 // CDaviGameObjectTrigger::`scalar deleting destructor'
 #pragma auto_inline(on)

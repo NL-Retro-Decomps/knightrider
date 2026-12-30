@@ -79,7 +79,7 @@ CAppAIVehicleCollisionHandler::CAppAIVehicleCollisionHandler(void* p_owner)
 class CUnkObject0x00488e60 {
 public:
     CUnkObject0x00488e60(bool p_first, bool p_second);
-    virtual void Unk0x00() {}
+    virtual ~CUnkObject0x00488e60(); // geometry_cache_end.cpp
 
     int m_unk0x04;
     int m_unk0x08;
