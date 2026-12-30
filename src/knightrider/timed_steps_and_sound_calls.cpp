@@ -103,9 +103,7 @@ public:
 struct CUnkGaugeOwner {
     char m_unk0x00[0x3b4];
     CUnkGauge m_gauge; // 0x3b4
-    char m_unk0x3b5[0x3c8 - 0x3b5];
-    float Value() const { return m_value; }
-    float m_value; // 0x3c8
+    float Value() const { return m_gauge.m_rate; } // 0x3c8
 };
 
 struct CUnkGaugeEvent {
