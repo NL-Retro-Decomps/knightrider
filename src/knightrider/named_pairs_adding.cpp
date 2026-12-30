@@ -84,14 +84,11 @@ int CUnkNamedList::Unk0x004efbb0(CUnkPairSection* p_section, int p_unk)
         int index = Unk0x004efb60(name);
         if (index < 0) {
             CUnkRowObject* row = reinterpret_cast<CUnkRowObject*>(new CUnkNamed0x004efae0(name, value));
-            int next;
             {
                 CDaviRCPtr<CUnkRowObject> entry(row);
-                // counted before the row is added, and stored once the pointer is gone, as in the original
-                next = added + 1;
                 m_entries.Append(entry);
             }
-            added = next;
+            added++;
         }
         else {
             strcmpi(reinterpret_cast<CUnkNamed0x004efae0*>(m_entries[index].Get())->m_second.Text(), value.Text());

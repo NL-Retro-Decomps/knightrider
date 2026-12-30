@@ -70,34 +70,6 @@ CEffectParticleLaunchPadParticle::CEffectParticleLaunchPadParticle()
 // SYNTHETIC: KNIGHTRIDER 0x004f1ec0
 // CEffectParticleLaunchPadParticle::`scalar deleting destructor'
 
-// VTABLE: KNIGHTRIDER 0x0061454c
-class CEffectParticleLaunchPadNode : public CEffectParticleLaunchPad {
-public:
-    CEffectParticleLaunchPadNode(CDaviRC* p_node, CDaviRC* p_unk);
-
-    CDaviRCPtr<CDaviRC> m_node; // 0x88
-};
-
-// FUNCTION: KNIGHTRIDER 0x004f1810
-CEffectParticleLaunchPadNode::CEffectParticleLaunchPadNode(CDaviRC* p_node, CDaviRC* p_unk)
-    : CEffectParticleLaunchPad(p_unk), m_node(p_node)
-{
-}
-
-// VTABLE: KNIGHTRIDER 0x00614568
-class CEffectParticleLaunchPadGeometry : public CEffectParticleLaunchPad {
-public:
-    CEffectParticleLaunchPadGeometry(CDaviRC* p_geometry, CDaviRC* p_unk);
-
-    CDaviRCPtr<CDaviRC> m_geometry; // 0x88
-};
-
-// FUNCTION: KNIGHTRIDER 0x004f18d0
-CEffectParticleLaunchPadGeometry::CEffectParticleLaunchPadGeometry(CDaviRC* p_geometry, CDaviRC* p_unk)
-    : CEffectParticleLaunchPad(p_unk), m_geometry(p_geometry)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004f1e80
 CEffectParticleLaunchPadParticle::CEffectParticleLaunchPadParticle(CDaviRC* p_particle, CDaviRC* p_unk)
     : CEffectParticleLaunchPad(p_unk), m_unk0x88(p_particle)

@@ -80,7 +80,21 @@ struct CUnkKeyAndRef {
 // SYNTHETIC: KNIGHTRIDER 0x0043cae0
 // CUnkKeyAndRef::`scalar deleting destructor'
 
+// The growth rule as the original has it in this row.
+template <>
+inline int DaviArray<CUnkKeyAndRef>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (m_count > extra ? m_count : extra);
+    if (capacity > 0x0fffffff) {
+        capacity = 0x0fffffff;
+    }
+    return capacity;
+}
+
 // A row that grows destroys its old items through that function.
+// TEMPLATE: KNIGHTRIDER 0x0043b850
+// DaviArray<CUnkKeyAndRef>::Add
 template class DaviArray<CUnkKeyAndRef>;
 
 // The engine's counted pointer, whose object does not mark its count.
