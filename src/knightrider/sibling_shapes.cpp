@@ -197,24 +197,6 @@ CVehicleSireneAdapter* Unk0x00514b80(const DaviString& p_name)
     return new CVehicleSireneAdapter(p_name);
 }
 
-class CUnkDriverGoal {
-public:
-    CUnkDriverGoal(int p_first, int p_second, int p_third);
-
-    char m_unk0x00[0x80];
-};
-
-// STUB: KNIGHTRIDER 0x00523990
-CUnkDriverGoal::CUnkDriverGoal(int p_first, int p_second, int p_third)
-{
-}
-
-// FUNCTION: KNIGHTRIDER 0x00523f60
-CUnkDriverGoal* Unk0x00523f60(int p_first, int p_second, int p_third)
-{
-    return new CUnkDriverGoal(p_first, p_second, p_third);
-}
-
 class CFormDifficulty {
     friend class CUnkShownForm;
     bool Unk0x0053e320();
@@ -2394,4 +2376,71 @@ float CUnkRevCurve::Unk0x0042ab00() const
     float t = (ratio - m_from) / (float)fabs(m_until - m_from);
     float low = m_low;
     return low - (float)fabs(low - m_high) * t;
+}
+
+// The goal made from three values. The names are ours.
+struct CUnkGoalCountdown {
+    CUnkGoalCountdown() : m_time(g_unk0x00613b5c), m_from(g_unk0x00613b5c), m_duration(1.0f), m_unk0x0c(true) {}
+
+    float m_time;
+    float m_from;
+    float m_duration;
+    bool m_unk0x0c;
+};
+
+// The class between the goal and the goal it makes is ours: it has its own table.
+class CUnkDriverGoalBase : public CAIGoal {
+public:
+    CUnkDriverGoalBase(int p_first, int p_second, int p_third)
+        : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_third), m_unk0x10(0.35f), m_unk0x14(0.7f),
+          m_unk0x18(50.0f), m_unk0x1c(20.0f), m_unk0x20(100.0f), m_unk0x24(2.0f), m_unk0x28(false), m_unk0x29(true),
+          m_unk0x2a(true), m_unk0x40(p_second), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(false),
+          m_unk0x74(0), m_unk0x78(0), m_unk0x7c(0)
+    {
+    }
+    virtual ~CUnkDriverGoalBase();
+
+    int m_unk0x0c;
+    float m_unk0x10;
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    bool m_unk0x28;
+    bool m_unk0x29;
+    bool m_unk0x2a;
+    char m_unk0x2b[0x40 - 0x2b];
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    bool m_unk0x50;
+    CUnkGoalCountdown m_first;  // 0x54
+    CUnkGoalCountdown m_second; // 0x64
+    int m_unk0x74;
+    int m_unk0x78;
+    int m_unk0x7c;
+};
+
+class CUnkDriverGoal : public CUnkDriverGoalBase {
+public:
+    CUnkDriverGoal(int p_first, int p_second, int p_third);
+    virtual ~CUnkDriverGoal();
+
+    void Unk0x00523a60(); // driver_settings.cpp
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00523990
+CUnkDriverGoal::CUnkDriverGoal(int p_first, int p_second, int p_third)
+    : CUnkDriverGoalBase(p_first, p_second, p_third)
+{
+    Unk0x00523a60();
+}
+
+// FUNCTION: KNIGHTRIDER 0x00523f60
+CUnkDriverGoal* Unk0x00523f60(int p_first, int p_second, int p_third)
+{
+    return new CUnkDriverGoal(p_first, p_second, p_third);
 }
