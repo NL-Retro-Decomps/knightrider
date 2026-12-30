@@ -149,7 +149,6 @@ public:
     int m_unk0x00[0xf];
 };
 
-// VTABLE: KNIGHTRIDER 0x006150d4
 class CVehicleControllerStrategy : public CDaviRC {
 public:
     CVehicleControllerStrategy(int p_unk);

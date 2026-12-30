@@ -57,7 +57,6 @@ CGOMine::CGOMine(void* p_name, void* p_type)
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x0060f118
 class CGOCustomTrafficController : public CDaviGameObject {
 public:
     CGOCustomTrafficController(void* p_name, void* p_type);
