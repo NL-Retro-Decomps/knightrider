@@ -6,7 +6,7 @@
 
 #include <math.h>
 
-#include <new>
+#include "davi_array.h"
 
 #pragma auto_inline(off)
 
