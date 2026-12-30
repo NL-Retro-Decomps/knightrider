@@ -897,27 +897,6 @@ CDaviIOAction::~CDaviIOAction()
 // CDaviIOAction::`scalar deleting destructor'
 
 
-// STUB: KNIGHTRIDER 0x0050a050
-CDaviIOProperty::~CDaviIOProperty()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004c7880
-// CDaviIOProperty::`scalar deleting destructor'
-
-class CPhysicalRayController {
-public:
-    virtual ~CPhysicalRayController();
-};
-
-// STUB: KNIGHTRIDER 0x004cd5c0
-CPhysicalRayController::~CPhysicalRayController()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cd620
-// CPhysicalRayController::`scalar deleting destructor'
-
 class NiDaviPhysicsStreamable {
 public:
     virtual ~NiDaviPhysicsStreamable();
