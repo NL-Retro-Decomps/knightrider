@@ -1,5 +1,6 @@
 // Rows that grow or are copied, and two walks over lists. All names are ours unless noted.
 
+#include "davi_string.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -314,4 +315,82 @@ void CUnkItemKeeper::Unk0x0051c3a0(int p_unk0, int p_unk1)
 {
     m_last = new CUnkKeptItem(p_unk0, p_unk1, 0, 0);
     m_items.Add(m_last);
+}
+
+// A base without members, which this compiler still copies as one byte.
+struct CUnkNoMembers {};
+
+// A row of words that copies itself in memory of exactly its size.
+struct CUnkWordRow : public DaviArray<int> {
+    CUnkWordRow(const CUnkWordRow& p_other)
+    {
+        int count = p_other.m_count;
+        if (count) {
+            m_items = (int*) operator new(count * sizeof(int));
+            m_capacity = count;
+            CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+            m_count = p_other.m_count;
+        }
+    }
+};
+
+class CUnkNamedWords : public CUnkNoMembers {
+public:
+    CUnkNamedWords(const CUnkNamedWords& p_other);
+
+    DaviString m_name;  // 0x00
+    CUnkWordRow m_words; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x00518240
+CUnkNamedWords::CUnkNamedWords(const CUnkNamedWords& p_other)
+    : CUnkNoMembers(p_other), m_name(p_other.m_name), m_words(p_other.m_words)
+{
+}
+
+struct CUnkNamedValues : public CUnkNoMembers {
+    DaviString m_name;     // 0x00
+    CUnkValueRow m_values; // 0x04
+};
+
+// TEMPLATE: KNIGHTRIDER 0x00518960
+// DaviArray<CUnkNamedValues>::Reserve
+template class DaviArray<CUnkNamedValues>;
+
+struct CUnkNamedEntry : public CUnkNoMembers {
+    int m_unk0x00;
+    int m_unk0x04;
+    DaviString m_name; // 0x08
+    CUnkPoint m_point; // 0x0c
+    int m_unk0x18;
+};
+
+// TEMPLATE: KNIGHTRIDER 0x005183b0
+// DaviArray<CUnkNamedEntry>::Reserve
+template class DaviArray<CUnkNamedEntry>;
+
+// A row of counted pointers that copies itself in memory of exactly its size.
+struct CUnkPointerRow : public CUnkNoMembers, public DaviArray<CDaviRCPtr<CDaviRC> > {
+    CUnkPointerRow(const CUnkPointerRow& p_other) : CUnkNoMembers(p_other)
+    {
+        int count = p_other.m_count;
+        if (count) {
+            m_items = (CDaviRCPtr<CDaviRC>*) operator new(count * sizeof(CDaviRCPtr<CDaviRC>));
+            m_capacity = count;
+            CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+            m_count = p_other.m_count;
+        }
+    }
+};
+
+// Moves rows of counted pointers to memory that holds none yet, and gives the end of the copy.
+// FUNCTION: KNIGHTRIDER 0x004c94c0
+CUnkPointerRow* Unk0x004c94c0(CUnkPointerRow* p_from, CUnkPointerRow* p_end, CUnkPointerRow* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkPointerRow(*p_from);
+        p_from->~CUnkPointerRow();
+        p_to++;
+    }
+    return p_to;
 }
