@@ -825,16 +825,6 @@ void CUnkFormSetting::Unk0x00532050(const int* p_value)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053baa0
-void CUnkFormSlider::Unk0x0053baa0(float p_value)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0053baf0
-void CUnkFormSlider::Unk0x0053baf0(float p_value)
-{
-}
-
 class CUnkCallee0x0053b9a0 {
 public:
     bool Unk0x0053b9a0(int p_unk);

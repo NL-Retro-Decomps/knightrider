@@ -209,10 +209,25 @@ int CUnkSaveArchive::Unk0x00481d70(int p_file)
     return -13;
 }
 
-// STUB: KNIGHTRIDER 0x00481dd0
+// The image library's close of an open file; only declared here.
+class CUnkImageFile {
+public:
+    int Unk0x005bb8f0();
+};
+
+// FUNCTION: KNIGHTRIDER 0x00481dd0
 int CUnkSaveArchive::Unk0x00481dd0(int p_file)
 {
-    return 0;
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    if (p_file >= 0 && p_file <= 31 && state->m_slots[p_file].m_used) {
+        return reinterpret_cast<CUnkImageFile*>(state->m_slots[p_file].m_used)->Unk0x005bb8f0();
+    }
+    reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Invalid handle.");
+    return -13;
 }
 
 // STUB: KNIGHTRIDER 0x00481be0
