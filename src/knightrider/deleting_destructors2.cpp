@@ -903,12 +903,54 @@ CDaviNiCorona::~CDaviNiCorona()
 // SYNTHETIC: KNIGHTRIDER 0x005ff150
 // CDaviNiCorona::`scalar deleting destructor'
 
-class CDaviNiDynamicProjectedShadowQuad {
+// The object a corona's pointer refers to, and what stands between them.
+class CUnkShadowTarget {
 public:
-    virtual ~CDaviNiDynamicProjectedShadowQuad();
+    virtual void Delete(int p_flags);
+
+    CDaviRC* m_proxy; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x006007c0
+class CUnkShadowProxy : public CDaviRC {
+public:
+    CUnkShadowTarget* m_object; // 0x08
+};
+
+// A pointer that has its object deleted when only one other still keeps it.
+struct CUnkShadowTargetPointer {
+    ~CUnkShadowTargetPointer()
+    {
+        if (m_proxy.Get() && m_proxy->m_object) {
+            CUnkShadowTarget* object = m_proxy->m_object;
+            if (object->m_proxy && object->m_proxy->Refs() - 1 == 1) {
+                object->Delete(1);
+            }
+        }
+    }
+
+    CDaviRCPtr<CUnkShadowProxy> m_proxy; // 0x00
+};
+
+// VTABLE: KNIGHTRIDER 0x0061bb8c
+class CUnkProjectedShadowBase {
+public:
+    virtual ~CUnkProjectedShadowBase() {}
+
+    char m_unk0x04[0x48 - 0x04];
+    CUnkShadowTargetPointer m_target; // 0x48
+};
+
+// VTABLE: KNIGHTRIDER 0x0061bb78
+class CDaviNiDynamicProjectedShadowQuad : public CUnkProjectedShadowBase {
+public:
+    virtual ~CDaviNiDynamicProjectedShadowQuad();
+
+    char m_unk0x4c[0x90 - 0x4c];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x90; // 0x90
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x94; // 0x94
+};
+
+// FUNCTION: KNIGHTRIDER 0x006007c0
 CDaviNiDynamicProjectedShadowQuad::~CDaviNiDynamicProjectedShadowQuad()
 {
 }
@@ -976,16 +1018,22 @@ CDaviNiDynamicShadow::CDaviNiDynamicShadow()
 {
 }
 
-class CDaviNiDynamicShadowMap {
+// VTABLE: KNIGHTRIDER 0x0061bba4
+class CDaviNiDynamicShadowMap : public CUnkProjectedShadowBase {
 public:
     virtual ~CDaviNiDynamicShadowMap();
 
-    char m_unk0x04[0x9c];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x4c; // 0x4c
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x50;
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x54;
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x58;
+    char m_unk0x5c[0xa0 - 0x5c];
 };
 
-// STUB: KNIGHTRIDER 0x006028e0
+// FUNCTION: KNIGHTRIDER 0x006028e0
 CDaviNiDynamicShadowMap::~CDaviNiDynamicShadowMap()
 {
+    m_unk0x4c = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x006027a0
@@ -1029,14 +1077,34 @@ CDaviNiRealDynamicShadowMap::~CDaviNiRealDynamicShadowMap()
 // SYNTHETIC: KNIGHTRIDER 0x00603f90
 // CDaviNiRealDynamicShadowMap::`scalar deleting destructor'
 
-class CDaviNiDynamicShadowVolume {
+// The mesh of a shadow volume, as far as it is destroyed here.
+class CUnk0x00605f70 {
 public:
-    virtual ~CDaviNiDynamicShadowVolume();
+    void Unk0x00605f70(); // handlers_and_factories.cpp
 };
 
-// STUB: KNIGHTRIDER 0x00608360
+// VTABLE: KNIGHTRIDER 0x0061bc18
+class CDaviNiDynamicShadowVolume : public CUnkProjectedShadowBase {
+public:
+    virtual ~CDaviNiDynamicShadowVolume();
+
+    char m_unk0x4c[0x6c - 0x4c];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x6c; // 0x6c
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x70; // 0x70
+    char m_unk0x74[0x80 - 0x74];
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x80; // 0x80
+    char m_unk0x84[0xa0 - 0x84];
+    CUnk0x00605f70* m_mesh; // 0xa0
+};
+
+// FUNCTION: KNIGHTRIDER 0x00608360
 CDaviNiDynamicShadowVolume::~CDaviNiDynamicShadowVolume()
 {
+    CUnk0x00605f70* mesh = m_mesh;
+    if (mesh) {
+        mesh->Unk0x00605f70();
+        operator delete(mesh);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00608340
