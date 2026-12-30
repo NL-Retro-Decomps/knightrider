@@ -1,5 +1,9 @@
 // The update of the sounds of a vehicle. CAudibleVehicle is the game's name (from its RTTI); the other names are ours.
 
+struct CUnkSoundPosition {
+    float m_axis[3];
+};
+
 class CUnkPlayedSound {
 public:
     virtual void V00();
@@ -14,7 +18,7 @@ public:
     virtual void V24();
     virtual void V28();
     virtual void V2c();
-    virtual void V30();
+    virtual void Unk0x30(const CUnkSoundPosition* p_position);
     virtual void V34();
     virtual void V38();
     virtual void Unk0x3c(int p_step);
@@ -33,7 +37,7 @@ public:
     virtual void V00();
     virtual void V04();
     virtual void V08();
-    virtual void V0c();
+    virtual void Unk0x0c(const CUnkSoundPosition* p_position);
     virtual void Unk0x10(int p_step);
 
     char m_unk0x04[0x1c - 4];
@@ -46,8 +50,14 @@ public:
     char m_unk0x00[0x3c];
 };
 
+class CUnk0x004d6310 {
+public:
+    void Unk0x004d6310(int p_value); // leaf_methods_values.cpp
+};
+
 class CUnkSoundSlot {
 public:
+    void Unk0x004ff170(int p_unk); // leaf_methods_two.cpp
     void Unk0x004ff1a0(int p_unk); // leaf_methods_two.cpp
 
     int m_unk0x00[3];
@@ -55,7 +65,13 @@ public:
 
 class CAudibleVehicle {
 public:
+    void Unk0x004fcc20(const CUnkSoundPosition* p_position);
     void Unk0x004fcd80(int p_step);
+
+    void Place(int p_sound, const CUnkSoundPosition* p_position)
+    {
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[p_sound]->Unk0x30(p_position);
+    }
 
     void Play(int p_sound, int p_step)
     {
@@ -95,7 +111,45 @@ public:
     bool m_hasThird;                  // 0x1a3
     char m_unk0x1a4[0x1b0 - 0x1a4];   // 0x1a4
     int m_extra;                      // 0x1b0
+    int m_unk0x1b4;                   // 0x1b4
+    CUnkSoundPosition m_position;     // 0x1b8
 };
+
+// FUNCTION: KNIGHTRIDER 0x004fcc20
+void CAudibleVehicle::Unk0x004fcc20(const CUnkSoundPosition* p_position)
+{
+    if (m_heard && m_on && !m_paused) {
+        m_position = *p_position;
+        if (m_extra != -1) {
+            Place(m_extra, p_position);
+        }
+        if (m_extra != -1) {
+            Place(m_extra, p_position);
+        }
+        if (m_hasRoad) {
+            Place(m_road, p_position);
+            Place(m_engine, p_position);
+        }
+        if (m_hasDamage) {
+            if (m_grouped) {
+                reinterpret_cast<CUnk0x004d6310*>(&m_group)->Unk0x004d6310(reinterpret_cast<int>(p_position));
+            }
+            else {
+                m_single.Unk0x0c(p_position);
+            }
+        }
+        if (!m_slotOff && m_hasSlot) {
+            m_slot.Unk0x004ff170(reinterpret_cast<int>(p_position));
+        }
+        m_first.Unk0x0c(p_position);
+        if (m_hasSecond) {
+            m_second.Unk0x0c(p_position);
+        }
+        if (!m_quiet && m_hasThird) {
+            m_third.Unk0x0c(p_position);
+        }
+    }
+}
 
 // FUNCTION: KNIGHTRIDER 0x004fcd80
 void CAudibleVehicle::Unk0x004fcd80(int p_step)
