@@ -126,3 +126,55 @@ int Unk0x004f6440(const DaviString& p_text)
     }
     return 0;
 }
+
+// A section of an ini file, as far as it is read here.
+class IniSection {
+public:
+    DaviString ReadString(const char* p_key, const DaviString& p_default) const; // ini_file.cpp
+};
+
+struct CUnkTextVector {
+    float x;
+    float y;
+    float z;
+};
+
+struct CUnkReadPoint {
+    void operator=(const CUnkReadPoint& p_other)
+    {
+        x = p_other.x;
+        y = p_other.y;
+        z = p_other.z;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+DaviString Unk0x0048b9f0(const CUnkTextVector& p_vector, int p_precision); // motion_recorder_and_casts.cpp
+CUnkReadPoint Unk0x0048ba30(const DaviString& p_text);                     // leaf_methods_three.cpp
+
+class CUnkCallee0x004f2a90 {
+public:
+    void Unk0x004f2a90(int p_unk);
+
+    char m_unk0x00[8];
+    int m_look;                  // 0x08
+    int m_up;                    // 0x0c
+    CUnkReadPoint m_lookVector;  // 0x10
+    CUnkReadPoint m_upVector;    // 0x1c
+};
+
+// Reads the directions of the skin.
+// FUNCTION: KNIGHTRIDER 0x004f2a90
+void CUnkCallee0x004f2a90::Unk0x004f2a90(int p_unk)
+{
+    const IniSection* section = reinterpret_cast<const IniSection*>(p_unk);
+    m_up = Unk0x004f2c60(section->ReadString("SkinUpDirection", Unk0x004f2be0(m_up)));
+    m_look = Unk0x004f2c60(section->ReadString("SkinLookDirection", Unk0x004f2be0(m_look)));
+    m_upVector = Unk0x0048ba30(
+        section->ReadString("SkinUpDirectionVector", Unk0x0048b9f0(*reinterpret_cast<CUnkTextVector*>(&m_upVector), 2)));
+    m_lookVector = Unk0x0048ba30(section->ReadString(
+        "SkinLookDirectionVector", Unk0x0048b9f0(*reinterpret_cast<CUnkTextVector*>(&m_lookVector), 2)));
+}
