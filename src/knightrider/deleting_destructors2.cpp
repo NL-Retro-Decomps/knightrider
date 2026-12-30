@@ -915,6 +915,7 @@ class CUnkPlainShared {
 public:
     virtual ~CUnkPlainShared();
 
+    void AddRef() { m_refs++; }
     void Release()
     {
         if (--m_refs == 0) {
@@ -933,6 +934,7 @@ public:
 class CUnkNiBase0x0056ad60 {
 public:
     virtual ~CUnkNiBase0x0056ad60();
+    CDaviRCPtr<CUnkPlainShared>* Unk0x0056b420(CDaviRCPtr<CUnkPlainShared>* p_out, CUnkPlainShared* p_value, int p_flag);
 
     char m_unk0x04[0xdc];
 };
@@ -942,12 +944,20 @@ class CDaviNiCorona : public CUnkNiBase0x0056ad60 {
 public:
     virtual ~CDaviNiCorona();
     void* Unk0x005ff140();
+    // name guessed
+    void Unk0x005ff1f0(CDaviRCPtr<CUnkPlainShared> p_unk);
 
     CUnkCoronaPart* m_parts[4]; // 0xe0
     char m_unk0xf0[0x8c];
     CDaviRCPtr<CUnkPlainShared> m_unk0x17c;
     CDaviRCPtr<CUnkPlainShared> m_unk0x180;
 };
+
+// STUB: KNIGHTRIDER 0x0056b420
+CDaviRCPtr<CUnkPlainShared>* CUnkNiBase0x0056ad60::Unk0x0056b420(CDaviRCPtr<CUnkPlainShared>* p_out, CUnkPlainShared* p_value, int p_flag)
+{
+    return p_out;
+}
 
 // FUNCTION: KNIGHTRIDER 0x005ff170
 CDaviNiCorona::~CDaviNiCorona()
@@ -961,6 +971,16 @@ CDaviNiCorona::~CDaviNiCorona()
 
 // SYNTHETIC: KNIGHTRIDER 0x005ff150
 // CDaviNiCorona::`scalar deleting destructor'
+
+#pragma auto_inline(on)
+
+// name guessed
+// FUNCTION: KNIGHTRIDER 0x005ff1f0
+void CDaviNiCorona::Unk0x005ff1f0(CDaviRCPtr<CUnkPlainShared> p_unk)
+{
+    m_unk0x180 = *Unk0x0056b420(&p_unk, p_unk.Get(), 1);
+}
+#pragma auto_inline(off)
 
 // The object a corona's pointer refers to, and what stands between them.
 class CUnkShadowTarget {
