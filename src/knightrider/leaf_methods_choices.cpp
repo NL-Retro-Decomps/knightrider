@@ -289,6 +289,8 @@ void CUnk0x0050a7b0::Unk0x0050a7b0(char p_value)
 
 class CAICheapTrafficGenerator {
 public:
+    int Unk0x0051f3f0(int p_unk0, int p_unk1, int p_unk2); // name guessed
+    bool Unk0x0051f640(int p_unk0, int p_unk1); // name guessed
     float Unk0x0051f8d0();
 
     char m_unk0x00[0x38];
@@ -296,6 +298,20 @@ public:
     char m_unk0x3c[8];
     int m_unk0x44;
 };
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0051f3f0
+int CAICheapTrafficGenerator::Unk0x0051f3f0(int p_unk0, int p_unk1, int p_unk2) // name guessed
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0051f640
+bool CAICheapTrafficGenerator::Unk0x0051f640(int p_unk0, int p_unk1) // name guessed
+{
+    return Unk0x0051f3f0(p_unk0, p_unk1, 0) != 0;
+}
 
 // FUNCTION: KNIGHTRIDER 0x0051f8d0
 float CAICheapTrafficGenerator::Unk0x0051f8d0()
