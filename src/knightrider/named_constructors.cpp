@@ -28,12 +28,38 @@ CGOLanternType::CGOLanternType() : CDaviGameObjectType("Lantern")
 {
 }
 
+// An object that counts its own references and goes without the -1.
+class CUnkStartObject {
+public:
+    virtual ~CUnkStartObject();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkStartPosition {
+    int m_unk0x00;
+    DaviString m_name;                        // 0x04
+    CDaviRCPtr<CUnkStartObject> m_object; // 0x08
+    int m_unk0x0c[3];
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x005016c0
+// CDaviGameObjectStartPositionType::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x00614d54
 class CDaviGameObjectStartPositionType : public CDaviGameObjectType {
 public:
     CDaviGameObjectStartPositionType();
 
-    CUnkZeros m_unk0x34;
+    DaviArray<CUnkStartPosition> m_unk0x34;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00501680
