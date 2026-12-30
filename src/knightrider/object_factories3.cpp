@@ -471,14 +471,6 @@ CEffectDeformerBend::~CEffectDeformerBend()
 // SYNTHETIC: KNIGHTRIDER 0x004fa100
 // CEffectTrail::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00503320
-CDaviGameObjectGraphicalVehicle::~CDaviGameObjectGraphicalVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00503300
-// CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x005096f0
 CPlayerVehicleType::~CPlayerVehicleType()
 {
