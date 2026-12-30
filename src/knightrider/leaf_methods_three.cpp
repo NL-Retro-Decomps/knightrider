@@ -4480,8 +4480,12 @@ public:
     void Unk0x004e5390(int p_item);
     void Unk0x004e4d90(int p_item);
 
-    char m_unk0x00[0x94];
+    char m_unk0x00[0x7c];
+    CUnkGrowingNumbers m_done; // 0x7c
+    char m_unk0x88[0xc];
     CUnkGrowingNumbers m_items; // 0x94
+    char m_unk0xa0[0xc];
+    int m_pending; // 0xac
 };
 
 #pragma auto_inline(off)
@@ -4493,9 +4497,13 @@ void CUnkOrderSink::Unk0x004e5390(int p_item)
     }
 }
 
-// STUB: KNIGHTRIDER 0x004e4d90
+// FUNCTION: KNIGHTRIDER 0x004e4d90
 void CUnkOrderSink::Unk0x004e4d90(int p_item)
 {
+    if (p_item) {
+        m_done.Add(p_item);
+        m_pending--;
+    }
 }
 #pragma auto_inline(on)
 
