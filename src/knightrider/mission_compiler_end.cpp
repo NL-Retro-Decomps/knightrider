@@ -35,8 +35,7 @@ class CAppMissionCompiler;
 extern CAppMissionCompiler* g_unk0x00659464; // mission_compiler.cpp
 
 // The lists that are emptied through their own function, declared as a whole.
-class CUnkAttachedPtr {
-public:
+struct CUnkAttachedPtr {
     ~CUnkAttachedPtr();
 
     void* m_object;

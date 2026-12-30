@@ -723,14 +723,6 @@ public:
     CUnkMenuLevelTarget* m_unk0x94; // name guessed
 };
 
-// STUB: KNIGHTRIDER 0x0049e9f0
-CDaviMenuLevel::~CDaviMenuLevel()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0049e9d0
-// CDaviMenuLevel::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x0049f060
 void CDaviMenuLevel::Unk0x004f060(int p_first, int p_second)
 {
