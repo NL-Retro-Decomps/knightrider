@@ -4298,16 +4298,52 @@ void CUnkVehicleEngine::Unk0x004fe110()
     m_playing.Clear(true);
 }
 
+// A row of numbers that grows as the original's Add, with everything put in place.
+struct CUnkGrowingNumbers {
+    void Add(const int& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            int* items = (int*) operator new(capacity * sizeof(int));
+            int* to = items;
+            int* end = m_items + m_count;
+            for (int* from = m_items; from != end; from++) {
+                new (to) int(*from);
+                to++;
+            }
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+
+    int* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 class CUnkOrderSink {
 public:
     void Unk0x004e5390(int p_item);
     void Unk0x004e4d90(int p_item);
+
+    char m_unk0x00[0x94];
+    CUnkGrowingNumbers m_items; // 0x94
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e5390
+// FUNCTION: KNIGHTRIDER 0x004e5390
 void CUnkOrderSink::Unk0x004e5390(int p_item)
 {
+    if (p_item) {
+        m_items.Add(p_item);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x004e4d90
@@ -8036,7 +8072,7 @@ struct CUnkCarSource {
     CUnkPickedCarCounted* m_car; // 0x04
 };
 
-void Unk0x00432ac0(int p_unk);
+int Unk0x00432ac0(int p_unk);
 void Unk0x00432b80(); // leaf_getters_100d.cpp
 
 class CUnkCarPick {
@@ -8051,9 +8087,21 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00432ac0
-void Unk0x00432ac0(int p_unk)
+struct CUnkGlobalList {
+    void* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+extern CUnkGlobalList g_unk0x006593a0; // table_lookups.cpp
+int Unk0x00432aa0();                   // leaf_getters_100d.cpp
+
+// FUNCTION: KNIGHTRIDER 0x00432ac0
+int Unk0x00432ac0(int p_unk)
 {
+    int result = Unk0x00432aa0();
+    reinterpret_cast<CUnkGrowingNumbers&>(g_unk0x006593a0).Add(p_unk);
+    return result;
 }
 #pragma auto_inline(on)
 

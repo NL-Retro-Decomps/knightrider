@@ -158,12 +158,11 @@ int CLeaf0x005207c0::Unk0x005207c0()
 
 class CLeaf0x00432aa0 { // name guessed
 public:
-    int Unk0x00432aa0(); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00432aa0
-int CLeaf0x00432aa0::Unk0x00432aa0()
+int Unk0x00432aa0()
 {
     int count = g_unk0x006593a0.m_count;
     if (!count) return count;
