@@ -90,11 +90,11 @@ CDaviGameObjectCinematicDirector::~CDaviGameObjectCinematicDirector()
 // SYNTHETIC: KNIGHTRIDER 0x00420170
 // CDaviGameObjectCinematicDirector::`scalar deleting destructor'
 
-struct CUnk0x00487270 {
-    CUnk0x00487270(int p_unk);
-    ~CUnk0x00487270();
+struct CUnkFontLine {
+    CUnkFontLine(int p_unk);
+    virtual ~CUnkFontLine();
 
-    char m_unk0x00[0x74];
+    char m_unk0x04[0x70];
 };
 
 // VTABLE: KNIGHTRIDER 0x0060efd8
@@ -107,13 +107,13 @@ public:
     DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x08;
     bool m_unk0x14;
     DaviString m_unk0x18;
-    CUnk0x00487270 m_unk0x1c;
+    CUnkFontLine m_unk0x1c;
     int m_unk0x90;
     int m_unk0x94;
 };
 
 // STUB: KNIGHTRIDER 0x004870d0
-CUnk0x00487270::CUnk0x00487270(int p_unk)
+CUnkFontLine::CUnkFontLine(int p_unk)
 {
 }
 

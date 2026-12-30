@@ -38,13 +38,7 @@ struct CUnkGlyph {
 class CUnkFontLine : public CDaviObjectVirtual {
 public:
     CUnkFontLine();
-    virtual ~CUnkFontLine()
-    {
-        CUnkTextNode* node = reinterpret_cast<CUnkTextNode*>(m_node.Get());
-        if (node) {
-            node->m_shape = 0;
-        }
-    }
+    virtual ~CUnkFontLine();
 
     int m_unk0x04;
     CDaviRCPtr<CUnkPlainShared> m_node;   // 0x08
@@ -55,6 +49,17 @@ public:
     int m_unk0x24[14];                    // 0x24
     DaviArray<CUnkGlyph> m_glyphs;        // 0x5c
 };
+
+#pragma auto_inline(on)
+// FUNCTION: KNIGHTRIDER 0x00487270
+CUnkFontLine::~CUnkFontLine()
+{
+    CUnkTextNode* node = reinterpret_cast<CUnkTextNode*>(m_node.Get());
+    if (node) {
+        node->m_shape = 0;
+    }
+}
+#pragma auto_inline(off)
 
 // SYNTHETIC: KNIGHTRIDER 0x00487180
 // CUnkFontLine::`scalar deleting destructor'
