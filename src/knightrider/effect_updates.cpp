@@ -320,15 +320,14 @@ struct CUnkKeyCursor {
 void CUnkGlowEffect::Unk0x004f0f00()
 {
     CUnkKeyCursor* cursor = reinterpret_cast<CUnkKeyCursor*>(m_powered);
-    int value;
-    bool* on = reinterpret_cast<bool*>(&value);
+    bool on;
     if (cursor && cursor->Value() > 0.45f) {
-        *on = true;
+        on = true;
     }
     else {
-        *on = false;
+        on = false;
     }
-    reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(value);
+    reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(on);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0f70
