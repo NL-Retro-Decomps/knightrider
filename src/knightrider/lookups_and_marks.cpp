@@ -4,6 +4,9 @@
 
 #include <string.h>
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
+#include "davi_array.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -163,6 +166,54 @@ struct CUnkKeptHandle {
     CUnkKeptObject* m_object;
 };
 
+struct CUnkNodeKind {
+    const char* m_name;
+    const CUnkNodeKind* m_base;
+};
+
+// A node of the engine's tree, as far as the walk shows it.
+class CUnkWalkedNode {
+public:
+    virtual void V00();
+    virtual const CUnkNodeKind* GetType() const; // vtable+0x04
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkNodeKind* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe4 - 0x08];
+    CUnkWalkedNode** m_children; // 0xe4: of a group
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline CUnkWalkedNode* CastGroup(CUnkWalkedNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(&g_unk0x0065cdb0) ? p_node : 0) : 0;
+}
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+class CUnkFreedItem : public CDaviRC {};
+
+// An entry of the keeper: a row of the objects with its name.
+struct CUnkEntryRow {
+    char m_unk0x00[8];
+    DaviArray<CDaviRCPtr<CUnkFreedItem> > m_objects; // 0x08
+};
+
 class CUnkKeeper {
 public:
     void Unk0x00515d70(CUnkKeptObject* p_object);
@@ -174,9 +225,22 @@ public:
     CUnkKeptHandle m_object; // 0x14
 };
 
-// STUB: KNIGHTRIDER 0x00515d70
+// FUNCTION: KNIGHTRIDER 0x00515d70
 void CUnkKeeper::Unk0x00515d70(CUnkKeptObject* p_object)
 {
+    DaviString name(reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_object)->Unk0x004820c0()));
+    int index = reinterpret_cast<CUnkNamedEntries*>(this)->Unk0x00515cd0(name);
+    if (index >= 0) {
+        CDaviRCPtr<CUnkFreedItem> kept(reinterpret_cast<CUnkFreedItem*>(p_object));
+        reinterpret_cast<DaviArray<CUnkEntryRow*>*>(this)->operator[](index)->m_objects.Add(kept);
+    }
+    CUnkWalkedNode* node = reinterpret_cast<CUnkWalkedNode*>(p_object);
+    for (unsigned int i = 0; i < node->m_count; i++) {
+        CUnkWalkedNode* group = CastGroup(node->m_children[i]);
+        if (group) {
+            Unk0x00515d70(reinterpret_cast<CUnkKeptObject*>(group));
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00515e70
