@@ -201,16 +201,41 @@ class CUnkOpenedText {
 public:
     CUnkOpenedText(const char* p_path);
     bool Unk0x004dffe0(const char* p_path);
+    bool Opened() const { return m_unk0x04 != 0; }
 
     DaviString m_text; // 0x00
     int m_unk0x04;
     bool m_unk0x08;
 };
 
-// STUB: KNIGHTRIDER 0x004dffe0
+// FUNCTION: KNIGHTRIDER 0x004dffe0
 bool CUnkOpenedText::Unk0x004dffe0(const char* p_path)
 {
-    return false;
+    m_text = *reinterpret_cast<const DaviString*>(p_path);
+    m_text.TrimLeft();
+    m_text.TrimRight();
+    const char* text = m_text.Text();
+    if (strcmp(text, "") == 0) {
+        m_unk0x04 = 0;
+    }
+    else if (strcmp(text, "*") == 0) {
+        m_unk0x04 = 1;
+    }
+    else if (text[0] == '*') {
+        m_unk0x04 = 3;
+        m_text.Remove(0, 1);
+    }
+    else if (m_text.Text()[m_text.Length() - 1] == '*') {
+        m_unk0x04 = 2;
+        m_text.Remove(m_text.Length() - 1, 1);
+    }
+    else if (!strchr(text, '*')) {
+        m_unk0x04 = 4;
+    }
+    else {
+        m_unk0x04 = 0;
+    }
+    return Opened();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dffb0

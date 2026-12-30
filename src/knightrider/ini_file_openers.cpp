@@ -2,6 +2,7 @@
 
 #include "davi_string.h"
 #include "ini_file.h"
+#include "davi_setting.h"
 
 #include <direct.h>
 #include <string.h>
@@ -99,6 +100,11 @@ void CUnkShooter::Unk0x0041a3d0()
     }
 }
 
+class CUnk0x004dd880 {
+public:
+    float Unk0x004dd880(int p_unk); // small_families.cpp
+};
+
 class CUnkWheelSplines {
 public:
     bool Unk0x004c32a0(const DaviString& p_file);
@@ -111,9 +117,22 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004c33b0
+// FUNCTION: KNIGHTRIDER 0x004c33b0
 void CUnkWheelSplines::Unk0x004c33b0(CDaviIniFile* p_file, const DaviString& p_name, float* p_points)
 {
+    DaviString text;
+    CDaviSettingCategory* category = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210(p_name.Text());
+    CDaviSettingInfo* count = category->Unk0x004dca10("numpoints", "0");
+    count->Unk0x004dd850().ToInt();
+    for (int i = 0; i < 10; i++) {
+        text = DaviString::Format("%d", i);
+        CDaviSettingInfo* info = category->Unk0x004dca10(text.Text(), "0.0");
+        if (info->Unk0x004dd910() != 2) {
+            continue;
+        }
+        p_points[i * 2] = reinterpret_cast<CUnk0x004dd880*>(info)->Unk0x004dd880(0);
+        p_points[i * 2 + 1] = reinterpret_cast<CUnk0x004dd880*>(info)->Unk0x004dd880(1);
+    }
 }
 #pragma auto_inline(on)
 

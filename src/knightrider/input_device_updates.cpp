@@ -1,7 +1,69 @@
 // What an input device does each frame, and a few other short methods. The names of the device classes are the
 // game's (from its RTTI); those of the methods and members are ours.
 
+#include "davi_array.h"
 #include "davi_memory.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(
+    CDaviRCPtr<CDaviRC>* p_first,
+    CDaviRCPtr<CDaviRC>* p_last,
+    CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+extern const float g_unk0x0060e420; // 1.0
+
+class CUnkNumberedA : public CDaviRC {
+public:
+    float Unk0x004c7780(float p_value);
+};
+
+class CUnkRoundRobinOwner {
+public:
+    CDaviRCPtr<CUnkNumberedA> Unk0x004c68b0(int p_number); // round_robin_rows.cpp
+    float Unk0x004c6610(int p_number, float p_value);      // leaf_methods_three.cpp
+};
+
+class CUnkWindowState {
+public:
+    int Unk0x004c7630() const;
+    int Unk0x004c7660() const;
+};
+
+class CUnk0x004c7ad0 {
+public:
+    float Unk0x004c7ad0(float p_value);
+};
+
+class CUnkStickSender {
+public:
+    void Unk0x004c7a20();
+};
+
+// The row of the controls that moved, as DaviArray with everything put in place.
+struct CUnkMovedRow {
+    void Add(const CDaviRCPtr<CUnkNumberedA>& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_capacity = capacity;
+            m_items = items;
+        }
+        new (m_items + m_count) CDaviRCPtr<CUnkNumberedA>(p_item);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items;
+    int m_count;
+    int m_capacity;
+};
 
 #pragma auto_inline(off)
 
@@ -24,6 +86,24 @@ public:
 class CUnkPad {
 public:
     void Unk0x004c8d70();
+};
+
+// The part of the joystick that its axes use.
+struct CUnkStickAxes {
+    char m_unk0x00[0x88];
+    int m_rawX; // 0x88
+    int m_rawY; // 0x8c
+    int m_rawZ; // 0x90
+    char m_unk0x94[0xd8 - 0x94];
+    int m_minX; // 0xd8
+    int m_maxX; // 0xdc
+    int m_minY; // 0xe0
+    int m_maxY; // 0xe4
+    int m_minZ; // 0xe8
+    int m_maxZ; // 0xec
+    float m_x;  // 0xf0
+    float m_y;  // 0xf4
+    float m_z;  // 0xf8
 };
 
 class CDaviJoystickDevice : public CUnkInput {
@@ -111,9 +191,24 @@ void CDaviMouseDevice::Unk0x004c91b0()
     }
 }
 
-// STUB: KNIGHTRIDER 0x004c7b20
+// FUNCTION: KNIGHTRIDER 0x004c7b20
 void CDaviJoystickDevice::Unk0x004c7b20()
 {
+    CUnkStickAxes* stick = reinterpret_cast<CUnkStickAxes*>(this);
+    float halfX = static_cast<float>((stick->m_maxX - stick->m_minX) / 2);
+    stick->m_x = stick->m_rawX / halfX - g_unk0x0060e420;
+    float halfY = static_cast<float>((stick->m_maxY - stick->m_minY) / 2);
+    stick->m_y = g_unk0x0060e420 - stick->m_rawY / halfY;
+    float halfZ = static_cast<float>((stick->m_maxZ - stick->m_minZ) / 2);
+    stick->m_z = stick->m_rawZ / halfZ - g_unk0x0060e420;
+    CUnk0x004c7ad0* curve = reinterpret_cast<CUnk0x004c7ad0*>(this);
+    stick->m_x = curve->Unk0x004c7ad0(stick->m_x);
+    stick->m_y = curve->Unk0x004c7ad0(stick->m_y);
+    CUnkRoundRobinOwner* owner = reinterpret_cast<CUnkRoundRobinOwner*>(this);
+    owner->Unk0x004c6610(0, stick->m_x);
+    owner->Unk0x004c6610(1, stick->m_y);
+    owner->Unk0x004c6610(2, stick->m_z);
+    reinterpret_cast<CUnkStickSender*>(this)->Unk0x004c7a20();
 }
 
 // STUB: KNIGHTRIDER 0x004c8920
@@ -237,8 +332,24 @@ float CUnkGroupOfRows::Unk0x004c60d0()
     return largest;
 }
 
-// STUB: KNIGHTRIDER 0x004c6670
+struct CUnkInputRows {
+    char m_unk0x00[0x3c];
+    CUnkMovedRow m_moved; // 0x3c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c6670
 float CUnkInput::Unk0x004c6670(int p_control, float p_value)
 {
-    return 0.0f;
+    CDaviRCPtr<CUnkNumberedA> item = reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c68b0(p_control);
+    float result = item->Unk0x004c7780(p_value);
+    // Matched elsewhere as returning int; here the caller takes a byte.
+    typedef bool (CUnkWindowState::*Test)() const;
+    Test held = reinterpret_cast<Test>(&CUnkWindowState::Unk0x004c7630);
+    Test released = reinterpret_cast<Test>(&CUnkWindowState::Unk0x004c7660);
+    if ((reinterpret_cast<CUnkWindowState*>(item.Get())->*held)() ||
+        (reinterpret_cast<CUnkWindowState*>(item.Get())->*released)()) {
+        reinterpret_cast<CUnkInputRows*>(this)->m_moved.Add(item);
+    }
+    return result;
 }
+

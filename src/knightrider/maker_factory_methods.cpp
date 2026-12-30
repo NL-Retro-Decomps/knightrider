@@ -452,6 +452,9 @@ void CUnkPhantomBody::Unk0x00449ca0(bool p_unk)
 
 void Unk0x004e9570(void* p_unk, CDaviIniFile* p_file); // effect_factory_methods.cpp
 DaviString Unk0x004e9130(void* p_unk);                 // effect_and_level_forwards.cpp
+DaviString Unk0x004e9160(void* p_unk);                 // effect_and_level_forwards.cpp
+class CDaviGameState;
+void Unk0x004e9200(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
 
 // What an effect is drawn with.
 class CUnkEffectMesh {
@@ -524,8 +527,8 @@ public:
 
     void Unk0x004f43f0(void* p_state, CDaviIniFile* p_file, int p_a, int p_unk);
     void Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file);
-    void Unk0x004ec850(void* p_state);
-    void Unk0x004ec920(void* p_state);
+    bool Unk0x004ec850(void* p_state);
+    bool Unk0x004ec920(void* p_state);
     void Unk0x004eca10(void* p_state, CDaviIniFile* p_file);
     void Unk0x004f0bf0(void* p_state);
 
@@ -625,14 +628,41 @@ void CUnkBoltPoints::Unk0x004ec1b0(CDaviIniFile* p_file)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004ec850
-void CUnkEffectObject::Unk0x004ec850(void* p_state)
+// FUNCTION: KNIGHTRIDER 0x004ec850
+bool CUnkEffectObject::Unk0x004ec850(void* p_state)
 {
+    bool done = false;
+    DaviString name = Unk0x004e9130(p_state);
+    if (name.Length() != 0) {
+        CUnkModelNode model = Unk0x004f96a0(p_state, name);
+        CUnkEffectMesh* mesh = model.Unk0x004f9860();
+        if (mesh) {
+            m_unk0xd4 = mesh;
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+            done = true;
+        }
+    }
+    return done;
 }
 
-// STUB: KNIGHTRIDER 0x004ec920
-void CUnkEffectObject::Unk0x004ec920(void* p_state)
+// FUNCTION: KNIGHTRIDER 0x004ec920
+bool CUnkEffectObject::Unk0x004ec920(void* p_state)
 {
+    bool done = false;
+    DaviString name = Unk0x004e9160(p_state);
+    if (name.Length() != 0) {
+        CUnkModelNode model = Unk0x004f96a0(p_state, name);
+        CUnkEffectMesh* mesh = model.Unk0x004f9860();
+        if (mesh) {
+            m_unk0xd8 = mesh;
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+            done = true;
+        }
+    }
+    else {
+        m_unk0xd8 = static_cast<CUnkEffectMesh*>(p_state);
+    }
+    return done;
 }
 
 // STUB: KNIGHTRIDER 0x004eca10
