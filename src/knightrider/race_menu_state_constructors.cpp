@@ -5,6 +5,7 @@
 #include "davi_rc_ptr.h"
 
 class CRaceMenuState;
+class CUnkMadeForMenu;
 
 // What a state holds on to, as in game_state_constructors.cpp.
 class CUnkHeld : public CDaviRC {
@@ -40,6 +41,15 @@ public:
     }
 };
 
+class CRaceMenuState : public CRaceMenuStateBase {
+public:
+    CRaceMenuState();
+    virtual ~CRaceMenuState();
+
+    CUnkMadeForMenu* m_unk0x28;
+    int m_unk0x2c;
+};
+
 class CRaceMenuStateWindow : public CRaceMenuStateBase {
 public:
     CRaceMenuStateWindow(CRaceMenuState* p_state, int p_unk);
@@ -68,6 +78,13 @@ CRaceMenuStateBase::CRaceMenuStateBase(int p_state, CDaviRCPtr<CUnkHeld> p_held)
 {
 }
 #pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x0051c960
+CRaceMenuState::CRaceMenuState() : CRaceMenuStateBase(0, CDaviRCPtr<CUnkHeld>()), m_unk0x28(0), m_unk0x2c(0)
+{
+    Show();
+    reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
+}
 
 class CUnkCallee0x004be8a0 {
 public:

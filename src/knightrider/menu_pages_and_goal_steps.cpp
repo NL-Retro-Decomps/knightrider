@@ -40,17 +40,43 @@ void CUnkStatePage::Unk0x004b5210(int p_unk)
 {
 }
 
+class CUnkCarPick {
+public:
+    void Unk0x0051de70(); // leaf_methods_three.cpp
+
+    char m_unk0x00[0x38];
+    bool m_unk0x38; // 0x38
+};
+
 struct CUnkStateData {
     int m_unk0x00;
     CDaviRCPtr<CUnkStatePage> m_page; // 0x04
 
     CDaviRCPtr<CUnkStatePage> Page() const { return m_page; }
     void Unk0x0051c670();
+
+    char m_unk0x08[0x18 - 0x08];
+    class CUnkCarPick** m_unk0x18; // 0x18
+    int m_unk0x1c;                 // 0x1c
+    int m_unk0x20;
+    class CUnkCarPick** m_unk0x24; // 0x24
+    int m_unk0x28;                 // 0x28
 };
 
-// STUB: KNIGHTRIDER 0x0051c670
+// FUNCTION: KNIGHTRIDER 0x0051c670
 void CUnkStateData::Unk0x0051c670()
 {
+    int i;
+    for (i = 0; i < m_unk0x1c; i++) {
+        if (m_unk0x18[i]->m_unk0x38) {
+            m_unk0x18[i]->Unk0x0051de70();
+        }
+    }
+    for (i = 0; i < m_unk0x28; i++) {
+        if (m_unk0x24[i]->m_unk0x38) {
+            m_unk0x24[i]->Unk0x0051de70();
+        }
+    }
 }
 
 class CRaceMenuState {

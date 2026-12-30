@@ -799,11 +799,6 @@ public:
     int m_unk0x5c;
 };
 
-// STUB: KNIGHTRIDER 0x0051c960
-CRaceMenuState::CRaceMenuState()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0053c150
 CMenuStateBase::CMenuStateBase() : m_unk0x4c(0), m_unk0x54(0), m_unk0x5c(-1)
 {

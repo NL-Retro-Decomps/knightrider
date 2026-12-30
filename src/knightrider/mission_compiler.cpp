@@ -426,6 +426,7 @@ struct CUnkScriptSound {
 
 struct CUnkSoundHandle {
     CUnkSoundHandle() {}
+    CUnkSoundHandle(int p_id) : m_sound(reinterpret_cast<void*>(p_id)) {}
     CUnkSoundHandle(const CUnkSoundHandle& p_other) : m_sound(p_other.m_sound) {}
 
     void* m_sound;
@@ -446,6 +447,37 @@ struct CUnkScriptSoundBank {
     CUnkFormSound** m_sounds; // 0x1c
 };
 
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+struct CUnkSoundRecord {
+    int m_unk0x00;
+    int m_index; // 0x04
+};
+
+class CUnk0x004e8470 {
+public:
+    void* Unk0x004e8470(const DaviString& p_name); // name_lookups.cpp
+};
+
+struct CUnkTextRecord;
+
+struct CUnkSourceHandle {
+    CUnkSourceHandle() {}
+    CUnkSourceHandle(const CUnkSourceHandle& p_other) : m_id(p_other.m_id) {}
+
+    int m_id;
+};
+
+class CUnkSources {
+public:
+    CUnkSourceHandle Unk0x004d2c10(const CUnkTextRecord& p_record, bool p_first,
+                                   bool p_second); // table_counts_and_sources.cpp
+
+    char m_unk0x00[0x1c];
+    char** m_records; // 0x1c
+};
+
+class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
 class CUnkScriptSpeaker {
@@ -699,10 +731,20 @@ CUnkScriptSpeaker::CUnkScriptSpeaker()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004e8550
+// FUNCTION: KNIGHTRIDER 0x004e8550
 CUnkSoundHandle CUnkScriptSpeaker::Unk0x004e8550(const DaviString& p_name)
 {
-    return CUnkSoundHandle();
+    CUnkSoundHandle none(-1);
+    CUnkSoundRecord* record =
+        static_cast<CUnkSoundRecord*>(reinterpret_cast<CUnk0x004e8470*>(this)->Unk0x004e8470(p_name));
+    if (record) {
+        CUnkSources* sources = reinterpret_cast<CUnkSources*>(g_unk0x0065b5f4);
+        CUnkSourceHandle source =
+            sources->Unk0x004d2c10(*reinterpret_cast<CUnkTextRecord*>(sources->m_records[record->m_index] + 4), false,
+                                   false);
+        return *reinterpret_cast<CUnkSoundHandle*>(&source);
+    }
+    return none;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00430790
