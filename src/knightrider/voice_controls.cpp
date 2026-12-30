@@ -53,17 +53,54 @@ inline CUnkVoiceFactory* Voices()
     return reinterpret_cast<CUnkVoiceFactory*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268);
 }
 
+class CUnkRankedList {
+public:
+    void* Unk0x004d7a20(int p_rank); // vehicle_noises.cpp
+};
+
+inline CUnkRankedList* Ranks()
+{
+    return reinterpret_cast<CUnkRankedList*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268);
+}
+
+// The sound that a voice plays, as far as its samples are used here.
+struct CUnkVoiceSample {
+    char m_unk0x00[0x08];
+    int m_data;     // 0x08
+    char m_unk0x0c[4];
+    int m_type;     // 0x10
+    char m_unk0x14[4];
+    int m_size;     // 0x18
+};
+
+typedef void(__stdcall* CUnkSoundCall5)(int, int, int, int, int);
+
+class CVoiceMusic {
+public:
+    void Unk0x004d8760(bool p_loop);
+
+    int m_unk0x00;
+    CUnkVoiceSample* m_sample; // 0x04
+    int m_rank;                // 0x08
+    bool m_playing;            // 0x0c
+    bool m_loop;               // 0x0d
+    char m_unk0x0e[0x1c - 0x0e];
+    int m_handle; // 0x1c
+};
+
 class CVoice2d {
 public:
+    void Unk0x004d7fa0(bool p_loop);
     void Unk0x004d8030();
     void Unk0x004d8070(int p_value);
     void Unk0x004d8090(int p_volume);
 
     int m_unk0x00;
     CUnkVoiceOwner* m_owner; // 0x04
-    char m_unk0x08[4];
+    int m_rank;      // 0x08
     bool m_playing; // 0x0c
-    char m_unk0x0d[0x1c - 0x0d];
+    bool m_loop;    // 0x0d
+    char m_unk0x0e[0x1c - 0x0e];
     int m_handle; // 0x1c
 };
 
@@ -404,4 +441,46 @@ int __stdcall Unk0x004d6b10(int p_unk, void** p_made)
 {
     *p_made = Unk0x00480fc0(p_unk, 0, -1);
     return 1;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d7fa0
+void CVoice2d::Unk0x004d7fa0(bool p_loop)
+{
+    if (!m_handle) {
+        m_handle = reinterpret_cast<int>(Ranks()->Unk0x004d7a20(m_rank));
+        if (m_handle) {
+            SOUND_CALL(CUnkSoundCall1)(m_handle);
+            SOUND_CALL(CUnkSoundCall3)(m_handle, reinterpret_cast<CUnkVoiceSample*>(m_owner)->m_data, -1);
+        }
+    }
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall2)(m_handle, p_loop == false);
+        SOUND_CALL(CUnkSoundCall1)(m_handle);
+    }
+    m_loop = p_loop;
+    if (!p_loop && !m_handle) {
+        m_playing = false;
+    }
+    else {
+        m_playing = true;
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d8760
+void CVoiceMusic::Unk0x004d8760(bool p_loop)
+{
+    m_handle = reinterpret_cast<int>(Ranks()->Unk0x004d7a20(m_rank));
+    if (m_handle) {
+        SOUND_CALL(CUnkSoundCall1)(m_handle);
+        SOUND_CALL(CUnkSoundCall5)(m_handle, m_sample->m_type + 6, m_sample->m_data, m_sample->m_size, 0);
+        SOUND_CALL(CUnkSoundCall2)(m_handle, p_loop == false);
+        SOUND_CALL(CUnkSoundCall1)(m_handle);
+    }
+    m_loop = p_loop;
+    if (!p_loop && !m_handle) {
+        m_playing = false;
+    }
+    else {
+        m_playing = true;
+    }
 }

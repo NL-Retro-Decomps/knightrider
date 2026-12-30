@@ -50,11 +50,13 @@ struct CUnkPlacedThing {
     CUnkTriple3 m_place; // 0x1c
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00520530
 void Unk0x00520530(CUnkPlacedThing* p_thing, const CUnkTriple3& p_step)
 {
     p_thing->m_place = p_thing->m_place + p_step;
 }
+#pragma auto_inline()
 
 struct CUnkPositioned {
     char m_unk0x00[0x08];
@@ -360,4 +362,25 @@ bool CUnkOvertake::Unk0x0051e680()
         return true;
     }
     return m_forced != 0;
+}
+
+struct CUnkTransform {
+    float m_rotate[9];
+    CUnkTriple3 m_place; // 0x24
+    float m_scale;
+};
+
+struct CUnkMovedThing {
+    char m_unk0x00[0x2c];
+    CUnkTransform m_now; // 0x2c
+    CUnkTransform m_old; // 0x60
+};
+
+// FUNCTION: KNIGHTRIDER 0x005204b0
+void Unk0x005204b0(CUnkMovedThing* p_thing)
+{
+    CUnkTriple3 before = p_thing->m_old.m_place;
+    p_thing->m_old = p_thing->m_now;
+    CUnkTriple3 step = p_thing->m_old.m_place - before;
+    Unk0x00520530(reinterpret_cast<CUnkPlacedThing*>(p_thing), step);
 }

@@ -37,6 +37,56 @@ CAppCameraPropertyStaticSuperPursuitMode::CAppCameraPropertyStaticSuperPursuitMo
 // GLOBAL: KNIGHTRIDER 0x00659394
 bool g_unk0x00659394;
 
+// An object that counts the pointers to it and is deleted without a mark.
+class CUnkViewCounted {
+public:
+    virtual ~CUnkViewCounted();
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkViewCamera : public CUnkViewCounted {
+public:
+    CUnkViewCamera();
+
+    char m_unk0x08[0x1b0 - 0x08];
+    CDaviRCPtr<CUnkViewCounted> m_target; // 0x1b0
+    char m_unk0x1b4[0x250 - 0x1b4];
+};
+
+struct CUnkViewGoal {
+    char m_unk0x00[0x0c];
+    CDaviRCPtr<CUnkViewCounted> m_object; // 0x0c
+};
+
+struct CUnkViewMission {
+    char m_unk0x00[0x08];
+    CUnkViewGoal* m_goal; // 0x08
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0056f120
+CUnkViewCamera::CUnkViewCamera()
+{
+}
+#pragma auto_inline()
+
+// The camera view of a target, as far as its own camera is used.
+class CUnkTargetViewCamera {
+public:
+    void Unk0x00407650(const CUnkViewMission* p_mission);
+
+    char m_unk0x00[0x10];
+    CDaviRCPtr<CUnkViewCamera> m_camera; // 0x10
+};
+
 // VTABLE: KNIGHTRIDER 0x0060e618
 class CAppCameraPropertyStaticTargetView : public CDaviCameraPropertyStatic {
 public:
@@ -369,4 +419,13 @@ bool CUnkNumberedOwner::Unk0x004c69e0(int p_number)
         return (reinterpret_cast<CUnkWindowState*>(found.Get())->*test)();
     }
     return false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x00407650
+void CUnkTargetViewCamera::Unk0x00407650(const CUnkViewMission* p_mission)
+{
+    if (!m_camera.Get()) {
+        m_camera = new CUnkViewCamera;
+        m_camera->m_target = p_mission->m_goal->m_object.Get();
+    }
 }
