@@ -55,8 +55,7 @@ bool CUnkSectionReader::Unk0x0052a390(IniSection* p_section)
     if (!m_names.Unk0x004dffe0(AsText(p_section->ReadString("WildCard", "")))) {
         return false;
     }
-    int found = m_kinds.Unk0x0052a080(p_section, &m_unk0x2c);
-    return found != 0;
+    return m_kinds.Unk0x0052a080(p_section, &m_unk0x2c) ? true : false;
 }
 
 DaviString Unk0x0048dda0(void* p_node);
