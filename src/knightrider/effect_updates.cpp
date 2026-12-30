@@ -5,6 +5,9 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 #pragma auto_inline(off)
 
 // FUNCTION: KNIGHTRIDER 0x004f2be0
@@ -155,14 +158,62 @@ void CUnkFader::Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info)
     }
 }
 
-class CUnkSteppedPart {
+// A counted object that deletes itself at once.
+class CUnkPlainHeld {
 public:
-    void Unk0x00502fe0(int p_value);
+    virtual ~CUnkPlainHeld();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00502fe0
-void CUnkSteppedPart::Unk0x00502fe0(int p_value)
+struct CUnkPartSource {
+    struct Entry {
+        int m_unk0x00;
+        CUnkPlainHeld* m_object; // 0x04
+    };
+
+    char m_unk0x00[0x24];
+    Entry** m_list; // 0x24
+};
+
+struct CUnkPartSlot {
+    int m_unk0x00;
+    CDaviRCPtr<CUnkPlainHeld> m_held; // 0x04
+};
+
+class CUnkSteppedPart {
+public:
+    void Unk0x00502fe0(bool p_on);
+
+    char m_unk0x00[0x10];
+    bool m_on; // 0x10
+    CUnkPartSource* m_source; // 0x14
+    CUnkPartSlot* m_slot;     // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502fe0
+void CUnkSteppedPart::Unk0x00502fe0(bool p_on)
 {
+    if (p_on == m_on) {
+        return;
+    }
+    if (p_on) {
+        CUnkPartSource::Entry* entry = *m_source->m_list;
+        m_slot->m_held = entry ? entry->m_object : 0;
+        m_on = true;
+    }
+    else {
+        m_slot->m_held = 0;
+        m_on = false;
+    }
 }
 
 class CUnkSteppedParts {
