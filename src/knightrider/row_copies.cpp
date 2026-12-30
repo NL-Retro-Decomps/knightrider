@@ -83,6 +83,18 @@ CUnkHeldRow::CUnkHeldRow(const CUnkHeldRow& p_other) : m_held(p_other.m_held), m
 {
 }
 
+// With the choice written as below, the inlined growth compares the count with one, as the original does.
+template <>
+inline int DaviArray<CUnkThreeWords>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x0aaaaaaa) {
+        capacity = 0x0aaaaaaa;
+    }
+    return capacity;
+}
+
 class CUnkWordsList {
 public:
     void Unk0x004822e0(const CUnkThreeWords* p_items, int p_count, bool p_changed);
