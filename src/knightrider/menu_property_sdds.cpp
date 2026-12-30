@@ -66,10 +66,9 @@ CUnkPropertyBase::CUnkPropertyBase()
 struct CUnkPlainRef {
     ~CUnkPlainRef()
     {
-        CDaviRC* object = m_object;
-        if (object && --object->m_refs == 0) {
-            object->m_refs = -1;
-            delete object;
+        if (m_object && --m_object->m_refs == 0) {
+            m_object->m_refs = -1;
+            delete m_object;
         }
     }
 
