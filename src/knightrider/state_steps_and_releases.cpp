@@ -4,6 +4,8 @@
 #include "davi_memory.h"
 #include "davi_string.h"
 
+#include <string.h>
+
 #pragma auto_inline(off)
 
 class CUnkPooledObject {
@@ -77,10 +79,68 @@ struct CUnkStepSource {
     void* Object() const { return m_has ? m_object : 0; }
 };
 
+struct CUnkNodeKind {
+    const char* m_name;
+    const CUnkNodeKind* m_base;
+};
+
+// A node of the engine's tree, as far as the walk shows it.
+class CUnkWalkedNode {
+public:
+    virtual ~CUnkWalkedNode();
+    virtual const CUnkNodeKind* GetType() const; // vtable+0x04
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkNodeKind* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe4 - 0x08];
+    CUnkWalkedNode** m_children; // 0xe4: of a group
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline CUnkWalkedNode* CastGroup(CUnkWalkedNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(&g_unk0x0065cdb0) ? p_node : 0) : 0;
+}
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+// The counted pointer the object keeps its shadow in.
+class CUnkShadowQuad {
+public:
+    void operator=(CUnkWalkedNode* p_node)
+    {
+        if (p_node) {
+            p_node->m_refs++;
+        }
+        CUnkWalkedNode* old = m_node;
+        if (old && --old->m_refs == 0) {
+            delete old;
+        }
+        m_node = p_node;
+    }
+
+    CUnkWalkedNode* m_node;
+};
+
 class CUnkStepped {
 public:
     bool Unk0x00515be0(int p_value);
-    void Unk0x00515500(void* p_object);
+    bool Unk0x00515500(void* p_object);
     float Time() const { return m_time; }
 
     char m_unk0x00[0x24];
@@ -92,9 +152,24 @@ public:
     float m_done; // 0x44
 };
 
-// STUB: KNIGHTRIDER 0x00515500
-void CUnkStepped::Unk0x00515500(void* p_object)
+// FUNCTION: KNIGHTRIDER 0x00515500
+bool CUnkStepped::Unk0x00515500(void* p_object)
 {
+    CUnkWalkedNode* node = static_cast<CUnkWalkedNode*>(p_object);
+    DaviString name(reinterpret_cast<const char*>(static_cast<CUnk0x004820c0*>(p_object)->Unk0x004820c0()));
+    if (!_strcmpi(name.Text(), "shadowquad")) {
+        *reinterpret_cast<CUnkShadowQuad*>(reinterpret_cast<char*>(this) + 0x64) = node;
+        return true;
+    }
+    CUnkWalkedNode* group = CastGroup(node);
+    if (group) {
+        for (unsigned int i = 0; i < group->m_count; i++) {
+            if (group->m_children[i] && Unk0x00515500(group->m_children[i])) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00515be0

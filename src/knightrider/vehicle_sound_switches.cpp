@@ -416,6 +416,9 @@ void CUnkThrottle::Unk0x005022a0(float p_change)
     Unk0x00502270(value);
 }
 
+class CDaviMenuAnimationRef;
+bool Unk0x005025c0(void* p_unk); // sibling_shapes.cpp
+
 class CUnk0x004820c0 {
 public:
     int Unk0x004820c0(); // trivial_methods.cpp
@@ -432,6 +435,70 @@ bool Unk0x005024b0(CUnk0x004820c0* p_left, CUnk0x004820c0* p_right)
                : true;
 }
 
+struct CUnkNodeKind {
+    const char* m_name;
+    const CUnkNodeKind* m_base;
+};
+
+// A node of the engine's tree, as far as the walk shows it.
+class CUnkWalkedNode {
+public:
+    virtual void V00();
+    virtual const CUnkNodeKind* GetType() const; // vtable+0x04
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkNodeKind* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe4 - 0x08];
+    CUnkWalkedNode** m_children; // 0xe4: of a group
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline CUnkWalkedNode* CastGroup(CUnkWalkedNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(&g_unk0x0065cdb0) ? p_node : 0) : 0;
+}
+
+CDaviMenuAnimationRef** CopyPointers(CDaviMenuAnimationRef** p_first, CDaviMenuAnimationRef** p_last,
+                                     CDaviMenuAnimationRef** p_to); // davi_menu_animation.cpp
+
+// The row of nodes the four words start with.
+struct CUnkNodeRow {
+    void Add(CUnkWalkedNode* p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CUnkWalkedNode** items = static_cast<CUnkWalkedNode**>(operator new(capacity * sizeof(CUnkWalkedNode*)));
+            CopyPointers(reinterpret_cast<CDaviMenuAnimationRef**>(m_items),
+                         reinterpret_cast<CDaviMenuAnimationRef**>(m_items + m_count),
+                         reinterpret_cast<CDaviMenuAnimationRef**>(items));
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CUnkWalkedNode*(p_item);
+        m_count++;
+    }
+
+    CUnkWalkedNode** m_items; // 0x00
+    int m_count;              // 0x04
+    int m_capacity;           // 0x08
+};
+
 class CUnkFourWords {
 public:
     CUnkFourWords(int p_unk);
@@ -440,9 +507,19 @@ public:
     int m_unk0x00[4];
 };
 
-// STUB: KNIGHTRIDER 0x00502600
+// FUNCTION: KNIGHTRIDER 0x00502600
 void CUnkFourWords::Unk0x00502600(int p_unk)
 {
+    CUnkWalkedNode* node = reinterpret_cast<CUnkWalkedNode*>(p_unk);
+    if (Unk0x005025c0(node)) {
+        reinterpret_cast<CUnkNodeRow*>(this)->Add(node);
+    }
+    for (unsigned int i = 0; i < node->m_count; i++) {
+        CUnkWalkedNode* group = CastGroup(node->m_children[i]);
+        if (group) {
+            Unk0x00502600(reinterpret_cast<int>(group));
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x005025a0
