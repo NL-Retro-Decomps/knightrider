@@ -139,10 +139,10 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f1fb0
 bool CEffectParticleLaunchPadParticle::Unk0x004f1fb0()
 {
-    if (m_pad->m_unk0x70 < m_pad->m_unk0x74) {
-        return reinterpret_cast<CUnkLaunchPad*>(this)->Unk0x004f13f0();
+    if (m_pad->m_unk0x70 > m_pad->m_unk0x74) {
+        return true;
     }
-    return true;
+    return reinterpret_cast<CUnkLaunchPad*>(this)->Unk0x004f13f0();
 }
 
 // name guessed
