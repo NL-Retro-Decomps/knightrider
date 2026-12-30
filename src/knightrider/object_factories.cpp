@@ -296,14 +296,6 @@ CKittVehicleType::~CKittVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x0042c630
 // CKittVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0042d540
-CKittVehicle::~CKittVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0042d520
-// CKittVehicle::`scalar deleting destructor'
-
 // SYNTHETIC: KNIGHTRIDER 0x00431380
 // CMovieCameraTriggerType::`scalar deleting destructor'
 

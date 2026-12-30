@@ -216,12 +216,71 @@ CTriStrip::~CTriStrip()
 // SYNTHETIC: KNIGHTRIDER 0x004ff8b0
 // CTriStrip::`scalar deleting destructor'
 
-class CDaviVehicleLODInfo {
+class CFixedProperty : public CDaviRC {};
+
+// Counted in the engine's own way: it goes when the last pointer goes.
+class CUnkLodPicture {
 public:
-    virtual ~CDaviVehicleLODInfo();
+    virtual ~CUnkLodPicture();
+
+    __forceinline void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00502780
+struct CUnkLodPicturePointer {
+    ~CUnkLodPicturePointer()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkLodPicture* m_object; // 0x00
+};
+
+class CUnkHullPartPtr {
+public:
+    ~CUnkHullPartPtr(); // target_settings.cpp
+
+    void* m_object;
+};
+
+struct CUnkLodPart {
+    CUnkHullPartPtr m_hull; // 0x00
+    char m_unk0x04[0x60 - 4];
+};
+
+class CUnkLodSounds {
+public:
+    ~CUnkLodSounds(); // at 0x00511930
+
+    char m_unk0x00[0x3c];
+};
+
+class CDaviVehicleLODInfo : public CDaviObjectVirtual {
+public:
+    virtual ~CDaviVehicleLODInfo();
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_first;         // 0x08
+    DaviArray<CUnkLodPart> m_parts;      // 0x0c
+    char m_unk0x18[0x24 - 0x18];
+    CUnkLodSounds m_sounds;              // 0x24
+    CUnkLodPicturePointer m_picture;     // 0x60
+    DaviString m_name;                   // 0x64
+    DaviString m_path;                   // 0x68
+    DaviString m_model;                  // 0x6c
+    DaviString m_label;                  // 0x70
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_properties;   // 0x74
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502780
 CDaviVehicleLODInfo::~CDaviVehicleLODInfo()
 {
 }
