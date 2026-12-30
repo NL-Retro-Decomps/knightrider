@@ -44,6 +44,36 @@ public:
     void Unk0x004c8920();
 };
 
+class CLeaf0x004c8e10 {
+public:
+    float Unk0x004c8e10(); // leaf_getters_100b.cpp
+};
+
+class CLeaf0x004c8dc0 {
+public:
+    void Unk0x004c8dc0(int* p_unk1, int p_unk2, int p_unk3); // leaf_getters_100b.cpp
+};
+
+class CUnkAxisWindow {
+public:
+    void Unk0x004c8e30(float p_x, float p_y); // device_and_part_steps.cpp
+};
+
+// Where the mouse keeps its pointer.
+struct CUnkMousePointer {
+    char m_unk0x00[0x88];
+    int m_moveX; // 0x88
+    int m_moveY; // 0x8c
+    char m_unk0x90[8];
+    int m_x; // 0x98
+    int m_y; // 0x9c
+    char m_unk0xa0[0xb0 - 0xa0];
+    int m_minX; // 0xb0
+    int m_maxX; // 0xb4
+    int m_minY; // 0xb8
+    int m_maxY; // 0xbc
+};
+
 class CDaviMouseDevice : public CUnkInput {
 public:
     void Unk0x004c9210(float p_time);
@@ -113,9 +143,17 @@ void CDaviMouseDevice::Unk0x004c8ed0()
     Unk0x004c6670(9, down);
 }
 
-// STUB: KNIGHTRIDER 0x004c8f50
+// FUNCTION: KNIGHTRIDER 0x004c8f50
 void CDaviMouseDevice::Unk0x004c8f50()
 {
+    CUnkMousePointer* mouse = reinterpret_cast<CUnkMousePointer*>(this);
+    float speed = reinterpret_cast<CLeaf0x004c8e10*>(this)->Unk0x004c8e10();
+    mouse->m_x = static_cast<int>(mouse->m_moveX * speed + mouse->m_x);
+    reinterpret_cast<CLeaf0x004c8dc0*>(this)->Unk0x004c8dc0(&mouse->m_x, mouse->m_minX, mouse->m_maxX);
+    mouse->m_y = static_cast<int>(mouse->m_moveY * speed + mouse->m_y);
+    reinterpret_cast<CLeaf0x004c8dc0*>(this)->Unk0x004c8dc0(&mouse->m_y, mouse->m_minY, mouse->m_maxY);
+    reinterpret_cast<CUnkAxisWindow*>(this)->Unk0x004c8e30(static_cast<float>(mouse->m_x),
+                                                           static_cast<float>(mouse->m_y));
 }
 
 // STUB: KNIGHTRIDER 0x004c9120

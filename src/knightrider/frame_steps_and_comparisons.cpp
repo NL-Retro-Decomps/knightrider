@@ -56,14 +56,54 @@ public:
     void Unk0x004ca2a0();
 };
 
+class CLeaf0x004c98d0 {
+public:
+    int* Unk0x004c98d0(int p_unk); // leaf_getters_50.cpp
+
+    char m_unk0x00[0x18];
+};
+
+class CLeaf0x004c9d60 {
+public:
+    int* Unk0x004c9d60(int p_unk); // leaf_getters_50.cpp
+
+    char m_unk0x00[0x30];
+};
+
+class CUnkFrameShown {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24(int p_row, float p_value);
+    virtual void V28();
+};
+
+struct CUnkFrameEngine {
+    char m_unk0x00[0xc4];
+    CUnkFrameShown* m_shown; // 0xc4
+};
+
 class CUnkFrameCar {
 public:
     void Unk0x004ca040(int p_value);
     void Unk0x004ca0c0();
     void Unk0x004ca160(int p_value);
     void Unk0x004ca210();
+    float& Value(int p_row) { return m_values[p_row]; }
 
-    char m_unk0x00[0x108];
+    int m_count; // 0x00
+    char m_unk0x04[0x1c - 4];
+    CUnkFrameEngine* m_engine; // 0x1c
+    float* m_values;           // 0x20
+    char m_unk0x24[0xd8 - 0x24];
+    CLeaf0x004c9d60 m_source; // 0xd8
     CUnkFrameParts m_parts; // 0x108
 };
 
@@ -82,9 +122,16 @@ void CUnkFrameCar::Unk0x004ca160(int p_value)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004ca210
+// FUNCTION: KNIGHTRIDER 0x004ca210
 void CUnkFrameCar::Unk0x004ca210()
 {
+    for (int i = 0; i < m_count; i++) {
+        Value(i) = *reinterpret_cast<float*>(m_source.Unk0x004c9d60(i));
+        Value(i) *= 0.07957747f;
+        Value(i) += *reinterpret_cast<float*>(reinterpret_cast<CLeaf0x004c98d0*>(&m_parts)->Unk0x004c98d0(i));
+        m_engine->m_shown->V24(i, Value(i));
+    }
+    m_engine->m_shown->V28();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ca040

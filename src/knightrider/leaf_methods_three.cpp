@@ -2323,7 +2323,7 @@ CUnkFullRecord::CUnkFullRecord(const CUnkFullRecord& p_other)
 
 class CUnkMinePart {
 public:
-    void Unk0x004e7340(int p_unk); // mine_states.cpp
+    void Unk0x004e7340(bool p_on); // mine_states.cpp
 };
 
 class CUnkDrawn {
@@ -2346,9 +2346,9 @@ void CUnkRedrawn::Unk0x004e7280(bool p_now)
 {
     if (p_now) {
         if (!m_shown || m_dirty) {
-            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(0);
+            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(false);
             reinterpret_cast<CUnkDrawn*>(this)->Unk0x004e7440();
-            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(1);
+            reinterpret_cast<CUnkMinePart*>(this)->Unk0x004e7340(true);
         }
     }
     else {
@@ -7091,7 +7091,7 @@ void CUnkShower::Unk0x00513b20()
     CUnkDrawnFlags* flags = reinterpret_cast<CUnkDrawnFlags*>(drawn);
     if (!flags->m_shown || flags->m_forced) {
         drawn->Unk0x004e7440();
-        reinterpret_cast<CUnkMinePart*>(m_holder->m_drawn)->Unk0x004e7340(1);
+        reinterpret_cast<CUnkMinePart*>(m_holder->m_drawn)->Unk0x004e7340(true);
     }
 }
 
@@ -7366,6 +7366,9 @@ class CUnkCarriedSet {
 public:
     void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value);
     void Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value);
+
+    CDaviRCPtr<CUnkPlainCounted> m_item; // 0x00
+    CUnkNumberedItem* m_next;            // 0x04
 };
 
 #pragma auto_inline(off)
@@ -7374,9 +7377,20 @@ void CUnkCarriedSet::Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0043b270
+// FUNCTION: KNIGHTRIDER 0x0043b270
 void CUnkCarriedSet::Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value)
 {
+    if (p_value.Get()) {
+        if (m_item.Get()) {
+            CUnkNumberedItem* node = Unk0x0043ba20(reinterpret_cast<CDaviRCPtr<CUnkFreedItem>&>(m_item));
+            node->m_number = reinterpret_cast<int>(m_next);
+            m_next = node;
+            m_item = p_value;
+        }
+        else {
+            m_item = p_value;
+        }
+    }
 }
 #pragma auto_inline(on)
 
