@@ -313,6 +313,18 @@ public:
     int m_unk0x00[8];
 };
 
+// The growth is written here as the original has it in place.
+template <>
+inline int DaviArray<CUnkKeptItem*>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (m_count > extra ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
 class CUnkItemKeeper {
 public:
     void Unk0x0051c3a0(int p_unk0, int p_unk1);

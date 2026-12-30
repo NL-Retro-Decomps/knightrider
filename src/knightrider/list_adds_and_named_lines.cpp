@@ -130,6 +130,18 @@ public:
     void* m_owner; // 0x94
 };
 
+// The growth is written here as the original has it in place.
+template <>
+inline int DaviArray<CDaviRCPtr<CUnkOwnedPanel> >::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (m_count > extra ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
 class CUnkPanelList {
 public:
     void Unk0x00420a50(const CDaviRCPtr<CUnkOwnedPanel>& p_panel, int p_unk);
