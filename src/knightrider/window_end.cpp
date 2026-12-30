@@ -82,19 +82,27 @@ struct CUnkWindowTargetPointer {
     CUnkWindowProxy* m_proxy; // 0x00
 };
 
-class CDaviMenuNode {
+// As far as this destructor needs it (game_object_forward.cpp).
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xc4 - 4];
+};
+
+class CDaviMenuNode : public CDaviGameObject {
 public:
     virtual ~CDaviMenuNode();
 
-    char m_unk0x04[0xc8 - 4];
+    CDaviRCPtr<CDaviRC> m_unk0xc4; // 0xc4
 };
 
 // Six arrays on a pair (CUnkMenuPropertySix of menu_properties.h): here its destructor is a call.
 class CUnkWindowSix {
 public:
-    ~CUnkWindowSix(); // at 0x00493110
+    virtual ~CUnkWindowSix(); // at 0x00493110
 
-    char m_unk0x00[0x60];
+    char m_unk0x04[0x5c];
 };
 
 // A list of numbers.
@@ -142,13 +150,6 @@ public:
     CUnkFixedRows m_first;  // 0x26c
     CUnkFixedRows m_second; // 0x278
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004a1080
-CDaviMenuNode::~CDaviMenuNode()
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004a5760
 CDaviMenuWindow::~CDaviMenuWindow()

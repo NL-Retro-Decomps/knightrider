@@ -9,6 +9,10 @@
 // GLOBAL: KNIGHTRIDER 0x00631d20
 // ___xc_z
 
+// The helper that destroys an array of objects (??_M).
+// LIBRARY: KNIGHTRIDER 0x00401060
+// `vector destructor iterator'
+
 // LIBRARY: KNIGHTRIDER 0x00558060
 // __CIpow
 
