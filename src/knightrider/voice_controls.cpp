@@ -88,14 +88,18 @@ public:
     int m_handle; // 0x1c
 };
 
+extern int(__stdcall* g_unk0x0060e1e4)(int);
+
 class CVoice2d {
 public:
-    void Unk0x004d7fa0(bool p_loop);
-    void Unk0x004d8030();
-    void Unk0x004d8070(int p_value);
-    void Unk0x004d8090(int p_volume);
+    virtual ~CVoice2d();
+    virtual void V04(); // vtable+0x04: the deleting destructor slot
+    virtual void Unk0x004d8070(int p_value); // vtable+0x08
+    virtual void Unk0x004d7fa0(bool p_loop); // vtable+0x0c
+    virtual void Unk0x004d8090(int p_volume);
+    virtual void Unk0x004d8030();            // vtable+0x14
+    virtual void Unk0x004d80c0(int p_unk); // vtable+0x18
 
-    int m_unk0x00;
     CUnkVoiceOwner* m_owner; // 0x04
     int m_rank;      // 0x08
     bool m_playing; // 0x0c
@@ -162,6 +166,25 @@ void CVoice2d::Unk0x004d8090(int p_volume)
     int handle = m_handle;
     if (handle) {
         SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + g_unk0x0060e420) * m_owner->m_rate));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d80c0 // name guessed
+void CVoice2d::Unk0x004d80c0(int p_unk)
+{
+    if (m_playing) {
+        int(__stdcall* status)(int) = g_unk0x0060e1e4;
+        if (!m_handle || status(m_handle) != 4) {
+            if (m_loop) {
+                Unk0x004d7fa0(m_loop);
+            }
+            else {
+                Unk0x004d8030();
+            }
+        }
+        if (status(m_handle) == 2) {
+            m_playing = false;
+        }
     }
 }
 
