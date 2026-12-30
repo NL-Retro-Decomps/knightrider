@@ -61,33 +61,3 @@ public:
 CUnkPropertyBase::CUnkPropertyBase()
 {
 }
-
-// A shared object that is released in place, with its count set to -1 first.
-struct CUnkPlainRef {
-    ~CUnkPlainRef()
-    {
-        CDaviRC* object = m_object;
-        if (object && --object->m_refs == 0) {
-            object->m_refs = -1;
-            delete object;
-        }
-    }
-
-    CDaviRC* m_object;
-};
-
-class CUnkFontProperty : public CUnkPropertyBase {
-public:
-    CUnkFontProperty();
-
-    CUnkPlainRef m_fonts[3];        // 0x2c
-};
-
-// Does not match yet: a row calls the deleting destructor of its items.
-// SYNTHETIC: KNIGHTRIDER 0x004a8710
-// CUnkFontProperty::`scalar deleting destructor'
-
-// Only here so that the compiler writes the table and the deleting destructor.
-CUnkFontProperty::CUnkFontProperty()
-{
-}
