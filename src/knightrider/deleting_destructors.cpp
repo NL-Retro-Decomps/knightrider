@@ -673,14 +673,6 @@ public:
     virtual ~CDaviNiApplication();
 };
 
-// STUB: KNIGHTRIDER 0x004838c0
-CDaviNiApplication::~CDaviNiApplication()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004838a0
-// CDaviNiApplication::`scalar deleting destructor'
-
 class CUnkMenuLevelTarget { // name guessed
 public:
     virtual void Unk0x00();
