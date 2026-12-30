@@ -62,3 +62,6 @@ CDaviRCPtr<CFixedProperty> CFixedRecord::Add(const DaviString& p_name, const CFi
     m_properties.Add(property);
     return property;
 }
+
+// SYNTHETIC: KNIGHTRIDER 0x0043f9a0
+// CFixedRecord::`scalar deleting destructor'
