@@ -9,6 +9,8 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
+#include <string.h>
+
 // The setting names, defined in static_names_split.cpp.
 extern DaviString g_unk0x00659348;
 
@@ -866,10 +868,85 @@ CUnkEffectController* CEffectAnimationControllerType::Unk0x004e9a60(
 
 void Unk0x004b7f70(void* p_node);
 
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+struct CUnkNodeKind {
+    const char* m_name;
+    const CUnkNodeKind* m_base;
+};
+
+// A node of the engine's tree, as far as the walk shows it.
+class CUnkWalkedNode {
+public:
+    virtual void V00();
+    virtual const CUnkNodeKind* GetType() const; // vtable+0x04
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkNodeKind* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe4 - 0x08];
+    CUnkWalkedNode** m_children; // 0xe4: of a group
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline CUnkWalkedNode* CastGroup(CUnkWalkedNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(&g_unk0x0065cdb0) ? p_node : 0) : 0;
+}
+
+// A property of a node, of which only the flags are used.
+struct CUnkNodeProperty {
+    char m_unk0x00[8];
+    unsigned short m_flags; // 0x08
+};
+
+class CUnkPropertyHolder {
+public:
+    CUnkNodeProperty* Unk0x0058c6f0(const void* p_type); // the engine's
+};
+
+extern int g_unk0x00659fd8;
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b7f70
+// FUNCTION: KNIGHTRIDER 0x004b7f70
 void Unk0x004b7f70(void* p_node)
 {
+    CUnkWalkedNode* node = static_cast<CUnkWalkedNode*>(p_node);
+    CUnk0x004820c0* named = static_cast<CUnk0x004820c0*>(p_node);
+    if (!named->Unk0x004820c0()) {
+        return;
+    }
+    if (!strcmp(reinterpret_cast<const char*>(named->Unk0x004820c0()), "Scene Root")) {
+        return;
+    }
+    if (CastGroup(node)) {
+        CUnkNodeProperty* property = reinterpret_cast<CUnkPropertyHolder*>(node)->Unk0x0058c6f0(&g_unk0x00659fd8);
+        if (property) {
+            property->m_flags = property->m_flags & 0xfff8 | 8;
+        }
+    }
+    CUnkWalkedNode* group = CastGroup(node);
+    if (group) {
+        for (unsigned int i = 0; i < group->m_count; i++) {
+            if (group->m_children[i]) {
+                Unk0x004b7f70(group->m_children[i]);
+            }
+        }
+    }
 }
 
 // The object of a time controller's animation, as far as it is set up here.
