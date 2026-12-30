@@ -9,6 +9,7 @@ int g_unk0x0065aafc;
 
 extern int g_unk0x00675744;
 
+// GLOBAL: KNIGHTRIDER 0x00675760
 int g_unk0x00675760;
 
 int g_unk0x00675764;

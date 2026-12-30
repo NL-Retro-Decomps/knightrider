@@ -6,9 +6,14 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
+class CKittVehicleType;
+class CRecordedVehicleType;
+
 class CKittVehicle {
 public:
+    CKittVehicle(void* p_unk, CKittVehicleType* p_type);
     virtual ~CKittVehicle();
+    void Unk0x0042d7f0(int p_unk);
 };
 
 class CGeneralVehicle {
@@ -30,7 +35,10 @@ public:
 
 class CVehicleMotionRecorder {
 public:
+    void Unk0x00439830(int p_unk); // motion_recorder_and_casts.cpp
+    CVehicleMotionRecorder(); // leaf_constructors_engine.cpp
     virtual ~CVehicleMotionRecorder();
+    virtual void Unk0x04(int p_first, void* p_second); // name guessed
 };
 
 class CDaviCameraPropertyStatic {
@@ -74,8 +82,10 @@ public:
 // VTABLE: KNIGHTRIDER 0x0060fca4
 class CRecordedVehicle : public CKittVehicle {
 public:
+    CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type);
     virtual ~CRecordedVehicle();
     void Unk0x0043a2d0();
+    void Unk0x0043a300(int p_unk); // name guessed
 
     char m_unk0x04[0x594 - 4];
     DaviString m_unk0x594;
@@ -123,6 +133,12 @@ public:
     char m_unk0x04[8];
     CDaviRCPtr<CUnkHeld> m_unk0x0c;
 };
+
+#pragma auto_inline(off) // keep this STUB out of line so the caller still calls it
+// STUB: KNIGHTRIDER 0x0042d7f0
+void CKittVehicle::Unk0x0042d7f0(int p_unk)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00438d90
 CAppCameraPropertyStaticDisableKitt::CAppCameraPropertyStaticDisableKitt() : CDaviCameraPropertyStatic("")
@@ -180,9 +196,25 @@ struct CUnkPlayback {
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0043a2d0
+class CUnk0x00439800 {
+public:
+    void Unk0x00439800(); // motion_recorder_and_casts.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043a2d0
 void CRecordedVehicle::Unk0x0043a2d0()
 {
+    if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x59c)) {
+        reinterpret_cast<CUnk0x00439800*>(&m_unk0x598)->Unk0x00439800();
+        m_unk0x598.Unk0x00439830(reinterpret_cast<int>(&m_unk0x594));
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0043a300 // name guessed
+void CRecordedVehicle::Unk0x0043a300(int p_unk)
+{
+    Unk0x0042d7f0(p_unk);
+    m_unk0x598.Unk0x04(p_unk, this);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a670
@@ -194,6 +226,17 @@ void CPlayedBackVehicle::Unk0x0043a670()
         playback->Model()->m_flags |= 1;
         playback->Model()->Unk0x60(0, 1);
     }
+}
+
+// FUNCTION: KNIGHTRIDER 0x0043a230
+CRecordedVehicle::CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type)
+    : CKittVehicle(p_unk, reinterpret_cast<CKittVehicleType*>(p_type))
+{
+}
+
+// STUB: KNIGHTRIDER 0x0042d250
+CKittVehicle::CKittVehicle(void* p_unk, CKittVehicleType* p_type)
+{
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a290

@@ -17,7 +17,13 @@ struct CUnkShadowObject {
     }
 };
 
+struct CUnkSceneNodeTimer {
+    void Unk0x0056b5b0();
+};
+
 struct CUnkShadowTarget {
+    void Unk0x00582320(struct CUnkSceneNodeTimer* p_child);
+
     char m_unk0x00[0xe0]; // 0x00
     bool m_unk0xe0;       // 0xe0
 };
@@ -49,7 +55,9 @@ public:
     char m_unk0x38[0x14];        // 0x38
     CUnkShadowTarget* m_unk0x4c; // 0x4c
     char m_unk0x50[0x04];        // 0x50
-    CUnkShadowObject* m_unk0x54; // 0x54
+    CUnkShadowObject* m_unk0x54;      // 0x54
+    char m_unk0x58[0x04];             // 0x58
+    CUnkSceneNodeTimer* m_slots[16]; // 0x5c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00602020
@@ -116,3 +124,26 @@ void CDaviNiDynamicShadowVolume::Unk0x00609eb0(bool p_show)
         geometry->m_flags &= ~1;
     }
 }
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00582320
+void CUnkShadowTarget::Unk0x00582320(CUnkSceneNodeTimer* p_child)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// Takes the filled slots off the target and forgets them.
+// FUNCTION: KNIGHTRIDER 0x006029c0
+void CDaviNiDynamicShadowMap::Unk0x006029c0()
+{
+    for (int i = 0; i < 16; i++) {
+        if (!m_slots[i]) {
+            break;
+        }
+        m_unk0x4c->Unk0x00582320(m_slots[i]);
+        m_slots[i]->Unk0x0056b5b0();
+        m_slots[i] = 0;
+    }
+}
+#pragma auto_inline(on)

@@ -1,6 +1,9 @@
 // The handlers of the buttons of menu forms. The names are ours. A STUB is not written yet.
 
 #include "button_form.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_array.h"
 #include "int_property.h"
 #include "davi_string.h"
 
@@ -23,7 +26,9 @@ struct CUnkPicker {
     int m_value;   // 0x98
 };
 
-void __cdecl Unk0x0051dc10(int p_value);
+class CUnkHeldList;
+
+bool Unk0x0051dc10(CUnkHeldList* p_list); // leaf_methods_three.cpp
 
 // An object with controls of its own.
 struct CUnkControlHolder {
@@ -262,7 +267,7 @@ void CUnkButtonForm::On0x0041bf00(void* p_sender)
 {
     if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c))) {
         CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)));
-        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+        Unk0x0051dc10(reinterpret_cast<CUnkHeldList*>(picker->m_picked ? picker->m_value : 0));
     }
 }
 
@@ -296,7 +301,7 @@ void CUnkButtonForm::On0x00540770(void* p_sender)
 {
     if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298))) {
         CUnkPicker* picker = reinterpret_cast<CUnkPicker*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x298)));
-        Unk0x0051dc10(picker->m_picked ? picker->m_value : 0);
+        Unk0x0051dc10(reinterpret_cast<CUnkHeldList*>(picker->m_picked ? picker->m_value : 0));
     }
 }
 
@@ -737,6 +742,36 @@ void CUnkButtonForm::On0x0054c8d0(void* p_sender)
     Unk0x0053e730(2, false);
 }
 
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(
+    CDaviRCPtr<CDaviRC>* p_first,
+    CDaviRCPtr<CDaviRC>* p_last,
+    CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+// The row of the calls, as DaviArray with everything put in place.
+struct CUnkCallRow {
+    void Add(const CDaviRCPtr<CDaviRC>& p_call)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CDaviRC>(p_call);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 #pragma auto_inline(off)
 
 // STUB: KNIGHTRIDER 0x0049dc30
@@ -744,14 +779,34 @@ CUnkButtonCall::CUnkButtonCall(CUnkButtonForm* p_form, ButtonHandler p_handler)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0049dd20
+// FUNCTION: KNIGHTRIDER 0x0049dd20
 void CUnkCallList::Add(CUnkButtonCall* p_call)
 {
+    CDaviRCPtr<CDaviRC> call(reinterpret_cast<CDaviRC*>(p_call));
+    reinterpret_cast<CUnkCallRow*>(this)->Add(call);
 }
 
-// STUB: KNIGHTRIDER 0x004d36b0
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // car_settings.cpp
+
+class CUnkBankUser {
+public:
+    bool Unk0x004d3700(); // leaf_methods_lookups.cpp
+};
+
+// The sound as far as the call below shows it.
+class CUnkStartedSound {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14();
+    virtual void V18();
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d36b0
 void CUnkFormSound::Unk0x004d36b0()
 {
+    if (reinterpret_cast<bool*>(g_unk0x0065b5f4)[0x38] && reinterpret_cast<CUnkBankUser*>(this)->Unk0x004d3700()) {
+        reinterpret_cast<CUnkStartedSound*>(this)->V18();
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00531740
@@ -770,19 +825,9 @@ void CUnkFormSetting::Unk0x00532050(const int* p_value)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053baa0
-void CUnkFormSlider::Unk0x0053baa0(float p_value)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0053baf0
-void CUnkFormSlider::Unk0x0053baf0(float p_value)
-{
-}
-
 class CUnkCallee0x0053b9a0 {
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053bbb0
@@ -908,16 +953,6 @@ void CUnkButtonForm::On0x005499c0(void* p_unk)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0053b9e0
-void CUnkFormSlider::Unk0x0053b9e0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x0053ba00
-void CUnkFormSlider::Unk0x0053ba00(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x0049bdf0
 void CUnkFormItem::Unk0x0049bdf0()
 {
@@ -940,9 +975,101 @@ void CUnkIntProperty::Unk0x004a6ff0(int p_value)
     SetHere(p_value);
 }
 
+class CDaviIniFile {
+public:
+    int SectionCount() const; // ini_file.cpp
+};
+
+// Chooses the row of the list that the section count of the page gives.
+// FUNCTION: KNIGHTRIDER 0x00548c90
+void CUnkButtonForm::On0x00548c90(void* p_sender)
+{
+    Pointer(0x34)[0x8c] = 1;
+    Int(0x284) = 2;
+    char* page = Pointer(0x2c4);
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x324)));
+    int count = reinterpret_cast<CDaviIniFile*>(page + 0x1b0)->SectionCount();
+    if (count >= 0 && count < list->m_count.m_shown) {
+        list->m_position.SetHere(count);
+    }
+    Pointer(0x34)[0x8c] = 0;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* shown = Unk0x0053e660();
+        shown->Unk0x00540820(2);
+    }
+}
+
 // STUB: KNIGHTRIDER 0x00540610
 void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_name)
 {
 }
 
 #pragma auto_inline(on)
+
+class CFormDebriefMission {
+public:
+    bool Unk0x0053e340(); // form_windows.cpp
+};
+
+// Goes to the next row of the list, or on when there is none.
+// FUNCTION: KNIGHTRIDER 0x005464a0
+bool CUnkButtonForm::Unk0x005464a0()
+{
+    if (reinterpret_cast<bool*>(this)[0x176]) {
+        (*reinterpret_cast<CUnkCallee0x0053b9a0**>(reinterpret_cast<char*>(this) + 0x2c8))->Unk0x0053b9a0(9);
+    }
+    int row = reinterpret_cast<CUnkListControl*>(
+                  CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))
+                  ->m_position.m_shown;
+    Int(0x46c) = row;
+    int next = row + 1;
+    if (next >= reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x110()) {
+        return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    }
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)));
+    if (next >= 0 && next < list->m_count.m_shown) {
+        list->m_position.SetHere(next);
+    }
+    reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x108();
+    return false;
+}
+
+// What the options have, as far as the slider of the controls needs it.
+struct CUnkSliderOptions {
+    char m_unk0x00[0x194];
+    int m_value; // 0x194
+};
+
+struct CUnkSliderControl {
+    char m_unk0x00[0x404];
+    int m_steps;                // 0x404
+    CUnkIntProperty m_position; // 0x408
+};
+
+class CUnkControlsForm {
+public:
+    void Unk0x00551260(); // form_controls_texts.cpp
+    void Unk0x00552030();
+
+    char m_unk0x00[0x2c4];
+    CUnkSliderOptions* m_options; // 0x2c4
+    char m_unk0x2c8[0x2d4 - 0x2c8];
+    CUnkControl* m_slider; // 0x2d4
+
+    CUnkSliderControl* Slider() const
+    {
+        return reinterpret_cast<CUnkSliderControl*>(
+            CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), m_slider));
+    }
+};
+
+// Shows the options of the controls.
+// FUNCTION: KNIGHTRIDER 0x00552030
+void CUnkControlsForm::Unk0x00552030()
+{
+    Unk0x00551260();
+    float part = m_options->m_value * 0.01f;
+    int position = static_cast<int>(Slider()->m_steps * part + 0.5f);
+    Slider()->m_position.SetHere(position);
+}

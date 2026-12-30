@@ -250,6 +250,107 @@ void CUnkButtonForm::On0x0054ccf0(void* p_sender)
     }
 }
 
+class CCampaign {
+public:
+    void Unk0x00530ac0(); // counted_deleting_destructors.cpp
+};
+
+struct CUnkPlayerSettingsPart {
+    char m_unk0x00[0x80];
+    int m_state; // 0x80
+};
+
+class CUnkPickingForm {
+public:
+    void Unk0x00549520();
+    void Unk0x00548d90(void* p_sender);
+    void Unk0x005494f0(int p_unk);
+};
+
+static inline CUnk0x00530ce0* Unk0x00549520Slots(CUnkSoundSettings* p_settings)
+{
+    return reinterpret_cast<CUnk0x00530ce0*>(&p_settings->m_unk0x1b0);
+}
+
+// FUNCTION: KNIGHTRIDER 0x005494f0
+void CUnkPickingForm::Unk0x005494f0(int p_unk)
+{
+    int& state = reinterpret_cast<int*>(this)[0x284 / 4];
+    if (state == 11) {
+        state = 4;
+        if (p_unk == 1) {
+            Unk0x00549520();
+        }
+    }
+}
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00549520
+void CUnkPickingForm::Unk0x00549520()
+{
+    CUnkSoundForm* form = reinterpret_cast<CUnkSoundForm*>(this);
+    form->m_view->m_unk0x8c = true;
+    reinterpret_cast<CCampaign*>(Unk0x00549520Slots(form->m_settings)->Unk0x00530ce0())->Unk0x00530ac0();
+    reinterpret_cast<CUnkPlayerForm*>(this)->Unk0x00548f10();
+    form->m_view->m_unk0x8c = false;
+    reinterpret_cast<CUnkPlayerSettingsPart*>(form->m_settings)->m_state = 3;
+}
+#pragma auto_inline(on)
+
+// The choice control, seen through the virtual that sets whether it is shown.
+class CUnkChoiceSwitch {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual void Unk0x7c();
+    virtual void Unk0x80();
+    virtual void Unk0x84();
+    virtual void Unk0x88();
+    virtual void Unk0x8c();
+    virtual void Unk0x90();
+    virtual void Unk0x94(bool p_on);
+};
+
+// FUNCTION: KNIGHTRIDER 0x00548d90
+void CUnkPickingForm::Unk0x00548d90(void* p_sender)
+{
+    CUnkSoundForm* form = reinterpret_cast<CUnkSoundForm*>(this);
+    form->m_view->m_unk0x8c = true;
+    reinterpret_cast<CUnkChoiceSwitch*>(CastChoice(form->m_unk0x324))->Unk0x94(true);
+    reinterpret_cast<CUnkPlayerForm*>(this)->Unk0x00548f10();
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e5c0(1);
+    form->m_view->m_unk0x8c = false;
+}
+
 // FUNCTION: KNIGHTRIDER 0x00548e90
 void CUnkButtonForm::On0x00548e90(void* p_sender)
 {

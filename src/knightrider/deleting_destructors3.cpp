@@ -3,6 +3,10 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
 #include "shared_bases.h"
 
 #pragma auto_inline(off)
@@ -74,8 +78,16 @@ IVP_Collision_Filter::~IVP_Collision_Filter()
 // VTABLE: KNIGHTRIDER 0x00613620
 class CPhysicalCollisionFilter : public IVP_Collision_Filter {
 public:
+    CPhysicalCollisionFilter(void* p_owner);
     virtual ~CPhysicalCollisionFilter();
+
+    void* m_owner; // 0x04
 };
+
+// FUNCTION: KNIGHTRIDER 0x004cc120
+CPhysicalCollisionFilter::CPhysicalCollisionFilter(void* p_owner) : m_owner(p_owner)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x004cc0f0
 CPhysicalCollisionFilter::~CPhysicalCollisionFilter()
@@ -93,21 +105,65 @@ CVehicleBaseType::~CVehicleBaseType()
 // SYNTHETIC: KNIGHTRIDER 0x0050ad70
 // CVehicleBaseType::`scalar deleting destructor'
 
-class CDaviGameObjectPhysics {
+class CUnkPhysicsShape {
 public:
-    virtual ~CDaviGameObjectPhysics();
+    virtual ~CUnkPhysicsShape();
 };
 
-// STUB: KNIGHTRIDER 0x004bb4b0
+class CUnkPhysicsBody {
+public:
+    virtual void Unk0x00();
+    virtual ~CUnkPhysicsBody();
+
+    char m_unk0x04[0x2c];
+    int m_unk0x30;
+};
+
+class CDaviGameObjectPhysics {
+public:
+    CDaviGameObjectPhysics();
+    virtual ~CDaviGameObjectPhysics();
+
+    int m_unk0x04;
+    bool m_unk0x08;
+    CUnkPhysicsShape* m_shape; // 0x0c
+    int m_unk0x10;
+    CUnkPhysicsBody* m_body; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bb490
+CDaviGameObjectPhysics::CDaviGameObjectPhysics()
+    : m_unk0x04(0), m_unk0x08(false), m_shape(0), m_unk0x10(0), m_body(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004bb4b0
 CDaviGameObjectPhysics::~CDaviGameObjectPhysics()
 {
+    if (m_shape) {
+        delete m_shape;
+        m_shape = 0;
+    }
+    m_body->m_unk0x30 = 0;
+    delete m_body;
 }
 
 // VTABLE: KNIGHTRIDER 0x00615ea0
 class CCheapPhysicalVehicle : public CDaviGameObjectPhysics {
 public:
+    CCheapPhysicalVehicle();
     virtual ~CCheapPhysicalVehicle();
+
+    int m_unk0x18[6];
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
 };
+
+// FUNCTION: KNIGHTRIDER 0x00527830
+CCheapPhysicalVehicle::CCheapPhysicalVehicle() : m_unk0x30(0), m_unk0x34(0), m_unk0x38(0)
+{
+}
 
 // FUNCTION: KNIGHTRIDER 0x00527870
 CCheapPhysicalVehicle::~CCheapPhysicalVehicle()
@@ -172,45 +228,6 @@ IVP_Listener_Object::~IVP_Listener_Object()
 // SYNTHETIC: KNIGHTRIDER 0x004cbb10
 // IVP_Listener_Object::`scalar deleting destructor'
 
-class CPhysicalObject {
-public:
-    virtual ~CPhysicalObject();
-};
-
-// STUB: KNIGHTRIDER 0x004cc650
-CPhysicalObject::~CPhysicalObject()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cc630
-// CPhysicalObject::`scalar deleting destructor'
-
-class CPhysicalVehicle {
-public:
-    virtual ~CPhysicalVehicle();
-};
-
-// STUB: KNIGHTRIDER 0x004cf310
-CPhysicalVehicle::~CPhysicalVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cf2f0
-// CPhysicalVehicle::`scalar deleting destructor'
-
-class CPhysicalWorldManager {
-public:
-    virtual ~CPhysicalWorldManager();
-};
-
-// STUB: KNIGHTRIDER 0x004d0470
-CPhysicalWorldManager::~CPhysicalWorldManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d0450
-// CPhysicalWorldManager::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613988
 class CSndSource {
 public:
@@ -247,14 +264,30 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004d3aa0
 // CSndSource3d::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x00613a74
 class CVoice {
 public:
+    CVoice();
     virtual ~CVoice();
+
+    CDaviRCPtr<CDaviRC> m_unk0x04;
+    int m_unk0x08;
+    bool m_unk0x0c;
+    bool m_unk0x0d;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
 };
 
-// STUB: KNIGHTRIDER 0x004d7e10
+// FUNCTION: KNIGHTRIDER 0x004d7dc0
+CVoice::CVoice() : m_unk0x08(1), m_unk0x0c(false), m_unk0x0d(false), m_unk0x10(100), m_unk0x14(0), m_unk0x18(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d7e10
 CVoice::~CVoice()
 {
+    m_unk0x04 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004d7df0
@@ -307,47 +340,32 @@ public:
     // VTABLE: KNIGHTRIDER 0x00614b10
     class CMaterialBasedDamageSndHandleGroup {
     public:
+        struct Handle {
+            Handle() : m_value(-1) {}
+
+            int m_value;
+        };
+
+        CMaterialBasedDamageSndHandleGroup(int p_count);
         virtual ~CMaterialBasedDamageSndHandleGroup();
 
-        void* m_unk0x04;
+        Handle* m_handles; // 0x04
+        int m_current;     // 0x08
+        int m_count;       // 0x0c
     };
 
     virtual ~CAudibleVehicle();
 };
-
-// STUB: KNIGHTRIDER 0x004fbac0
-CAudibleVehicle::~CAudibleVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004fbaa0
-// CAudibleVehicle::`scalar deleting destructor'
 
 class CVehicleDetectionPhantomObjectType {
 public:
     virtual ~CVehicleDetectionPhantomObjectType();
 };
 
-// STUB: KNIGHTRIDER 0x0050d080
-CVehicleDetectionPhantomObjectType::~CVehicleDetectionPhantomObjectType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0050d060
-// CVehicleDetectionPhantomObjectType::`scalar deleting destructor'
-
 class CRaceMenuManager {
 public:
     virtual ~CRaceMenuManager();
 };
-
-// STUB: KNIGHTRIDER 0x0051be90
-CRaceMenuManager::~CRaceMenuManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0051be70
-// CRaceMenuManager::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00616a48
 class CAppMenuManager : public CRaceMenuManager {
@@ -363,38 +381,62 @@ CAppMenuManager::~CAppMenuManager()
 // SYNTHETIC: KNIGHTRIDER 0x0053ad50
 // CAppMenuManager::`scalar deleting destructor'
 
-class CRaceMenuWindowBaseType {
+class CDaviObjectNoCopy {
 public:
-    virtual ~CRaceMenuWindowBaseType();
+    virtual ~CDaviObjectNoCopy(); // deleting_destructors.cpp
 };
 
-// STUB: KNIGHTRIDER 0x0051de00
+class CUnkMenuShared {
+public:
+    virtual ~CUnkMenuShared();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CRaceMenuWindowBaseType : public CDaviGameObjectType {
+public:
+    virtual ~CRaceMenuWindowBaseType();
+
+    int m_unk0x34;                        // 0x34
+    int m_unk0x38;
+    DaviString m_name;                    // 0x3c
+    CDaviRCPtr<CUnkMenuShared> m_unk0x40; // 0x40
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051de00
 CRaceMenuWindowBaseType::~CRaceMenuWindowBaseType()
 {
+    reinterpret_cast<CDaviObjectNoCopy*>(this)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
+    m_unk0x34 = 0;
+    m_unk0x40 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051dde0
 // CRaceMenuWindowBaseType::`scalar deleting destructor'
 
-class CAICheapTrafficGenerator {
-public:
-    virtual ~CAICheapTrafficGenerator();
+struct CUnkTrafficName {
+    DaviString m_unk0x00;
+    DaviString m_unk0x04;
+    char m_unk0x08[0xc];
 };
-
-// STUB: KNIGHTRIDER 0x0051ef80
-CAICheapTrafficGenerator::~CAICheapTrafficGenerator()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0051ef60
-// CAICheapTrafficGenerator::`scalar deleting destructor'
 
 class CAITrafficGeneratorBase {
 public:
     virtual ~CAITrafficGeneratorBase();
+
+    char m_unk0x04[0x1c];
+    DaviArray<CUnkTrafficName> m_unk0x20;
 };
 
-// STUB: KNIGHTRIDER 0x005266f0
+// FUNCTION: KNIGHTRIDER 0x005266f0
 CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 {
 }
@@ -402,22 +444,21 @@ CAITrafficGeneratorBase::~CAITrafficGeneratorBase()
 // SYNTHETIC: KNIGHTRIDER 0x005266d0
 // CAITrafficGeneratorBase::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0051c890
-CRaceMenuRequesterType::~CRaceMenuRequesterType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0053e0f0
-// CRaceMenuRequesterType::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x004fcf30
 CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::~CMaterialBasedDamageSndHandleGroup()
 {
-    if (m_unk0x04) {
-        operator delete(m_unk0x04);
+    if (m_handles) {
+        operator delete(m_handles);
     }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004fcf10
 // CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::`scalar deleting destructor'
 
+
+// FUNCTION: KNIGHTRIDER 0x004fceb0
+CAudibleVehicle::CMaterialBasedDamageSndHandleGroup::CMaterialBasedDamageSndHandleGroup(int p_count)
+    : m_handles(0), m_current(-1), m_count(p_count)
+{
+    m_handles = new Handle[p_count];
+}

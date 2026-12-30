@@ -59,3 +59,7 @@ tools/reccmp.sh --verbose 0x4821e0       # how one function differs
 ## Pull requests
 
 Keep them small. Say that an assistant helped, what you ran and what it printed. Do not upload the game's files or a compiler anywhere.
+
+## Grinding and improving the permuter
+
+This repository uses the shared permuter in `NL-Retro-Decomps/grind-machine` via [grind.toml](grind.toml) — do not add a separate `permute.py` here. When you close a near-miss by hand with a general compiler-steering rewrite that `grind` missed (not a struct fix, wrong callee, or missing inline), note it under `### Permuter idea` in your PR description or open a *Permuter trick* issue on `NL-Retro-Decomps/grind-machine`. See [PERMUTER.md](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/PERMUTER.md).

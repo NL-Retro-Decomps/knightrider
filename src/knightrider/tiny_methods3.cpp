@@ -458,6 +458,30 @@ void CUnkFuel::Unk0x00523740(const float& p_amount)
     Restart(p_amount);
 }
 
+class CAITrafficGeneratorBase {
+public:
+    virtual void Unk0x00526df0(int p_unk, int p_unk2); // name guessed
+    virtual void v01();
+    virtual void v02();
+    virtual void Unk0x0c(int p_unk); // vtable+0x0c, name guessed
+
+    void Unk0x00526750(int p_unk);
+};
+
+#pragma auto_inline(off) // keep Unk0x00526750 out of line
+// STUB: KNIGHTRIDER 0x00526750
+void CAITrafficGeneratorBase::Unk0x00526750(int p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00526df0
+void CAITrafficGeneratorBase::Unk0x00526df0(int p_first, int p_second)
+{
+    Unk0x00526750(p_first);
+    Unk0x0c(p_second);
+}
+#pragma auto_inline(on)
+
 struct CUnkGridItem {
     int m_unk0x00[2];
     void* m_value; // 0x08

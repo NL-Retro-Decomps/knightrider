@@ -121,3 +121,33 @@ bool CAppSaveGame::Unk0x0052f2d0(CUnkArchive* p_archive)
     visitor.m_unk0x04 = m_unk0x14;
     return Unk0x0052f310(&visitor);
 }
+
+// member_constructors2.cpp has the constructor.
+class CSizeOfVisitor : public CGameDataVisitor {
+public:
+    CSizeOfVisitor(void* p_sizer);
+    virtual void Unk0x00();
+
+    void* m_sizer; // 0x08
+    int m_size;    // 0x0c
+};
+
+class CUnkSaveSizer {
+public:
+    int Unk0x0052f230(void* p_sizer);
+
+    char m_unk0x00[0x14];
+    bool m_unk0x14; // 0x14
+};
+
+// How many bytes the game's data takes, or -1.
+// FUNCTION: KNIGHTRIDER 0x0052f230
+int CUnkSaveSizer::Unk0x0052f230(void* p_sizer)
+{
+    CSizeOfVisitor visitor(p_sizer);
+    visitor.m_unk0x04 = m_unk0x14;
+    if (!reinterpret_cast<CAppSaveGame*>(this)->Unk0x0052f310(&visitor)) {
+        return -1;
+    }
+    return visitor.m_size;
+}

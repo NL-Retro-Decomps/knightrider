@@ -21,7 +21,7 @@ struct CUnkDrivenObject {
     int m_refs; // 0x04
 };
 
-// A link of two words, destroyed by a function that is not written yet.
+// A link of two words; its destructor is in vehicle_link_destructor.cpp.
 class CUnkVehicleLink {
 public:
     ~CUnkVehicleLink();
@@ -69,11 +69,6 @@ public:
 };
 
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x00516730
-CUnkVehicleLink::~CUnkVehicleLink()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x0050ae40
 CVehicleBase::~CVehicleBase()

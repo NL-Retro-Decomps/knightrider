@@ -1,6 +1,7 @@
 // Small leaf functions (batch 4). Class names are ours, marked guessed;
 // all function names and members are ours, marked guessed.
 
+#include "davi_array.h"
 #include "global_lists.h"
 
 extern CUnkGlobalList g_unk0x006593a0;
@@ -157,12 +158,11 @@ int CLeaf0x005207c0::Unk0x005207c0()
 
 class CLeaf0x00432aa0 { // name guessed
 public:
-    int Unk0x00432aa0(); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00432aa0
-int CLeaf0x00432aa0::Unk0x00432aa0()
+int Unk0x00432aa0()
 {
     int count = g_unk0x006593a0.m_count;
     if (!count) return count;
@@ -304,4 +304,12 @@ void CLeaf0x00513200::Unk0x00513200()
     int* limit = (int*)((char*)this + 0x24);
     m_unk0x38++;
     if (m_unk0x38 == *limit) m_unk0x38 = 0;
+}
+
+// Takes the last number off the list.
+// FUNCTION: KNIGHTRIDER 0x00432b80
+void Unk0x00432b80()
+{
+    DaviArray<int>& list = reinterpret_cast<DaviArray<int>&>(g_unk0x006593a0);
+    list.Remove(list.Count() - 1, 1);
 }

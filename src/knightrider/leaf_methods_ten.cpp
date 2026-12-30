@@ -207,11 +207,11 @@ bool CUnkPlayer::Unk0x004b8520() const
             if (time < m_timed->m_length - 0.001f) {
                 return false;
             }
-            return true;
         }
-        if (time < 0.001f) {
-            return true;
+        else if (!(time < 0.001f)) {
+            return false;
         }
+        return true;
     }
     return false;
 }

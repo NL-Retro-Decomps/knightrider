@@ -401,15 +401,32 @@ struct CUnkSteering {
     bool m_unk0xe0;
 };
 
+// What the controller keeps a row of; released without marking the count.
+class CUnkTimeTarget {
+public:
+    virtual ~CUnkTimeTarget();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x0052d230
+// CGOTimeControllerAnimation::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x00616310
 class CGOTimeControllerAnimation : public CDaviGameObject {
 public:
     CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type);
 
 private:
-    int m_unk0xc4;
-    int m_unk0xc8;
-    int m_unk0xcc;
+    DaviArray<CDaviRCPtr<CUnkTimeTarget> > m_unk0xc4;
     bool m_unk0xd0;
     bool m_unk0xd1;
     CUnkSteering m_steering;
@@ -429,9 +446,6 @@ CGOTimeControllerAnimation* CGOTimeControllerAnimationType::Unk0x0052d170(void* 
 // FUNCTION: KNIGHTRIDER 0x0052d1a0
 CGOTimeControllerAnimation::CGOTimeControllerAnimation(void* p_unk, CGOTimeControllerAnimationType* p_type)
     : CDaviGameObject(p_unk, p_type),
-      m_unk0xc4(0),
-      m_unk0xc8(0),
-      m_unk0xcc(0),
       m_unk0xd0(false),
       m_unk0xd1(false),
       m_steering(g_unk0x00613b5c),
@@ -487,11 +501,6 @@ CGOSpawnerType::~CGOSpawnerType()
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052b8f0
-CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0052ea20
 // CDaviGameObjectTrigger::`scalar deleting destructor'
 #pragma auto_inline(on)

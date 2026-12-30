@@ -83,6 +83,9 @@ void CUnkPropertyA::Unk0x004bf8f0(bool p_set, unsigned char p_bit)
 }
 #pragma auto_inline(on)
 
+// SYNTHETIC: KNIGHTRIDER 0x004f2a20
+// CUnkPropertyC::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x006145c4
 class CUnkPropertyC : public CUnkNiProperty {
 public:

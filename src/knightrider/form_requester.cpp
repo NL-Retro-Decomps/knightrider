@@ -71,3 +71,97 @@ void CFormButtonRequester::Unk0x0053ed80(CUnkRequest p_request)
         Unk0x0053ebe0(reinterpret_cast<CUnk0x0053ee60*>(this)->Unk0x0053ee60(), p_request.m_text);
     }
 }
+
+class CFormTwoButtonRequester : public CFormBaseRequester {
+public:
+    void Unk0x0053f390(CUnkRequest p_request);
+
+    char m_unk0x2a4[0x2cc - 0x2a4];
+    CDaviGameObject* m_label; // 0x2cc
+};
+
+// The game's name of the class is from its RTTI.
+// FUNCTION: KNIGHTRIDER 0x0053f390
+void CFormTwoButtonRequester::Unk0x0053f390(CUnkRequest p_request)
+{
+    Unk0x0053eb50(p_request);
+    Unk0x0053e5f0(CastLabel(m_label), p_request.m_textId);
+}
+
+class CUnkSwitched {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual void V7c();
+    virtual void V80();
+    virtual void V84();
+    virtual void V88();
+    virtual void Unk0x8c(bool p_on);
+};
+
+class CDaviMenuControlField;
+
+class CDaviMenuWindow {
+public:
+    void Unk0x004a5bf0(CDaviMenuControlField* p_field); // round_robin_rows.cpp
+};
+
+struct CUnkShownField {
+    char m_unk0x00[0x10];
+    DaviString m_name;         // 0x10
+    char m_unk0x14[8];
+    CDaviGameObject* m_label;  // 0x1c
+};
+
+class CFormNavigation : public CUnkSwitched {
+public:
+    void Unk0x0053f160();
+
+    char m_unk0x04[0x290 - 4];
+    CUnkShownField m_info;     // 0x290
+    char m_unk0x2b0[0x10];
+    CDaviGameObject* m_second; // 0x2c0
+    char m_unk0x2c4[0x10];
+    CDaviGameObject* m_third;  // 0x2d4
+};
+
+// The game's name of the class is from its RTTI.
+// FUNCTION: KNIGHTRIDER 0x0053f160
+void CFormNavigation::Unk0x0053f160()
+{
+    m_info.m_name = "LblInfo";
+    reinterpret_cast<CDaviMenuWindow*>(this)->Unk0x004a5bf0(reinterpret_cast<CDaviMenuControlField*>(&m_info));
+    reinterpret_cast<CUnkSwitched*>(CastLabel(m_info.m_label))->Unk0x8c(false);
+    reinterpret_cast<CUnkSwitched*>(CastLabel(m_second))->Unk0x8c(false);
+    reinterpret_cast<CUnkSwitched*>(CastLabel(m_third))->Unk0x8c(false);
+    Unk0x8c(false);
+}

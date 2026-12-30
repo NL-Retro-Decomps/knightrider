@@ -1,0 +1,186 @@
+// Destructors of the spawner and of the race level. The class names are the game's (from its RTTI);
+// members are ours.
+
+#include "davi_array.h"
+#include "davi_string.h"
+
+#pragma auto_inline(off)
+
+// Only declared, so that the release of a counted object stays a call.
+class CDaviRC {
+public:
+    virtual ~CDaviRC();
+    void Release();
+    void Drop()
+    {
+        if (--m_refs == 0) {
+            DeleteThis();
+        }
+    }
+    void DeleteThis()
+    {
+        m_refs = -1;
+        delete this;
+    }
+
+    int m_refs; // 0x04
+};
+
+// The same count, released in place.
+struct CUnkCountedPtr {
+    ~CUnkCountedPtr()
+    {
+        CDaviRC* object = m_object;
+        if (object) {
+            object->Drop();
+        }
+    }
+
+    CDaviRC* m_object;
+};
+
+class CUnkAttached {
+public:
+    virtual ~CUnkAttached();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    struct CUnkHolder* m_holder; // 0x08
+};
+
+struct CUnkHolderCount {
+    char m_unk0x00[4];
+    int m_refs; // 0x04
+};
+
+struct CUnkHolder {
+    virtual void Unk0x00(int p_count);
+    CUnkHolderCount* m_unk0x04; // 0x04
+};
+
+// The same as in row_growth_and_walks.cpp.
+struct CUnkAttachedPtr {
+    void Empty()
+    {
+        CDaviRC* object = reinterpret_cast<CDaviRC*>(m_object);
+        if (object) {
+            object->Release();
+        }
+        m_object = 0;
+    }
+    ~CUnkAttachedPtr()
+    {
+        if (m_object) {
+            CUnkHolder* holder = m_object->m_holder;
+            if (holder) {
+                if (holder->m_unk0x04) {
+                    if (holder->m_unk0x04->m_refs - 1 == 1) {
+                        holder->Unk0x00(holder->m_unk0x04->m_refs - 1);
+                    }
+                }
+            }
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkAttached* m_object; // 0x00
+};
+
+// A reference to a user of an object, which deletes that object when only it and one other still use it.
+struct CUnkSpawnRef {
+    ~CUnkSpawnRef()
+    {
+        CUnkAttached* object = m_object;
+        if (object) {
+            CUnkHolder* holder = object->m_holder;
+            if (holder && holder->m_unk0x04 && holder->m_unk0x04->m_refs - 1 == 1) {
+                holder->Unk0x00(1);
+            }
+        }
+        if (m_object) {
+            reinterpret_cast<CDaviRC*>(m_object)->Release();
+        }
+    }
+
+    CUnkAttached* m_object; // 0x00
+};
+
+class CDaviGameObject {
+public:
+    virtual ~CDaviGameObject();
+
+    char m_unk0x04[0xd0 - 4];
+};
+
+class CGOSpawner : public CDaviGameObject {
+public:
+    virtual ~CGOSpawner();
+
+    DaviString m_unk0xd0;
+    CUnkSpawnRef m_unk0xd4;
+    DaviArray<CUnkAttachedPtr> m_unk0xd8;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00425fc0
+CGOSpawner::~CGOSpawner()
+{
+    if (m_unk0xd4.m_object) {
+        reinterpret_cast<CDaviRC*>(m_unk0xd4.m_object)->Release();
+    }
+    m_unk0xd4.m_object = 0;
+    for (int i = 0; i < m_unk0xd8.Count(); i++) {
+        m_unk0xd8[i].Empty();
+    }
+    m_unk0xd8.Clear(false);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x00425fa0
+// CGOSpawner::`scalar deleting destructor'
+
+class CDaviGameLevel {
+public:
+    virtual ~CDaviGameLevel();
+
+    char m_unk0x04[0x80 - 4];
+};
+
+static inline void EmptyRow(DaviArray<CUnkAttachedPtr>& p_row)
+{
+    p_row.Clear(true);
+}
+
+// VTABLE: KNIGHTRIDER 0x00613f80
+class CRaceGameLevel : public CDaviGameLevel {
+public:
+    virtual ~CRaceGameLevel();
+
+    DaviArray<CUnkAttachedPtr> m_unk0x80;
+    DaviArray<CUnkAttachedPtr> m_unk0x8c;
+    DaviArray<CUnkAttachedPtr> m_unk0x98;
+    void* m_unk0xa4;
+    char m_unk0xa8[4];
+    CUnkCountedPtr m_unk0xac;
+    CUnkCountedPtr m_unk0xb0;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e7c90
+CRaceGameLevel::~CRaceGameLevel()
+{
+    EmptyRow(m_unk0x80);
+    EmptyRow(m_unk0x8c);
+    if (m_unk0xa4) {
+        operator delete(m_unk0xa4);
+    }
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004e7c70
+// CRaceGameLevel::`scalar deleting destructor'

@@ -2,10 +2,19 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_string.h"
 #include "unk_bases.h"
 #include "app_game_object_dedicated.h"
 #include "effect_animation_controller.h"
 #include "object_types.h"
+
+class CLeaf0x004bdf30 {
+public:
+    void Unk0x004bdf30(unsigned char p_unk); // leaf_getters_50.cpp
+};
 
 // FUNCTION: KNIGHTRIDER 0x004e9b30
 CEffectAnimationController* CEffectAnimationControllerType::Unk0x004e9b30(void* p_unk)
@@ -130,8 +139,34 @@ private:
     char m_unk0x00[0x100];
 };
 
-CEffectParticleSystemType::CEffectParticleSystemType() : CDaviGameObjectType("EffectParticleSystem")
+// A counted object of 0x68 bytes; its constructor is not written yet.
+class CUnkParticleShared : public CDaviRC {
+public:
+    CUnkParticleShared(int p_unk);
+
+    char m_unk0x08[0x68 - 0x08];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f1fd0
+CUnkParticleShared::CUnkParticleShared(int p_unk)
 {
+}
+#pragma auto_inline(on)
+
+// VTABLE: KNIGHTRIDER 0x00614638
+class CEffectParticleSystemStats : public CDaviRC {
+public:
+    int m_unk0x08;
+    int m_unk0x0c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f2cb0
+CEffectParticleSystemType::CEffectParticleSystemType()
+    : CDaviGameObjectType("EffectParticleSystem"), m_unk0x34(new CUnkParticleShared(0)),
+      m_unk0x38(new CEffectParticleSystemStats)
+{
+    reinterpret_cast<CLeaf0x004bdf30*>(this)->Unk0x004bdf30(1);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f2db0
@@ -219,8 +254,8 @@ public:
     virtual ~CDaviGameObjectGraphicalVehicle();
 
 public:
-    void* Unk0x004b74a0(void* p_unk);
-    void* Unk0x004ffba0(void* p_unk);
+    void Unk0x004b74a0(void* p_unk);
+    void Unk0x004ffba0(void* p_unk);
 };
 
 class CDaviGameObjectGraphicalVehicleType {
@@ -255,15 +290,56 @@ CPlayerVehicle* CPlayerVehicleType::Unk0x00509700(void* p_unk)
 
 class CVehicleType;
 
-class CVehicle {
+class CDaviGameObjectPhysics {
+public:
+    virtual ~CDaviGameObjectPhysics(); // deleting_destructors3.cpp
+};
+
+// Only as far as the destructor of CVehicle reaches; of vehicle_destructors.cpp.
+class CVehicleBase {
+public:
+    virtual ~CVehicleBase();
+
+    char m_unk0x04[0xc4 - 4];
+    CDaviGameObjectPhysics* m_physics; // 0xc4
+    char m_unk0xc8[0x270 - 0xc8];
+};
+
+// Something the vehicle owns and takes apart.
+class CUnkVehicleExtra {
+public:
+    virtual ~CUnkVehicleExtra();
+};
+
+// Something the vehicle owns, ended through the eighth place in its table.
+class CUnkVehicleEffect {
+public:
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void Destroy(int p_free);
+};
+
+// VTABLE: KNIGHTRIDER 0x00615270
+class CVehicle : public CVehicleBase {
 public:
     CVehicle(void* p_unk, CVehicleType* p_type);
-
-private:
-    char m_unk0x04[0x314];
-
-public:
     virtual ~CVehicle();
+
+    int m_unk0x270;
+    CUnkVehicleExtra* m_extra;   // 0x274
+    CUnkVehicleEffect* m_effect; // 0x278
+    CDaviRCPtr<CDaviRC> m_first; // 0x27c
+    CDaviRCPtr<CDaviRC> m_second; // 0x280
+    CDaviRCPtr<CDaviRC> m_third; // 0x284
+    DaviArray<void*> m_rows;     // 0x288
+    char m_unk0x294[0x2a4 - 0x294];
+    DaviString m_name; // 0x2a4
+    char m_unk0x2a8[0x318 - 0x2a8];
 };
 
 
@@ -371,8 +447,8 @@ public:
     virtual ~CDaviGameObjectSPOSimWait();
 
 public:
-    void* Unk0x004be470(void* p_unk);
-    void* Unk0x0052aaa0(void* p_unk);
+    void Unk0x004be470(void* p_unk);
+    void Unk0x0052aaa0(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052a9d0
@@ -395,14 +471,6 @@ CEffectDeformerBend::~CEffectDeformerBend()
 // SYNTHETIC: KNIGHTRIDER 0x004fa100
 // CEffectTrail::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00503320
-CDaviGameObjectGraphicalVehicle::~CDaviGameObjectGraphicalVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00503300
-// CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x005096f0
 CPlayerVehicleType::~CPlayerVehicleType()
 {
@@ -414,9 +482,23 @@ CPlayerVehicleType::~CPlayerVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x00509790
 // CPlayerVehicle::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0050f690
+// FUNCTION: KNIGHTRIDER 0x0050f690
 CVehicle::~CVehicle()
 {
+    if (m_effect) {
+        m_effect->Destroy(1);
+        m_effect = 0;
+    }
+    if (m_extra) {
+        delete m_extra;
+        m_extra = 0;
+    }
+    CDaviGameObjectPhysics* physics = m_physics;
+    if (physics) {
+        physics->CDaviGameObjectPhysics::~CDaviGameObjectPhysics();
+        operator delete(physics);
+        m_physics = 0;
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0050f670
@@ -457,13 +539,13 @@ CDGOTriggerVehicleRespawnType::CDGOTriggerVehicleRespawnType(const DaviString& p
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004ffba0
-void* CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
+void CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
 {
-    return Unk0x004b74a0(p_unk);
+    Unk0x004b74a0(p_unk);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052aaa0
-void* CDaviGameObjectSPOSimWait::Unk0x0052aaa0(void* p_unk)
+void CDaviGameObjectSPOSimWait::Unk0x0052aaa0(void* p_unk)
 {
-    return Unk0x004be470(p_unk);
+    Unk0x004be470(p_unk);
 }

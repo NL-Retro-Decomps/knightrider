@@ -4,6 +4,8 @@
 #include "button_form.h"
 #include "davi_string.h"
 #include "davi_menu_node.h"
+#include "menu_control_field.h"
+#include "race_menu_window_base.h"
 
 #pragma auto_inline(off)
 
@@ -11,9 +13,10 @@ class CUnk0x0051e0a0;
 
 extern CUnk0x0051e0a0 g_unk0x0065a9e0;
 
-class CUnkObject0x0052de90 {
+// The game calls it CGOController (from its RTTI).
+class CGOController {
 public:
-    CUnkObject0x0052de90(int p_unk, void* p_owner);
+    CGOController(int p_unk, void* p_owner);
 
     char m_unk0x00[0xd0];
 };
@@ -51,16 +54,54 @@ CUnkObject0x005427c0::CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3,
 {
 }
 
-class CUnkObject0x00549e20 {
+class CAppDbMenuWindowBase {
+public:
+    CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3); // form_windows.cpp
+    virtual ~CAppDbMenuWindowBase();
+
+    void Unk0x004a5bf0Field(CDaviMenuControlField* p_field)
+    {
+        reinterpret_cast<CDaviMenuWindow*>(this)->Unk0x004a5bf0(p_field);
+    }
+
+    char m_unk0x004[0x2cc - 4];
+};
+
+extern const int g_unk0x006181ec[3];
+extern const float g_unk0x00613b5c; // -1.0
+
+// VTABLE: KNIGHTRIDER 0x00618238
+class CUnkObject0x00549e20 : public CAppDbMenuWindowBase {
 public:
     CUnkObject0x00549e20(int p_unk, void* p_owner, int p_unk3, int p_unk4);
 
-    char m_unk0x00[0x30c];
+    CDaviMenuControlField m_field; // 0x2cc
+    int m_unk0x2e0;
+    int m_offset[3]; // 0x2e4
+    int m_unk0x2f0;
+    int m_unk0x2f4;
+    float m_unk0x2f8;
+    float m_unk0x2fc;
+    bool m_unk0x300;
+    char m_unk0x301[3];
+    bool m_unk0x304;
+    bool m_unk0x305;
+    int m_unk0x308;
 };
 
-// STUB: KNIGHTRIDER 0x00549e20
+// FUNCTION: KNIGHTRIDER 0x00549e20
 CUnkObject0x00549e20::CUnkObject0x00549e20(int p_unk, void* p_owner, int p_unk3, int p_unk4)
+    : CAppDbMenuWindowBase(p_unk, reinterpret_cast<int>(p_owner), p_unk3, p_unk4), m_unk0x2f4(0),
+      m_unk0x2f8(g_unk0x00613b5c), m_unk0x2fc(1.0f), m_unk0x300(true), m_unk0x304(false), m_unk0x305(false),
+      m_unk0x308(0)
 {
+    m_unk0x2e0 = 0;
+    m_offset[0] = g_unk0x006181ec[0];
+    m_offset[1] = g_unk0x006181ec[1];
+    m_offset[2] = g_unk0x006181ec[2];
+    m_unk0x2f0 = 0;
+    m_field.m_unk0x10 = "FrmSplash";
+    Unk0x004a5bf0Field(&m_field);
 }
 
 
@@ -106,13 +147,13 @@ CUnkObject0x00552a00::CUnkObject0x00552a00(int p_unk, void* p_owner)
 
 class CUnk0x0052db50 {
 public:
-    CUnkObject0x0052de90* Unk0x0052db50(int p_unk);
+    CGOController* Unk0x0052db50(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052db50
-CUnkObject0x0052de90* CUnk0x0052db50::Unk0x0052db50(int p_unk)
+CGOController* CUnk0x0052db50::Unk0x0052db50(int p_unk)
 {
-    return new CUnkObject0x0052de90(p_unk, this);
+    return new CGOController(p_unk, this);
 }
 
 class CUnk0x0052e850 {

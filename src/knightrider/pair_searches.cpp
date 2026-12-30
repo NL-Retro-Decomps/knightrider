@@ -67,3 +67,19 @@ CUnkNamedFlag& CUnkNamedFlag::Unk0x0053aa70(const CUnkNamedFlag& p_other)
     return *this;
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x0043cab0
+// CUnkNumberedName::`scalar deleting destructor'
+
+class CUnkFlaggedNames {
+public:
+    bool Unk0x0053a3c0(const DaviString& p_name);
+
+    int m_unk0x00;
+    DaviSortedArray<CUnkFlaggedName, DaviString> m_names; // 0x04
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053a3c0
+bool CUnkFlaggedNames::Unk0x0053a3c0(const DaviString& p_name)
+{
+    return m_names.IndexOf(p_name) >= 0;
+}

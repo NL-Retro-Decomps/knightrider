@@ -138,33 +138,24 @@ void CLeaf0x004d4460::Unk0x004d4460() {
 }
 
 
-class CLeaf0x004d1d50 { // name guessed
-public:
-    void Unk0x004d1d50(); // name guessed
+#include "loaded_text.h"
 
-    char m_unk0x00[4];
-    DaviString m_unk0x04; // name guessed
-};
+#pragma auto_inline(off)
 
 // FUNCTION: KNIGHTRIDER 0x004d1d50
-void CLeaf0x004d1d50::Unk0x004d1d50() {
-    m_unk0x04.~DaviString();
+CUnkLoadedText::~CUnkLoadedText()
+{
 }
 
+#pragma auto_inline(on)
 
-class CLeaf0x004de9f0 { // name guessed
-public:
-    CLeaf0x004de9f0* Unk0x004de9f0(); // name guessed
 
-    DaviString m_unk0x00; // name guessed
-    unsigned char m_unk0x04; // name guessed
-};
+#include "separated_text.h"
 
 // FUNCTION: KNIGHTRIDER 0x004de9f0
-CLeaf0x004de9f0* CLeaf0x004de9f0::Unk0x004de9f0() {
-    ((DaviString*)this)->DaviString::DaviString();
-    m_unk0x04 = 0x2c;
-    return this;
+CUnkSeparatedText::CUnkSeparatedText()
+{
+    m_separator = ',';
 }
 
 

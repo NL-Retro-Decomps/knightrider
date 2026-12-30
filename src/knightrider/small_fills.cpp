@@ -446,3 +446,26 @@ CUnkTwoBounds::CUnkTwoBounds()
       m_unk0x28(0)
 {
 }
+
+struct CUnkTrailStart {
+    CUnkTrailStart(bool p_on);
+
+    int m_unk0x00;
+    int m_unk0x04;
+    char m_unk0x08[0x3c - 0x08];
+    bool m_unk0x3c;
+    bool m_unk0x3d;
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    int m_unk0x50;
+    CUnkTriple3 m_unk0x54; // 0x54
+};
+
+// FUNCTION: KNIGHTRIDER 0x005072c0
+CUnkTrailStart::CUnkTrailStart(bool p_on)
+    : m_unk0x00(0), m_unk0x04(-1), m_unk0x3c(false), m_unk0x3d(p_on), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0),
+      m_unk0x4c(0), m_unk0x50(0), m_unk0x54(g_unk0x0065ce60)
+{
+}

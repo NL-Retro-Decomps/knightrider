@@ -173,6 +173,55 @@ void CDaviMenuProperty<T>::Animate(T p_value)
     }
 }
 
+// NetImmerse's smart pointer; only what the program shows of it.
+template <class T>
+class NiPointer {
+public:
+    NiPointer(const NiPointer<T>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_references++;
+        }
+    }
+    ~NiPointer()
+    {
+        if (m_object && --m_object->m_references == 0) {
+            delete m_object;
+        }
+    }
+
+    T* m_object;
+};
+
+class NiNode {
+public:
+    virtual ~NiNode();
+
+    int m_references; // 0x04
+};
+
+class CDaviNiFont : public CDaviRC {};
+
+// The constructors that no property of this file calls.
+template class CDaviMenuAnimationPropertyRef<int>;
+template class CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >;
+template class CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >;
+
+// VTABLE: KNIGHTRIDER 0x0061280c
+// class CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont>>
+
+// VTABLE: KNIGHTRIDER 0x00612824
+// class CDaviMenuAnimationPropertyRef<NiPointer<NiNode>>
+
+// TEMPLATE: KNIGHTRIDER 0x004a8590
+// CDaviMenuAnimationPropertyRef<int>::CDaviMenuAnimationPropertyRef<int>
+
+// TEMPLATE: KNIGHTRIDER 0x004a8be0
+// CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >::CDaviMenuAnimationPropertyRef<CDaviRCPtr<CDaviNiFont> >
+
+// TEMPLATE: KNIGHTRIDER 0x004a8cf0
+// CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >::CDaviMenuAnimationPropertyRef<NiPointer<NiNode> >
+
 // VTABLE: KNIGHTRIDER 0x00612608
 // class CDaviMenuAnimationPropertyRef<bool>
 
@@ -244,3 +293,33 @@ template class CDaviMenuProperty<CDaviMenuControlField*>;
 template class CDaviMenuProperty<NiPoint2>;
 template class CDaviMenuProperty<NiColorA>;
 template class CDaviMenuProperty<DaviString>;
+
+// For these two values the original adds the reference through the row of pointers of davi_array.h, whose
+// growth is a call of the copy that the linker kept (that of IniEntry's).
+struct IniEntry;
+
+#define UNK_ANIMATE_THROUGH_ROW(VALUE)                                                                          \
+    template <>                                                                                                 \
+    void CDaviMenuProperty<VALUE >::Animate(VALUE p_value)                                                       \
+    {                                                                                                           \
+        CDaviMenuAnimationPropertyRef<VALUE >* ref = new CDaviMenuAnimationPropertyRef<VALUE >(this, p_value);    \
+        CDaviRCPtr<CUnkMenuAnimation> animation = m_owner->m_animation;                                         \
+        if (ref) {                                                                                              \
+            ref->m_animation = animation.Get();                                                                 \
+            reinterpret_cast<DaviArray<IniEntry*>*>(&animation->m_refs)                                         \
+                ->Add(reinterpret_cast<IniEntry* const&>(ref));                                                 \
+        }                                                                                                       \
+    }
+
+template <>
+void DaviArray<IniEntry*>::Reserve(int p_capacity);
+
+// TEMPLATE: KNIGHTRIDER 0x004a7ed0
+// CDaviMenuProperty<CDaviRCPtr<CDaviNiFont> >::Animate
+
+UNK_ANIMATE_THROUGH_ROW(CDaviRCPtr<CDaviNiFont>)
+
+// TEMPLATE: KNIGHTRIDER 0x004a83b0
+// CDaviMenuProperty<NiPointer<NiNode> >::Animate
+
+UNK_ANIMATE_THROUGH_ROW(NiPointer<NiNode>)

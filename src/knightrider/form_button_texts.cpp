@@ -310,14 +310,14 @@ public:
     }
 };
 
-class CUnkSlotPropertyRef : public CDaviRCPtr<CUnkSlotProperty> {
+class CUnkPropertyRef1 : public CDaviRCPtr<CUnkSlotProperty> {
 public:
     CUnkSlotProperty* Property() const { return Get(); }
 };
 
 class CUnk0x0043fc60 {
 public:
-    CUnkSlotPropertyRef Unk0x0043fc60(int p_index);
+    CUnkPropertyRef1 Unk0x0043fc60(int p_index);
 };
 
 struct CUnkSlotStore {
@@ -325,7 +325,7 @@ struct CUnkSlotStore {
     CUnk0x0043fc60* m_tree; // 0x10
 };
 
-// STUB: KNIGHTRIDER 0x00530a30
+// FUNCTION: KNIGHTRIDER 0x00530a30
 #pragma auto_inline(off)
 int CUnkPlayerSlot::Unk0x00530a30()
 {
@@ -336,16 +336,42 @@ int CUnkPlayerSlot::Unk0x00530a30()
     return reinterpret_cast<CUnk0x00530cd0*>(*reinterpret_cast<void**>(slot->m_unk0x08))->Unk0x00530cd0();
 }
 
-// STUB: KNIGHTRIDER 0x0043fc80
+class CUnk0x0043fc20 {
+public:
+    int Unk0x0043fc20(int p_number); // leaf_methods_lookups.cpp
+};
+
+struct CUnkMissionRows {
+    char m_unk0x00[0x0c];
+    CUnkMissionRef* m_rows; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0043fc80
 CUnkMissionRef CUnk0x0043fc80::Unk0x0043fc80(int p_id)
 {
-    return CUnkMissionRef();
+    int index = reinterpret_cast<CUnk0x0043fc20*>(this)->Unk0x0043fc20(p_id);
+    CUnkMissionRef* row = &reinterpret_cast<CUnkMissionRows*>(this)->m_rows[index];
+    return *row;
 }
 
-// STUB: KNIGHTRIDER 0x00532070
+struct CUnkCampaignStore {
+    char m_unk0x00[0x34];
+    CUnk0x0043fc60* m_tree; // 0x34
+};
+
+struct CUnkNumberOwner {
+    char m_unk0x00[8];
+    CUnkCampaignStore* m_store; // 0x08
+    char m_unk0x0c[4];
+    int m_index; // 0x10
+};
+
+// FUNCTION: KNIGHTRIDER 0x00532070
 int CUnk0x00532070::Unk0x00532070()
 {
-    return 0;
+    CUnkNumberOwner* owner = reinterpret_cast<CUnkNumberOwner*>(this);
+    CUnkSlotProperty* root = owner->m_store->m_tree->Unk0x0043fc60(0).Property();
+    return reinterpret_cast<CFixedPropIntList*>(root->m_list)->Unk0x0043f280(owner->m_index);
 }
 #pragma auto_inline(on)
 
@@ -558,4 +584,120 @@ void CFormHighScore::Unk0x00543ca0()
     Unk0x0053ebe0(reinterpret_cast<CUnk0x00549470*>(this)->Unk0x00549470(), places);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x005494b0*>(this)->Unk0x005494b0(), names);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x0054b070*>(this)->Unk0x0054b070(), scores);
+}
+
+class CUnkMissionKeeper {
+public:
+    CUnkMissionData* Unk0x00417750(int p_id);
+
+    char m_unk0x00[0x18];
+    CUnk0x0043fc80* m_missions; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00417750
+CUnkMissionData* CUnkMissionKeeper::Unk0x00417750(int p_id)
+{
+    return m_missions->Unk0x0043fc80(p_id).Get();
+}
+
+class CUnk0x0048d0d0 {
+public:
+    void Unk0x0048d0d0(int p_index); // form_sound_texts.cpp
+};
+
+// The parts of a mission form that the two functions below use.
+struct CUnkMissionLists {
+    char m_unk0x00[0x198];
+    CUnk0x00439c70 m_records; // 0x198
+};
+
+class CUnkMissionForm {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c(), V30(), V34(),
+        V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54(), V58(), V5c(), V60(), V64(), V68(), V6c(), V70(),
+        V74(), V78(), V7c(), V80(), V84(), V88(), V8c(), V90(), V94(), V98(), V9c(), Va0(), Va4(), Va8(), Vac(),
+        Vb0(), Vb4(), Vb8(), Vbc(), Vc0(), Vc4(), Vc8();
+    virtual void Vcc(int p_unk);
+
+    void Unk0x00548e10(int p_unused);
+    bool Unk0x00548600();
+
+    char m_unk0x04[0x2c4 - 4];
+    CUnkMissionLists* m_lists; // 0x2c4
+    char m_unk0x2c8[0x324 - 0x2c8];
+    CDaviGameObject* m_control; // 0x324
+    char m_unk0x328[0x4a4 - 0x328];
+    CDaviGameObject* m_choice; // 0x4a4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00548e10
+void CUnkMissionForm::Unk0x00548e10(int p_unused)
+{
+    reinterpret_cast<CUnk0x0048d0d0*>(reinterpret_cast<char*>(m_lists) + 0x1b0)
+        ->Unk0x0048d0d0(CastMissionControl(m_control)->m_index);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(0, 0);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(1, 0);
+    reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(2, 0);
+}
+
+// Does not match yet.
+// FUNCTION: KNIGHTRIDER 0x00548600
+bool CUnkMissionForm::Unk0x00548600()
+{
+    const char* record = static_cast<const char*>(m_lists->m_records.Unk0x00439c70(CastMissionControl(m_choice)->m_index));
+    if (record[4] || !record[5]) {
+        Vcc(0);
+        return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    }
+    return false;
+}
+
+class CUnk0x0043fcc0 {
+public:
+    void* Unk0x0043fcc0(); // list_broadcast_and_points.cpp
+};
+
+struct CUnkTextRow {
+    char m_unk0x00[0x18];
+    CUnk0x0043fcc0* m_value; // 0x18
+};
+
+struct CUnkMissionTexts {
+    char m_unk0x00[0x28];
+    CFixedPropFKList* m_first;  // 0x28
+    CFixedPropFKList* m_second; // 0x2c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00546740
+DaviString CFormMissionInfo::Unk0x00546740(int p_index)
+{
+    CUnkPlayerForm* form = reinterpret_cast<CUnkPlayerForm*>(this);
+    form->m_unk0x2c4->Current();
+    DaviString text("");
+    int id;
+    switch (form->m_unk0x28c) {
+    case 0:
+    case 1:
+        id = form->m_unk0x2c4->Current()->Unk0x00530a30();
+        break;
+    case 2:
+    case 3:
+        id = form->m_unk0x2c4->Playing();
+        break;
+    }
+    CUnkMissionTexts* mission = reinterpret_cast<CUnkMissionTexts*>(form->m_unk0x2c4->Mission(id));
+    CUnkTextRow* row;
+    switch (form->m_unk0x28c) {
+    case 0:
+    case 2:
+        row = reinterpret_cast<CUnkTextRow*>(mission->m_first->Unk0x0043f7e0(p_index));
+        text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
+        break;
+    case 1:
+    case 3:
+        row = reinterpret_cast<CUnkTextRow*>(mission->m_second->Unk0x0043f7e0(p_index));
+        text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
+        break;
+    }
+    return text;
 }

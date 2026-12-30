@@ -50,11 +50,32 @@ struct CUnkSettings16 {
     int m_p;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00507840
 CUnkSettings16::CUnkSettings16(int p_a, int p_b, int p_c, int p_d, int p_e, int p_f, int p_g, int p_h, int p_i, int p_j,
     int p_k, int p_l, bool p_m, bool p_n, bool p_o, int p_p)
     : m_a(p_a), m_b(p_b), m_c(p_c), m_d(p_d), m_e(p_e), m_f(p_f), m_g(p_g), m_h(p_h), m_i(p_i), m_j(p_j), m_k(p_k),
       m_l(p_l), m_m(p_m), m_n(p_n), m_o(p_o), m_p(p_p)
+{
+}
+#pragma auto_inline(on)
+
+// The settings with four numbers more. The last word is a float one in the game.
+struct CUnkSettings20 : public CUnkSettings16 {
+    CUnkSettings20(int p_first, int p_second, int p_third, int p_fourth, int p_a, int p_b, int p_c, int p_d, int p_e, int p_f, int p_g, int p_h, int p_i, int p_j, int p_k, int p_l,
+        bool p_m, bool p_n);
+
+    int m_first;  // 0x38
+    int m_second; // 0x3c
+    int m_third;  // 0x40
+    int m_fourth; // 0x44
+};
+
+// FUNCTION: KNIGHTRIDER 0x004297f0
+CUnkSettings20::CUnkSettings20(int p_first, int p_second, int p_third, int p_fourth, int p_a, int p_b, int p_c, int p_d, int p_e, int p_f, int p_g, int p_h, int p_i, int p_j, int p_k, int p_l,
+    bool p_m, bool p_n)
+    : CUnkSettings16(p_a, p_b, p_c, p_d, p_e, p_f, p_g, p_h, p_i, p_j, p_k, p_l, p_m, p_n, p_m, 0x3f800000),
+      m_first(p_first), m_second(p_second), m_third(p_third), m_fourth(p_fourth)
 {
 }
 

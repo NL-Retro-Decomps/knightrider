@@ -62,14 +62,14 @@ void CUnkFormSlider::Unk0x0053b9f0(float p_value)
 
 class CUnk0x0054a450 {
 public:
-    void* Unk0x0054a460(void* p_unk);
-    void* Unk0x0054a450(void* p_unk);
+    void Unk0x0054a460(int p_unk);
+    void Unk0x0054a450(int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0054a450
-void* CUnk0x0054a450::Unk0x0054a450(void* p_unk)
+void CUnk0x0054a450::Unk0x0054a450(int p_unk)
 {
-    return Unk0x0054a460(p_unk);
+    Unk0x0054a460(p_unk);
 }
 
 class CUnk0x0060a290 {

@@ -2,12 +2,43 @@
 // names of the parameters and members are ours. The first constructor is small enough for the compiler to
 // put it in place in the others, as the original does.
 
+#define DAVI_RC_CALLS_DELETE_THIS
 #include "davi_menu_node.h"
 #include "shared_bases.h"
+
+// The constructor is in leaf_methods_three.cpp.
+class CUnkObject0x00488e60 : public CDaviRC {
+public:
+    CUnkObject0x00488e60(bool p_first, bool p_second);
+
+    char m_unk0x08[0x24 - 0x08];
+};
 
 // FUNCTION: KNIGHTRIDER 0x004bdda0
 CDaviGameObjectType::CDaviGameObjectType(const DaviString& p_name)
     : m_unk0x04(0), m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(false), m_unk0x15(false), m_unk0x30(0)
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004bdde0
+// CDaviGameObjectType::`scalar deleting destructor'
+
+// FUNCTION: KNIGHTRIDER 0x004bde50
+CDaviGameObjectType::~CDaviGameObjectType()
+{
+}
+
+// VTABLE: KNIGHTRIDER 0x0061310c
+class CDaviGameObjectPlaceHolderType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectPlaceHolderType();
+
+    CDaviRCPtr<CUnkObject0x00488e60> m_unk0x34; // 0x34
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bc6a0
+CDaviGameObjectPlaceHolderType::CDaviGameObjectPlaceHolderType()
+    : CDaviGameObjectType("Replace"), m_unk0x34(new CUnkObject0x00488e60(false, false))
 {
 }
 
@@ -82,5 +113,39 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004be5a0
 CDaviGameObjectWithVehiclePhysicsWheelType::CDaviGameObjectWithVehiclePhysicsWheelType() : CDaviGameObjectType("VEHICLEwheel")
+{
+}
+
+class CDaviGameObjectSkyBoxType : public CDaviGameObjectType {
+public:
+    CDaviGameObjectSkyBoxType(const DaviString& p_unk);
+
+    virtual void VUnk0x08(void* p_unk); // game_object_sky_box_type.cpp
+
+private:
+    int m_unk0x34;
+    int m_unk0x38;
+    DaviString m_unk0x3c; // LIKELY the name of the sky's model; the argument
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004bcf90
+CDaviGameObjectSkyBoxType::CDaviGameObjectSkyBoxType(const DaviString& p_unk)
+    : CDaviGameObjectType("SkyBox"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(p_unk), m_unk0x40(0), m_unk0x44(0),
+      m_unk0x48(0)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004bdf90
+CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType(const DaviString& p_name)
+    : CDaviGameObjectType(p_name), m_unk0x4c(true)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004be080
+CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType()
+    : CDaviGameObjectType("Physics"), m_unk0x4c(true)
 {
 }

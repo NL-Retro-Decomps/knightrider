@@ -21,15 +21,10 @@ public:
 
 // What the voices share, as far as used here.
 // its constructor is the function matched in leaf_getters_100c.cpp
-class CLeaf0x004d7dc0 {
+class CVoice {
 public:
-    CLeaf0x004d7dc0* Unk0x004d7dc0();
-};
-
-class __declspec(novtable) CUnkVoiceBase {
-public:
-    CUnkVoiceBase() { reinterpret_cast<CLeaf0x004d7dc0*>(this)->Unk0x004d7dc0(); }
-    virtual ~CUnkVoiceBase();
+    CVoice();
+    virtual ~CVoice();
 
     int m_unk0x04;
     int m_unk0x08;
@@ -37,7 +32,7 @@ public:
     int m_unk0x1c;
 };
 
-class CVoice2d : public CUnkVoiceBase {
+class CVoice2d : public CVoice {
 public:
     CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk);
     virtual ~CVoice2d();
@@ -50,7 +45,7 @@ public:
     CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk);
 };
 
-class CVoice3d : public CUnkVoiceBase {
+class CVoice3d : public CVoice {
 public:
     CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk);
     virtual ~CVoice3d();
@@ -84,14 +79,14 @@ CUnkSoundBank* Unk0x004d6cc0();
 
 class CUnkVoiceFactory {
 public:
-    CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c, int p_d);
-    CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c, int p_d);
-    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, int p_c);
+    CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c, bool p_d);
+    CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c, bool p_d);
+    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d76e0
 CVoice2d* CUnkVoiceFactory::Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b,
-                                          int p_definition, int p_c, int p_d)
+                                          int p_definition, bool p_c, bool p_d)
 {
     CDaviRCPtr<CSoundDef2d> definition =
         reinterpret_cast<CUnkResourceStore<CSoundDef2d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
@@ -100,7 +95,7 @@ CVoice2d* CUnkVoiceFactory::Unk0x004d76e0(const DaviString& p_name, int p_voice,
 
 // FUNCTION: KNIGHTRIDER 0x004d7760
 CVoiceMusic* CUnkVoiceFactory::Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b,
-                                             int p_definition, int p_c, int p_d)
+                                             int p_definition, bool p_c, bool p_d)
 {
     CDaviRCPtr<CSoundDefMusic> definition =
         reinterpret_cast<CUnkResourceStore<CSoundDefMusic>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
@@ -109,7 +104,7 @@ CVoiceMusic* CUnkVoiceFactory::Unk0x004d7760(const DaviString& p_name, int p_voi
 
 // FUNCTION: KNIGHTRIDER 0x004d77e0
 CVoice3d* CUnkVoiceFactory::Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b,
-                                          int p_definition, int p_c)
+                                          int p_definition, bool p_c)
 {
     CDaviRCPtr<CSoundDef3d> definition =
         reinterpret_cast<CUnkResourceStore<CSoundDef3d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);

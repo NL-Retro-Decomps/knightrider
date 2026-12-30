@@ -9,6 +9,16 @@
 // GLOBAL: KNIGHTRIDER 0x00631d20
 // ___xc_z
 
+// The helper that destroys an array of objects (??_M).
+// LIBRARY: KNIGHTRIDER 0x00401060
+// `vector destructor iterator'
+
+// LIBRARY: KNIGHTRIDER 0x00558060
+// __CIpow
+
+// LIBRARY: KNIGHTRIDER 0x00559d61
+// __chmod
+
 // LIBRARY: KNIGHTRIDER 0x005574fd
 // _atexit
 
@@ -16,3 +26,29 @@
 // read in the file, so it is not compared.
 // LIBRARY: KNIGHTRIDER 0x00557f36
 // _sprintf
+
+// LIBRARY: KNIGHTRIDER 0x00559067
+// _fclose
+
+// LIBRARY: KNIGHTRIDER 0x005597e3
+// _fopen
+
+// LIBRARY: KNIGHTRIDER 0x0055888c
+// _fprintf
+
+// LIBRARY: KNIGHTRIDER 0x005597f6
+// _fwrite
+
+// LIBRARY: KNIGHTRIDER 0x00559da0
+// __vsnprintf
+
+// LIBRARY: KNIGHTRIDER 0x00557dfb
+// _srand
+
+// LIKELY, from the wrapper around it and its arguments.
+// LIBRARY: KNIGHTRIDER 0x005599e8
+// _fseek
+
+// LIKELY: the arguments are those of _access.
+// LIBRARY: KNIGHTRIDER 0x00557ec6
+// __access

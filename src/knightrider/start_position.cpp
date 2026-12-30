@@ -50,6 +50,16 @@ public:
     virtual void Unk0x98();
     virtual void Unk0x9c();
     virtual CDaviRCPtr<CDaviGameState> Unk0xa0(CDaviGameState* p_child);
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
 class CDaviGameState {
@@ -164,13 +174,88 @@ CUnk0x00501b00::CUnk0x00501b00()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00501740
-void CDaviGameObjectStartPositionType::Unk0x00501740(int p_value)
-{
-}
-
 // STUB: KNIGHTRIDER 0x005018c0
 void CDaviGameObjectStartPositionType::Unk0x005018c0(CUnk0x00501b00* p_start)
 {
 }
 #pragma auto_inline(on)
+
+// Counted without the -1 on its release.
+class CUnkPlainChild {
+public:
+    virtual ~CUnkPlainChild();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// A node of the scene, as far as the loop below shows it.
+class CUnkChildNode {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54(), V58(), V5c();
+    virtual void V60(), V64(), V68(), V6c(), V70(), V74(), V78(), V7c(), V80(), V84(), V88(), V8c();
+    virtual void V90(), V94(), V98(), V9c();
+    virtual CDaviRCPtr<CUnkPlainChild> Va0(CUnkChildNode* p_child);
+
+    int m_refs; // 0x04
+    char m_unk0x08[0x14 - 8];
+    unsigned char m_flags; // 0x14
+    char m_unk0x15[0xe4 - 0x15];
+    CUnkChildNode** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_childCount; // 0xec
+};
+
+#pragma auto_inline(off)
+// Marks the node and takes all its children from it.
+// FUNCTION: KNIGHTRIDER 0x00501740
+void CDaviGameObjectStartPositionType::Unk0x00501740(int p_value)
+{
+    CUnkChildNode* node = reinterpret_cast<CUnkChildNode*>(p_value);
+    node->m_flags |= 1;
+    for (unsigned int i = 0; i < node->m_childCount; i++) {
+        CUnkChildNode* child = node->m_children[i];
+        if (child) {
+            node->Va0(child);
+        }
+    }
+}
+#pragma auto_inline(on)
+
+// Takes the node from its parent; says whether it had one.
+// FUNCTION: KNIGHTRIDER 0x0048deb0
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node)
+{
+    bool found = false;
+    if (p_node->m_unk0x18) {
+        p_node->Detach();
+        found = true;
+    }
+    return found;
+}
+
+class CUnkChildOwner {
+public:
+    void Unk0x00605c10();
+
+    char m_unk0x00[0x28];
+    CDaviRCPtr<CDaviGameState> m_items[8]; // 0x28
+};
+
+// Takes its eight nodes from their parents and lets go of them.
+// FUNCTION: KNIGHTRIDER 0x00605c10
+void CUnkChildOwner::Unk0x00605c10()
+{
+    for (int i = 0; i < 8; i++) {
+        m_items[i]->m_unk0x18->Unk0xa0(m_items[i].Get());
+        m_items[i] = 0;
+    }
+}

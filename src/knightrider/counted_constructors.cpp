@@ -14,18 +14,27 @@ extern int g_unk0x0065bc58; // defined in leaf_getters_50.cpp
 extern int g_unk0x0065bc5c;
 
 // The two adapters have the same members.
+// SYNTHETIC: KNIGHTRIDER 0x0050c180
+// CVehicleCoronaAdapter::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x0061510c
 class CVehicleCoronaAdapter : public CDaviRC {
 public:
     CVehicleCoronaAdapter(const DaviString& p_name);
-    virtual ~CVehicleCoronaAdapter();
+    virtual ~CVehicleCoronaAdapter()
+    {
+        if (m_unk0x1c.m_object) {
+            reinterpret_cast<CDaviRC*>(m_unk0x1c.m_object)->Release();
+        }
+        m_unk0x1c.m_object = 0;
+    }
 
     DaviString m_name; // 0x08
     bool m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
     int m_unk0x18;
-    int m_unk0x1c;
+    CUnkSirenePtr m_unk0x1c; // 0x1c
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050c120
@@ -42,27 +51,54 @@ CVehicleSireneAdapter::CVehicleSireneAdapter(const DaviString& p_name)
 {
 }
 
+class CDaviGameObject;
+
+// The rows' elements are destroyed by a call.
+template <class T>
+class CDaviObjectPtr;
+
+template <>
+class CDaviObjectPtr<CDaviGameObject> {
+public:
+    ~CDaviObjectPtr();
+
+    void* m_proxy;
+};
+
+// What the lantern's owner pointer counts; its release does not mark the count.
+class CUnkLanternOwner {
+public:
+    virtual ~CUnkLanternOwner();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 // VTABLE: KNIGHTRIDER 0x006162a0
 class CGOLantern : public CDaviRC {
 public:
     CGOLantern(CDaviRC* p_owner, void* p_unk);
-    virtual ~CGOLantern();
 
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
+    DaviArray<int> m_unk0x08;
+    DaviArray<CDaviObjectPtr<CDaviGameObject> > m_unk0x14;
     void* m_unk0x20;
     int m_unk0x24;
-    CDaviRCPtr<CDaviRC> m_owner; // 0x28
+    CDaviRCPtr<CUnkLanternOwner> m_owner; // 0x28
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0052c810
+// CGOLantern::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0052c7d0
 CGOLantern::CGOLantern(CDaviRC* p_owner, void* p_unk)
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(p_unk),
-      m_unk0x24(0), m_owner(p_owner)
+    : m_unk0x20(p_unk), m_unk0x24(0), m_owner(reinterpret_cast<CUnkLanternOwner*>(p_owner))
 {
 }
 
@@ -103,17 +139,37 @@ CBatch::CBatch(const int& p_unk0, int p_unk1)
 {
 }
 
+// An object that counts its own references and goes without the -1.
+class CUnkUpdateObject {
+public:
+    virtual ~CUnkUpdateObject();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 struct CLeaf0x00515cb0 {
     CLeaf0x00515cb0(); // in leaf_getters_100d.cpp
 
-    int m_unk0x00[6];
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x00;
+    int m_unk0x0c[2];
+    CDaviRCPtr<CUnkUpdateObject> m_unk0x14;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x00515f00
+// CVehicleUpdateStateBase::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0061537c
 class CVehicleUpdateStateBase : public CDaviRC {
 public:
     CVehicleUpdateStateBase(void* p_vehicle, void* p_unk);
-    virtual ~CVehicleUpdateStateBase();
 
     CLeaf0x00515cb0 m_unk0x08;
     int m_unk0x20;

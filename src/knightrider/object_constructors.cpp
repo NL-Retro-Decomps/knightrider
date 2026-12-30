@@ -2,6 +2,9 @@
 // others are the game's (from its RTTI); member names are ours. The classes are declared here with their base,
 // and with their size only in the files that create them.
 
+#include "davi_array.h"
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include "davi_string.h"
 
 class CDaviGameObjectSPOStartEndType;
@@ -53,6 +56,17 @@ public:
     int m_unk0xc8;
 };
 
+class CFixedProperty;
+
+// The counted pointer to a property; its destructor is called, not put in place.
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr();
+
+    CFixedProperty* m_object;
+};
+
 // VTABLE: KNIGHTRIDER 0x0061402c
 class CEffect : public CDaviGameObject {
 public:
@@ -61,13 +75,14 @@ public:
     bool m_unk0xc4;
     DaviString m_unk0xc8;
     int m_unk0xcc;
-    int m_unk0xd0;
+    CDaviRCPtr<CDaviRC> m_unk0xd0;
 };
 
+// The game calls it CGOController (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00616388
-class CUnkObject0x0052de90 : public CDaviGameObject {
+class CGOController : public CDaviGameObject {
 public:
-    CUnkObject0x0052de90(int p_unk, void* p_owner);
+    CGOController(int p_unk, void* p_owner);
 
     DaviString m_unk0xc4;
     int m_unk0xc8;
@@ -110,6 +125,9 @@ CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
 {
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x004efa90
+// CEffect::`scalar deleting destructor'
+
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e9000
 CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_unk0xc4(false), m_unk0xcc(2), m_unk0xd0(0)
@@ -118,7 +136,7 @@ CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052de90
-CUnkObject0x0052de90::CUnkObject0x0052de90(int p_unk, void* p_owner)
+CGOController::CGOController(int p_unk, void* p_owner)
     : CDaviGameObject(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xc8(0), m_unk0xcc(false)
 {
 }
@@ -157,21 +175,22 @@ CUnkObject0x0052e9e0::CUnkObject0x0052e9e0(int p_unk, void* p_owner)
 class CEffectGlowableTextureType;
 class CDGOTriggerVehicleRespawnType;
 
+// SYNTHETIC: KNIGHTRIDER 0x004f0ad0
+// CEffectGlowableTexture::`scalar deleting destructor'
+
 // The two class names are the game's (from its RTTI); the factories in object_factories3.cpp make them.
 // VTABLE: KNIGHTRIDER 0x006144d8
 class CEffectGlowableTexture : public CEffect {
 public:
     CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type);
 
-    int m_unk0xd4;
-    int m_unk0xd8;
-    int m_unk0xdc;
-    int m_unk0xe0;
+    CDaviRCPtr<CDaviRC> m_unk0xd4;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0xd8;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f0a90
 CEffectGlowableTexture::CEffectGlowableTexture(void* p_unk, CEffectGlowableTextureType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
+    : CEffect(p_unk, p_type), m_unk0xd4(0)
 {
 }
 
@@ -273,6 +292,7 @@ extern const float g_unk0x00613b5c;
 class CEffectAnimationControllerType;
 
 // VTABLE: KNIGHTRIDER 0x006140ac
+// VTABLE: KNIGHTRIDER 0x006140ac
 class CEffectAnimationController : public CEffect {
 public:
     CEffectAnimationController(void* p_unk, CEffectAnimationControllerType* p_type);
@@ -359,20 +379,38 @@ CEffectDeformer::CEffectDeformer(void* p_unk, CEffectDeformerType* p_type)
 {
 }
 
+// What this holds on to counts its references itself; its release does not mark the count.
+class CUnkPlanetPart {
+public:
+    virtual ~CUnkPlanetPart();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 class CEffectPlanetoidType;
 
 // VTABLE: KNIGHTRIDER 0x00614780
 class CEffectPlanetoid : public CEffect {
 public:
     CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type);
-    virtual ~CEffectPlanetoid();
 
-    int m_unk0xd4;
+    CDaviRCPtr<CUnkPlanetPart> m_unk0xd4;
     CUnkTriple3 m_unk0xd8;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004f9230
+// CEffectPlanetoid::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004f91e0
 CEffectPlanetoid::CEffectPlanetoid(void* p_unk, CEffectPlanetoidType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(g_unk0x0065ce60)
+    : CEffect(p_unk, p_type), m_unk0xd8(g_unk0x0065ce60)
 {
 }

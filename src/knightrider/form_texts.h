@@ -59,6 +59,7 @@ public:
     void Unk0x0053ebe0(CUnkControl* p_control, DaviString p_text);
     void Unk0x0053e5f0(CUnkControl* p_control, int p_id);
     void On0x0054af80(void* p_sender);
+    void Unk0x0053e5c0(char p_unk); // trivial_methods.cpp
     void On0x0054b0b0(void* p_sender);
     void On0x0054c930(void* p_sender);
     void On0x0054ca70(void* p_sender);
@@ -197,6 +198,7 @@ public:
 class CFormMissionInfo : public CUnkButtonForm {
 public:
     void Unk0x005468f0();
+    DaviString Unk0x00546740(int p_index);
     void Unk0x005461a0();
 };
 
@@ -208,6 +210,7 @@ public:
 class CFormSelectMission : public CUnkButtonForm {
 public:
     class CDaviGameObject* Unk0x00547830(int p_row);
+    void Unk0x00547c40();
     void Unk0x00547d60();
     void Unk0x00548680();
 };

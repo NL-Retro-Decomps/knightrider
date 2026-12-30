@@ -1,6 +1,7 @@
 // Constructors of types of game objects and force systems. The class names are the game's (from its RTTI), the
 // member names are ours. The vtables are annotated where the destructors are.
 
+#include "davi_array.h"
 #include "shared_bases.h"
 
 // GLOBAL: KNIGHTRIDER 0x0063a770
@@ -10,12 +11,6 @@ struct CUnkObject0x00488e60 {
     CUnkObject0x00488e60(bool p_first, bool p_second); // in leaf_methods_three.cpp
 
     char m_unk0x00[0x24];
-};
-
-struct CUnk0x0048f090 {
-    CUnk0x0048f090(); // in small_families.cpp
-
-    char m_unk0x00[0x18];
 };
 
 class CGOMineType : public CDaviGameObjectType {
@@ -35,8 +30,11 @@ CGOMineType::CGOMineType() : CDaviGameObjectType("Mine"), m_unk0x34(false, false
 class CDaviGameObjectWaypointType : public CDaviGameObjectType {
 public:
     CDaviGameObjectWaypointType();
-    virtual ~CDaviGameObjectWaypointType();
+    virtual ~CDaviGameObjectWaypointType() {}
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004ab4b0
+// CDaviGameObjectWaypointType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004ab450
 CDaviGameObjectWaypointType::CDaviGameObjectWaypointType() : CDaviGameObjectType(g_unk0x0063a770)
@@ -64,22 +62,21 @@ public:
     CDaviRaceGameObjectAnimationType(const DaviString& p_name);
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x0043a900
+// CDaviGameObjectIntroCameraAnimationType::`scalar deleting destructor'
+
 // VTABLE: KNIGHTRIDER 0x0060fde8
 class CDaviGameObjectIntroCameraAnimationType : public CDaviRaceGameObjectAnimationType {
 public:
     CDaviGameObjectIntroCameraAnimationType();
-    virtual ~CDaviGameObjectIntroCameraAnimationType();
 
-    int m_unk0x34;
-    int m_unk0x38;
-    int m_unk0x3c;
+    DaviArray<int> m_unk0x34;
     bool m_unk0x40;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043a8c0
 CDaviGameObjectIntroCameraAnimationType::CDaviGameObjectIntroCameraAnimationType()
-    : CDaviRaceGameObjectAnimationType("IntroCameraAnimation"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0),
-      m_unk0x40(false)
+    : CDaviRaceGameObjectAnimationType("IntroCameraAnimation"), m_unk0x40(false)
 {
 }
 

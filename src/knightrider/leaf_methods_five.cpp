@@ -566,7 +566,8 @@ bool CDaviMenuControl::Unk0x00492260(int p_first, int p_second)
 }
 
 class CFormDifficulty {
-public:
+private:
+    friend class CUnkButtonForm;
     bool Unk0x0053e320(); // in form_windows.cpp
 };
 

@@ -88,7 +88,7 @@ public:
     void Unk0x0053bbb0();
     bool Unk0x0053ba40(int p_unk);
     void Unk0x0053b9e0();
-    void Unk0x0053ba00(int p_unk);
+    bool Unk0x0053ba00(int p_unk);
 };
 
 class CUnkFormItem {
@@ -186,6 +186,8 @@ public:
     int Unk0x0054b730();
     int Unk0x0054b8d0();
 
+    void On0x00548c90(void* p_sender);
+    bool Unk0x005464a0();
     int& Int(int p_offset) { return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + p_offset); }
     char* Pointer(int p_offset) { return *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + p_offset); }
 

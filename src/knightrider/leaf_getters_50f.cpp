@@ -9,7 +9,7 @@ bool Unk0x00432cd0();
 class CUnk0x00510320 { public: int Unk0x00510320(); };
 class CUnkCallee0x00489640 { public: void Unk0x00489640(); };
 class CUnkCallee0x004c7580 { public: void Unk0x004c7580(); };
-class CUnkCallee0x00488630 { public: void Unk0x00488630(const DaviString* p_unk); };
+class CUnkCallee0x00488630 { public: bool Unk0x00488630(const DaviString* p_unk); };
 
 
 class CLeaf0x00421ca0 { // name guessed
@@ -56,27 +56,25 @@ void CLeaf0x0040ddb0::Unk0x0040ddb0(void* p_unk, int p_unk2) {
 
 class CLeaf0x00411150 { // name guessed
 public:
-    void Unk0x004be9c0(int p_unk1, void* p_unk2, int p_unk3); // name guessed
     void Unk0x00411150(void* p_unk, int p_unk2); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00411150
 void CLeaf0x00411150::Unk0x00411150(void* p_unk, int p_unk2) {
-    Unk0x004be9c0(10, p_unk, 1);
+    reinterpret_cast<CLeaf0x0040ddb0*>(this)->Unk0x004be9c0(10, p_unk, 1);
 }
 
 
 class CLeaf0x00414f10 { // name guessed
 public:
-    void Unk0x004be9c0(int p_unk1, void* p_unk2, int p_unk3); // name guessed
     void Unk0x00414f10(void* p_unk, int p_unk2); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00414f10
 void CLeaf0x00414f10::Unk0x00414f10(void* p_unk, int p_unk2) {
-    Unk0x004be9c0(16, p_unk, 1);
+    reinterpret_cast<CLeaf0x0040ddb0*>(this)->Unk0x004be9c0(16, p_unk, 1);
 }
 
 

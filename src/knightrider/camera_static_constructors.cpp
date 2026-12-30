@@ -11,9 +11,50 @@ public:
     char m_unk0x00[0x30];
 };
 
-// STUB: KNIGHTRIDER 0x00409920
-void Unk0x00409920()
+// Two shared objects the comparison is handed and lets go of; the first marks itself before it goes.
+struct CUnkMarkedSubtitle {
+    virtual ~CUnkMarkedSubtitle();
+    int m_refs; // 0x04
+};
+
+struct CUnkPlainSubtitle {
+    virtual ~CUnkPlainSubtitle();
+    int m_refs; // 0x04
+};
+
+struct CUnkMarkedSubtitleRef {
+    ~CUnkMarkedSubtitleRef()
+    {
+        if (m_object && --m_object->m_refs == 0) {
+            m_object->m_refs = -1;
+            delete m_object;
+        }
+    }
+
+    CUnkMarkedSubtitle* m_object;
+};
+
+struct CUnkPlainSubtitleRef {
+    ~CUnkPlainSubtitleRef()
+    {
+        if (m_object && --m_object->m_refs == 0) {
+            delete m_object;
+        }
+    }
+
+    CUnkPlainSubtitle* m_object;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00409920
+int Unk0x00409920(int p_time, CUnkMarkedSubtitleRef p_first, CUnkPlainSubtitleRef p_second, const int* p_start)
 {
+    if (*p_start > p_time) {
+        return -1;
+    }
+    if (*p_start < p_time) {
+        return 1;
+    }
+    return 0;
 }
 
 class CAppCameraPropertyStaticDebugInfo : public CDaviCameraPropertyStatic {
@@ -109,7 +150,7 @@ public:
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
-    void (*m_unk0x40)();
+    int (*m_unk0x40)(int, CUnkMarkedSubtitleRef, CUnkPlainSubtitleRef, const int*);
     bool m_unk0x44;
     float m_unk0x48;
     int m_unk0x4c;

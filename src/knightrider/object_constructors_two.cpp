@@ -59,10 +59,11 @@ public:
     bool m_unk0x184;
 };
 
+// The game calls it CAIGoalComposite (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00615470
-class CUnkObject0x00519350 : public CAIGoalComponent {
+class CAIGoalComposite : public CAIGoalComponent {
 public:
-    CUnkObject0x00519350();
+    CAIGoalComposite();
 
     DaviArray<void*> m_unk0x04;
     DaviArray<void*> m_unk0x10;
@@ -90,18 +91,13 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004c6160
-CDaviDirectInputDevice::CDaviDirectInputDevice()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004c87d0
 CDaviKeyboardDevice::CDaviKeyboardDevice() : m_unk0x80(0), m_unk0x184(false)
 {
 }
 
 // FUNCTION: KNIGHTRIDER 0x00519350
-CUnkObject0x00519350::CUnkObject0x00519350()
+CAIGoalComposite::CAIGoalComposite()
 {
 }
 

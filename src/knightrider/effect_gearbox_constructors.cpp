@@ -147,3 +147,80 @@ CRaceMenuWindowBaseType::CRaceMenuWindowBaseType(const DaviString& p_name)
     : CDaviMenuWindowType(p_name), m_unk0x34(0), m_unk0x38(false), m_unk0x40(0)
 {
 }
+
+class CEffectParticleSystemType;
+
+// 0x004b7a00 is annotated as a method of CDaviGameObjectSPOSimWait; this class calls it too.
+class CDaviGameObjectSPOSimWait {
+public:
+    void Unk0x004b7a00(int p_unk);
+};
+
+// VTABLE: KNIGHTRIDER 0x00614648
+class CEffectParticleSystem : public CEffect {
+public:
+    CEffectParticleSystem(void* p_unk, CEffectParticleSystemType* p_type);
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    int m_unk0xe0;
+    int m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    int m_unk0xfc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f3dc0
+CEffectParticleSystem::CEffectParticleSystem(void* p_unk, CEffectParticleSystemType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0), m_unk0xe8(0),
+      m_unk0xec(0), m_unk0xf0(0), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0)
+{
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004b7a00(1);
+}
+
+class CEffectBoltType;
+
+class CUnk0x004ec160 {
+public:
+    CUnk0x004ec160(); // launch_settings.cpp
+
+    char m_unk0x00[0x18];
+};
+
+// VTABLE: KNIGHTRIDER 0x006142b4
+class CEffectBolt : public CEffect {
+public:
+    CEffectBolt(void* p_unk, CEffectBoltType* p_type);
+    virtual ~CEffectBolt();
+
+    int m_unk0xd4;
+    int m_unk0xd8;
+    int m_unk0xdc;
+    float m_unk0xe0;
+    int m_unk0xe4;
+    int m_unk0xe8;
+    int m_unk0xec;
+    int m_unk0xf0;
+    int m_unk0xf4;
+    int m_unk0xf8;
+    int m_unk0xfc;
+    int m_unk0x100;
+    int m_unk0x104;
+    int m_unk0x108;
+    int m_unk0x10c;
+    int m_unk0x110;
+    int m_unk0x114;
+    CUnk0x004ec160 m_unk0x118; // 0x118
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ec680
+CEffectBolt::CEffectBolt(void* p_unk, CEffectBoltType* p_type)
+    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(-1.0f), m_unk0xe4(0),
+      m_unk0xe8(0), m_unk0xec(0), m_unk0xf0(0), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0), m_unk0x100(0),
+      m_unk0x104(0), m_unk0x108(0), m_unk0x10c(0), m_unk0x110(0), m_unk0x114(0)
+{
+}

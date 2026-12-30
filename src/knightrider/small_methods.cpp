@@ -1,6 +1,8 @@
 // Small functions of one shape each: setters, forwards and the like. Which class a function belongs to is not
 // known, so every one has a class of its own. All names are ours. A STUB is not written yet.
 
+#include "davi_string.h"
+
 #pragma auto_inline(off)
 
 class CUnkTable0x24_250 {
@@ -96,7 +98,7 @@ public:
 
 class CUnkCallee0x0053b9a0 {
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 class CUnkControlsForm {
@@ -121,11 +123,6 @@ void CUnkCallee0x004a4630::Unk0x004a4630()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f2a90
-void CUnkCallee0x004f2a90::Unk0x004f2a90(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x004ffad0
 void CUnkCallee0x004ffad0::Unk0x004ffad0(int p_unk)
 {
@@ -142,9 +139,22 @@ void CUnkCallee0x0050b470::Unk0x0050b470(int p_unk)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053b9a0
-void CUnkCallee0x0053b9a0::Unk0x0053b9a0(int p_unk)
+class CUnkFormSlider {
+public:
+    const char* Unk0x0053b940(int p_sound); // menu_sound_plays.cpp
+};
+
+class CUnkMenuSounds {
+public:
+    bool Unk0x0053b7a0(const DaviString& p_name); // menu_sound_plays.cpp
+};
+
+// Plays the sound with the name that belongs to the number.
+// FUNCTION: KNIGHTRIDER 0x0053b9a0
+bool CUnkCallee0x0053b9a0::Unk0x0053b9a0(int p_unk)
 {
+    return reinterpret_cast<CUnkMenuSounds*>(this)->Unk0x0053b7a0(
+        reinterpret_cast<CUnkFormSlider*>(this)->Unk0x0053b940(p_unk));
 }
 
 class CUnk0x00403f00 {

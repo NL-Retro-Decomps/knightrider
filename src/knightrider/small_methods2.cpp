@@ -67,12 +67,7 @@ public:
     CUnkBase0x005f5db0();
 };
 
-class CUnkObject0x004cf1d0 {
-public:
-    CUnkObject0x004cf1d0();
-
-    char m_unk0x00[0x338];
-};
+class CPhysicalVehicle;
 
 // VTABLE: KNIGHTRIDER 0x0061539c
 class CUnkObject0x005168c0 {
@@ -229,9 +224,10 @@ public:
     virtual void Unk0x2c(int p_unk);
 };
 
-class CUnkObject0x00519350 {
+// The game calls it CAIGoalComposite (from its RTTI).
+class CAIGoalComposite {
 public:
-    CUnkObject0x00519350();
+    CAIGoalComposite();
 
     char m_unk0x00[0x1c];
 };
@@ -284,11 +280,6 @@ void CMemoryCardTarget::Unk0x004be9a0(int p_unk0, int p_unk1)
 
 // STUB: KNIGHTRIDER 0x005f5db0
 CUnkBase0x005f5db0::CUnkBase0x005f5db0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004cf1d0
-CUnkObject0x004cf1d0::CUnkObject0x004cf1d0()
 {
 }
 
@@ -421,15 +412,15 @@ CUnk0x004c5860::CUnk0x004c5860()
 
 class CUnk0x004c7610 {
 public:
-    void Unk0x004c7610(int p_unk1, int p_unk2);
+    void Unk0x004c7610(int p_unk1, float p_unk2);
 
     char m_unk0x00[0x24];
     int m_unk0x24;
-    int m_unk0x28;
+    float m_unk0x28;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c7610
-void CUnk0x004c7610::Unk0x004c7610(int p_unk1, int p_unk2)
+void CUnk0x004c7610::Unk0x004c7610(int p_unk1, float p_unk2)
 {
     m_unk0x24 = p_unk1;
     m_unk0x28 = p_unk2;
@@ -472,28 +463,28 @@ CUnk0x004cc140::CUnk0x004cc140()
 // The vtable addresses below are the game's (data/classes.tsv: CPhysicalObject and CMapObject);
 // the class and member names are ours. The sizes are what the program passes to operator new.
 // VTABLE: KNIGHTRIDER 0x00613658
-class CUnk0x004cc580 { // name guessed
+class CPhysicalObject {
 public:
-    CUnk0x004cc580();
+    CPhysicalObject();
 
-    virtual ~CUnk0x004cc580() { }
+    virtual ~CPhysicalObject();
 
     char m_unk0x004[0xc0]; // the program allocates 0xc4 bytes for the object
 };
 
 // STUB: KNIGHTRIDER 0x004cc580
-CUnk0x004cc580::CUnk0x004cc580()
+CPhysicalObject::CPhysicalObject()
 {
 }
 
 // VTABLE: KNIGHTRIDER 0x00613938
-class CUnkObject0x004d2600 : public CUnk0x004cc580 { // name guessed
+class CUnkObject0x004d2600 : public CPhysicalObject { // name guessed
 public:
     CUnkObject0x004d2600() { }
 };
 
 // VTABLE: KNIGHTRIDER 0x00613958
-class CUnkObject0x004d2630 : public CUnk0x004cc580 { // name guessed
+class CUnkObject0x004d2630 : public CPhysicalObject { // name guessed
 public:
     CUnkObject0x004d2630() { }
 };
@@ -510,12 +501,91 @@ CUnkObject0x004d2600* Unk0x004d2600()
     return new CUnkObject0x004d2600;
 }
 
-CUnkObject0x004cf1d0* Unk0x004d2660();
+// Its constructor is at 0x004dedd0, in small_constructors.cpp.
+class CDaviInterpolatedFormula {
+public:
+    CDaviInterpolatedFormula();
+
+    char m_unk0x00[0x3c];
+};
+
+// The vehicle of the physics: CPhysicalVehicle is the game's name (from its RTTI), the member names are ours.
+class CPhysicalVehicle : public CPhysicalObject {
+public:
+    CPhysicalVehicle();
+    virtual ~CPhysicalVehicle();
+
+    char m_unk0xc4[0x118 - 0xc4];
+    int m_unk0x118;
+    bool m_unk0x11c;
+    char m_unk0x11d[0x130 - 0x11d];
+    int m_unk0x130;
+    char m_unk0x134[0x15c - 0x134];
+    int m_unk0x15c;
+    char m_unk0x160[0x1b4 - 0x160];
+    int m_wheels; // 0x1b4
+    int m_unk0x1b8;
+    char m_unk0x1bc[0x1cc - 0x1bc];
+    int m_unk0x1cc;
+    int m_unk0x1d0;
+    int m_unk0x1d4;
+    int m_unk0x1d8;
+    bool m_unk0x1dc[4];
+    int m_unk0x1e0[4];
+    int m_unk0x1f0[4];
+    CDaviInterpolatedFormula m_unk0x200;
+    CDaviInterpolatedFormula m_unk0x23c;
+    float m_unk0x278[4];
+    float m_unk0x288[4];
+    float m_unk0x298[4];
+    float m_unk0x2a8;
+    float m_unk0x2ac;
+    char m_unk0x2b0[0x2b8 - 0x2b0];
+    int m_unk0x2b8;
+    int m_unk0x2bc;
+    int m_unk0x2c0;
+    int m_unk0x2c4;
+    int m_unk0x2c8;
+    int m_unk0x2cc;
+    int m_unk0x2d0;
+    int m_unk0x2d4;
+    char m_unk0x2d8[0x30c - 0x2d8];
+    bool m_unk0x30c;
+    char m_unk0x30d[0x338 - 0x30d];
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cf1d0
+CPhysicalVehicle::CPhysicalVehicle()
+    : m_unk0x118(0), m_unk0x11c(false), m_unk0x130(0), m_unk0x15c(0), m_wheels(4), m_unk0x1b8(0), m_unk0x1cc(0),
+      m_unk0x1d0(0), m_unk0x1d4(0), m_unk0x1d8(0), m_unk0x2b8(0), m_unk0x30c(false)
+{
+    int i;
+    for (i = 0; i < m_wheels; i++) {
+        m_unk0x1dc[i] = true;
+        m_unk0x1e0[i] = 0;
+        m_unk0x1f0[i] = 0;
+    }
+    m_unk0x2bc = 0;
+    m_unk0x2c0 = 0;
+    m_unk0x2c4 = 0;
+    m_unk0x2cc = 0;
+    m_unk0x2d0 = 0;
+    m_unk0x2d4 = 0;
+    for (i = 0; i < m_wheels; i++) {
+        m_unk0x278[i] = 15000.0f;
+        m_unk0x288[i] = 8000.0f;
+        m_unk0x298[i] = 1600.0f;
+    }
+    m_unk0x2a8 = 10000.0f;
+    m_unk0x2ac = 10000.0f;
+}
+
+CPhysicalVehicle* Unk0x004d2660();
 
 // FUNCTION: KNIGHTRIDER 0x004d2660
-CUnkObject0x004cf1d0* Unk0x004d2660()
+CPhysicalVehicle* Unk0x004d2660()
 {
-    return new CUnkObject0x004cf1d0;
+    return new CPhysicalVehicle;
 }
 
 CUnkObject0x005168c0* Unk0x005049d0();
@@ -646,12 +716,12 @@ void CUnk0x0050b9d0::Unk0x0050b9d0(int p_unk)
     reinterpret_cast<CUnkTable0x2c*>(Unk0x00530cd0())->Unk0x2c(p_unk);
 }
 
-CUnkObject0x00519350* Unk0x005194d0();
+CAIGoalComposite* Unk0x005194d0();
 
 // FUNCTION: KNIGHTRIDER 0x005194d0
-CUnkObject0x00519350* Unk0x005194d0()
+CAIGoalComposite* Unk0x005194d0()
 {
-    return new CUnkObject0x00519350;
+    return new CAIGoalComposite;
 }
 
 class CUnk0x0051d270 : public CUnkCallee0x004be8a0 {
@@ -783,4 +853,159 @@ public:
 void CUnk0x00533ef0::Unk0x00533ef0()
 {
     Unk0x004be8a0(33, 0);
+}
+
+// The level of the car's board: what 0x0042f4e0 switches.
+class CUnkBoardDisplay {
+public:
+    char m_unk0x00[0xdc];
+    CUnk0x0050b910* m_unk0xdc;
+    char m_unk0xe0[0x198 - 0xe0];
+    bool m_unk0x198;
+    bool m_unk0x199;
+};
+
+struct CUnkBoardOptions {
+    char m_unk0x00[0x16c];
+    int m_unk0x16c;
+};
+
+struct CUnkBoardGame {
+    char m_unk0x00[0x3ac];
+    CUnkBoardOptions* m_unk0x3ac;
+};
+
+struct CUnkBoardSource {
+    char m_unk0x00[0x08];
+    CUnkBoardGame* m_game;
+};
+
+class CUnk0x0042f4e0 {
+public:
+    void Unk0x0042f4e0(CUnkBoardSource* p_source, bool p_off);
+
+    char m_unk0x00[0x270];
+    CUnkBoardDisplay* m_unk0x270;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0042f4e0
+void CUnk0x0042f4e0::Unk0x0042f4e0(CUnkBoardSource* p_source, bool p_off)
+{
+    CUnkBoardGame& game = *p_source->m_game;
+    CUnkBoardDisplay* display = m_unk0x270;
+    display->m_unk0x198 = !p_off;
+    display->m_unk0x199 = !p_off && game.m_unk0x3ac->m_unk0x16c == 1;
+    reinterpret_cast<CUnk0x0050b9d0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9d0(*reinterpret_cast<int*>(&p_off));
+    float level = p_off ? 1.0f : 0.0f;
+    reinterpret_cast<CUnk0x0050b950*>(m_unk0x270->m_unk0xdc)->Unk0x0050b950(*reinterpret_cast<int*>(&level));
+    reinterpret_cast<CUnk0x0050b930*>(m_unk0x270->m_unk0xdc)->Unk0x0050b930(0);
+    reinterpret_cast<CUnk0x0050b9b0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9b0(1);
+}
+
+struct CUnkCullPlane {
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_distance;
+};
+
+// A rectangle with planes: whether a sphere can be seen through it.
+class CUnk0x00482b70 {
+public:
+    bool Unk0x00482b70(const float* p_center, float p_radius);
+
+    char m_unk0x00[0x08];
+    float m_left;   // 0x08
+    float m_right;  // 0x0c
+    float m_bottom; // 0x10
+    float m_top;    // 0x14
+    CUnkCullPlane* m_planes; // 0x18
+    int m_planeCount;        // 0x1c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00482b70
+bool CUnk0x00482b70::Unk0x00482b70(const float* p_center, float p_radius)
+{
+    if (m_left - p_radius <= p_center[0] && m_bottom - p_radius <= p_center[1] && p_radius + m_right >= p_center[0]
+        && p_radius + m_top >= p_center[1]) {
+        for (int i = 0; i < m_planeCount; i++) {
+            if (p_center[0] * m_planes[i].m_x + p_center[1] * m_planes[i].m_y + p_center[2] * m_planes[i].m_z
+                    - m_planes[i].m_distance
+                <= -p_radius) {
+                return false;
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+struct CUnkScaledPoint {
+    CUnkScaledPoint() {}
+    CUnkScaledPoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+    CUnkScaledPoint Scaled(float p_factor)
+    {
+        return CUnkScaledPoint(m_x * p_factor, m_y * p_factor, m_z * p_factor);
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkPointHolder {
+    char m_unk0x00[0x84];
+    CUnkScaledPoint m_point; // 0x84
+};
+
+// A sound with a place.
+class CUnkFormSound {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void SetPosition(CUnkScaledPoint* p_position); // 0x30
+
+    void Unk0x004d3680(int p_unk);
+};
+
+struct CUnkPlacedList {
+    char m_unk0x00[0x1c];
+    CUnkFormSound** m_objects; // 0x1c
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4;
+
+class CUnk0x0052ac20 {
+public:
+    void Unk0x0052ac20(int p_index);
+
+    char m_unk0x00[0x94];
+    bool m_unk0x94;
+    CUnkPointHolder* m_unk0x98;
+};
+
+// Puts one of the sounds where the holder is, at a tenth of the scale. Does not match yet: the scheduling of
+// the multiplications differs.
+// FUNCTION: KNIGHTRIDER 0x0052ac20
+void CUnk0x0052ac20::Unk0x0052ac20(int p_index)
+{
+    if (p_index != -1) {
+        CUnkFormSound* object = reinterpret_cast<CUnkPlacedList*>(g_unk0x0065b5f4)->m_objects[p_index];
+        CUnkPointHolder* holder = m_unk0x94 ? m_unk0x98 : 0;
+        CUnkScaledPoint point = holder->m_point;
+        point = point.Scaled(0.1f);
+        object->SetPosition(&point);
+        object->Unk0x004d3680(0);
+    }
 }

@@ -151,7 +151,7 @@ void CUnk0x00546f50::Unk0x00546f50(int p_unk)
 
 class CUnkCallee0x0053b9a0 { // name guessed
 public:
-    void Unk0x0053b9a0(int p_unk);
+    bool Unk0x0053b9a0(int p_unk);
 };
 
 class CUnk0x0053dff0 { // name guessed
@@ -320,6 +320,7 @@ public:
     unsigned int m_kind; // 0x284
 };
 
+#pragma auto_inline(off)
 // What kind of choice the window is for decides what it answers; the other kinds leave it to the base window.
 // FUNCTION: KNIGHTRIDER 0x0053e670
 void CUnk0x00547230::Unk0x0053e670(RaceMenuResult* p_result)
@@ -488,9 +489,29 @@ int CUnk0x004dd880::Unk0x004dd8e0(int p_unk)
     return Unk0x004deb80(value, ',', p_unk);
 }
 
-// STUB: KNIGHTRIDER 0x0048f050
-void Unk0x0048f050()
+// An entry counted without the -1 on its release.
+class CUnkPlainEntry {
+public:
+    virtual ~CUnkPlainEntry();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xe8 - 8];
+    unsigned int m_key; // 0xe8
+};
+
+// The comparison of one of the sorted lists: an entry's number with a key.
+// FUNCTION: KNIGHTRIDER 0x0048f050
+int Unk0x0048f050(CDaviRCPtr<CUnkPlainEntry> p_entry, const unsigned int& p_key)
 {
+    return p_key > p_entry->m_key ? -1 : p_key < p_entry->m_key;
 }
 
 class CUnk0x0048f090 {
@@ -512,7 +533,7 @@ CUnk0x0048f090::CUnk0x0048f090()
     m_unk0x04 = 0;
     m_unk0x08 = 0;
     m_unk0x0c = 0;
-    m_unk0x10 = Unk0x0048f050;
+    m_unk0x10 = reinterpret_cast<void (*)()>(Unk0x0048f050);
     m_unk0x14 = true;
 }
 
@@ -553,9 +574,11 @@ CUnk0x004d87f0::CUnk0x004d87f0()
     m_unk0x14 = true;
 }
 
-// STUB: KNIGHTRIDER 0x004dd980
-void Unk0x004dd980()
+// The comparison of a list sorted by address.
+// FUNCTION: KNIGHTRIDER 0x004dd980
+int Unk0x004dd980(CDaviRCPtr<CUnkSoundEntry> p_entry, const unsigned int& p_key)
 {
+    return p_key > reinterpret_cast<unsigned int>(p_entry.Get()) ? -1 : p_key < reinterpret_cast<unsigned int>(p_entry.Get());
 }
 
 class CUnk0x004dd960 {
@@ -577,6 +600,82 @@ CUnk0x004dd960::CUnk0x004dd960()
     m_unk0x04 = 0;
     m_unk0x08 = 0;
     m_unk0x0c = 0;
-    m_unk0x10 = Unk0x004dd980;
+    m_unk0x10 = reinterpret_cast<void (*)()>(Unk0x004dd980);
     m_unk0x14 = true;
+}
+
+class CUnkIdEntry : public CDaviRC {
+public:
+    char m_unk0x08[0x14 - 8];
+    unsigned int m_id; // 0x14
+};
+
+// The comparison of an entry's number with a key.
+// FUNCTION: KNIGHTRIDER 0x004a9cf0
+int Unk0x004a9cf0(CDaviRCPtr<CUnkIdEntry> p_entry, const unsigned int& p_key)
+{
+    return p_entry->m_id < p_key ? -1 : p_key < p_entry->m_id;
+}
+
+#pragma auto_inline(on)
+
+class CUnkSlotLists {
+public:
+    bool Unk0x00530b60(); // mission_list_tests.cpp
+
+    char m_unk0x00[0xc];
+    bool m_unk0x0c; // 0x0c
+};
+
+class CUnkPlayerSlot;
+
+class CUnk0x00530ce0 {
+public:
+    CUnkPlayerSlot* Unk0x00530ce0(); // form_button_texts.cpp
+};
+
+struct CUnkChoiceOwner {
+    char m_unk0x00[0x1b0];
+    CUnk0x00530ce0 m_slots; // 0x1b0
+};
+
+class CUnk0x005497b0 {
+public:
+    void Unk0x005497b0(RaceMenuResult* p_result);
+
+    CUnk0x00547230* Window() { return reinterpret_cast<CUnk0x00547230*>(this); }
+
+    char m_unk0x00[0x284];
+    CUnkChoiceOwner* Owner() { return m_owner; }
+
+    unsigned int m_kind; // 0x284
+    char m_unk0x288[0x2c4 - 0x288];
+    CUnkChoiceOwner* m_owner; // 0x2c4
+};
+
+// FUNCTION: KNIGHTRIDER 0x005497b0
+void CUnk0x005497b0::Unk0x005497b0(RaceMenuResult* p_result)
+{
+    Window()->Unk0x0053e670(p_result);
+    if (m_kind != 4) {
+        Window()->Unk0x0053e670(p_result);
+    }
+    else {
+        CUnkSlotLists* slot = reinterpret_cast<CUnkSlotLists*>(Owner()->m_slots.Unk0x00530ce0());
+        if (!slot->m_unk0x0c) {
+            if (slot->Unk0x00530b60()) {
+                p_result->m_unk0x0c = 0xb;
+                p_result->m_unk0x10 = 0;
+                p_result->m_unk0x00 = 0;
+            }
+            else {
+                p_result->m_unk0x00 = 6;
+            }
+        }
+        else {
+            p_result->m_unk0x0c = 7;
+            p_result->m_unk0x10 = 0;
+            p_result->m_unk0x00 = 0;
+        }
+    }
 }

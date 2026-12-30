@@ -23,6 +23,9 @@ private:
     CUnkFormRange m_unk0x2b0; // 0x2b0
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00419560
+// CAppLegalTextWindow::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004194a0
 CAppLegalTextWindow::CAppLegalTextWindow(void* p_unk, CAppLegalTextWindowType* p_type)
     : CDaviMenuWindow(p_unk, p_type), m_unk0x2b0(g_unk0x00613b5c)
@@ -40,17 +43,34 @@ CAppLegalTextWindow* CAppLegalTextWindowType::Unk0x00419410(void* p_unk)
     return new CAppLegalTextWindow(p_unk, this);
 }
 
-class CAppMenuWindowInGame {
+// VTABLE: KNIGHTRIDER 0x0060ec34
+class CAppMenuWindowInGame : public CDaviMenuWindow {
 public:
+    CAppMenuWindowInGame();
     CAppMenuWindowInGame(void* p_unk, CAppMenuWindowInGameType* p_type);
 
 private:
-    char m_unk0x00[0x30c];
+    char m_unk0x004[0x280];
+    CDaviMenuControlField m_unk0x284;
+    CDaviMenuControlField m_unk0x298;
+    CDaviMenuControlField m_unk0x2ac;
+    CDaviMenuControlField m_unk0x2c0;
+    CDaviMenuControlField m_unk0x2d4;
+    CDaviMenuControlField m_unk0x2e8;
+    char m_unk0x2fc[0x10];
 
 public:
-    void* Unk0x004a5d60(void* p_unk);
-    void* Unk0x0041b570(void* p_unk);
+    void Unk0x004a5d60(void* p_unk);
+    void Unk0x0041b570(void* p_unk);
 };
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CAppMenuWindowInGame::CAppMenuWindowInGame()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x0041b1a0
+// CAppMenuWindowInGame::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0041afe0
 CAppMenuWindowInGame* CAppMenuWindowInGameType::Unk0x0041afe0(void* p_unk)
@@ -78,6 +98,9 @@ private:
     CDaviMenuControlField m_unk0x34c;
     int m_unk0x360;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0041b880
+// CAppMenuWindowLoadingScreen::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0041b690
 CAppMenuWindowLoadingScreen::CAppMenuWindowLoadingScreen(void* p_unk, CAppMenuWindowLoadingScreenType* p_type)
@@ -273,14 +296,6 @@ CKittVehicleType::~CKittVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x0042c630
 // CKittVehicleType::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0042d540
-CKittVehicle::~CKittVehicle()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0042d520
-// CKittVehicle::`scalar deleting destructor'
-
 // SYNTHETIC: KNIGHTRIDER 0x00431380
 // CMovieCameraTriggerType::`scalar deleting destructor'
 
@@ -306,8 +321,37 @@ CKittVehicleType::CKittVehicleType(void* p_unk) : CPlayerVehicleType(p_unk)
 }
 #pragma auto_inline(on)
 
+#pragma inline_depth(0)
+
 // FUNCTION: KNIGHTRIDER 0x0041b570
-void* CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
+void CAppMenuWindowInGame::Unk0x0041b570(void* p_unk)
 {
-    return Unk0x004a5d60(p_unk);
+    Unk0x004a5d60(p_unk);
 }
+
+#pragma inline_depth()
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+class CUnkVehiclePart : public CDaviRC {
+public:
+    void Unk0x00490e50(void* p_unk);
+};
+
+class CDaviGameObjectGraphicalVehicle {
+public:
+    void Unk0x004b74a0(void* p_unk);
+};
+
+#pragma auto_inline(off)
+
+// The part is held while it is told; the window then passes the same value on.
+// FUNCTION: KNIGHTRIDER 0x004a5d60
+void CAppMenuWindowInGame::Unk0x004a5d60(void* p_unk)
+{
+    CDaviRCPtr<CUnkVehiclePart>(*(CDaviRCPtr<CUnkVehiclePart>*) ((char*) this + 0xc4))->Unk0x00490e50(p_unk);
+    ((CDaviGameObjectGraphicalVehicle*) this)->Unk0x004b74a0(p_unk);
+}
+
+#pragma auto_inline(on)

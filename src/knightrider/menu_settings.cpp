@@ -1,6 +1,8 @@
 // What a turning part and a text of a menu read from their settings. CDaviMenuRotator is the game's name; the
 // other classes, the members and the functions have names of ours, the settings the game's.
 
+#include <string.h>
+
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_setting.h"
@@ -67,11 +69,29 @@ struct CUnkTextOffset {
 };
 
 // A font.
-class CUnkMenuFont : public CDaviRC {};
+class CUnkMenuFont : public CDaviRC {
+public:
+    DaviString m_name; // 0x08
+};
 
 class CUnkMenuFonts {
 public:
     CDaviRCPtr<CUnkMenuFont> Unk0x00484510(const DaviString& p_name);
+
+    CUnkMenuFont* Find(const DaviString& p_name) const
+    {
+        int count = m_count;
+        for (int i = 0; i < count; i++) {
+            if (!_strcmpi(p_name.Text(), m_fonts[i]->m_name.Text())) {
+                return m_fonts[i];
+            }
+        }
+        return 0;
+    }
+
+    char m_unk0x00[0xf8];
+    CUnkMenuFont** m_fonts; // 0xf8
+    int m_count;            // 0xfc
 };
 
 int Unk0x00484500();
@@ -164,10 +184,14 @@ void DaviMenuTextPart::Unk0x004a4190(void* p_unk)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00484510
+// FUNCTION: KNIGHTRIDER 0x00484510
 CDaviRCPtr<CUnkMenuFont> CUnkMenuFonts::Unk0x00484510(const DaviString& p_name)
 {
-    return CDaviRCPtr<CUnkMenuFont>();
+    CDaviRCPtr<CUnkMenuFont> font = Find(p_name);
+    if (!font.Get()) {
+        font = Find(DaviString("deffont"));
+    }
+    return font;
 }
 
 // STUB: KNIGHTRIDER 0x004dd910

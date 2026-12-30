@@ -81,10 +81,62 @@ public:
     CUnkMineProxy* m_proxy;
 };
 
+struct CUnkHeldCount {
+    int m_unk0x00;
+    int m_refs; // 0x04
+};
+
+// The part as far as its own reaction to an event shows it.
+class CUnkMinePartView {
+public:
+    virtual void V00();
+    virtual void V04(CUnkMineEvent* p_event);
+
+    char m_unk0x04[0x6c - 4];
+    CUnkHeldCount* m_held; // 0x6c
+    char m_unk0x70[0xa4 - 0x70];
+    bool m_unk0xa4;
+    int m_unk0xa8;
+    bool m_unk0xac;
+    char m_unk0xad[0xc1 - 0xad];
+    bool m_unk0xc1;
+};
+
 class CUnkMinePart {
 public:
     void Unk0x004b7510(CUnkMineEvent* p_event);
-    void Unk0x004e7340(int p_unk);
+    void Unk0x004e7340(bool p_on);
+};
+
+class CUnkTreeNode {
+public:
+    void Unk0x004b7a60(); // leaf_methods_ten.cpp
+};
+
+class CUnkOrders {
+public:
+    void Unk0x004e5a50(); // leaf_methods_three.cpp
+};
+
+struct CUnkShownNode {
+    char m_unk0x00[0x14];
+    unsigned short m_flags; // 0x14
+};
+
+struct CUnkPinned {
+    char m_unk0x00[0x19];
+    bool m_keep; // 0x19
+};
+
+struct CUnkMinePartState {
+    char m_unk0x00[0x98];
+    CUnkShownNode* m_node; // 0x98
+    char m_unk0x9c[0x104 - 0x9c];
+    bool m_on; // 0x104
+    char m_unk0x105[0x1f0 - 0x105];
+    int m_left; // 0x1f0
+    char m_unk0x1f4[0x3dc - 0x1f4];
+    CUnkPinned* m_pinned; // 0x3dc
 };
 
 class CDaviGameObjectVizInfo {
@@ -353,13 +405,47 @@ void CGOMine::Unk0x004248b0(void* p_object, float p_time)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004b7510
+// FUNCTION: KNIGHTRIDER 0x004b7510
 void CUnkMinePart::Unk0x004b7510(CUnkMineEvent* p_event)
 {
+    CUnkMinePartView* part = reinterpret_cast<CUnkMinePartView*>(this);
+    int* values = *reinterpret_cast<int**>(reinterpret_cast<char*>(p_event) + 0x0c);
+    if (part->m_unk0xac && !part->m_unk0xc1 && part->m_unk0xa8 != values[0x4c / 4]) {
+        part->m_held->m_refs++;
+        part->m_unk0xa8 = (*reinterpret_cast<int**>(reinterpret_cast<char*>(p_event) + 0x0c))[0x4c / 4];
+        part->V04(p_event);
+        part->m_unk0xa4 = false;
+    }
 }
 
-// STUB: KNIGHTRIDER 0x004e7340
-void CUnkMinePart::Unk0x004e7340(int p_unk)
+// FUNCTION: KNIGHTRIDER 0x004e7340
+void CUnkMinePart::Unk0x004e7340(bool p_on)
 {
+    CUnkMinePartState* part = reinterpret_cast<CUnkMinePartState*>(this);
+    if (part->m_on != p_on) {
+        if (!p_on) {
+            reinterpret_cast<CUnkOrders*>(this)->Unk0x004e5a50();
+        }
+        else if (part->m_left >= 0 && --part->m_left == 0) {
+            reinterpret_cast<CUnkTreeNode*>(this)->Unk0x004b7a60();
+            p_on = false;
+            reinterpret_cast<CUnkOrders*>(this)->Unk0x004e5a50();
+        }
+    }
+    part->m_on = p_on;
+    bool shown = p_on;
+    if (part->m_pinned && part->m_pinned->m_keep) {
+        shown = true;
+    }
+    reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(shown);
+    CUnkShownNode* node = part->m_node;
+    if (node) {
+        if (!p_on) {
+            node->m_flags |= 1;
+        }
+        else {
+            node->m_flags &= ~1;
+        }
+    }
 }
 #pragma auto_inline(on)

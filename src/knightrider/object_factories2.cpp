@@ -970,22 +970,6 @@ CPlayedBackVehicleType::~CPlayedBackVehicleType()
 // SYNTHETIC: KNIGHTRIDER 0x00495110
 // CDaviMenuControlCarouselText::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x00496de0
-CDaviMenuControlEdit::~CDaviMenuControlEdit()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00496dc0
-// CDaviMenuControlEdit::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x004981f0
-CDaviMenuControlEditGrid::~CDaviMenuControlEditGrid()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004981d0
-// CDaviMenuControlEditGrid::`scalar deleting destructor'
-
 // FUNCTION: KNIGHTRIDER 0x0049abc0
 CDaviMenuControlLabel::~CDaviMenuControlLabel()
 {
@@ -994,21 +978,6 @@ CDaviMenuControlLabel::~CDaviMenuControlLabel()
 // SYNTHETIC: KNIGHTRIDER 0x0049aba0
 // CDaviMenuControlLabel::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x004e34d0
-CParticleSystemType::~CParticleSystemType()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004e34b0
-// CParticleSystemType::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x004e5880
-CParticleSystem::~CParticleSystem()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004e5860
-// CParticleSystem::`scalar deleting destructor'
 
 #pragma auto_inline(on)
 

@@ -32,6 +32,12 @@ public:
 class CFormBaseRequester : public CRaceMenuWindowBase {
 public:
     CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2);
+
+    char m_unk0x004[0x294];
+    DaviString m_unk0x298;
+    DaviString m_unk0x29c;
+    int m_unk0x2a0;
+    DaviString m_unk0x2a4;
 };
 
 // The form of the options for the controls: 73 fields.
@@ -1009,10 +1015,13 @@ public:
     CFormButtonRequester(int p_unk0, int p_unk1, int p_unk2);
 
 private:
-    char m_unk0x004[0x2ac];
+    char m_unk0x2a8[8];
     CDaviMenuControlField m_unk0x2b0;
     CDaviMenuControlField m_unk0x2c4;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x0053f330
+// CFormButtonRequester::`scalar deleting destructor'
 
 // name guessed
 // VTABLE: KNIGHTRIDER 0x0061703c
@@ -1048,7 +1057,7 @@ public:
     CFormTwoButtonRequester(int p_unk0, int p_unk1, int p_unk2);
 
 private:
-    char m_unk0x004[0x2ac];
+    char m_unk0x2a8[8];
     CDaviMenuControlField m_unk0x2b0;
     CDaviMenuControlField m_unk0x2c4;
 };
@@ -1337,4 +1346,43 @@ void CUnk0x0054a400::Unk0x0054a400()
     bool saved = m_unk0x304;
     reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
     m_unk0x304 = saved;
+}
+
+class CUnkCallee0x0053b9a0 {
+public:
+    bool Unk0x0053b9a0(int p_unk); // small_methods.cpp
+};
+
+class CUnk0x0054a550 {
+public:
+    void Unk0x0054a550(); // leaf_methods_three.cpp
+};
+
+class CUnkDebriefSteps {
+public:
+    bool Unk0x0054a380();
+
+    char m_unk0x00[0x284];
+    int m_step; // 0x284
+    char m_unk0x288[0x2c8 - 0x288];
+    CUnkCallee0x0053b9a0* m_menu; // 0x2c8
+    char m_unk0x2cc[0x304 - 0x2cc];
+    bool m_shown; // 0x304
+    char m_unk0x305[3];
+    int m_page; // 0x308
+};
+
+// FUNCTION: KNIGHTRIDER 0x0054a380
+bool CUnkDebriefSteps::Unk0x0054a380()
+{
+    m_step = 4;
+    if (m_shown) {
+        m_shown = false;
+        m_menu->Unk0x0053b9a0(8);
+    }
+    if (m_page == 4) {
+        return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    }
+    reinterpret_cast<CUnk0x0054a550*>(this)->Unk0x0054a550();
+    return false;
 }

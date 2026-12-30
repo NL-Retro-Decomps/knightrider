@@ -222,6 +222,21 @@ struct CUnkState {
     float m_unk0x14;     // 0x14
 };
 
+// The same as CUnkState's, out of line in another file of the original.
+struct CUnkStateCopy {
+    CUnkStateCopy();
+
+    CUnkVector4 m_value; // 0x00
+    bool m_unk0x10;      // 0x10
+    bool m_unk0x11;      // 0x11
+    float m_unk0x14;     // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x004abe90
+CUnkStateCopy::CUnkStateCopy() : m_value(g_unk0x0065ce00), m_unk0x10(false), m_unk0x11(true), m_unk0x14(1.0f)
+{
+}
+
 class CUnkStateHolder {
 public:
     CUnkStateHolder();

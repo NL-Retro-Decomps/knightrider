@@ -215,8 +215,10 @@ void Unk0x004b8070()
     g_unk0x0063b08c = g_unk0x0065acdc[g_unk0x0063b090];
 }
 
-// STUB: KNIGHTRIDER 0x004e9190
+DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default);
+
+// FUNCTION: KNIGHTRIDER 0x004e9190
 DaviString __cdecl Unk0x004e9190(void* p_unk)
 {
-    return DaviString("");
+    return Unk0x0048e3d0(p_unk, "Effect", "EffectName", "");
 }

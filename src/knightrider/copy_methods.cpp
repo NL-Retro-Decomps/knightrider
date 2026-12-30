@@ -1,6 +1,8 @@
 // Methods with the same shape as ones matched elsewhere (mine_states.cpp and lighting_settings.cpp). The class
 // names in the casts and CDaviNiTextureCache are the game's (from its RTTI); the other names are ours.
 
+#include "davi_string.h"
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -59,15 +61,36 @@ public:
     int m_targetCount;          // 0xf8
 };
 
+class CUnkOwnCounted {
+public:
+    void Unk0x00403d90();
+};
+
+struct CUnkTextureRef {
+    ~CUnkTextureRef()
+    {
+        if (m_object) {
+            m_object->Unk0x00403d90();
+        }
+    }
+
+    CUnkOwnCounted* m_object;
+};
+
+struct CUnkCachedTexture {
+    DaviString m_name;
+    CUnkTextureRef m_texture;
+};
+
 class CDaviNiTextureCache : public CDaviRC {
 public:
-    CDaviNiTextureCache() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0) { m_refs = 0; }
-    virtual ~CDaviNiTextureCache();
+    CDaviNiTextureCache() { m_refs = 0; }
 
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    DaviArray<CUnkCachedTexture> m_textures; // 0x08
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004adaa0
+// CDaviNiTextureCache::`scalar deleting destructor'
 
 class CUnk0x00500290 {
 public:
@@ -109,3 +132,4 @@ CDaviNiTextureCache* CUnk0x00500290::Unk0x00500290()
     }
     return m_cache.Get();
 }
+

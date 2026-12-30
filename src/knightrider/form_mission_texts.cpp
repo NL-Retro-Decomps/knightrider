@@ -1,3 +1,4 @@
+#include "davi_list.h"
 #include "form_texts.h"
 
 // Methods that show a mission. They are a file of their own because of the pragma below.
@@ -69,4 +70,38 @@ void CFormDebriefMission::Unk0x00541790()
     Unk0x0053ebe0(reinterpret_cast<CUnk0x005494b0*>(this)->Unk0x005494b0(), score);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x00549430*>(this)->Unk0x00549430(), name);
     Unk0x0053ebe0(reinterpret_cast<CUnk0x00545180*>(this)->Unk0x00545180(), second);
+}
+
+struct CUnkMissionRow {
+    int m_unk0x00;
+    bool m_locked; // 0x04
+    bool m_done;   // 0x05
+};
+
+struct CUnkRowSettings {
+    char m_unk0x00[0x198];
+    int m_rows[4]; // 0x198
+};
+
+class CUnkRowControl {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
+    virtual void V30(), V34(), V38(), V3c(), V40(), V44(), V48(), V4c(), V50(), V54(), V58(), V5c();
+    virtual void V60(), V64(), V68(), V6c(), V70(), V74(), V78(), V7c(), V80(), V84(), V88();
+    virtual void V8c(bool p_on);
+};
+
+// Switches the control of every mission on or off by its row.
+// FUNCTION: KNIGHTRIDER 0x00547c40
+void CFormSelectMission::Unk0x00547c40()
+{
+    CUnkRowSettings*& settings = *reinterpret_cast<CUnkRowSettings**>(reinterpret_cast<char*>(this) + 0x2c4);
+    int* rows = settings->m_rows;
+    for (int i = 0; i < rows[3]; i++) {
+        CUnkMissionRow* row =
+            static_cast<CUnkMissionRow*>(reinterpret_cast<CUnk0x00439c70*>(&settings->m_rows)->Unk0x00439c70(i));
+        bool off = row->m_locked ? false : row->m_done;
+        CUnkRowControl* control = reinterpret_cast<CUnkRowControl*>(Unk0x00547830(i));
+        control->V8c(!off);
+    }
 }

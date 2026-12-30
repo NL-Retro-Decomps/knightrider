@@ -148,7 +148,10 @@ float CUnkShade::Unk0x00510810(const float* p_colour) const
     return value;
 }
 
-float Unk0x004de360(); // the time
+class CUnkStopwatch {
+public:
+    float Unk0x004de360(); // the time; state_forwarders.cpp
+};
 
 class CUnkClock {
 public:
@@ -168,10 +171,10 @@ void CUnkClock::Unk0x004b44f0()
 {
     if (!m_frames) {
         m_step = 0.0f;
-        m_now = Unk0x004de360();
+        m_now = reinterpret_cast<CUnkStopwatch*>(this)->Unk0x004de360();
     }
     else {
-        float now = Unk0x004de360() - m_lost;
+        float now = reinterpret_cast<CUnkStopwatch*>(this)->Unk0x004de360() - m_lost;
         m_step = now - m_now;
         m_now = now;
         if (m_step > m_maxStep) {

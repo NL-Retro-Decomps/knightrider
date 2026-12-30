@@ -40,15 +40,11 @@ CSndEngine::CSndEngine()
 {
 }
 
-class CLeaf0x00439ae0 {
-public:
-    CLeaf0x00439ae0* Unk0x00439ae0(int p_unk);
-};
-
 extern const int g_unk0x0060e3c8;
 
-struct CUnkRecorderTrack {
-    CUnkRecorderTrack(int p_unk) { reinterpret_cast<CLeaf0x00439ae0*>(this)->Unk0x00439ae0(p_unk); }
+class CVehicleMotionBuffer {
+public:
+    CVehicleMotionBuffer(int p_unk);
 
     int m_unk0x00[7];
 };
@@ -61,7 +57,7 @@ public:
 
     bool m_unk0x04;
     bool m_unk0x05;
-    CUnkRecorderTrack m_unk0x08;
+    CVehicleMotionBuffer m_unk0x08;
     int m_unk0x24;
     int m_unk0x28;
     int m_unk0x2c;

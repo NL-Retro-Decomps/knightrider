@@ -82,6 +82,7 @@ public:
         }
     }
 
+    void operator=(const DaviArray<T>& p_other);
     void Reserve(int p_capacity);
     int NextCapacity(int p_needed) const;
     void Clear(bool p_free);
@@ -107,8 +108,9 @@ int DaviArray<T>::NextCapacity(int p_needed) const
         extra = m_count;
     }
     int capacity = m_count + extra;
-    if (capacity > 0x1fffffff) {
-        capacity = 0x1fffffff;
+    const int limit = static_cast<int>(0x7fffffff / sizeof(T));
+    if (capacity > limit) {
+        capacity = limit;
     }
     return capacity;
 }
@@ -184,6 +186,22 @@ void DaviArray<T>::Remove(int p_index, int p_count)
         }
         DestroyItems(End() - p_count, End());
         m_count -= p_count;
+    }
+}
+
+// Takes a copy of the items of another row, in memory of exactly their size.
+template <class T>
+void DaviArray<T>::operator=(const DaviArray<T>& p_other)
+{
+    if (&p_other != this) {
+        Clear(true);
+        int count = p_other.m_count;
+        if (count) {
+            m_items = (T*) operator new(count * sizeof(T));
+            m_capacity = count;
+            CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+            m_count = p_other.m_count;
+        }
     }
 }
 

@@ -1479,8 +1479,12 @@ void CUnk0x004d4400::Unk0x004d4400(int p_unk)
     m_unk0x7c = p_unk;
 }
 
+struct CUnkSoundBank {
+    bool Unk0x004d6df0();
+};
+
 // FUNCTION: KNIGHTRIDER 0x004d6df0
-bool Unk0x004d6df0()
+bool CUnkSoundBank::Unk0x004d6df0()
 {
     return true;
 }
@@ -1683,8 +1687,13 @@ bool CUnk0x005323b0::Unk0x005323b0()
     return m_unk0x14;
 }
 
+class CUnkCardMessageState {
+public:
+    float Unk0x005326c0();
+};
+
 // FUNCTION: KNIGHTRIDER 0x005326c0
-float Unk0x005326c0()
+float CUnkCardMessageState::Unk0x005326c0()
 {
     return g_unk0x00616620;
 }

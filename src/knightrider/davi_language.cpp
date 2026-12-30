@@ -14,6 +14,18 @@ CUnk0x004ddfc0::CUnk0x004ddfc0() : m_texts(Compare)
 {
 }
 
+// FUNCTION: KNIGHTRIDER 0x004ddf50
+CUnk0x004ddfc0::~CUnk0x004ddfc0()
+{
+    for (int i = 0; i < m_texts.Count(); i++) {
+        delete m_texts[i];
+    }
+    m_texts.Clear(true);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004ddec0
+// CUnk0x004ddfc0::`scalar deleting destructor'
+
 // An inline function, so that its static has a symbol reccmp can pair.
 inline const DaviString& EmptyText()
 {

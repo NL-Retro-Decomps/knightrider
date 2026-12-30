@@ -386,3 +386,53 @@ bool IniSection::GetBool(const char* p_key, bool p_default) const
 
 // TEMPLATE: KNIGHTRIDER 0x0043b220
 // DaviArray<DaviString>::Clear
+
+// FUNCTION: KNIGHTRIDER 0x004dbf40
+float CDaviIniFile::GetFloat(const char* p_section, const char* p_key, float p_default) const
+{
+    IniSection* section = FindSection(p_section);
+    if (section) {
+        return section->GetFloat(p_key, p_default);
+    }
+    return p_default;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dc030
+int CDaviIniFile::GetInt(const char* p_section, const char* p_key, int p_default) const
+{
+    IniSection* section = FindSection(p_section);
+    if (section) {
+        return section->GetInt(p_key, p_default);
+    }
+    return p_default;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dbcd0
+bool CDaviIniFile::GetBool(IniSection* p_section, const char* p_key, bool p_default) const
+{
+    if (p_section) {
+        return p_section->GetBool(p_key, p_default);
+    }
+    return p_default;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dbd90
+DaviString CDaviIniFile::ReadString(IniSection* p_section, const char* p_key, const char* p_default) const
+{
+    if (p_section) {
+        return p_section->ReadString(p_key, p_default);
+    }
+    return DaviString(p_default);
+}
+
+// Does not match yet: one register is saved earlier here.
+// FUNCTION: KNIGHTRIDER 0x004dc120
+DaviString CDaviIniFile::ReadString(const char* p_section, const char* p_key, const char* p_default) const
+{
+    IniSection* section = FindSection(p_section);
+    if (section) {
+        return section->ReadString(p_key, p_default);
+    }
+    return DaviString(p_default);
+}
+

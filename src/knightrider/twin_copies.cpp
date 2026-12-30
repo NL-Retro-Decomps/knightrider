@@ -101,6 +101,7 @@ void Unk0x0051b560()
 // VTABLE: KNIGHTRIDER 0x00612d9c
 class CDaviGameLevelVizMgr : public CDaviRC {
 public:
+    CDaviGameLevelVizMgr(const DaviString& p_name, bool p_unk);
     virtual ~CDaviGameLevelVizMgr();
 
     DaviString m_unk0x08;
@@ -404,3 +405,76 @@ public:
 CScore::CScore() : m_unk0x08("player"), m_unk0x0c(0)
 {
 }
+
+struct CUnkBodyState {
+    char m_unk0x00[0x2e];
+    unsigned short m_unk0x2e;
+};
+
+struct CUnkBodyHolder {
+    char m_unk0x00[0xe8];
+    CUnkBodyState* m_state; // 0xe8
+};
+
+struct CUnkResetTarget {
+    char m_unk0x00[0x38];
+    bool m_unk0x38;
+};
+
+class CUnkResetUser {
+public:
+    void Unk0x00501310(bool p_unk);
+
+    char m_unk0x00[0x6c];
+    CUnkResetTarget* m_target; // 0x6c
+    char m_unk0x70[0xc4 - 0x70];
+    CUnkBodyHolder* m_body; // 0xc4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00501310
+void CUnkResetUser::Unk0x00501310(bool p_unk)
+{
+    m_body->m_state->m_unk0x2e = 0xffff;
+    m_target->m_unk0x38 = true;
+    if (p_unk) {
+        reinterpret_cast<CUnk0x004e5240Copy*>(m_target)->Unk0x00500510();
+    }
+}
+
+struct CUnkChunkDescription {
+    bool m_unk0x00;
+    bool m_unk0x01;
+};
+
+// STUB: KNIGHTRIDER 0x004ad780
+class CUnkChunkViz {
+public:
+    CUnkChunkViz(bool p_unk);
+    virtual ~CUnkChunkViz();
+};
+
+// VTABLE: KNIGHTRIDER 0x00612aa0
+class CDaviRaceChunkVizMgr : public CDaviGameLevelVizMgr {
+public:
+    CDaviRaceChunkVizMgr(const CUnkChunkDescription* p_description);
+    virtual ~CDaviRaceChunkVizMgr()
+    {
+        delete m_unk0x14;
+        m_unk0x14 = 0;
+    }
+
+    char m_unk0x0c[8];
+    CUnkChunkViz* m_unk0x14;
+    bool m_unk0x18;
+    DaviString m_unk0x1c;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004b04c0
+CDaviRaceChunkVizMgr::CDaviRaceChunkVizMgr(const CUnkChunkDescription* p_description)
+    : CDaviGameLevelVizMgr("CRaceChunkVizMgr", p_description->m_unk0x01), m_unk0x18(true), m_unk0x1c("")
+{
+    m_unk0x14 = new CUnkChunkViz(p_description->m_unk0x00);
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004b0540
+// CDaviRaceChunkVizMgr::`scalar deleting destructor'

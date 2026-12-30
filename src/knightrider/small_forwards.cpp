@@ -1,5 +1,8 @@
 // Small methods that pass work on. All names are ours; the functions they call are stubs.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -22,7 +25,12 @@ class CUnk0x004c6ce0 {
 public:
     void Unk0x004c6ce0();
     int Unk0x004c6bb0();
-    int Unk0x004c6c40();
+    void Unk0x004c6c40();
+
+    char m_unk0x00[0x1c];
+    DaviArray<CDaviRCPtr<CDaviRC> > m_first; // 0x1c
+    int m_unk0x28;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_second; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c6ce0
@@ -56,7 +64,7 @@ void CUnk0x004ee8e0::Unk0x004ee8e0()
 class CUnk0x004f99e0 {
 public:
     void Unk0x004f99e0();
-    int Unk0x004f98e0();
+    void Unk0x004f98e0(); // row_of_states_reset.cpp
 
 private:
     char m_unk0x00[8];
@@ -256,22 +264,17 @@ int CUnk0x004c6ce0::Unk0x004c6bb0()
     return 0x4c6bb0;
 }
 
-// STUB: KNIGHTRIDER 0x004c6c40
-int CUnk0x004c6ce0::Unk0x004c6c40()
+// FUNCTION: KNIGHTRIDER 0x004c6c40
+void CUnk0x004c6ce0::Unk0x004c6c40()
 {
-    return 0x4c6c40;
+    m_first.Clear(true);
+    m_second.Clear(true);
 }
 
 // STUB: KNIGHTRIDER 0x004ee740
 int CUnk0x004ee8e0::Unk0x004ee740()
 {
     return 0x4ee740;
-}
-
-// STUB: KNIGHTRIDER 0x004f98e0
-int CUnk0x004f99e0::Unk0x004f98e0()
-{
-    return 0x4f98e0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004bb4f0

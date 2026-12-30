@@ -23,15 +23,15 @@ CUnk0x0051e0a0::CUnk0x0051e0a0(const char* p_name, void* p_unk0x04)
 
 // GLOBAL: KNIGHTRIDER 0x0065a9d8
 // g_unk0x0065a9d8
-int g_unk0x0065a9d8;
+CUnk0x0051e0a0 g_unk0x0065a9d8("CDaviMenuNodeType", 0);
 
 // GLOBAL: KNIGHTRIDER 0x0065a9f0
 // g_unk0x0065a9f0
-int g_unk0x0065a9f0;
+CUnk0x0051e0a0 g_unk0x0065a9f0("CDaviMenuNode", 0);
 
 // GLOBAL: KNIGHTRIDER 0x0065aa68
 // g_unk0x0065aa68
-int g_unk0x0065aa68;
+CUnk0x0051e0a0 g_unk0x0065aa68("CDaviMenuObject", 0);
 
 // GLOBAL: KNIGHTRIDER 0x0065c928
 // g_unk0x0065c928

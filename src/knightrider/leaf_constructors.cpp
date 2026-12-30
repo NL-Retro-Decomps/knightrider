@@ -87,7 +87,6 @@ class CAICheapTrafficVehicleArgs : public CUnkVehicleArgs {
 public:
     CAICheapTrafficVehicleArgs();
 
-    char m_unk0x59[3];
     int m_unk0x5c;
 };
 
