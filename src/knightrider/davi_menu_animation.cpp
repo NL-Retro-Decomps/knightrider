@@ -293,3 +293,33 @@ template class CDaviMenuProperty<CDaviMenuControlField*>;
 template class CDaviMenuProperty<NiPoint2>;
 template class CDaviMenuProperty<NiColorA>;
 template class CDaviMenuProperty<DaviString>;
+
+// For these two values the original adds the reference through the row of pointers of davi_array.h, whose
+// growth is a call of the copy that the linker kept (that of IniEntry's).
+struct IniEntry;
+
+#define UNK_ANIMATE_THROUGH_ROW(VALUE)                                                                          \
+    template <>                                                                                                 \
+    void CDaviMenuProperty<VALUE >::Animate(VALUE p_value)                                                       \
+    {                                                                                                           \
+        CDaviMenuAnimationPropertyRef<VALUE >* ref = new CDaviMenuAnimationPropertyRef<VALUE >(this, p_value);    \
+        CDaviRCPtr<CUnkMenuAnimation> animation = m_owner->m_animation;                                         \
+        if (ref) {                                                                                              \
+            ref->m_animation = animation.Get();                                                                 \
+            reinterpret_cast<DaviArray<IniEntry*>*>(&animation->m_refs)                                         \
+                ->Add(reinterpret_cast<IniEntry* const&>(ref));                                                 \
+        }                                                                                                       \
+    }
+
+template <>
+void DaviArray<IniEntry*>::Reserve(int p_capacity);
+
+// TEMPLATE: KNIGHTRIDER 0x004a7ed0
+// CDaviMenuProperty<CDaviRCPtr<CDaviNiFont> >::Animate
+
+UNK_ANIMATE_THROUGH_ROW(CDaviRCPtr<CDaviNiFont>)
+
+// TEMPLATE: KNIGHTRIDER 0x004a83b0
+// CDaviMenuProperty<NiPointer<NiNode> >::Animate
+
+UNK_ANIMATE_THROUGH_ROW(NiPointer<NiNode>)
