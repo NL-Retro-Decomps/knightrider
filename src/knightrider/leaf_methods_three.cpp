@@ -8615,7 +8615,7 @@ struct CUnkTypeName {
 class CUnkForceTarget {
 public:
     bool Unk0x004cacb0(void* p_type);
-    int Unk0x004ccaa0(const DaviString& p_name);
+    int Unk0x004ccaa0(const DaviString& p_name); // force_maker.cpp
 
     CUnkGrowingNumbers m_types; // 0x00
 };
@@ -8666,12 +8666,6 @@ bool CUnkForceTarget::Unk0x004cacb0(void* p_type)
     }
     m_types.Add(reinterpret_cast<const int&>(p_type));
     return true;
-}
-
-// STUB: KNIGHTRIDER 0x004ccaa0
-int CUnkForceTarget::Unk0x004ccaa0(const DaviString& p_name)
-{
-    return 0;
 }
 
 // STUB: KNIGHTRIDER 0x00422900
