@@ -14,7 +14,7 @@
 DaviString Unk0x004dec70(const char* p_text, char p_separator, int p_index);
 
 class CUnkStateOwner414180 {
-    friend class CUnk0x00413f70; // it is private in the other file
+public:
     void Unk0x004140c0(void* p_unk);
 };
 

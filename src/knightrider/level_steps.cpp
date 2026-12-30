@@ -58,7 +58,7 @@ void CUnkLevelSound::Unk0x004fec80(float p_value)
 
 class CDaviSettingInfo {
 public:
-    int Unk0x004dd910();
+    unsigned int Unk0x004dd910(); // menu_settings.cpp
 };
 
 class CUnk0x004dd880 {

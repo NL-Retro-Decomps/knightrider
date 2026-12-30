@@ -79,10 +79,10 @@ void CUnkStateOwner414100::Unk0x00414100(void* p_unk)
 class CUnkStateOwner414180 {
 public:
     void Unk0x00414180(void* p_unk);
+    void Unk0x004140c0(void* p_unk);
 
 private:
     CDaviRCPtr<CUnkStateTarget> Target() const { return m_unk0x0c; }
-    void Unk0x004140c0(void* p_unk);
 
     char m_unk0x00[0x0c];
     CDaviRCPtr<CUnkStateTarget> m_unk0x0c;

@@ -189,7 +189,7 @@ class CDaviGameState;
 
 class CUnk0x004c5b50 {
 public:
-    void Unk0x004c5b50(CFixedProperty* p_value); // leaf_methods_assignments.cpp: holds it
+    void Unk0x004c5b50(class CUnkMarked* p_value); // leaf_methods_assignments.cpp: holds it
 };
 
 // A reference that keeps a thing for as long as it lives.
@@ -240,7 +240,7 @@ void CUnkShownObject::Unk0x004e74f0(CDaviObjectWithRefProp* p_source)
     else {
         CUnkKeptRef found(
             (p_source->*reinterpret_cast<CUnkGetCarPtr>(&CDaviObjectWithRefProp::Unk0x004da710))().m_ref);
-        reinterpret_cast<CUnk0x004c5b50*>(&held)->Unk0x004c5b50(found.m_object);
+        reinterpret_cast<CUnk0x004c5b50*>(&held)->Unk0x004c5b50(reinterpret_cast<CUnkMarked*>(found.m_object));
     }
     Unk0x004b7c90(false);
     Unk0x004b7820(m_loaded ? m_node : 0, 0);
