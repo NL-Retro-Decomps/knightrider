@@ -108,8 +108,9 @@ int DaviArray<T>::NextCapacity(int p_needed) const
         extra = m_count;
     }
     int capacity = m_count + extra;
-    if (capacity > 0x1fffffff) {
-        capacity = 0x1fffffff;
+    const int limit = static_cast<int>(0x7fffffff / sizeof(T));
+    if (capacity > limit) {
+        capacity = limit;
     }
     return capacity;
 }
