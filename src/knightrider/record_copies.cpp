@@ -98,11 +98,3 @@ CUnkSevenHandles::CUnkSevenHandles(const CUnkSevenHandles& p_other)
       m_unk0x24(p_other.m_unk0x24), m_unk0x28(p_other.m_unk0x28)
 {
 }
-
-class CFixedProperty : public CDaviRC {};
-
-// Does not match yet: the release of a pointer is a call in the original.
-// TEMPLATE: KNIGHTRIDER 0x005499f0
-// DaviArray<DaviArray<CDaviRCPtr<CFixedProperty> > >::Clear
-
-template class DaviArray<DaviArray<CDaviRCPtr<CFixedProperty> > >;
