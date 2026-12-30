@@ -107,6 +107,12 @@ CUnkVoiceItem::CUnkVoiceItem(const CUnkVoiceItem& p_other)
 }
 #pragma auto_inline(on)
 
+// The item's destructor is at 0x004d58c0, under this name (sixteen_rows_destructor.cpp).
+class CUnkSixteenRows {
+public:
+    ~CUnkSixteenRows();
+};
+
 class CUnkVoiceItems : public CUnkVoiceTag {
 public:
     CUnkVoiceItems(const CUnkVoiceItems& p_other) : CUnkVoiceTag(p_other), m_items(0), m_count(0), m_capacity(0)
@@ -122,6 +128,18 @@ public:
             }
             m_count = p_other.m_count;
         }
+    }
+
+    ~CUnkVoiceItems()
+    {
+        CUnkVoiceItem* end = m_items + m_count;
+        for (CUnkVoiceItem* item = m_items; item != end; item++) {
+            reinterpret_cast<CUnkSixteenRows*>(item)->~CUnkSixteenRows();
+        }
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
     }
 
     CUnkVoiceItem* m_items; // 0x00
@@ -148,4 +166,15 @@ CUnkVoiceSet::CUnkVoiceSet(const CUnkVoiceSet& p_other)
       m_unk0x14(p_other.m_unk0x14), m_unk0x18(p_other.m_unk0x18), m_unk0x1c(p_other.m_unk0x1c),
       m_unk0x1d(p_other.m_unk0x1d)
 {
+}
+
+// Moves a range of sets: copies each one and destroys the original.
+// FUNCTION: KNIGHTRIDER 0x004d69e0
+CUnkVoiceSet* Unk0x004d69e0(CUnkVoiceSet* p_first, CUnkVoiceSet* p_last, CUnkVoiceSet* p_target)
+{
+    for (; p_first != p_last; p_first++, p_target++) {
+        new (p_target) CUnkVoiceSet(*p_first);
+        p_first->~CUnkVoiceSet();
+    }
+    return p_target;
 }
