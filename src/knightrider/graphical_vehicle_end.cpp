@@ -278,5 +278,8 @@ CDaviGameObjectGraphicalVehicle::~CDaviGameObjectGraphicalVehicle()
     }
 }
 
+// the depth is for the destructor alone: the functions of the rows are written with the usual one
+#pragma inline_depth()
+
 // SYNTHETIC: KNIGHTRIDER 0x00503300
 // CDaviGameObjectGraphicalVehicle::`scalar deleting destructor'
