@@ -5,6 +5,9 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 #pragma auto_inline(off)
 
 // FUNCTION: KNIGHTRIDER 0x004f2be0
@@ -155,19 +158,67 @@ void CUnkFader::Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info)
     }
 }
 
-class CUnkSteppedPart {
+// A counted object that deletes itself at once.
+class CUnkPlainHeld {
 public:
-    void Unk0x00502fe0(int p_value);
+    virtual ~CUnkPlainHeld();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x00502fe0
-void CUnkSteppedPart::Unk0x00502fe0(int p_value)
+struct CUnkPartSource {
+    struct Entry {
+        int m_unk0x00;
+        CUnkPlainHeld* m_object; // 0x04
+    };
+
+    char m_unk0x00[0x24];
+    Entry** m_list; // 0x24
+};
+
+struct CUnkPartSlot {
+    int m_unk0x00;
+    CDaviRCPtr<CUnkPlainHeld> m_held; // 0x04
+};
+
+class CUnkSteppedPart {
+public:
+    void Unk0x00502fe0(bool p_on);
+
+    char m_unk0x00[0x10];
+    bool m_on; // 0x10
+    CUnkPartSource* m_source; // 0x14
+    CUnkPartSlot* m_slot;     // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00502fe0
+void CUnkSteppedPart::Unk0x00502fe0(bool p_on)
 {
+    if (p_on == m_on) {
+        return;
+    }
+    if (p_on) {
+        CUnkPartSource::Entry* entry = *m_source->m_list;
+        m_slot->m_held = entry ? entry->m_object : 0;
+        m_on = true;
+    }
+    else {
+        m_slot->m_held = 0;
+        m_on = false;
+    }
 }
 
 class CUnkSteppedParts {
 public:
-    void Unk0x004f0ec0(int p_value);
+    void Unk0x004f0ec0(bool p_value);
 
     char m_unk0x00[0xd8];
     CUnkSteppedPart** m_items; // 0xd8
@@ -175,7 +226,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f0ec0
-void CUnkSteppedParts::Unk0x004f0ec0(int p_value)
+void CUnkSteppedParts::Unk0x004f0ec0(bool p_value)
 {
     for (int i = 0; i < m_count; i++) {
         if (m_items[i]) {
@@ -269,15 +320,14 @@ struct CUnkKeyCursor {
 void CUnkGlowEffect::Unk0x004f0f00()
 {
     CUnkKeyCursor* cursor = reinterpret_cast<CUnkKeyCursor*>(m_powered);
-    int value;
-    bool* on = reinterpret_cast<bool*>(&value);
+    bool on;
     if (cursor && cursor->Value() > 0.45f) {
-        *on = true;
+        on = true;
     }
     else {
-        *on = false;
+        on = false;
     }
-    reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(value);
+    reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(on);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0f70

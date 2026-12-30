@@ -5083,7 +5083,7 @@ void CUnkLastDropper::Unk0x0051c590()
 
 class CUnkSteppedParts {
 public:
-    void Unk0x004f0ec0(int p_value); // effect_updates.cpp
+    void Unk0x004f0ec0(bool p_value); // effect_updates.cpp
 };
 
 bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);

@@ -48,12 +48,45 @@ struct CUnkMenuWindow {
     bool m_shown;       // 0x209
 };
 
+class CUnkFreshNode : public CDaviRC {
+public:
+    CUnkFreshNode(); // leaf_methods_three.cpp
+
+    char m_unk0x08[0xbc - 0x08];
+};
+
+// A counted pointer without a destructor: the constructor below has no unwinding frame.
+static inline void SetNode(CUnkFreshNode*& p_to, CUnkFreshNode* p_node)
+{
+    if (p_node) {
+        p_node->AddRef();
+    }
+    if (p_to) {
+        p_to->Release();
+    }
+    p_to = p_node;
+}
+
+// VTABLE: KNIGHTRIDER 0x00615554
 class CRaceMenuManager {
 public:
     CRaceMenuManager();
     virtual ~CRaceMenuManager();
 
-    char m_unk0x04[0x38];
+    CUnkFreshNode* m_unk0x04;
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+    int m_unk0x24;
+    int m_unk0x28;
+    int m_unk0x2c;
+    int m_unk0x30;
+    int m_unk0x34;
+    int m_unk0x38;
 };
 
 // The volumes the manager starts its sounds with.
@@ -95,9 +128,12 @@ public:
     CUnkMenuWindow* m_window; // 0x64
 };
 
-// STUB: KNIGHTRIDER 0x0051bde0
+// FUNCTION: KNIGHTRIDER 0x0051bde0
 CRaceMenuManager::CRaceMenuManager()
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0),
+      m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0)
 {
+    SetNode(m_unk0x04, new CUnkFreshNode);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053ad00
