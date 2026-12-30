@@ -331,7 +331,7 @@ inline const int& Smaller(const int& p_first, const int& p_second)
 class CUnkLead {
 public:
     float Unk0x0051ee20(void* p_first, void* p_second) const;
-    void Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused);
+    float Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused);
 
     int m_ahead;    // 0x00
     int m_behind;   // 0x04
@@ -360,7 +360,7 @@ float CUnkLead::Unk0x0051ee20(void* p_first, void* p_second) const
 
 // Goes from the middle point towards one of the two others, as far as the number says. Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x0051ee80
-void CUnkLead::Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused)
+float CUnkLead::Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused)
 {
     float t = Unk0x0051ee20(p_first, p_second);
     if (t >= 0.0f) {
@@ -372,4 +372,5 @@ void CUnkLead::Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p
         *p_x = (m_rightX - m_middleX) * u + m_middleX;
         *p_y = (m_rightY - m_middleY) * u + m_middleY;
     }
+    return t;
 }
