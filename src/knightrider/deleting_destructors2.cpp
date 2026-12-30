@@ -1116,13 +1116,9 @@ public:
 // VTABLE: KNIGHTRIDER 0x00616a88
 class CAppMenuNavigateGame : public CRaceMenuNavigator {
 public:
-    CAppMenuNavigateGame();
+    CAppMenuNavigateGame() { }
     virtual ~CAppMenuNavigateGame() { }
 };
-
-CAppMenuNavigateGame::CAppMenuNavigateGame()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b470
 // CAppMenuNavigateGame::`scalar deleting destructor'
@@ -1130,13 +1126,9 @@ CAppMenuNavigateGame::CAppMenuNavigateGame()
 // VTABLE: KNIGHTRIDER 0x00616a7c
 class CAppMenuNavigateExit : public CRaceMenuNavigator {
 public:
-    CAppMenuNavigateExit();
+    CAppMenuNavigateExit() { }
     virtual ~CAppMenuNavigateExit() { }
 };
-
-CAppMenuNavigateExit::CAppMenuNavigateExit()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b4a0
 // CAppMenuNavigateExit::`scalar deleting destructor'
@@ -1144,13 +1136,9 @@ CAppMenuNavigateExit::CAppMenuNavigateExit()
 // VTABLE: KNIGHTRIDER 0x00616a70
 class CAppMenuNavigateIntro : public CRaceMenuNavigator {
 public:
-    CAppMenuNavigateIntro();
+    CAppMenuNavigateIntro() { }
     virtual ~CAppMenuNavigateIntro() { }
 };
-
-CAppMenuNavigateIntro::CAppMenuNavigateIntro()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b4d0
 // CAppMenuNavigateIntro::`scalar deleting destructor'
@@ -1158,13 +1146,9 @@ CAppMenuNavigateIntro::CAppMenuNavigateIntro()
 // VTABLE: KNIGHTRIDER 0x00616a64
 class CAppMenuNavigateNone : public CRaceMenuNavigator {
 public:
-    CAppMenuNavigateNone();
+    CAppMenuNavigateNone() { }
     virtual ~CAppMenuNavigateNone() { }
 };
-
-CAppMenuNavigateNone::CAppMenuNavigateNone()
-{
-}
 
 // SYNTHETIC: KNIGHTRIDER 0x0053b500
 // CAppMenuNavigateNone::`scalar deleting destructor'
@@ -1193,6 +1177,22 @@ class CRaceMenuManager {
 public:
     void Unk0x0051c000();
 };
+
+class CAppMenuNavigation : public CRaceMenuManager {
+public:
+    void Unk0x0053b3a0();
+};
+
+// The application's menu adds four more ways to the three of the race menu.
+// FUNCTION: KNIGHTRIDER 0x0053b3a0
+void CAppMenuNavigation::Unk0x0053b3a0()
+{
+    Unk0x0051c000();
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(3, (CUnkMember*) new CAppMenuNavigateGame);
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(4, (CUnkMember*) new CAppMenuNavigateExit);
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(6, (CUnkMember*) new CAppMenuNavigateIntro);
+    ((CUnkRegistry*) this)->Unk0x0051c2f0(5, (CUnkMember*) new CAppMenuNavigateNone);
+}
 
 // Makes the three ways to move through the race menu and hands them to the manager.
 // FUNCTION: KNIGHTRIDER 0x0051c000

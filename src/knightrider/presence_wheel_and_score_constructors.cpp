@@ -5,9 +5,11 @@
 
 #pragma auto_inline(off)
 
+class CAppGameObjectDedicatedType;
+
 class CAppGameObjectDedicated {
 public:
-    CAppGameObjectDedicated(void* p_unk, void* p_type);
+    CAppGameObjectDedicated(void* p_unk, CAppGameObjectDedicatedType* p_type); // dedicated_object_constructor.cpp
     virtual ~CAppGameObjectDedicated();
 
     char m_unk0x04[0x134];
@@ -25,7 +27,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00436350
 CGOTogglePresence::CGOTogglePresence(void* p_unk, CGOTogglePresenceType* p_type)
-    : CAppGameObjectDedicated(p_unk, p_type), m_unk0x138(true)
+    : CAppGameObjectDedicated(p_unk, reinterpret_cast<CAppGameObjectDedicatedType*>(p_type)), m_unk0x138(true)
 {
 }
 
