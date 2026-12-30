@@ -950,6 +950,30 @@ void CUnkIntProperty::Unk0x004a6ff0(int p_value)
     SetHere(p_value);
 }
 
+class CDaviIniFile {
+public:
+    int SectionCount() const; // ini_file.cpp
+};
+
+// Chooses the row of the list that the section count of the page gives.
+// FUNCTION: KNIGHTRIDER 0x00548c90
+void CUnkButtonForm::On0x00548c90(void* p_sender)
+{
+    Pointer(0x34)[0x8c] = 1;
+    Int(0x284) = 2;
+    char* page = Pointer(0x2c4);
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x324)));
+    int count = reinterpret_cast<CDaviIniFile*>(page + 0x1b0)->SectionCount();
+    if (count >= 0 && count < list->m_count.m_shown) {
+        list->m_position.SetHere(count);
+    }
+    Pointer(0x34)[0x8c] = 0;
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* shown = Unk0x0053e660();
+        shown->Unk0x00540820(2);
+    }
+}
+
 // STUB: KNIGHTRIDER 0x00540610
 void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_name)
 {
