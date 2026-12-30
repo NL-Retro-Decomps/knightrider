@@ -64,7 +64,7 @@ void CUnk0x004ee8e0::Unk0x004ee8e0()
 class CUnk0x004f99e0 {
 public:
     void Unk0x004f99e0();
-    int Unk0x004f98e0();
+    void Unk0x004f98e0(); // row_of_states_reset.cpp
 
 private:
     char m_unk0x00[8];
@@ -275,12 +275,6 @@ void CUnk0x004c6ce0::Unk0x004c6c40()
 int CUnk0x004ee8e0::Unk0x004ee740()
 {
     return 0x4ee740;
-}
-
-// STUB: KNIGHTRIDER 0x004f98e0
-int CUnk0x004f99e0::Unk0x004f98e0()
-{
-    return 0x4f98e0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004bb4f0
