@@ -25,6 +25,7 @@ struct CUnkPlace3 {
 // VTABLE: KNIGHTRIDER 0x0060f294
 class CGOSpawner : public CDaviGameObject {
 public:
+    virtual ~CGOSpawner();
     CGOSpawner(void* p_name, void* p_type, const CUnkPlace3& p_place, const DaviString& p_target);
 
     CUnkPlace3 m_place;  // 0xc4

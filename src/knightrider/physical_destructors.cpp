@@ -9,6 +9,12 @@ class CDaviRC {
 public:
     virtual ~CDaviRC();
     void Release();
+    void Drop()
+    {
+        if (--m_refs == 0) {
+            DeleteThis();
+        }
+    }
     void DeleteThis()
     {
         m_refs = -1;
@@ -23,8 +29,8 @@ struct CUnkCountedPtr {
     ~CUnkCountedPtr()
     {
         CDaviRC* object = m_object;
-        if (object && --object->m_refs == 0) {
-            object->DeleteThis();
+        if (object) {
+            object->Drop();
         }
     }
 
