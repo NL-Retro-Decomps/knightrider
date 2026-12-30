@@ -69,11 +69,6 @@ CRaceMenuStateBase::~CRaceMenuStateBase()
 
 #include "race_menu_window_base.h"
 
-// STUB: KNIGHTRIDER 0x004a5760
-CDaviMenuWindow::~CDaviMenuWindow()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0051df10
 CRaceMenuWindowBase::~CRaceMenuWindowBase()
 {
