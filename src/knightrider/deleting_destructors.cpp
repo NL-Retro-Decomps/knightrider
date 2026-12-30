@@ -69,11 +69,6 @@ CRaceMenuStateBase::~CRaceMenuStateBase()
 
 #include "race_menu_window_base.h"
 
-// STUB: KNIGHTRIDER 0x004a5760
-CDaviMenuWindow::~CDaviMenuWindow()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0051df10
 CRaceMenuWindowBase::~CRaceMenuWindowBase()
 {
@@ -340,19 +335,6 @@ CAppGameStatePlaying::~CAppGameStatePlaying()
 
 // SYNTHETIC: KNIGHTRIDER 0x00415c40
 // CAppGameStatePlaying::`scalar deleting destructor'
-
-class CAppGameStateSimGame {
-public:
-    virtual ~CAppGameStateSimGame();
-};
-
-// STUB: KNIGHTRIDER 0x004178d0
-CAppGameStateSimGame::~CAppGameStateSimGame()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004178b0
-// CAppGameStateSimGame::`scalar deleting destructor'
 
 class CApplication {
 public:
