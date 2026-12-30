@@ -29,31 +29,6 @@ CDaviNiFontMgr::CDaviNiFontMgr()
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00610fb4
-class CDaviMenuAnimationManager {
-public:
-    CDaviMenuAnimationManager();
-    virtual ~CDaviMenuAnimationManager();
-
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28;
-    int m_unk0x2c;
-    int m_unk0x30;
-};
-
-// FUNCTION: KNIGHTRIDER 0x00490a40
-CDaviMenuAnimationManager::CDaviMenuAnimationManager() : m_unk0x04(0x0), m_unk0x08(0x0), m_unk0x0c(0x0), m_unk0x10(0x0), m_unk0x14(0x0), m_unk0x18(0x0), m_unk0x1c(0x0), m_unk0x20(0x0), m_unk0x24(0x0), m_unk0x28(0x0), m_unk0x2c(0x0), m_unk0x30(0x0)
-{
-}
-
 // What the pointers below release. name guessed
 class CUnkCounted {
 public:

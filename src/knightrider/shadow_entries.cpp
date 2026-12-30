@@ -6,6 +6,8 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
+class CFixedProperty : public CDaviRC {};
+
 #pragma auto_inline(off)
 
 // A counted object without the -1 on its release.
@@ -130,3 +132,43 @@ void Unk0x004a8df0(DaviArray<CUnkShadowHolder>& p_row, int p_index, int p_count)
 }
 
 template class DaviArray<CUnkShadowHolder>;
+
+// VTABLE: KNIGHTRIDER 0x00612a04
+class CUnkShadowedPoint {
+public:
+    CUnkShadowedPoint();
+    virtual ~CUnkShadowedPoint() {}
+
+    char m_unk0x04[0x2c];
+    DaviArray<CUnkShadowHolder> m_holders;     // 0x30
+    CDaviRCPtr<CUnkPlainShadow> m_shape;       // 0x3c
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x004ab550
+// CUnkShadowedPoint::`scalar deleting destructor'
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CUnkShadowedPoint::CUnkShadowedPoint()
+{
+}
+
+// The effect hull of a vehicle, as far as its destructor shows it.
+class CUnkHullEffect : public CDaviObjectVirtual {
+public:
+    CUnkHullEffect();
+
+    int m_unk0x04;
+    CDaviRCPtr<CUnkPlainShadow> m_owner;              // 0x08
+    char m_unk0x0c[0x14];
+    CDaviRCPtr<CUnkPlainShadow> m_shape;              // 0x20
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_values;  // 0x24
+    CUnkShadowHolder m_holder;                        // 0x30
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x0050e3d0
+// CUnkHullEffect::`scalar deleting destructor'
+
+// Only here so that the compiler writes the table and the deleting destructor.
+CUnkHullEffect::CUnkHullEffect()
+{
+}
