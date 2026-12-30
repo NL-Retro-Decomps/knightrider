@@ -161,3 +161,157 @@ void CUnk0x004f7a70::Unk0x004f7a70(IniSection* p_section)
 }
 
 #pragma auto_inline(on)
+
+// An object that counts its own references and goes without the -1.
+class CUnkKeptThing {
+public:
+    virtual ~CUnkKeptThing();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkKeptCounted : public CDaviRC {
+};
+
+// TEMPLATE: KNIGHTRIDER 0x004fb3b0
+// DaviArray<CDaviRCPtr<CUnkKeptThing> >::operator=
+// Taking the address makes the compiler write it out; this compiler has no other way for an operator.
+typedef DaviArray<CDaviRCPtr<CUnkKeptThing> > CUnkThingRow;
+void (CUnkThingRow::*g_copyThingRow)(const CUnkThingRow&) = &CUnkThingRow::operator=;
+
+// TEMPLATE: KNIGHTRIDER 0x004fb460
+// DaviArray<CDaviRCPtr<CUnkKeptCounted> >::operator=
+typedef DaviArray<CDaviRCPtr<CUnkKeptCounted> > CUnkCountedRow;
+void (CUnkCountedRow::*g_copyCountedRow)(const CUnkCountedRow&) = &CUnkCountedRow::operator=;
+
+// A counted object that lets go of its holder when only that one and the pointer are left.
+struct CUnkHolderCount {
+    char m_unk0x00[4];
+    int m_refs; // 0x04
+};
+
+struct CUnkHolder {
+    virtual void Unk0x00(int p_count); // vtable+0x00
+    CUnkHolderCount* m_unk0x04;        // 0x04
+};
+
+class CUnkAttached {
+public:
+    virtual ~CUnkAttached();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs;           // 0x04
+    CUnkHolder* m_holder; // 0x08
+};
+
+struct CUnkAttachedPtr {
+    CUnkAttachedPtr(const CUnkAttachedPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkAttachedPtr()
+    {
+        if (m_object) {
+            CUnkHolder* holder = m_object->m_holder;
+            if (holder) {
+                if (holder->m_unk0x04) {
+                    if (holder->m_unk0x04->m_refs - 1 == 1) {
+                        holder->Unk0x00(holder->m_unk0x04->m_refs - 1);
+                    }
+                }
+            }
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkAttached* m_object; // 0x00
+};
+
+// TEMPLATE: KNIGHTRIDER 0x0043c220
+// DaviArray<CUnkAttachedPtr>::Reserve
+template class DaviArray<CUnkAttachedPtr>;
+
+// A row of words whose copy is the function at 0x00518a80.
+class CUnkValueRow : public DaviArray<int> {
+public:
+    CUnkValueRow(const CUnkValueRow& p_other) { Unk0x00518a80(p_other); }
+
+    void Unk0x00518a80(const CUnkValueRow& p_other); // handlers_and_factories.cpp
+};
+
+// TEMPLATE: KNIGHTRIDER 0x00518850
+// DaviArray<CUnkValueRow>::Reserve
+template class DaviArray<CUnkValueRow>;
+
+struct CUnkPoint {
+    int m_unk0x00[3];
+};
+
+// A row of triples that copies itself in memory of exactly its size.
+struct CUnkPointRow : public DaviArray<CUnkPoint> {
+    CUnkPointRow(const CUnkPointRow& p_other)
+    {
+        int count = p_other.m_count;
+        if (count) {
+            m_items = (CUnkPoint*) operator new(count * sizeof(CUnkPoint));
+            m_capacity = count;
+            CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
+            m_count = p_other.m_count;
+        }
+    }
+};
+
+// Moves rows of triples to memory that holds none yet, and gives the end of the copy.
+// FUNCTION: KNIGHTRIDER 0x00518bf0
+CUnkPointRow* Unk0x00518bf0(CUnkPointRow* p_from, CUnkPointRow* p_end, CUnkPointRow* p_to)
+{
+    for (; p_from != p_end; p_from++) {
+        new (p_to) CUnkPointRow(*p_from);
+        p_from->~CUnkPointRow();
+        p_to++;
+    }
+    return p_to;
+}
+
+class CUnkKeptItem {
+public:
+    CUnkKeptItem(int p_unk0, int p_unk1, int p_unk2, int p_unk3); // 0x0051bc00
+
+    int m_unk0x00[8];
+};
+
+class CUnkItemKeeper {
+public:
+    void Unk0x0051c3a0(int p_unk0, int p_unk1);
+
+    int m_unk0x00[2];
+    CUnkKeptItem* m_last;                // 0x08
+    DaviArray<CUnkKeptItem*> m_items;    // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051c3a0
+void CUnkItemKeeper::Unk0x0051c3a0(int p_unk0, int p_unk1)
+{
+    m_last = new CUnkKeptItem(p_unk0, p_unk1, 0, 0);
+    m_items.Add(m_last);
+}

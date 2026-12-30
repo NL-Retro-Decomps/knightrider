@@ -39,6 +39,24 @@ struct CUnkTableRow {
         m_count++;
     }
 
+    void Add(CFixedTable* p_table)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CFixedTable>(p_table);
+        m_count++;
+    }
+
     CDaviRCPtr<CDaviRC>* m_items; // 0x00
     int m_count;                  // 0x04
     int m_capacity;               // 0x08
@@ -59,6 +77,21 @@ CDaviRCPtr<CFixedTable> CUnkTableSet::Unk0x0043ead0(const DaviString& p_name)
     CDaviRCPtr<CFixedTable> table = new CFixedTable(p_name);
     m_tables.Add(table);
     return table;
+}
+
+class CUnkTableKeeper {
+public:
+    void Unk0x00516090(CFixedTable* p_table);
+
+    int m_unk0x00[2];
+    CUnkTableRow m_tables; // 0x08
+};
+
+// FUNCTION: KNIGHTRIDER 0x00516090
+void CUnkTableKeeper::Unk0x00516090(CFixedTable* p_table)
+{
+    CDaviRCPtr<CFixedTable> table(p_table);
+    m_tables.Add(table.Get());
 }
 
 class CUnkTitledPanel {
