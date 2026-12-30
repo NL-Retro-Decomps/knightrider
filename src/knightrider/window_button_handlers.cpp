@@ -1,6 +1,9 @@
 // The handlers of the buttons of menu forms. The names are ours. A STUB is not written yet.
 
 #include "button_form.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+#include "davi_array.h"
 #include "int_property.h"
 #include "davi_string.h"
 
@@ -739,6 +742,36 @@ void CUnkButtonForm::On0x0054c8d0(void* p_sender)
     Unk0x0053e730(2, false);
 }
 
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(
+    CDaviRCPtr<CDaviRC>* p_first,
+    CDaviRCPtr<CDaviRC>* p_last,
+    CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+// The row of the calls, as DaviArray with everything put in place.
+struct CUnkCallRow {
+    void Add(const CDaviRCPtr<CDaviRC>& p_call)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CDaviRC>(p_call);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 #pragma auto_inline(off)
 
 // STUB: KNIGHTRIDER 0x0049dc30
@@ -746,9 +779,11 @@ CUnkButtonCall::CUnkButtonCall(CUnkButtonForm* p_form, ButtonHandler p_handler)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0049dd20
+// FUNCTION: KNIGHTRIDER 0x0049dd20
 void CUnkCallList::Add(CUnkButtonCall* p_call)
 {
+    CDaviRCPtr<CDaviRC> call(reinterpret_cast<CDaviRC*>(p_call));
+    reinterpret_cast<CUnkCallRow*>(this)->Add(call);
 }
 
 class CUnk0x004d2870;

@@ -6,6 +6,8 @@
 
 #include "davi_string.h"
 
+#include "davi_array.h"
+
 #pragma auto_inline(off)
 
 class CLeaf0x004d3720 {
@@ -280,18 +282,89 @@ public:
     virtual void Unk0x00();
 };
 
+class CDaviMenuAnimationRef;
+
+// 0x0060a2f0: the copy of CopyItems for pointers, annotated in davi_menu_animation.cpp.
+CDaviMenuAnimationRef** CopyPointers(
+    CDaviMenuAnimationRef** p_from, CDaviMenuAnimationRef** p_end, CDaviMenuAnimationRef** p_to);
+
+struct CUnkNumberRow {
+    void Add(const int& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            int* items = (int*) operator new(capacity * sizeof(int));
+            CopyPointers(
+                reinterpret_cast<CDaviMenuAnimationRef**>(m_items),
+                reinterpret_cast<CDaviMenuAnimationRef**>(m_items + m_count),
+                reinterpret_cast<CDaviMenuAnimationRef**>(items));
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+
+    int* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+struct CUnkShownId {
+    char m_unk0x00[0x0c];
+    int m_id; // 0x0c
+};
+
+struct CUnkShownRow {
+    void Remove(int p_index, int p_count)
+    {
+        if (p_count) {
+            CUnkShown** to = m_items + p_index;
+            CUnkShown** end = m_items + m_count;
+            for (CUnkShown** from = m_items + p_index + p_count; from != end; from++) {
+                *to = *from;
+                to++;
+            }
+            for (CUnkShown** gone = m_items + m_count - p_count; gone != m_items + m_count; gone++) {
+            }
+            m_count -= p_count;
+        }
+    }
+
+    CUnkShown** m_items;
+    int m_count;
+    int m_capacity;
+};
+
 class CUnkShowing {
 public:
     void Unk0x004d13b0(CUnkShown* p_shown);
     void Unk0x004d12b0(CUnkShown* p_shown);
 
-    char m_unk0x00[0x8d];
+    char m_unk0x00[0x18];
+    CUnkShownRow m_shown; // 0x18
+    char m_unk0x24[0x78 - 0x24];
+    CUnkNumberRow m_gone; // 0x78
+    char m_unk0x84[0x8d - 0x84];
     bool m_off; // 0x8d
 };
 
-// STUB: KNIGHTRIDER 0x004d12b0
+// FUNCTION: KNIGHTRIDER 0x004d12b0
 void CUnkShowing::Unk0x004d12b0(CUnkShown* p_shown)
 {
+    for (int i = 0; i < m_shown.m_count; i++) {
+        if (m_shown.m_items[i] == p_shown) {
+            int id = reinterpret_cast<CUnkShownId*>(m_shown.m_items[i])->m_id;
+            m_gone.Add(id);
+            m_shown.Remove(i, 1);
+            return;
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d13b0

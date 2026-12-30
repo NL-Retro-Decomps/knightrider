@@ -6,6 +6,8 @@
 
 #include <math.h>
 
+#include "davi_array.h"
+
 #pragma auto_inline(off)
 
 class CUnkBankUser {
@@ -198,6 +200,79 @@ void CUnkVehicleSounds::Unk0x004fd0c0()
     }
 }
 
+class CDaviMenuAnimationRef;
+
+// 0x0060a2f0: the copy of CopyItems for pointers, annotated in davi_menu_animation.cpp.
+CDaviMenuAnimationRef** CopyPointers(
+    CDaviMenuAnimationRef** p_from, CDaviMenuAnimationRef** p_end, CDaviMenuAnimationRef** p_to);
+
+struct CUnkNumberRow {
+    void Add(const int& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            int* items = (int*) operator new(capacity * sizeof(int));
+            CopyPointers(
+                reinterpret_cast<CDaviMenuAnimationRef**>(m_items),
+                reinterpret_cast<CDaviMenuAnimationRef**>(m_items + m_count),
+                reinterpret_cast<CDaviMenuAnimationRef**>(items));
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+
+    int* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+struct CUnkLimitedSound {
+    int m_sound; // 0x00
+    float m_limit; // 0x04
+};
+
+// The sounds that are playing.
+struct CUnkPlayingRow : CUnkNumberRow {
+    bool Has(const int& p_sound) const
+    {
+        for (int i = 0; i < m_count; i++) {
+            if (m_items[i] == p_sound) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+// The sounds that stop above a speed.
+struct CUnkLimitedRow {
+    void Remove(int p_index, int p_count)
+    {
+        if (p_count) {
+            CUnkLimitedSound** to = m_items + p_index;
+            CUnkLimitedSound** end = m_items + m_count;
+            for (CUnkLimitedSound** from = m_items + p_index + p_count; from != end; from++) {
+                *to = *from;
+                to++;
+            }
+            for (CUnkLimitedSound** gone = m_items + m_count - p_count; gone != m_items + m_count; gone++) {
+            }
+            m_count -= p_count;
+        }
+    }
+
+    CUnkLimitedSound** m_items;
+    int m_count;
+    int m_capacity;
+};
+
 class CUnkVehicleEngine {
 public:
     void Unk0x004fe620(const float* p_speed);
@@ -209,12 +284,23 @@ public:
     void Unk0x004fe110();
     void SetSpeed(float p_speed) { m_speed = p_speed; }
 
-    char m_unk0x00[0x38];
-    bool m_on; // 0x38
-    char m_unk0x39[0x48 - 0x39];
+    char m_unk0x00[0x14];
+    int m_first;   // 0x14
+    int* m_starts; // 0x18
+    char m_unk0x1c[0x30 - 0x1c];
+    unsigned int m_bankCount; // 0x30
+    int m_startCount;         // 0x34
+    bool m_on;                // 0x38
+    char m_unk0x39[3];
+    int m_bank; // 0x3c
+    char m_unk0x40[0x48 - 0x40];
     float m_speed; // 0x48
     int m_unk0x4c;
-    int m_kind; // 0x50
+    int m_kind;     // 0x50
+    int m_lastKind; // 0x54
+    char m_unk0x58[0x64 - 0x58];
+    CUnkPlayingRow m_playing; // 0x64
+    CUnkLimitedRow m_limited; // 0x70
 };
 
 // STUB: KNIGHTRIDER 0x004fe3a0
@@ -222,19 +308,45 @@ void CUnkVehicleEngine::Unk0x004fe3a0(const float* p_speed)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004fe170
+// FUNCTION: KNIGHTRIDER 0x004fe170
 void CUnkVehicleEngine::Unk0x004fe170()
 {
+    for (int i = 0; i < m_limited.m_count;) {
+        CUnkLimitedSound* limited = m_limited.m_items[i];
+        if (m_speed >= limited->m_limit) {
+            if (!m_playing.Has(limited->m_sound)) {
+                Bank()->m_sounds[limited->m_sound]->Unk0x004d36b0();
+            }
+            delete limited;
+            m_limited.Remove(i, 1);
+        }
+        else {
+            i++;
+        }
+    }
 }
 
-// STUB: KNIGHTRIDER 0x004fe220
+// FUNCTION: KNIGHTRIDER 0x004fe220
 void CUnkVehicleEngine::Unk0x004fe220()
 {
+    m_lastKind = m_kind;
+    m_playing.Add(m_first);
+    Bank()->m_sounds[m_first]->Unk0x004d3680(1);
+    m_kind = 0;
 }
 
-// STUB: KNIGHTRIDER 0x004fe2c0
+// FUNCTION: KNIGHTRIDER 0x004fe2c0
 void CUnkVehicleEngine::Unk0x004fe2c0()
 {
+    m_lastKind = m_kind;
+    if (m_bank >= 0 && static_cast<unsigned int>(m_bank) < m_bankCount) {
+        for (unsigned int i = 0; i < static_cast<unsigned int>(m_startCount); i++) {
+            int sound = m_starts[i];
+            m_playing.Add(sound);
+            Bank()->m_sounds[sound]->Unk0x004d3680(1);
+        }
+        m_kind = 1;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004fe620

@@ -165,7 +165,7 @@ struct CUnkArchiveSlot {
     int m_used; // 0x00
     int m_unk0x04;
     int m_size; // 0x08
-    int m_unk0x0c;
+    int m_position; // 0x0c
 };
 
 struct CUnkArchiveState {
@@ -221,10 +221,39 @@ int CUnkSaveArchive::Unk0x00481be0(int p_file, void* p_buffer, unsigned int p_co
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00481cc0
+// FUNCTION: KNIGHTRIDER 0x00481cc0
 long CUnkSaveArchive::Unk0x00481cc0(int p_file, long p_offset, int p_origin)
 {
-    return 0;
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    if (p_file >= 0 && p_file <= 31) {
+        if (state->m_slots[p_file].m_used) {
+            int size = state->m_slots[p_file].m_size;
+            switch (p_origin) {
+            case 2:
+                state->m_slots[p_file].m_position = p_offset + size;
+                break;
+            case 1:
+                state->m_slots[p_file].m_position += p_offset;
+                break;
+            case 0:
+                state->m_slots[p_file].m_position = p_offset;
+                break;
+            }
+            if (state->m_slots[p_file].m_position < 0) {
+                state->m_slots[p_file].m_position = 0;
+            }
+            if (state->m_slots[p_file].m_position > size) {
+                state->m_slots[p_file].m_position = size;
+            }
+            return 0;
+        }
+    }
+    reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Invalid handle.");
+    return -13;
 }
 
 // Closes the file of a slot and frees the slot.
