@@ -82,3 +82,23 @@ public:
 CUnkHeldRow::CUnkHeldRow(const CUnkHeldRow& p_other) : m_held(p_other.m_held), m_row(p_other.m_row)
 {
 }
+
+class CUnkWordsList {
+public:
+    void Unk0x004822e0(const CUnkThreeWords* p_items, int p_count, bool p_changed);
+
+    char m_unk0x00[0x24];
+    DaviArray<CUnkThreeWords> m_rows; // 0x24
+    int m_current;                    // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004822e0
+void CUnkWordsList::Unk0x004822e0(const CUnkThreeWords* p_items, int p_count, bool p_changed)
+{
+    for (int i = 0; i < p_count; i++) {
+        m_rows.Add(p_items[i]);
+        if (p_changed) {
+            m_current = -1;
+        }
+    }
+}
