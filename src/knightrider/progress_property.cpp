@@ -1,108 +1,84 @@
-// The property that puts a progress item in a progress control. The class names are the game's (from its RTTI); the
-// member and method names are ours.
-
-#include "davi_array.h" // for placement new
+// The menu property that shows progress. CDaviMenuPropertyProgress is the game's name (from its RTTI); the
+// rest is ours.
 
 class CDaviMenuControl {
 public:
     virtual ~CDaviMenuControl();
 };
 
-class CDaviMenuControlProgressItem;
+struct CUnkProgressHost {
+    char m_unk0x00[0x34];
+    struct CUnkProgressFlags* m_flags; // 0x34
+};
 
-// The row of davi_array.h, with its growth forced inline: the original calls neither helper here.
-class CUnkProgressItems {
+struct CUnkProgressFlags {
+    char m_unk0x00[0x8c];
+    bool m_still; // 0x8c
+};
+
+class CUnkProgressBar {
 public:
-    // Takes the first of these out of the row.
-    void Take(CDaviMenuControlProgressItem* p_item)
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0c();
+    virtual void V10();
+    virtual bool V14(bool p_on);
+    virtual void V18(bool p_on);
+    virtual void V1c(bool p_on);
+
+    void Show(bool p_on)
     {
-        for (int i = 0; i < m_count; i++) {
-            if (m_items[i] == p_item) {
-                reinterpret_cast<DaviArray<CDaviMenuControlProgressItem*>*>(this)->Remove(i, 1);
-                break;
+        if (p_on != m_shown) {
+            if (m_animates && !m_host->m_flags->m_still) {
+                V1c(p_on);
             }
+            else if (V14(p_on)) {
+                m_before = m_after;
+                m_after = p_on;
+            }
+            V18(p_on);
+            m_shown = p_on;
         }
     }
 
-    __forceinline void Add(CDaviMenuControlProgressItem* const& p_item)
-    {
-        if (m_count + 1 > m_capacity) {
-            int extra = 1;
-            int capacity = m_count + (m_count > extra ? m_count : extra);
-            if (capacity > 0x1fffffff) {
-                capacity = 0x1fffffff;
-            }
-            CDaviMenuControlProgressItem** items =
-                (CDaviMenuControlProgressItem**) operator new(capacity * sizeof(CDaviMenuControlProgressItem*));
-            CDaviMenuControlProgressItem** to = items;
-            CDaviMenuControlProgressItem** end = m_items + m_count;
-            for (CDaviMenuControlProgressItem** from = m_items; from != end; from++) {
-                new (to) (CDaviMenuControlProgressItem*)(*from);
-                to++;
-            }
-            operator delete(m_items);
-            m_items = items;
-            m_capacity = capacity;
-        }
-        new (m_items + m_count) (CDaviMenuControlProgressItem*)(p_item);
-        m_count++;
-    }
+    char m_unk0x04[4];
+    CUnkProgressHost* m_host; // 0x08
+    char m_unk0x0c[4];
+    bool m_animates; // 0x10
+    char m_unk0x11[0x2c - 0x11];
+    bool m_before; // 0x2c
+    bool m_after;  // 0x2d
+    bool m_shown;  // 0x2e
+};
 
-    CDaviMenuControlProgressItem** m_items; // 0x00
-    int m_count;                            // 0x04
-    int m_capacity;                         // 0x08
+struct CUnkProgressItem {
+    char m_unk0x00[0x21c];
+    CUnkProgressBar m_bar; // 0x21c
+    char m_unk0x24c[0x2e8 - 0x21c - sizeof(CUnkProgressBar)];
+    int m_at; // 0x2e8
 };
 
 class CDaviMenuControlProgress : public CDaviMenuControl {
 public:
     char m_unk0x04[0x21c - 0x04];
-    CUnkProgressItems m_items; // 0x21c
+    CUnkProgressItem** m_items; // 0x21c
+    int m_count;                // 0x220
 };
 
-struct CUnkControlRef {
-    char m_unk0x00[0x08];
-    CDaviMenuControl* m_control; // 0x08
-};
-
-class CDaviMenuControlProgressItem : public CDaviMenuControl {
+class CDaviMenuPropertyProgress {
 public:
-    CDaviMenuControl* Parent() const { return m_parent ? m_parent->m_control : 0; }
-
-    char m_unk0x04[0x2b0 - 0x04];
-    CUnkControlRef* m_parent; // 0x2b0
-};
-
-// GLOBAL: KNIGHTRIDER 0x00639d68
-// ??_R0?AVCDaviMenuControlProgressItem@@@8
-
-// GLOBAL: KNIGHTRIDER 0x00639d30
-// ??_R0?AVCDaviMenuControlProgress@@@8
-
-class CDaviMenuPropertyProgressControl {
-public:
-    bool Unk0x0049c2d0(CUnkControlRef* p_control);
+    bool Unk0x0049c200(int p_value);
 
     char m_unk0x00[0x08];
-    CDaviMenuControl* m_field; // 0x08
-    CDaviMenuControl* Field() const { return m_field; }
+    CDaviMenuControl* m_owner; // 0x08
 };
 
-// FUNCTION: KNIGHTRIDER 0x0049c2d0
-bool CDaviMenuPropertyProgressControl::Unk0x0049c2d0(CUnkControlRef* p_control)
+// FUNCTION: KNIGHTRIDER 0x0049c200
+bool CDaviMenuPropertyProgress::Unk0x0049c200(int p_value)
 {
-    CDaviMenuControlProgressItem* item = dynamic_cast<CDaviMenuControlProgressItem*>(Field());
-    if (item) {
-        CDaviMenuControl* target = 0;
-        CDaviMenuControlProgress* old = dynamic_cast<CDaviMenuControlProgress*>(item->Parent());
-        if (old) {
-            old->m_items.Take(item);
-        }
-        if (p_control) {
-            target = p_control->m_control;
-        }
-        CDaviMenuControlProgress* progress = dynamic_cast<CDaviMenuControlProgress*>(target);
-        if (progress) {
-            progress->m_items.Add(item);
+    CDaviMenuControlProgress* form = dynamic_cast<CDaviMenuControlProgress*>(m_owner);
+    if (form) {
+        for (int i = 0; i < form->m_count; i++) {
+            CUnkProgressItem* item = form->m_items[i];
+            item->m_bar.Show(item->m_at < p_value);
         }
     }
     return true;
