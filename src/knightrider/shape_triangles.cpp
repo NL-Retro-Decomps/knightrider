@@ -51,6 +51,7 @@ void CUnkTriangleStore::Unk0x00601760(CUnkTriangleCorners& p_triangle, int p_unk
 }
 #pragma auto_inline()
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00601690
 void CUnkTriangleStore::Unk0x00601690(CUnkShape* p_shape)
 {
@@ -65,5 +66,69 @@ void CUnkTriangleStore::Unk0x00601690(CUnkShape* p_shape)
         triangle.m_corner[1] = *corner[1];
         triangle.m_corner[2] = *corner[2];
         Unk0x00601760(triangle, 0);
+    }
+}
+#pragma auto_inline()
+
+// A record of the type of an object: its name and the record of the type it comes from.
+struct CUnkNodeRecord {
+    const char* m_name;
+    const CUnkNodeRecord* m_base;
+};
+
+class CUnkTreeNode {
+public:
+    virtual void V00();
+    virtual const CUnkNodeRecord* GetType() const; // vtable+0x04
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkNodeRecord* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    char m_unk0x04[0xe4 - 0x04];
+    CUnkTreeNode** m_children; // 0xe4: of a group
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+struct CUnkShapeType {
+    int m_unk0x00;
+};
+
+// GLOBAL: KNIGHTRIDER 0x0065ca88
+CUnkShapeType g_unk0x0065ca88;
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+extern int g_unk0x00675750; // forwards_by_member.cpp
+
+static inline CUnkTreeNode* CastNode(const void* p_type, CUnkTreeNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(p_type) ? p_node : 0) : 0;
+}
+
+class CUnkTriangleCollector {
+public:
+    void Unk0x00601530(CUnkTreeNode* p_group);
+};
+
+// Takes the triangles of every shape in a tree.
+// FUNCTION: KNIGHTRIDER 0x00601530
+void CUnkTriangleCollector::Unk0x00601530(CUnkTreeNode* p_group)
+{
+    for (unsigned int i = 0; i < p_group->m_count; i++) {
+        CUnkShape* shape = reinterpret_cast<CUnkShape*>(CastNode(&g_unk0x0065ca88, p_group->m_children[i]));
+        if (shape) {
+            g_unk0x00675750 += shape->m_data->m_triangles;
+            reinterpret_cast<CUnkTriangleStore*>(this)->Unk0x00601690(shape);
+        }
+        CUnkTreeNode* group = CastNode(&g_unk0x0065cdb0, p_group->m_children[i]);
+        if (group) {
+            Unk0x00601530(group);
+        }
     }
 }
