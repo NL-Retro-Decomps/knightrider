@@ -182,11 +182,57 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x00405ed0
 // CAppCameraPropertyStaticTargetInspect::`scalar deleting destructor'
 
+class CUnkHeardThing {
+public:
+    void Unk0x005711b0(int p_sound); // leaf_methods_three.cpp
+};
+
+class CUnkCounted0x00408320;
+
+class CUnkStatics0x00408320 {
+public:
+    static CDaviRCPtr<CUnkCounted0x00408320> s_unk0x00659114; // static_pointers_408320.cpp
+};
+
+// A sound, counted without the -1.
+struct CUnkLocatorSound {
+    struct Counted {
+        virtual ~Counted();
+        void Release()
+        {
+            if (--m_refs == 0) {
+                delete this;
+            }
+        }
+        int m_refs; // 0x04
+    };
+
+    ~CUnkLocatorSound()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    Counted* m_object;
+};
+
 class CAppCameraPropertyStaticTargetView {
 public:
-    class CLocator {
+    // VTABLE: KNIGHTRIDER 0x0060e648
+    class CLocator : public CDaviRC {
     public:
         virtual ~CLocator();
+
+        CUnkLocatorSound m_sound0; // 0x08
+        CUnkLocatorSound m_sound1; // 0x0c
+        CUnkLocatorSound m_sound2; // 0x10
+        CUnkLocatorSound m_sound3; // 0x14
+        CUnkLocatorSound m_sound4; // 0x18
+        CUnkLocatorSound m_sound5; // 0x1c
+        CUnkLocatorSound m_sound6; // 0x20
+        CUnkLocatorSound m_sound7; // 0x24
+        CUnkLocatorSound m_sound8; // 0x28
     };
 
     virtual ~CAppCameraPropertyStaticTargetView();
@@ -1253,9 +1299,47 @@ CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
 {
 }
 
-// STUB: KNIGHTRIDER 0x00408bb0
+// FUNCTION: KNIGHTRIDER 0x00408bb0
 CAppCameraPropertyStaticTargetView::CLocator::~CLocator()
 {
+    if (CUnkStatics0x00408320::s_unk0x00659114.Get()) {
+        if (m_sound0.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound0.m_object));
+        }
+        if (m_sound1.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound1.m_object));
+        }
+        if (m_sound2.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound2.m_object));
+        }
+        if (m_sound3.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound3.m_object));
+        }
+        if (m_sound4.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound4.m_object));
+        }
+        if (m_sound5.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound5.m_object));
+        }
+        if (m_sound6.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound6.m_object));
+        }
+        if (m_sound7.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound7.m_object));
+        }
+        if (m_sound8.m_object) {
+            reinterpret_cast<CUnkHeardThing*>(CUnkStatics0x00408320::s_unk0x00659114.Get())
+                ->Unk0x005711b0(reinterpret_cast<int>(m_sound8.m_object));
+        }
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00408b90
