@@ -537,6 +537,14 @@ public:
     char m_unk0xd0[0xd4 - 0xd0];
     CDaviRCPtr<CUnkEffectMesh> m_unk0xd4; // 0xd4
     CDaviRCPtr<CUnkEffectMesh> m_unk0xd8; // 0xd8
+    char m_unk0xdc[0xe0 - 0xdc];
+    float m_interval;  // 0xe0
+    float m_fadeSpeed; // 0xe4
+    char m_unk0xe8[0xf0 - 0xe8];
+    int m_rings; // 0xf0
+    int m_sides; // 0xf4
+    char m_unk0xf8[4];
+    float m_radius; // 0xfc
 };
 
 #pragma auto_inline(off)
@@ -545,9 +553,25 @@ void CUnkEffectObject::Unk0x004f43f0(void* p_state, CDaviIniFile* p_file, int p_
 {
 }
 
-// STUB: KNIGHTRIDER 0x004fa1d0
+// FUNCTION: KNIGHTRIDER 0x004fa1d0
 void CUnkEffectObject::Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file)
 {
+    IniSection* section = reinterpret_cast<IniSection*>(
+        reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("TRAIL"));
+    m_rings = section->GetInt("NrRings", m_rings);
+    m_sides = section->GetInt("NrSides", m_sides);
+    m_radius = section->GetFloat("Radius", m_radius);
+    m_interval = section->GetFloat("Interval", m_interval);
+    m_fadeSpeed = section->GetFloat("FadeSpeed", m_fadeSpeed);
+    DaviString name = section->ReadString("CloneMaterialFrom", "");
+    if (name.Length() != 0) {
+        CUnkModelNode model = Unk0x004f96a0(p_state, name);
+        CUnkEffectMesh* mesh = model.Unk0x004f9860();
+        if (mesh) {
+            m_unk0xd4 = mesh;
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+        }
+    }
 }
 #pragma auto_inline(on)
 

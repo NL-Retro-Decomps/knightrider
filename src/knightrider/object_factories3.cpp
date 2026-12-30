@@ -402,8 +402,8 @@ public:
     virtual ~CDaviGameObjectSPOSimWait();
 
 public:
-    void* Unk0x004be470(void* p_unk);
-    void* Unk0x0052aaa0(void* p_unk);
+    void Unk0x004be470(void* p_unk);
+    void Unk0x0052aaa0(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052a9d0
@@ -494,7 +494,7 @@ void CDaviGameObjectGraphicalVehicle::Unk0x004ffba0(void* p_unk)
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052aaa0
-void* CDaviGameObjectSPOSimWait::Unk0x0052aaa0(void* p_unk)
+void CDaviGameObjectSPOSimWait::Unk0x0052aaa0(void* p_unk)
 {
-    return Unk0x004be470(p_unk);
+    Unk0x004be470(p_unk);
 }
