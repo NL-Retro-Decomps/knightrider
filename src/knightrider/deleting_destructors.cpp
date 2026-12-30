@@ -768,19 +768,6 @@ NiDynamicEffectState::~NiDynamicEffectState()
 // SYNTHETIC: KNIGHTRIDER 0x004a9a50
 // NiDynamicEffectState::`scalar deleting destructor'
 
-class CDaviRaceChunkSystem {
-public:
-    virtual ~CDaviRaceChunkSystem();
-};
-
-// STUB: KNIGHTRIDER 0x004ad900
-CDaviRaceChunkSystem::~CDaviRaceChunkSystem()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004ad8e0
-// CDaviRaceChunkSystem::`scalar deleting destructor'
-
 class CDaviGameLevel {
 public:
     virtual ~CDaviGameLevel();
