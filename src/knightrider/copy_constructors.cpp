@@ -145,3 +145,8 @@ CGOCustomTrafficController::CGOCustomTrafficController()
 
 // SYNTHETIC: KNIGHTRIDER 0x00422d70
 // CGOCustomTrafficController::`scalar deleting destructor'
+
+template class DaviSortedArray<DaviString, DaviString>;
+
+// TEMPLATE: KNIGHTRIDER 0x004e12a0
+// DaviSortedArray<DaviString,DaviString>::Search
