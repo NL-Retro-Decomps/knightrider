@@ -9,7 +9,7 @@ public:
 
 class CUnk0x005029a0 {
 public:
-    void* Unk0x005029a0(void* p_unk);
+    void Unk0x005029a0(void* p_unk); // wheel_torque_split.cpp
 };
 
 class CUnk0x00527700 {
@@ -47,13 +47,13 @@ public:
 
 class CDefaultDriveSystemStrategy : public CUnk0x005029a0 {
 public:
-    void* Unk0x00502970(void* p_unk);
+    void Unk0x00502970(void* p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00502970
-void* CDefaultDriveSystemStrategy::Unk0x00502970(void* p_unk)
+void CDefaultDriveSystemStrategy::Unk0x00502970(void* p_unk)
 {
-    return Unk0x005029a0(p_unk);
+    Unk0x005029a0(p_unk);
 }
 
 class CAIVehicleDriverOpponent : public CUnk0x00527700 {
