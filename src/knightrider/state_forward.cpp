@@ -63,12 +63,4 @@ bool CAppGameStateMCMessage::Unk0x00540000(int p_value, int p_unused)
 // SYNTHETIC: KNIGHTRIDER 0x00415370
 // CAppGameStatePause::`scalar deleting destructor'
 
-// STUB: KNIGHTRIDER 0x0053f530
-CAppGameStateMCMessage::~CAppGameStateMCMessage()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0053f510
-// CAppGameStateMCMessage::`scalar deleting destructor'
-
 #pragma auto_inline(on)
