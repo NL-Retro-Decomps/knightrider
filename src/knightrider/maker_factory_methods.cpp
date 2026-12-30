@@ -1055,3 +1055,18 @@ CDaviGameObjectWater* CDaviGameObjectWaterType::Unk0x0052bff0(
     return object;
 }
 
+
+class CDaviGameObjectDummyType {
+public:
+    void* Unk0x004b99a0(CDaviRCPtr<CDaviGameState> p_state, int p_unk0, int p_unk1, int p_unk2);
+};
+
+// A dummy has no object of its own: only the node of the state is shown.
+// FUNCTION: KNIGHTRIDER 0x004b99a0
+void* CDaviGameObjectDummyType::Unk0x004b99a0(CDaviRCPtr<CDaviGameState> p_state, int p_unk0, int p_unk1, int p_unk2)
+{
+    CDaviRCPtr<CUnkSceneNode> scene(p_state->m_unk0x18);
+    Unk0x0048deb0(scene, p_state.Get());
+    scene->Unk0x0056af70(0.0f, true);
+    return 0;
+}

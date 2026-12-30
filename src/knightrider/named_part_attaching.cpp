@@ -1,7 +1,11 @@
 // A named part is loaded from a scene file and hung under a parent. All names are ours.
 
+#include "davi_array.h"
+#include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+
+#include <string.h>
 
 struct CUnkRtti {
     const char* m_name; // 0x00
@@ -116,6 +120,131 @@ bool Unk0x0048e130(const DaviString& p_path, CDaviRCPtr<CUnkKindObject> p_parent
     return false;
 }
 
+// The row of loaded files grows through the calls that the linker kept under other item types
+// (ini_file.cpp).
+struct IniSection;
+struct IniEntry;
+
+template <>
+class DaviArray<IniSection*> {
+public:
+    int NextCapacity(int p_needed) const;
+};
+
+template <>
+class DaviArray<IniEntry*> {
+public:
+    void Reserve(int p_capacity);
+};
+
+class CUnkLoadedFile : public CUnkStream {
+public:
+    const DaviString& Path() const { return m_path; }
+
+    DaviString m_path; // 0x98
+};
+
+class CUnkFileList {
+public:
+    void Add(CUnkLoadedFile* p_file)
+    {
+        if (m_count + 1 > m_capacity) {
+            reinterpret_cast<DaviArray<IniEntry*>*>(this)->Reserve(
+                reinterpret_cast<DaviArray<IniSection*>*>(this)->NextCapacity(m_count + 1));
+        }
+        new (m_items + m_count) CUnkLoadedFile*(p_file);
+        m_count++;
+    }
+
+    CUnkLoadedFile** m_items; // 0x00
+    int m_count;              // 0x04
+    int m_capacity;           // 0x08
+};
+
+class CUnkFileCache {
+public:
+    CDaviRCPtr<CUnkKindObject> Unk0x00489140(const DaviString& p_path, DaviString p_name);
+
+    CUnkLoadedFile* Find(const DaviString& p_path) const
+    {
+        for (int i = 0; i < m_files.m_count; i++) {
+            if (strcmpi(m_files.m_items[i]->Path().Text(), p_path.Text()) == 0) {
+                return m_files.m_items[i];
+            }
+        }
+        return 0;
+    }
+
+    char m_unk0x00[8];
+    CUnkFileList m_files; // 0x08
+};
+
+// Gives the named part of a scene file, which is read only once.
+// FUNCTION: KNIGHTRIDER 0x00489140
+CDaviRCPtr<CUnkKindObject> CUnkFileCache::Unk0x00489140(const DaviString& p_path, DaviString p_name)
+{
+    CUnkLoadedFile* file = Find(p_path);
+    if (!file) {
+        file = new CUnkLoadedFile;
+        file->m_path = p_path;
+        m_files.Add(file);
+        g_unk0x0065d05c = 0;
+        g_unk0x0065d0c8 = false;
+        if (!file->Unk0x0059a450(p_path.Text())) {
+            return CDaviRCPtr<CUnkKindObject>();
+        }
+    }
+    const char* name = p_name.Text();
+    CDaviRCPtr<CUnkKindObject> part(
+        Unk0x0048e5a0(CastKind(&g_unk0x0065c958, file->m_objects[0]), name, 0));
+    return part;
+}
+
+class CUnkSceneRoot;
+
+class CUnkCarrier : public CDaviRC {
+public:
+    void Unk0x0048a150(CUnkSceneRoot* p_scene); // leaf_methods_three.cpp
+
+    CUnkKindObject* m_node; // 0x08
+};
+
+// Loads a scene file and hangs its root node in the carrier.
+// FUNCTION: KNIGHTRIDER 0x004a5180
+bool Unk0x004a5180(const DaviString& p_path, CDaviRCPtr<CUnkCarrier> p_carrier, DaviString& p_error)
+{
+    CUnkStream stream;
+    g_unk0x0065d05c = 0;
+    g_unk0x0065d0c8 = false;
+    if (!stream.Unk0x0059a450(p_path.Text())) {
+        p_error = DaviString::Format("Cannot load file %s (error %d, [%s])", p_path.Text(), g_unk0x0065d05c,
+                                     &g_unk0x0065d0c8);
+    }
+    else if (stream.m_objects[0] && IsKindIn(stream.m_objects[0], &g_unk0x0065cdb0)) {
+        CUnkKindObject* object = stream.m_objects[0];
+        CUnkKindObject* node =
+            object ? (reinterpret_cast<CUnkWalker*>(object)->Unk0x0043abd0(
+                          reinterpret_cast<const CUnkWalked*>(&g_unk0x0065cdb0))
+                          ? object
+                          : 0)
+                   : 0;
+        if (!p_carrier->m_node) {
+            p_carrier->Unk0x0048a150(reinterpret_cast<CUnkSceneRoot*>(node));
+        }
+        else {
+            p_carrier->m_node->Attach(node, 0);
+        }
+        reinterpret_cast<CUnkSceneNode*>(p_carrier->m_node)->Unk0x0056af70(0.0f, true);
+        reinterpret_cast<CUnkSceneNodeTimer*>(p_carrier->m_node)->Unk0x0056b1f0();
+        reinterpret_cast<CUnkSceneNodeTimer*>(p_carrier->m_node)->Unk0x0056b5b0();
+        return true;
+    }
+    else {
+        p_error = DaviString::Format("Cannot load file %s; object[0] is not a NiNode", p_path.Text());
+    }
+    return false;
+}
+
 // The reader is the engine's; only its names are needed here.
 // STUB: KNIGHTRIDER 0x00599640
 CUnkStream::CUnkStream()
@@ -126,4 +255,22 @@ CUnkStream::CUnkStream()
 bool CUnkStream::Unk0x0059a450(const char* p_path)
 {
     return false;
+}
+
+class CUnk0x00412db0 {
+public:
+    void* Unk0x00412db0(); // trivial_methods.cpp
+};
+
+class CUnkPickedCarCounted {
+public:
+    bool Unk0x0049f090(void* p_path);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0049f090
+bool CUnkPickedCarCounted::Unk0x0049f090(void* p_path)
+{
+    DaviString error;
+    return Unk0x004a5180(*static_cast<const DaviString*>(p_path),
+        *static_cast<CDaviRCPtr<CUnkCarrier>*>(reinterpret_cast<CUnk0x00412db0*>(this)->Unk0x00412db0()), error);
 }
