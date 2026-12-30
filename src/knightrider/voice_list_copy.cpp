@@ -4,23 +4,108 @@
 
 #include "davi_string.h"
 
+// The list starts from an empty base, which its copy copies along.
+class CUnkVoiceTag {
+};
+
+template <class T>
+class DaviArray;
+
+struct IniUse;
+
+// Its constructor is a call in the original.
+template <>
+class DaviArray<IniUse*> {
+public:
+    DaviArray();
+
+    int m_items;
+    int m_count;
+    int m_capacity;
+};
+
+class CUnkWordList {
+public:
+    void Unk0x004d6770(const CUnkWordList& p_other); // leaf_methods_three.cpp
+};
+
+class CUnkPairsCopy {
+public:
+    CUnkPairsCopy(const CUnkPairsCopy& p_other); // leaf_methods_three.cpp
+
+    int m_items;
+    int m_count;
+    int m_room;
+};
+
+// The first row is made empty and then filled.
+class CUnkVoiceFirstRow : public CUnkVoiceTag, public DaviArray<IniUse*> {
+public:
+    CUnkVoiceFirstRow(const CUnkVoiceFirstRow& p_other) : CUnkVoiceTag(p_other)
+    {
+        reinterpret_cast<CUnkWordList*>(this)->Unk0x004d6770(reinterpret_cast<const CUnkWordList&>(p_other));
+    }
+};
+
+class CUnkVoiceRow : public CUnkVoiceTag, public CUnkPairsCopy {
+};
+
 class CUnkVoiceItem {
 public:
     CUnkVoiceItem(const CUnkVoiceItem& p_other);
 
-    char m_unk0x00[0xd8];
+    CUnkVoiceFirstRow m_first; // 0x00
+    CUnkVoiceRow m_row1; // 0x0c
+    CUnkVoiceRow m_row2; // 0x18
+    CUnkVoiceRow m_row3; // 0x24
+    CUnkVoiceRow m_row4; // 0x30
+    CUnkVoiceRow m_row5; // 0x3c
+    CUnkVoiceRow m_row6; // 0x48
+    CUnkVoiceRow m_row7; // 0x54
+    CUnkVoiceRow m_row8; // 0x60
+    CUnkVoiceRow m_row9; // 0x6c
+    CUnkVoiceRow m_row10; // 0x78
+    CUnkVoiceRow m_row11; // 0x84
+    CUnkVoiceRow m_row12; // 0x90
+    CUnkVoiceRow m_row13; // 0x9c
+    CUnkVoiceRow m_row14; // 0xa8
+    CUnkVoiceRow m_row15; // 0xb4
+    int m_unk0xc0;
+    int m_unk0xc4;
+    int m_unk0xc8;
+    int m_unk0xcc;
+    int m_unk0xd0;
+    int m_unk0xd4;
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d6460
+// FUNCTION: KNIGHTRIDER 0x004d6460
 CUnkVoiceItem::CUnkVoiceItem(const CUnkVoiceItem& p_other)
+    : m_first(p_other.m_first),
+      m_row1(p_other.m_row1),
+      m_row2(p_other.m_row2),
+      m_row3(p_other.m_row3),
+      m_row4(p_other.m_row4),
+      m_row5(p_other.m_row5),
+      m_row6(p_other.m_row6),
+      m_row7(p_other.m_row7),
+      m_row8(p_other.m_row8),
+      m_row9(p_other.m_row9),
+      m_row10(p_other.m_row10),
+      m_row11(p_other.m_row11),
+      m_row12(p_other.m_row12),
+      m_row13(p_other.m_row13),
+      m_row14(p_other.m_row14),
+      m_row15(p_other.m_row15),
+      m_unk0xc0(p_other.m_unk0xc0),
+      m_unk0xc4(p_other.m_unk0xc4),
+      m_unk0xc8(p_other.m_unk0xc8),
+      m_unk0xcc(p_other.m_unk0xcc),
+      m_unk0xd0(p_other.m_unk0xd0),
+      m_unk0xd4(p_other.m_unk0xd4)
 {
 }
 #pragma auto_inline(on)
-
-// The list starts from an empty base, which its copy copies along.
-class CUnkVoiceTag {
-};
 
 class CUnkVoiceItems : public CUnkVoiceTag {
 public:
