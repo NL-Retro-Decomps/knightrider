@@ -27,11 +27,11 @@ public:
     int m_value; // 0xe8
 };
 
-// Does not match yet: the object is read and saved in another order.
 // FUNCTION: KNIGHTRIDER 0x0052e5d0
 void CUnkVehicleMarker::Unk0x0052e5d0(CUnkContactSource* p_source, int p_unused)
 {
-    CVehicle* vehicle = dynamic_cast<CVehicle*>(p_source->m_object);
+    CDaviGameObject* object = p_source->m_object;
+    CVehicle* vehicle = dynamic_cast<CVehicle*>(object);
     if (vehicle) {
         vehicle->m_unk0x29c = m_value;
     }
