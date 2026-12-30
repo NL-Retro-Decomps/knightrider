@@ -196,6 +196,14 @@ struct CUnkPartHolder {
     CUnkMinePart* m_part; // 0x08
 };
 
+// The pointer read in two steps, as the two tests of the original need.
+struct CUnkPartRef {
+    CUnkPartHolder* m_proxy;
+
+    CUnkMinePart* Object() const { return m_proxy->m_part; }
+    CUnkMinePart* Get() const { return !m_proxy ? 0 : Object(); }
+};
+
 class CHumanVehicleDriver {
 public:
     virtual void Unk0x00();
@@ -222,7 +230,7 @@ public:
     void Unk0x0050ddf0(int p_step);
 
     char m_unk0x04[0xd8 - 0x04];
-    CUnkPartHolder* m_holder;  // 0xd8
+    CUnkPartRef m_holder;  // 0xd8
     CUnk0x00530cd0* m_followed; // 0xdc
     int m_mode;                // 0xe0
     char m_unk0xe4[0x104 - 0xe4];
@@ -261,8 +269,7 @@ void CHumanVehicleDriver::Unk0x0050ddf0(int p_step)
         }
     }
     reinterpret_cast<CUnkStepped*>(m_followed->Unk0x00530cd0())->Unk0x04(p_step);
-    CUnkPartHolder* holder = m_holder;
-    if (holder && holder->m_part) {
-        holder->m_part->Unk0x004b7510(reinterpret_cast<CUnkMineEvent*>(p_step));
+    if (m_holder.Get()) {
+        m_holder.Object()->Unk0x004b7510(reinterpret_cast<CUnkMineEvent*>(p_step));
     }
 }
