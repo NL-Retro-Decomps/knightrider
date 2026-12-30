@@ -149,12 +149,12 @@ public:
     int m_position; // 0x14
 };
 
-// Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x004bfaa0
 bool CUnkStream::Unk0x004bfaa0(char* p_to, int p_count)
 {
     for (int i = 0; i < p_count; i++) {
-        p_to[i] = m_data[m_position++];
+        int position = m_position++;
+        p_to[i] = m_data[position];
     }
     return true;
 }
