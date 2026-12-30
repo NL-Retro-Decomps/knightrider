@@ -230,32 +230,6 @@ CNiDirectedTriangles::CNiDirectedTriangles()
     Unk0x005a38d0(new CUnkTriangleData);
 }
 
-class CDaviMenuControl {
-public:
-    CDaviMenuControl(void* p_unk, void* p_type); // 0x00491680
-    virtual ~CDaviMenuControl();
-
-    char m_unk0x04[0x21c - 0x04];
-};
-
-// VTABLE: KNIGHTRIDER 0x00611b14
-class CDaviMenuControlForm : public CDaviMenuControl {
-public:
-    CDaviMenuControlForm(void* p_unk, void* p_type) : CDaviMenuControl(p_unk, p_type) {}
-    virtual ~CDaviMenuControlForm();
-};
-
-class CDaviMenuControlFormType {
-public:
-    CDaviMenuControlForm* Unk0x00499750(void* p_unk);
-};
-
-// FUNCTION: KNIGHTRIDER 0x00499750
-CDaviMenuControlForm* CDaviMenuControlFormType::Unk0x00499750(void* p_unk)
-{
-    return new CDaviMenuControlForm(p_unk, this);
-}
-
 class CVehicleControllerStrategy {
 public:
     CVehicleControllerStrategy(int p_unk0, int p_unk1, int p_unk2, int p_unk3, int p_unk4); // 0x0050bab0

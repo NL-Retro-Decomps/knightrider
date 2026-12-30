@@ -221,7 +221,8 @@ public:
     char m_unk0x00[0x20];
 };
 
-class CUnkMenuPath {
+// Called so in menu_tree_building.cpp too.
+class CUnkTreeOwner {
 public:
     void Unk0x0051c470(int p_unk0, int p_unk1, int p_unk2);
 
@@ -231,7 +232,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051c470
-void CUnkMenuPath::Unk0x0051c470(int p_unk0, int p_unk1, int p_unk2)
+void CUnkTreeOwner::Unk0x0051c470(int p_unk0, int p_unk1, int p_unk2)
 {
     new CRaceMenuWindowTree(p_unk1, p_unk2, p_unk0, m_items[m_count - 1]);
 }

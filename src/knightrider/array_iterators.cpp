@@ -19,9 +19,6 @@ struct CUnkArrayOwner {
 // SYNTHETIC: KNIGHTRIDER 0x00401000
 // `vector constructor iterator'
 
-// SYNTHETIC: KNIGHTRIDER 0x00401060
-// `vector destructor iterator'
-
 CUnkArrayOwner::CUnkArrayOwner()
 {
 }

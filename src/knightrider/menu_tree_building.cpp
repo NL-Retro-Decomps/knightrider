@@ -17,11 +17,9 @@ public:
     void Unk0x0051c590();
 };
 
-class CRaceMenuWindowTree;
-
 class CUnkTreeOwner {
 public:
-    CRaceMenuWindowTree* Unk0x0051c470(int p_unk0, int p_unk1, int p_unk2);
+    void Unk0x0051c470(int p_unk0, int p_unk1, int p_unk2);
 };
 
 class CAppMenuManager {
