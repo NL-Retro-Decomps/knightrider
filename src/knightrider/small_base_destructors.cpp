@@ -1,6 +1,10 @@
 // Two destructors that do little. The class names are the game's (from its RTTI); the other names are ours.
 
-#include "davi_rc.h"
+// As in davi_rc.h, which is not used here: it would bring more destructors into this file.
+class CDaviObjectVirtual {
+public:
+    virtual ~CDaviObjectVirtual() {}
+};
 
 class CDaviIOProperty : public CDaviObjectVirtual {
 public:
