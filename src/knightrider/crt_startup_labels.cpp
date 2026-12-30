@@ -40,3 +40,7 @@
 
 // LIBRARY: KNIGHTRIDER 0x00557dfb
 // _srand
+
+// LIKELY, from the wrapper around it and its arguments.
+// LIBRARY: KNIGHTRIDER 0x005599e8
+// _fseek

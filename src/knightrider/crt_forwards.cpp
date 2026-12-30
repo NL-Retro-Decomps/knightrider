@@ -9,6 +9,18 @@ size_t Unk0x00482060(void* p_buffer, size_t p_size, size_t p_count, FILE* p_file
     return fread(p_buffer, p_size, p_count, p_file);
 }
 
+// FUNCTION: KNIGHTRIDER 0x00482040
+size_t Unk0x00482040(const void* p_buffer, size_t p_size, size_t p_count, FILE* p_file)
+{
+    return fwrite(p_buffer, p_size, p_count, p_file);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00482090
+int Unk0x00482090(FILE* p_file, long p_offset, int p_origin)
+{
+    return fseek(p_file, p_offset, p_origin);
+}
+
 // FUNCTION: KNIGHTRIDER 0x004820b0
 long Unk0x004820b0(FILE* p_file)
 {

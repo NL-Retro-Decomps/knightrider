@@ -1063,13 +1063,27 @@ public:
 // VTABLE: KNIGHTRIDER 0x00614640
 class CEffectParticle : public CDaviObjectVirtual {
 public:
+    CEffectParticle(int p_first, int p_second);
     virtual ~CEffectParticle();
+    void Unk0x004f2f70(int p_first, int p_second);
 
-    char m_unk0x04[0x80];
+    int m_unk0x04;
+    char m_unk0x08[0x7c];
     CDaviRCPtr<CDaviRC> m_unk0x84;
     CDaviRCPtr<CDaviRC> m_unk0x88;
     CDaviRCPtr<CDaviRC> m_unk0x8c;
 };
+
+// STUB: KNIGHTRIDER 0x004f2f70
+void CEffectParticle::Unk0x004f2f70(int p_first, int p_second)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f2e70
+CEffectParticle::CEffectParticle(int p_first, int p_second) : m_unk0x04(0)
+{
+    Unk0x004f2f70(p_first, p_second);
+}
 
 // FUNCTION: KNIGHTRIDER 0x004f2ed0
 CEffectParticle::~CEffectParticle()

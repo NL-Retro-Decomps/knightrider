@@ -1,6 +1,8 @@
 // Which of the two vehicles of a contact is the other one, and a few small methods of vehicles and effects.
 // CKRVehicleControllerStrategy is the game's name (from its RTTI); the other names are ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include <math.h>
 
 #pragma auto_inline(off)
@@ -147,35 +149,37 @@ public:
     int m_unk0x00[0xf];
 };
 
-class CUnkStrategyBase {
+class CVehicleControllerStrategy {
 public:
-    CUnkStrategyBase(int p_unk);
-    virtual ~CUnkStrategyBase();
+    CVehicleControllerStrategy(int p_unk);
+    virtual ~CVehicleControllerStrategy();
 
     char m_unk0x04[0x7c];
 };
 
 // VTABLE: KNIGHTRIDER 0x0060f8d8
-class CKRVehicleControllerStrategy : public CUnkStrategyBase {
+class CKRVehicleControllerStrategy : public CVehicleControllerStrategy {
 public:
     CKRVehicleControllerStrategy(int p_unk);
-    virtual ~CKRVehicleControllerStrategy();
 
     CUnkQuad m_unk0x80;
-    int m_unk0xbc;
-    int m_unk0xc0;
-    int m_unk0xc4;
-    int m_unk0xc8;
+    CDaviRCPtr<CDaviRC> m_unk0xbc;
+    CDaviRCPtr<CDaviRC> m_unk0xc0;
+    CDaviRCPtr<CDaviRC> m_unk0xc4;
+    CDaviRCPtr<CDaviRC> m_unk0xc8;
     bool m_unk0xcc;
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x00432ea0
+// CKRVehicleControllerStrategy::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x00432e50
 CKRVehicleControllerStrategy::CKRVehicleControllerStrategy(int p_unk)
-    : CUnkStrategyBase(p_unk), m_unk0xbc(0), m_unk0xc0(0), m_unk0xc4(0), m_unk0xc8(0), m_unk0xcc(false)
+    : CVehicleControllerStrategy(p_unk), m_unk0xbc(0), m_unk0xc0(0), m_unk0xc4(0), m_unk0xc8(0), m_unk0xcc(false)
 {
 }
 
 // STUB: KNIGHTRIDER 0x0050b9f0
-CUnkStrategyBase::CUnkStrategyBase(int p_unk)
+CVehicleControllerStrategy::CVehicleControllerStrategy(int p_unk)
 {
 }

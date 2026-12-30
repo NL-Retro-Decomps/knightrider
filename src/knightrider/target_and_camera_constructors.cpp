@@ -1,6 +1,8 @@
 // The constructors of a target, a standing camera and that camera's target. The class names are the game's (from its RTTI); the
 // members are ours.
 
+#include "davi_rc.h"
+#include "davi_array.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
@@ -84,7 +86,7 @@ struct CUnkMarkerSettings {
     }
 
     bool m_unk0x00;
-    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
     float m_unk0x10;
@@ -96,22 +98,19 @@ struct CUnkMarkerSettings {
 class CGOPopUpMarker : public CDaviGameObject {
 public:
     CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type);
-    virtual ~CGOPopUpMarker();
 
     CUnkMarkerSettings m_settings; // 0xc4
     int m_unk0xe0;
     bool m_unk0xe4;
-    int m_unk0xe8;
-    int m_unk0xec;
-    int m_unk0xf0;
-    int m_unk0xf4;
-    int m_unk0xf8;
-    int m_unk0xfc;
+    DaviArray<DaviString> m_unk0xe8;
+    DaviArray<int> m_unk0xf4;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004250c0
+// CGOPopUpMarker::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x00425030
 CGOPopUpMarker::CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type)
-    : CDaviGameObject(p_name, p_type), m_unk0xe0(0), m_unk0xe4(false), m_unk0xe8(0), m_unk0xec(0), m_unk0xf0(0),
-      m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0)
+    : CDaviGameObject(p_name, p_type), m_unk0xe0(0), m_unk0xe4(false)
 {
 }
