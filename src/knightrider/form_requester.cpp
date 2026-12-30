@@ -71,3 +71,19 @@ void CFormButtonRequester::Unk0x0053ed80(CUnkRequest p_request)
         Unk0x0053ebe0(reinterpret_cast<CUnk0x0053ee60*>(this)->Unk0x0053ee60(), p_request.m_text);
     }
 }
+
+class CFormTwoButtonRequester : public CFormBaseRequester {
+public:
+    void Unk0x0053f390(CUnkRequest p_request);
+
+    char m_unk0x2a4[0x2cc - 0x2a4];
+    CDaviGameObject* m_label; // 0x2cc
+};
+
+// The game's name of the class is from its RTTI.
+// FUNCTION: KNIGHTRIDER 0x0053f390
+void CFormTwoButtonRequester::Unk0x0053f390(CUnkRequest p_request)
+{
+    Unk0x0053eb50(p_request);
+    Unk0x0053e5f0(CastLabel(m_label), p_request.m_textId);
+}
