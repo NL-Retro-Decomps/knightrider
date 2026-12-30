@@ -595,16 +595,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004349d0
 // CAppCameraPropertyStaticTimeAndLapView::`scalar deleting destructor'
 
-#include "mission_compiler.h"
-
-// STUB: KNIGHTRIDER 0x004374a0
-CAppMissionCompiler::~CAppMissionCompiler()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00437480
-// CAppMissionCompiler::`scalar deleting destructor'
-
 // Counted objects that are released without marking them.
 class CUnkPlainCounted {
 public:
