@@ -56,10 +56,10 @@ void CUnk0x00403250::Unk0x00403250(IniSection* p_section)
     ReadVector(p_section, CUnkStatics0x00401760::s_unk0x0065935c, m_position);
     ReadVector(p_section, CUnkStatics0x00401760::s_unk0x00659430, m_target);
     m_unk0x64 = p_section->GetBoolOrAdd(CUnkStatics0x00401760::s_unk0x0065915c.Text(), m_unk0x64);
-    m_unk0x68 = fabs(p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x006590c0.Text(), m_unk0x68));
+    m_unk0x68 = fabs((p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x006590c0.Text(), m_unk0x68)));
     m_unk0x6c = fabs(p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x00659130.Text(), m_unk0x6c));
     m_unk0x58 = fabs(p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x00659290.Text(), m_unk0x58));
-    m_unk0x5c = fabs(p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x00659410.Text(), m_unk0x5c));
+    m_unk0x5c = fabs((p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x00659410.Text(), m_unk0x5c)));
     m_unk0x54 = fabs(p_section->GetFloatOrAdd(CUnkStatics0x00401760::s_unk0x006593dc.Text(), m_unk0x54));
     m_unk0x60 = m_unk0x58;
 }
