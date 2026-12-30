@@ -10,10 +10,12 @@ public:
     char m_unk0x00[0xac];
 };
 
+#pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004ca9c0
 CUnkForceState::CUnkForceState()
 {
 }
+#pragma auto_inline(on)
 
 class CForceSystemType {
 public:
