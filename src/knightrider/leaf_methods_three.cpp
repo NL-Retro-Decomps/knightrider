@@ -5319,7 +5319,10 @@ public:
     char m_unk0x08[0x18];
 };
 
-class CFixedProperty : public CDaviRC {};
+class CFixedProperty : public CDaviRC {
+public:
+    DaviString* Unk0x0043fcb0(); // fixed_property.cpp
+};
 
 class CUnkScoresBase {
 public:
@@ -8123,9 +8126,54 @@ void Unk0x00500790(CUnkGrower* p_object, int p_first, int p_second)
     p_object->m_data->m_index = 0xffff;
 }
 
+struct CUnkPeriodBody {
+    char m_unk0x00[0x124];
+    float m_shown; // 0x124
+    char m_unk0x128[4];
+    float m_limit; // 0x12c
+    char m_unk0x130[0x1bc - 0x130];
+    float m_force; // 0x1bc
+};
+
+struct CUnkPeriodChassis {
+    char m_unk0x00[0x14];
+    CUnkPeriodBody* m_body; // 0x14
+};
+
+class CUnk0x00430020 {
+public:
+    void Unk0x00430020(int p_unk); // trivial_methods.cpp
+};
+
+class CUnk0x00430030 {
+public:
+    void Unk0x00430030(int p_unk); // trivial_methods.cpp
+};
+
+struct CUnkPeriodSaved {
+    int m_first;
+    int m_second;
+    float m_force;
+};
+
 class CUnkPeriodTarget {
 public:
     void Unk0x0042ea70();
+
+    char m_unk0x00[0xc4];
+    CUnkPeriodChassis* m_chassis; // 0xc4
+    char m_unk0xc8[0x3b8 - 0xc8];
+    float m_scale;  // 0x3b8
+    float m_value;  // 0x3bc
+    float m_scaled; // 0x3c0
+    char m_unk0x3c4[0x4d8 - 0x3c4];
+    int m_savedSecond; // 0x4d8
+    float m_savedForce; // 0x4dc
+    int m_savedFirst;  // 0x4e0
+    float m_savedValue; // 0x4e4
+    char m_unk0x4e8[0x580 - 0x4e8];
+    int m_first;  // 0x580
+    int m_second; // 0x584
 };
 
 struct CUnkPeriodOwner {
@@ -8152,9 +8200,25 @@ int CUnkPeriod::Unk0x0042a120(CUnkStepInfo* p_info, int p_stage)
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x0042ea70
+// FUNCTION: KNIGHTRIDER 0x0042ea70
 void CUnkPeriodTarget::Unk0x0042ea70()
 {
+    CUnkPeriodSaved saved;
+    saved.m_force = m_savedForce;
+    saved.m_second = m_savedSecond;
+    float value = m_savedValue;
+    m_savedValue = m_value;
+    saved.m_first = m_savedFirst;
+    m_savedForce = m_chassis->m_body->m_force;
+    m_savedSecond = m_second;
+    m_value = value;
+    m_savedFirst = m_first;
+    m_scaled = value * m_scale;
+    CUnkPeriodBody* body = m_chassis->m_body;
+    body->m_shown = value < body->m_limit ? value : body->m_limit;
+    reinterpret_cast<CUnk0x00430020*>(this)->Unk0x00430020(saved.m_first);
+    reinterpret_cast<CUnk0x00430030*>(this)->Unk0x00430030(saved.m_second);
+    m_chassis->m_body->m_force = saved.m_force;
 }
 #pragma auto_inline(on)
 
@@ -9543,13 +9607,24 @@ class CUnkMissionSource {
 public:
     CDaviRCPtr<CDaviRC> Unk0x0043ebb0(int p_first);
     CUnkMissionRef Unk0x0043ee60(int p_first, int p_second);
+
+    int m_unk0x00;
+    CDaviRCPtr<CDaviRC>* m_items; // 0x04
+    int m_count;                  // 0x08
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0043ebb0
+// FUNCTION: KNIGHTRIDER 0x0043ebb0
 CDaviRCPtr<CDaviRC> CUnkMissionSource::Unk0x0043ebb0(int p_first)
 {
-    return CDaviRCPtr<CDaviRC>();
+    CDaviRCPtr<CDaviRC> result;
+    for (int i = 0; !result.Get() && i < m_count; i++) {
+        if (*reinterpret_cast<CFixedProperty*>(m_items[i].Get())->Unk0x0043fcb0() ==
+            *reinterpret_cast<const DaviString*>(p_first)) {
+            result = m_items[i];
+        }
+    }
+    return result;
 }
 #pragma auto_inline(on)
 
@@ -9655,9 +9730,55 @@ void CUnkTunePlayer::Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission)
         ->Unk0x004d3680(1);
 }
 
+CDaviRCPtr<CDaviRC>* Unk0x004c9460(
+    CDaviRCPtr<CDaviRC>* p_first,
+    CDaviRCPtr<CDaviRC>* p_last,
+    CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
+
+class CUnkBroadcaster {
+public:
+    void Unk0x0043fb00(void* p_message); // list_broadcast_and_points.cpp
+};
+
+class CUnkTableFactory {
+public:
+    virtual void v00();
+    virtual CDaviRC* Unk0x04();
+};
+
+// The row of the table's entries, as DaviArray with everything put in place.
+struct CUnkEntryRow {
+    void Add(const CDaviRCPtr<CDaviRC>& p_entry)
+    {
+        if (m_count + 1 > m_capacity) {
+            int extra = 1;
+            int capacity = m_count + (m_count > extra ? m_count : extra);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CDaviRCPtr<CDaviRC>* items = (CDaviRCPtr<CDaviRC>*) operator new(capacity * 4);
+            Unk0x004c9460(m_items, m_items + m_count, items);
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) CDaviRCPtr<CDaviRC>(p_entry);
+        m_count++;
+    }
+
+    CDaviRCPtr<CDaviRC>* m_items;
+    int m_count;
+    int m_capacity;
+};
+
 class CUnkTableItem {
 public:
     void Unk0x0043fd40(int p_value);
+
+    int m_unk0x00[2];
+    DaviString m_name;         // 0x08
+    CUnkEntryRow m_entries;    // 0x0c
+    CUnkTableFactory* m_factory; // 0x18
 };
 
 class CUnkTableRefresher {
@@ -9672,9 +9793,20 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0043fd40
+// FUNCTION: KNIGHTRIDER 0x0043fd40
 void CUnkTableItem::Unk0x0043fd40(int p_value)
 {
+    CDaviSettingList* list = reinterpret_cast<CDaviSettingList*>(p_value);
+    int count = list->Unk0x004dc210(m_name.Text())
+                    ->Unk0x004dca10(DaviString::Format("%sCount", m_name.Text()).Text(), "0")
+                    ->Unk0x004dd850()
+                    .ToInt();
+    for (int i = 0; i < count; i++) {
+        CDaviRCPtr<CDaviRC> entry(m_factory->Unk0x04());
+        CDaviSettingCategory* category = list->Unk0x004dc210(DaviString::Format("%s%d", m_name.Text(), i).Text());
+        reinterpret_cast<CUnkBroadcaster*>(entry.Get())->Unk0x0043fb00(category);
+        m_entries.Add(entry);
+    }
 }
 
 // STUB: KNIGHTRIDER 0x0043ec50
