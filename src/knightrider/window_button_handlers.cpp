@@ -3,7 +3,7 @@
 #include "button_form.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
-#include <new>
+#include "davi_array.h"
 #include "int_property.h"
 #include "davi_string.h"
 
