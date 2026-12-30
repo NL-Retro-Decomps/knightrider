@@ -2667,10 +2667,107 @@ public:
     void Unk0x004bc640(int p_unk); // small_leaves2.cpp
 };
 
+struct CUnkSimStep {
+    char m_unk0x00[0x98];
+    int m_step; // 0x98
+};
+
+class CUnkFollowedBody {
+public:
+    void Unk0x004ccf60(); // phantom_follow.cpp
+
+    void Refresh()
+    {
+        if (m_step != m_world->m_step) {
+            Unk0x004ccf60();
+        }
+    }
+
+    char m_unk0x00[0x2c];
+    bool m_active; // 0x2c
+    char m_unk0x2d[0x68 - 0x2d];
+    int m_turn[9]; // 0x68
+    int m_place[3]; // 0x8c
+    char m_unk0x98[0xa4 - 0x98];
+    int m_step; // 0xa4
+    char m_unk0xa8[0xc0 - 0xa8];
+    CUnkSimStep* m_world; // 0xc0
+};
+
+class CUnkSimTarget {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void Unk0x60(float p_time, int p_flag);
+
+    char m_unk0x04[0x2c - 4];
+    int m_turn[9];  // 0x2c
+    int m_place[3]; // 0x50
+};
+
+class CUnkSimListener {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void Unk0x24(void* p_object);
+};
+
+struct CUnkSimEventInfo {
+    char m_unk0x00[0x48];
+    bool m_moves; // 0x48
+};
+
+struct CUnkSimEvent {
+    char m_unk0x00[0x0c];
+    CUnkSimEventInfo* m_info; // 0x0c
+};
+
+struct CUnkSimObject {
+    CUnkSimTarget* Target() { return m_hasTarget ? m_target : 0; }
+
+    char m_unk0x00[0x38];
+    CUnkSimListener* m_listener; // 0x38
+    int m_listening;             // 0x3c
+    char m_unk0x40[0x94 - 0x40];
+    bool m_hasTarget;        // 0x94
+    CUnkSimTarget* m_target; // 0x98
+    char m_unk0x9c[0xd8 - 0x9c];
+    CUnkFollowedBody* m_body; // 0xd8
+};
+
 class CDaviGameObjectSPOSimWait {
 public:
     void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
-    void* Unk0x004be470(void* p_unk);
+    void Unk0x004be470(void* p_unk);
 };
 
 struct CUnkFlagged {
@@ -2757,10 +2854,26 @@ void CUnkTimed::Unk0x0052b370(int p_state)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004be470
-void* CDaviGameObjectSPOSimWait::Unk0x004be470(void* p_unk)
+// FUNCTION: KNIGHTRIDER 0x004be470
+void CDaviGameObjectSPOSimWait::Unk0x004be470(void* p_unk)
 {
-    return 0;
+    if (!static_cast<CUnkSimEvent*>(p_unk)->m_info->m_moves) {
+        return;
+    }
+    CUnkSimObject* self = reinterpret_cast<CUnkSimObject*>(this);
+    CUnkFollowedBody* body = self->m_body;
+    if (!body || !body->m_active || !self->Target()) {
+        return;
+    }
+    body->Refresh();
+    memcpy(self->Target()->m_place, body->m_place, sizeof(body->m_place));
+    body = self->m_body;
+    body->Refresh();
+    memcpy(self->Target()->m_turn, body->m_turn, sizeof(body->m_turn));
+    self->Target()->Unk0x60(-1.0f, 1);
+    if (self->m_listener && self->m_target && self->m_listening == 1) {
+        self->m_listener->Unk0x24(this);
+    }
 }
 #pragma auto_inline(on)
 
