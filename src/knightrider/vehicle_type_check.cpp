@@ -13,11 +13,6 @@ struct CUnkTypedName {
     DaviString m_type; // 0x08
 };
 
-static inline CDaviIniFakeFile* OpenTextFile(const DaviString& p_name, const DaviString& p_text)
-{
-    return new CDaviIniFakeFile(p_name, p_text);
-}
-
 class CUnkTypeCheck {
 public:
     bool Unk0x004a2e40(void* p_node);
@@ -29,8 +24,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004a2e40
 bool CUnkTypeCheck::Unk0x004a2e40(void* p_node)
 {
-    CDaviIniFakeFile* file = OpenTextFile(Unk0x0048dda0(p_node),
-                                          reinterpret_cast<CUnkTextOfNode>(&Unk0x0048df10)(p_node));
+    CDaviIniFakeFile* file;
+    {
+        DaviString name = Unk0x0048dda0(p_node);
+        DaviString text = reinterpret_cast<CUnkTextOfNode>(&Unk0x0048df10)(p_node);
+        file = new CDaviIniFakeFile(name, text);
+    }
     DaviString type = reinterpret_cast<CDaviSettingList*>(file)
                           ->Unk0x004dc210("General")
                           ->Unk0x004dca10("Type", "None")
