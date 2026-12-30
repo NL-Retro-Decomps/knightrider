@@ -2,6 +2,7 @@
 // names of the parameters and members are ours. The first constructor is small enough for the compiler to
 // put it in place in the others, as the original does.
 
+#define DAVI_RC_CALLS_DELETE_THIS
 #include "davi_menu_node.h"
 #include "shared_bases.h"
 
@@ -16,6 +17,14 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004bdda0
 CDaviGameObjectType::CDaviGameObjectType(const DaviString& p_name)
     : m_unk0x04(0), m_name(p_name), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(false), m_unk0x15(false), m_unk0x30(0)
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004bdde0
+// CDaviGameObjectType::`scalar deleting destructor'
+
+// FUNCTION: KNIGHTRIDER 0x004bde50
+CDaviGameObjectType::~CDaviGameObjectType()
 {
 }
 
