@@ -919,7 +919,8 @@ public:
     CUnkNodeProperty* Unk0x0058c6f0(const void* p_type); // the engine's
 };
 
-extern int g_unk0x00659fd8;
+class CUnkChildType;
+extern CUnkChildType g_unk0x00659fd8; // child_removal.cpp
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004b7f70
