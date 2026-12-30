@@ -83,7 +83,6 @@ struct CUnkManagerList : public DaviArray<void*> {
     }
 };
 
-// VTABLE: KNIGHTRIDER 0x00615554
 class CRaceMenuManager {
 public:
     virtual ~CRaceMenuManager();

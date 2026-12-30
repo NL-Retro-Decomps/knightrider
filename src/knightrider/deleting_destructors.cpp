@@ -938,14 +938,6 @@ public:
     bool Unk0x004d2140(void* p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x004d1e50
-NiDaviPhysicsStreamable::~NiDaviPhysicsStreamable()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004d1e30
-// NiDaviPhysicsStreamable::`scalar deleting destructor'
-
 class CUnkActuator {
 public:
     virtual void V0();
