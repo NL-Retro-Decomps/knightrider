@@ -252,11 +252,15 @@ struct CUnkDedicatedRef {
     void* Get() const { return !m_proxy ? 0 : Object(); }
 };
 
+class CUnkAskingVehicle {
+public:
+    bool Unk0x004b9d20(); // level_node_and_log_methods.cpp
+};
+
 // name guessed
 class CAppGameObjectDedicated {
 public:
     bool Unk0x00529e80();
-    bool Unk0x004b9d20();
 
     char m_unk0x00[0x44];
     void* m_unk0x44; // 0x44
@@ -291,5 +295,5 @@ bool CAppGameObjectDedicated::Unk0x00529e80()
             || *reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd))) {
         return true;
     }
-    return Unk0x004b9d20();
+    return reinterpret_cast<CUnkAskingVehicle*>(this)->Unk0x004b9d20();
 }
