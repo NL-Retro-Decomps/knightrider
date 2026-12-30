@@ -4,6 +4,18 @@
 
 class CUnkChild;
 
+// The growth is written here as the original has it in place.
+template <>
+inline int DaviArray<CUnkChild*>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (m_count > extra ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
 struct CUnkHolder {
     char m_unk0x00[0xdc];
     DaviArray<CUnkChild*> m_children; // 0xdc
