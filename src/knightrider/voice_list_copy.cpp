@@ -39,9 +39,17 @@ public:
 };
 
 // The first row is made empty and then filled.
-class CUnkVoiceFirstRow : public CUnkVoiceTag, public DaviArray<IniUse*> {
+class CUnkTwiceTag : public CUnkVoiceTag {
 public:
-    CUnkVoiceFirstRow(const CUnkVoiceFirstRow& p_other) : CUnkVoiceTag(p_other)
+    CUnkTwiceTag(const CUnkTwiceTag& p_other) : CUnkVoiceTag(p_other)
+    {
+        *static_cast<CUnkVoiceTag*>(this) = p_other;
+    }
+};
+
+class CUnkVoiceFirstRow : public CUnkTwiceTag, public DaviArray<IniUse*> {
+public:
+    CUnkVoiceFirstRow(const CUnkVoiceFirstRow& p_other) : CUnkTwiceTag(p_other)
     {
         reinterpret_cast<CUnkWordList*>(this)->Unk0x004d6770(reinterpret_cast<const CUnkWordList&>(p_other));
     }
@@ -112,6 +120,56 @@ class CUnkSixteenRows {
 public:
     ~CUnkSixteenRows();
 };
+
+class CUnkFlaggedPairs {
+public:
+    CUnkFlaggedPairs(const CUnkFlaggedPairs& p_other); // leaf_methods_three.cpp
+
+    char m_unk0x00[0xc];
+};
+
+// The first row copies its empty base twice.
+class CUnkMovedFirstRow : public CUnkTwiceTag, public CUnkPairsCopy {
+};
+
+// A second kind of item of the same size and destructor: three rows like the others and thirteen
+// whose copy is a call.
+class CUnkMovedItem {
+public:
+    CUnkMovedFirstRow m_first; // 0x00
+    CUnkVoiceRow m_row1;       // 0x0c
+    CUnkVoiceRow m_row2;       // 0x18
+    CUnkFlaggedPairs m_row3;   // 0x24
+    CUnkFlaggedPairs m_row4;
+    CUnkFlaggedPairs m_row5;
+    CUnkFlaggedPairs m_row6;
+    CUnkFlaggedPairs m_row7;
+    CUnkFlaggedPairs m_row8;
+    CUnkFlaggedPairs m_row9;
+    CUnkFlaggedPairs m_row10;
+    CUnkFlaggedPairs m_row11;
+    CUnkFlaggedPairs m_row12;
+    CUnkFlaggedPairs m_row13;
+    CUnkFlaggedPairs m_row14;
+    CUnkFlaggedPairs m_row15; // 0xb4
+    int m_unk0xc0;
+    int m_unk0xc4;
+    int m_unk0xc8;
+    int m_unk0xcc;
+    int m_unk0xd0;
+    int m_unk0xd4;
+};
+
+// Moves a range of such items.
+// FUNCTION: KNIGHTRIDER 0x004d67d0
+CUnkMovedItem* Unk0x004d67d0(CUnkMovedItem* p_first, CUnkMovedItem* p_last, CUnkMovedItem* p_target)
+{
+    for (; p_first != p_last; p_first++, p_target++) {
+        new (p_target) CUnkMovedItem(*p_first);
+        reinterpret_cast<CUnkSixteenRows*>(p_first)->~CUnkSixteenRows();
+    }
+    return p_target;
+}
 
 class CUnkVoiceItems : public CUnkVoiceTag {
 public:
