@@ -377,12 +377,28 @@ public:
     virtual ~CAppOverlayControllerKittInfo();
 };
 
-class CDaviCameraController {
-public:
-    virtual ~CDaviCameraController();
+class CFixedProperty : public CDaviRC {};
+
+struct CUnkNumberedName {
+    DaviString m_name; // 0x00
+    int m_number;      // 0x04
 };
 
-// STUB: KNIGHTRIDER 0x0041dd80
+class CDaviCameraController : public CDaviObjectVirtual {
+public:
+    virtual ~CDaviCameraController();
+
+    int m_unk0x04;
+    DaviString m_name;          // 0x08
+    DaviArray<int> m_unk0x0c;   // 0x0c
+    int m_unk0x18[3];
+    DaviArray<int> m_unk0x24;   // 0x24
+    int m_unk0x30[3];
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x3c; // 0x3c
+    DaviArray<CUnkNumberedName> m_unk0x48;            // 0x48
+};
+
+// FUNCTION: KNIGHTRIDER 0x0041dd80
 CDaviCameraController::~CDaviCameraController()
 {
 }
@@ -481,7 +497,68 @@ CKRVehicleController::~CKRVehicleController()
 // SYNTHETIC: KNIGHTRIDER 0x00432e10
 // CKRVehicleController::`scalar deleting destructor'
 
-class CAppCameraPropertyStaticMiniMap {
+// An object that is deleted without its count being marked first.
+class CUnkCameraShared {
+public:
+    virtual ~CUnkCameraShared();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkCameraSharedPointer {
+    ~CUnkCameraSharedPointer()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkCameraShared* m_object;
+};
+
+// The object a pointer of a camera refers to, and what stands between them.
+class CUnkCameraTarget {
+public:
+    virtual void Delete(int p_flags);
+
+    CDaviRC* m_proxy; // 0x04
+};
+
+class CUnkCameraProxy : public CDaviRC {
+public:
+    CUnkCameraTarget* m_object; // 0x08
+};
+
+// A pointer that has its object deleted when only one other still keeps it.
+struct CUnkCameraTargetPointer {
+    ~CUnkCameraTargetPointer()
+    {
+        if (m_proxy.Get() && m_proxy->m_object) {
+            CUnkCameraTarget* object = m_proxy->m_object;
+            if (object->m_proxy && object->m_proxy->Refs() - 1 == 1) {
+                object->Delete(1);
+            }
+        }
+    }
+
+    CDaviRCPtr<CUnkCameraProxy> m_proxy; // 0x00
+};
+
+class CDaviNiScene {
+public:
+    virtual ~CDaviNiScene(); // counted_constructors_two.cpp
+
+    char m_unk0x04[0x30 - 0x04];
+};
+
+class CAppCameraPropertyStaticMiniMap : public CDaviCameraPropertyStatic {
 public:
     class CTargetVisual {
     public:
@@ -489,9 +566,20 @@ public:
     };
 
     virtual ~CAppCameraPropertyStaticMiniMap();
+
+    int m_unk0x0c;
+    CUnkCameraTargetPointer m_target;  // 0x10
+    CDaviRCPtr<CDaviRC> m_unk0x14;     // 0x14
+    CDaviNiScene m_scene;              // 0x18
+    CUnkCameraSharedPointer m_unk0x48; // 0x48
+    CUnkCameraSharedPointer m_unk0x4c;
+    CUnkCameraSharedPointer m_unk0x50;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x54; // 0x54
+    char m_unk0x60[0x84 - 0x60];
+    CUnkCameraSharedPointer m_unk0x84; // 0x84
 };
 
-// STUB: KNIGHTRIDER 0x004336e0
+// FUNCTION: KNIGHTRIDER 0x004336e0
 CAppCameraPropertyStaticMiniMap::~CAppCameraPropertyStaticMiniMap()
 {
 }
@@ -790,14 +878,28 @@ CDaviMouseDevice::~CDaviMouseDevice()
 // SYNTHETIC: KNIGHTRIDER 0x004c8ce0
 // CDaviMouseDevice::`scalar deleting destructor'
 
+class CUnk0x004c6ce0 {
+public:
+    void Unk0x004c6ce0(); // small_forwards.cpp
+};
+
 class CDaviInputManager {
 public:
     virtual ~CDaviInputManager();
+
+    DaviArray<int> m_unk0x04; // 0x04
+    DaviArray<int> m_unk0x10; // 0x10
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x1c; // 0x1c
+    int m_unk0x28;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x2c; // 0x2c
+    int m_unk0x38;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x3c; // 0x3c
 };
 
-// STUB: KNIGHTRIDER 0x004c6ad0
+// FUNCTION: KNIGHTRIDER 0x004c6ad0
 CDaviInputManager::~CDaviInputManager()
 {
+    reinterpret_cast<CUnk0x004c6ce0*>(this)->Unk0x004c6ce0();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004c6ab0
@@ -1072,12 +1174,42 @@ NiParticleSystemNode::~NiParticleSystemNode()
 // SYNTHETIC: KNIGHTRIDER 0x004e32d0
 // NiParticleSystemNode::`scalar deleting destructor'
 
-class CEffectParticleNiCache {
+class CUnkChainedTable {
 public:
-    virtual ~CEffectParticleNiCache();
+    void Unk0x004fb1c0(); // chained_table.cpp
 };
 
-// STUB: KNIGHTRIDER 0x004f20d0
+// VTABLE: KNIGHTRIDER 0x00613f20
+class CUnkOwnedTable {
+public:
+    virtual void Unk0x00();
+
+    ~CUnkOwnedTable()
+    {
+        reinterpret_cast<CUnkChainedTable*>(this)->Unk0x004fb1c0();
+        operator delete(m_chains);
+    }
+
+    int m_count;
+    int m_size;
+    void* m_chains; // 0x0c
+};
+
+// VTABLE: KNIGHTRIDER 0x006145bc
+class CEffectParticleNiCache : public CDaviObjectVirtual {
+public:
+    virtual ~CEffectParticleNiCache();
+
+    int m_unk0x04;
+    CDaviRCPtr<CDaviRC> m_unk0x08; // 0x08
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x0c;    // 0x0c
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x10;    // 0x10
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x14[16]; // 0x14
+    CDaviRCPtr<CUnkPlainCounted> m_unk0x54;    // 0x54
+    CUnkOwnedTable m_unk0x58;      // 0x58
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f20d0
 CEffectParticleNiCache::~CEffectParticleNiCache()
 {
 }

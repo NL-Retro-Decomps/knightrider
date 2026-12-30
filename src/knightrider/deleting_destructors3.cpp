@@ -397,14 +397,42 @@ CAppMenuManager::~CAppMenuManager()
 // SYNTHETIC: KNIGHTRIDER 0x0053ad50
 // CAppMenuManager::`scalar deleting destructor'
 
-class CRaceMenuWindowBaseType {
+class CDaviObjectNoCopy {
 public:
-    virtual ~CRaceMenuWindowBaseType();
+    virtual ~CDaviObjectNoCopy(); // deleting_destructors.cpp
 };
 
-// STUB: KNIGHTRIDER 0x0051de00
+class CUnkMenuShared {
+public:
+    virtual ~CUnkMenuShared();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CRaceMenuWindowBaseType : public CDaviGameObjectType {
+public:
+    virtual ~CRaceMenuWindowBaseType();
+
+    int m_unk0x34;                        // 0x34
+    int m_unk0x38;
+    DaviString m_name;                    // 0x3c
+    CDaviRCPtr<CUnkMenuShared> m_unk0x40; // 0x40
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051de00
 CRaceMenuWindowBaseType::~CRaceMenuWindowBaseType()
 {
+    reinterpret_cast<CDaviObjectNoCopy*>(this)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
+    m_unk0x34 = 0;
+    m_unk0x40 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0051dde0
