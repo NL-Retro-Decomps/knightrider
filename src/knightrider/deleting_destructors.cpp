@@ -432,19 +432,6 @@ CDaviCameraPropertyDynamicFollowStatic::~CDaviCameraPropertyDynamicFollowStatic(
 // SYNTHETIC: KNIGHTRIDER 0x0041f4d0
 // CDaviCameraPropertyDynamicFollowStatic::`scalar deleting destructor'
 
-class CGOSpawner {
-public:
-    virtual ~CGOSpawner();
-};
-
-// STUB: KNIGHTRIDER 0x00425fc0
-CGOSpawner::~CGOSpawner()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00425fa0
-// CGOSpawner::`scalar deleting destructor'
-
 class CForceSystem {
 public:
     virtual ~CForceSystem();
@@ -1074,19 +1061,6 @@ NiParticleSystemNode::~NiParticleSystemNode()
 
 // SYNTHETIC: KNIGHTRIDER 0x004e32d0
 // NiParticleSystemNode::`scalar deleting destructor'
-
-class CRaceGameLevel {
-public:
-    virtual ~CRaceGameLevel();
-};
-
-// STUB: KNIGHTRIDER 0x004e7c90
-CRaceGameLevel::~CRaceGameLevel()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004e7c70
-// CRaceGameLevel::`scalar deleting destructor'
 
 class CEffectParticleNiCache {
 public:
