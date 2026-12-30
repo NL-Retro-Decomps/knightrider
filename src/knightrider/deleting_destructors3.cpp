@@ -375,14 +375,6 @@ public:
     virtual ~CRaceMenuManager();
 };
 
-// STUB: KNIGHTRIDER 0x0051be90
-CRaceMenuManager::~CRaceMenuManager()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0051be70
-// CRaceMenuManager::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00616a48
 class CAppMenuManager : public CRaceMenuManager {
 public:
