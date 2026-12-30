@@ -818,18 +818,28 @@ CDaviIOAction::CDaviIOAction() : m_name(""), m_id(-1)
 {
 }
 
+// Its clearing is a call in the original (menu_properties.cpp).
+template <>
+void DaviArray<CUnkMenuValue>::Clear(bool p_free);
+
+// One binding of an action: a row of its own.
+struct CUnkBindingRow {
+    DaviArray<CUnkMenuValue> m_values;
+};
+
 // VTABLE: KNIGHTRIDER 0x00613434
 class CDaviBindedAction : public CDaviIOAction {
 public:
     CDaviBindedAction();
 
-    int m_unk0x10;
-    int m_unk0x14;
-    int m_unk0x18;
+    DaviArray<CUnkBindingRow> m_bindings; // 0x10
 };
 
+// SYNTHETIC: KNIGHTRIDER 0x004c5e70
+// CDaviBindedAction::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004c5e50
-CDaviBindedAction::CDaviBindedAction() : m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
+CDaviBindedAction::CDaviBindedAction()
 {
 }
 
