@@ -184,3 +184,64 @@ CameraTargetState* CUnkCarCamera::Unk0x00406cb0(void* p_context)
     }
     return m_car.m_object ? reinterpret_cast<CameraTargetState*>(m_car.m_object->m_object) : 0;
 }
+
+class CDaviGameState;
+
+class CUnk0x004c5b50 {
+public:
+    void Unk0x004c5b50(CFixedProperty* p_value); // leaf_methods_assignments.cpp: holds it
+};
+
+// A reference that keeps a thing for as long as it lives.
+struct CUnkKeptRef {
+    CUnkKeptRef(const CDaviRCPtr<CFixedProperty>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkKeptRef()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CFixedProperty* m_object; // 0x00
+};
+
+typedef CUnkCarPtr (CDaviObjectWithRefProp::*CUnkGetCarPtr)();
+
+// The game object that shows what another object refers to.
+class CUnkShownObject {
+public:
+    void Unk0x004b7c90(bool p_attached);                   // leaf_methods_three.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004e74f0(CDaviObjectWithRefProp* p_source);
+
+    char m_unk0x00[0x94];
+    bool m_loaded;          // 0x94
+    CDaviGameState* m_node; // 0x98
+    char m_unk0x9c[0x2a4 - 0x9c];
+    CFixedProperty* m_held; // 0x2a4
+};
+
+// Takes the thing another object refers to, or lets go of it, and shows the result.
+// FUNCTION: KNIGHTRIDER 0x004e74f0
+void CUnkShownObject::Unk0x004e74f0(CDaviObjectWithRefProp* p_source)
+{
+    CFixedProperty*& held = m_held;
+    if (!p_source) {
+        if (held) {
+            held->Release();
+        }
+        held = 0;
+    }
+    else {
+        CUnkKeptRef found(
+            (p_source->*reinterpret_cast<CUnkGetCarPtr>(&CDaviObjectWithRefProp::Unk0x004da710))().m_ref);
+        reinterpret_cast<CUnk0x004c5b50*>(&held)->Unk0x004c5b50(found.m_object);
+    }
+    Unk0x004b7c90(false);
+    Unk0x004b7820(m_loaded ? m_node : 0, 0);
+}
