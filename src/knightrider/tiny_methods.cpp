@@ -362,7 +362,6 @@ public:
     CUnkFlagPath* m_path; // 0x14
 };
 
-// Does not match yet: the width of one mask.
 // FUNCTION: KNIGHTRIDER 0x004bc670
 bool CUnkFlagUser::Unk0x004bc670() const
 {
@@ -372,7 +371,8 @@ bool CUnkFlagUser::Unk0x004bc670() const
     if (!m_path->m_ready) {
         return false;
     }
-    return static_cast<unsigned char>(m_path->m_holder->m_word->m_flags & 0xc) != 4;
+    int flags = m_path->m_holder->m_word->m_flags;
+    return ((unsigned char)flags & 0xc) != 4 ? true : false;
 }
 
 struct CUnkColour {
