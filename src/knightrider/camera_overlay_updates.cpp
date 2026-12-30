@@ -4,6 +4,8 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "davi_rc_ptr.h"
+
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp
 
 class CUnkPreFovPlayer {
@@ -28,8 +30,38 @@ struct CUnkTexturePoint {
     float m_v;
 };
 
+// A counted object released with `delete this` when its count reaches zero.
+class CUnkPlainRef2 { // name guessed
+public:
+    virtual ~CUnkPlainRef2();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// Slot 11 tells the object's place in the table.
+class CUnkPlacedRef2 : public CUnkPlainRef2 { // name guessed
+public:
+    virtual void V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28();
+    virtual int V2c();
+};
+
+class CUnk0x0056f730 {
+public:
+    void Unk0x0056f730(); // leaf_methods_three.cpp
+};
+
 struct CUnkOverlayShape {
-    char m_unk0x00[0x14];
+    char m_unk0x00[0x08];
+    CDaviRCPtr<CUnkPlainRef2>* m_items; // 0x08
+    char m_unk0x0c[0x14 - 0x0c];
     CUnkTexturePoint* m_points; // 0x14
     char m_unk0x18[0x1c - 0x18];
     unsigned char m_changed; // 0x1c
@@ -43,9 +75,13 @@ struct CUnkNightTarget {
 class CAppCameraPropertyStaticKnightVision : public CDaviCameraPropertyStatic {
 public:
     void Unk0x00404ca0(void* p_context);
+    void Unk0x00404d30(void* p_context, int p_state);
 
-    char m_unk0x10[0x24 - 0x10];
-    CUnkOverlayShape* m_noise; // 0x24
+    char m_unk0x10[0x18 - 0x10];
+    CUnkPlacedRef2* m_unk0x18;    // 0x18
+    char m_unk0x1c[0x20 - 0x1c];
+    CUnk0x0056f730* m_unk0x20;    // 0x20
+    CUnkOverlayShape* m_noise;    // 0x24
     char m_unk0x28[0x34 - 0x28];
     float m_width;  // 0x34
     float m_height; // 0x38
@@ -69,6 +105,23 @@ void CAppCameraPropertyStaticKnightVision::Unk0x00404ca0(void* p_context)
         points[3].m_u = u;
         points[3].m_v = v + m_height;
         m_noise->m_changed |= 4;
+    }
+}
+
+// Places the current object in the noise table, then plays the sound twice.
+// FUNCTION: KNIGHTRIDER 0x00404d30
+void CAppCameraPropertyStaticKnightVision::Unk0x00404d30(void* p_context, int p_state)
+{
+    CUnkNightTarget* target = reinterpret_cast<CUnkNightTarget*>(Unk0x004076e0(p_context));
+    if (target->m_dark && p_state == 1) {
+        CUnkOverlayShape* noise = m_noise;
+        CUnkPlacedRef2* item = m_unk0x18;
+        CDaviRCPtr<CUnkPlainRef2>* items = noise->m_items;
+        if (item) {
+            items[item->V2c() + 2] = item;
+        }
+        m_unk0x20->Unk0x0056f730();
+        m_unk0x20->Unk0x0056f730();
     }
 }
 
