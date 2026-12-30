@@ -8318,10 +8318,17 @@ public:
     char m_unk0x00[0x14];
 };
 
+struct CUnkTypeName {
+    int m_unk0x00;
+    DaviString m_name; // 0x04
+};
+
 class CUnkForceTarget {
 public:
-    void Unk0x004cacb0(void* p_type);
+    bool Unk0x004cacb0(void* p_type);
     int Unk0x004ccaa0(const DaviString& p_name);
+
+    CUnkGrowingNumbers m_types; // 0x00
 };
 
 struct CUnkForceHolder {
@@ -8353,9 +8360,23 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004cacb0
-void CUnkForceTarget::Unk0x004cacb0(void* p_type)
+// FUNCTION: KNIGHTRIDER 0x004cacb0
+bool CUnkForceTarget::Unk0x004cacb0(void* p_type)
 {
+    int different = 1;
+    for (int i = 0; i < m_types.m_count; i++) {
+        different = _strcmpi(
+            reinterpret_cast<CUnkTypeName*>(m_types.m_items[i])->m_name.Text(),
+            static_cast<CUnkTypeName*>(p_type)->m_name.Text());
+        if (!different) {
+            break;
+        }
+    }
+    if (!different) {
+        return false;
+    }
+    m_types.Add(reinterpret_cast<const int&>(p_type));
+    return true;
 }
 
 // STUB: KNIGHTRIDER 0x004ccaa0
