@@ -37,3 +37,6 @@
 
 // LIBRARY: KNIGHTRIDER 0x00559da0
 // __vsnprintf
+
+// LIBRARY: KNIGHTRIDER 0x00557dfb
+// _srand

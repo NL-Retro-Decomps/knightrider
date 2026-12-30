@@ -42,9 +42,9 @@ public:
     char m_unk0x00[0x30];
 };
 
-class CUnkCollisionPart0x0050c410 {
+class CVehicleDamageRegistration {
 public:
-    CUnkCollisionPart0x0050c410();
+    CVehicleDamageRegistration();
 
     char m_unk0x00[0x224];
 };
@@ -57,7 +57,7 @@ public:
 
     void* m_vehicle;                       // 0x04
     CUnkCollisionPart0x0050c3d0 m_unk0x08; // 0x08
-    CUnkCollisionPart0x0050c410 m_unk0x38; // 0x38
+    CVehicleDamageRegistration m_unk0x38; // 0x38
     float m_unk0x25c;
     int m_unk0x260;
     bool m_unk0x264;
@@ -99,11 +99,6 @@ CUnkCollisionPart0x0050c3d0::CUnkCollisionPart0x0050c3d0()
     state->m_unk0x24 = 1.0f;
     state->m_unk0x28 = 1.0f;
     state->m_unk0x2c = 1.0f;
-}
-
-// STUB: KNIGHTRIDER 0x0050c410
-CUnkCollisionPart0x0050c410::CUnkCollisionPart0x0050c410()
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x00491130
