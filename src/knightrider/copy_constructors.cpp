@@ -1,6 +1,8 @@
 // Constructors with the same shape as ones matched elsewhere. CGOSafepointTrigger, CEffectAnimatedCorona and
 // CDaviStringPool are the game's names (from their RTTI); parameter types and members are ours.
 
+#include <string.h>
+
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
 #include "davi_sorted_array.h"
@@ -101,10 +103,10 @@ public:
 // CDaviStringPool::`scalar deleting destructor'
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e10f0
+// FUNCTION: KNIGHTRIDER 0x004e10f0
 int CompareUnk0x004e10f0(DaviString p_item, const DaviString& p_name)
 {
-    return 0;
+    return strcmp(p_item.Text(), p_name.Text());
 }
 #pragma auto_inline(on)
 

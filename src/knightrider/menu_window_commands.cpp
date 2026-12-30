@@ -71,11 +71,15 @@ public:
     virtual bool Unk0xb8();
     virtual bool Unk0xbc();
     virtual bool Unk0xc0();
+    virtual bool Unk0xc4();
+    virtual bool Unk0xc8();
+    virtual void Unk0xcc(int p_unk);
 
     bool Unk0x0053e2a0(CUnkKeyEvent* p_event, void* p_other);
     bool Unk0x00550e20(void* p_other, CUnkKeyEvent* p_event, int p_unk);
     bool Unk0x00550e90(CUnkKeyEvent* p_event);
     void Unk0x005508b0();
+    void Unk0x00551070(short p_key, int p_value); // options_controls.cpp
     void Unk0x00551260();
 
     char m_unk0x04[0x884 - 4];
@@ -103,14 +107,35 @@ bool CUnkControlsForm::Unk0x0053e2a0(CUnkKeyEvent* p_event, void* p_other)
     return done;
 }
 
+extern const unsigned short g_unk0x00613400;
+
+class CUnkKeyOwner {
+public:
+    bool Unk0x00550fb0(short p_type, int p_value) const; // small_fills.cpp
+};
+
+class CUnkCodeFilter {
+public:
+    bool Unk0x00550f40(int p_code); // quad_and_compare_helpers.cpp
+};
+
 class CLeaf0x00550f10 {
 public:
     void Unk0x00550f10(); // leaf_getters_100c.cpp
 };
 
-// STUB: KNIGHTRIDER 0x00550e90
+// FUNCTION: KNIGHTRIDER 0x00550e90
 bool CUnkControlsForm::Unk0x00550e90(CUnkKeyEvent* p_event)
 {
+    Unk0xcc(0);
+    int command = p_event->m_data->m_command;
+    if (command >= 0x7d3 && command <= 0x7f6) {
+        if (!reinterpret_cast<CUnkKeyOwner*>(this)->Unk0x00550fb0(g_unk0x00613400, command - 0x7d0)) {
+            Unk0xcc(0);
+            Unk0x00551070(g_unk0x00613400, p_event->m_data->m_command - 0x7d0);
+        }
+        return reinterpret_cast<CUnkCodeFilter*>(this)->Unk0x00550f40(p_event->m_data->m_command);
+    }
     return false;
 }
 
