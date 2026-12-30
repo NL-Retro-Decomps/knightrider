@@ -3630,17 +3630,13 @@ public:
 class CUnkStepperSet {
 public:
     void Unk0x004c6f00(int p_value);
-    void Unk0x004c6dc0();
+    void Unk0x004c6dc0(); // stepper_set_gather.cpp
 
     char m_unk0x00[0x10];
     DaviArray<CUnkStepper*> m_steppers; // 0x10
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004c6dc0
-void CUnkStepperSet::Unk0x004c6dc0()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004c6f00
