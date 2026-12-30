@@ -40,6 +40,7 @@ public:
 class CAppGameObjectDedicated : public CRaceGameObjectEntity {
 public:
     CAppGameObjectDedicated(void* p_unk, CAppGameObjectDedicatedType* p_type);
+    virtual ~CAppGameObjectDedicated(); // dedicated_object_end.cpp
 
     bool m_unk0xd0;
     bool m_unk0xd1;
