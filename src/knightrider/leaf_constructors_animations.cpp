@@ -6,9 +6,11 @@
 
 class CDaviGameObjectIntroCameraAnimationType;
 
+class CDaviRaceGameObjectAnimationType;
+
 class CDaviRaceGameObjectAnimation {
 public:
-    CDaviRaceGameObjectAnimation(void* p_first, void* p_second);
+    CDaviRaceGameObjectAnimation(void* p_unk, CDaviRaceGameObjectAnimationType* p_type);
     virtual ~CDaviRaceGameObjectAnimation();
 
     char m_unk0x04[0xc0];
@@ -30,7 +32,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0043ada0
 CDaviGameObjectIntroCameraAnimation::CDaviGameObjectIntroCameraAnimation(
     void* p_unk, CDaviGameObjectIntroCameraAnimationType* p_type)
-    : CDaviRaceGameObjectAnimation(p_unk, p_type), m_unk0xc4(0), m_unk0xc8(false), m_unk0xcc(0), m_unk0xd0("None"),
+    : CDaviRaceGameObjectAnimation(p_unk, reinterpret_cast<CDaviRaceGameObjectAnimationType*>(p_type)),
+      m_unk0xc4(0), m_unk0xc8(false), m_unk0xcc(0), m_unk0xd0("None"),
       m_unk0xd4(0), m_unk0xd8(0)
 {
 }
