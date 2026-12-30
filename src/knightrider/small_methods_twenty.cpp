@@ -217,25 +217,25 @@ DaviString* CDaviMenuControlButton::Unk0x004929c0(DaviString* p_out, int p_index
 // name guessed
 class CDaviMenuControlProgressItem {
 public:
-    DaviString* Unk0x0049c9b0(DaviString* p_out, int p_index);
+    DaviString Unk0x0049c9b0(int p_index);
 
     char m_unk0x00[0x248];
     char m_unk0x248; // flags, indexed by p_index
 };
 
 // FUNCTION: KNIGHTRIDER 0x0049c9b0
-DaviString* CDaviMenuControlProgressItem::Unk0x0049c9b0(DaviString* p_out, int p_index)
+DaviString CDaviMenuControlProgressItem::Unk0x0049c9b0(int p_index)
 {
     if (((char*)this + 0x114)[p_index] && ((char*)this + 0x248)[p_index]) {
-        return new (p_out) DaviString(CUnkStatics0x0049c090::s_unk0x0065a914);
+        return CUnkStatics0x0049c090::s_unk0x0065a914;
     }
     if (((char*)this + 0x174)[p_index]) {
         if (((char*)this + 0x114)[p_index]) {
-            return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065aa14);
+            return CUnkStatics0x00491270::s_unk0x0065aa14;
         }
-        return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065a920);
+        return CUnkStatics0x00491270::s_unk0x0065a920;
     }
-    return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065a940);
+    return CUnkStatics0x00491270::s_unk0x0065a940;
 }
 
 // name guessed
