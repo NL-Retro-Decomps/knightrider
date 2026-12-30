@@ -57,15 +57,32 @@ void CAppCameraPropertyStaticMissionResultView::Unk0x0040b460(int p_unused, int 
     }
 }
 
+struct CUnkKittSink { // name guessed
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10(int p_first, int p_second);
+};
+
+class CUnkVoiceRestarter {
+public:
+    void Unk0x0041c480();
+};
+
 class CAppCameraPropertyStaticKittInfo {
 public:
     void Unk0x00404aa0(int p_unk);
+    void Unk0x00404ae0(int p_first, int p_message); // name guessed
 
 private:
     void Unk0x00404510(int p_unk);
 
     char m_unk0x04[0x8];
     bool m_unk0x0c;
+    char m_unk0x0d[0xb];
+    CUnkKittSink* m_unk0x18;       // name guessed
+    CUnkVoiceRestarter* m_unk0x1c; // name guessed
 
 public:
     virtual ~CAppCameraPropertyStaticKittInfo();
@@ -76,6 +93,15 @@ void CAppCameraPropertyStaticKittInfo::Unk0x00404aa0(int p_unk)
 {
     if (!m_unk0x0c) {
         Unk0x00404510(p_unk);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00404ae0
+void CAppCameraPropertyStaticKittInfo::Unk0x00404ae0(int p_first, int p_message)
+{
+    if (p_message == 1) {
+        m_unk0x18->Unk0x10(p_first, 1);
+        m_unk0x1c->Unk0x0041c480();
     }
 }
 
