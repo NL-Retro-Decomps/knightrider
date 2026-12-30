@@ -3,7 +3,9 @@
 // names (from its RTTI) and are not declared here; the names below are ours.
 
 #include <math.h>
+#include <string.h>
 
+#include "davi_array.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -157,22 +159,104 @@ public:
     virtual int Unk0x14();
 };
 
+// The two type names are the game's (from its RTTI).
+class CDaviGameObjectType {
+public:
+    virtual ~CDaviGameObjectType();
+};
+
+class CVehicleDetectionPhantomObjectType : public CDaviGameObjectType {};
+
+class CUnk0x004b5270 {
+public:
+    void* Unk0x004b5270(const DaviString& p_name); // name_lookups.cpp
+};
+
+class CUnk0x0050d100 {
+public:
+    void* Unk0x0050d100(); // trivial_methods.cpp: the objects of the type
+};
+
+struct CUnkPhantomInfo {
+    char m_unk0x00[0xf0];
+    DaviString m_name; // 0xf0
+};
+
+struct CUnkPhantom {
+    char m_unk0x00[8];
+    CUnkPhantomInfo* m_info; // 0x08
+};
+
+struct CUnkPhantomRow {
+    CUnkPhantom** m_items; // 0x00
+    int m_count;           // 0x04
+};
+
+struct CUnkPassedRow {
+    __forceinline void Add(int p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            int* items = static_cast<int*>(operator new(capacity * sizeof(int)));
+            int* to = items;
+            int* end = m_items + m_count;
+            for (int* from = m_items; from != end; from++, to++) {
+                new (to) int(*from);
+            }
+            operator delete(m_items);
+            m_items = items;
+            m_capacity = capacity;
+        }
+        new (m_items + m_count) int(p_item);
+        m_count++;
+    }
+
+    int* m_items;   // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+};
+
 class CUnkStartedOnce {
 public:
     void Unk0x00508da0(CUnkStartedFrom* p_from);
     void Unk0x005092d0(CUnkStartedFrom* p_from);
 
-    char m_unk0x00[0x34];
-    bool m_started; // 0x34
-    char m_unk0x35[0x48 - 0x35];
+    char m_unk0x00[0x30];
+    int m_checkpoints; // 0x30
+    bool m_started;    // 0x34
+    char m_unk0x35[0x38 - 0x35];
+    CUnkPassedRow m_passed; // 0x38
+    char m_unk0x44[0x48 - 0x44];
     int m_value; // 0x48
     char m_unk0x4c[0x68 - 0x4c];
     int m_count; // 0x68
 };
 
-// STUB: KNIGHTRIDER 0x005092d0
+// Counts the checkpoints and marks the start as passed.
+// FUNCTION: KNIGHTRIDER 0x005092d0
 void CUnkStartedOnce::Unk0x005092d0(CUnkStartedFrom* p_from)
 {
+    CVehicleDetectionPhantomObjectType* type =
+        dynamic_cast<CVehicleDetectionPhantomObjectType*>(static_cast<CDaviGameObjectType*>(
+            reinterpret_cast<CUnk0x004b5270*>(p_from)->Unk0x004b5270("VehicleDetectionPhantomObject")));
+    CUnkPhantomRow* phantoms =
+        static_cast<CUnkPhantomRow*>(reinterpret_cast<CUnk0x0050d100*>(type)->Unk0x0050d100());
+    for (int i = 0; i < phantoms->m_count; i++) {
+        if (!_strcmpi(phantoms->m_items[i]->m_info->m_name.Text(), "CheckPoint")) {
+            m_checkpoints++;
+        }
+    }
+    for (int j = 0; j <= m_checkpoints; j++) {
+        if (j < 1) {
+            m_passed.Add(1);
+        }
+        else {
+            m_passed.Add(0);
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00508da0
