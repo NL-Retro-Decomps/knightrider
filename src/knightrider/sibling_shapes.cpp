@@ -1243,11 +1243,10 @@ struct CUnkPlaceRequest {
     CUnkPlaceOwner* m_owner; // 0x08
 };
 
-int __stdcall Unk0x004180e0(int p_level); // small_arrays.cpp
-
 class CUnkPlaceSaver {
 public:
     void Unk0x00417b70(const CUnkPlaceRequest* p_request);
+    int Unk0x004180e0(int p_level); // small_arrays.cpp
 
     char m_unk0x00[0x120];
     int m_unk0x120;
