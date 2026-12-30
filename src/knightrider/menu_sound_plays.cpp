@@ -77,6 +77,40 @@ public:
     DaviString m_clicked; // 0x0c
 };
 
+struct CUnkTextRecord;
+
+struct CUnkSourceHandle {
+    CUnkSourceHandle(int p_index) : m_index(p_index) {}
+
+    int m_index;
+};
+
+class CUnkSources {
+public:
+    CUnkSourceHandle Unk0x004d2c10(const CUnkTextRecord& p_record, bool p_first,
+                                   bool p_second); // table_counts_and_sources.cpp
+};
+
+class CUnkSoundStarter {
+public:
+    CUnkSourceHandle Unk0x00415a60(const DaviString& p_name);
+};
+
+// Makes a source for the sound of that name; -1 when there is no such sound.
+// Does not match yet: the original keeps the -1 in a register.
+// FUNCTION: KNIGHTRIDER 0x00415a60
+CUnkSourceHandle CUnkSoundStarter::Unk0x00415a60(const DaviString& p_name)
+{
+    CUnkSourceHandle none(-1);
+    CUnkNamedSound* sound = Unk0x0065bbf0Sound(p_name);
+    if (sound) {
+        const char* entry = reinterpret_cast<const char*>(Unk0x0065b5f4Sound(sound->m_index));
+        return reinterpret_cast<CUnkSources*>(g_unk0x0065b5f4)
+            ->Unk0x004d2c10(*reinterpret_cast<const CUnkTextRecord*>(entry + 4), false, false);
+    }
+    return none;
+}
+
 // FUNCTION: KNIGHTRIDER 0x0053b7a0
 bool CUnkMenuSounds::Unk0x0053b7a0(const DaviString& p_name)
 {
