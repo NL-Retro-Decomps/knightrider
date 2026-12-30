@@ -100,6 +100,35 @@ int Unk0x0050e630()
     return g_unk0x00640b4c;
 }
 
+struct CUnkSoundHandle {
+    CUnkSoundHandle() {}
+    CUnkSoundHandle(const CUnkSoundHandle& p_other) : m_sound(p_other.m_sound) {}
+
+    int m_sound;
+};
+
+class CUnkScriptSpeaker {
+public:
+    CUnkScriptSpeaker(); // mission_compiler.cpp
+    CUnkSoundHandle Unk0x004e8550(const DaviString& p_name);
+
+    static CUnkScriptSpeaker* Get()
+    {
+        extern CUnkScriptSpeaker* g_unk0x0065bbf0;
+        if (!g_unk0x0065bbf0) {
+            g_unk0x0065bbf0 = new CUnkScriptSpeaker;
+        }
+        return g_unk0x0065bbf0;
+    }
+
+    char m_unk0x00[0x50];
+};
+
+class CUnkMenuSfxLoader {
+public:
+    void Unk0x0053fd70(); // menu_sound_loading.cpp
+};
+
 class CUnkCardMessageState {
 public:
     void Unk0x0053ff40(void* p_context);
@@ -109,7 +138,10 @@ public:
     float Unk0x005326c0(); // trivial_methods.cpp
 
     char m_unk0x00[0x74];
-    float m_time; // 0x74
+    float m_time;     // 0x74
+    bool m_hasSound;  // 0x78
+    int m_click;      // 0x7c
+    int m_focus;      // 0x80
 };
 
 #pragma auto_inline(off)
@@ -123,9 +155,19 @@ void CUnkCardMessageState::Unk0x00540040(void* p_context)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0053fe10
+// FUNCTION: KNIGHTRIDER 0x0053fe10
 void CUnkCardMessageState::Unk0x0053fe10()
 {
+    m_click = CUnkScriptSpeaker::Get()->Unk0x004e8550("MS_BUTTONCLICK").m_sound;
+    if (m_click == -1) {
+        reinterpret_cast<CUnkMenuSfxLoader*>(this)->Unk0x0053fd70();
+        m_click = CUnkScriptSpeaker::Get()->Unk0x004e8550("MS_BUTTONCLICK").m_sound;
+        m_hasSound = true;
+    }
+    else {
+        m_hasSound = false;
+    }
+    m_focus = CUnkScriptSpeaker::Get()->Unk0x004e8550("MS_FOCUSCHANGE").m_sound;
 }
 #pragma auto_inline(on)
 
