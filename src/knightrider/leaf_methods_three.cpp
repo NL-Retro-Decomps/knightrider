@@ -2219,12 +2219,12 @@ public:
     void Unk0x0052e330(CUnkContact* p_contact, int p_unused);
 };
 
-// Does not match yet: the original drops the two calls' arguments at once.
 // FUNCTION: KNIGHTRIDER 0x0052e2f0
 void CUnkVehicleSink::Unk0x0052e2f0(CUnkContact* p_contact, int p_unused)
 {
     if (p_contact) {
-        CVehicle* vehicle = dynamic_cast<CVehicle*>(Unk0x004bb470(p_contact->m_body));
+        CDaviGameObject* object = Unk0x004bb470(p_contact->m_body);
+        CVehicle* vehicle = dynamic_cast<CVehicle*>(object);
         if (vehicle) {
             Unk0x4c(vehicle);
         }
