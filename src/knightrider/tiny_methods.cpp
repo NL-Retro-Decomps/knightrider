@@ -473,17 +473,17 @@ int CUnkWindowState::Unk0x004c7660() const
 }
 
 struct CUnkOptionRecord {
-    CUnkOptionRecord(bool p_a, int p_b, bool p_c, bool p_d);
+    CUnkOptionRecord(unsigned char p_a, int p_b, char p_c, char p_d);
 
-    bool m_a; // 0x00
-    int m_b;  // 0x04
-    bool m_c; // 0x08
-    bool m_d; // 0x09
-    int m_e;  // 0x0c
+    unsigned char m_a; // 0x00
+    int m_b;           // 0x04
+    char m_c;          // 0x08
+    char m_d;          // 0x09
+    int m_e;           // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c87a0
-CUnkOptionRecord::CUnkOptionRecord(bool p_a, int p_b, bool p_c, bool p_d)
+CUnkOptionRecord::CUnkOptionRecord(unsigned char p_a, int p_b, char p_c, char p_d)
 {
     m_a = p_a;
     m_b = p_b;
