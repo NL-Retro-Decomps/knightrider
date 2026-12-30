@@ -198,6 +198,7 @@ public:
 class CFormMissionInfo : public CUnkButtonForm {
 public:
     void Unk0x005468f0();
+    DaviString Unk0x00546740(int p_index);
     void Unk0x005461a0();
 };
 

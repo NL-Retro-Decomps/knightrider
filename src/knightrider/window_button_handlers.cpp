@@ -980,3 +980,71 @@ void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_n
 }
 
 #pragma auto_inline(on)
+
+class CFormDebriefMission {
+public:
+    bool Unk0x0053e340(); // form_windows.cpp
+};
+
+// Goes to the next row of the list, or on when there is none.
+// FUNCTION: KNIGHTRIDER 0x005464a0
+bool CUnkButtonForm::Unk0x005464a0()
+{
+    if (reinterpret_cast<bool*>(this)[0x176]) {
+        (*reinterpret_cast<CUnkCallee0x0053b9a0**>(reinterpret_cast<char*>(this) + 0x2c8))->Unk0x0053b9a0(9);
+    }
+    int row = reinterpret_cast<CUnkListControl*>(
+                  CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)))
+                  ->m_position.m_shown;
+    Int(0x46c) = row;
+    int next = row + 1;
+    if (next >= reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x110()) {
+        return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
+    }
+    CUnkListControl* list = reinterpret_cast<CUnkListControl*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x43c)));
+    if (next >= 0 && next < list->m_count.m_shown) {
+        list->m_position.SetHere(next);
+    }
+    reinterpret_cast<CUnkHandlerSlots*>(this)->Unk0x108();
+    return false;
+}
+
+// What the options have, as far as the slider of the controls needs it.
+struct CUnkSliderOptions {
+    char m_unk0x00[0x194];
+    int m_value; // 0x194
+};
+
+struct CUnkSliderControl {
+    char m_unk0x00[0x404];
+    int m_steps;                // 0x404
+    CUnkIntProperty m_position; // 0x408
+};
+
+class CUnkControlsForm {
+public:
+    void Unk0x00551260(); // form_controls_texts.cpp
+    void Unk0x00552030();
+
+    char m_unk0x00[0x2c4];
+    CUnkSliderOptions* m_options; // 0x2c4
+    char m_unk0x2c8[0x2d4 - 0x2c8];
+    CUnkControl* m_slider; // 0x2d4
+
+    CUnkSliderControl* Slider() const
+    {
+        return reinterpret_cast<CUnkSliderControl*>(
+            CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa78), m_slider));
+    }
+};
+
+// Shows the options of the controls.
+// FUNCTION: KNIGHTRIDER 0x00552030
+void CUnkControlsForm::Unk0x00552030()
+{
+    Unk0x00551260();
+    float part = m_options->m_value * 0.01f;
+    int position = static_cast<int>(Slider()->m_steps * part + 0.5f);
+    Slider()->m_position.SetHere(position);
+}
