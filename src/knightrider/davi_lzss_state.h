@@ -32,6 +32,7 @@ public:
 class CDaviLZSSState : public CDaviObjectNoCopy {
 public:
     CDaviLZSSState();
+    // FUNCTION: KNIGHTRIDER 0x0060a900
     virtual ~CDaviLZSSState()
     {
         m_unk0x2c->Unk0x00569670(m_unk0x08);
