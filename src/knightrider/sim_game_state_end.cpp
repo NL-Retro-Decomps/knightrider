@@ -105,13 +105,6 @@ public:
     CUnkSimNames m_names;              // 0x150
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00417a80
-CUnkSimParts::~CUnkSimParts()
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004178d0
 CAppGameStateSimGame::~CAppGameStateSimGame()
 {
