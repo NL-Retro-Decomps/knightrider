@@ -5090,8 +5090,8 @@ bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
 
 class CUnkToggledParts {
 public:
-    void Unk0x004f0b90(int p_a, const DaviString& p_b);
-    const DaviString& Unk0x004e9960(const DaviString& p_name);
+    void Unk0x004f0b90(int p_a, int p_b);
+    const DaviString& Unk0x004e9960(int p_b);
     void Unk0x004e90d0(int p_from, const DaviString& p_name);
 
     char m_unk0x00[0xc4];
@@ -5100,7 +5100,7 @@ public:
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004e9960
-const DaviString& CUnkToggledParts::Unk0x004e9960(const DaviString& p_name)
+const DaviString& CUnkToggledParts::Unk0x004e9960(int p_b)
 {
     return *static_cast<DaviString*>(0);
 }
@@ -5110,7 +5110,7 @@ const DaviString& CUnkToggledParts::Unk0x004e9960(const DaviString& p_name)
 // Switches the parts when the word asks for the other state.
 // Does not match yet: the original passes a byte to the switching function.
 // FUNCTION: KNIGHTRIDER 0x004f0b90
-void CUnkToggledParts::Unk0x004f0b90(int p_a, const DaviString& p_b)
+void CUnkToggledParts::Unk0x004f0b90(int p_a, int p_b)
 {
     const DaviString& word = Unk0x004e9960(p_b);
     bool on = m_on;
@@ -9951,13 +9951,15 @@ int CUnkValueCurve::Unk0x004d4be0(int p_time)
     return 0;
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004e90d0
 void CUnkToggledParts::Unk0x004e90d0(int p_from, const DaviString& p_name)
 {
-    const DaviString& word = Unk0x004e9960(p_name);
+    const DaviString& word = Unk0x004e9960(reinterpret_cast<int>(&p_name));
     bool on = m_on;
     if (Unk0x004b7ec0(on, word)) {
         reinterpret_cast<CEffect*>(this)->Unk0x004e9050(!m_on, false);
     }
     reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(reinterpret_cast<void*>(p_from), word);
 }
+#pragma auto_inline(on)
