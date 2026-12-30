@@ -84,9 +84,20 @@ void CUnkHornButton::Unk0x00415a40(int p_unk)
     g_unk0x0065b5f4->Unk0x004d29f0("DIM_ON_SPEECH", 100);
 }
 
+extern const float g_unk0x00613b5c; // -1.0
+
 class CUnkGauge {
 public:
+    virtual float Now();
+
     void Unk0x004de390(float p_value);
+
+    char m_unk0x04[8];
+    float m_sum;  // 0x0c
+    float m_last; // 0x10
+    float m_rate; // 0x14
+    float m_min;  // 0x18
+    float m_max;  // 0x1c
 };
 
 struct CUnkGaugeOwner {
@@ -126,7 +137,20 @@ void CUnkGaugeSaver::Unk0x00415b40(const CUnkGaugeEvent* p_event)
     p_event->m_owner->m_gauge.Unk0x004de390(Value());
 }
 
-// STUB: KNIGHTRIDER 0x004de390
+// FUNCTION: KNIGHTRIDER 0x004de390
 void CUnkGauge::Unk0x004de390(float p_value)
 {
+    p_value = m_min > p_value ? m_min : static_cast<float>(m_max < p_value ? m_max : p_value);
+    if (p_value != m_rate) {
+        if (m_sum != g_unk0x00613b5c) {
+            float now = Now();
+            if (m_sum == g_unk0x00613b5c) {
+                m_sum = now;
+                m_last = now;
+            }
+            m_sum += (now - m_last) * m_rate;
+            m_last = Now();
+        }
+        m_rate = p_value;
+    }
 }

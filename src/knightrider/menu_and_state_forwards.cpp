@@ -160,6 +160,45 @@ void CUnkStateOwner418300::Unk0x00418300(void* p_unk)
     }
 }
 
+class CUnkHeld : public CDaviRC {
+};
+
+class CUnkCallee0x004be8a0 {
+public:
+    void Unk0x004be8a0(int p_unk, CDaviRCPtr<CUnkHeld> p_held); // small_methods2.cpp
+};
+
+class CAppGameStateMCMessage : public CUnkHeld {
+public:
+    CAppGameStateMCMessage(); // game_state_constructors.cpp
+
+    char m_unk0x08[0x84 - 8];
+};
+
+class CAppSaveGame : public CUnkHeld {
+public:
+    CAppSaveGame(int p_owner); // leaf_methods_four.cpp
+
+    char m_unk0x08[0x20 - 8];
+};
+
+class CMemoryCardGameState : public CUnkHeld {
+public:
+    CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHeld* p_unk2, int p_unk3); // game_state_constructors.cpp
+
+    char m_unk0x08[0x4c - 8];
+};
+
+struct CUnkSavedProfile {
+    char m_unk0x00[0x3ac];
+    int m_slot; // 0x3ac
+};
+
+struct CUnkSaveRequest {
+    int m_unk0x00[2];
+    CUnkSavedProfile* m_profile; // 0x08
+};
+
 // Placeholders: these are not matched yet. They stay out of line, so that the calls above pair.
 #pragma auto_inline(off)
 
@@ -169,9 +208,13 @@ CUnkMenuNode* CUnkMenuNode::Unk0x004a5340(void* p_unk, CUnkMenuObject* p_object)
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00414200
+// FUNCTION: KNIGHTRIDER 0x00414200
 void CUnkStateOwner414100::Unk0x00414200(void* p_unk)
 {
+    CUnkSavedProfile* profile = static_cast<CUnkSaveRequest*>(p_unk)->m_profile;
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
+        5, new CMemoryCardGameState(0, new CAppSaveGame(profile->m_slot), new CAppGameStateMCMessage,
+                                    profile->m_slot + 0x7c));
 }
 
 // STUB: KNIGHTRIDER 0x004140c0

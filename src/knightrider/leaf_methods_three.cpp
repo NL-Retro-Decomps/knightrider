@@ -5994,11 +5994,61 @@ class CUnkGoalItem : public CDaviRC {};
 
 CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner);
 
+class CUnkParticleMaker;
+
+class CEffectParticleTrailSettings {
+public:
+    CEffectParticleTrailSettings(); // sibling_shapes.cpp
+
+    char m_unk0x00[0x4c];
+};
+
+class CUnk0x004f7b60 {
+public:
+    void Unk0x004f7b60(IniSection* p_section); // effect_settings.cpp
+};
+
+class CUnkOptimizer {
+public:
+    void Unk0x004f7b00(const IniSection* p_section); // leaf_methods_seven.cpp
+};
+
+class CUnkPropertySet {
+public:
+    void Unk0x004f7ae0(IniSection* p_section, CUnkParticleMaker* p_maker); // forwards_by_member.cpp
+};
+
+class CUnk0x004f7ad0 {
+public:
+    void Unk0x004f7ad0(int p_unk); // small_methods.cpp
+};
+
+class CUnk0x004f7a70 {
+public:
+    void Unk0x004f7a70(IniSection* p_section); // row_growth_and_walks.cpp
+};
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f79d0
+// FUNCTION: KNIGHTRIDER 0x004f79d0
 CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner)
 {
-    return 0;
+    CDaviSettingList* file = reinterpret_cast<CDaviSettingList*>(p_name);
+    CEffectParticleTrailSettings* settings = 0;
+    IniSection* section = reinterpret_cast<CDaviIniFile*>(p_name)->FindSection("ParticleTrail");
+    if (section) {
+        settings = new CEffectParticleTrailSettings;
+        reinterpret_cast<CUnk0x004f7b60*>(settings)->Unk0x004f7b60(section);
+        reinterpret_cast<CUnkOptimizer*>(settings)->Unk0x004f7b00(
+            reinterpret_cast<const IniSection*>(file->Unk0x004dc210("ParticleTrailOptimization")));
+        reinterpret_cast<CUnkPropertySet*>(settings)->Unk0x004f7ae0(
+            reinterpret_cast<IniSection*>(file->Unk0x004dc210("ParticleTrailNiProperties")),
+            reinterpret_cast<CUnkParticleMaker*>(p_owner));
+        reinterpret_cast<CUnk0x004f7ad0*>(settings)->Unk0x004f7ad0(
+            reinterpret_cast<int>(file->Unk0x004dc210("ParticleTrailSkin")));
+        reinterpret_cast<CUnk0x004f7a70*>(settings)->Unk0x004f7a70(
+            reinterpret_cast<IniSection*>(file->Unk0x004dc210("ParticleTrailTextureJitter")));
+    }
+    return reinterpret_cast<CUnkGoalItem*>(settings);
 }
 #pragma auto_inline(on)
 

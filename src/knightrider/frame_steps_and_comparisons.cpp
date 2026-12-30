@@ -90,6 +90,64 @@ struct CUnkFrameEngine {
     CUnkFrameShown* m_shown; // 0xc4
 };
 
+struct CIntPtr;
+
+class CLeaf0x004c9d70 {
+public:
+    void Unk0x004c9d70(CIntPtr* p_unk); // leaf_getters_100b.cpp
+};
+
+class CUnkSamples {
+public:
+    void Unk0x004c9d20(); // tiny_methods2.cpp
+};
+
+class CUnk0x004cafe0 {
+public:
+    void Unk0x004cafe0(const int& p_value); // small_methods.cpp
+
+    char m_unk0x00[0x28];
+};
+
+class CLeaf0x004cafc0 {
+public:
+    void Unk0x004cafc0(); // leaf_getters_50.cpp
+};
+
+class CUnk0x004caff0 {
+public:
+    void* Unk0x004caff0(); // trivial_methods.cpp
+};
+
+class CUnk0x004c9ab0 {
+public:
+    void Unk0x004c9ab0(const int& p_value); // small_methods.cpp
+
+    char m_unk0x00[0x14];
+};
+
+class CLeaf0x004c9aa0 {
+public:
+    void Unk0x004c9aa0(); // leaf_getters_50.cpp
+};
+
+class CUnk0x004c9ac0 {
+public:
+    void* Unk0x004c9ac0(); // trivial_methods.cpp
+};
+
+class CUnk0x004ca630 {
+public:
+    void Unk0x004ca630(const int& p_value); // small_methods.cpp
+
+    char m_unk0x00[0x64];
+};
+
+class CUnk0x004ca620 {
+public:
+    void Unk0x004ca620(); // leaf_getters.cpp
+};
+
 class CUnkFrameCar {
 public:
     void Unk0x004ca040(int p_value);
@@ -102,7 +160,11 @@ public:
     char m_unk0x04[0x1c - 4];
     CUnkFrameEngine* m_engine; // 0x1c
     float* m_values;           // 0x20
-    char m_unk0x24[0xd8 - 0x24];
+    char m_unk0x24[0x2c - 0x24];
+    char m_unk0x2c[0x38 - 0x2c];
+    CUnk0x004ca630 m_total;  // 0x38
+    CUnk0x004c9ab0 m_second; // 0x9c
+    CUnk0x004cafe0 m_first;  // 0xb0
     CLeaf0x004c9d60 m_source; // 0xd8
     CUnkFrameParts m_parts; // 0x108
 };
@@ -112,9 +174,17 @@ void CUnkFrameParts::Unk0x004c98e0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004ca0c0
+// FUNCTION: KNIGHTRIDER 0x004ca0c0
 void CUnkFrameCar::Unk0x004ca0c0()
 {
+    reinterpret_cast<CLeaf0x004c9d70*>(&m_source)->Unk0x004c9d70(reinterpret_cast<CIntPtr*>(m_unk0x2c));
+    reinterpret_cast<CUnkSamples*>(&m_source)->Unk0x004c9d20();
+    m_first.Unk0x004cafe0(*reinterpret_cast<int*>(m_source.m_unk0x00 + 4));
+    reinterpret_cast<CLeaf0x004cafc0*>(&m_first)->Unk0x004cafc0();
+    m_second.Unk0x004c9ab0(*static_cast<int*>(reinterpret_cast<CUnk0x004caff0*>(&m_first)->Unk0x004caff0()));
+    reinterpret_cast<CLeaf0x004c9aa0*>(&m_second)->Unk0x004c9aa0();
+    m_total.Unk0x004ca630(*static_cast<int*>(reinterpret_cast<CUnk0x004c9ac0*>(&m_second)->Unk0x004c9ac0()));
+    reinterpret_cast<CUnk0x004ca620*>(&m_total)->Unk0x004ca620();
 }
 
 // STUB: KNIGHTRIDER 0x004ca160
