@@ -3,7 +3,12 @@
 
 #include "davi_array.h"
 #include "davi_menu_node.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "menu_control_field.h"
+#include "race_menu_window_base.h"
+#include "menu_properties.h"
 
 class CDaviMenuFocusFollower : public CDaviMenuNode {
 public:
@@ -43,5 +48,118 @@ public:
 // CDebugMenuItemToggleList::`scalar deleting destructor'
 
 CDebugMenuItemToggleList::CDebugMenuItemToggleList()
+{
+}
+
+// The destructor is in target_settings.cpp.
+class CUnkHullPartPtr {
+public:
+    ~CUnkHullPartPtr();
+
+    void* m_object;
+};
+
+// As in davi_array_adds.cpp: an object that counts its references itself.
+class CUnkAddItemC {
+public:
+    virtual ~CUnkAddItemC();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CDaviPropertyChangeItem : public CDaviRC {
+public:
+    CDaviPropertyChangeItem();
+
+    int m_unk0x08[2];
+    DaviArray<CUnkHullPartPtr> m_unk0x10;           // 0x10
+    DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x1c; // 0x1c
+    DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x28; // 0x28
+    CDaviRCPtr<CUnkAddItemC> m_unk0x34;             // 0x34
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x00501c40
+// CDaviPropertyChangeItem::`scalar deleting destructor'
+
+CDaviPropertyChangeItem::CDaviPropertyChangeItem()
+{
+}
+
+class CFormSplash : public CRaceMenuWindowBase {
+public:
+    CFormSplash();
+
+    char m_unk0x04[0x2a0 - 0x04];
+    DaviString m_unk0x2a0;
+    DaviString m_unk0x2a4;
+    int m_unk0x2a8[3];
+    DaviString m_unk0x2b4[3];       // 0x2b4
+    int m_unk0x2c0[3];
+    CDaviMenuControlField m_unk0x2cc; // 0x2cc
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x00549ee0
+// CFormSplash::`scalar deleting destructor'
+
+CFormSplash::CFormSplash()
+{
+}
+
+typedef CDaviRCPtr<CDaviRC> CUnkChunkHeld;
+void Unk0x004a8db0(CUnkChunkHeld* p_first, CUnkChunkHeld* p_last); // race_chunk_destructor.cpp
+
+struct CUnkHeldRow {
+    ~CUnkHeldRow()
+    {
+        Unk0x004a8db0(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    CUnkChunkHeld* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+class CFixedProperty : public CDaviRC {};
+
+class CUnkPlayerNames : public CDaviIOProperty {
+public:
+    char m_unk0x04[0x08];
+    DaviString m_unk0x0c;                                // 0x0c
+    int m_unk0x10;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14; // 0x14
+    CUnkHeldRow m_unk0x20;                               // 0x20
+};
+
+class CFormEnterName : public CRaceMenuWindowBase {
+public:
+    CFormEnterName();
+
+    char m_unk0x04[0x2a0 - 0x04];
+    DaviString m_unk0x2a0;
+    DaviString m_unk0x2a4;
+    int m_unk0x2a8[3];
+    DaviString m_unk0x2b4[3];         // 0x2b4
+    int m_unk0x2c0[3];
+    CDaviMenuControlField m_unk0x2cc; // 0x2cc
+    CDaviMenuControlField m_unk0x2e0; // 0x2e0
+    CUnkPlayerNames m_unk0x2f4;       // 0x2f4
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x00542890
+// CFormEnterName::`scalar deleting destructor'
+
+CFormEnterName::CFormEnterName()
 {
 }
