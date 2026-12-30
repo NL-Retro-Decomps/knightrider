@@ -2,7 +2,7 @@
 // DeleteThis stays a call here.
 
 #define DAVI_RC_CALLS_DELETE_THIS
-#pragma inline_depth(3)
+#pragma inline_depth(2)
 
 #include "menu_properties.h"
 #include "davi_rc_ptr.h"
