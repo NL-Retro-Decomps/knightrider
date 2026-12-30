@@ -1772,6 +1772,14 @@ struct CUnkForwardSlot {
     CUnkForwardedTo* Target() const { return m_target; }
 };
 
+// The pointer read in two steps, as the two tests of the original need.
+struct CUnkForwardRef {
+    CUnkForwardSlot* m_proxy;
+
+    CUnkForwardedTo* Object() const { return m_proxy->m_target; }
+    CUnkForwardedTo* Get() const { return !m_proxy ? 0 : Object(); }
+};
+
 struct CUnkForwardBank {
     char m_unk0x00[0x1c];
     CUnkFormSound** m_sounds; // 0x1c
@@ -1793,19 +1801,19 @@ public:
 
     char m_unk0x00[0xf0];
     int m_sound; // 0xf0
-    CUnkForwardSlot* m_first; // 0xf4
+    CUnkForwardRef m_first; // 0xf4
     char m_unk0xf8[0x100 - 0xf8];
-    CUnkForwardSlot* m_second; // 0x100
+    CUnkForwardRef m_second; // 0x100
 };
 
 // FUNCTION: KNIGHTRIDER 0x00529550
 void CUnkForwarder::Unk0x00529550(void* p_from, const DaviString& p_text)
 {
-    if (m_first && m_first->Target()) {
-        m_first->Target()->V38(p_from, p_text);
+    if (m_first.Get()) {
+        m_first.Object()->V38(p_from, p_text);
     }
-    if (m_second && m_second->Target()) {
-        m_second->Target()->V38(p_from, p_text);
+    if (m_second.Get()) {
+        m_second.Object()->V38(p_from, p_text);
     }
     CUnkForwardBank* bank = reinterpret_cast<CUnkForwardBank*>(g_unk0x0065b5f4);
     if (bank->m_on && m_sound != -1) {

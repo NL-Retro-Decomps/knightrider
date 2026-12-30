@@ -230,10 +230,12 @@ public:
     int m_unk0x34;
 };
 
+#pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x0040e5b0
 void CAppGameStateLegalText::Unk0x0040e5b0(int p_unk)
 {
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0040e3e0
 CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
@@ -272,10 +274,12 @@ public:
     int m_unk0xb0;
 };
 
+#pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00415750
 void CAppGameStatePause::Unk0x00415750(int p_unk)
 {
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004152f0
 CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)

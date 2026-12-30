@@ -244,20 +244,32 @@ struct CUnkDedicatedTarget {
     void* m_unk0x08; // 0x08
 };
 
+// The pointer read in two steps, as the tests of the original need.
+struct CUnkDedicatedRef {
+    CUnkDedicatedTarget* m_proxy;
+
+    void* Object() const { return m_proxy->m_unk0x08; }
+    void* Get() const { return !m_proxy ? 0 : Object(); }
+};
+
+class CUnkAskingVehicle {
+public:
+    bool Unk0x004b9d20(); // level_node_and_log_methods.cpp
+};
+
 // name guessed
 class CAppGameObjectDedicated {
 public:
     bool Unk0x00529e80();
-    bool Unk0x004b9d20();
 
     char m_unk0x00[0x44];
     void* m_unk0x44; // 0x44
     char m_unk0x48[0xac];
-    void* m_unk0xf4; // 0xf4
-    void* m_unk0xf8; // 0xf8
-    void* m_unk0xfc; // 0xfc
-    void* m_unk0x100; // 0x100
-    char m_unk0x104[0xb4];
+    CUnkDedicatedRef m_unk0xf4; // 0xf4
+    CUnkDedicatedRef m_unk0xf8; // 0xf8
+    CUnkDedicatedRef m_unk0xfc; // 0xfc
+    CUnkDedicatedRef m_unk0x100; // 0x100
+    char m_unk0x104[0x11e - 0x104];
     bool m_unk0x11e; // 0x11e
     char m_unk0x11f[0x15];
     void* m_unk0x134; // 0x134
@@ -269,22 +281,19 @@ bool CAppGameObjectDedicated::Unk0x00529e80()
     if (m_unk0x11e && m_unk0x134) {
         return true;
     }
-    CUnkDedicatedTarget* target = reinterpret_cast<CUnkDedicatedTarget*>(m_unk0xf4);
-    if (target && target->m_unk0x08 && !*reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd)) {
-        return Unk0x004b9d20();
+    if (m_unk0xf4.Get() && *reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd)) {
+        return true;
     }
-    target = reinterpret_cast<CUnkDedicatedTarget*>(m_unk0xf8);
-    if (target && target->m_unk0x08 && !*reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd)) {
-        return Unk0x004b9d20();
+    if (m_unk0xf8.Get() && *reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd)) {
+        return true;
     }
-    target = reinterpret_cast<CUnkDedicatedTarget*>(m_unk0xfc);
-    if (target && target->m_unk0x08) {
-        return Unk0x004b9d20();
+    if (m_unk0xfc.Get()) {
+        return true;
     }
-    target = reinterpret_cast<CUnkDedicatedTarget*>(m_unk0x100);
-    if (target && target->m_unk0x08 && !*reinterpret_cast<bool*>((char*)target->m_unk0x08 + 0xd2)
-        && !*reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd)) {
-        return Unk0x004b9d20();
+    if (m_unk0x100.Get()
+        && (*reinterpret_cast<bool*>((char*)m_unk0x100.Object() + 0xd2)
+            || *reinterpret_cast<bool*>((char*)m_unk0x44 + 0xd))) {
+        return true;
     }
-    return true;
+    return reinterpret_cast<CUnkAskingVehicle*>(this)->Unk0x004b9d20();
 }
