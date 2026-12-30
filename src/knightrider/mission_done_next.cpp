@@ -1,0 +1,112 @@
+// Going on after a mission. CFormMissionCompleted is the game's name (from its RTTI); the other names are ours.
+
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
+class CFixedPropIntList {
+public:
+    unsigned int Unk0x00556ea0(); // fixed_property.cpp
+};
+
+class CFixedPropFKList {
+public:
+    int Unk0x0043f7e0(int p_index); // fixed_property.cpp
+};
+
+class CFixedProperty : public CDaviRC {
+public:
+    char m_unk0x08[0x18 - 0x08];
+    CFixedPropFKList* m_list; // 0x18, an int list in some rows
+
+    void Read(int p_index) { m_list->Unk0x0043f7e0(p_index); }
+    int Count() { return reinterpret_cast<CFixedPropIntList*>(m_list)->Unk0x00556ea0(); }
+};
+
+class CUnkPropertyRef1 : public CDaviRCPtr<CFixedProperty> {};
+
+class CUnk0x0043fc60 {
+public:
+    CUnkPropertyRef1 Unk0x0043fc60(int p_index); // form_player_list.cpp
+};
+
+class CUnkSlotLists {
+public:
+    bool Unk0x00530b60(); // mission_list_tests.cpp
+
+    char m_unk0x00[0x20];
+    int m_chapter; // 0x20
+    int m_mission; // 0x24
+};
+
+class CUnk0x00530ce0 {
+public:
+    class CUnkPlayerSlot* Unk0x00530ce0(); // form_button_texts.cpp
+};
+
+class CUnkShownList {
+public:
+    void Unk0x0053a5a0(int p_unk); // form_and_card_steps.cpp
+};
+
+struct CUnkDoneGame {
+    char m_unk0x00[0x18];
+    CUnk0x0043fc60* m_tree; // 0x18
+    char m_unk0x1c[0x80 - 0x1c];
+    int m_state; // 0x80
+    char m_unk0x84[0x1b0 - 0x84];
+    CUnk0x00530ce0 m_players; // 0x1b0
+    char m_unk0x1b1[0x1e0 - 0x1b1];
+    CUnkShownList m_list; // 0x1e0
+
+    void Show(int p_unk) { m_list.Unk0x0053a5a0(p_unk); }
+    void Read(const CUnkSlotLists* p_player) { Chapters()->m_list->Unk0x0043f7e0(p_player->m_chapter); }
+    int Count() { return Chapters()->Count(); }
+    CUnkSlotLists* Current() { return reinterpret_cast<CUnkSlotLists*>(m_players.Unk0x00530ce0()); }
+    CFixedProperty* Chapters() { return m_tree->Unk0x0043fc60(0).Get(); }
+};
+
+struct CUnkDoneChoice {
+    int m_action; // 0x00
+    char m_unk0x04[0x0c - 0x04];
+    int m_window; // 0x0c
+    int m_value;  // 0x10
+
+    void Set(int p_window, int p_value, int p_action)
+    {
+        m_window = p_window;
+        m_value = p_value;
+        m_action = p_action;
+    }
+};
+
+class CUnkMissionDoneNext {
+public:
+    void Unk0x00544dc0(CUnkDoneChoice* p_choice);
+
+    char m_unk0x00[0x2c4];
+    CUnkDoneGame* m_game; // 0x2c4
+};
+
+// FUNCTION: KNIGHTRIDER 0x00544dc0
+void CUnkMissionDoneNext::Unk0x00544dc0(CUnkDoneChoice* p_choice)
+{
+    CUnkSlotLists* player = m_game->Current();
+    m_game->Read(player);
+    if (player->m_chapter + 1 >= m_game->Count()) {
+        m_game->Show(2);
+        m_game->Show(3);
+        m_game->Show(4);
+        m_game->m_state = 3;
+        p_choice->Set(3, -1, 0);
+        return;
+    }
+    m_game->Show(2);
+    m_game->Show(3);
+    m_game->m_state = 3;
+    if (player->Unk0x00530b60()) {
+        p_choice->Set(0xb, 0, 0);
+    }
+    else {
+        p_choice->Set(-1, -1, 6);
+    }
+}
