@@ -37,7 +37,9 @@ int CUnkBitNames::Unk0x004d3270(const DaviString& p_names)
     for (int i = 0; i < parts; i++) {
         name = Unk0x004dec70(names.m_text.Text(), names.m_separator, i);
         for (int j = 0; j < count; j++) {
-            if (!_strcmpi(m_rows[j].m_name.Text(), name.Text())) {
+            const char* rowName = m_rows[j].m_name.Text();
+            const char* wanted = name.Text();
+            if (!_strcmpi(rowName, wanted)) {
                 bits |= 1 << j;
                 break;
             }
