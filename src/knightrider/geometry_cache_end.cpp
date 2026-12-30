@@ -1,5 +1,5 @@
-// The destructor of the geometry cache. The class names CDaviNiGeometryCache and CDaviObjectVirtual are the game's (from
-// its RTTI); the other names are ours.
+// The destructor of the geometry cache (CDaviNiGeometryCache in the program's RTTI). The class name CDaviObjectVirtual is
+// the game's; the other names are ours.
 
 // the rows of the second list are destroyed by their deleting destructor
 #pragma inline_depth(3)
@@ -54,9 +54,9 @@ struct CUnkCacheRecord {
     CUnkShownPointer m_shown; // 0x0c
 };
 
-class CDaviNiGeometryCache : public CDaviObjectVirtual {
+class CUnkObject0x00488e60 : public CDaviObjectVirtual {
 public:
-    virtual ~CDaviNiGeometryCache();
+    virtual ~CUnkObject0x00488e60();
 
     int m_unk0x04;
     DaviArray<CUnkCached*> m_cached; // 0x08
@@ -69,10 +69,10 @@ public:
 // CUnkCacheRecord::`scalar deleting destructor'
 
 // SYNTHETIC: KNIGHTRIDER 0x00488da0
-// CDaviNiGeometryCache::`scalar deleting destructor'
+// CUnkObject0x00488e60::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x00488cf0
-CDaviNiGeometryCache::~CDaviNiGeometryCache()
+CUnkObject0x00488e60::~CUnkObject0x00488e60()
 {
     for (int i = 0; i < m_cached.Count(); i++) {
         delete m_cached[i];

@@ -128,9 +128,9 @@ class CRaceGameObjectEntityType : public CDaviGameObjectType {
 };
 
 // Its destructor is in geometry_cache_end.cpp.
-class CDaviNiGeometryCache {
+class CUnkObject0x00488e60 {
 public:
-    virtual ~CDaviNiGeometryCache();
+    virtual ~CUnkObject0x00488e60();
 };
 
 class CDaviGameObjectCollisionFilter : public CDaviGameObject {
@@ -147,7 +147,7 @@ public:
     virtual ~CGOMineType();
 
     char m_unk0x04[0x34 - 4];
-    CDaviNiGeometryCache m_unk0x34;
+    CUnkObject0x00488e60 m_unk0x34;
 };
 
 #pragma auto_inline(off)
