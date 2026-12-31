@@ -4,7 +4,10 @@
 #define DAVI_RC_CALLS_DELETE_THIS
 #pragma inline_depth(2)
 
+// The header declares this base with its destructor apart; here the same class has it put in place.
+#define CUnkBase0x00491e40 CUnkBaseApart0x00491e40
 #include "menu_properties.h"
+#undef CUnkBase0x00491e40
 #include "davi_rc_ptr.h"
 
 class CDaviGameObject;
@@ -35,11 +38,7 @@ public:
 struct CUnkFixedRows {
     ~CUnkFixedRows()
     {
-        CDaviRCPtr<CFixedProperty>* row = m_items;
-        CDaviRCPtr<CFixedProperty>* end = row + m_count;
-        for (; row != end; row++) {
-            row->~CDaviRCPtr<CFixedProperty>();
-        }
+        DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
@@ -109,6 +108,7 @@ public:
 struct CUnkWindowNumbers {
     ~CUnkWindowNumbers()
     {
+        DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
@@ -120,16 +120,30 @@ struct CUnkWindowNumbers {
     int m_capacity; // 0x08
 };
 
+// Four arrays on a property (CUnkMenuPropertyFour of menu_properties.h). The arrays are emptied by the body, so that
+// Clear stays a call as in the original.
+struct CUnkWindowFour : public CUnkMenuProperty {
+    ~CUnkWindowFour()
+    {
+        (reinterpret_cast<DaviArray<CUnkMenuValue>*>(m_rows) + 3)->Clear(true);
+        (reinterpret_cast<DaviArray<CUnkMenuValue>*>(m_rows) + 2)->Clear(true);
+        (reinterpret_cast<DaviArray<CUnkMenuValue>*>(m_rows) + 1)->Clear(true);
+        (reinterpret_cast<DaviArray<CUnkMenuValue>*>(m_rows) + 0)->Clear(true);
+    }
+
+    char m_rows[4 * sizeof(DaviArray<CUnkMenuValue>)]; // 0x30
+};
+
 // The class between, whose destructor is put in place.
-class CUnkWindowMiddle : public CDaviMenuNode {
+class CUnkBase0x00491e40 : public CDaviMenuNode {
 public:
-    virtual ~CUnkWindowMiddle() {}
+    virtual ~CUnkBase0x00491e40() {}
 
     DaviArray<CUnkAttachedPtr> m_attached;      // 0xc8
     CDaviObjectPtr<CDaviGameObject> m_focused;  // 0xd4
     int m_unk0xd8;
     DaviArray<IniEntry*> m_entries;             // 0xdc
-    CUnkMenuPropertyFour m_four;                // 0xe8
+    CUnkWindowFour m_four;                      // 0xe8
     CUnkWindowSix m_six;                        // 0x148
     CUnkProperty0x0049ade0 m_other;             // 0x1a8
     char m_unk0x1d8[0x8];
@@ -138,7 +152,7 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00612564
-class CDaviMenuWindow : public CUnkWindowMiddle {
+class CDaviMenuWindow : public CUnkBase0x00491e40 {
 public:
     virtual ~CDaviMenuWindow();
 
