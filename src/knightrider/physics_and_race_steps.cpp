@@ -322,7 +322,48 @@ public:
 
     CUnkCurvePiece* m_items; // 0x00
     int m_count;             // 0x04
+    int m_unk0x08;
+    int m_rising;                                          // 0x0c
+    int (*m_compare)(CUnkCurvePiece p_piece, const float& p_at); // 0x10
 };
+
+// Halves the row until the piece is found; if it is not there, gives the place it would have.
+// Does not match yet: the original stores the count it has just tested as the "not found".
+// FUNCTION: KNIGHTRIDER 0x004df360
+int CUnkCurvePieces::Unk0x004df360(const float& p_at, bool* p_found) const
+{
+    int count = m_count;
+    if (count == 0) {
+        *p_found = false;
+        return 0;
+    }
+    int further = m_rising ? 1 : -1;
+    int low = 0;
+    *p_found = false;
+    int high = count - 1;
+    int middle;
+    int order;
+    do {
+        middle = (low + high) / 2;
+        order = m_compare(m_items[middle], p_at);
+        if (order == 0) {
+            *p_found = true;
+        }
+        else {
+            order = order < 0 ? -1 : 1;
+            if (order == further) {
+                low = middle + 1;
+            }
+            else {
+                high = middle - 1;
+            }
+        }
+    } while (!*p_found && low <= high);
+    if (!*p_found && order == further) {
+        return middle + 1;
+    }
+    return middle;
+}
 
 class CUnkPiecewiseFormula {
 public:

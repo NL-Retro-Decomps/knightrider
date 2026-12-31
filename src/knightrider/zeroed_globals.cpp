@@ -39,3 +39,9 @@ CUnkFour g_unk0x00659308;
 // GLOBAL: KNIGHTRIDER 0x00659138
 // g_unk0x00659138
 CUnkFour g_unk0x00659138;
+
+// FUNCTION: KNIGHTRIDER 0x004c05e0
+void Unk0x004c05e0()
+{
+    g_unk0x0065ad58.m_unk0x00 = 0.0f;
+}

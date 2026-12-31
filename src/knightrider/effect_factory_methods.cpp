@@ -115,7 +115,7 @@ public:
 };
 
 void Unk0x004e9570(void* p_unk, CDaviIniFile* p_file);
-void Unk0x004e9200(CDaviGameState* p_node, int p_unk);
+void Unk0x004e9200(CDaviGameState* p_node, bool p_children);
 
 class CUnkWheelTarget {
 public:
@@ -191,7 +191,7 @@ CEffectPhysics* CEffectPhysicsType::Unk0x004f8c90(CDaviRCPtr<CDaviGameState> p_s
     CEffectPhysics* effect = Unk0x004be160(p_state, p_file, p_a, p_b);
     if (effect) {
         effect->Unk0x004f8f00(p_state.Get(), p_file);
-        Unk0x004e9200(p_state.Get(), 0);
+        Unk0x004e9200(p_state.Get(), false);
         effect->Unk0x004f8e80();
         effect->m_unk0xe0.Unk0x004f0600(p_state.Get(), p_file);
         // declared for another class so far; both inherit it
@@ -341,11 +341,6 @@ int Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_
 void CEffectPhysics::Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file)
 {
     Unk0x004efd10(m_unk0xdc, Unk0x004efb50(reinterpret_cast<CDaviSettingList*>(p_file)), p_node);
-}
-
-// STUB: KNIGHTRIDER 0x004e9200
-void Unk0x004e9200(CDaviGameState* p_node, int p_unk)
-{
 }
 
 struct CUnkFadeInfo;

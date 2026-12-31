@@ -179,18 +179,15 @@ void CUnkTextNode::Unk0x0058c4d0(CUnkNodeText* p_text)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0048dff0
-int Unk0x0048dff0(CUnkTextNode* p_node, int p_unk)
-{
-    return 0;
-}
 #pragma auto_inline(on)
+
+int Unk0x0048dff0(CUnkTextNode* p_node, bool p_below); // scene_node_texts.cpp
 
 // Hangs a text on a node.
 // FUNCTION: KNIGHTRIDER 0x0048e0c0
 int Unk0x0048e0c0(CUnkTextNode* p_node, const DaviString& p_text)
 {
-    int result = Unk0x0048dff0(p_node, 0);
+    int result = Unk0x0048dff0(p_node, false);
     CDaviRCPtr<CUnkNodeText> text = new CUnkNodeText(p_text.Text());
     p_node->Unk0x0058c4d0(text.Get());
     return result;
@@ -256,13 +253,7 @@ class CDaviGameState : public CUnkEngineObject {
 template <>
 CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other);
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005136e0
-int Unk0x005136e0(int p_unk0, CDaviRCPtr<CDaviGameState> p_node, int p_unk1, int p_unk2)
-{
-    return 0;
-}
-#pragma auto_inline(on)
+int Unk0x005136e0(int p_unk0, CDaviRCPtr<CDaviGameState> p_node, int p_unk1, int p_unk2); // node_iterators.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00513690
 int Unk0x00513690(CDaviRCPtr<CDaviGameState> p_node, int p_unk0, int p_unk1)

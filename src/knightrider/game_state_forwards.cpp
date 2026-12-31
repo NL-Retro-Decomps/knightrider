@@ -211,11 +211,83 @@ float Unk0x00568a50()
 }
 #pragma auto_inline(on)
 
-// Not written yet; here so that the call above has its name.
+class CUnkManaged {
+public:
+    void AddRef() { m_refs++; }
+
+    void* m_vtable;
+    int m_refs; // 0x04
+};
+
+// As in management_state_naming.cpp: the function that gets it releases it.
+class CUnkManagedPtr {
+public:
+    CUnkManagedPtr(CUnkManaged* p_object) : m_object(p_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkManagedPtr();
+
+    CUnkManaged* m_object; // 0x00
+};
+
+class CUnkStateNamer {
+public:
+    void Unk0x004840f0(CUnkManagedPtr p_object); // management_state_naming.cpp
+};
+
+class CUnk0x004d18a0 {
+public:
+    int Unk0x004d18a0(); // trivial_methods.cpp
+};
+
+class CUnkShooter {
+public:
+    void Unk0x00484600(); // ini_file_openers.cpp
+};
+
+class CUnkWindowCloser {
+public:
+    void Unk0x0047fa10(); // physics_and_race_steps.cpp
+};
+
+struct CUnkWindowSwitch {
+    char m_unk0x00[0x68];
+    bool m_on; // 0x68
+};
+
+struct CUnkWindowParts {
+    char m_unk0x00[0x18];
+    CUnkWindowCloser* m_closer; // 0x18
+    char m_unk0x1c[0x104 - 0x1c];
+    CUnkWindowSwitch* m_switch; // 0x104
+};
+
+// The keys that work in every window. Its callers call it, so it is kept out of line.
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00483d60
+// FUNCTION: KNIGHTRIDER 0x00483d60
 bool CUnkStateWindow::Unk0x00483d60(int p_unk0, const CUnkEventRef& p_event)
 {
+    CUnkWindowParts* parts = reinterpret_cast<CUnkWindowParts*>(this);
+    switch (p_event.m_kind->m_code) {
+    case 0x28:
+        if (parts->m_switch) {
+            parts->m_switch->m_on = !parts->m_switch->m_on;
+        }
+        return true;
+    case 0x2c:
+        reinterpret_cast<CUnkStateNamer*>(this)->Unk0x004840f0(
+            reinterpret_cast<CUnkManaged*>(reinterpret_cast<CUnk0x004d18a0*>(this)->Unk0x004d18a0()));
+        return true;
+    case 0x1e:
+        reinterpret_cast<CUnkShooter*>(this)->Unk0x00484600();
+        return true;
+    case 0:
+        parts->m_closer->Unk0x0047fa10();
+        return true;
+    }
     return false;
 }
 #pragma auto_inline(on)

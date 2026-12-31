@@ -27,7 +27,7 @@ struct CUnkModelNode {
 
 CUnkModelNode Unk0x004f96a0(void* p_state, const DaviString& p_name);
 DaviString Unk0x004e9130(void* p_unk);
-void Unk0x004e9200(CDaviGameState* p_node, int p_unk);
+void Unk0x004e9200(CDaviGameState* p_node, bool p_children);
 
 // The effect can name a part of the node; without a name the whole node counts.
 // Does not match yet: the node is released in another way.
@@ -41,7 +41,7 @@ void CUnkSceneCollector::Unk0x004eb710(CUnkSceneGroup* p_node)
         if (part) {
             Unk0x004eb3d0(part);
             Unk0x004eb570(part);
-            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(part), 0);
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(part), false);
         }
     }
     else {

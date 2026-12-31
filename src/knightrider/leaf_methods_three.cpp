@@ -4085,7 +4085,7 @@ public:
 };
 
 void Unk0x004e97a0(void* p_unk, CDaviIniFile* p_file); // effect_and_level_forwards.cpp
-void Unk0x004e9200(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+void Unk0x004e9200(CDaviGameState* p_node, bool p_children); // effect_factory_methods.cpp
 
 class CUnkEffectSetup {
 public:
@@ -4100,7 +4100,7 @@ void CUnkEffectSetup::Unk0x004e95a0(void* p_unk, void* p_file)
     reinterpret_cast<CUnkEffectProperties*>(this)->Unk0x004e9930(p_unk, static_cast<CDaviSettingList*>(p_file));
     reinterpret_cast<CUnk0x004e97d0*>(this)->Unk0x004e97d0(p_unk, static_cast<CDaviIniFile*>(p_file));
     Unk0x004e97a0(p_unk, static_cast<CDaviIniFile*>(p_file));
-    Unk0x004e9200(static_cast<CDaviGameState*>(p_unk), 0);
+    Unk0x004e9200(static_cast<CDaviGameState*>(p_unk), false);
 }
 
 class CUnkScriptSpeaker {
@@ -10366,21 +10366,62 @@ struct CUnkImpactEngine {
     CUnkImpactGear m_gear; // 0xb0
 };
 
+struct CUnkImpactCore {
+    char m_unk0x00[0x20];
+    float m_mass; // 0x20
+};
+
+struct CUnkImpactBody {
+    char m_unk0x00[0x98];
+    CUnkImpactCore* m_core; // 0x98
+};
+
 class CUnkImpactReceiver {
 public:
     void Unk0x004ce210(const CUnkImpact* p_impact, int p_part);
-    void Unk0x004ce140(int p_kind, int p_part, float p_amount);
+    void Unk0x004ce140(bool p_kind, int p_part, float p_amount);
 
-    char m_unk0x00[0x118];
+    char m_unk0x00[0x0c];
+    CUnkImpactBody* m_body; // 0x0c
+    char m_unk0x10[0x118 - 0x10];
     CUnkImpactEngine* m_engine; // 0x118
     char m_unk0x11c[0x120 - 0x11c];
-    float m_speed; // 0x120
+    float m_speed;    // 0x120
+    float m_topSpeed; // 0x124
+    char m_unk0x128[0x130 - 0x128];
+    int m_gear; // 0x130
+    char m_unk0x134[0x1b4 - 0x134];
+    int m_gears; // 0x1b4
+};
+
+struct CUnkPush {
+    CUnkPush(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+class CUnkSlotTable {
+public:
+    void Unk0x004cd300(int p_value, int p_index); // frame_steps_and_comparisons.cpp
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ce140
-void CUnkImpactReceiver::Unk0x004ce140(int p_kind, int p_part, float p_amount)
+// Pushes the car in its highest gear, less as it gets closer to its top speed.
+// Does not match yet: the original keeps the speed, the force and the zero on the floating point stack.
+// FUNCTION: KNIGHTRIDER 0x004ce140
+void CUnkImpactReceiver::Unk0x004ce140(bool p_kind, int p_part, float p_amount)
 {
+    if (p_kind && m_topSpeed * 0.2777777910232544f > m_speed && m_gear >= m_gears - 1) {
+        float speed = m_speed;
+        if (speed < 0.0f) {
+            speed = 0.0f;
+        }
+        float force = m_body->m_core->m_mass * (p_amount * 20.0f) * (1.0f - speed / m_topSpeed);
+        CUnkPush push = CUnkPush(0.0f, force * 0.8999999761581421f, 0.0f);
+        reinterpret_cast<CUnkSlotTable*>(this)->Unk0x004cd300(reinterpret_cast<int>(&push), 0);
+    }
 }
 #pragma auto_inline(on)
 
@@ -10390,7 +10431,7 @@ void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
 {
     if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
         && p_impact->m_angle > 0.5f) {
-        Unk0x004ce140(1, p_part, p_impact->m_force * 0.25f);
+        Unk0x004ce140(true, p_part, p_impact->m_force * 0.25f);
     }
 }
 

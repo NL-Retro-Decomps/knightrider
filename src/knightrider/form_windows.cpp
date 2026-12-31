@@ -16,7 +16,7 @@ extern const float g_unk0x00613b5c;
 // game's (from its RTTI). It has no destructor of its own: the form's destroys its strings.
 class CAppMenuWindowBase : public CRaceMenuWindowBase {
 public:
-    CAppMenuWindowBase(int p_unk0, int p_unk1);
+    CAppMenuWindowBase(int p_unk0, int p_unk1); // app_menu_window_base.cpp
 
     char m_unk0x004[0x280];
     int m_unk0x284;
@@ -1107,13 +1107,7 @@ CFormBackground::CFormBackground(int p_unk0, int p_unk1, int p_unk2)
 // SYNTHETIC: KNIGHTRIDER 0x00540550
 // CFormBackground::`scalar deleting destructor'
 
-// not written yet, named so that the constructor of the form can be compared
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053e180
-CAppMenuWindowBase::CAppMenuWindowBase(int p_unk0, int p_unk1)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0053ded0
 CAppDbMenuWindowBase::CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
     : CAppMenuWindowBase(p_unk0, p_unk1), m_unk0x2c4(p_unk2), m_unk0x2c8(p_unk3)
