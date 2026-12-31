@@ -57,10 +57,11 @@ public:
     __forceinline CDaviGameObjectAnimationPropertyBase(CUnkFloatCurve* p_curve)
         : m_curve(p_curve), m_time(0.0f), m_forward(false), m_playing(false)
     {
+        CUnkFloatCurve* curve = m_curve.Get();
         m_frame.Clear();
-        m_playing = m_curve->m_playing;
-        m_forward = m_curve->m_forward;
-        m_time = m_curve->Start();
+        m_playing = curve->m_playing;
+        m_forward = curve->m_forward;
+        m_time = curve->Start();
         reinterpret_cast<CUnkPowered*>(this)->Unk0x004b83d0(0.0f);
     }
 
