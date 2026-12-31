@@ -436,3 +436,23 @@ DaviString CDaviIniFile::ReadString(const char* p_section, const char* p_key, co
     return DaviString(p_default);
 }
 
+class CUnkIniBools {
+public:
+    bool Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value);
+};
+
+// A yes or no from the file, and p_value where the file does not say.
+// Does not match yet: one register is saved earlier than in the original.
+// FUNCTION: KNIGHTRIDER 0x004dbe50
+bool CUnkIniBools::Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value)
+{
+    IniSection* section = reinterpret_cast<CDaviIniFile*>(this)->FindSection(p_section);
+    if (section) {
+        IniEntry* entry = section->FindEntry(p_key);
+        if (entry) {
+            DaviString value(strchr(entry->m_text.Text(), '=') + 1);
+            return value.ToBool();
+        }
+    }
+    return p_value;
+}

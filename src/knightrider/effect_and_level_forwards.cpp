@@ -115,16 +115,34 @@ void CUnkGameLevel::Unk0x004e7e50(int p_value)
     }
 }
 
+// A table the speaker searches with a comparison of its own.
+struct CUnkSpeakerRows {
+    DaviArray<void*> m_rows; // 0x00
+    char m_unk0x0c[0x18 - 0x0c];
+};
+
+// The destructor is not one of its virtual functions.
+// VTABLE: KNIGHTRIDER 0x00614018
 class CUnkScriptSpeaker {
 public:
     ~CUnkScriptSpeaker();
+
+    virtual void Unk0();
+
+    void Unk0x004e83e0() throw(); // script_speaker_reset.cpp
+
+    CUnkSpeakerRows m_sounds; // 0x04
+    CUnkSpeakerRows m_paths;  // 0x1c
+    char m_unk0x34[0x4c - 0x34];
+    DaviString m_folder; // 0x4c
 };
 
 extern CUnkScriptSpeaker* g_unk0x0065bbf0;
 
-// STUB: KNIGHTRIDER 0x004e7f60
+// FUNCTION: KNIGHTRIDER 0x004e7f60
 CUnkScriptSpeaker::~CUnkScriptSpeaker()
 {
+    Unk0x004e83e0();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e7fb0
