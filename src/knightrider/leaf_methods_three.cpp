@@ -4978,10 +4978,86 @@ public:
     void Unk0x004d72f0(int p_unk);
 };
 
+class CUnkPlayingParts {
+public:
+    void Unk0x004d7d90(int p_value); // voice_controls.cpp
+};
+
+extern void(__stdcall* g_unk0x006adec0)(void*); // deleting_destructors.cpp
+
+struct CUnkRoomSound {
+    char m_unk0x00[0x0c];
+    bool m_hasRoom; // 0x0c
+    char m_unk0x10[0x220 - 0x10];
+    int m_open; // 0x220
+    char m_unk0x224[0x264 - 0x224];
+    int m_room;     // 0x264
+    char m_parts[4]; // 0x268
+};
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d72f0
+// FUNCTION: KNIGHTRIDER 0x004d72f0
 void CLeaf0x004d73e0::Unk0x004d72f0(int p_unk)
 {
+    CUnkRoomSound* sound = reinterpret_cast<CUnkRoomSound*>(this);
+    sound->m_room = p_unk;
+    int preset;
+    switch (p_unk) {
+    case 0:
+        preset = 0;
+        break;
+    case 1:
+        preset = 2;
+        break;
+    case 2:
+        preset = 10;
+        break;
+    case 3:
+        preset = 7;
+        break;
+    case 4:
+        preset = 9;
+        break;
+    case 5:
+        preset = 12;
+        break;
+    case 6:
+        preset = 14;
+        break;
+    case 7:
+        preset = 15;
+        break;
+    case 8:
+        preset = 16;
+        break;
+    case 9:
+        preset = 8;
+        break;
+    case 10:
+        preset = 17;
+        break;
+    case 11:
+        preset = 19;
+        break;
+    case 12:
+        preset = 20;
+        break;
+    case 13:
+        preset = 22;
+        break;
+    default:
+        preset = 0;
+        break;
+    }
+    if (sound->m_hasRoom) {
+        reinterpret_cast<void(__stdcall*)(int, int)>(g_unk0x006adec0)(sound->m_open, preset);
+    }
+    if (p_unk == 0) {
+        reinterpret_cast<CUnkPlayingParts*>(sound->m_parts)->Unk0x004d7d90(p_unk);
+    }
+    else {
+        reinterpret_cast<CUnkPlayingParts*>(sound->m_parts)->Unk0x004d7d90(0x7f);
+    }
 }
 #pragma auto_inline(on)
 
@@ -7461,9 +7537,84 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00428ce0
+// The wheels of the car, as far as this restore goes.
+struct CUnkSpunWheel {
+    float m_spin[4];
+    char m_unk0x10[0x8c - 0x10];
+};
+
+class CUnkPedals {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void Unk0x1c(int p_pedal, float p_value);
+
+    char m_unk0x04[0x2c - 0x04];
+    CUnkSpunWheel m_wheels[1]; // 0x2c
+};
+
+struct CUnkSpunCar {
+    char m_unk0x00[0xc4];
+    CUnkPedals* m_pedals; // 0xc4
+    char m_unk0xc8[0x1b4 - 0xc8];
+    int m_wheelCount; // 0x1b4
+    char m_unk0x1b8[0x1bc - 0x1b8];
+    float m_unk0x1bc;
+    float m_unk0x1c0;
+    char m_unk0x1c4[0x2a8 - 0x1c4];
+    float m_first;  // 0x2a8
+    float m_second; // 0x2ac
+
+    void SetRest(float p_third, float p_fourth)
+    {
+        m_unk0x1bc = p_third;
+        m_unk0x1c0 = p_fourth;
+    }
+};
+
+struct CUnkSpin {
+    float m_spin[4];
+};
+
+struct CUnkIdlerState {
+    char m_unk0x00[0x9c];
+    CUnkSpunCar* m_car; // 0x9c
+    char m_unk0xa0[0xac - 0xa0];
+    float m_first;  // 0xac, below zero when nothing is saved
+    float m_second; // 0xb0
+    float m_third;  // 0xb4
+    float m_fourth; // 0xb8
+    char m_unk0xbc[0xd0 - 0xbc];
+    CUnkSpin m_spins[1]; // 0xd0
+};
+
+// FUNCTION: KNIGHTRIDER 0x00428ce0
 void CUnkIdler::Unk0x00428ce0()
 {
+    CUnkIdlerState* state = reinterpret_cast<CUnkIdlerState*>(this);
+    CUnkSpunCar* car = state->m_car;
+    if (state->m_first > -0.1f) {
+        float first = state->m_first;
+        car->m_pedals->Unk0x1c(0, first);
+        car->m_first = first;
+        float second = state->m_second;
+        car->m_pedals->Unk0x1c(1, second);
+        car->m_second = second;
+        car->SetRest(state->m_third, state->m_fourth);
+        state->m_first = -1.0f;
+        state->m_second = -1.0f;
+        state->m_third = -1.0f;
+        state->m_fourth = -1.0f;
+        CUnkPedals* pedals = car->m_pedals;
+        for (int i = 0; i < car->m_wheelCount; i++) {
+            *reinterpret_cast<CUnkSpin*>(pedals->m_wheels[i].m_spin) = state->m_spins[i];
+        }
+    }
 }
 #pragma auto_inline(on)
 

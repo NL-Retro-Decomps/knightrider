@@ -21,7 +21,7 @@ public:
 
 class CUnk0x00531f80 {
 public:
-    bool Unk0x00531f80(int p_key, int p_time, int p_found); // handlers_and_factories.cpp
+    void Unk0x00531f80(int p_key, int p_time, int p_found); // handlers_and_factories.cpp
 };
 
 struct CUnkNameEntry {
