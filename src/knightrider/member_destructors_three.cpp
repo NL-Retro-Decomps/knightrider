@@ -2,6 +2,7 @@
 // RTTI); the member names are ours and many types are not known. The constructors have no address: they are
 // only here so that the compiler writes the virtual tables.
 
+#include "node_pointer.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -186,14 +187,6 @@ DaviNiSceneColorMorpherData::CGeomElement::CGeomElement(CDaviRCPtr<CUnkColorKeys
 
 struct CRefCounted;
 
-// A counted pointer.
-class CLeaf0x00490050 {
-public:
-    CLeaf0x00490050(CRefCounted* p_unk); // leaf_getters_100c.cpp
-
-    CRefCounted* m_object;
-};
-
 // VTABLE: KNIGHTRIDER 0x00612c3c
 class CShadowSkin : public CDaviRC {
 public:
@@ -221,7 +214,7 @@ bool CShadowSkin::Unk0x004b26a0(CRefCounted* p_node)
 
 #pragma auto_inline(on)
 
-void Unk0x004b3000(CLeaf0x00490050 p_node, CShadowSkin* p_skin, int p_unk0, bool p_unk1); // leaf_methods_three.cpp
+void Unk0x004b3000(CDaviRCPtr<NiNode> p_node, CShadowSkin* p_skin, int p_unk0, bool p_unk1); // leaf_methods_three.cpp
 
 // Makes the shadow of a node. LIKELY the second call looks further when the node itself gives nothing.
 // FUNCTION: KNIGHTRIDER 0x004b27b0
@@ -229,7 +222,7 @@ CShadowSkin* Unk0x004b27b0(CRefCounted* p_node, int p_unk)
 {
     CShadowSkin* skin = new CShadowSkin;
     if (!skin->Unk0x004b26a0(p_node)) {
-        Unk0x004b3000(p_node, skin, p_unk, false);
+        Unk0x004b3000(reinterpret_cast<NiNode*>(p_node), skin, p_unk, false);
     }
     return skin;
 }
