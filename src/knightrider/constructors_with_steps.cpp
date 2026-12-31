@@ -6,6 +6,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "ini_file.h"
 
 class CUnkTextPicker {
 public:
@@ -115,7 +116,7 @@ public:
 };
 
 class CUnkNiObject;
-struct CUnkRtti;
+class CUnkRtti;
 
 struct CUnkMeshData {
     char m_unk0x00[8];
@@ -162,6 +163,7 @@ public:
     C2DShape(); // leaf_constructors.cpp
     virtual ~C2DShape();
     bool Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk);
+    bool Unk0x00482c10(CDaviIniFile* p_file);
     void Unk0x00482b10(bool p_free);
     void Unk0x00482640();
 
@@ -172,8 +174,8 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00482e30
-bool C2DShape::Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk)
+// STUB: KNIGHTRIDER 0x00482c10
+bool C2DShape::Unk0x00482c10(CDaviIniFile* p_file)
 {
     return false;
 }
@@ -488,7 +490,8 @@ void CUnkScaler::Unk0x0048d460(CUnkScaled* p_target, CUnkSceneObject* p_object)
     }
 }
 
-struct CUnkRtti {
+class CUnkRtti {
+public:
     const char* m_name;
     const CUnkRtti* m_base; // 0x04
 };
@@ -563,4 +566,51 @@ void Unk0x00503e70(CUnkGroup* p_group)
             Unk0x00503e70(child);
         }
     }
+}
+
+class CUnkTextNode;
+int Unk0x0048dff0(CUnkTextNode* p_node, bool p_below); // scene_node_texts.cpp
+
+extern CUnkRtti g_unk0x0065ce30; // the type of a text, of leaf_methods_eleven.cpp
+
+class CUnkTagged : public CUnkNiObject {
+public:
+    char m_unk0x04[0x0c];
+    CUnkTagged* m_next; // 0x10
+    const char* m_tag;  // 0x14
+};
+
+class CUnk0x00530cd0 {
+public:
+    int Unk0x00530cd0(); // trivial_methods.cpp: the first text
+};
+
+// As 0x0048df90 has it.
+static inline const char* TextOf(void* p_node)
+{
+    for (CUnkTagged* node = reinterpret_cast<CUnkTagged*>(static_cast<CUnk0x00530cd0*>(p_node)->Unk0x00530cd0()); node;
+         node = node->m_next) {
+        CUnkTagged* tagged = static_cast<CUnkTagged*>(Cast(&g_unk0x0065ce30, node));
+        if (tagged) {
+            return tagged->m_tag ? tagged->m_tag : "";
+        }
+    }
+    return "";
+}
+
+// Reads the shape from the text of a mesh, and takes the text off if asked.
+// FUNCTION: KNIGHTRIDER 0x00482e30
+bool C2DShape::Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk)
+{
+    const char* text = TextOf(p_mesh);
+    if (text) {
+        CDaviIniFakeFile file("2DShape", text);
+        bool read = Unk0x00482c10(&file);
+        if (read && p_unk) {
+            Unk0x0048dff0(reinterpret_cast<CUnkTextNode*>(p_mesh), false);
+        }
+        return read;
+    }
+    m_todo = -1;
+    return false;
 }

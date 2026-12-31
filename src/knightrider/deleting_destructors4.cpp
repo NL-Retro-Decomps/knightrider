@@ -58,7 +58,8 @@ CDaviCodec::~CDaviCodec()
 class CDaviLzssCodec : public CDaviCodec {
 public:
     CDaviLzssCodec();
-    virtual ~CDaviLzssCodec() { }
+    virtual ~CDaviLzssCodec();
+    int Unk0x004e1d40(char* p_to, const char* p_from, int p_size);
 
     int m_unk0x04;
     bool m_unk0x08;
@@ -68,6 +69,20 @@ public:
 CDaviLzssCodec::CDaviLzssCodec() : m_unk0x04(0x400), m_unk0x08(false)
 {
 }
+
+// STUB: KNIGHTRIDER 0x004e1d40
+int CDaviLzssCodec::Unk0x004e1d40(char* p_to, const char* p_from, int p_size)
+{
+    return 0;
+}
+
+// The deleting destructor has it put in place.
+#pragma auto_inline(on)
+// FUNCTION: KNIGHTRIDER 0x004e1910
+CDaviLzssCodec::~CDaviLzssCodec()
+{
+}
+#pragma auto_inline(off)
 
 // SYNTHETIC: KNIGHTRIDER 0x004e18e0
 // CDaviLzssCodec::`scalar deleting destructor'
