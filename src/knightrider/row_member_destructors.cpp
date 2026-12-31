@@ -1,3 +1,4 @@
+#pragma inline_depth(5)
 // Deleting destructors of classes that hold rows. The class names are the game's (from its RTTI); the member
 // names are ours. The empty constructors are only there so that the compiler writes the table.
 

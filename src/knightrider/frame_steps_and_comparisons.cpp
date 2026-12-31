@@ -169,9 +169,106 @@ public:
     CUnkFrameParts m_parts; // 0x108
 };
 
-// STUB: KNIGHTRIDER 0x004c98e0
+int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
+
+class CUnkDeviceUser {
+public:
+    void Unk0x004cddd0(int p_value); // tiny_calls2.cpp: engages the brake of a wheel
+    void Unk0x004cddf0(int p_value); // tiny_calls2.cpp: releases it
+};
+
+class CUnkSpinner {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual float Unk0x10(); // the speed of the wheel
+    virtual void v05();
+    virtual void v06();
+    virtual float Unk0x1c();
+};
+
+struct CUnkBrakedCar {
+    char m_unk0x00[0xd8];
+    CUnkSpinner* m_wheels[(0x1a8 - 0xd8) / 4]; // 0xd8
+    float m_torques[2];                        // 0x1a8, front and rear
+};
+
+struct CUnkBrakes {
+    bool IsRear(int p_wheel) const { return (m_count == 4 && p_wheel > 1) || (m_count == 2 && p_wheel > 0); }
+
+    void Engage(int p_wheel)
+    {
+        if (m_states[p_wheel] == 0) {
+            reinterpret_cast<CUnkDeviceUser*>(m_car)->Unk0x004cddd0(p_wheel);
+            m_states[p_wheel] = 1;
+        }
+    }
+
+    void Release(int p_wheel)
+    {
+        if (m_states[p_wheel] == 1) {
+            reinterpret_cast<CUnkDeviceUser*>(m_car)->Unk0x004cddf0(p_wheel);
+            m_states[p_wheel] = 0;
+        }
+    }
+
+    CUnkBrakedCar* m_car; // 0x00
+    int m_count;          // 0x04
+    float m_strength;     // 0x08
+    float m_unk0x0c;
+    bool m_handBrake; // 0x10
+    char m_unk0x11[3];
+    float* m_results; // 0x14
+    char m_unk0x18[0x20 - 0x18];
+    float* m_pedals; // 0x20
+    char m_unk0x24[0x2c - 0x24];
+    int* m_states; // 0x2c
+};
+
+// Does not match yet: two locals have each other's place on the stack.
+// FUNCTION: KNIGHTRIDER 0x004c98e0
 void CUnkFrameParts::Unk0x004c98e0()
 {
+    CUnkBrakes* brakes = reinterpret_cast<CUnkBrakes*>(this);
+    for (int i = 0; i < brakes->m_count; i++) {
+        float torque = 0.0f;
+        if (brakes->m_pedals[i] > 0.0f) {
+            if (brakes->m_states[i] != 0) {
+                goto engage;
+            }
+            float difference = 0.0f;
+            int direction = Unk0x004c5070(brakes->m_car->m_wheels[i]->Unk0x10(), 0.0f, 4.5f, &difference);
+            if (direction) {
+                int axle = 0;
+                if (brakes->IsRear(i)) {
+                    axle = 1;
+                }
+                float pedal = brakes->m_pedals[i];
+                torque = brakes->m_car->m_torques[axle];
+                float held = brakes->m_car->m_wheels[i]->Unk0x1c() * brakes->m_strength * torque;
+                torque = pedal * held * 0.5f;
+                torque *= direction;
+            }
+            else if (brakes->m_unk0x0c != 0.0f) {
+                goto release;
+            }
+            else {
+                goto engage;
+            }
+        }
+        else if (brakes->m_handBrake && brakes->IsRear(i)) {
+            goto engage;
+        }
+    release:
+        brakes->Release(i);
+        goto store;
+    engage:
+        brakes->Engage(i);
+    store:
+        brakes->m_results[i] = torque;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ca0c0
@@ -187,9 +284,78 @@ void CUnkFrameCar::Unk0x004ca0c0()
     reinterpret_cast<CUnk0x004ca620*>(&m_total)->Unk0x004ca620();
 }
 
-// STUB: KNIGHTRIDER 0x004ca160
+class CUnkEngine {
+public:
+    void Unk0x004ca560(float p_first, float p_second, float p_third); // dial_engine_and_clear.cpp
+};
+
+class CUnkDrivenValue {
+public:
+    float Unk0x004ca300(float p_value); // throttle_sign.cpp
+};
+
+class CUnk0x004c9d50 {
+public:
+    void Unk0x004c9d50(const int& p_value); // small_methods.cpp
+};
+
+class CLeaf0x004c9a90 {
+public:
+    void Unk0x004c9a90(); // leaf_getters_50.cpp
+};
+
+class CLeaf0x004cafa0 {
+public:
+    void Unk0x004cafa0(); // leaf_getters_50.cpp
+};
+
+class CLeaf0x004c9d00 {
+public:
+    void Unk0x004c9d00(); // leaf_getters_100b.cpp
+};
+
+struct CUnkDrivenCar {
+    float Ratio() const { return m_gearRatios[m_gear]; }
+    int Torque() const { return m_torque; }
+    int WheelTorque() const { return m_wheelTorque; }
+
+    char m_unk0x00[0x0c];
+    float m_ratio; // 0x0c
+    char m_unk0x10[0x4c - 0x10];
+    float m_speed; // 0x4c
+    char m_unk0x50[0xa0 - 0x50];
+    int m_torque; // 0xa0
+    char m_unk0xa4[0xb0 - 0xa4];
+    int m_gear; // 0xb0
+    char m_unk0xb4[0xc0 - 0xb4];
+    int m_wheelTorque; // 0xc0
+    char m_unk0xc4[0xcc - 0xc4];
+    float* m_gearRatios; // 0xcc
+};
+
+struct CUnkAmount {
+    void Set(float p_value) { m_value = p_value; }
+    float m_value;
+};
+
+// One step of the drive train, from the engine down to the wheels.
+// FUNCTION: KNIGHTRIDER 0x004ca160
 void CUnkFrameCar::Unk0x004ca160(int p_value)
 {
+    CUnkDrivenCar* car = reinterpret_cast<CUnkDrivenCar*>(this);
+    reinterpret_cast<CUnkEngine*>(&m_total)->Unk0x004ca560(car->m_ratio, car->Ratio(),
+                                                           *reinterpret_cast<float*>(&p_value));
+    CUnkAmount force;
+    force.Set(car->m_speed);
+    force.Set(reinterpret_cast<CUnkDrivenValue*>(this)->Unk0x004ca300(force.m_value));
+    reinterpret_cast<CUnk0x004c9d50*>(&m_second)->Unk0x004c9d50(reinterpret_cast<int&>(force.m_value));
+    reinterpret_cast<CLeaf0x004c9a90*>(&m_second)->Unk0x004c9a90();
+    int torque = car->m_torque;
+    reinterpret_cast<CUnk0x004c9ab0*>(&m_first)->Unk0x004c9ab0(torque);
+    reinterpret_cast<CLeaf0x004cafa0*>(&m_first)->Unk0x004cafa0();
+    int wheel = car->m_wheelTorque;
+    reinterpret_cast<CUnk0x004c9d50*>(&m_source)->Unk0x004c9d50(wheel);
+    reinterpret_cast<CLeaf0x004c9d00*>(&m_source)->Unk0x004c9d00();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ca210

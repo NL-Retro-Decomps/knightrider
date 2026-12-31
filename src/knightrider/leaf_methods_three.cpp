@@ -2430,8 +2430,50 @@ void CUnkHandleQueue::Unk0x004d1250()
     }
 }
 
+struct CUnkAxis {
+    CUnkAxis() {}
+    CUnkAxis(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float Length() const { return static_cast<float>(sqrt(m_x * m_x + m_y * m_y + m_z * m_z)); }
+
+    void Normalize()
+    {
+        float length = Length();
+        if (length > 0.000001f) {
+            float scale = g_unk0x0060e420 / length;
+            m_x *= scale;
+            m_y *= scale;
+            m_z *= scale;
+        }
+        else {
+            m_x = 0.0f;
+            m_y = 0.0f;
+            m_z = 0.0f;
+        }
+    }
+
+    CUnkAxis Cross(const CUnkAxis& p_other) const
+    {
+        return CUnkAxis(m_y * p_other.m_z - m_z * p_other.m_y, m_z * p_other.m_x - m_x * p_other.m_z,
+                        m_x * p_other.m_y - m_y * p_other.m_x);
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkRowAxes {
+    char m_unk0x00[0xc8];
+    CUnkAxis m_side;    // 0xc8
+    CUnkAxis m_up;      // 0xd4
+    char m_unk0xe0[0xe8 - 0xe0];
+    CUnkAxis m_forward; // 0xe8
+};
+
 class CUnkShownRows {
 public:
+    bool Unk0x004e72e0(const float* p_first, const float* p_second, float p_near); // leaf_methods_six.cpp
     void Unk0x004e6e10();
     void Unk0x004e5f10();
 
@@ -2443,12 +2485,27 @@ public:
     DaviArray<int> m_list; // 0x298
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e5f10
+// The side and the top are at right angles to the direction; a direction along the vertical takes another top.
+// FUNCTION: KNIGHTRIDER 0x004e5f10
 void CUnkShownRows::Unk0x004e5f10()
 {
+    CUnkRowAxes* axes = reinterpret_cast<CUnkRowAxes*>(this);
+    axes->m_forward.Normalize();
+    CUnkAxis top;
+    top.m_x = 0.0f;
+    top.m_y = -1.0f;
+    if (!(axes->m_forward.m_y < 0.0f)) {
+        top.m_y = 1.0f;
+    }
+    top.m_z = 0.0f;
+    if (Unk0x004e72e0(&top.m_x, &axes->m_forward.m_x, 0.1f)) {
+        top.m_x = 0.0f;
+        top.m_y = 0.0f;
+        top.m_z = axes->m_forward.m_z < 0.0f ? -1.0f : g_unk0x0060e420;
+    }
+    axes->m_side = top.Cross(axes->m_forward);
+    axes->m_up = axes->m_side.Cross(axes->m_forward);
 }
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e6e10
 void CUnkShownRows::Unk0x004e6e10()
@@ -3037,10 +3094,6 @@ public:
     void Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, int p_c);
 };
 
-// STUB: KNIGHTRIDER 0x004f7670
-void CUnkBuiltOwner::Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, int p_c)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f7770
@@ -4219,12 +4272,6 @@ public:
     void Unk0x00490e50(void* p_unk);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00490e50
-void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
-{
-}
-#pragma auto_inline(on)
 
 struct CUnkVehicleAttachment {
     char m_unk0x00[0x08];
@@ -5243,6 +5290,111 @@ public:
     CUnkSceneEvent* m_target; // 0x98
 };
 
+// One sequence of the queue.
+class CUnkQueuedPlay {
+public:
+    virtual ~CUnkQueuedPlay();
+    virtual void v01();
+    virtual void v02();
+    virtual void Unk0x0c();
+
+    float Unk0x00491040(void* p_unk, bool p_looping, bool p_hurry);
+
+    char m_unk0x04[0x0c - 0x04];
+    bool m_looping;  // 0x0c
+    bool m_finished; // 0x0d
+    bool m_hurries;  // 0x0e
+};
+
+class CUnkSequencePlayer {
+public:
+    void Unk0x00490da0(int p_unused); // queued_sequences.cpp: starts the next one
+};
+
+struct CUnkPlayingQueue {
+    void Drop()
+    {
+        m_current = 0;
+        if (m_waiting) {
+            m_waiting->Unk0x0c();
+            delete m_waiting;
+            m_waiting = 0;
+        }
+    }
+    char m_unk0x00[0x08];
+    void* m_node; // 0x08
+    char m_unk0x0c[0x20 - 0x0c];
+    int m_queued; // 0x20
+    char m_unk0x24[4];
+    CUnkQueuedPlay* m_current; // 0x28
+    CUnkQueuedPlay* m_waiting; // 0x2c
+    float m_time;              // 0x30
+};
+
+// Does not match yet: the original puts the block that advances right after the first test.
+// FUNCTION: KNIGHTRIDER 0x00490e50
+void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
+{
+    CUnkPlayingQueue* queue = reinterpret_cast<CUnkPlayingQueue*>(this);
+    CUnkSequencePlayer* player = reinterpret_cast<CUnkSequencePlayer*>(this);
+    queue->m_time = 0.0f;
+    for (;;) {
+        if (queue->m_waiting) {
+            if (queue->m_queued) {
+                if (queue->m_waiting->m_finished) {
+                advance:
+                    player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
+                    continue;
+                }
+                bool hurry = queue->m_waiting->m_hurries && queue->m_queued > 3;
+                if (!queue->m_current) {
+                    goto advance;
+                }
+                float time = queue->m_current->Unk0x00491040(p_unk, false, hurry);
+                queue->m_time = time;
+                if (queue->m_node) {
+                    static_cast<CUnkSceneNode*>(queue->m_node)->Unk0x0056af70(time, true);
+                }
+                if (!queue->m_current->m_finished) {
+                    return;
+                }
+            }
+            else {
+                if (queue->m_current) {
+                    bool looping = queue->m_waiting->m_looping;
+                    float time = queue->m_current->Unk0x00491040(p_unk, looping, false);
+                    queue->m_time = time;
+                    if (queue->m_node) {
+                        static_cast<CUnkSceneNode*>(queue->m_node)->Unk0x0056af70(time, true);
+                    }
+                    if (!queue->m_current->m_finished) {
+                        return;
+                    }
+                    if (!queue->m_waiting->m_looping) {
+                        queue->Drop();
+                    }
+                }
+                else {
+                    queue->Drop();
+                }
+                return;
+            }
+        }
+        else if (queue->m_queued <= 0) {
+            return;
+        }
+        player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
+    }
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00491040
+float CUnkQueuedPlay::Unk0x00491040(void* p_unk, bool p_looping, bool p_hurry)
+{
+    return 0.0f;
+}
+#pragma auto_inline(on)
+
 // FUNCTION: KNIGHTRIDER 0x004b75e0
 bool CUnkEventPasser::Unk0x004b75e0(bool p_pass, int p_unk)
 {
@@ -5497,7 +5649,15 @@ public:
 
     int m_unk0x00;
     DaviArray<CUnkLabelled*> m_labels; // 0x04
+    void Unk0x004ddfe0(CDaviIniFile* p_file);
 };
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ddfe0
+void CUnkLabelSet::Unk0x004ddfe0(CDaviIniFile* p_file)
+{
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004de1f0
 void CUnkLabelSet::Unk0x004de1f0()
@@ -7167,17 +7327,67 @@ void CUnkLinkedVehicle::Unk0x0050b190()
     }
 }
 
+// What a camera sees: the sides of its view and how near and far.
+struct CUnkViewFrustum {
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
+    float m_near;
+    float m_far;
+};
+
+class CUnkViewCamera {
+public:
+    void Unk0x00571270();
+
+    char m_unk0x00[0x154];
+    CUnkViewFrustum m_frustum; // 0x154
+};
+
 class CUnkPreFovPlayer {
 public:
     void Unk0x00485710(float p_value, float p_time);
+
+    char m_unk0x00[0x08];
+    CUnkViewCamera* m_camera; // 0x08
+    float m_across;           // 0x0c
+    float m_upward;           // 0x10
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00485710
+// Never nearer than these.
+extern float g_unk0x00648e3c;
+extern float g_unk0x00648e40;
+
+static inline float Larger(float p_first, float p_second)
+{
+    return p_first < p_second ? p_second : p_first;
+}
+
+// Sets the angle of view, in degrees, for a picture of the given shape.
+// FUNCTION: KNIGHTRIDER 0x00485710
 void CUnkPreFovPlayer::Unk0x00485710(float p_value, float p_time)
 {
+    p_value = static_cast<float>(tan(p_value * 0.008726646f));
+    CUnkViewFrustum frustum = m_camera->m_frustum;
+    frustum.m_bottom = -(frustum.m_top = p_value / p_time);
+    frustum.m_left = -p_value;
+    frustum.m_right = p_value;
+    p_time = frustum.m_far / g_unk0x00648e40;
+    float nearest = frustum.m_near;
+    if (frustum.m_near < p_time) {
+        nearest = p_time;
+    }
+    if (nearest < g_unk0x00648e3c) {
+        nearest = g_unk0x00648e3c;
+    }
+    frustum.m_near = nearest;
+    m_camera->m_frustum = frustum;
+    m_camera->Unk0x00571270();
+    const CUnkViewFrustum& now = m_camera->m_frustum;
+    m_across = static_cast<float>(atan2(fabs(now.m_right - now.m_left), 2.0) * 114.59155f);
+    m_upward = static_cast<float>(atan2(fabs(now.m_bottom - now.m_top), 2.0) * 114.59155f);
 }
-#pragma auto_inline(on)
 
 extern const float g_unk0x00610d6c;
 extern int g_unk0x00659448;
@@ -8450,13 +8660,6 @@ public:
 };
 
 void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth);
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005005e0
-void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00500790
 void Unk0x00500790(CUnkGrower* p_object, int p_first, int p_second)
@@ -10345,12 +10548,72 @@ public:
     float m_last; // 0x24
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00517470
+// What is animated; it is shown at a time.
+class CUnkTimedShown {
+public:
+    virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12();
+    virtual void v13(), v14(), v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23();
+    virtual void Unk0x60(float p_time, bool p_unk);
+};
+
+struct CUnkTimedState {
+    CUnkTimedShown* m_shown; // 0x00
+    float m_time;            // 0x04
+    float m_end;             // 0x08
+    float m_start;           // 0x0c
+    float m_speed;           // 0x10
+    int m_mode;              // 0x14, 0: once, 1: backwards, 2: around, 3: stopped
+    char m_unk0x18[4];
+    bool m_snap; // 0x1c, shown in thirtieths of a second
+};
+
+class CUnk0x0048d0d0 {
+public:
+    void Unk0x0048d0d0(int p_unk); // trivial_methods.cpp: sets the mode
+};
+
+extern const float g_unk0x0061497c; // float_constants.cpp: 30.0
+extern float g_unk0x0065bc94;       // float_initializers.cpp: 1 / 30
+
+// FUNCTION: KNIGHTRIDER 0x00517470
 void CUnkTimedItem::Unk0x00517470(float p_delta)
 {
+    CUnkTimedState* state = reinterpret_cast<CUnkTimedState*>(this);
+    if (state->m_mode == 3) {
+        return;
+    }
+    p_delta = state->m_time = (state->m_mode == 1 ? -p_delta : p_delta) * state->m_speed + state->m_time;
+    if (state->m_snap == 1) {
+        p_delta = static_cast<int>(state->m_time * g_unk0x0061497c) * g_unk0x0065bc94;
+    }
+    switch (state->m_mode) {
+    case 2:
+        if (state->m_time >= state->m_end) {
+            while (state->m_time > state->m_end) {
+                state->m_time -= state->m_end - state->m_start;
+            }
+            p_delta = state->m_time;
+        }
+        state->m_shown->Unk0x60(p_delta, true);
+        break;
+    case 1:
+        if (state->m_time < state->m_start) {
+            p_delta = state->m_time = state->m_start;
+            reinterpret_cast<CUnk0x0048d0d0*>(this)->Unk0x0048d0d0(3);
+        }
+        state->m_shown->Unk0x60(p_delta, true);
+        break;
+    case 0:
+        if (state->m_time >= state->m_end) {
+            p_delta = state->m_time = state->m_end;
+            reinterpret_cast<CUnk0x0048d0d0*>(this)->Unk0x0048d0d0(3);
+        }
+        state->m_shown->Unk0x60(p_delta, true);
+        break;
+    default:
+        return;
+    }
 }
-#pragma auto_inline(on)
 
 // Passes the time since the last call to every item.
 // Does not match yet: the original copies the time through the floating-point unit.
@@ -10788,3 +11051,70 @@ void CUnkVoiceSender::Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_u
 {
 }
 #pragma auto_inline(on)
+
+// The new particle system, as far as it is filled and placed here.
+class CUnkBuiltSystem {
+public:
+    virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12();
+    virtual void v13(), v14(), v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23();
+    virtual void Unk0x60(float p_time, bool p_unk);
+
+    void Unk0x0058c460(const char* p_name);
+};
+
+class CUnkBuiltParent {
+public:
+    virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12();
+    virtual void v13(), v14(), v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23(), v24(), v25();
+    virtual void v26(), v27(), v28(), v29(), v30(), v31(), v32(), v33(), v34(), v35(), v36(), v37(), v38();
+    virtual void Unk0x9c(void* p_child, bool p_first);
+};
+
+struct CUnkBuiltNode {
+    char m_unk0x00[0x08];
+    CUnkBuiltParent* m_parent; // 0x08
+};
+
+struct CUnkBuiltPlace {
+    char m_unk0x00[0x60];
+    CUnkBuiltNode* m_node; // 0x60
+};
+
+struct CUnkBuiltRows {
+    char m_unk0x00[0x38];
+    CDaviRCPtr<CUnkPlainCounted>* m_data; // 0x38
+    int m_size;                           // 0x3c
+};
+
+struct CUnkBuiltSource {
+    char m_unk0x00[0x1c];
+    CDaviRCPtr<CUnkPlainCounted>* m_data; // 0x1c
+    int m_size;                           // 0x20
+    char m_unk0x24[0x30 - 0x24];
+    CUnkBuiltRows* m_trails; // 0x30
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f7670
+void CUnkBuiltOwner::Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, int p_c)
+{
+    CUnkBuiltSource* source = reinterpret_cast<CUnkBuiltSource*>(this);
+    if (static_cast<char>(p_c)) {
+        for (int i = 0; i < source->m_trails->m_size; i++) {
+            reinterpret_cast<CUnkCarriedSet*>(reinterpret_cast<char*>(p_thing) + 0xbc)->Unk0x0043b270(source->m_trails->m_data[i]);
+        }
+    }
+    else {
+        for (int i = 0; i < source->m_size; i++) {
+            reinterpret_cast<CUnkCarriedSet*>(reinterpret_cast<char*>(p_thing) + 0xbc)->Unk0x0043b270(source->m_data[i]);
+        }
+    }
+    reinterpret_cast<CUnkBuiltPlace*>(p_b)->m_node->m_parent->Unk0x9c(p_thing, true);
+    CUnkBuiltSystem* system = reinterpret_cast<CUnkBuiltSystem*>(p_thing);
+    system->Unk0x0058c460(DaviString::Format("EffectParticleSystem %s %s",
+                                             static_cast<char>(p_c) ? "TRAIL" : "PARTICLE",
+                                             reinterpret_cast<const DaviString*>(p_a)->Text())
+                              .Text());
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_thing)->Unk0x0056b5b0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_thing)->Unk0x0056b1f0();
+    system->Unk0x60(-1.0f, true);
+}

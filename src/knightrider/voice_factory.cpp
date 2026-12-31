@@ -68,11 +68,63 @@ public:
     char m_unk0x5c[0xc];
 };
 
+class CVoiceManager {
+public:
+    CVoiceManager(); // leaf_methods_three.cpp
+
+    char m_unk0x00[0x2c];
+};
+
+class CUnk0x004d87f0 {
+public:
+    CUnk0x004d87f0(); // small_families.cpp
+
+    char m_unk0x00[0x18];
+};
+
+int __stdcall Unk0x004d6b10(int p_unk, void** p_made);                      // voice_controls.cpp
+void __stdcall Unk0x004d6b30(int p_slot);                                   // small_passers.cpp
+long __stdcall Unk0x004d6b40(int p_slot, long p_offset, int p_origin);      // sibling_shapes.cpp
+int __stdcall Unk0x004d6b60(int p_slot, void* p_buffer, unsigned int p_count); // sibling_shapes.cpp
+
+// The program's calls into the sound library go through this one slot.
+extern void(__stdcall* g_unk0x006adec0)(void*); // deleting_destructors.cpp
+typedef void(__stdcall* CUnkFileCallbacks)(void* p_open, void* p_close, void* p_seek, void* p_read);
+
 struct CUnkSoundBank {
     CUnkSoundBank();
 
-    char m_unk0x00[0x294];
-    char m_unk0x294[0x2b0 - 0x294]; // 0x294: the store of one of the kinds
+    bool m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+    bool m_unk0x0c;
+    int m_rate;     // 0x10
+    int m_bits;     // 0x14
+    int m_channels; // 0x18
+    int m_unk0x1c;
+    DaviString m_names[64]; // 0x20
+    char m_unk0x120[0x220 - 0x120];
+    int m_unk0x220;
+    int m_unk0x224;
+    int m_unk0x228;
+    int m_unk0x22c;
+    int m_unk0x230;
+    int m_unk0x234;
+    float m_unk0x238;
+    int m_unk0x23c;
+    int m_unk0x240;
+    int m_unk0x244;
+    float m_unk0x248;
+    int m_unk0x24c;
+    int m_unk0x250;
+    int m_unk0x254;
+    int m_unk0x258;
+    int m_unk0x25c;
+    int m_unk0x260;
+    int m_unk0x264;
+    CVoiceManager m_voices;  // 0x268
+    CUnk0x004d87f0 m_unk0x294; // 0x294: the store of one of the kinds
+    bool m_unk0x2ac;
 };
 
 CUnkSoundBank* Unk0x004d6cc0();
@@ -89,7 +141,7 @@ CVoice2d* CUnkVoiceFactory::Unk0x004d76e0(const DaviString& p_name, int p_voice,
                                           int p_definition, bool p_c, bool p_d)
 {
     CDaviRCPtr<CSoundDef2d> definition =
-        reinterpret_cast<CUnkResourceStore<CSoundDef2d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+        reinterpret_cast<CUnkResourceStore<CSoundDef2d>*>(&Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
     return new CVoice2d(definition, p_voice);
 }
 
@@ -98,7 +150,7 @@ CVoiceMusic* CUnkVoiceFactory::Unk0x004d7760(const DaviString& p_name, int p_voi
                                              int p_definition, bool p_c, bool p_d)
 {
     CDaviRCPtr<CSoundDefMusic> definition =
-        reinterpret_cast<CUnkResourceStore<CSoundDefMusic>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+        reinterpret_cast<CUnkResourceStore<CSoundDefMusic>*>(&Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
     return new CVoiceMusic(definition, p_voice);
 }
 
@@ -107,7 +159,7 @@ CVoice3d* CUnkVoiceFactory::Unk0x004d77e0(const DaviString& p_name, int p_voice,
                                           int p_definition, bool p_c)
 {
     CDaviRCPtr<CSoundDef3d> definition =
-        reinterpret_cast<CUnkResourceStore<CSoundDef3d>*>(Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
+        reinterpret_cast<CUnkResourceStore<CSoundDef3d>*>(&Unk0x004d6cc0()->m_unk0x294)->FindOrAdd(p_name, p_definition);
     return new CVoice3d(definition, p_voice);
 }
 
@@ -119,9 +171,16 @@ CVoiceMusic::CVoiceMusic(CDaviRCPtr<CSoundDefMusic> p_definition, int p_unk)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d6b80
+// FUNCTION: KNIGHTRIDER 0x004d6b80
 CUnkSoundBank::CUnkSoundBank()
+    : m_unk0x00(false), m_unk0x04(1), m_unk0x08(0), m_unk0x0c(false), m_rate(22050), m_bits(8), m_channels(2),
+      m_unk0x1c(0), m_unk0x220(0), m_unk0x224(0), m_unk0x228(0), m_unk0x22c(0), m_unk0x230(0), m_unk0x234(0),
+      m_unk0x238(1.0f), m_unk0x23c(0), m_unk0x240(0), m_unk0x244(0), m_unk0x248(1.0f), m_unk0x24c(0),
+      m_unk0x250(0), m_unk0x254(0), m_unk0x258(0), m_unk0x25c(0), m_unk0x260(0), m_unk0x264(0), m_unk0x2ac(true)
 {
+    reinterpret_cast<CUnkFileCallbacks>(g_unk0x006adec0)(reinterpret_cast<void*>(Unk0x004d6b10), reinterpret_cast<void*>(Unk0x004d6b30),
+                                                         reinterpret_cast<void*>(Unk0x004d6b40),
+                                                         reinterpret_cast<void*>(Unk0x004d6b60));
 }
 
 // GLOBAL: KNIGHTRIDER 0x0065b5fc

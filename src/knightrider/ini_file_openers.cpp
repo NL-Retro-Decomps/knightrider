@@ -191,3 +191,63 @@ void CUnkTuner::Unk0x0050f790(CUnkTunedVehicle* p_vehicle, CUnkTunerContext* p_c
     m_reader->Unk0x04(file, p_vehicle->m_unk0x58);
 }
 
+
+class CUnkSavedStack {
+public:
+    void Unk0x004ad740(); // leaf_methods_four.cpp
+};
+
+struct CUnkChunkRow {
+    char m_unk0x00[0x1c];
+    CUnkSavedStack* m_part; // 0x1c
+};
+
+// The drawings of the race's chunks, read from their file.
+class CUnkChunkSet {
+public:
+    void Unk0x004aecf0();
+    void Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file);
+
+    char m_unk0x00[0x08];
+    CUnkChunkRow** m_rows; // 0x08
+    int m_count;           // 0x0c
+    char m_unk0x10[0xbc - 0x10];
+    DaviString m_path; // 0xbc
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004aecf0
+void CUnkChunkSet::Unk0x004aecf0()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004afdc0
+void CUnkChunkSet::Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkChunkManager {
+public:
+    void Unk0x004b0fa0();
+
+    char m_unk0x00[0x14];
+    CUnkChunkSet* m_set; // 0x14
+};
+
+// Reads the file of the drawings again.
+// FUNCTION: KNIGHTRIDER 0x004b0fa0
+void CUnkChunkManager::Unk0x004b0fa0()
+{
+    CUnkChunkSet* set = m_set;
+    for (int i = 0; i < set->m_count; i++) {
+        CUnkChunkRow* row = set->m_rows[i];
+        if (row->m_part) {
+            row->m_part->Unk0x004ad740();
+        }
+    }
+    CDaviIniFileSystem::Default()->Close(set->m_path.Text());
+    CDaviRCPtr<CDaviIniFile> file = CDaviIniFileSystem::Default()->OpenCounted(set->m_path);
+    set->Unk0x004afdc0(file);
+    set->Unk0x004aecf0();
+}

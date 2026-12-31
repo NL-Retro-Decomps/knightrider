@@ -220,3 +220,51 @@ CUnkVolumeShadow::CUnkVolumeShadow(const DaviString& p_nif, const DaviString& p_
 {
 }
 #pragma auto_inline(on)
+
+// A counted bitmap; letting go of it does not mark it.
+class CUnkCountedBitmap {
+public:
+    virtual void Destroy(int p_free);
+
+    void AddRef() { m_refs++; }
+    __forceinline void Release()
+    {
+        if (--m_refs == 0) {
+            Destroy(1);
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkBitmapUser {
+public:
+    int Unk0x004f21a0(const DaviString& p_name);
+    int Unk0x004f2290(void* p_bitmap);
+
+    char m_unk0x00[0x08];
+    CUnkBitmaps* m_bitmaps; // 0x08
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f2290
+int CUnkBitmapUser::Unk0x004f2290(void* p_bitmap)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// A name without a folder is looked for among the bitmaps.
+// FUNCTION: KNIGHTRIDER 0x004f21a0
+int CUnkBitmapUser::Unk0x004f21a0(const DaviString& p_name)
+{
+    DaviString path(p_name);
+    if (!strchr(p_name.Text(), '\\') && !strchr(p_name.Text(), '/') && !strchr(p_name.Text(), ':')) {
+        path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_name, "bitmaps");
+    }
+    else {
+        path = p_name;
+    }
+    CDaviRCPtr<CUnkCountedBitmap> bitmap(static_cast<CUnkCountedBitmap*>(m_bitmaps->Unk0x0048cbf0(path)));
+    return Unk0x004f2290(bitmap.Get());
+}

@@ -263,6 +263,48 @@ public:
     char m_unk0x00[0x3c];
 };
 
+// The call of the item's destructor lies further in than the compiler puts code in place; these steps stand for
+// that.
+inline void DestroyProperties0(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyItems(p_from, p_end);
+}
+inline void DestroyProperties1(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyProperties0(p_from, p_end);
+}
+inline void DestroyProperties2(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyProperties1(p_from, p_end);
+}
+inline void DestroyProperties3(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyProperties2(p_from, p_end);
+}
+inline void DestroyProperties4(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyProperties3(p_from, p_end);
+}
+inline void DestroyProperties5(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyProperties4(p_from, p_end);
+}
+
+struct CUnkPropertyRow {
+    ~CUnkPropertyRow()
+    {
+        DestroyProperties5(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    CDaviRCPtr<CFixedProperty>* m_items; // 0x00
+    int m_count;                         // 0x04
+    int m_capacity;                      // 0x08
+};
+
 class CDaviVehicleLODInfo : public CDaviObjectVirtual {
 public:
     virtual ~CDaviVehicleLODInfo();
@@ -277,7 +319,7 @@ public:
     DaviString m_path;                   // 0x68
     DaviString m_model;                  // 0x6c
     DaviString m_label;                  // 0x70
-    DaviArray<CDaviRCPtr<CFixedProperty> > m_properties;   // 0x74
+    CUnkPropertyRow m_properties;                          // 0x74
 };
 
 // FUNCTION: KNIGHTRIDER 0x00502780
@@ -1067,26 +1109,9 @@ public:
     CUnkShadowInner* m_unk0x08; // 0x08
 };
 
-class CDaviNiDynamicShadow {
+class CDaviNiDynamicShadow : public CUnkProjectedShadowBase {
 public:
     CDaviNiDynamicShadow();
-    virtual ~CDaviNiDynamicShadow()
-    {
-        CUnkShadowOuter* outer = m_unk0x48.Get();
-        if (outer) {
-            CUnkShadowInner* inner = outer->m_unk0x08;
-            if (inner) {
-                if (inner->m_unk0x04) {
-                    if (inner->m_unk0x04->m_refs - 1 == 1) {
-                        inner->Unk0x00(inner->m_unk0x04->m_refs - 1);
-                    }
-                }
-            }
-        }
-    }
-
-    char m_unk0x00[0x44];
-    CDaviRCPtr<CUnkShadowOuter> m_unk0x48; // 0x48
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x00600850

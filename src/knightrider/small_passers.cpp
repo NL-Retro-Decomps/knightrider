@@ -464,13 +464,9 @@ bool CSndSource3d::Unk0x004d3b00()
     return reinterpret_cast<CUnkVolume*>(this)->Unk0x004d34a0();
 }
 
-class CUnkSlotCloser {
-public:
-    void Unk0x004d6b30(int p_slot);
-};
-
+// The third of the four that the sound library reads files through.
 // FUNCTION: KNIGHTRIDER 0x004d6b30
-void CUnkSlotCloser::Unk0x004d6b30(int p_slot)
+void __stdcall Unk0x004d6b30(int p_slot)
 {
     Unk0x004814a0(p_slot);
 }

@@ -33,6 +33,20 @@ public:
 	}
 };
 
+// The counted pointer, which lets go of the target first.
+class CUnkCutoffPtr : public CDaviRCPtr<CUnkHeldCutoff> {
+public:
+	CUnkCutoffPtr() {}
+	~CUnkCutoffPtr()
+	{
+		if (Get()) {
+			(*this)->LetGo();
+		}
+	}
+
+	void operator=(CUnkHeldCutoff* p_object) { CDaviRCPtr<CUnkHeldCutoff>::operator=(p_object); }
+};
+
 class CAIGoalComponent {
 public:
 	virtual ~CAIGoalComponent();
@@ -45,12 +59,6 @@ public:
 class CAIGoalCutoff : public CAIGoalComponent {
 public:
 	CAIGoalCutoff();
-	virtual ~CAIGoalCutoff()
-	{
-		if (m_unk0x28.Get()) {
-			m_unk0x28->LetGo();
-		}
-	}
 
 	// FUNCTION: KNIGHTRIDER 0x00524e60
 	virtual const DaviString& Unk0x00524e60()
@@ -60,7 +68,7 @@ public:
 	}
 
 	char m_unk0x04[0x28 - 4];
-	CDaviRCPtr<CUnkHeldCutoff> m_unk0x28;
+	CUnkCutoffPtr m_unk0x28;
 };
 
 #endif

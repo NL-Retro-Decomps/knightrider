@@ -2,6 +2,8 @@
 // CManualGearboxStrategy, CHumanVehicleDriver, CPlayerVehicleControllerStrategy and CGeneralVehicle are the game's
 // names (from its RTTI) and are not declared here; the names below are ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include <math.h>
 #include <string.h>
 
@@ -270,6 +272,59 @@ void CUnkStartedOnce::Unk0x00508da0(CUnkStartedFrom* p_from)
     }
 }
 
+class CUnkNumberedB : public CDaviRC {};
+
+class CUnkRoundRobinOwnerC {
+public:
+    CDaviRCPtr<CUnkNumberedB> Unk0x004c6fb0(int p_number); // round_robin_rows.cpp: the group of this number
+};
+
+class CUnkFadeGroup {
+public:
+    void Unk0x004c9350(float p_alpha); // tiny_methods.cpp: sets the volume of the group
+};
+
+struct CUnkDriverWorld {
+    char m_unk0x00[0x7c];
+    char m_sounds[4]; // 0x7c
+};
+
+struct CUnkDriverStep {
+    int m_unk0x00;
+    float m_delta;            // 0x04
+    CUnkDriverWorld* m_world; // 0x08
+};
+
+struct CUnkDriverEngine {
+    char m_unk0x00[0x130];
+    int m_gear; // 0x130
+};
+
+struct CUnkDriverDrive {
+    char m_unk0x00[0x14];
+    CUnkDriverEngine* m_engine; // 0x14
+};
+
+struct CUnkDriverWheel {
+    char m_unk0x00[0x38];
+    float m_slip; // 0x38
+    char m_unk0x3c[4];
+};
+
+struct CUnkDriverBody {
+    char m_unk0x00[0xc4];
+    CUnkDriverDrive* m_drive; // 0xc4
+    char m_unk0xc8[0xf8 - 0xc8];
+    CUnkDriverWheel m_wheels[4]; // 0xf8
+    char m_unk0x1f8[0x2c1 - 0x1f8];
+    bool m_braking; // 0x2c1
+};
+
+struct CUnkDriverCar {
+    char m_unk0x00[0x08];
+    CUnkDriverBody* m_body; // 0x08
+};
+
 class CUnkHumanDriver {
 public:
     bool Unk0x005082e0(int p_unk);
@@ -277,30 +332,134 @@ public:
     bool Unk0x00508160(int p_unk);
     bool Unk0x00508200(int p_unk);
     bool Unk0x00508050(int p_unk);
+
+    char m_unk0x00[0xdc];
+    CUnkDriverCar* m_car; // 0xdc
+    char m_unk0xe0[0x180 - 0xe0];
+    int m_hornSound;  // 0x180
+    int m_brakeSound; // 0x184
+    int m_lightSound; // 0x188
+    int m_gearSound;  // 0x18c
+    char m_unk0x190[0x19a - 0x190];
+    bool m_hornStarted; // 0x19a
+    char m_unk0x19b;
+    float m_hornVolume; // 0x19c
+    float m_hornTime;   // 0x1a0
+    float m_gearTime;   // 0x1a4, below zero while the gear is in
+    float m_brakeTime;  // 0x1a8
 };
 
-// STUB: KNIGHTRIDER 0x00507f60
+// GLOBAL: KNIGHTRIDER 0x00614960
+extern const float g_unk0x00614960 = 0.5f;
+
+// The names of the four sounds are ours, from how each is driven.
+// FUNCTION: KNIGHTRIDER 0x00507f60
 bool CUnkHumanDriver::Unk0x00507f60(int p_unk)
 {
+    CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
+    if (m_car) {
+        if (m_hornStarted) {
+            m_hornStarted = false;
+            m_hornTime = 0.0f;
+        }
+        else {
+            m_hornTime += step->m_delta;
+            if (m_hornTime > 0.1f) {
+                m_hornVolume = 0.0f;
+            }
+        }
+    }
+    CDaviRCPtr<CUnkNumberedB> sound =
+        reinterpret_cast<CUnkRoundRobinOwnerC*>(step->m_world->m_sounds)->Unk0x004c6fb0(m_hornSound);
+    if (sound.Get()) {
+        reinterpret_cast<CUnkFadeGroup*>(sound.Get())->Unk0x004c9350(m_hornVolume);
+    }
+    if (m_hornVolume > 0.01f) {
+        return true;
+    }
     return false;
 }
 
-// STUB: KNIGHTRIDER 0x00508160
+// FUNCTION: KNIGHTRIDER 0x00508160
 bool CUnkHumanDriver::Unk0x00508160(int p_unk)
 {
-    return false;
+    CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
+    float volume = m_car->m_body->m_braking ? g_unk0x00614960 : 0.0f;
+    CDaviRCPtr<CUnkNumberedB> sound =
+        reinterpret_cast<CUnkRoundRobinOwnerC*>(step->m_world->m_sounds)->Unk0x004c6fb0(m_lightSound);
+    if (sound.Get()) {
+        reinterpret_cast<CUnkFadeGroup*>(sound.Get())->Unk0x004c9350(volume);
+    }
+    return volume > 0.0f;
 }
 
-// STUB: KNIGHTRIDER 0x00508200
+// FUNCTION: KNIGHTRIDER 0x00508200
 bool CUnkHumanDriver::Unk0x00508200(int p_unk)
 {
-    return false;
+    CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
+    bool heard = false;
+    CUnkDriverEngine* engine = m_car->m_body->m_drive->m_engine;
+    CDaviRCPtr<CUnkNumberedB> sound =
+        reinterpret_cast<CUnkRoundRobinOwnerC*>(step->m_world->m_sounds)->Unk0x004c6fb0(m_gearSound);
+    if (sound.Get()) {
+        CUnkFadeGroup* group = reinterpret_cast<CUnkFadeGroup*>(sound.Get());
+        if (engine->m_gear > 0) {
+            m_gearTime = -1.0f;
+            group->Unk0x004c9350(0.0f);
+        }
+        else {
+            if (m_gearTime < 0.0f) {
+                m_gearTime = 0.0f;
+            }
+            else {
+                m_gearTime += step->m_delta;
+            }
+            if (m_gearTime < 0.35f) {
+                group->Unk0x004c9350(1.0f);
+                heard = true;
+            }
+            else {
+                group->Unk0x004c9350(0.0f);
+            }
+        }
+    }
+    return heard;
 }
 
-// STUB: KNIGHTRIDER 0x00508050
+// FUNCTION: KNIGHTRIDER 0x00508050
 bool CUnkHumanDriver::Unk0x00508050(int p_unk)
 {
-    return false;
+    CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
+    float slip = 0.0f;
+    float time = step->m_delta + m_brakeTime;
+    bool heard = false;
+    CUnkDriverWheel* wheels = m_car->m_body->m_wheels;
+    m_brakeTime = time;
+    float volume;
+    if (time > 0.14285715f) {
+        if (time > 0.16285714507102966f) {
+            m_brakeTime = static_cast<float>(fmod(time, 0.14285715f));
+        }
+        for (int i = 0; i < 4; i++) {
+            slip += wheels[i].m_slip;
+        }
+        if (slip * 0.25f > 0.3f) {
+            volume = 0.75f;
+            heard = true;
+        }
+        else {
+            volume = 0.0f;
+        }
+    }
+    else {
+        volume = 0.0f;
+    }
+    CDaviRCPtr<CUnkNumberedB> sound =
+        reinterpret_cast<CUnkRoundRobinOwnerC*>(step->m_world->m_sounds)->Unk0x004c6fb0(m_brakeSound);
+    if (sound.Get()) {
+        reinterpret_cast<CUnkFadeGroup*>(sound.Get())->Unk0x004c9350(volume);
+    }
+    return heard;
 }
 
 // FUNCTION: KNIGHTRIDER 0x005082e0

@@ -1,140 +1,7 @@
-// A walk through the nodes of a scene, and steps of object types, vehicles.
-// CDaviGameObjectWithPhysicsType and CAppGameObjectDedicatedType are the game's names (from its RTTI), the
-// others are ours.
+// Steps of vehicles and of a row of rows. CDaviGameState is the game's name (from its RTTI), the others are ours.
 
-#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
-#include "davi_string.h"
-
-struct CUnkRtti {
-    const char* m_name;
-    const CUnkRtti* m_base; // 0x04
-};
-
-extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
-
-class CUnkEffectMesh {
-public:
-    virtual void Unk0x00();
-    virtual const CUnkRtti* GetRtti() const; // vtable+0x04
-
-    bool IsKindOf(const CUnkRtti* p_rtti) const
-    {
-        for (const CUnkRtti* rtti = GetRtti(); rtti; rtti = rtti->m_base) {
-            if (rtti == p_rtti) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    char m_unk0x04[0xe4 - 0x04];
-    CUnkEffectMesh** m_children; // 0xe4
-    char m_unk0xe8[4];
-    unsigned int m_size; // 0xec
-};
-
-// The node when it is a group.
-inline CUnkEffectMesh* Group(CUnkEffectMesh* p_node)
-{
-    return p_node ? (p_node->IsKindOf(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065cdb0)) ? p_node : 0) : 0;
-}
-
-bool Unk0x004e91c0(void* p_unk, const DaviString& p_name); // effect_and_level_forwards.cpp
-
-struct CUnkModelNode {
-    CUnkEffectMesh* Unk0x004f97d0(void* p_node);
-
-    DaviString m_name; // 0x00
-};
-
-// The node with this name, in a node or below it.
-// FUNCTION: KNIGHTRIDER 0x004f97d0
-CUnkEffectMesh* CUnkModelNode::Unk0x004f97d0(void* p_node)
-{
-    CUnkEffectMesh* node = static_cast<CUnkEffectMesh*>(p_node);
-    if (Unk0x004e91c0(node, m_name)) {
-        return node;
-    }
-    for (unsigned int i = 0; i < node->m_size; i++) {
-        CUnkEffectMesh* child = Group(node->m_children[i]);
-        if (child) {
-            CUnkEffectMesh* found = Unk0x004f97d0(child);
-            if (found) {
-                return found;
-            }
-        }
-    }
-    return 0;
-}
-
-class CUnkNiObject {
-public:
-    virtual ~CUnkNiObject();
-
-    void AddRef() { m_refs++; }
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-};
-
-bool Unk0x0048ea80(void* p_object, void* p_unk); // kind_and_state_steps.cpp
-
-struct CUnkTypeScene {
-    char m_unk0x00[0x0c];
-    void* m_root; // 0x0c
-};
-
-struct CUnkTypeLevel {
-    char m_unk0x00[8];
-    CUnkTypeScene* m_scene; // 0x08
-};
-
-class CDaviGameObjectWithPhysicsType {
-public:
-    void Unk0x004be320(CUnkTypeLevel* p_level);
-
-    char m_unk0x00[0x34];
-    DaviArray<CDaviRCPtr<CUnkNiObject> > m_nodes; // 0x34
-    char m_unk0x40[0x4c - 0x40];
-    bool m_unk0x4c; // 0x4c
-};
-
-// FUNCTION: KNIGHTRIDER 0x004be320
-void CDaviGameObjectWithPhysicsType::Unk0x004be320(CUnkTypeLevel* p_level)
-{
-    if (m_unk0x4c) {
-        void* root = p_level->m_scene->m_root;
-        for (int i = 0; i < m_nodes.Count(); i++) {
-            Unk0x0048ea80(m_nodes[i].Get(), root);
-        }
-    }
-    m_nodes.Clear(true);
-}
-
-class CAppGameObjectDedicatedType {
-public:
-    void Unk0x005281e0(CUnkTypeLevel* p_level);
-
-    char m_unk0x00[0x54];
-    DaviArray<CDaviRCPtr<CUnkNiObject> > m_nodes; // 0x54
-};
-
-// FUNCTION: KNIGHTRIDER 0x005281e0
-void CAppGameObjectDedicatedType::Unk0x005281e0(CUnkTypeLevel* p_level)
-{
-    void* root = p_level->m_scene->m_root;
-    for (int i = 0; i < m_nodes.Count(); i++) {
-        Unk0x0048ea80(m_nodes[i].Get(), root);
-    }
-    m_nodes.Clear(true);
-}
 
 class CUnkDrivenPart : public CDaviRC {
 public:
@@ -179,6 +46,21 @@ void CUnkPartOwner::Unk0x00504730(int p_unk0, int p_unk1)
     m_part = new CUnkDrivenPart(m_unk0x174.Get(), p_unk0, p_unk1);
     m_part->m_on = IsOn();
 }
+
+class CUnkNiObject {
+public:
+    virtual ~CUnkNiObject();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
 
 class CDaviGameState : public CUnkNiObject {
 };

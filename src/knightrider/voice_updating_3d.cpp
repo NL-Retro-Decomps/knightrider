@@ -183,7 +183,7 @@ struct CUnkHeardReach {
 bool CUnkHeardShape::Unk0x00602aa0(void* p_listener)
 {
     const CUnkHeardReach* reach = reinterpret_cast<const CUnkHeardReach*>(this);
-    if (reach->m_radius == g_unk0x0060e3cc) {
+    if (reach->m_radius == 0.0f) {
         return true;
     }
     const CUnkHeardNode* listener = static_cast<const CUnkHeardNode*>(p_listener);

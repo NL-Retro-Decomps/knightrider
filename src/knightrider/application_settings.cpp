@@ -129,6 +129,22 @@ public:
     void Unk0x0053fd70(); // menu_sound_loading.cpp
 };
 
+class CUnk0x004844c0 {
+public:
+    DaviString Unk0x004844c0(const DaviString& p_name, const DaviString& p_folder); // the path of a file
+};
+
+class CUnkLabelSet {
+public:
+    void Unk0x004de1f0();                     // leaf_methods_three.cpp
+    void Unk0x004ddfe0(CDaviIniFile* p_file); // leaf_methods_three.cpp
+};
+
+class CUnkMarkedState {
+public:
+    void Unk0x005327d0(); // sibling_shapes.cpp
+};
+
 class CUnkCardMessageState {
 public:
     void Unk0x0053ff40(void* p_context);
@@ -145,9 +161,16 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00532500
+// Reads the state's labels from its file.
+// FUNCTION: KNIGHTRIDER 0x00532500
 void CUnkCardMessageState::Unk0x00532500(void* p_context)
 {
+    DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0("MCStrings.INI", "TextLanguage");
+    CDaviRCPtr<CDaviIniFile> file = CDaviIniFileSystem::Default()->OpenCounted(path);
+    CUnkLabelSet* labels = reinterpret_cast<CUnkLabelSet*>(m_unk0x00 + 0x48);
+    labels->Unk0x004de1f0();
+    labels->Unk0x004ddfe0(file.Get());
+    reinterpret_cast<CUnkMarkedState*>(this)->Unk0x005327d0();
 }
 
 // STUB: KNIGHTRIDER 0x00540040

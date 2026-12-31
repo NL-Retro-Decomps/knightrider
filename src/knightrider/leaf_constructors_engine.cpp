@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "davi_array.h"
 
 class MemoryBlock {
 public:
@@ -74,20 +75,94 @@ CVehicleMotionRecorder::CVehicleMotionRecorder()
 {
 }
 
-class CAppGameObjectDedicatedType {
+// The elements of the type's rows; their destructors are those of other classes.
+class CFixedProperty : public CDaviRC {};
+class CUnkAddItemC : public CDaviRC {};
+
+struct CUnkHolderCount {
+    char m_unk0x00[4];
+    int m_refs; // 0x04
+};
+
+struct CUnkHolder {
+    virtual void Unk0x00(int p_count); // vtable+0x00
+    CUnkHolderCount* m_unk0x04;        // 0x04
+};
+
+class CUnkAttached {
+public:
+    virtual ~CUnkAttached();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs;           // 0x04
+    CUnkHolder* m_holder; // 0x08
+};
+
+struct CUnkAttachedPtr {
+    CUnkAttachedPtr(const CUnkAttachedPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkAttachedPtr()
+    {
+        if (m_object) {
+            CUnkHolder* holder = m_object->m_holder;
+            if (holder) {
+                if (holder->m_unk0x04) {
+                    if (holder->m_unk0x04->m_refs - 1 == 1) {
+                        holder->Unk0x00(holder->m_unk0x04->m_refs - 1);
+                    }
+                }
+            }
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkAttached* m_object; // 0x00
+};
+
+class CDaviGameObjectType {
+public:
+    virtual ~CDaviGameObjectType(); // game_object_types.cpp
+
+    char m_unk0x04[0x34 - 0x04];
+};
+
+// Its destructor is the compiler's own.
+class CAppGameObjectDedicatedType : public CDaviGameObjectType {
 public:
     CAppGameObjectDedicatedType(const DaviString& p_name, CDaviRCPtr<CDaviRC> p_data);
-    virtual ~CAppGameObjectDedicatedType();
 
-    char m_unk0x04[0x74];
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x34; // 0x34
+    int m_unk0x40;
+    CDaviRCPtr<CDaviRC> m_unk0x44;                    // 0x44
+    DaviArray<CUnkAttachedPtr> m_unk0x48;             // 0x48
+    DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x54;   // 0x54
+    int m_unk0x60[3];
+    DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x6c;   // 0x6c
 };
 
 // VTABLE: KNIGHTRIDER 0x0060fa58
 class CGOTogglePresenceType : public CAppGameObjectDedicatedType {
 public:
     CGOTogglePresenceType(CDaviRC* p_data);
-    virtual ~CGOTogglePresenceType();
 };
+
+#pragma inline_depth(5)
+// SYNTHETIC: KNIGHTRIDER 0x00436120
+// CGOTogglePresenceType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004360d0
 CGOTogglePresenceType::CGOTogglePresenceType(CDaviRC* p_data) : CAppGameObjectDedicatedType("TogglePresence", p_data)
