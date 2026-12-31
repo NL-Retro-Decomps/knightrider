@@ -8,6 +8,32 @@
 
 class CFixedProperty : public CDaviRC {};
 
+// The call of the item's destructor lies further in than the compiler puts code in place; these steps stand for
+// that.
+inline void DestroyDeeper0(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CDaviRCPtr<CFixedProperty>();
+    }
+}
+inline void DestroyDeeper1(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper0(p_from, p_end);
+}
+inline void DestroyDeeper2(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper1(p_from, p_end);
+}
+inline void DestroyDeeper3(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper2(p_from, p_end);
+}
+template <>
+inline void DestroyItems<CDaviRCPtr<CFixedProperty> >(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper3(p_from, p_end);
+}
+
 #pragma auto_inline(off)
 
 struct CUnkMenuValue;

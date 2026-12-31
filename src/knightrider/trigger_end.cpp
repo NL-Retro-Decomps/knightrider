@@ -15,11 +15,85 @@ void Unk0x004b3f10(CUnkChunkPart* p_first, CUnkChunkPart* p_last); // race_chunk
 void Unk0x0043ba00(DaviString* p_first, DaviString* p_last);        // tiny_calls.cpp
 
 // What an entry holds, counted.
-struct CUnkAttachedPtr {
-    ~CUnkAttachedPtr();
-
-    void* m_object;
+struct CUnkHolderCount {
+    char m_unk0x00[4];
+    int m_refs; // 0x04
 };
+
+struct CUnkHolder {
+    virtual void Unk0x00(int p_count); // vtable+0x00
+    CUnkHolderCount* m_unk0x04;        // 0x04
+};
+
+class CUnkAttached {
+public:
+    virtual ~CUnkAttached();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs;           // 0x04
+    CUnkHolder* m_holder; // 0x08
+};
+
+struct CUnkAttachedPtr {
+    CUnkAttachedPtr(const CUnkAttachedPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkAttachedPtr()
+    {
+        if (m_object) {
+            CUnkHolder* holder = m_object->m_holder;
+            if (holder) {
+                if (holder->m_unk0x04) {
+                    if (holder->m_unk0x04->m_refs - 1 == 1) {
+                        holder->Unk0x00(holder->m_unk0x04->m_refs - 1);
+                    }
+                }
+            }
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    CUnkAttached* m_object; // 0x00
+};
+
+// The call of the item's destructor lies further in than the compiler puts code in place; these steps stand for
+// that.
+inline void DestroyDeeper0(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CUnkAttachedPtr();
+    }
+}
+inline void DestroyDeeper1(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper0(p_from, p_end);
+}
+inline void DestroyDeeper2(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper1(p_from, p_end);
+}
+inline void DestroyDeeper3(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper2(p_from, p_end);
+}
+template <>
+inline void DestroyItems<CUnkAttachedPtr>(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper3(p_from, p_end);
+}
 
 struct CUnkTriggerNames : public DaviArray<DaviString> {
     void RemoveAt(int p_index)
@@ -73,7 +147,6 @@ private:
 
 #pragma auto_inline(off)
 
-// Does not match yet: the original destroys the entries by their deleting destructor.
 // FUNCTION: KNIGHTRIDER 0x0052b8f0
 CDaviGameObjectTrigger::~CDaviGameObjectTrigger()
 {

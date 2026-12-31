@@ -16,6 +16,40 @@ struct CUnkAttachedPtr {
     void* m_object;
 };
 
+// The call of the item's destructor lies further in than the compiler puts code in place; these steps stand for
+// that.
+inline void DestroyDeeper0(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CUnkAttachedPtr();
+    }
+}
+inline void DestroyDeeper1(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper0(p_from, p_end);
+}
+inline void DestroyDeeper2(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper1(p_from, p_end);
+}
+inline void DestroyDeeper3(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper2(p_from, p_end);
+}
+inline void DestroyDeeper4(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper3(p_from, p_end);
+}
+inline void DestroyDeeper5(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper4(p_from, p_end);
+}
+template <>
+inline void DestroyItems<CUnkAttachedPtr >(CUnkAttachedPtr* p_from, CUnkAttachedPtr* p_end)
+{
+    DestroyDeeper5(p_from, p_end);
+}
+
 // The row of davi_array.h for them, its clearing being a call here (row_growth_and_walks.cpp).
 template <>
 class DaviArray<CUnkAttachedPtr> {
@@ -38,9 +72,7 @@ struct CUnkAttachedRow {
     void Empty()
     {
         CUnkAttachedPtr* end = m_items + m_count;
-        for (CUnkAttachedPtr* item = m_items; item != end; ++item) {
-            item->~CUnkAttachedPtr();
-        }
+        DestroyItems(m_items, end);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
