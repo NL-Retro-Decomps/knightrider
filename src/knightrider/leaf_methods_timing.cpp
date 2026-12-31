@@ -156,7 +156,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00506070
 void CUnk0x00506070::Unk0x00506070(const CUnkPadState* p_state, void* p_unused)
 {
-    bool pushed = p_state->m_unk0x18 > g_unk0x0060f554;
+    bool pushed = p_state->m_unk0x18 > 0.00100000005f;
     m_unk0x234 = pushed != 0;
     m_unk0x238 = p_state->m_unk0x20 != 0;
     int either = p_state->m_unk0x20 || pushed;

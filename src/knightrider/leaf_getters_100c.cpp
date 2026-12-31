@@ -8,6 +8,7 @@
 extern CUnkGlobalList g_unk0x006593a0;
 
 
+// GLOBAL: KNIGHTRIDER 0x00659468
 int g_unk0x00659468;
 
 extern const float g_unk0x0060f514;
@@ -16,8 +17,10 @@ extern const float g_unk0x0060f610;
 
 extern const float g_unk0x0061497c;
 
+// GLOBAL: KNIGHTRIDER 0x00615418
 int g_unk0x00615418;
 
+// GLOBAL: KNIGHTRIDER 0x0061541c
 int g_unk0x0061541c;
 
 struct CInt8 { // name guessed

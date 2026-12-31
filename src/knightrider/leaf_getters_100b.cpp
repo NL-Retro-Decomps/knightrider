@@ -28,6 +28,7 @@ int g_unk0x0065bda0;
 
 int g_unk0x0065bda4;
 
+// GLOBAL: KNIGHTRIDER 0x0065bda8
 int g_unk0x0065bda8;
 
 struct CInt254;
@@ -372,7 +373,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0051a6b0
 float CLeaf0x0051a6b0::Unk0x0051a6b0(float p_unk1, float p_unk2, float p_unk3)
 {
-    return (p_unk1 + p_unk2) * g_unk0x0060e45c / p_unk3 * (p_unk2 - p_unk1);;
+    return (p_unk1 + p_unk2) * 0.5f / p_unk3 * (p_unk2 - p_unk1);;
 }
 
 
@@ -387,7 +388,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005095c0
 float CLeaf0x005095c0::Unk0x005095c0(float* p_unk)
 {
-    if (m_unk0x58 < g_unk0x0060f700) return g_unk0x0060e3cc;
+    if (m_unk0x58 < 0.100000001f) return 0.0f;
     return *p_unk - m_unk0x58;;
 }
 
