@@ -141,55 +141,6 @@ CBatch::CBatch(const int& p_unk0, int p_unk1)
 }
 
 // An object that counts its own references and goes without the -1.
-class CUnkUpdateObject {
-public:
-    virtual ~CUnkUpdateObject();
-
-    void AddRef() { m_refs++; }
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-};
-
-struct CLeaf0x00515cb0 {
-    CLeaf0x00515cb0(); // in leaf_getters_100d.cpp
-
-    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x00;
-    int m_unk0x0c[2];
-    CDaviRCPtr<CUnkUpdateObject> m_unk0x14;
-};
-
-// SYNTHETIC: KNIGHTRIDER 0x00515f00
-// CVehicleUpdateStateBase::`scalar deleting destructor'
-
-// VTABLE: KNIGHTRIDER 0x0061537c
-class CVehicleUpdateStateBase : public CDaviRC {
-public:
-    CVehicleUpdateStateBase(void* p_vehicle, void* p_unk);
-
-    CLeaf0x00515cb0 m_unk0x08;
-    int m_unk0x20;
-    float m_unk0x24;
-    int m_unk0x28;
-    float m_unk0x2c;
-    int m_unk0x30;
-    void* m_vehicle; // 0x34
-};
-
-void Unk0x005166d0(void* p_unk);
-
-// FUNCTION: KNIGHTRIDER 0x00515eb0
-CVehicleUpdateStateBase::CVehicleUpdateStateBase(void* p_vehicle, void* p_unk)
-    : m_unk0x20(0), m_unk0x24(-1.0f), m_unk0x28(0), m_unk0x2c(-1.0f), m_unk0x30(0), m_vehicle(p_vehicle)
-{
-    Unk0x005166d0(p_unk);
-}
-
 struct CUnkDefaults0x00526610 {
     CUnkDefaults0x00526610();
 

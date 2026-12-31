@@ -62,12 +62,12 @@ void CAIVehicleDriver::Unk0x0051a5a0(const CUnkDriverStep* p_step)
     bool done = true;
     if (m_length != g_unk0x00613b5c) {
         if (m_end == g_unk0x00613b5c) {
-            m_left = 1.0f;
             m_end = now + m_length;
+            m_left = 1.0f;
         }
         else if (now > m_end) {
-            done = false;
             m_left = 0.0f;
+            done = false;
         }
         else if (m_length > 0.0f) {
             m_left = (m_end - now) / m_length;

@@ -8,6 +8,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_setting.h"
 #include "davi_string.h"
+#include "read_value.h"
 
 class CUnkRtti {
 public:
@@ -108,13 +109,12 @@ public:
     CUnkSceneRefList* m_shapes; // 0x18
 };
 
-// Does not match yet: the original keeps the object in another register.
 // FUNCTION: KNIGHTRIDER 0x005135a0
 void CUnkShapeTaker::Unk0x005135a0(CUnkSceneObject* p_object, int p_unused)
 {
     if (!m_closed && p_object && p_object->IsKindOf(&g_unk0x0065cd78)) {
         CUnkSceneRef shape(p_object);
-        if (Unk0x00513560(p_object->m_data)) {
+        if (Unk0x00513560(ReadValue(p_object->m_data))) {
             m_shapes->Add(shape);
         }
     }

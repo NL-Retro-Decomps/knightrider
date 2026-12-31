@@ -2,6 +2,7 @@
 // RTTI; names with Unk in them, the members and the functions are ours.
 
 #include "app_game_object_dedicated.h"
+#include "read_value.h"
 
 struct CUnkMineEvent {
     float m_unk0x00; // 0x00: the time
@@ -274,7 +275,6 @@ void CGOMine::Unk0x00424c90(CUnkMineEvent* p_event)
     Unk0x004244d0(p_event->m_unk0x0c);
 }
 
-// Does not match yet: the compiler picks other registers (an effective match).
 // FUNCTION: KNIGHTRIDER 0x00424720
 void CGOMine::Unk0x00424720(CUnkMineEvent* p_event)
 {
@@ -290,7 +290,7 @@ void CGOMine::Unk0x00424720(CUnkMineEvent* p_event)
             high = road->m_unk0x0c - 1;
         }
         for (int i = 0; i < count; i++) {
-            CDaviRaceGameObjectVizInfo* info = dynamic_cast<CDaviRaceGameObjectVizInfo*>(m_unk0x11c[i]->m_unk0x40);
+            CDaviRaceGameObjectVizInfo* info = dynamic_cast<CDaviRaceGameObjectVizInfo*>(ReadValue(m_unk0x11c[i]->m_unk0x40));
             if (info && info->m_unk0x08 >= low && info->m_unk0x08 <= high) {
                 Unk0x00423d30(1);
                 return;

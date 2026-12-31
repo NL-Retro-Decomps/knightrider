@@ -17,15 +17,14 @@ struct CUnkShadowObject {
     }
 };
 
-struct CUnkSceneNodeTimer {
-    void Unk0x0056b5b0();
-};
-
 struct CUnkShadowTarget {
-    void Unk0x00582320(struct CUnkSceneNodeTimer* p_child);
-
     char m_unk0x00[0xe0]; // 0x00
     bool m_unk0xe0;       // 0xe0
+};
+
+struct CUnkSceneNodeTimer {
+    void Unk0x0056b5b0();
+    void Unk0x00582320(CUnkShadowTarget* p_target);
 };
 
 class CDaviNiDynamicProjectedShadowQuad {
@@ -127,7 +126,7 @@ void CDaviNiDynamicShadowVolume::Unk0x00609eb0(bool p_show)
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00582320
-void CUnkShadowTarget::Unk0x00582320(CUnkSceneNodeTimer* p_child)
+void CUnkSceneNodeTimer::Unk0x00582320(CUnkShadowTarget* p_target)
 {
 }
 #pragma auto_inline(on)
@@ -141,7 +140,7 @@ void CDaviNiDynamicShadowMap::Unk0x006029c0()
         if (!m_slots[i]) {
             break;
         }
-        m_unk0x4c->Unk0x00582320(m_slots[i]);
+        m_slots[i]->Unk0x00582320(m_unk0x4c);
         m_slots[i]->Unk0x0056b5b0();
         m_slots[i] = 0;
     }

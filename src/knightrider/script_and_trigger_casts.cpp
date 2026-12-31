@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "read_value.h"
 
 class CDaviGameState : public CDaviRC {};
 
@@ -127,12 +128,11 @@ public:
     bool m_unk0x128; // 0x128
 };
 
-// Does not match yet: the arguments of the call go through other registers.
 // FUNCTION: KNIGHTRIDER 0x00426960
 void CGOSoundTrigger::Unk0x00426960(CUnkVehicleContact* p_contact, int p_unk)
 {
     if (m_unk0x128 && (m_unk0x120 < m_unk0x11c || m_unk0x11c < 0)) {
-        CKittVehicle* kitt = dynamic_cast<CKittVehicle*>(p_contact->m_unk0x30);
+        CKittVehicle* kitt = dynamic_cast<CKittVehicle*>(ReadValue(p_contact->m_unk0x30));
         if (kitt) {
             reinterpret_cast<CGOSpecialZoneTrigger*>(this)->Unk0x0052eaf0(p_contact, p_unk);
             kitt->Unk0x00430790(m_unk0x124);

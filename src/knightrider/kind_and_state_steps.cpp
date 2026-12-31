@@ -9,6 +9,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "global_lists.h"
+#include "read_value.h"
 
 struct CUnkRtti {
     const char* m_name;
@@ -191,8 +192,7 @@ void CDebugMenuState::Unk0x00421ac0(const CUnkStepInfo* p_info, int p_kind)
 
 class CUnkSaveIndex {
 public:
-    ~CUnkSaveIndex() { Unk0x00481970(); }
-    int Unk0x00481970(); // small_passers.cpp
+    ~CUnkSaveIndex(); // small_passers.cpp
 };
 
 // FUNCTION: KNIGHTRIDER 0x00481760
@@ -466,7 +466,6 @@ public:
     CUnkTextFont* m_font; // 0x18
 };
 
-// Does not match yet: the original takes other registers for the arguments.
 // FUNCTION: KNIGHTRIDER 0x004a2680
 void CUnkTextPart::Unk0x004a2680(const CUnkTextInfo* p_info, CDaviRCPtr<CDaviRC> p_unk)
 {
@@ -474,5 +473,5 @@ void CUnkTextPart::Unk0x004a2680(const CUnkTextInfo* p_info, CDaviRCPtr<CDaviRC>
     if (m_font) {
         font = m_font->m_unk0x14;
     }
-    m_made = m_maker->Unk0x00491360(m_node, m_unk0x08, font, m_unk0x10, p_unk.Get(), p_info->m_unk0x08);
+    m_made = m_maker->Unk0x00491360(m_node, m_unk0x08, font, m_unk0x10, p_unk.Get(), ReadValue(p_info->m_unk0x08));
 }

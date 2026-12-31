@@ -2,6 +2,7 @@
 // functions are ours.
 
 #include "davi_array.h"
+#include "read_value.h"
 
 class CDaviGameObject {
 public:
@@ -61,7 +62,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00430470
 void CUnkDestinationList::Unk0x00430470(CUnkLevelSource* p_source)
 {
-    CDaviGameLevel* level = dynamic_cast<CDaviGameLevel*>(p_source->m_level);
+    CDaviGameLevel* level = dynamic_cast<CDaviGameLevel*>(ReadValue(p_source->m_level));
     if (level) {
         for (int i = 0; i < level->m_placedCount; i++) {
             CDaviGameObject* object = ObjectOf(level->m_placed[i]);

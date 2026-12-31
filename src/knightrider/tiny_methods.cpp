@@ -535,21 +535,21 @@ void CUnkFadeGroup::Unk0x004c9350(float p_alpha)
 }
 
 struct CUnkTableSlot {
-    int m_id;
-    int m_first;
-    int m_second;
-    int m_unk0x0c;
+    int m_kind;   // 0x00
+    int m_id;     // 0x04
+    int m_first;  // 0x08
+    int m_second; // 0x0c
 };
 
-// GLOBAL: KNIGHTRIDER 0x0065a534
-CUnkTableSlot g_unk0x0065a534[32];
+// GLOBAL: KNIGHTRIDER 0x0065a530
+CUnkTableSlot g_unk0x0065a530[32];
 
 // Does not match yet: the name of the end address.
 // FUNCTION: KNIGHTRIDER 0x00481220
 int Unk0x00481220()
 {
     for (int i = 0; i < 32; i++) {
-        if (g_unk0x0065a534[i].m_id == -1) {
+        if (g_unk0x0065a530[i].m_id == -1) {
             return i;
         }
     }

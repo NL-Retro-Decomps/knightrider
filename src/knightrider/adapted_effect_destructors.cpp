@@ -143,6 +143,3 @@ public:
 CFormBackgroundType::CFormBackgroundType(int p_unk) : CRaceMenuWindowType("M_Background"), m_unk0x4c(p_unk)
 {
 }
-
-// SYNTHETIC: KNIGHTRIDER 0x00481730
-// CDaviGameObjectPhysics::`scalar deleting destructor'

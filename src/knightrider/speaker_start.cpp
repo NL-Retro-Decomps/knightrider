@@ -1,5 +1,7 @@
 // Letting the speaker of the scripts talk. All names are ours.
 
+#include "read_value.h"
+
 class CUnk0x00413ef0 {
 public:
     char Unk0x00413ef0(); // trivial_methods.cpp
@@ -48,6 +50,6 @@ void CUnkSpeakerStart::Unk0x00413f10(const CUnkSpokenLine* p_line)
         }
         reinterpret_cast<CUnkVolumes*>(g_unk0x0065bbf0)->Unk0x004e8910(time);
         (reinterpret_cast<CUnkSpoken*>(g_unk0x0065b5f4)
-             ->*reinterpret_cast<CUnkSpokenTime>(&CUnkSpoken::Unk0x004d2fa0))(p_line->m_time);
+             ->*reinterpret_cast<CUnkSpokenTime>(&CUnkSpoken::Unk0x004d2fa0))(ReadValue(p_line->m_time));
     }
 }

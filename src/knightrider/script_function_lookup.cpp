@@ -5,6 +5,7 @@
 #include "davi_sorted_array.h"
 #include "davi_string.h"
 #include "ini_raw_text.h"
+#include "read_value.h"
 
 // The linker kept one copy of equal searches, the one of ini_file_system.cpp. The row is declared whole, so that
 // the search stays a call.
@@ -69,7 +70,7 @@ bool CUnkScriptReader::Unk0x00555900(void* p_context, CUnkScriptNode* p_node, CU
     }
     p_call->m_address = m_functions[index]->m_address;
     if (p_node->m_argumentCount > 0) {
-        if (!Unk0x00555af0(p_context, p_node->m_arguments[0], p_call)) {
+        if (!Unk0x00555af0(p_context, ReadValue(p_node->m_arguments[0]), p_call)) {
             return false;
         }
     }

@@ -5,6 +5,7 @@
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "read_value.h"
 
 class CDaviGameObjectVizInfo {
 public:
@@ -115,7 +116,7 @@ void CUnk0x004259f0::Unk0x004259f0(CUnkCopyEvent* p_event)
             high = road->m_count - 1;
         }
         for (int i = 0; i < count; i++) {
-            CDaviRaceGameObjectVizInfo* info = dynamic_cast<CDaviRaceGameObjectVizInfo*>(m_targets[i]->m_info);
+            CDaviRaceGameObjectVizInfo* info = dynamic_cast<CDaviRaceGameObjectVizInfo*>(ReadValue(m_targets[i]->m_info));
             if (info && info->m_unk0x08 >= low && info->m_unk0x08 <= high) {
                 reinterpret_cast<CUnkHider*>(this)->Unk0x00425180(1);
                 return;

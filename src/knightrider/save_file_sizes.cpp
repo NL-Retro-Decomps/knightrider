@@ -17,22 +17,21 @@ public:
     int Unk0x00481dd0(int p_file);
 };
 
-// The table of open files, as tiny_methods.cpp declares it: the kind of a slot lies before it.
+// The table of open files, as tiny_methods.cpp declares it.
 struct CUnkTableSlot {
-    int m_id;
-    int m_first;
-    int m_second;
-    int m_unk0x0c;
+    int m_kind;   // 0x00
+    int m_id;     // 0x04
+    int m_first;  // 0x08
+    int m_second; // 0x0c
 };
 
-extern CUnkTableSlot g_unk0x0065a534[32];
+extern CUnkTableSlot g_unk0x0065a530[32];
 
 void Unk0x004816e0(int p_error, const char* p_message);
 
 // GLOBAL: KNIGHTRIDER 0x00638174
 bool g_unk0x00638174 = true;
 
-// Does not match yet: the original keeps the offset of the slot, not its address.
 // FUNCTION: KNIGHTRIDER 0x00481360
 int Unk0x00481360(int p_slot, const void* p_buffer, unsigned int p_count)
 {
@@ -40,10 +39,10 @@ int Unk0x00481360(int p_slot, const void* p_buffer, unsigned int p_count)
         Unk0x004816e0(-8, "Writing is not allowed.");
         return -1;
     }
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        if (reinterpret_cast<CUnkTableSlot*>(reinterpret_cast<int*>(g_unk0x0065a534) - 1)[p_slot].m_id == 1) {
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        if (g_unk0x0065a530[p_slot].m_kind == 1) {
             Unk0x004816e0(0, "");
-            return _write(g_unk0x0065a534[p_slot].m_id, p_buffer, p_count);
+            return _write(g_unk0x0065a530[p_slot].m_id, p_buffer, p_count);
         }
         Unk0x004816e0(-7, "Unsupported");
         return -1;
@@ -55,16 +54,16 @@ int Unk0x00481360(int p_slot, const void* p_buffer, unsigned int p_count)
 // FUNCTION: KNIGHTRIDER 0x00481240
 long Unk0x00481240(int p_slot)
 {
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        int file = g_unk0x0065a534[p_slot].m_id;
-        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
-        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a530[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a530[p_slot].m_first);
+        switch (g_unk0x0065a530[p_slot].m_kind) {
         case 0:
             return archive->Unk0x00481d70(file);
         case 1: {
             long here = _lseek(file, 0, 1);
-            long size = _lseek(g_unk0x0065a534[p_slot].m_id, 0, 2);
-            _lseek(g_unk0x0065a534[p_slot].m_id, here, 0);
+            long size = _lseek(g_unk0x0065a530[p_slot].m_id, 0, 2);
+            _lseek(g_unk0x0065a530[p_slot].m_id, here, 0);
             return size;
         }
         }
@@ -78,16 +77,16 @@ long Unk0x00481240(int p_slot)
 // FUNCTION: KNIGHTRIDER 0x004812d0
 long Unk0x004812d0(int p_slot)
 {
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        int file = g_unk0x0065a534[p_slot].m_id;
-        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
-        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a530[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a530[p_slot].m_first);
+        switch (g_unk0x0065a530[p_slot].m_kind) {
         case 0:
             return archive->Unk0x00481dd0(file);
         case 1: {
             long here = _lseek(file, 0, 1);
-            long size = _lseek(g_unk0x0065a534[p_slot].m_id, 0, 2);
-            _lseek(g_unk0x0065a534[p_slot].m_id, here, 0);
+            long size = _lseek(g_unk0x0065a530[p_slot].m_id, 0, 2);
+            _lseek(g_unk0x0065a530[p_slot].m_id, here, 0);
             return size;
         }
         }
@@ -101,10 +100,10 @@ long Unk0x004812d0(int p_slot)
 // FUNCTION: KNIGHTRIDER 0x00481400
 int Unk0x00481400(int p_slot, void* p_buffer, unsigned int p_count)
 {
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        int file = g_unk0x0065a534[p_slot].m_id;
-        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
-        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a530[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a530[p_slot].m_first);
+        switch (g_unk0x0065a530[p_slot].m_kind) {
         default:
             Unk0x004816e0(-7, "FTP Client disabled on compile time");
             return -1;
@@ -129,10 +128,10 @@ int Unk0x00481400(int p_slot, void* p_buffer, unsigned int p_count)
 // FUNCTION: KNIGHTRIDER 0x00481530
 long Unk0x00481530(int p_slot, long p_offset, int p_origin)
 {
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        int file = g_unk0x0065a534[p_slot].m_id;
-        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
-        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a530[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a530[p_slot].m_first);
+        switch (g_unk0x0065a530[p_slot].m_kind) {
         default:
             Unk0x004816e0(-7, "FTP Client disabled on compile time");
             return -1;
@@ -378,11 +377,11 @@ long CUnkSaveArchive::Unk0x00481cc0(int p_file, long p_offset, int p_origin)
 // FUNCTION: KNIGHTRIDER 0x004814a0
 int Unk0x004814a0(int p_slot)
 {
-    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a534[p_slot].m_id >= 0) {
-        int file = g_unk0x0065a534[p_slot].m_id;
-        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a534[p_slot].m_first);
+    if (p_slot >= 0 && p_slot <= 31 && g_unk0x0065a530[p_slot].m_id >= 0) {
+        int file = g_unk0x0065a530[p_slot].m_id;
+        CUnkSaveArchive* archive = reinterpret_cast<CUnkSaveArchive*>(g_unk0x0065a530[p_slot].m_first);
         int result;
-        switch (reinterpret_cast<int*>(g_unk0x0065a534)[p_slot * 4 - 1]) {
+        switch (g_unk0x0065a530[p_slot].m_kind) {
         case 1:
             result = _close(file);
             break;
@@ -393,8 +392,8 @@ int Unk0x004814a0(int p_slot)
             }
             break;
         }
-        g_unk0x0065a534[p_slot].m_id = -1;
-        g_unk0x0065a534[p_slot].m_first = 0;
+        g_unk0x0065a530[p_slot].m_id = -1;
+        g_unk0x0065a530[p_slot].m_first = 0;
         return result;
     }
     Unk0x004816e0(-6, "Invalid handle");

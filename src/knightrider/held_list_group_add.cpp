@@ -45,7 +45,7 @@ public:
 
 struct CUnkPointerRow;
 CUnkPointerRow* Unk0x004c94c0(CUnkPointerRow* p_from, CUnkPointerRow* p_end,
-                              CUnkPointerRow* p_to); // row_growth_and_walks.cpp
+                              CUnkPointerRow* p_to); // release_calls.cpp
 
 struct CUnkHeldLists {
     void Add(const CUnkHeldList& p_item)

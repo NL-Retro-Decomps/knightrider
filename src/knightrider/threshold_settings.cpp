@@ -4,6 +4,7 @@
 #include "davi_setting.h"
 #include "davi_string.h"
 #include "ini_file.h"
+#include "read_value.h"
 
 #include <string.h>
 
@@ -143,7 +144,7 @@ bool CUnkImpactSounds::Unk0x004fc320(CDaviSettingList* p_file, void* p_unk)
     m_impactCount = impacts->GetIntOrAdd("COUNT", impacts->m_entries.Count());
     m_impacts = new float[m_impactCount];
     for (int i = 0; i < m_impactCount; i++) {
-        m_impacts[i] = reinterpret_cast<CDaviSettingInfo*>(impacts->m_entries[i])->Unk0x004dd850().ToFloat();
+        m_impacts[i] = reinterpret_cast<CDaviSettingInfo*>(ReadValue(impacts->m_entries[i]))->Unk0x004dd850().ToFloat();
     }
 
     if (!Unk0x004fc5c0(p_file, "Default", p_unk)) {

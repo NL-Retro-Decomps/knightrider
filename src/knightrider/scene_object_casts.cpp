@@ -6,6 +6,7 @@
 #include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "read_value.h"
 
 #include <math.h>
 #include <string.h>
@@ -56,14 +57,14 @@ public:
     CUnkWaypointHeld** m_holder; // 0x30
     int m_state;                 // 0x34
 
-    int HeldId() const
+    static int IdOf(CUnkWaypointHeld* const& p)
     {
-        CUnkWaypointHeld* held = *m_holder;
-        if (!held) {
+        if (!p) {
             return 0;
         }
-        return held->m_id;
+        return (p)->m_id;
     }
+    int HeldId() const { return IdOf(*m_holder); }
 
     bool Bit1() const { return m_unk0x1cBit1; }
     bool Bit10() const { return m_unk0x1cBit10; }
@@ -82,7 +83,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// Does not match yet: the original takes other registers.
 // FUNCTION: KNIGHTRIDER 0x004ab890
 bool CDaviGameObjectWaypoint::Unk0x004ab890(int p_unk)
 {
@@ -324,12 +324,11 @@ void CPlayerVehicle::Unk0x00509890(int p_unk, DaviString p_name)
 }
 #pragma auto_inline(on)
 
-// Does not match yet: the registers of the name comparison differ.
 // FUNCTION: KNIGHTRIDER 0x0050d440
 void CVehicleDetectionPhantomObject::Unk0x0050d440(CUnkTriggerContact* p_contact, int p_unk)
 {
     if (p_contact) {
-        CDaviGameObject* object = Unk0x004bb470(p_contact->m_unk0x0c);
+        CDaviGameObject* object = Unk0x004bb470(ReadValue(p_contact->m_unk0x0c));
         CPlayerVehicle* vehicle = dynamic_cast<CPlayerVehicle*>(object);
         if (vehicle && _strcmpi(m_unk0xf0.Text(), g_unk0x0065bc78.Text())) {
             vehicle->Unk0x00509890(reinterpret_cast<CUnk0x0050d4c0*>(this)->Unk0x0050d4c0(),

@@ -4,6 +4,7 @@
 
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "read_value.h"
 
 #include <string.h>
 
@@ -157,27 +158,25 @@ public:
     CUnkTriggerContact* m_unk0x118; // 0x118
 };
 
-// Does not match yet: the compiler picks other registers (an effective match).
 // FUNCTION: KNIGHTRIDER 0x0052bd90
 void CDaviGameObjectTrigger::Unk0x0052bd90(CUnkTriggerContact* p_contact, int p_unk)
 {
     if (Unk0x4c(p_contact)) {
         for (int i = 0; i < m_unk0x100; i++) {
             CDaviGameObject* object = m_unk0xfc[i].Get();
-            if (object && object != Unk0x004bb470(p_contact->m_unk0x0c)) {
+            if (object && object != Unk0x004bb470(ReadValue(p_contact->m_unk0x0c))) {
                 object->Unk0x38(p_contact, m_unk0x108);
             }
         }
     }
 }
 
-// Does not match yet: the compiler picks other registers (an effective match).
 // FUNCTION: KNIGHTRIDER 0x0052ea40
 void CDaviGameObjectTrigger::Unk0x0052ea40()
 {
     for (int i = 0; i < m_unk0x100; i++) {
         CDaviGameObject* object = m_unk0xfc[i].Get();
-        if (object && object != Unk0x004bb470(m_unk0x118->m_unk0x0c)) {
+        if (object && object != Unk0x004bb470(ReadValue(m_unk0x118->m_unk0x0c))) {
             object->Unk0x38(m_unk0x118, m_unk0x108);
         }
     }

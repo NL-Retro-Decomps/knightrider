@@ -262,13 +262,13 @@ void CAppCameraPropertyStaticFadeOut::Unk0x00438f80(int p_unk0, int p_unk1)
 
 class CUnkSaveIndex {
 public:
-    int Unk0x00481970();
+    ~CUnkSaveIndex();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00481970
-int CUnkSaveIndex::Unk0x00481970()
+CUnkSaveIndex::~CUnkSaveIndex()
 {
-    return reinterpret_cast<CUnkIndexOwner*>(this)->Unk0x00481980();
+    reinterpret_cast<CUnkIndexOwner*>(this)->Unk0x00481980();
 }
 
 class CUnkSwitchedEffect {

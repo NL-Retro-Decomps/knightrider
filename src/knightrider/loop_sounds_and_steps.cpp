@@ -108,7 +108,8 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
         return;
     }
     if (m_delay > 0.0f) {
-        m_delay -= p_time->m_seconds;
+        float passed = p_time->m_seconds;
+        m_delay -= passed;
         if (m_delay < 0.0f) {
             m_delay = 0.0f;
             reinterpret_cast<CUnkTwinNames*>(this)->Unk0x0040ad30();
@@ -118,8 +119,8 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
         if (m_turning) {
             m_animation->Unk0x0056af70(m_angle, true);
             m_angle += p_time->m_seconds * 0.2f;
-            if (m_angle > g_unk0x0060e420) {
-                m_angle -= g_unk0x0060e420;
+            if (m_angle > 1.0f) {
+                m_angle -= 1.0f;
             }
         }
         else {

@@ -132,7 +132,7 @@ public:
 
 class CUnkGoalHolder {
 public:
-    void Unk0x004f7040(int p_name, int p_unused); // leaf_methods_three.cpp
+    void Unk0x004f7040(int p_unused, int p_name); // leaf_methods_three.cpp
 };
 
 class CUnkParticleReader {
