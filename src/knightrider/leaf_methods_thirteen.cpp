@@ -214,10 +214,61 @@ CUnkEntryRef& CUnkEntryRef::operator=(const CUnkEntryRef& p_other)
     return *this;
 }
 
+// A flag and a number in the same room. Its copy writes both, as in leaf_methods_three.cpp.
+struct CUnkTagged {
+    CUnkTagged(const CUnkTagged& p_other)
+    {
+        m_flag = p_other.m_flag;
+        m_number = p_other.m_number;
+    }
+
+    union {
+        char m_flag;
+        int m_number;
+    };
+};
+
+// A counted object that is deleted without a mark in its count. The functions below show no such mark, other than those
+// with a CDaviRC. The names are ours.
+struct CUnkPlainCounted {
+    virtual ~CUnkPlainCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkPlainPtr {
+    CUnkPlainPtr(const CUnkPlainPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+
+    void operator=(const CUnkPlainPtr& p_other)
+    {
+        if (p_other.m_object) {
+            p_other.m_object->m_refs++;
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_other.m_object;
+    }
+
+    CUnkPlainCounted* m_object; // 0x00
+};
+
 struct CUnkNamedObject {
-    int m_id;                       // 0x00
+    CUnkTagged m_id;                // 0x00
     DaviString m_name;              // 0x04
-    CDaviRCPtr<CDaviRC> m_object;   // 0x08
+    CUnkPlainPtr m_object;          // 0x08
     int m_first;                    // 0x0c
     int m_second;                   // 0x10
     int m_third;                    // 0x14

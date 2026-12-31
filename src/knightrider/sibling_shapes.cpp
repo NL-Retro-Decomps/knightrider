@@ -1457,8 +1457,6 @@ void CUnkSwitchOwner::Unk0x004ba820()
 extern const float g_unk0x0060f610;
 
 // A value that follows the speed, between two points of the line through them.
-inline float zKm(float v) { return v * g_unk0x0060f610; }
-
 class CUnkSpeedCurve {
 public:
     float Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const;

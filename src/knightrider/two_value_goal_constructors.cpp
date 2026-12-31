@@ -27,7 +27,7 @@ class CAIGoalBackup : public CAIGoal {
 public:
     CAIGoalBackup(int p_first, int p_second);
 
-    int m_unk0x0c;
+    CUnkPreset<int> m_unk0x0c;
     float m_unk0x10;
     float m_unk0x14;
     float m_unk0x18;
@@ -37,7 +37,7 @@ public:
     int m_unk0x28;
     float m_unk0x2c;
     float m_unk0x30;
-    int m_unk0x34;
+    CUnkPreset<int> m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
     int m_unk0x40;
@@ -63,7 +63,7 @@ class CAIGoalBreakFree : public CAIGoal {
 public:
     CAIGoalBreakFree(int p_first, int p_second);
 
-    int m_unk0x0c;
+    CUnkPreset<int> m_unk0x0c;
     float m_unk0x10;
     float m_unk0x14;
     float m_unk0x18;
@@ -73,7 +73,7 @@ public:
     int m_unk0x28;
     float m_unk0x2c;
     float m_unk0x30;
-    int m_unk0x34;
+    CUnkPreset<int> m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
     int m_unk0x40;

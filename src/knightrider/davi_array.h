@@ -24,9 +24,8 @@ inline void DestroyItems(T* p_from, T* p_end)
 template <class T>
 inline T* CopyItems(const T* p_from, const T* p_end, T* p_to)
 {
-    for (; p_from != p_end; p_from++) {
+    for (; p_from != p_end; p_from++, p_to++) {
         new (p_to) T(*p_from);
-        p_to++;
     }
     return p_to;
 }
@@ -35,9 +34,8 @@ inline T* CopyItems(const T* p_from, const T* p_end, T* p_to)
 template <class T>
 inline T* FillItems(const T& p_item, int p_count, T* p_to)
 {
-    while (p_count-- > 0) {
+    for (; p_count-- > 0; p_to++) {
         new (p_to) T(p_item);
-        p_to++;
     }
     return p_to;
 }
@@ -45,9 +43,8 @@ inline T* FillItems(const T& p_item, int p_count, T* p_to)
 template <class T>
 inline void AssignItems(const T& p_item, int p_count, T* p_to)
 {
-    while (p_count-- > 0) {
+    for (; p_count-- > 0; p_to++) {
         *p_to = p_item;
-        p_to++;
     }
 }
 

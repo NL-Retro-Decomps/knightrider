@@ -4545,10 +4545,27 @@ struct CUnkThirteen {
     int m_values[13];
 };
 
+// A counted pointer whose copy first writes a flag in the same room. The name is ours.
+struct CUnkFlaggedRef {
+    CUnkFlaggedRef(const CUnkFlaggedRef& p_other)
+    {
+        m_flag = p_other.m_flag;
+        m_object = p_other.m_object;
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+
+    union {
+        char m_flag;
+        CDaviRC* m_object;
+    };
+};
+
 struct CUnkPlacedRecord {
     CUnkPlacedRecord(const CUnkPlacedRecord& p_other);
 
-    CUnkTagged m_tag;    // 0x00
+    CUnkFlaggedRef m_tag; // 0x00
     int m_unk0x04;
     CUnkThirteen m_body; // 0x08
     bool m_first;        // 0x3c
@@ -4561,7 +4578,6 @@ struct CUnkPlacedRecord {
     CUnkThree m_place; // 0x54
 };
 
-// Does not match yet: one address is computed earlier.
 // FUNCTION: KNIGHTRIDER 0x00518160
 CUnkPlacedRecord::CUnkPlacedRecord(const CUnkPlacedRecord& p_other)
     : m_tag(p_other.m_tag), m_unk0x04(p_other.m_unk0x04), m_body(p_other.m_body), m_first(p_other.m_first),

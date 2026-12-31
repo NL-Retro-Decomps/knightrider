@@ -6,6 +6,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CDaviIniFile;
 struct IniUse;
@@ -231,7 +232,7 @@ public:
     CDaviMenuPropertyInt m_unk0x434;
     CDaviMenuPropertyInt m_unk0x46c;
     int m_unk0x4a4;
-    int m_unk0x4a8;
+    CUnkPreset<int> m_unk0x4a8;
     int m_unk0x4ac;
     int m_unk0x4b0;
     int m_unk0x4b4;
@@ -240,7 +241,7 @@ public:
     int m_unk0x4f4;
     int m_unk0x4f8;
     int m_unk0x4fc;
-    int m_unk0x500;
+    CUnkPreset<int> m_unk0x500;
     int m_unk0x504;
     int m_unk0x508;
     int m_unk0x50c;
@@ -251,7 +252,6 @@ public:
     int m_unk0x528;
 };
 
-// Does not match yet: reccmp calls it effective, two instructions have changed places.
 // FUNCTION: KNIGHTRIDER 0x00497f10
 CDaviMenuControlEditGrid::CDaviMenuControlEditGrid(void* p_unk, CDaviMenuControlEditGridType* p_type)
     : CUnkBase0x00499ed0(p_unk, p_type), m_unk0x3cc("BackSpace", '~', false),
