@@ -16,9 +16,9 @@ void CLeaf0x00421e00::Unk0x00421e10()
 
 class CLeaf0x00602d70 {
 public:
-    void Unk0x00602d70(); // leaf_getters_50.cpp
-    void Unk0x006079c0();
-    void Unk0x006071a0();
+    static void Unk0x00602d70(); // leaf_getters_50.cpp
+    static void Unk0x006079c0();
+    static void Unk0x006071a0();
 };
 
 extern int g_unk0x00675764; // leaf_getters_100.cpp
