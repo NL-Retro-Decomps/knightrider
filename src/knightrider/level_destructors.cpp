@@ -207,7 +207,7 @@ CRaceGameLevel::~CRaceGameLevel()
 // VTABLE: KNIGHTRIDER 0x006123b8
 class CDaviMenuMouseLevel : public CDaviGameLevel {
 public:
-    CDaviMenuMouseLevel();
+    CDaviMenuMouseLevel(int p_unused);
     virtual ~CDaviMenuMouseLevel();
 
     CUnkSpawnRef m_unk0x80; // 0x80
@@ -219,8 +219,8 @@ inline CDaviMenuMouseLevel::~CDaviMenuMouseLevel()
     m_unk0x80.Empty();
 }
 
-// Only so that the compiler writes the table.
-CDaviMenuMouseLevel::CDaviMenuMouseLevel()
+// Only so that the compiler writes the table here: the game's own constructor is in menu_mouse_level.cpp.
+CDaviMenuMouseLevel::CDaviMenuMouseLevel(int p_unused)
 {
 }
 

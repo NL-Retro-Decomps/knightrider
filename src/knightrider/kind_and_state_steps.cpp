@@ -100,11 +100,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00427da0
-void CKITTDownForceSystem::Unk0x00427da0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x00427ea0
 void CKITTDownForceSystem::Unk0x00427ea0(void* p_unk)
 {

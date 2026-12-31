@@ -1,11 +1,36 @@
-// The constructor of the camera that follows a vehicle, and how it stays above the ground. The class names are the game's (from its RTTI); the member
-// names are ours. The vtable is annotated where the destructor is.
+// The constructor of the camera that follows a vehicle, how it stays above the ground and how it looks at its
+// target. The class names are the game's (from its RTTI); the member names are ours. The vtable is annotated where the
+// destructor is.
 
 #include "camera_property_static_base.h"
+
+#include <math.h>
+
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
 struct CUnkTriple3 {
     CUnkTriple3() {}
     CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    CUnkTriple3 operator-(const CUnkTriple3& p_other) const
+    {
+        return CUnkTriple3(m_x - p_other.m_x, m_y - p_other.m_y, m_z - p_other.m_z);
+    }
+    void Normalise()
+    {
+        float length = static_cast<float>(sqrt(m_y * m_y + (m_x * m_x + m_z * m_z)));
+        if (length > 0.000001f) {
+            float scale = g_unk0x0060e420 / length;
+            m_x *= scale;
+            m_y *= scale;
+            m_z *= scale;
+        }
+        else {
+            m_x = 0.0f;
+            m_y = 0.0f;
+            m_z = 0.0f;
+        }
+    }
 
     float m_x;
     float m_y;
@@ -37,7 +62,6 @@ public:
     CUnkTriple3 m_unk0x1c;
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern int* g_unk0x00659444; // leaf_methods_elements.cpp
 
 // What tells how high the ground is.
@@ -95,11 +119,17 @@ struct CUnkFollowedRef {
     CUnkFollowed* m_object; // 0x08
 };
 
+struct CUnkTurn {
+    float m_entry[3][3]; // 0x00
+};
+
 class CAppCameraPropertyFollowVehicle : public CDaviCameraPropertyDynamicFollowOutside {
 public:
     CAppCameraPropertyFollowVehicle();
     virtual ~CAppCameraPropertyFollowVehicle();
     void Unk0x00402440(const CUnkCameraStep* p_step);
+    void Unk0x00402fb0(const CUnkCameraStep* p_step);
+    CUnkTurn Unk0x0041eb80(const CUnkTriple3& p_direction);
 
     int m_first;           // 0x28
     int m_second;          // 0x2c
@@ -152,4 +182,36 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402440(const CUnkCameraStep* p_step
         m_lift = (g_unk0x0060e420 - part) * m_lift + part * m_wantedLift;
         m_unk0x48.m_z -= m_lift;
     }
+}
+
+#pragma auto_inline(off)
+// LIKELY a method of a base class: other cameras call it with their own this pointer.
+// STUB: KNIGHTRIDER 0x0041eb80
+CUnkTurn CAppCameraPropertyFollowVehicle::Unk0x0041eb80(const CUnkTriple3& p_direction)
+{
+    return CUnkTurn();
+}
+#pragma auto_inline(on)
+
+class CUnkSceneNode {
+public:
+    void Unk0x0056af70(float p_time, bool p_unk); // maker_factory_methods.cpp
+
+    void SetTurn(const CUnkTurn& p_turn) { m_turn = p_turn; }
+
+    char m_unk0x00[0x2c];
+    CUnkTurn m_turn;     // 0x2c
+    CUnkTriple3 m_place; // 0x50
+};
+
+// Puts the engine's camera in its place and turns it to what it looks at.
+// FUNCTION: KNIGHTRIDER 0x00402fb0
+void CAppCameraPropertyFollowVehicle::Unk0x00402fb0(const CUnkCameraStep* p_step)
+{
+    CUnkSceneNode* camera = reinterpret_cast<CUnkSceneNode*>(g_unk0x00659444);
+    CUnkTriple3 direction = m_unk0x30 - m_unk0x3c;
+    direction.Normalise();
+    camera->SetTurn(Unk0x0041eb80(direction));
+    camera->m_place = m_unk0x3c;
+    camera->Unk0x0056af70(0.0f, true);
 }
