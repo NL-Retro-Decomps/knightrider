@@ -410,9 +410,11 @@ void CUnkTwoWays::Unk0x004ce600(int p_value)
     }
 }
 
+struct CUnkVector3;
+
 class CUnkSlot {
 public:
-    void Unk0x004cbdb0(int p_value);
+    void Unk0x004cbdb0(const CUnkVector3* p_push); // vehicle_steps_two.cpp
 };
 
 class CUnkSlotTable {
@@ -427,6 +429,6 @@ public:
 void CUnkSlotTable::Unk0x004cd300(int p_value, int p_index)
 {
     if (m_slots[p_index]) {
-        m_slots[p_index]->Unk0x004cbdb0(p_value);
+        m_slots[p_index]->Unk0x004cbdb0(reinterpret_cast<const CUnkVector3*>(p_value));
     }
 }

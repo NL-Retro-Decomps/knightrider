@@ -1309,16 +1309,18 @@ inline bool CUnkChunkSet::Passes(int p_from, int p_to, int p_index) const
         return false;
     }
     if (p_from > p_to) {
-        if (p_index < p_from && p_index > p_to) {
-            return true;
+        if (p_index >= p_from) {
+            return false;
         }
-        return false;
+        if (p_index <= p_to) {
+            return false;
+        }
+        return true;
     }
     return p_index > p_to;
 }
 
 // Gives every item on the way round the ring the smallest number of steps to it.
-// Does not match yet: one jump of the test is laid out differently.
 // FUNCTION: KNIGHTRIDER 0x004aef30
 void CUnkChunkSet::Unk0x004aef30()
 {
@@ -1341,14 +1343,85 @@ void CUnkChunkSet::Unk0x004aef30()
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004aed90
-void CUnkChunkSet::Unk0x004aed90()
+inline const int& Smaller(const int& p_a, const int& p_b)
 {
+    return p_b < p_a ? p_b : p_a;
 }
 
-// STUB: KNIGHTRIDER 0x004aee70
+// The steps back to the last item that leads elsewhere, all the way round.
+// FUNCTION: KNIGHTRIDER 0x004aed90
+void CUnkChunkSet::Unk0x004aed90()
+{
+    int last = -1;
+    int open = -1;
+    int steps;
+    for (int i = 0; i < m_count; i++) {
+        CUnkRingItem* item = m_items[i];
+        CUnkRingLink* link = item->m_link;
+        if (link && link->m_to != -2) {
+            if (link->m_to >= 0) {
+                last = link->m_to;
+                steps = last - i > 0 ? last - i : m_count - i + last;
+            }
+            else if (link->m_to == -1) {
+                if (last == -1 && open == -1) {
+                    open = i;
+                }
+                last = -1;
+                steps = m_most;
+            }
+        }
+        else if (last < 0) {
+            steps = m_most;
+        }
+        else {
+            steps = last - i > 0 ? last - i : m_count - i + last;
+        }
+        item->m_stepsBack = Smaller(item->m_stepsBack, steps);
+    }
+    if (last > 0) {
+        for (int j = 0; j < open; j++) {
+            m_items[j]->m_stepsBack = Smaller(m_items[j]->m_stepsBack, last - j);
+        }
+    }
+}
+
+// The same for the other number of the links, which is the number of steps itself.
+// FUNCTION: KNIGHTRIDER 0x004aee70
 void CUnkChunkSet::Unk0x004aee70()
 {
+    int last = -1;
+    int open = -1;
+    int steps;
+    for (int i = 0; i < m_count; i++) {
+        CUnkRingItem* item = m_items[i];
+        CUnkRingLink* link = item->m_link;
+        if (link && link->m_unk0x08 != -2) {
+            if (link->m_unk0x08 > 0) {
+                last = link->m_unk0x08;
+                steps = last;
+            }
+            else if (link->m_unk0x08 == -1) {
+                if (last == -1 && open == -1) {
+                    open = i;
+                }
+                last = -1;
+                steps = m_most;
+            }
+        }
+        else if (last < 0) {
+            steps = m_most;
+        }
+        else {
+            steps = last;
+        }
+        item->m_stepsBack = Smaller(item->m_stepsBack, steps);
+    }
+    if (last > 0) {
+        for (int j = 0; j < open; j++) {
+            m_items[j]->m_stepsBack = Smaller(m_items[j]->m_stepsBack, last);
+        }
+    }
 }
 #pragma auto_inline(on)
 
@@ -4264,7 +4337,7 @@ class CUnkTargetScreen {
 public:
     void Unk0x00414290(void* p_event);
     void Unk0x004151c0(void* p_event);
-    void Unk0x00414360(void* p_event);
+    void Unk0x00414360(void* p_event); // video_and_menu_states.cpp
     CDaviRCPtr<CUnkStateTarget> Target() const { return m_target; }
 
     char m_unk0x00[0x0c];
@@ -4277,10 +4350,6 @@ void CUnkTargetScreen::Unk0x004151c0(void* p_event)
 {
 }
 
-// STUB: KNIGHTRIDER 0x00414360
-void CUnkTargetScreen::Unk0x00414360(void* p_event)
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00414290
