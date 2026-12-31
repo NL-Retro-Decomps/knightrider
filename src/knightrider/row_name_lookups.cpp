@@ -2,13 +2,6 @@
 
 #include "davi_string.h"
 
-#include <string.h>
-
-inline int CompareNoCase(const DaviString& p_first, const DaviString& p_second)
-{
-    return _strcmpi(p_first.Text(), p_second.Text());
-}
-
 struct CUnkNamedEntry0x004319e0 {
     char m_unk0x00[0xc8];
     DaviString m_name;
@@ -29,7 +22,7 @@ public:
 CUnkNamedEntry0x004319e0* CUnkNamedRow0x004319e0::Unk0x004319e0(const DaviString& p_name)
 {
     for (int i = 0; i < m_count; i++) {
-        if (!CompareNoCase(m_items[i]->Name(), p_name)) {
+        if (m_items[i]->Name().CompareNoCase(p_name) == 0) {
             return m_items[i];
         }
     }
@@ -56,7 +49,7 @@ public:
 CUnkNamedEntry0x00431a40* CUnkNamedRow0x00431a40::Unk0x00431a40(const DaviString& p_name)
 {
     for (int i = 0; i < m_count; i++) {
-        if (!CompareNoCase(m_items[i]->Name(), p_name)) {
+        if (m_items[i]->Name().CompareNoCase(p_name) == 0) {
             return m_items[i];
         }
     }

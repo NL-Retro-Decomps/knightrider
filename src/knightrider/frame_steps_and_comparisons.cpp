@@ -407,8 +407,8 @@ void CUnkTwoWays::Unk0x004ce600(int p_value)
 {
     if (!m_off) {
         Unk0x004ce7d0(p_value);
-        Unk0x004cea20(p_value);
     }
+    Unk0x004cea20(p_value);
 }
 
 struct CUnkVector3;

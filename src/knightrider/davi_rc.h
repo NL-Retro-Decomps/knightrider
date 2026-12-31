@@ -30,14 +30,17 @@ public:
     // FUNCTION: KNIGHTRIDER 0x00422330
     CDaviRC() : m_refs(0) {}
 
-
     void AddRef() { m_refs++; }
+#ifdef DAVI_RC_CALLS_RELEASE
+    void Release(); // some files of the original call this one too
+#else
     void Release()
     {
         if (--m_refs == 0) {
             DeleteThis();
         }
     }
+#endif
 #ifdef DAVI_RC_CALLS_DELETE_THIS
     void DeleteThis(); // some files of the original call it, not put it in place
 #else

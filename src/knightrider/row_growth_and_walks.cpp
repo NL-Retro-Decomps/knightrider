@@ -406,32 +406,6 @@ struct CUnkNamedEntry : public CUnkNoMembers {
 // DaviArray<CUnkNamedEntry>::Reserve
 template class DaviArray<CUnkNamedEntry>;
 
-// A row of counted pointers that copies itself in memory of exactly its size.
-struct CUnkPointerRow : public CUnkNoMembers, public DaviArray<CDaviRCPtr<CDaviRC> > {
-    CUnkPointerRow(const CUnkPointerRow& p_other) : CUnkNoMembers(p_other)
-    {
-        int count = p_other.m_count;
-        if (count) {
-            m_items = (CDaviRCPtr<CDaviRC>*) operator new(count * sizeof(CDaviRCPtr<CDaviRC>));
-            m_capacity = count;
-            CopyItems(p_other.m_items, p_other.m_items + p_other.m_count, m_items);
-            m_count = p_other.m_count;
-        }
-    }
-};
-
-// Moves rows of counted pointers to memory that holds none yet, and gives the end of the copy.
-// FUNCTION: KNIGHTRIDER 0x004c94c0
-CUnkPointerRow* Unk0x004c94c0(CUnkPointerRow* p_from, CUnkPointerRow* p_end, CUnkPointerRow* p_to)
-{
-    for (; p_from != p_end; p_from++) {
-        new (p_to) CUnkPointerRow(*p_from);
-        p_from->~CUnkPointerRow();
-        p_to++;
-    }
-    return p_to;
-}
-
 // The destructor is in vehicle_link_destructor.cpp.
 class CUnkVehicleLink {
 public:

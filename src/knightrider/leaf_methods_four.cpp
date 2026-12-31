@@ -6,6 +6,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "zeroed.h"
+#include "read_value.h"
 
 class CUnkSide {
 public:
@@ -607,7 +608,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0053b530
 void CUnkMenuFiles::Unk0x0053b530(DaviString& p_file)
 {
-    p_file = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_file, DaviString("menu"));
+    p_file = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_file, "menu");
 }
 
 extern "C" double __cdecl sqrt(double);
@@ -634,7 +635,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00429050
 CUnkVector3 CUnkAim::Unk0x00429050(float p_x)
 {
-    m_direction = CUnkVector3(p_x, 0.0f, -(float)sqrt(1.0f - p_x * p_x));
+    m_direction = CUnkVector3(ReadValue(p_x), 0.0f, -(float)sqrt(1.0f - p_x * p_x));
     return m_direction;
 }
 

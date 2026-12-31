@@ -10,6 +10,8 @@ public:
     virtual void Unk0x00();
     virtual CUnkPrototype* Make(void* p_arguments); // vtable+0x04
 
+    const DaviString& Name() const { return m_name; }
+
     DaviString m_name; // 0x04
 };
 
@@ -48,20 +50,19 @@ public:
     CUnkPrototypeRow m_made; // 0x0c
 };
 
-// Does not match yet: the original tests the count at the top of every turn.
 // FUNCTION: KNIGHTRIDER 0x004cad90
 CUnkPrototype* CUnkPrototypeSet::Unk0x004cad90(const DaviString& p_name, void* p_arguments)
 {
-    int difference = 1;
     int i = 0;
+    int difference = 1;
     while (difference && i < m_count) {
-        difference = _strcmpi(m_prototypes[i]->m_name.Text(), p_name.Text());
+        difference = m_prototypes[i]->Name().CompareNoCase(p_name);
         i++;
     }
-    if (difference) {
-        return 0;
+    if (!difference) {
+        CUnkPrototype* made = m_prototypes[i - 1]->Make(p_arguments);
+        m_made.Add(made);
+        return made;
     }
-    CUnkPrototype* made = m_prototypes[i - 1]->Make(p_arguments);
-    m_made.Add(made);
-    return made;
+    return 0;
 }

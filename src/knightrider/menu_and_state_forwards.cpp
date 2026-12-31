@@ -3,6 +3,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "read_value.h"
 
 class CUnkMenuNode;
 
@@ -213,7 +214,7 @@ void CUnkStateOwner414100::Unk0x00414200(void* p_unk)
 {
     CUnkSavedProfile* profile = static_cast<CUnkSaveRequest*>(p_unk)->m_profile;
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
-        5, new CMemoryCardGameState(0, new CAppSaveGame(profile->m_slot), new CAppGameStateMCMessage,
+        5, new CMemoryCardGameState(0, new CAppSaveGame(ReadValue(profile->m_slot)), new CAppGameStateMCMessage,
                                     profile->m_slot + 0x7c));
 }
 

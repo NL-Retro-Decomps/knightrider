@@ -90,10 +90,10 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00612b9c
-class CUnkWaypointStream : public CUnkStreamBase {
+class NiDaviWaypointsStreamable : public CUnkStreamBase {
 public:
-    CUnkWaypointStream();
-    virtual ~CUnkWaypointStream()
+    NiDaviWaypointsStreamable();
+    virtual ~NiDaviWaypointsStreamable()
     {
         if (m_points) {
             for (int i = 0; i < m_points->Count(); i++) {
@@ -107,9 +107,9 @@ public:
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004b1fc0
-// CUnkWaypointStream::`scalar deleting destructor'
+// NiDaviWaypointsStreamable::`scalar deleting destructor'
 
 // Only here so that the compiler writes the table and the deleting destructor.
-CUnkWaypointStream::CUnkWaypointStream()
+NiDaviWaypointsStreamable::NiDaviWaypointsStreamable()
 {
 }

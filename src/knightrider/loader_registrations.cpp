@@ -59,18 +59,6 @@
 // LIBRARY: KNIGHTRIDER 0x0047c130
 // CreateObject0x0047c130
 
-// LIBRARY: KNIGHTRIDER 0x004a97c0
-// CreateObject0x004a97c0
-
-// LIBRARY: KNIGHTRIDER 0x004b1f30
-// CreateObject0x004b1f30
-
-// LIBRARY: KNIGHTRIDER 0x004b25e0
-// CreateObject0x004b25e0
-
-// LIBRARY: KNIGHTRIDER 0x004d2120
-// CreateObject0x004d2120
-
 // LIBRARY: KNIGHTRIDER 0x00569b10
 // CreateObject0x00569b10
 
@@ -314,25 +302,13 @@ extern "C" void CreateObject0x0047c130()
     g_registerSink = 18;
 }
 
-extern "C" void CreateObject0x004a97c0()
-{
-    g_registerSink = 19;
-}
+extern "C" void CreateObject0x004a97c0(); // streamable_loaders.cpp
 
-extern "C" void CreateObject0x004b1f30()
-{
-    g_registerSink = 20;
-}
+extern "C" void CreateObject0x004b1f30(); // streamable_loaders.cpp
 
-extern "C" void CreateObject0x004b25e0()
-{
-    g_registerSink = 21;
-}
+extern "C" void CreateObject0x004b25e0(); // streamable_loaders.cpp
 
-extern "C" void CreateObject0x004d2120()
-{
-    g_registerSink = 22;
-}
+extern "C" void CreateObject0x004d2120(); // streamable_loaders.cpp
 
 extern "C" void CreateObject0x00569b10()
 {

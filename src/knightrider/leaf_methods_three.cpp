@@ -5131,13 +5131,13 @@ void CUnkSixWay::Unk0x00418da0(void* p_unk)
     case 3:
         Unk0x00418400(p_unk);
         break;
-    case 4:
+    case 5:
         Unk0x004186f0(p_unk);
         break;
-    case 5:
+    case 6:
         Unk0x004188b0(p_unk);
         break;
-    case 6:
+    case 4:
         Unk0x00418c20(p_unk);
         break;
     }
@@ -5805,7 +5805,6 @@ const DaviString& CUnkToggledParts::Unk0x004e9960(int p_b)
 #pragma auto_inline(on)
 
 // Switches the parts when the word asks for the other state.
-// Does not match yet: the original passes a byte to the switching function.
 // FUNCTION: KNIGHTRIDER 0x004f0b90
 void CUnkToggledParts::Unk0x004f0b90(int p_a, int p_b)
 {
@@ -5813,8 +5812,8 @@ void CUnkToggledParts::Unk0x004f0b90(int p_a, int p_b)
     bool on = m_on;
     if (Unk0x004b7ec0(on, word)) {
         reinterpret_cast<CUnkSteppedParts*>(this)->Unk0x004f0ec0(!m_on);
-        Unk0x004e90d0(p_a, word);
     }
+    Unk0x004e90d0(p_a, word);
 }
 
 extern int g_unk0x0063ca70[];
@@ -6822,19 +6821,19 @@ CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner)
 
 class CUnkGoalHolder {
 public:
-    void Unk0x004f7040(int p_name, int p_unused);
+    void Unk0x004f7040(int p_unused, int p_name);
 
     char m_unk0x00[0x08];
+    int Owner() const { return m_owner; }
     int m_owner; // 0x08
     char m_unk0x0c[0x30 - 0x0c];
     CDaviRCPtr<CUnkGoalItem> m_item; // 0x30
 };
 
-// Does not match yet: the argument is loaded one instruction early.
 // FUNCTION: KNIGHTRIDER 0x004f7040
-void CUnkGoalHolder::Unk0x004f7040(int p_name, int p_unused)
+void CUnkGoalHolder::Unk0x004f7040(int p_unused, int p_name)
 {
-    m_item = Unk0x004f79d0(p_name, m_owner);
+    m_item = Unk0x004f79d0(p_name, Owner());
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d3000
@@ -6931,6 +6930,7 @@ int CUnkTakenRing::Unk0x00603c60(unsigned short p_index)
 }
 
 #include "loaded_text.h"
+#include "read_value.h"
 
 class CUnkTextLoader {
 public:
@@ -8361,6 +8361,9 @@ void CDaviGameObjectGraphicalVehicle::Unk0x004b74a0(void* p_unk)
 
 struct CUnkFoundEntry {
     char m_unk0x00[0x08];
+
+    DaviString Name() const { return m_name; }
+
     DaviString m_name; // 0x08
 };
 
@@ -8368,6 +8371,16 @@ struct CUnkFoundEntries {
     char m_unk0x00[0x10];
     CUnkFoundEntry** m_items; // 0x10
     int m_count;              // 0x14
+
+    CUnkFoundEntry* Find(const DaviString& p_name)
+    {
+        for (int i = 0; i < m_count; i++) {
+            if (m_items[i]->Name().CompareNoCase(p_name) == 0) {
+                return m_items[i];
+            }
+        }
+        return 0;
+    }
 };
 
 class CUnkEntryFinder {
@@ -8381,22 +8394,11 @@ public:
 };
 
 // The entry with the wanted name, whatever its case.
-// Does not match yet: the original uses other registers.
 // FUNCTION: KNIGHTRIDER 0x004911d0
 CUnkFoundEntry* CUnkEntryFinder::Unk0x004911d0()
 {
-    CUnkFoundEntries* entries = m_entries;
-    if (entries) {
-        for (int i = 0; i < entries->m_count; i++) {
-            int difference;
-            {
-                DaviString name(entries->m_items[i]->m_name);
-                difference = strcmpi(name.Text(), m_wanted.Text());
-            }
-            if (difference == 0) {
-                return entries->m_items[i];
-            }
-        }
+    if (m_entries) {
+        return m_entries->Find(m_wanted);
     }
     return 0;
 }
@@ -9239,7 +9241,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00420060
 CDaviGameObjectCinematicDirector* CUnkDirectorMaker::Unk0x00420060(int p_unused)
 {
-    CDaviGameObjectCinematicDirector* director = new CDaviGameObjectCinematicDirector(DaviString::Format("CinematicDirector%d", m_number), this);
+    CDaviGameObjectCinematicDirector* director = new CDaviGameObjectCinematicDirector(DaviString::Format("CinematicDirector%d", ReadValue(m_number)), this);
     reinterpret_cast<CUnkChained*>(director)->Unk0x004b7c10(true);
     return director;
 }
@@ -9345,6 +9347,9 @@ public:
 
 struct CUnkTypeName {
     int m_unk0x00;
+
+    const DaviString& Name() const { return m_name; }
+
     DaviString m_name; // 0x04
 };
 
@@ -9388,14 +9393,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004cacb0
 bool CUnkForceTarget::Unk0x004cacb0(void* p_type)
 {
+    int i = 0;
     int different = 1;
-    for (int i = 0; i < m_types.m_count; i++) {
-        different = _strcmpi(
-            reinterpret_cast<CUnkTypeName*>(m_types.m_items[i])->m_name.Text(),
-            static_cast<CUnkTypeName*>(p_type)->m_name.Text());
-        if (!different) {
-            break;
-        }
+    while (different && i < m_types.m_count) {
+        different = reinterpret_cast<CUnkTypeName*>(m_types.m_items[i])->Name().CompareNoCase(
+            static_cast<CUnkTypeName*>(p_type)->Name());
+        i++;
     }
     if (!different) {
         return false;
@@ -9412,7 +9415,7 @@ void CUnkDownForceUser::Unk0x00422560()
     m_car->m_body->m_forced = true;
     CGVDownForceSystemType* type = new CGVDownForceSystemType;
     m_car->m_body->m_holder->m_target->Unk0x004cacb0(type);
-    m_force = reinterpret_cast<CUnkForceTarget*>(m_car->m_body)->Unk0x004ccaa0("GVDownForce");
+    m_force = reinterpret_cast<CUnkForceTarget*>(ReadValue(m_car->m_body))->Unk0x004ccaa0("GVDownForce");
     Unk0x00422900();
 }
 
@@ -11068,12 +11071,24 @@ void CUnkGrowingList::Unk0x004b3850(int p_capacity)
 
 class CUnkMatchedPart : public CDaviRC {
 public:
+    DaviString Name() const { return m_name; }
+
     DaviString m_name; // 0x08
 };
 
 struct CUnkPieceMatchSet {
     char m_unk0x00[0x10];
     DaviArray<CUnkMatchedPart*> m_parts; // 0x10
+
+    CUnkMatchedPart* Find(const DaviString& p_name)
+    {
+        for (int i = 0; i < m_parts.Count(); i++) {
+            if (m_parts[i]->Name().CompareNoCase(p_name) == 0) {
+                return m_parts[i];
+            }
+        }
+        return 0;
+    }
 };
 
 class CUnkScenePiece {
@@ -11130,21 +11145,13 @@ public:
 };
 
 // The part that has the name of the piece, whatever its case.
-// Does not match yet: the original keeps the index and the zero in one register.
 // FUNCTION: KNIGHTRIDER 0x004a85d0
 CUnkMatchedPart* CUnkPieceMatchFinder::Unk0x004a85d0()
 {
-    if (!m_holder) {
-        return 0;
-    }
-    CUnkScenePiece* piece = m_holder->m_piece;
-    CUnkPieceMatchSet* set = m_set;
-    const DaviString& wanted = piece->Name();
-    for (int i = 0; i < set->m_parts.Count(); i++) {
-        int order = _stricmp(DaviString(set->m_parts[i]->m_name).Text(), wanted.Text());
-        if (order == 0) {
-            return set->m_parts[i];
-        }
+    if (m_holder) {
+        CUnkScenePiece* piece = m_holder->m_piece;
+        CUnkPieceMatchSet* set = m_set;
+        return set->Find(piece->Name());
     }
     return 0;
 }

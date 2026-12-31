@@ -180,8 +180,12 @@ struct CUnkStatics0x0049c090 {
 };
 
 // name guessed
-struct CUnkStatics0x00491270 {
+struct CUnkStatics0x00499950 {
     static DaviString s_unk0x0065aa98;
+};
+
+// name guessed
+struct CUnkStatics0x00491270 {
     static DaviString s_unk0x0065aa14;
     static DaviString s_unk0x0065a920;
     static DaviString s_unk0x0065a940;
@@ -190,28 +194,28 @@ struct CUnkStatics0x00491270 {
 // name guessed
 class CDaviMenuControlButton {
 public:
-    DaviString* Unk0x004929c0(DaviString* p_out, int p_index);
+    DaviString Unk0x004929c0(int p_index);
 
     char m_unk0x00[0x3f8];
     char m_unk0x3f8; // flags, indexed by p_index
 };
 
 // FUNCTION: KNIGHTRIDER 0x004929c0
-DaviString* CDaviMenuControlButton::Unk0x004929c0(DaviString* p_out, int p_index)
+DaviString CDaviMenuControlButton::Unk0x004929c0(int p_index)
 {
     if (((char*)this + 0x3f8)[p_index]) {
-        return new (p_out) DaviString(CUnkStatics0x00492500::s_unk0x0065a910);
+        return CUnkStatics0x00492500::s_unk0x0065a910;
     }
     if (((char*)this + 0x248)[p_index]) {
-        return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065aa98);
+        return CUnkStatics0x00499950::s_unk0x0065aa98;
     }
     if (((char*)this + 0x174)[p_index]) {
         if (((char*)this + 0x114)[p_index]) {
-            return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065aa14);
+            return CUnkStatics0x00491270::s_unk0x0065aa14;
         }
-        return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065a920);
+        return CUnkStatics0x00491270::s_unk0x0065a920;
     }
-    return new (p_out) DaviString(CUnkStatics0x00491270::s_unk0x0065a940);
+    return CUnkStatics0x00491270::s_unk0x0065a940;
 }
 
 // name guessed

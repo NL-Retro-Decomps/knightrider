@@ -1037,6 +1037,7 @@ private:
 class CFormButtonRequesterType {
 public:
     CFormButtonRequester* Unk0x0053ecf0(void* p_unk); // name guessed
+    int Unk0x4c() const { return m_unk0x4c; }
 
 private:
     char m_unk0x000[0x4c];
@@ -1046,7 +1047,7 @@ private:
 // FUNCTION: KNIGHTRIDER 0x0053ecf0
 CFormButtonRequester* CFormButtonRequesterType::Unk0x0053ecf0(void* p_unk)
 {
-    return new CFormButtonRequester((int) p_unk, (int) this, m_unk0x4c);
+    return new CFormButtonRequester((int) p_unk, (int) this, Unk0x4c());
 }
 
 // The pragma keeps this constructor out of line, so the factory at 0x0053ecf0 calls it as the program does.
