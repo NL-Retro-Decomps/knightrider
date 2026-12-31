@@ -207,3 +207,61 @@ void CUnkCardMessageState::Unk0x0053ff40(void* p_context)
                  .ToFloat();
     Unk0x0053fe10();
 }
+
+class CUnk0x004ddfc0 {
+public:
+    CUnk0x004ddfc0(); // davi_language.cpp
+
+    char m_unk0x00[0x1c];
+};
+
+extern CUnk0x004ddfc0* g_unk0x0065b624; // the text table
+
+static __forceinline CUnkLabelSet* Labels()
+{
+    if (!g_unk0x0065b624) {
+        g_unk0x0065b624 = new CUnk0x004ddfc0;
+    }
+    return reinterpret_cast<CUnkLabelSet*>(g_unk0x0065b624);
+}
+
+class CUnk0x00530990 {
+public:
+    void Unk0x00530990(const int& p_value); // small_methods.cpp
+};
+
+static inline int ReadLanguage(CDaviIniFile* p_file)
+{
+    CDaviSettingCategory* general = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("General");
+    return general->Unk0x004dca10("Language", "1")
+        ->Unk0x004dd850()
+        .ToInt();
+}
+
+static inline void SetLanguage(char* p_settings, int p_language)
+{
+    reinterpret_cast<CUnk0x00530990*>(p_settings + 0xa8)->Unk0x00530990(p_language);
+}
+
+class CUnk0x0041a680 {
+public:
+    void Unk0x0041a680();
+
+    char m_unk0x00[0x3ac];
+    char* m_settings; // 0x3ac
+};
+
+// Reads the chosen language and loads its texts.
+// FUNCTION: KNIGHTRIDER 0x0041a680
+void CUnk0x0041a680::Unk0x0041a680()
+{
+    DaviString path = reinterpret_cast<CUnk0x004844c0*>(this)->Unk0x004844c0("Language.ini", "common");
+    CDaviIniFile* file = CDaviIniFileSystem::Default()->Open(path);
+    int language = ReadLanguage(file);
+    SetLanguage(m_settings, language);
+    DaviString texts =
+        reinterpret_cast<CUnk0x004844c0*>(this)->Unk0x004844c0("langstrings.ini", "TextLanguage");
+    CDaviRCPtr<CDaviIniFile> strings = CDaviIniFileSystem::Default()->OpenCounted(texts);
+    Labels()->Unk0x004de1f0();
+    Labels()->Unk0x004ddfe0(strings.Get());
+}
