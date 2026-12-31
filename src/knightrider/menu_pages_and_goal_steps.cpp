@@ -2,6 +2,7 @@
 // CRaceMenuState, CAIGoalRam, CAIGoalCruise, CAIGoalBash and CAICheapTrafficVehicle are the game's names (from its
 // RTTI); CUnk names and all members and functions are ours.
 
+#include <math.h>
 #include <stdlib.h>
 
 #include "davi_rc.h"
@@ -183,14 +184,74 @@ float CAIGoalCruise::Unk0x00523f90(int p_unk)
     return result;
 }
 
+struct CUnkMotion {
+    float Length() const { return static_cast<float>(sqrt(m_x * m_x + m_y * m_y + m_z * m_z)); }
+
+    CUnkMotion operator*(float p_scale) const
+    {
+        CUnkMotion result;
+        result.m_x = m_x * p_scale;
+        result.m_y = m_y * p_scale;
+        result.m_z = m_z * p_scale;
+        return result;
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkKeptTarget {
+    CUnkMotion m_direction; // 0x00
+    float m_speed;          // 0x0c
+    void* m_driver;         // 0x10
+    bool m_taken;           // 0x14
+};
+
+static inline void Forget(CUnkKeptTarget** p_first, CUnkKeptTarget** p_last)
+{
+    for (; p_first != p_last; ++p_first) {}
+}
+
 class CUnkTargetKeeper {
 public:
     void Unk0x0050dcc0(void* p_driver);
+
+    void Erase(int p_index)
+    {
+        CUnkKeptTarget** to = m_targets + p_index;
+        CUnkKeptTarget** last = m_targets + m_count;
+        for (CUnkKeptTarget** from = m_targets + p_index + 1; from != last; ++from, ++to) {
+            *to = *from;
+        }
+        Forget(m_targets + m_count - 1, m_targets + m_count);
+        m_count--;
+    }
+
+    char m_unk0x00[0xf8];
+    CUnkKeptTarget** m_targets; // 0xf8
+    int m_count;                // 0xfc
 };
 
-// STUB: KNIGHTRIDER 0x0050dcc0
+// FUNCTION: KNIGHTRIDER 0x0050dcc0
 void CUnkTargetKeeper::Unk0x0050dcc0(void* p_driver)
 {
+    for (int i = 0; i < m_count; i++) {
+        CUnkKeptTarget* target = m_targets[i];
+        if (target && target->m_driver == p_driver) {
+            target = m_targets[i];
+            if ((target->m_direction * target->m_speed).Length() == 0.0f) {
+                delete m_targets[i];
+                m_targets[i] = 0;
+                Erase(i);
+            }
+            else {
+                target->m_driver = 0;
+                target->m_taken = false;
+            }
+            return;
+        }
+    }
 }
 
 struct CUnkGoalDriver {

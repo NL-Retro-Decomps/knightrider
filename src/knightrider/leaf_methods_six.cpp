@@ -90,9 +90,14 @@ CUnkTwoTexts::CUnkTwoTexts()
 {
 }
 
+class CUnkShownRows {
+public:
+    bool Unk0x004e72e0(const float* p_first, const float* p_second, float p_near);
+};
+
 // Whether two points are near each other along every axis.
 // FUNCTION: KNIGHTRIDER 0x004e72e0
-bool __stdcall Unk0x004e72e0(const float* p_first, const float* p_second, float p_near)
+bool CUnkShownRows::Unk0x004e72e0(const float* p_first, const float* p_second, float p_near)
 {
     if (static_cast<float>(fabs(p_second[0] - p_first[0])) > p_near) {
         return false;
