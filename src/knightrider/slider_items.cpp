@@ -54,9 +54,9 @@ public:
 class CUnkSliderItem;
 
 // As CDaviMenuAnimationRef in davi_menu_animation.cpp.
-class CUnkAnimationRefBase : public CDaviRC {
+class CDaviMenuAnimationRef : public CDaviRC {
 public:
-    CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
+    CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
 
     CUnkSliderAnimation* m_animation; // 0x08
     bool m_unk0x0c;                     // 0x0c
@@ -78,11 +78,11 @@ public:
     CDaviMenuControl* m_control; // 0x08
 };
 
-class CDaviMenuAnimationSliderRef : public CUnkAnimationRefBase {
+class CDaviMenuAnimationSliderRef : public CDaviMenuAnimationRef {
 public:
     CDaviMenuAnimationSliderRef(CUnkSliderItem* p_item, int p_unk0x14, int p_unk0x18, int p_unk0x1c, bool p_unk0x0c,
         bool p_unk0x0d, bool p_unk0x0e)
-        : CUnkAnimationRefBase(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
+        : CDaviMenuAnimationRef(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
           m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_unk0x20(0), m_slider(0)
     {
         m_slider = p_item->Slider();

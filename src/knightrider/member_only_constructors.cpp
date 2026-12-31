@@ -9,9 +9,9 @@ extern const float g_unk0x00613b5c;
 class CUnkCarouselAnimation;
 
 // As CDaviMenuAnimationRef in davi_menu_animation.cpp.
-class CUnkAnimationRefBase : public CDaviRC {
+class CDaviMenuAnimationRef : public CDaviRC {
 public:
-    CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
+    CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
 
     CUnkCarouselAnimation* m_animation; // 0x08
     bool m_unk0x0c;                     // 0x0c
@@ -102,7 +102,7 @@ CUnkCollisionPart0x0050c3d0::CUnkCollisionPart0x0050c3d0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x00491130
-CUnkAnimationRefBase::CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
+CDaviMenuAnimationRef::CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
     : m_animation(0), m_unk0x0c(p_unk0x0c), m_unk0x0d(p_unk0x0d), m_unk0x0e(p_unk0x0e)
 {
 }
