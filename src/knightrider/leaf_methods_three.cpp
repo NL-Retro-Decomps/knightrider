@@ -2146,14 +2146,6 @@ public:
     bool Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004dbe50
-bool CUnkIniBools::Unk0x004dbe50(const char* p_section, const char* p_key, bool p_value)
-{
-    return false;
-}
-#pragma auto_inline(on)
-
 class CUnk0x004abed0 {
 public:
     void Unk0x004abf90(CDaviIniDiskFile* p_file, bool p_save); // effect_settings.cpp
@@ -3834,13 +3826,6 @@ public:
     void Unk0x004e95a0(void* p_unk, void* p_file);
     void Unk0x004e9830(void* p_unk, void* p_file);
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e9830
-void CUnkEffectSetup::Unk0x004e9830(void* p_unk, void* p_file)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e95a0
 void CUnkEffectSetup::Unk0x004e95a0(void* p_unk, void* p_file)
@@ -6096,9 +6081,57 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00414d10
+struct CUnkStateSetup {
+    int m_kind; // 0x00
+};
+
+struct CUnkStateApp {
+    char m_unk0x00[0x7c];
+    char m_unk0x7c[0x3ac - 0x7c];
+    CUnkStateSetup* m_setup; // 0x3ac
+};
+
+struct CUnkStateEvent {
+    char m_unk0x00[0x08];
+    CUnkStateApp* m_app; // 0x08
+};
+
+// CAppGameStateGame, matched in game_state_constructors.cpp.
+class CAppGameStateGame : public CUnkHeld {
+public:
+    CAppGameStateGame() throw();
+
+    char m_unk0x08[0x5c - 0x08];
+};
+
+class CUnkStartedSplit : public CUnkHeld {
+public:
+    CUnkStartedSplit(void* p_unk) throw();
+
+    char m_unk0x08[0x15c - 0x08];
+};
+
+// STUB: KNIGHTRIDER 0x004190a0
+void Unk0x004190a0(CUnkStateApp* p_app, void* p_unk)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00414d10
 void CUnkStateScreen::Unk0x00414d10(void* p_unk)
 {
+    CUnkStateApp* app = static_cast<CUnkStateEvent*>(p_unk)->m_app;
+    switch (app->m_setup->m_kind) {
+    case 0:
+    case 1:
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
+            0xc, CDaviRCPtr<CUnkHeld>(new CAppGameStateGame));
+        break;
+    case 2:
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
+            0xc, CDaviRCPtr<CUnkHeld>(new CUnkStartedSplit(p_unk)));
+        break;
+    }
+    Unk0x004190a0(app, static_cast<CUnkStateEvent*>(p_unk)->m_app->m_unk0x7c);
 }
 #pragma auto_inline(on)
 
@@ -10373,11 +10406,58 @@ public:
     bool Unk0x004e8630(const DaviString& p_name);
 };
 
+CUnkSoundBank* Unk0x004d6cc0(); // voice_factory.cpp
+
+class CLeaf0x004d7090 {
+public:
+    char* Unk0x004d7090(int p_unk); // leaf_getters_50.cpp
+};
+
+class CUnkProviderChoice {
+public:
+    bool Unk0x004d70a0(int p_index); // provider_choosing.cpp
+
+    char m_unk0x00[0x228];
+    int m_count; // 0x228
+};
+
+// The view of the sound engine that the choice of a provider uses.
+class CUnkProviderEngine {
+public:
+    CUnkProviderChoice* Choice() { return reinterpret_cast<CUnkProviderChoice*>(Unk0x004d6cc0()); }
+
+    int Count() { return m_ready ? Choice()->m_count : 0; }
+
+    const DaviString& Name(int p_index)
+    {
+        if (m_ready) {
+            return *reinterpret_cast<DaviString*>(
+                reinterpret_cast<CLeaf0x004d7090*>(Choice())->Unk0x004d7090(p_index));
+        }
+        return *reinterpret_cast<DaviString*>(
+            reinterpret_cast<CLeaf0x004d7090*>(Choice())->Unk0x004d7090(p_index));
+    }
+
+    bool Open(int p_index) { return m_ready ? Choice()->Unk0x004d70a0(p_index) : true; }
+
+    char m_unk0x00[0x38];
+    bool m_ready; // 0x38
+};
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e8630
+// FUNCTION: KNIGHTRIDER 0x004e8630
 bool CUnkProviderUser::Unk0x004e8630(const DaviString& p_name)
 {
-    return false;
+    bool opened = false;
+    for (int i = 0; i < reinterpret_cast<CUnkProviderEngine*>(g_unk0x0065b5f4)->Count(); i++) {
+        if (strstr(reinterpret_cast<CUnkProviderEngine*>(g_unk0x0065b5f4)->Name(i).Text(), p_name.Text())) {
+            opened = reinterpret_cast<CUnkProviderEngine*>(g_unk0x0065b5f4)->Open(i);
+            if (opened) {
+                break;
+            }
+        }
+    }
+    return opened;
 }
 #pragma auto_inline(on)
 
