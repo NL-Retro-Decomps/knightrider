@@ -146,12 +146,14 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00531ee0
 CUnkKeyed* CUnkKeyedList::Unk0x00531ee0(int p_key)
 {
+    CUnkKeyed* found = 0;
     for (int i = 0; i < m_count; i++) {
         if (m_items[i]->m_key == p_key) {
-            return m_items[i];
+            found = m_items[i];
+            break;
         }
     }
-    return 0;
+    return found;
 }
 
 struct CUnkShape {

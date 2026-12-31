@@ -253,18 +253,17 @@ public:
     CUnkVec m_target; // 0x10
 };
 
-// Does not match yet: the original shares one copy between two of the cases.
 // FUNCTION: KNIGHTRIDER 0x004f5850
 CUnkVec CUnkAim::Unk0x004f5850(const CUnkFirstSource* p_first, const CUnkSecondSource* p_second) const
 {
     switch (m_mode) {
+    case 0:
+        return p_first->m_unk0x130;
     case 1:
     case 2:
         return m_target;
     case 3:
         return p_second->m_place;
-    case 0:
-        return p_first->m_unk0x130;
     }
     return p_first->m_unk0x130;
 }
@@ -279,18 +278,17 @@ public:
     CUnkVec m_target; // 0x1c
 };
 
-// Does not match yet: the original shares one copy between two of the cases.
 // FUNCTION: KNIGHTRIDER 0x004f58c0
 CUnkVec CUnkLook::Unk0x004f58c0(const CUnkFirstSource* p_first, const CUnkSecondSource* p_second) const
 {
     switch (m_mode) {
+    case 0:
+        return p_first->m_unk0x13c;
     case 1:
     case 2:
         return m_target;
     case 3:
         return p_second->m_place;
-    case 0:
-        return p_first->m_unk0x13c;
     }
     return p_first->m_unk0x13c;
 }

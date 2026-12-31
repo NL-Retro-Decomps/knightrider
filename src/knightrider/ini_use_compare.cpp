@@ -6,5 +6,5 @@
 // FUNCTION: KNIGHTRIDER 0x004b4770
 int CompareIniUse(IniUse* p_use, const DaviString& p_name)
 {
-    return strcmpi(p_use->m_name.Text(), p_name.Text());
+    return p_use->m_name.CompareNoCase(p_name);
 }

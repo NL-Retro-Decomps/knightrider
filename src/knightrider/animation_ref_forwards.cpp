@@ -293,17 +293,16 @@ class CDaviMenuWindow : public CDaviGameObject {};
 // FUNCTION: KNIGHTRIDER 0x004a0fa0
 CDaviMenuWindow* Unk0x004a0fa0(CUnkNode* p_node)
 {
-    for (;;) {
+    CDaviMenuWindow* window = 0;
+    while (!window) {
         p_node = p_node->m_parent;
         if (!p_node) {
             return 0;
         }
-        CDaviMenuWindow* window =
-            dynamic_cast<CDaviMenuWindow*>(static_cast<CDaviGameObject*>(Unk0x004bac50(p_node)));
-        if (window) {
-            return window;
-        }
+        CDaviGameObject* object = static_cast<CDaviGameObject*>(Unk0x004bac50(p_node));
+        window = dynamic_cast<CDaviMenuWindow*>(object);
     }
+    return window;
 }
 
 class CUnkVirtualTarget {

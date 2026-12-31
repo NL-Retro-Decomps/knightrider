@@ -20,9 +20,9 @@ struct CUnkDirection {
 // FUNCTION: KNIGHTRIDER 0x00402ed0
 float CUnkDirection::Unk0x00402ed0()
 {
-    float x = m_x;
-    float y = m_y;
     float z = m_z;
+    float y = m_y;
+    float x = m_x;
     float length = static_cast<float>(sqrt(x * x + y * y + z * z));
     if (length > 1e-6f) {
         float scale = g_unk0x0060e420 / length;
@@ -39,12 +39,16 @@ float CUnkDirection::Unk0x00402ed0()
     return length;
 }
 
+inline bool IsFar(float p_value)
+{
+    return p_value < -31000.0f || p_value > 31000.0f;
+}
+
 // Whether a point is inside the world.
 // FUNCTION: KNIGHTRIDER 0x004b3460
 int Unk0x004b3460(const float* p_point)
 {
-    if (p_point[0] < -31000.0f || p_point[0] > 31000.0f || p_point[1] < -31000.0f || p_point[1] > 31000.0f
-        || p_point[2] < -31000.0f || p_point[2] > 31000.0f) {
+    if (IsFar(p_point[0]) || IsFar(p_point[1]) || IsFar(p_point[2])) {
         return 0;
     }
     return 1;

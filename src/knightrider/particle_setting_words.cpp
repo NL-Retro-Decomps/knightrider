@@ -95,12 +95,12 @@ DaviString Unk0x004f63b0(int p_value);
 DaviString Unk0x004f63b0(int p_value)
 {
     switch (p_value) {
+    case 0:
+        return "NONE";
     case 1:
         return "CIRCULAR";
-    case 0:
-    default:
-        return "NONE";
     }
+    return "NONE";
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f2c60

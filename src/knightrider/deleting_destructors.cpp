@@ -1051,6 +1051,19 @@ CNiDirectedTriangles::~CNiDirectedTriangles()
 // SYNTHETIC: KNIGHTRIDER 0x004e2a40
 // CNiDirectedTriangles::`scalar deleting destructor'
 
+struct CUnkCentre {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkBoundC {
+    void Set(const CUnkCentre& p_centre, float p_radius) { m_centre = p_centre; m_radius = p_radius; }
+
+    CUnkCentre m_centre;
+    float m_radius;
+};
+
 // name guessed
 struct CUnkParticleSystemType {
     char m_pad0x00[0x1a8];
@@ -1293,10 +1306,7 @@ void* NiParticleSystemNode::Unk0x004e32c0()
 // FUNCTION: KNIGHTRIDER 0x004e32f0
 void NiParticleSystemNode::Unk0x004e32f0()
 {
-    m_unk0x1c[0] = m_unk0x110->m_unk0x1a8[0];
-    m_unk0x1c[1] = m_unk0x110->m_unk0x1a8[1];
-    m_unk0x28 = m_unk0x110->m_unk0x254;
-    m_unk0x1c[2] = m_unk0x110->m_unk0x1a8[2];
+    reinterpret_cast<CUnkBoundC*>(m_unk0x1c)->Set(*reinterpret_cast<CUnkCentre*>(m_unk0x110->m_unk0x1a8), m_unk0x110->m_unk0x254);
 }
 
 // name guessed

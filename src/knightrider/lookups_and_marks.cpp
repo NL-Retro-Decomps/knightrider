@@ -114,7 +114,7 @@ struct CUnkNamedEntry {
     char m_unk0x00[0x18];
     DaviString m_name; // 0x18
 
-    bool Is(const char* p_name) const { return !_strcmpi(m_name.Text(), p_name); }
+    bool Is(const DaviString& p_name) const { return m_name.CompareNoCase(p_name) == 0; }
 };
 
 class CUnkNamedEntries {
@@ -129,7 +129,7 @@ public:
 int CUnkNamedEntries::Unk0x00515cd0(const DaviString& p_name)
 {
     for (int i = 0; i < m_count; i++) {
-        if (m_items[i]->Is(p_name.Text())) {
+        if (m_items[i]->Is(p_name)) {
             return i;
         }
     }

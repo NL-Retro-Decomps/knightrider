@@ -1848,11 +1848,10 @@ public:
     char m_third;  // 0x2e
 };
 
-// Does not match yet: the original reads the first letter in one instruction.
 // FUNCTION: KNIGHTRIDER 0x004a1b40
 void CUnkFlagShower::Unk0x004a1b40(CDaviSettingInfo* p_setting)
 {
-    char on = p_setting->Unk0x004dd850().Text()[0];
+    char on = p_setting->Unk0x004dd850().At(0);
     Unk0x14(on);
     m_first = on;
     m_second = on;
@@ -1900,16 +1899,17 @@ public:
 };
 
 // The record with a name, in any case of letters.
-// Does not match yet: the two names are read into other registers.
 // FUNCTION: KNIGHTRIDER 0x004d4480
 CUnkNamedRecord* CUnkNamedRecords::Unk0x004d4480(const DaviString& p_name) const
 {
+    CUnkNamedRecord* found = 0;
     for (int i = 0; i < m_count; i++) {
-        if (!_strcmpi(p_name.Text(), m_records[i].m_name.Text())) {
-            return &m_records[i];
+        if (!p_name.CompareNoCase(m_records[i].m_name)) {
+            found = &m_records[i];
+            break;
         }
     }
-    return 0;
+    return found;
 }
 
 class CUnkNumberedA : public CDaviRC {
@@ -2999,7 +2999,9 @@ public:
 
 struct CUnkFlagged {
     char m_unk0x00[0x14];
-    unsigned char m_hidden : 1; // 0x14
+    void Hide() { m_flags |= 1; }
+
+    unsigned short m_flags; // 0x14
 };
 
 class CUnkStarted {
@@ -3044,13 +3046,12 @@ public:
     int m_last; // 0x2cc
 };
 
-// Does not match yet: the original sets the bit in place.
 // FUNCTION: KNIGHTRIDER 0x00520580
 void CUnkStarted::Unk0x00520580()
 {
     CUnkFlagged* held = Held();
     reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004b7820(reinterpret_cast<CDaviGameState*>(held), 0);
-    held->m_hidden = 1;
+    held->Hide();
     m_part->Unk0x004bc640(0);
     if (m_sound != -1) {
         reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->m_sounds[m_sound]->Unk0x004d36b0();
@@ -5321,7 +5322,7 @@ public:
 
 class CUnkPhantomBody {
 public:
-    void Unk0x00449ca0(bool p_unk); // maker_factory_methods.cpp
+    void Unk0x00449ca0(int p_unk); // maker_factory_methods.cpp
     void Unk0x00449d10();
     void Unk0x00449fc0();
 };
@@ -5346,18 +5347,16 @@ public:
     CUnkPhantomBody* m_body; // 0x0c
 };
 
-// Does not match yet: the original widens the flag before the second call.
 // FUNCTION: KNIGHTRIDER 0x004cd180
 void CUnkSolidSwitch::Unk0x004cd180(bool p_on)
 {
     reinterpret_cast<CUnkPhysicalObject*>(this)->Unk0x004cd160(p_on);
     m_body->Unk0x00449ca0(p_on);
-    CUnkPhantomBody* body = m_body;
     if (p_on) {
-        body->Unk0x00449d10();
+        m_body->Unk0x00449d10();
     }
     else {
-        body->Unk0x00449fc0();
+        m_body->Unk0x00449fc0();
     }
 }
 
@@ -7128,18 +7127,17 @@ public:
     bool m_streamed;   // 0x51
 };
 
-// Does not match yet: the original frees three registers right after the first call.
 // FUNCTION: KNIGHTRIDER 0x004d3800
 void CUnkPooledSound::Unk0x004d3800(int p_unk)
 {
     if (!m_voice) {
-        int voiceIndex = m_voiceIndex;
-        int first = m_first;
         int second = m_second;
+        int first = m_first;
+        int voiceIndex = m_voiceIndex;
         m_voice = Voices()->Unk0x004d76e0(m_name, voiceIndex, first, second, 0, m_looped, m_streamed);
-        reinterpret_cast<CUnkPooledList<16>*>(Voices())->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
-        reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
     }
+    reinterpret_cast<CUnkPooledList<16>*>(Voices())->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
+    reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
 }
 
 class CUnk0x004ffc80;
@@ -8751,6 +8749,8 @@ int CUnkRamParser::Unk0x0051e5c0(const DaviString& p_word, int p_unk)
 }
 
 struct CUnkTitledEntry {
+    bool Is(const DaviString& p_name) const { return m_name.CompareNoCase(p_name) == 0; }
+
     char m_unk0x00[0x08];
     DaviString m_name; // 0x08
 };
@@ -8766,12 +8766,11 @@ public:
 
 #pragma auto_inline(off)
 // The entry of that name, whatever its case.
-// Does not match yet: the original uses other registers.
 // FUNCTION: KNIGHTRIDER 0x0041e3a0
 CUnkTitledEntry* CUnkTitleList::Unk0x0041e3a0(const DaviString& p_name)
 {
     for (int i = 0; i < m_count; i++) {
-        if (strcmpi(m_items[i]->m_name.Text(), p_name.Text()) == 0) {
+        if (m_items[i]->Is(p_name)) {
             return m_items[i];
         }
     }

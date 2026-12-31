@@ -42,7 +42,7 @@ public:
 // The owner makes one of these when it is first asked for the bitmaps.
 class CDaviNiTextureCache : public CDaviRC {
 public:
-    CDaviNiTextureCache() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0) { m_refs = 0; }
+    CDaviNiTextureCache() : CDaviRC(), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0) {}
     virtual ~CDaviNiTextureCache();
 
     int m_unk0x08;

@@ -306,7 +306,7 @@ bool CDaviVideoGameState::Unk0x004e2380(int p_unk, int p_unk2, CUnkVideoEventInf
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const; // matched in tiny_methods2.cpp
+    bool Unk0x004e9980() const; // matched in tiny_methods2.cpp
 };
 
 struct CUnkAmount {
@@ -337,7 +337,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004eaed0
 int CEffectAnimatedCorona::Unk0x004eaed0()
 {
-    if (static_cast<char>(reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980())
+    if (reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()
         || (m_source && m_source->m_amount && m_amount && m_amount->Get()->Unk0x08() > g_unk0x0060e420)) {
         return 1;
     }
@@ -358,7 +358,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004eb920
 int CEffectAnimatedLight::Unk0x004eb920()
 {
-    if (static_cast<char>(reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980())
+    if (reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()
         || (m_unk0xc4 && (m_unk0xd8 || m_unk0xd4))) {
         return 1;
     }

@@ -260,12 +260,11 @@ void CUnkBuiltObject::Unk0x004cc7c0(int p_unk)
     m_built = builder->Unk0x005f6110(p_unk);
 }
 
-// Compares two strings held by pointer.
-// Does not match yet: the two arguments are read in another order.
+// Compares two strings.
 // FUNCTION: KNIGHTRIDER 0x004e8390
-int Unk0x004e8390(DaviString* const& p_first, DaviString* const& p_second)
+int Unk0x004e8390(const DaviString& p_first, const DaviString& p_second)
 {
-    return _stricmp(p_first->Text(), p_second->Text());
+    return p_first.CompareNoCase(p_second);
 }
 
 struct CUnkSizedItem {

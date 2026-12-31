@@ -9,7 +9,8 @@
 // FUNCTION: KNIGHTRIDER 0x0053a2a0
 int Unk0x0053a2a0(DaviString p_name, int p_unused, const DaviString& p_other)
 {
-    return _strcmpi(p_name.Text(), p_other.Text());
+    const char* text = p_other.Text();
+    return _strcmpi(p_name.Text(), text);
 }
 
 class CUnkOpenedText {

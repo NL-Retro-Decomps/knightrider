@@ -148,6 +148,8 @@ int Unk0x004e83b0(CUnkPathed* p_path, const DaviString& p_name)
 }
 
 struct CUnkHoldsName {
+    bool Is(const DaviString& p_name) const { return m_name.CompareNoCase(p_name) == 0; }
+
     char m_unk0x00[8];
     DaviString m_name; // 0x08
 };
@@ -165,7 +167,7 @@ public:
 int CUnkNamedList::Unk0x004efb60(const DaviString& p_name)
 {
     for (int i = 0; i < m_count; i++) {
-        if (!_strcmpi(m_items[i]->m_name.Text(), p_name.Text())) {
+        if (m_items[i]->Is(p_name)) {
             return i;
         }
     }

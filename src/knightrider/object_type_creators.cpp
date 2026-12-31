@@ -16,8 +16,6 @@ public:
     CUnkPhantomPhysics()
         : m_unk0x04(0), m_unk0x08(false), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0)
     {
-        m_unk0x20 = 0;
-        m_unk0x1c = 0;
     }
     virtual ~CUnkPhantomPhysics();
 
@@ -27,8 +25,6 @@ public:
     int m_unk0x10;
     int m_unk0x14;
     int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
 };
 
 class CDaviGameObjectPhysics {
@@ -45,9 +41,15 @@ public:
 
 class CDaviGameObjectPhantom : public CDaviGameObject {
 public:
-    CDaviGameObjectPhantom(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type) {}
+    CDaviGameObjectPhantom(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type)
+    {
+        m_unk0xe4 = 0;
+        m_unk0xe0 = 0;
+    }
 
     CUnkPhantomPhysics m_physics; // 0xc4
+    int m_unk0xe0;
+    int m_unk0xe4;
 };
 
 class CDaviGameObjectWithPhysics : public CDaviGameObject {

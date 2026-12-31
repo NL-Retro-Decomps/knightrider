@@ -107,8 +107,8 @@ struct CUnkGrownRow {
                 new (target) T(*source);
             }
             operator delete(m_items);
-            m_capacity = capacity;
             m_items = items;
+            m_capacity = capacity;
         }
         new (m_items + m_count) T(p_item);
         m_count++;

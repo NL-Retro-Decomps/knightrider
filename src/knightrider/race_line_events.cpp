@@ -34,17 +34,17 @@ void CUnkRaceLines::Unk0x00509050(int p_step, DaviString p_line, float* p_time)
     DaviString finish("Finish");
     DaviString startFinish("StartFinish");
     DaviString checkPoint("CheckPoint");
-    if (!_stricmp(p_line.Text(), start.Text())) {
+    if (!p_line.CompareNoCase(start)) {
         reinterpret_cast<CUnkScroller*>(this)->Unk0x00509490(*reinterpret_cast<const CUnkTick*>(p_time));
     }
-    else if (!_stricmp(p_line.Text(), finish.Text())) {
+    else if (!p_line.CompareNoCase(finish)) {
         reinterpret_cast<CUnkLapTimer*>(this)->Unk0x005094e0(p_time);
     }
-    else if (!_stricmp(p_line.Text(), startFinish.Text())) {
+    else if (!p_line.CompareNoCase(startFinish)) {
         reinterpret_cast<CUnkLapTimer*>(this)->Unk0x005094e0(p_time);
         reinterpret_cast<CUnkScroller*>(this)->Unk0x00509490(*reinterpret_cast<const CUnkTick*>(p_time));
     }
-    else if (!_stricmp(p_line.Text(), checkPoint.Text())) {
+    else if (!p_line.CompareNoCase(checkPoint)) {
         reinterpret_cast<CUnkTimeRecorder*>(this)->Unk0x00509570(
             p_step, reinterpret_cast<const CUnkTimeStamp*>(p_time));
     }

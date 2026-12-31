@@ -231,12 +231,12 @@ struct CUnkLinkOwner {
     CUnkLink m_links; // 0xf0
 };
 
-// Does not match yet: how the start of the chain is loaded.
 // FUNCTION: KNIGHTRIDER 0x005118d0
 int Unk0x005118d0(CUnkLinkOwner* p_owner)
 {
+    CUnkLink* link = &p_owner->m_links;
     int count = 0;
-    for (CUnkLink* link = &p_owner->m_links; link; link = link->m_next) {
+    for (; link; link = link->m_next) {
         if (link->m_value) {
             count++;
         }

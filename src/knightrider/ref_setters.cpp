@@ -130,7 +130,8 @@ void CUnkFormShow::Unk0x0054f750(int p_unused)
     m_unk0x34->m_unk0x8c = false;
     CUnkButtonForm* form = reinterpret_cast<CUnkButtonForm*>(this);
     if (form->Unk0x0053e660()) {
-        form->Unk0x0053e660()->Unk0x00540820(1);
+        CUnkButtonForm* shown = form->Unk0x0053e660();
+        shown->Unk0x00540820(1);
     }
 }
 

@@ -162,7 +162,7 @@ void CUnk0x004310c0::Unk0x004310c0()
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const;
+    bool Unk0x004e9980() const;
 };
 
 class CUnkImage0x004f0fb0 {
@@ -190,7 +190,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f0fb0
 int CEffectGlowableTexture::Unk0x004f0fb0()
 {
-    if (!static_cast<char>(reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980())) {
+    if (!reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()) {
         if (!m_holder || !(static_cast<float>(m_holder->m_image->Unk0x08()) > g_unk0x0060e420) || m_glow <= 0) {
             return 0;
         }

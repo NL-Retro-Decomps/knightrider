@@ -205,7 +205,6 @@ public:
     int m_total; // 0x68
 };
 
-// Does not match yet: where two registers are saved.
 // FUNCTION: KNIGHTRIDER 0x00509640
 void CUnkSpinner::Unk0x00509640(const CUnkSpinArgument* p_argument, int p_value)
 {
@@ -218,14 +217,12 @@ void CUnkSpinner::Unk0x00509640(const CUnkSpinArgument* p_argument, int p_value)
         }
         m_value = p_value;
         if (change > count / 2) {
-            m_total += change - count;
+            change -= count;
         }
-        else {
-            if (change < -(count / 2)) {
-                change += count;
-            }
-            m_total += change;
+        else if (change < -(count / 2)) {
+            change += count;
         }
+        m_total += change;
     }
 }
 

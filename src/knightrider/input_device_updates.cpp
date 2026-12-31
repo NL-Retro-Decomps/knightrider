@@ -196,13 +196,14 @@ void CDaviJoystickDevice::Unk0x004c7b20()
 {
     CUnkStickAxes* stick = reinterpret_cast<CUnkStickAxes*>(this);
     float halfX = static_cast<float>((stick->m_maxX - stick->m_minX) / 2);
-    stick->m_x = stick->m_rawX / halfX - g_unk0x0060e420;
+    float x = stick->m_rawX / halfX - g_unk0x0060e420;
+    stick->m_x = x;
     float halfY = static_cast<float>((stick->m_maxY - stick->m_minY) / 2);
     stick->m_y = g_unk0x0060e420 - stick->m_rawY / halfY;
     float halfZ = static_cast<float>((stick->m_maxZ - stick->m_minZ) / 2);
     stick->m_z = stick->m_rawZ / halfZ - g_unk0x0060e420;
     CUnk0x004c7ad0* curve = reinterpret_cast<CUnk0x004c7ad0*>(this);
-    stick->m_x = curve->Unk0x004c7ad0(stick->m_x);
+    stick->m_x = curve->Unk0x004c7ad0(x);
     stick->m_y = curve->Unk0x004c7ad0(stick->m_y);
     CUnkRoundRobinOwner* owner = reinterpret_cast<CUnkRoundRobinOwner*>(this);
     owner->Unk0x004c6610(0, stick->m_x);

@@ -304,7 +304,7 @@ void CUnkValueListeners::Unk0x0049dcc0(int p_value)
 // FUNCTION: KNIGHTRIDER 0x00501240
 int Unk0x00501240(const float* p_point)
 {
-    static float s_limit = g_unk0x00614968 * g_unk0x00614968 * g_unk0x0061007c;
+    static float s_limit = g_unk0x00614968 * g_unk0x00614968 * 0.25f;
     float x = p_point[0];
     float y = p_point[1];
     return x * x + y * y > s_limit ? 1 : 0;

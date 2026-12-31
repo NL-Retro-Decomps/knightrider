@@ -73,15 +73,16 @@ public:
     float m_result; // 0x04
 };
 
-// Does not match yet: the order of the constants.
+extern const float g_unk0x00613538; // float_constants.cpp: 60.0
+
 // FUNCTION: KNIGHTRIDER 0x004ca6b0
 void CUnkRevs::Unk0x004ca6b0(float p_first, float p_second)
 {
     float speed = m_from * 6.2831855f;
-    speed /= 60.0f;
-    speed += p_first * 0.07272727f * p_second;
+    speed = speed / g_unk0x00613538;
+    speed += p_second * (p_first * 0.07272727f);
     speed *= 0.15915494f;
-    m_result = speed * 60.0f;
+    m_result = speed * g_unk0x00613538;
 }
 
 class CUnkCursor {
@@ -505,7 +506,7 @@ void CUnkPositive::Unk0x004e7b70(float p_value)
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const;
+    bool Unk0x004e9980() const;
 
     char m_unk0x00[0x3c];
     int m_mode; // 0x3c
@@ -514,7 +515,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004e9980
-int CUnkModeUser::Unk0x004e9980() const
+bool CUnkModeUser::Unk0x004e9980() const
 {
     return m_owner && m_mode == 1;
 }
