@@ -83,13 +83,6 @@ public:
     void Unk0x00605ad0(CUnkTextureNode* p_node, void* p_scene);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00605ad0
-void CUnkSunLight::Unk0x00605ad0(CUnkTextureNode* p_node, void* p_scene)
-{
-}
-#pragma auto_inline(on)
-
 struct CUnkSunOwner {
     char m_unk0x00[0x5c];
     CUnkSunLight* m_light; // 0x5c

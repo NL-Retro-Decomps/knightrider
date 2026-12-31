@@ -205,15 +205,6 @@ CShadowSkin::CShadowSkin()
 // SYNTHETIC: KNIGHTRIDER 0x004b2810
 // CShadowSkin::`scalar deleting destructor'
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b26a0
-bool CShadowSkin::Unk0x004b26a0(CRefCounted* p_node)
-{
-    return false;
-}
-
-#pragma auto_inline(on)
-
 void Unk0x004b3000(CDaviRCPtr<NiNode> p_node, CShadowSkin* p_skin, int p_unk0, bool p_unk1); // leaf_methods_three.cpp
 
 // Makes the shadow of a node. LIKELY the second call looks further when the node itself gives nothing.

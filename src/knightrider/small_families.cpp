@@ -402,11 +402,6 @@ public:
     void Unk0x00552d20(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x00552d20
-void CUnk0x00552a40::Unk0x00552d20(int p_unk)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x00552a40
 void CUnk0x00552a40::Unk0x00552a40(int p_unk)
 {
