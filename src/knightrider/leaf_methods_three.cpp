@@ -9388,10 +9388,6 @@ bool CUnkForceTarget::Unk0x004cacb0(void* p_type)
     return true;
 }
 
-// STUB: KNIGHTRIDER 0x00422900
-void CUnkDownForceUser::Unk0x00422900()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00422560

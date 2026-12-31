@@ -22,6 +22,36 @@ CDaviIniFile* Unk0x0051e500()
     return CDaviIniFileSystem::Default()->Open(path);
 }
 
+extern DaviString g_unk0x006591c8; // the vehicle data file (static_names_split.cpp)
+extern DaviString g_unk0x0065939c; // the section of the down force
+
+class CUnk0x00427270 {
+public:
+    void Unk0x00427270(CDaviSettingCategory* p_category); // launch_settings.cpp
+};
+
+class CUnkDownForceUser {
+public:
+    void Unk0x00422900();
+
+    char m_unk0x00[0x3b4];
+    int m_force; // 0x3b4
+};
+
+// Reads the settings of the down force.
+// FUNCTION: KNIGHTRIDER 0x00422900
+void CUnkDownForceUser::Unk0x00422900()
+{
+    DaviString name(g_unk0x006591c8);
+    DaviString path =
+        reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(g_unk0x006591c8, "vehicle");
+    CDaviIniFile* file = CDaviIniFileSystem::Default()->Open(path);
+    if (m_force) {
+        reinterpret_cast<CUnk0x00427270*>(m_force)->Unk0x00427270(
+            reinterpret_cast<CDaviSettingList*>(file)->Unk0x004dc210(g_unk0x0065939c.Text()));
+    }
+}
+
 class CUnkOpponentFile {
 public:
     CDaviIniFile* Unk0x00527330();

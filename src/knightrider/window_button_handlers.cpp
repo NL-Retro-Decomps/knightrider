@@ -1110,7 +1110,9 @@ void CUnkButtonForm::On0x00548c90(void* p_sender)
     }
 }
 
-void Unk0x0051daf0(int p_name, const DaviString& p_text, int p_unk);
+class CUnkModelNode;
+class CUnkModelLoader;
+bool Unk0x0051daf0(CUnkModelNode* p_node, const DaviString& p_name, CUnkModelLoader* p_loader); // group_loads.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00540610
 void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_name)
@@ -1118,7 +1120,7 @@ void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_n
     CUnkSwitchedItem* item = reinterpret_cast<CUnkSwitchedItem*>(p_control);
     if (item) {
         item->Unk0x8c(false);
-        Unk0x0051daf0(item->m_named ? item->m_name : 0, p_name, 0);
+        Unk0x0051daf0(reinterpret_cast<CUnkModelNode*>(item->m_named ? item->m_name : 0), p_name, 0);
         item->Unk0x8c(true);
     }
 }
