@@ -57,7 +57,10 @@ private:
     CDaviMenuControlField m_unk0x2c0;
     CDaviMenuControlField m_unk0x2d4;
     CDaviMenuControlField m_unk0x2e8;
-    char m_unk0x2fc[0x10];
+    int m_unk0x2fc;
+    int m_unk0x300;
+    int m_unk0x304;
+    int m_unk0x308;
 
 public:
     void Unk0x004a5d60(void* p_unk);
@@ -67,6 +70,28 @@ public:
 // Only here so that the compiler writes the table and the deleting destructor.
 CAppMenuWindowInGame::CAppMenuWindowInGame()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x0041b070
+CAppMenuWindowInGame::CAppMenuWindowInGame(void* p_unk, CAppMenuWindowInGameType* p_type)
+    : CDaviMenuWindow(p_unk, p_type)
+{
+    m_unk0x284.m_unk0x10 = "FrmRequesterInGame";
+    Unk0x004a5bf0(&m_unk0x284);
+    m_unk0x298.m_unk0x10 = "BtnResume";
+    Unk0x004a5bf0(&m_unk0x298);
+    m_unk0x2ac.m_unk0x10 = "BtnMenu";
+    Unk0x004a5bf0(&m_unk0x2ac);
+    m_unk0x2c0.m_unk0x10 = "LblRequesterText";
+    Unk0x004a5bf0(&m_unk0x2c0);
+    m_unk0x2d4.m_unk0x10 = "LblSelect1";
+    Unk0x004a5bf0(&m_unk0x2d4);
+    m_unk0x2e8.m_unk0x10 = "LblSelect2";
+    Unk0x004a5bf0(&m_unk0x2e8);
+    m_unk0x2fc = 0;
+    m_unk0x300 = 0;
+    m_unk0x304 = 0;
+    m_unk0x308 = 0;
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0041b1a0
