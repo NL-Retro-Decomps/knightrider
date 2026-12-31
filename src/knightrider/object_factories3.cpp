@@ -11,6 +11,16 @@
 #include "effect_animation_controller.h"
 #include "object_types.h"
 
+#pragma auto_inline(off)
+
+// STUB: KNIGHTRIDER 0x0048ea80
+bool Unk0x0048ea80(void* p_unk, void* p_object)
+{
+    return false;
+}
+
+#pragma auto_inline(on)
+
 class CLeaf0x004bdf30 {
 public:
     void Unk0x004bdf30(unsigned char p_unk); // leaf_getters_50.cpp
@@ -373,18 +383,62 @@ public:
 // Keeps the call to the empty STUB at 0x00516140 out of line; /Ob2 would delete it.
 #pragma auto_inline(off)
 
+bool Unk0x0048ea80(void* p_unk, void* p_object);
+
+class CUnkCounted : public CDaviRC { // name guessed: counted object in the array below
+public:
+    void Drop()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+};
+
+class CUnkCountedPtr { // name guessed: counted pointer that deletes without marking the count
+public:
+    CUnkCountedPtr() : m_object(0) {}
+    ~CUnkCountedPtr()
+    {
+        if (m_object) {
+            m_object->Drop();
+        }
+    }
+    CUnkCounted* Get() const { return m_object; }
+
+private:
+    CUnkCounted* m_object; // 0x00
+};
+
 class CAICheapTrafficVehicleType {
 public:
     CAICheapTrafficVehicle* Unk0x0051fac0(void* p_unk);
+    void Unk0x0051faf0(void* p_unk); // name guessed: vtable 0x00615b28 slot 2
 
 public:
     virtual ~CAICheapTrafficVehicleType();
+
+    char m_unk0x04[0x38 - 4];
+    DaviArray<CUnkCountedPtr> m_unk0x38;
+    char m_unk0x44[0x50 - 0x44];
+    bool m_unk0x50;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0051fac0
 CAICheapTrafficVehicle* CAICheapTrafficVehicleType::Unk0x0051fac0(void* p_unk)
 {
     return new CAICheapTrafficVehicle(p_unk, this);
+}
+
+// FUNCTION: KNIGHTRIDER 0x0051faf0
+void CAICheapTrafficVehicleType::Unk0x0051faf0(void* p_unk)
+{
+    for (int i = 0; i < m_unk0x38.Count(); i++) {
+        void* p_target = *reinterpret_cast<void**>(static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(p_unk) + 8)) + 0xc);
+        Unk0x0048ea80(m_unk0x38[i].Get(), p_target);
+    }
+    m_unk0x38.Clear(true);
+    m_unk0x50 = true;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00521480
