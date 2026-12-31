@@ -262,3 +262,76 @@ int Unk0x00406c00(CDaviRCPtr<NiNode> p_node, int p_unk0, bool p_unk1)
     iterator.Unk0x00489910(reinterpret_cast<CUnkCountedNode*>(p_node.m_object));
     return iterator.m_result;
 }
+
+class CDaviGameState : public CUnkCountedNode {};
+
+struct CUnkTakenShapes {
+    void* m_items; // 0x00
+    int m_count;   // 0x04
+};
+
+// Takes the shapes it comes across. Its function is in list_takes_and_removes.cpp.
+// VTABLE: KNIGHTRIDER 0x006152fc
+class CUnkShapeIterator : public CDaviNiObjectIterator {
+public:
+    CUnkShapeIterator(int p_unk0x14, CUnkTakenShapes* p_shapes) : m_unk0x14(p_unk0x14), m_shapes(p_shapes), m_unk0x1c(0)
+    {
+        m_unk0x10 = false;
+    }
+    virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk);
+
+    bool m_unk0x10;            // 0x10
+    int m_unk0x14;             // 0x14
+    CUnkTakenShapes* m_shapes; // 0x18
+    int m_unk0x1c;             // 0x1c
+};
+
+// Gives the number of shapes after the ones of this node have been added.
+// FUNCTION: KNIGHTRIDER 0x005136e0
+int Unk0x005136e0(int p_unk0, CDaviRCPtr<CDaviGameState> p_node, int p_unk1, int p_unk2)
+{
+    CUnkTakenShapes* shapes = reinterpret_cast<CUnkTakenShapes*>(p_unk1);
+    CUnkShapeIterator iterator(p_unk0, shapes);
+    iterator.Unk0x00489910(p_node.Get());
+    return iterator.m_shapes->m_count;
+}
+
+// GLOBAL: KNIGHTRIDER 0x0065ad55
+bool g_unk0x0065ad55;
+// GLOBAL: KNIGHTRIDER 0x0065ad56
+bool g_unk0x0065ad56;
+// GLOBAL: KNIGHTRIDER 0x0065ad57
+bool g_unk0x0065ad57;
+// GLOBAL: KNIGHTRIDER 0x0063b0bd
+bool g_unk0x0063b0bd = true;
+
+// A class in between without anything of its own. That it is there is LIKELY: the destructors then nest as deep as
+// in the original.
+class CUnkAskingBase : public CDaviNiObjectIterator {
+public:
+    ~CUnkAskingBase() {}
+};
+
+// VTABLE: KNIGHTRIDER 0x006133bc
+class CUnkAskingIterator : public CUnkAskingBase {
+public:
+    CUnkAskingIterator(bool p_unk0x10) : m_unk0x10(p_unk0x10) {}
+    virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk); // at 0x004c0000, not written yet
+
+    bool m_unk0x10; // 0x10
+};
+
+// Asks something of a node and all below it. The answer is left in a global by the iterator.
+// FUNCTION: KNIGHTRIDER 0x004c01a0
+bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk)
+{
+    if (g_unk0x0065ad55) {
+        return false;
+    }
+    g_unk0x0065ad57 = p_unk;
+    CUnkAskingIterator iterator(false);
+    g_unk0x0063b0bd = true;
+    g_unk0x0065ad56 = false;
+    iterator.Unk0x00489910(p_node.Get());
+    return g_unk0x0065ad56;
+}

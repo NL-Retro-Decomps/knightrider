@@ -65,9 +65,14 @@ public:
     CUnkManaged* m_object; // 0x00
 };
 
+class CUnkStateNamer {
+public:
+    void Unk0x004840f0(CUnkManagedPtr p_object);
+};
+
 // Nothing is done with the text: what showed it is no longer there.
 // FUNCTION: KNIGHTRIDER 0x004840f0
-void __stdcall Unk0x004840f0(CUnkManagedPtr p_object)
+void CUnkStateNamer::Unk0x004840f0(CUnkManagedPtr p_object)
 {
     DaviString name;
     int first = -1;

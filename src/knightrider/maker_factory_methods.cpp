@@ -137,7 +137,7 @@ template <>
 CDaviRCPtr<CUnkSceneNode>::CDaviRCPtr(const CDaviRCPtr<CUnkSceneNode>& p_other);
 
 bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node);
-bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk);
+bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk); // node_iterators.cpp
 
 class CDaviGameObjectSPOSimWait {
 public:
@@ -418,12 +418,6 @@ bool CUnkCollisionPart::Unk0x004bc650()
     return (*(int*)p_third & 0xc) == 4;
 }
 
-// STUB: KNIGHTRIDER 0x004c01a0
-bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk)
-{
-    return false;
-}
-
 // STUB: KNIGHTRIDER 0x00580770
 CUnkMarkerNode::CUnkMarkerNode()
 {
@@ -456,7 +450,7 @@ void Unk0x004e9570(void* p_unk, CDaviIniFile* p_file); // effect_factory_methods
 DaviString Unk0x004e9130(void* p_unk);                 // effect_and_level_forwards.cpp
 DaviString Unk0x004e9160(void* p_unk);                 // effect_and_level_forwards.cpp
 class CDaviGameState;
-void Unk0x004e9200(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+void Unk0x004e9200(CDaviGameState* p_node, bool p_children); // effect_factory_methods.cpp
 
 // What an effect is drawn with.
 class CUnkEffectMesh {
@@ -472,6 +466,8 @@ public:
     }
 
     int m_refs; // 0x04
+    char m_unk0x08[0x18 - 0x08];
+    CUnkEffectMesh* m_parent; // 0x18
 };
 
 // The run-time type of the scene graph's objects, a chain up to the root.
@@ -514,8 +510,11 @@ static inline CUnkMeshThing* AsMeshType(const void* p_type, CUnkMeshThing* p_obj
 
 #pragma auto_inline(off)
 
+// Without members. That it is there is LIKELY: a copy of the node copies one byte more.
+class CUnkModelNodeBase {};
+
 // A node of a model with its name.
-struct CUnkModelNode {
+struct CUnkModelNode : public CUnkModelNodeBase {
     CUnkEffectMesh* Unk0x004f9860();
     CUnkEffectMesh* Unk0x004f97d0(void* p_node);
 
@@ -554,10 +553,37 @@ CUnkEffectMesh* CUnkModelNode::Unk0x004f97d0(void* p_node)
 
 CUnkModelNode Unk0x004f96a0(void* p_state, const DaviString& p_name);
 
-// STUB: KNIGHTRIDER 0x004f96a0
+// What a name with backslashes says: the part before the last one is dots, each of which after the first goes one
+// node up, and the rest is the name.
+// FUNCTION: KNIGHTRIDER 0x004f96a0
 CUnkModelNode Unk0x004f96a0(void* p_state, const DaviString& p_name)
 {
-    return CUnkModelNode();
+    CUnkModelNode model;
+    model.m_node = static_cast<CUnkEffectMesh*>(p_state);
+    const char* slash = strchr(p_name.Text(), '\\');
+    if (!slash) {
+        model.m_name = p_name;
+    }
+    else {
+        const char* rest = slash + 1;
+        model.m_name = rest;
+        if (!strchr(rest, '\\')) {
+            int dots = 0;
+            const char* at = slash - 1;
+            while (at >= p_name.Text() && *at == '.') {
+                dots++;
+                at--;
+            }
+            if (at < p_name.Text() && dots >= 2) {
+                for (int i = dots - 2; i >= 0; i--) {
+                    if (model.m_node->m_parent) {
+                        model.m_node = model.m_node->m_parent;
+                    }
+                }
+            }
+        }
+    }
+    return model;
 }
 #pragma auto_inline(on)
 
@@ -588,6 +614,7 @@ public:
     bool Unk0x004ec920(void* p_state);
     void Unk0x004eca10(void* p_state, CDaviIniFile* p_file);
     void Unk0x004f0bf0(void* p_state);
+    void Unk0x004f0cb0(void* p_node, int p_depth);
 
     char m_unk0x04[0xcc - 0x04];
     int m_unk0xcc;                  // 0xcc
@@ -626,7 +653,7 @@ void CUnkEffectObject::Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file)
         CUnkEffectMesh* mesh = model.Unk0x004f9860();
         if (mesh) {
             m_unk0xd4 = mesh;
-            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), false);
         }
     }
 }
@@ -728,7 +755,7 @@ bool CUnkEffectObject::Unk0x004ec850(void* p_state)
         CUnkEffectMesh* mesh = model.Unk0x004f9860();
         if (mesh) {
             m_unk0xd4 = mesh;
-            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), false);
             done = true;
         }
     }
@@ -745,7 +772,7 @@ bool CUnkEffectObject::Unk0x004ec920(void* p_state)
         CUnkEffectMesh* mesh = model.Unk0x004f9860();
         if (mesh) {
             m_unk0xd8 = mesh;
-            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), 0);
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), false);
             done = true;
         }
     }
@@ -760,9 +787,26 @@ void CUnkEffectObject::Unk0x004eca10(void* p_state, CDaviIniFile* p_file)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f0bf0
+// STUB: KNIGHTRIDER 0x004f0cb0
+void CUnkEffectObject::Unk0x004f0cb0(void* p_node, int p_depth)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f0bf0
 void CUnkEffectObject::Unk0x004f0bf0(void* p_state)
 {
+    DaviString name = Unk0x004e9130(p_state);
+    if (name.Length() != 0) {
+        CUnkModelNode model = Unk0x004f96a0(p_state, name);
+        CUnkEffectMesh* mesh = model.Unk0x004f9860();
+        if (mesh) {
+            Unk0x004f0cb0(mesh, 0);
+            Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), false);
+        }
+    }
+    else {
+        Unk0x004f0cb0(p_state, 0);
+    }
 }
 #pragma auto_inline(on)
 

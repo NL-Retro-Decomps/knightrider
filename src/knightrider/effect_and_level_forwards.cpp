@@ -233,13 +233,7 @@ void CUnkTimeOfDay::Unk0x004e8ba0(CDaviSettingList* p_settings)
     Unk0x004e8bd0();
 }
 
-DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default);
-
-// STUB: KNIGHTRIDER 0x0048e3d0
-DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default)
-{
-    return DaviString();
-}
+DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default); // scene_node_texts.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004e9130
 DaviString Unk0x004e9130(void* p_unk)
