@@ -44,6 +44,53 @@ public:
 
 class CUnkRowObject : public CDaviRC {};
 
+// A node as the other counted kind of object: its release leaves the count at zero.
+class CUnkFreedItem {
+public:
+    virtual ~CUnkFreedItem();
+
+    void AddRef() { m_refs++; }
+    __forceinline void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// As the row below; Reserve is the copy of leaf_methods_three.cpp.
+template <>
+class DaviArray<CDaviRCPtr<CUnkFreedItem> > {
+public:
+    void Reserve(int p_capacity);
+
+    __forceinline void Append(const CDaviRCPtr<CUnkFreedItem>& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            Reserve(capacity);
+        }
+        new (m_items + m_count) CDaviRCPtr<CUnkFreedItem>(p_item);
+        m_count++;
+    }
+
+    CDaviRCPtr<CUnkFreedItem>* m_items; // 0x00
+    int m_count;                        // 0x04
+    int m_capacity;                     // 0x08
+};
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp
+};
+
+int CompareText(const char* p_a, const char* p_b, int p_exact); // text_util.cpp
+
 // The row with its way to add one, whose growth rule is put in place; Reserve stays a call
 // (row_growth_and_walks.cpp). As in named_pairs_adding.cpp.
 template <>
@@ -160,5 +207,35 @@ void Unk0x0048dcc0(CUnkWalkedNode* p_node, CUnkVisit p_visit, void* p_user, CUnk
     }
     if (p_path) {
         p_path->Pop();
+    }
+}
+
+// Collects the nodes with the given name.
+// FUNCTION: KNIGHTRIDER 0x0048e4a0
+void Unk0x0048e4a0(
+    CUnkWalkedNode* p_node,
+    const char* p_name,
+    DaviArray<CDaviRCPtr<CUnkFreedItem> >* p_row,
+    int p_exact
+)
+{
+    if (p_node) {
+        if (CompareText(
+                reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_node)->Unk0x004820c0()),
+                p_name,
+                p_exact
+            )
+            == 0) {
+            CDaviRCPtr<CUnkFreedItem> object(reinterpret_cast<CUnkFreedItem*>(p_node));
+            p_row->Append(object);
+        }
+        CUnkWalkedNode* group = static_cast<CUnkWalkedNode*>(Cast(&g_unk0x0065cdb0, p_node));
+        if (group) {
+            for (unsigned int i = 0; i < group->m_size; i++) {
+                if (group->m_children[i]) {
+                    Unk0x0048e4a0(group->m_children[i], p_name, p_row, p_exact);
+                }
+            }
+        }
     }
 }
