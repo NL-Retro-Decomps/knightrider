@@ -504,6 +504,7 @@ int CompareMemory(const void* p_a, unsigned int p_sizeA, const void* p_b, unsign
 class CUnkTextPart {
 public:
     bool Unk0x004dfed0(const char* p_text, unsigned int p_length, const char* p_word, int p_exact);
+    bool Unk0x004dff40(const char* p_text, unsigned int p_length, const char* p_default, DaviString& p_part);
     bool Unk0x004dfa90(const char* p_text, unsigned int p_length, const char** p_start, unsigned int* p_count);
 };
 
@@ -515,6 +516,22 @@ bool CUnkTextPart::Unk0x004dfed0(const char* p_text, unsigned int p_length, cons
         return length == p_length && CompareMemory(p_word, length, p_text, p_length, p_exact) == 0;
     }
     return false;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004dff40
+bool CUnkTextPart::Unk0x004dff40(const char* p_text, unsigned int p_length, const char* p_default, DaviString& p_part)
+{
+    bool found;
+    if (Unk0x004dfa90(p_text, p_length, &p_text, &p_length)) {
+        found = true;
+    }
+    else {
+        p_text = p_default;
+        p_length = strlen(p_default);
+        found = false;
+    }
+    p_part = DaviString(p_text, 0, p_length);
+    return found;
 }
 
 class CUnk0x005b01b0 {

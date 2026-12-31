@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-void __stdcall Unk0x004c8de0(float& p_value, float p_low, float p_high); // tiny_methods.cpp
-
 class CUnkInput {
 public:
     float Unk0x004c6670(int p_control, float p_value); // input_device_updates.cpp
@@ -19,6 +17,7 @@ struct CUnkArea {
 class CUnkMouseInput {
 public:
     void Unk0x004c8fe0(float p_x, float p_y);
+    void Unk0x004c8de0(float& p_value, float p_low, float p_high); // tiny_methods.cpp
 
     char m_unk0x00[0xa8];
     float m_x;       // 0xa8

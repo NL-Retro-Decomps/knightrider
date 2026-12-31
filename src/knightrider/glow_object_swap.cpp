@@ -19,7 +19,8 @@ public:
 
 struct CUnkChildren;
 
-bool Unk0x004c5220(const CUnkChildren* p_node); // leaf_methods_eleven.cpp, as it is declared there
+class CUnkNiObject;
+CUnkNiObject* Unk0x004c5220(const CUnkChildren* p_node); // leaf_methods_eleven.cpp, as it is declared there
 typedef CUnkGlowObject* (*CUnkFindObject)(void*);      // how it is used here
 
 class CUnkKindHolder {

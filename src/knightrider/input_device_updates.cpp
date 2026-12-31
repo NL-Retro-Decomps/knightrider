@@ -246,9 +246,35 @@ void CDaviMouseDevice::Unk0x004c8f50()
                                                            static_cast<float>(mouse->m_y));
 }
 
-// STUB: KNIGHTRIDER 0x004c9120
+struct CUnkMouseMoves {
+    char m_unk0x00[0x88];
+    int m_moveX; // 0x88
+    int m_moveY; // 0x8c
+    char m_unk0x90[0xb0 - 0x90];
+    int m_minX; // 0xb0
+    int m_maxX; // 0xb4
+    int m_minY; // 0xb8
+    int m_maxY; // 0xbc
+};
+
+class CUnkMouseInput {
+public:
+    void Unk0x004c8fe0(float p_x, float p_y); // mouse_axis_controls.cpp
+    void Unk0x004c8de0(float& p_value, float p_low, float p_high); // tiny_methods.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c9120
 void CDaviMouseDevice::Unk0x004c9120()
 {
+    CUnkMouseMoves* moves = reinterpret_cast<CUnkMouseMoves*>(this);
+    float speed = reinterpret_cast<CLeaf0x004c8e10*>(this)->Unk0x004c8e10();
+    float x = moves->m_moveX * speed;
+    reinterpret_cast<CUnkMouseInput*>(this)->Unk0x004c8de0(x, static_cast<float>(moves->m_minX),
+                                                        static_cast<float>(moves->m_maxX));
+    float y = moves->m_moveY * speed;
+    reinterpret_cast<CUnkMouseInput*>(this)->Unk0x004c8de0(y, static_cast<float>(moves->m_minY),
+                                                        static_cast<float>(moves->m_maxY));
+    reinterpret_cast<CUnkMouseInput*>(this)->Unk0x004c8fe0(x, y);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c7c80

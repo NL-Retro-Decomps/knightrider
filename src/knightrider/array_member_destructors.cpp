@@ -22,6 +22,8 @@ public:
         }
     }
 
+    void AddRef() { m_refs++; }
+
     int m_refs; // 0x04
 };
 
@@ -76,19 +78,66 @@ CDaviMemoryCardManager::CDaviMemoryCardManager()
 // SYNTHETIC: KNIGHTRIDER 0x004bff80
 // CDaviMemoryCardManager::`scalar deleting destructor'
 
+class CUnkIdEntry;
+int Unk0x004a9cf0(CDaviRCPtr<CUnkIdEntry> p_entry, const unsigned int& p_key); // small_families.cpp
+
+struct CUnkSortedEntries {
+    CUnkSortedEntries()
+        : m_unk0x0c(0), m_compare(reinterpret_cast<void (*)()>(Unk0x004a9cf0)), m_sorted(true)
+    {
+    }
+
+    DaviArray<CDaviRCPtr<CDaviRC> > m_items; // 0x00
+    int m_unk0x0c;
+    void (*m_compare)(); // 0x10
+    bool m_sorted;       // 0x14
+};
+
+struct CUnkTriple3 {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+extern CUnkTriple3 g_unk0x0065ce60; // the zero vector, defined in small_vectors.cpp
+
+struct CUnkReach {
+    CUnkReach() : m_centre(g_unk0x0065ce60), m_radius(0) {}
+
+    CUnkTriple3 m_centre; // 0x00
+    float m_radius;       // 0x0c
+};
+
 // VTABLE: KNIGHTRIDER 0x006129b0
 class CBatchMgr : public CDaviRC {
 public:
-    CBatchMgr();
+    CBatchMgr(int p_unk, void* p_source, CUnkCounted* p_unk0x3c);
     virtual ~CBatchMgr() {}
 
-    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x08;
-    char m_unk0x14[0x28];
+    void Unk0x004a9dc0(void* p_source);
+
+    CUnkSortedEntries m_entries; // 0x08
+    int m_unk0x20;
+    int m_unk0x24;
+    bool m_unk0x28;
+    CUnkReach m_reach; // 0x2c
     CDaviRCPtr<CUnkCounted> m_unk0x3c;
 };
 
-CBatchMgr::CBatchMgr()
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004a9dc0
+void CBatchMgr::Unk0x004a9dc0(void* p_source)
 {
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004a9c70
+CBatchMgr::CBatchMgr(int p_unk, void* p_source, CUnkCounted* p_unk0x3c)
+    : m_unk0x20(0), m_unk0x24(p_unk), m_unk0x28(false), m_unk0x3c(p_unk0x3c)
+{
+    if (p_source) {
+        Unk0x004a9dc0(p_source);
+    }
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9d30
