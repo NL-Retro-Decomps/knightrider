@@ -146,14 +146,21 @@ bool CEffectParticleLaunchPadParticle::Unk0x004f1fb0()
 }
 
 // name guessed
+struct CUnkPolygonPoint12 {
+    int m_unk0x00[3];
+};
+
+// name guessed
 class CDaviNiPolygon {
 public:
-    void Unk0x00602f30(unsigned short p_value, void* p_source, void* p_extra);
+    void Unk0x00602f30(CUnkPolygonPoint12* p_source, int p_count, void* p_extra); // name guessed
 
+    int m_unk0x00;
     int m_unk0x04;
-    int m_unk0x08; // 0x08
+    CUnkPolygonPoint12* m_unk0x08; // 0x08
     unsigned short m_unk0x0c; // 0x0c
     char m_unk0x0e[0x02];
+    int m_unk0x10[4]; // 0x10
 };
 
 // name guessed
@@ -161,12 +168,12 @@ struct CUnkPoolEntry12;
 CUnkPoolEntry12* Unk0x00602d50(int p_count); // leaf_methods_one.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00602f30
-void CDaviNiPolygon::Unk0x00602f30(unsigned short p_value, void* p_source, void* p_extra)
+void CDaviNiPolygon::Unk0x00602f30(CUnkPolygonPoint12* p_source, int p_count, void* p_extra)
 {
-    m_unk0x0c = p_value;
-    m_unk0x08 = reinterpret_cast<int>(Unk0x00602d50(p_value));
-    memcpy((char*)this + 0x10, p_source, m_unk0x0c * 3 * sizeof(int));
-    memcpy((char*)this + 0x10 + m_unk0x0c * 3 * sizeof(int), p_extra, sizeof(int) * 4);
+    m_unk0x0c = (unsigned short)p_count;
+    m_unk0x08 = reinterpret_cast<CUnkPolygonPoint12*>(Unk0x00602d50(m_unk0x0c));
+    memcpy(m_unk0x08, p_source, m_unk0x0c * sizeof(CUnkPolygonPoint12));
+    memcpy(m_unk0x10, p_extra, sizeof(int) * 4);
 }
 
 // name guessed
