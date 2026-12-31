@@ -1288,7 +1288,7 @@ struct CUnkRingItem {
     float m_unk0x48;
 };
 
-class CUnkRing {
+class CUnkChunkSet {
 public:
     void Unk0x004aecf0();
     void Unk0x004aed90();
@@ -1303,7 +1303,7 @@ public:
     int m_most; // 0xa8
 };
 
-inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
+inline bool CUnkChunkSet::Passes(int p_from, int p_to, int p_index) const
 {
     if (p_from == -1 || p_to == -1) {
         return false;
@@ -1320,7 +1320,7 @@ inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
 // Gives every item on the way round the ring the smallest number of steps to it.
 // Does not match yet: one jump of the test is laid out differently.
 // FUNCTION: KNIGHTRIDER 0x004aef30
-void CUnkRing::Unk0x004aef30()
+void CUnkChunkSet::Unk0x004aef30()
 {
     for (int i = 0; i < m_count; i++) {
         CUnkRingLink* link = m_items[i]->m_link;
@@ -1342,19 +1342,19 @@ void CUnkRing::Unk0x004aef30()
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004aed90
-void CUnkRing::Unk0x004aed90()
+void CUnkChunkSet::Unk0x004aed90()
 {
 }
 
 // STUB: KNIGHTRIDER 0x004aee70
-void CUnkRing::Unk0x004aee70()
+void CUnkChunkSet::Unk0x004aee70()
 {
 }
 #pragma auto_inline(on)
 
 // Works out the steps of all items again. No item is further away than there are items.
 // FUNCTION: KNIGHTRIDER 0x004aecf0
-void CUnkRing::Unk0x004aecf0()
+void CUnkChunkSet::Unk0x004aecf0()
 {
     float value = 0.0f;
     for (int i = 0; i < m_count; i++) {
