@@ -2,6 +2,7 @@
 // are ours.
 
 #include "davi_string.h"
+#include "zeroed.h"
 
 #pragma auto_inline(off)
 
@@ -17,7 +18,7 @@ class CAudibleVehicleEngineOnFire : public CDaviSoundProperty {
 public:
     CAudibleVehicleEngineOnFire();
 
-    int m_unk0x14;
+    CUnkPreset<int> m_unk0x14;
     int m_unk0x18;
     int m_unk0x1c;
     int m_unk0x20;
@@ -51,7 +52,7 @@ public:
     int m_unk0x44;
     int m_unk0x48;
     float m_unk0x4c;
-    int m_unk0x50;
+    CUnkPreset<int> m_unk0x50;
     int m_unk0x54;
     int m_unk0x58;
     int m_unk0x5c;

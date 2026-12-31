@@ -1,5 +1,6 @@
 // A screen that closes on three keys, and a pool of particles. The names are ours.
 
+#include "countdown.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -72,32 +73,19 @@ bool CUnkKeyScreen::Unk0x004e2260(int p_unused1, const CUnkKeyEvent* p_event, in
     return true;
 }
 
-extern const float g_unk0x00613b5c;
-
 struct CUnkParticle {
     CUnkParticle()
-        : m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0)
+        : m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_life(g_unk0x00613b5c), m_unk0x64(0), m_unk0x68(0)
     {
-        SetFirst(g_unk0x00613b5c);
-        m_second = g_unk0x00613b5c;
-        m_scale = 1.0f;
-        m_alive = true;
-        m_unk0x64 = 0;
-        m_unk0x68 = 0;
     }
-
-    void SetFirst(float p_value) { m_first = p_value; }
 
     char m_unk0x00[0x30];
     int m_unk0x30;
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
-    float m_first;  // 0x40
-    float m_second; // 0x44
-    float m_scale;  // 0x48
-    bool m_alive;   // 0x4c
-    char m_unk0x4d[0x64 - 0x4d];
+    CUnkCountdown m_life; // 0x40
+    char m_unk0x50[0x64 - 0x50];
     int m_unk0x64;
     int m_unk0x68;
     char m_unk0x6c[0x70 - 0x6c];

@@ -1,6 +1,7 @@
 // The window a race menu state's page makes on first use. All the names here are ours.
 
 #include "davi_array.h"
+#include "zeroed.h"
 
 // An object that is deleted without its count being marked first.
 class CUnkPagePicture {
@@ -61,7 +62,7 @@ public:
     int m_unk0x10;
     int m_unk0x14;
     int m_unk0x18;
-    int m_unk0x1c;
+    CUnkPreset<int> m_unk0x1c;
     int m_unk0x20;
     int m_unk0x24;
     CUnkPicturePointer m_pictures[8]; // 0x28

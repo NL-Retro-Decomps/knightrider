@@ -4,6 +4,7 @@
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 extern const float g_unk0x00610d64; // a very large number
 
@@ -60,7 +61,7 @@ public:
     int m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
-    int m_unk0x18;
+    CUnkPreset<int> m_unk0x18;
     int m_unk0x1c;
     CUnkMatrix33 m_rotation; // 0x20
     CUnkTriple3 m_place;     // 0x44

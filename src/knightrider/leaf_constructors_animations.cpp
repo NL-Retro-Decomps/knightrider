@@ -3,6 +3,7 @@
 
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CDaviGameObjectIntroCameraAnimationType;
 
@@ -59,14 +60,14 @@ public:
     CUnk0x005194f0(int p_first, int p_second);
     virtual ~CUnk0x005194f0();
 
-    int m_owner; // 0x0c
-    float m_unk0x10;
-    float m_unk0x14;
-    float m_unk0x18;
-    float m_unk0x1c;
-    float m_unk0x20;
-    bool m_unk0x24;
-    bool m_unk0x25;
+    CUnkPreset<int> m_owner; // 0x0c
+    CUnkPreset<float> m_unk0x10;
+    CUnkPreset<float> m_unk0x14;
+    CUnkPreset<float> m_unk0x18;
+    CUnkPreset<float> m_unk0x1c;
+    CUnkPreset<float> m_unk0x20;
+    CUnkPreset<bool> m_unk0x24;
+    CUnkPreset<bool> m_unk0x25;
 };
 
 // FUNCTION: KNIGHTRIDER 0x005194f0
