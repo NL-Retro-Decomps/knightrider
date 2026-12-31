@@ -954,9 +954,66 @@ void CUnkButtonForm::On0x005499c0(void* p_unk)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0049bdf0
+// The object that was placed; it counts its pointers but stores no -1 before it goes.
+class CDaviGameState {
+public:
+    virtual ~CDaviGameState();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkSceneNode : public CDaviRC {
+public:
+    void Unk0x0056af70(float p_time, bool p_unk); // phantom_follow.cpp
+};
+
+class CUnkSceneNodeTimer {
+public:
+    void Unk0x0056b1f0(); // leaf_methods_three.cpp
+    void Unk0x0056b5b0();
+};
+
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node); // start_position.cpp
+
+class CLeaf0x00423470 {
+public:
+    int Unk0x00423470(); // leaf_getters_50.cpp
+};
+
+// A form item that shows a node in the scene.
+struct CUnkShownItem {
+    CUnkSceneNode* Shape() const { return m_hasShape ? m_shape : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasShape;       // 0x94
+    CUnkSceneNode* m_shape; // 0x98
+    char m_unk0x9c[0x254 - 0x9c];
+    CDaviGameState* m_placed; // 0x254
+};
+
+// FUNCTION: KNIGHTRIDER 0x0049bdf0
 void CUnkFormItem::Unk0x0049bdf0()
 {
+    CUnkShownItem* item = reinterpret_cast<CUnkShownItem*>(this);
+    if (item->m_placed) {
+        Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode>(reinterpret_cast<CUnkSceneNode*>(
+                          reinterpret_cast<CLeaf0x00423470*>(this)->Unk0x00423470())),
+                      item->m_placed);
+        if (item->m_placed) {
+            item->m_placed->Release();
+        }
+        item->m_placed = 0;
+    }
+    item->Shape()->Unk0x0056af70(0.0f, true);
+    reinterpret_cast<CUnkSceneNodeTimer*>(item->Shape())->Unk0x0056b1f0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(item->Shape())->Unk0x0056b5b0();
 }
 
 class CUnkStringValue {
