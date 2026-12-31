@@ -265,7 +265,8 @@ CDaviSettingList* CUnk0x00483ec0::Unk0x00483ec0()
     return reinterpret_cast<CDaviSettingList*>(CDaviIniFileSystem::OpenDefaultRaw(path));
 }
 
-struct CUnkRtti {
+class CUnkRtti {
+public:
     const char* m_name;
     const CUnkRtti* m_base; // 0x04
 };
@@ -290,10 +291,7 @@ public:
 
 inline CUnkNiObject* Cast(const CUnkRtti* p_rtti, CUnkNiObject* p_object)
 {
-    if (!p_object) {
-        return 0;
-    }
-    return p_object->IsKindOf(p_rtti) ? p_object : 0;
+    return p_object ? (p_object->IsKindOf(p_rtti) ? p_object : 0) : 0;
 }
 
 class CUnkTagged : public CUnkNiObject {
@@ -309,7 +307,6 @@ public:
 };
 
 // The tag of the closest object of one type, from a node upwards.
-// Does not match yet: the original tests the cast object once more.
 // FUNCTION: KNIGHTRIDER 0x0048df10
 DaviString Unk0x0048df10(void* p_from)
 {

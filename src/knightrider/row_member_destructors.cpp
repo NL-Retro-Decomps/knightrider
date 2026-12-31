@@ -1,5 +1,5 @@
 // Deleting destructors of classes that hold rows. The class names are the game's (from its RTTI); the member
-// names are ours. Each constructor here is empty: it is only there so that the compiler writes the table.
+// names are ours. The empty constructors are only there so that the compiler writes the table.
 
 #include "davi_array.h"
 #include "davi_menu_node.h"
@@ -75,22 +75,54 @@ public:
     int m_refs; // 0x04
 };
 
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp
+};
+
+int Unk0x0050a850(const DaviString& p_name); // effect_names.cpp
+
+inline int EffectOf(CUnk0x004820c0* p_property)
+{
+    DaviString name(reinterpret_cast<const char*>(p_property->Unk0x004820c0()));
+    return Unk0x0050a850(name);
+}
+
+// VTABLE: KNIGHTRIDER 0x00614d88
 class CDaviPropertyChangeItem : public CDaviRC {
 public:
-    CDaviPropertyChangeItem();
+    CDaviPropertyChangeItem(CUnk0x004820c0* p_property, void* p_unk, bool p_unk0x48);
+    void Unk0x00501e10(CUnk0x004820c0* p_property, void* p_unk);
 
-    int m_unk0x08[2];
+    int m_unk0x08;
+    float m_time; // 0x0c
     DaviArray<CUnkHullPartPtr> m_unk0x10;           // 0x10
     DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x1c; // 0x1c
     DaviArray<CDaviRCPtr<CUnkAddItemC> > m_unk0x28; // 0x28
     CDaviRCPtr<CUnkAddItemC> m_unk0x34;             // 0x34
+    bool m_unk0x38;
+    bool m_unk0x39;
+    char m_unk0x3a[0x48 - 0x3a];
+    bool m_unk0x48;
+    int m_effect; // 0x4c
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x00501c40
 // CDaviPropertyChangeItem::`scalar deleting destructor'
 
-CDaviPropertyChangeItem::CDaviPropertyChangeItem()
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00501e10
+void CDaviPropertyChangeItem::Unk0x00501e10(CUnk0x004820c0* p_property, void* p_unk)
 {
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x00501bb0
+CDaviPropertyChangeItem::CDaviPropertyChangeItem(CUnk0x004820c0* p_property, void* p_unk, bool p_unk0x48)
+    : m_unk0x08(0), m_time(0.2f), m_unk0x38(false), m_unk0x39(false), m_unk0x48(p_unk0x48),
+      m_effect(EffectOf(p_property))
+{
+    Unk0x00501e10(p_property, p_unk);
 }
 
 class CFormSplash : public CRaceMenuWindowBase {

@@ -1075,7 +1075,6 @@ public:
     CUnkKindObject* Unk0x00504520(CUnkKindObject* p_object);
 };
 
-// Does not match yet: the original tests the result of the cast once more.
 // FUNCTION: KNIGHTRIDER 0x00504520
 CUnkKindObject* CUnkPartFinder::Unk0x00504520(CUnkKindObject* p_object)
 {
@@ -1084,14 +1083,11 @@ CUnkKindObject* CUnkPartFinder::Unk0x00504520(CUnkKindObject* p_object)
     }
     CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(p_object);
     for (unsigned int i = 0; i < branch->m_size; i++) {
-        CUnkKindObject* child = branch->m_children[i];
+        CUnkKindObject* child = CastKind(&g_unk0x0065cdb0, branch->m_children[i]);
         if (child) {
-            child = CastKind(&g_unk0x0065cdb0, child);
-            if (child) {
-                CUnkKindObject* found = Unk0x00504520(child);
-                if (found) {
-                    return found;
-                }
+            CUnkKindObject* found = Unk0x00504520(child);
+            if (found) {
+                return found;
             }
         }
     }
