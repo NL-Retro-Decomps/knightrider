@@ -341,11 +341,11 @@ CUnkCameraTarget* CStaticCameraTargetType::Unk0x004327a0(
     return target;
 }
 
-// The mover that the phantom's physics part is built with. Its constructor is the stub at 0x004cc400.
-class CUnkPhysicsMover {
+// The mover that the phantom's physics part is built with. Its constructor is in release_destructors.cpp.
+class CPhysicalObjectTemplate {
 public:
-    CUnkPhysicsMover();
-    virtual ~CUnkPhysicsMover();
+    CPhysicalObjectTemplate();
+    virtual ~CPhysicalObjectTemplate();
 
     char m_unk0x04[0x10 - 0x04];
     int m_unk0x10; // 0x10
@@ -360,7 +360,7 @@ public:
 
     void* m_unk0x04; // 0x04
     char m_unk0x08[0x0c - 0x08];
-    CUnkPhysicsMover* m_mover; // 0x0c
+    CPhysicalObjectTemplate* m_mover; // 0x0c
 };
 
 class CUnkPhantomWithPhysics {
@@ -375,7 +375,7 @@ void CDaviGameObjectPhantomType::Unk0x30(void* p_object, CDaviIniFile* p_file, i
 {
     CUnkPhantomPhysicsPart* physics = &reinterpret_cast<CUnkPhantomWithPhysics*>(p_object)->m_physics;
     physics->m_unk0x04 = p_object;
-    physics->m_mover = new CUnkPhysicsMover;
+    physics->m_mover = new CPhysicalObjectTemplate;
     physics->Unk0x04(p_object, p_file, p_a, p_b, 0);
     physics->m_mover->m_unk0x10 = 1;
     physics->Unk0x00(p_a);

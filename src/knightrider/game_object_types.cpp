@@ -2,7 +2,6 @@
 // names of the parameters and members are ours. The first constructor is small enough for the compiler to
 // put it in place in the others, as the original does.
 
-#define DAVI_RC_CALLS_DELETE_THIS
 #include "davi_menu_node.h"
 #include "shared_bases.h"
 
@@ -42,6 +41,9 @@ CDaviGameObjectPlaceHolderType::CDaviGameObjectPlaceHolderType()
 {
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x004bc720
+// CDaviGameObjectPlaceHolderType::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004b9a20
 CDaviGameObjectEntityType::CDaviGameObjectEntityType(const DaviString& p_name) : CDaviGameObjectType(p_name)
 {
@@ -71,6 +73,10 @@ CDaviGameObjectEntity* CDaviGameObjectEntityType::Unk0x004b9a70(void* p_unk)
 CDaviGameObjectPhantomType::CDaviGameObjectPhantomType(const DaviString& p_name) : CDaviGameObjectType(p_name)
 {
 }
+
+// The linker kept this copy for all the types without a destructor of their own.
+// SYNTHETIC: KNIGHTRIDER 0x004badd0
+// CDaviGameObjectPhantomType::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x00612f80
 class CDaviGameObjectDummyType : public CDaviGameObjectType {

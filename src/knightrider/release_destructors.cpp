@@ -169,6 +169,25 @@ public:
     CUnkPhysicsText m_name; // 0x04
 };
 
+// The engine's own.
+// LIBRARY: KNIGHTRIDER 0x004645b0
+// IVP_Template_Object::IVP_Template_Object
+
+#pragma auto_inline(off)
+IVP_Template_Object::IVP_Template_Object()
+{
+}
+#pragma auto_inline(on)
+
+struct CUnkTemplatePoint {
+    CUnkTemplatePoint() {}
+    CUnkTemplatePoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
 // VTABLE: KNIGHTRIDER 0x00613650
 class CPhysicalObjectTemplate : public IVP_Template_Object {
 public:
@@ -176,13 +195,29 @@ public:
     virtual ~CPhysicalObjectTemplate() {}
 
     char m_unk0x08[0x58 - 0x08];
-    DaviString m_unk0x58; // 0x58
+    DaviString m_unk0x58;   // 0x58
+    int m_unk0x5c;          // 0x5c
+    bool m_unk0x60;         // 0x60
+    float m_unk0x64;        // 0x64
+    int m_unk0x68;          // 0x68
+    CUnkTemplatePoint m_unk0x6c; // 0x6c
+    char m_unk0x78[0x9c - 0x78];
+    CUnkTemplatePoint m_unk0x9c; // 0x9c
+    bool m_unk0xa8;         // 0xa8
+    bool m_unk0xa9;         // 0xa9
+    int m_unk0xac;          // 0xac
+    int m_unk0xb0;          // 0xb0
+    int m_unk0xb4;          // 0xb4
+    int m_unk0xb8;          // 0xb8
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004cc490
 // CPhysicalObjectTemplate::`scalar deleting destructor'
 
-// Only so that the compiler writes the table.
+// FUNCTION: KNIGHTRIDER 0x004cc400
 CPhysicalObjectTemplate::CPhysicalObjectTemplate()
+    : m_unk0x60(false), m_unk0x64(1.0f), m_unk0x68(0), m_unk0x6c(CUnkTemplatePoint(0.0f, 0.0f, 0.0f)),
+      m_unk0x9c(CUnkTemplatePoint(0.0f, 0.0f, 0.0f)), m_unk0xa8(false), m_unk0xa9(false), m_unk0xac(0), m_unk0xb0(0),
+      m_unk0xb4(0), m_unk0xb8(0)
 {
 }
