@@ -16,6 +16,10 @@
 // LIBRARY: KNIGHTRIDER 0x00558060
 // __CIpow
 
+// STRONGLY SUPPORTED: 0x004d8d50 gives it a path and four buffers of the sizes _splitpath needs, in its order.
+// LIBRARY: KNIGHTRIDER 0x0055967c
+// __splitpath
+
 // fmod as the compiler calls it, with both values on the FPU stack: STRONGLY SUPPORTED, from that call.
 // LIBRARY: KNIGHTRIDER 0x00559eca
 // __CIfmod

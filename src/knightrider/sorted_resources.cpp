@@ -21,17 +21,17 @@ public:
 // Declared as in deleting_destructors.cpp as far as the constructor's name needs.
 class CSoundDef2d : public CUnkResource {
 public:
-    CSoundDef2d(void* p_name, void* p_unk);
+    CSoundDef2d(const DaviString& p_name, bool p_stream);
 };
 
 class CSoundDef3d : public CUnkResource {
 public:
-    CSoundDef3d(void* p_name, void* p_unk);
+    CSoundDef3d(const DaviString& p_name, bool p_stream);
 };
 
 class CSoundDefMusic : public CUnkResource {
 public:
-    CSoundDefMusic(void* p_name, void* p_unk);
+    CSoundDefMusic(const DaviString& p_name, bool p_stream);
 };
 
 // The linker kept one copy of equal searches, the one of ini_file_system.cpp: it is declared here, so that
@@ -101,7 +101,7 @@ void CUnkInsert::Insert(CDaviRCPtr<CSoundDef2d>* p_where, int p_count, const CDa
 template <class T>
 class CUnkResourceStore : public DaviArray<CDaviRCPtr<T> > {
 public:
-    CDaviRCPtr<T> FindOrAdd(const DaviString& p_name, int p_unk);
+    CDaviRCPtr<T> FindOrAdd(const DaviString& p_name, bool p_stream);
 
     int Search(const DaviString& p_key, bool& p_found) const
     {
@@ -138,12 +138,12 @@ inline void Assign(CDaviRCPtr<T>& p_entry, T* p_object)
 }
 
 template <class T>
-CDaviRCPtr<T> CUnkResourceStore<T>::FindOrAdd(const DaviString& p_name, int p_unk)
+CDaviRCPtr<T> CUnkResourceStore<T>::FindOrAdd(const DaviString& p_name, bool p_stream)
 {
     CDaviRCPtr<T> entry;
     int index = IndexOf(p_name);
     if (index < 0) {
-        T* made = new T(const_cast<DaviString*>(&p_name), reinterpret_cast<void*>(p_unk));
+        T* made = new T(p_name, p_stream);
         Assign(entry, made);
         made->Unk0x04();
         Add(entry, entry->m_name.Text());

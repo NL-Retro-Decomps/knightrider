@@ -296,13 +296,8 @@ void CUnkSteppedParts::Unk0x004f0ec0(bool p_value)
 
 class CUnkPowered {
 public:
-    void Unk0x004b83d0(float p_time);
+    void Unk0x004b83d0(float p_time); // frame_blend.cpp
 };
-
-// STUB: KNIGHTRIDER 0x004b83d0
-void CUnkPowered::Unk0x004b83d0(float p_time)
-{
-}
 
 struct CUnkStep {
     float m_unk0x00;

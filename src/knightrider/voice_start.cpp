@@ -23,7 +23,7 @@ public:
 
 class CUnkVoiceFactory {
 public:
-    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c);
+    CVoice3d* Unk0x004d77e0(const DaviString& p_name, int p_voice, int p_a, int p_b, bool p_stream, bool p_c);
 };
 
 struct CUnkSoundBank;

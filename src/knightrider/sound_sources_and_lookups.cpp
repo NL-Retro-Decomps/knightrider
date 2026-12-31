@@ -37,9 +37,9 @@ class CVoiceMusic;
 
 class CUnkVoiceFactory {
 public:
-    CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c,
+    CVoice2d* Unk0x004d76e0(const DaviString& p_name, int p_voice, int p_a, int p_b, bool p_stream, bool p_c,
                             bool p_d);
-    CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, int p_definition, bool p_c,
+    CVoiceMusic* Unk0x004d7760(const DaviString& p_name, int p_voice, int p_a, int p_b, bool p_stream, bool p_c,
                                bool p_d);
 };
 

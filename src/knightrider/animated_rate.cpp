@@ -9,7 +9,7 @@ struct CUnkCurveData {
 
 class CUnkPowered {
 public:
-    void Unk0x004b83d0(float p_time); // effect_updates.cpp
+    void Unk0x004b83d0(float p_time); // frame_blend.cpp
 
     float Value() const
     {

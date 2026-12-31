@@ -954,7 +954,7 @@ public:
 // VTABLE: KNIGHTRIDER 0x00613af8
 class CSoundDef : public CDaviObjectVirtual {
 public:
-    CSoundDef(void* p_unk1, void* p_unk2);
+    CSoundDef(const DaviString& p_name, bool p_stream);
     virtual ~CSoundDef();
 
     int m_unk0x04;
@@ -978,7 +978,7 @@ void(__stdcall* g_unk0x006adec0)(void*);
 // VTABLE: KNIGHTRIDER 0x00613b04
 class CSoundDef2d : public CSoundDef {
 public:
-    CSoundDef2d(void* p_unk1, void* p_unk2);
+    CSoundDef2d(const DaviString& p_name, bool p_stream);
 public:
     virtual ~CSoundDef2d();
 };
@@ -997,7 +997,7 @@ CSoundDef2d::~CSoundDef2d()
 // VTABLE: KNIGHTRIDER 0x00613b10
 class CSoundDefMusic : public CSoundDef {
 public:
-    CSoundDefMusic(void* p_unk1, void* p_unk2);
+    CSoundDefMusic(const DaviString& p_name, bool p_stream);
 public:
     virtual ~CSoundDefMusic();
 };
@@ -1016,7 +1016,7 @@ CSoundDefMusic::~CSoundDefMusic()
 // VTABLE: KNIGHTRIDER 0x00613b1c
 class CSoundDef3d : public CSoundDef {
 public:
-    CSoundDef3d(void* p_unk1, void* p_unk2);
+    CSoundDef3d(const DaviString& p_name, bool p_stream);
 public:
     virtual ~CSoundDef3d();
 };
@@ -1315,21 +1315,21 @@ void NiParticleSystemNode::Unk0x00581360(float p_unk1, int p_unk2)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d8f50
-CSoundDef2d::CSoundDef2d(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
+CSoundDef2d::CSoundDef2d(const DaviString& p_name, bool p_stream) : CSoundDef(p_name, p_stream)
 {
 }
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d8fc0
-CSoundDefMusic::CSoundDefMusic(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
+CSoundDefMusic::CSoundDefMusic(const DaviString& p_name, bool p_stream) : CSoundDef(p_name, p_stream)
 {
 }
 #pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d9050
-CSoundDef3d::CSoundDef3d(void* p_unk1, void* p_unk2) : CSoundDef(p_unk1, p_unk2)
+CSoundDef3d::CSoundDef3d(const DaviString& p_name, bool p_stream) : CSoundDef(p_name, p_stream)
 {
 }
 
