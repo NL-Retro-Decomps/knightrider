@@ -25,6 +25,19 @@ public:
         }
     }
 
+    void operator=(CUnkNiObject* p_object)
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_object;
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+
+    CUnkNiPointer() : m_object(0) {}
+
     CUnkNiObject* m_object;
 };
 
@@ -35,6 +48,11 @@ public:
     virtual ~NiTexturingProperty() {}
 
     CUnkNiPointer m_unk0x04; // name guessed
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    short m_unk0x14;
+    short m_unk0x16;
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x00403e60
