@@ -274,27 +274,38 @@ struct CUnkNamedObject {
     int m_third;                    // 0x14
 };
 
-// The helpers of a growing row of these (davi_array.h), each as the program has it.
+// The helpers of a growing row of these, as in davi_array.h. The loops are written out: through the templates there the
+// items are copied to other registers first.
 // FUNCTION: KNIGHTRIDER 0x00518f00
 CUnkNamedObject* Unk0x00518f00(const CUnkNamedObject* p_from, const CUnkNamedObject* p_end, CUnkNamedObject* p_to)
 {
-    return CopyItems(p_from, p_end, p_to);
+    for (; p_from != p_end; p_from++, p_to++) {
+        new (p_to) CUnkNamedObject(*p_from);
+    }
+    return p_to;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00518f70
 CUnkNamedObject* Unk0x00518f70(const CUnkNamedObject& p_item, int p_count, CUnkNamedObject* p_to)
 {
-    return FillItems(p_item, p_count, p_to);
+    for (; p_count-- > 0; p_to++) {
+        new (p_to) CUnkNamedObject(p_item);
+    }
+    return p_to;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00518fe0
 void Unk0x00518fe0(const CUnkNamedObject& p_item, int p_count, CUnkNamedObject* p_to)
 {
-    AssignItems(p_item, p_count, p_to);
+    for (; p_count-- > 0; p_to++) {
+        *p_to = p_item;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00519060
 void Unk0x00519060(CUnkNamedObject* p_from, CUnkNamedObject* p_end, CUnkNamedObject* p_to)
 {
-    MoveItemsUp(p_from, p_end, p_to);
+    while (p_from != p_end) {
+        *--p_to = *--p_end;
+    }
 }
