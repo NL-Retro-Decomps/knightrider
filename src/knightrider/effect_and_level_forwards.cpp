@@ -115,20 +115,26 @@ void CUnkGameLevel::Unk0x004e7e50(int p_value)
     }
 }
 
-// LIKELY CRaceSoundManager: the destructor stores that class's table.
+// A table the speaker searches with a comparison of its own.
+struct CUnkSpeakerRows {
+    DaviArray<void*> m_rows; // 0x00
+    char m_unk0x0c[0x18 - 0x0c];
+};
+
+// The destructor is not one of its virtual functions.
 // VTABLE: KNIGHTRIDER 0x00614018
 class CUnkScriptSpeaker {
 public:
     ~CUnkScriptSpeaker();
-    virtual void Unk0x004e7fe0();
 
-    void Unk0x004e83e0(); // script_speaker_reset.cpp
+    virtual void Unk0();
 
-    DaviArray<void*> m_items; // 0x04
-    char m_unk0x10[0x1c - 0x10];
-    DaviArray<void*> m_queue; // 0x1c
-    char m_unk0x28[0x4c - 0x28];
-    DaviString m_unk0x4c;
+    void Unk0x004e83e0() throw(); // script_speaker_reset.cpp
+
+    CUnkSpeakerRows m_sounds; // 0x04
+    CUnkSpeakerRows m_paths;  // 0x1c
+    char m_unk0x34[0x4c - 0x34];
+    DaviString m_folder; // 0x4c
 };
 
 extern CUnkScriptSpeaker* g_unk0x0065bbf0;
