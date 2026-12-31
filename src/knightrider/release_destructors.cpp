@@ -13,15 +13,79 @@ int g_unk0x0065d218; // the number of objects
 // VTABLE: KNIGHTRIDER 0x006129a8
 class NiRefObject {
 public:
-    NiRefObject();
+    NiRefObject()
+    {
+        m_refs = 0;
+        g_unk0x0065d218++;
+    }
     virtual ~NiRefObject() { g_unk0x0065d218--; }
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9a20
 // NiRefObject::`scalar deleting destructor'
 
-NiRefObject::NiRefObject()
+// VTABLE: KNIGHTRIDER 0x006129a0
+class NiDynamicEffectState : public NiRefObject {
+public:
+    NiDynamicEffectState()
+    {
+        m_unk0x08 = false;
+        m_unk0x0c = 0;
+        m_unk0x10 = 0;
+        m_unk0x14 = 0;
+        m_unk0x18 = 0;
+        m_unk0x1c = 0;
+        m_unk0x20 = 0;
+    }
+    virtual ~NiDynamicEffectState();
+
+    void Unk0x00579340(void* p_effect);
+
+    bool m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
+    int m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    int m_unk0x20;
+};
+
+// The engine's own.
+// LIBRARY: KNIGHTRIDER 0x00579340
+// NiDynamicEffectState::Unk0x00579340
+
+#pragma auto_inline(off)
+void NiDynamicEffectState::Unk0x00579340(void* p_effect)
 {
+}
+#pragma auto_inline(on)
+
+class CUnkEffectStateUser {
+public:
+    void Unk0x004a9990(void* p_effect);
+
+    char m_unk0x00[0x24];
+    CDaviRCPtr<NiDynamicEffectState> m_state; // 0x24
+};
+
+// Hands an effect to the state, which is made when the first one comes.
+// FUNCTION: KNIGHTRIDER 0x004a9990
+void CUnkEffectStateUser::Unk0x004a9990(void* p_effect)
+{
+    if (!m_state.Get()) {
+        m_state = new NiDynamicEffectState;
+    }
+    m_state->Unk0x00579340(p_effect);
 }
 
 // The destructor of CDaviLZSSState, 0x0060a900, is in its header. This makes the compiler write it out.
@@ -216,8 +280,16 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004cc400
 CPhysicalObjectTemplate::CPhysicalObjectTemplate()
-    : m_unk0x60(false), m_unk0x64(1.0f), m_unk0x68(0), m_unk0x6c(CUnkTemplatePoint(0.0f, 0.0f, 0.0f)),
-      m_unk0x9c(CUnkTemplatePoint(0.0f, 0.0f, 0.0f)), m_unk0xa8(false), m_unk0xa9(false), m_unk0xac(0), m_unk0xb0(0),
-      m_unk0xb4(0), m_unk0xb8(0)
 {
+    m_unk0x64 = 1.0f;
+    m_unk0x68 = 0;
+    m_unk0x60 = false;
+    m_unk0x6c = CUnkTemplatePoint(0.0f, 0.0f, 0.0f);
+    m_unk0x9c = CUnkTemplatePoint(0.0f, 0.0f, 0.0f);
+    m_unk0xac = 0;
+    m_unk0xb0 = 0;
+    m_unk0xa8 = false;
+    m_unk0xa9 = false;
+    m_unk0xb4 = 0;
+    m_unk0xb8 = 0;
 }

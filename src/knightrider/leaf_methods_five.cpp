@@ -51,11 +51,53 @@ struct CUnkTuning {
     bool m_unk0x20;
 };
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0051eaf0
 CUnkTuning::CUnkTuning()
     : m_unk0x00(15), m_unk0x04(10), m_unk0x08(0.6f), m_unk0x0c(0.6f), m_unk0x10(0.95f), m_unk0x14(0.95f),
       m_unk0x18(1.0f), m_unk0x1c(1.1f), m_unk0x20(false)
 {
+}
+
+class CAIVehicleDriver {
+public:
+    CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2);
+    virtual ~CAIVehicleDriver();
+
+    char m_unk0x04[0x174 - 0x04];
+};
+
+// STUB: KNIGHTRIDER 0x00519cc0
+CAIVehicleDriver::CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2)
+{
+}
+#pragma auto_inline(on)
+
+class CAppAIVehicleCollisionHandler {
+public:
+    CAppAIVehicleCollisionHandler(void* p_owner); // leaf_methods_three.cpp
+
+    char m_unk0x00[0x20];
+};
+
+class CAppAIVehicleDriver : public CAIVehicleDriver {
+public:
+    CAppAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2, void* p_unk3);
+    virtual ~CAppAIVehicleDriver();
+
+    void* m_unk0x174;
+    CUnkTuning m_tuning; // 0x178
+    char m_unk0x19c[0x1a0 - 0x19c];
+    int m_unk0x1a0;
+    CAppAIVehicleCollisionHandler* m_handler; // 0x1a4
+    bool m_unk0x1a8;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e3e0
+CAppAIVehicleDriver::CAppAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2, void* p_unk3)
+    : CAIVehicleDriver(p_unk0, p_unk2, p_unk3), m_unk0x174(p_unk1), m_unk0x1a0(0), m_handler(0), m_unk0x1a8(false)
+{
+    m_handler = new CAppAIVehicleCollisionHandler(this);
 }
 
 struct CUnkQuad {

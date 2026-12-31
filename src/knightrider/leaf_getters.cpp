@@ -20,8 +20,16 @@ void* NiProperty::Unk0x00403e00()
 
 #include "ni_texturing_property.h"
 
+// FUNCTION: KNIGHTRIDER 0x00403e10
 NiTexturingProperty::NiTexturingProperty()
+    : m_unk0x04(0)
 {
+    m_unk0x04 = 0;
+    m_unk0x08 = 3;
+    m_unk0x0c = 0;
+    m_unk0x10 = 0;
+    m_unk0x14 = 0;
+    m_unk0x16 = -75;
 }
 
 class CUnk0x00486300 { // name guessed
