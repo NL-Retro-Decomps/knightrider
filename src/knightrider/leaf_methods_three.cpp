@@ -7428,13 +7428,53 @@ struct CUnkViewFrustum {
 class CUnkViewCamera {
 public:
     void Unk0x00571270();
+    void SetFrustum(const CUnkViewFrustum& p_frustum)
+    {
+        m_frustum.m_left = p_frustum.m_left;
+        m_frustum.m_right = p_frustum.m_right;
+        m_frustum.m_top = p_frustum.m_top;
+        m_frustum.m_bottom = p_frustum.m_bottom;
+        m_frustum.m_near = p_frustum.m_near;
+        m_frustum.m_far = p_frustum.m_far;
+    }
 
     char m_unk0x00[0x154];
     CUnkViewFrustum m_frustum; // 0x154
 };
 
+// The slots of the camera that are called here.
+class CUnkViewSlots {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60(float p_time, bool p_unk);
+};
+
 class CUnkPreFovPlayer {
 public:
+    void Unk0x00485630(float p_across, float p_upward);
     void Unk0x00485710(float p_value, float p_time);
 
     char m_unk0x00[0x08];
@@ -7444,12 +7484,88 @@ public:
 };
 
 // Never nearer than these.
-extern float g_unk0x00648e3c;
-extern float g_unk0x00648e40;
+// GLOBAL: KNIGHTRIDER 0x00648e3c
+float g_unk0x00648e3c = 0.1f;
+
+// GLOBAL: KNIGHTRIDER 0x00648e40
+float g_unk0x00648e40 = 10000.0f;
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x00571270
+// CUnkViewCamera::Unk0x00571270
+
+void CUnkViewCamera::Unk0x00571270()
+{
+}
+#pragma auto_inline(on)
 
 static inline float Larger(float p_first, float p_second)
 {
     return p_first < p_second ? p_second : p_first;
+}
+
+// Sets both angles of view, in degrees.
+// FUNCTION: KNIGHTRIDER 0x00485630
+void CUnkPreFovPlayer::Unk0x00485630(float p_across, float p_upward)
+{
+    m_across = p_across;
+    m_upward = p_upward;
+    CUnkViewFrustum frustum = m_camera->m_frustum;
+    float across = static_cast<float>(tan(p_across * 0.008726646f));
+    p_upward = static_cast<float>(tan(p_upward * 0.008726646f));
+    frustum.m_bottom = -p_upward;
+    frustum.m_left = -across;
+    float nearest = frustum.m_near;
+    p_across = frustum.m_far / g_unk0x00648e40;
+    if (frustum.m_near < p_across) {
+        nearest = p_across;
+    }
+    if (nearest < g_unk0x00648e3c) {
+        nearest = g_unk0x00648e3c;
+    }
+    frustum.m_near = nearest;
+    frustum.m_right = across;
+    frustum.m_top = p_upward;
+    CUnkViewCamera* camera = m_camera;
+    camera->SetFrustum(frustum);
+    camera->Unk0x00571270();
+}
+
+class CUnkViewLens {
+public:
+    void Unk0x004858c0(CUnkViewCamera* p_camera) const;
+
+    int m_unk0x00;
+    float m_far;    // 0x04
+    float m_aspect; // 0x08
+    float m_angle;  // 0x0c
+};
+
+// Gives a camera the view of this lens.
+// FUNCTION: KNIGHTRIDER 0x004858c0
+void CUnkViewLens::Unk0x004858c0(CUnkViewCamera* p_camera) const
+{
+    float farthest = m_far;
+    float across = static_cast<float>(tan(m_angle * 0.008726646f));
+    float upward = static_cast<float>(tan(m_angle / m_aspect * 0.008726646f));
+    CUnkViewFrustum frustum;
+    frustum.m_bottom = -upward;
+    frustum.m_left = -across;
+    float nearest = g_unk0x0060e420;
+    float limit = farthest / g_unk0x00648e40;
+    if (g_unk0x0060e420 < limit) {
+        nearest = limit;
+    }
+    if (nearest < g_unk0x00648e3c) {
+        nearest = g_unk0x00648e3c;
+    }
+    frustum.m_right = across;
+    frustum.m_top = upward;
+    frustum.m_near = nearest;
+    frustum.m_far = farthest;
+    p_camera->SetFrustum(frustum);
+    p_camera->Unk0x00571270();
+    reinterpret_cast<CUnkViewSlots*>(p_camera)->V60(-1.0f, true);
 }
 
 // Sets the angle of view, in degrees, for a picture of the given shape.
@@ -10996,10 +11112,24 @@ public:
     void Unk0x004c61b0(int p_first);
 };
 
+extern int g_unk0x0065b51c; // trivial_methods.cpp: DirectInput
+extern int g_unk0x0065b520; // small_forwards.cpp: how many use it
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004c61b0
+// It calls through the program's import table, and the arguments fit DirectInputCreateA, so the name is LIKELY.
+// STUB: KNIGHTRIDER 0x005fda00
+extern "C" long __stdcall DirectInputCreateA(void* p_program, unsigned long p_version, void* p_made, void* p_outer)
+{
+    return 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004c61b0
 void CDaviDirectInputDevice::Unk0x004c61b0(int p_first)
 {
+    if (!g_unk0x0065b51c) {
+        DirectInputCreateA(reinterpret_cast<void*>(p_first), 0x700, &g_unk0x0065b51c, 0);
+    }
+    g_unk0x0065b520++;
 }
 #pragma auto_inline(on)
 

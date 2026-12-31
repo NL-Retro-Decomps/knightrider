@@ -231,6 +231,8 @@ public:
 
 class CUnk0x004a6b10 {
 public:
+    CUnk0x004a6b10(void* p_object) : m_object(p_object) {}
+    CUnk0x004a6b10(const CUnk0x004a6b10& p_other); // leaf_getters_100c.cpp
     int Unk0x004a6b10(); // trivial_methods.cpp
 
     void* m_object;
@@ -256,8 +258,13 @@ public:
 class CUnkSetMember {
 public:
     void Unk0x004b72d0(CUnk0x004a6b10* p_place, CUnk0x004a6b10 p_next, int p_set);
+    void Unk0x004b7630(CUnk0x004a6b10 p_next);
+
+    char m_unk0x00[0x9c];
+    CUnk0x004a6b10 m_place; // 0x9c
 };
 
+#pragma auto_inline(off)
 // Leaves the sets of one object for those of another.
 // FUNCTION: KNIGHTRIDER 0x004b72d0
 void CUnkSetMember::Unk0x004b72d0(CUnk0x004a6b10* p_place, CUnk0x004a6b10 p_next, int p_set)
@@ -271,6 +278,13 @@ void CUnkSetMember::Unk0x004b72d0(CUnk0x004a6b10* p_place, CUnk0x004a6b10 p_next
         reinterpret_cast<CUnkEntryRows*>(p_next.Unk0x004a6b10())
             ->Unk0x004b71b0(reinterpret_cast<int>(this), p_set);
     }
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004b7630
+void CUnkSetMember::Unk0x004b7630(CUnk0x004a6b10 p_next)
+{
+    Unk0x004b72d0(&m_place, p_next, 0);
 }
 
 class CUnk0x00509930 {

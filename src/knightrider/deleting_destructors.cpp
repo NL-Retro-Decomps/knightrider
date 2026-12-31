@@ -1222,6 +1222,7 @@ public:
     // VTABLE: KNIGHTRIDER 0x00614b4c
     class CGearAudioSource {
     public:
+        CGearAudioSource();
         virtual ~CGearAudioSource();
 
         DaviArray<CUnkGearSample*> m_samples; // 0x04
@@ -1239,6 +1240,11 @@ public:
 
     virtual ~CAudibleVehicleEngine();
 };
+
+// FUNCTION: KNIGHTRIDER 0x004fe740
+CAudibleVehicleEngine::CGearAudioSource::CGearAudioSource()
+{
+}
 
 
 

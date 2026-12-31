@@ -210,18 +210,17 @@ void CLeaf0x004c5830::Unk0x004c5830(CNode* p_unk)
     if (m_unk0x00 == (int)p_unk) m_unk0x00 = prev;;
 }
 
-class CLeaf0x004c5870 { // name guessed
+// A pointer that is passed by value.
+class CUnk0x004a6b10 {
 public:
-    CLeaf0x004c5870* Unk0x004c5870(CInt0* p_unk); // name guessed
+    CUnk0x004a6b10(const CUnk0x004a6b10& p_other);
 
-    int m_unk0x00; // name guessed
+    void* m_object;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c5870
-CLeaf0x004c5870* CLeaf0x004c5870::Unk0x004c5870(CInt0* p_unk)
+CUnk0x004a6b10::CUnk0x004a6b10(const CUnk0x004a6b10& p_other) : m_object(p_other.m_object)
 {
-    m_unk0x00 = p_unk->m_unk0x00;;
-    return this;
 }
 
 class CLeaf0x004c7860 { // name guessed

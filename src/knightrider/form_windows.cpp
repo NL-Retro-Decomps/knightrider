@@ -14,9 +14,9 @@ extern const float g_unk0x00613b5c;
 
 // Between CRaceMenuWindowBase and the form, with the classes in between left out. The class name is the
 // game's (from its RTTI). It has no destructor of its own: the form's destroys its strings.
-class CAppDbMenuWindowBase : public CRaceMenuWindowBase {
+class CAppMenuWindowBase : public CRaceMenuWindowBase {
 public:
-    CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+    CAppMenuWindowBase(int p_unk0, int p_unk1);
 
     char m_unk0x004[0x280];
     int m_unk0x284;
@@ -25,7 +25,16 @@ public:
     DaviString m_unk0x2a4;
     char m_unk0x2a8[0xc];
     DaviString m_unk0x2b4[3];
-    char m_unk0x2c0[0xc];
+    char m_unk0x2c0[0x4];
+};
+
+// VTABLE: KNIGHTRIDER 0x00616c20
+class CAppDbMenuWindowBase : public CAppMenuWindowBase {
+public:
+    CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+
+    int m_unk0x2c4;
+    int m_unk0x2c8;
 };
 
 // The class name is the game's (from its RTTI); the classes in between are left out.
@@ -1100,8 +1109,14 @@ CFormBackground::CFormBackground(int p_unk0, int p_unk1, int p_unk2)
 
 // not written yet, named so that the constructor of the form can be compared
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053ded0
+// STUB: KNIGHTRIDER 0x0053e180
+CAppMenuWindowBase::CAppMenuWindowBase(int p_unk0, int p_unk1)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0053ded0
 CAppDbMenuWindowBase::CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
+    : CAppMenuWindowBase(p_unk0, p_unk1), m_unk0x2c4(p_unk2), m_unk0x2c8(p_unk3)
 {
 }
 

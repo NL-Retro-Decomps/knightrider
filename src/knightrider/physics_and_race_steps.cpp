@@ -71,11 +71,44 @@ struct CUnkWindowApp {
 
 extern int g_unk0x0065a51c; // trivial_methods.cpp
 
+// The object it is called on is not used.
+class CUnkWindowCloser {
+public:
+    void Unk0x0047fa10();
+};
+
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0047fa10
-void Unk0x0047fa10()
+void CUnkWindowCloser::Unk0x0047fa10()
 {
     IMPORT_CALL(void(__stdcall*)(void*, int, int, int))
     (reinterpret_cast<CUnkWindowApp*>(g_unk0x0065a51c)->m_handle->m_window, 2, 0, 0);
+}
+#pragma auto_inline(on)
+
+struct CUnkCloserOwner {
+    char m_unk0x00[0x18];
+    CUnkWindowCloser* m_closer; // 0x18
+};
+
+struct CUnkCloserSource {
+    char m_unk0x00[0x08];
+    CUnkCloserOwner* m_owner; // 0x08
+};
+
+class CUnkCloseStep {
+public:
+    void Unk0x00414ef0(CUnkCloserSource* p_source);
+
+    char m_unk0x00[0x14];
+    bool m_done; // 0x14
+};
+
+// FUNCTION: KNIGHTRIDER 0x00414ef0
+void CUnkCloseStep::Unk0x00414ef0(CUnkCloserSource* p_source)
+{
+    m_done = true;
+    p_source->m_owner->m_closer->Unk0x0047fa10();
 }
 
 // LIBRARY: KNIGHTRIDER 0x0055ac26

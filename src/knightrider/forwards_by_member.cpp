@@ -140,19 +140,29 @@ public:
 
 class CUnkNamedListUser {
 public:
-    void Unk0x004f8f30(const DaviString& p_name);
+    const DaviString& Unk0x004f8f30(const DaviString& p_name);
+    void Unk0x004f8ee0(void* p_from, const DaviString& p_name);
 
     char m_unk0x00[0xdc];
     CUnkNamedList* m_list; // 0xdc
 };
 
-// Does not match yet: the argument is read after the test of the list.
+// The name that the list has for this one, or the name itself where there is no list.
 // FUNCTION: KNIGHTRIDER 0x004f8f30
-void CUnkNamedListUser::Unk0x004f8f30(const DaviString& p_name)
+const DaviString& CUnkNamedListUser::Unk0x004f8f30(const DaviString& p_name)
 {
-    if (m_list) {
-        m_list->Unk0x004efe00(p_name);
-    }
+    return m_list ? m_list->Unk0x004efe00(p_name) : p_name;
+}
+
+class CDaviGameObject {
+public:
+    void Unk0x004b7570(void* p_from, const DaviString& p_text); // scene_children.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f8ee0
+void CUnkNamedListUser::Unk0x004f8ee0(void* p_from, const DaviString& p_name)
+{
+    reinterpret_cast<CDaviGameObject*>(this)->Unk0x004b7570(p_from, Unk0x004f8f30(p_name));
 }
 
 class CUnkCameraState {

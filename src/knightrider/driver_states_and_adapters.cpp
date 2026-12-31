@@ -199,11 +199,74 @@ void CVehicleCoronaAdapter::Unk0x0050c260()
     m_car->m_body->m_lights->Unk0x005ff1e0(0);
 }
 
+struct CUnkCountedType {
+    const char* m_name;
+    const CUnkCountedType* m_base; // 0x04
+};
+
+// A node of the engine that is asked for its type.
+class CUnkCountedNode {
+public:
+    virtual void V00();
+    virtual const CUnkCountedType* GetType() const;
+
+    bool IsKindOf(const void* p_type) const
+    {
+        for (const CUnkCountedType* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+struct CUnkCountedGroup {
+    char m_unk0x00[0xe4];
+    CUnkCountedNode** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+inline CUnkCountedNode* AsCounted(const void* p_type, CUnkCountedNode* p_node)
+{
+    return p_node ? (p_node->IsKindOf(p_type) ? p_node : 0) : 0;
+}
+
+struct CUnkLinkOwner;
+int Unk0x005118d0(CUnkLinkOwner* p_owner); // tiny_methods3.cpp
+
+struct CUnkTextureNode {
+    void Unk0x00578d40(); // texture_change_check.cpp
+};
+
+class CUnkRtti;
+extern CUnkRtti g_unk0x0065ce40; // scene_collect.cpp: the type of a light
+extern int g_unk0x0065cdb0;      // name_links.cpp: the type of a group
+
 void Unk0x005117f0(int p_unk, int* p_first, int* p_second);
 
-// STUB: KNIGHTRIDER 0x005117f0
+// Counts the nodes of one type below a group and what is linked to them.
+// Does not match yet: the original tests the first cast once more.
+// FUNCTION: KNIGHTRIDER 0x005117f0
 void Unk0x005117f0(int p_unk, int* p_first, int* p_second)
 {
+    CUnkCountedGroup* group = reinterpret_cast<CUnkCountedGroup*>(p_unk);
+    for (unsigned int i = 0; i < group->m_count; i++) {
+        CUnkCountedNode* child = group->m_children[i];
+        if (child) {
+            CUnkCountedNode* found = AsCounted(&g_unk0x0065ce40, child);
+            if (found) {
+                ++*p_first;
+                *p_second += Unk0x005118d0(reinterpret_cast<CUnkLinkOwner*>(found));
+                reinterpret_cast<CUnkTextureNode*>(found)->Unk0x00578d40();
+            }
+            CUnkCountedNode* below = AsCounted(&g_unk0x0065cdb0, child);
+            if (below) {
+                Unk0x005117f0(reinterpret_cast<int>(below), p_first, p_second);
+            }
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x005117c0
