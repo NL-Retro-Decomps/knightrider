@@ -1,4 +1,4 @@
-// Functions that read and write files through the engine's NiFile, and three that work on the engine's objects.
+// Functions that read and write files through the engine's NiFile, and some that work on the engine's objects.
 // NiFile and CDaviGameState are the game's names (from its RTTI), the others are ours.
 
 #include <stddef.h>
@@ -268,62 +268,4 @@ int Unk0x005136e0(int p_unk0, CDaviRCPtr<CDaviGameState> p_node, int p_unk1, int
 int Unk0x00513690(CDaviRCPtr<CDaviGameState> p_node, int p_unk0, int p_unk1)
 {
     return Unk0x005136e0(0, p_node, p_unk0, p_unk1);
-}
-
-class CLeaf0x00423470 {
-public:
-    int Unk0x00423470(); // leaf_getters_50.cpp
-};
-
-struct CRefCounted;
-
-// A counted pointer.
-class CLeaf0x00490050 {
-public:
-    CLeaf0x00490050(CRefCounted* p_unk); // leaf_getters_100c.cpp
-
-    CRefCounted* m_object;
-};
-
-class CUnkSceneNode {
-public:
-    void Unk0x0056af70(float p_time, bool p_unk); // phantom_follow.cpp
-};
-
-class CUnkSceneNodeTimer {
-public:
-    void Unk0x0056b1f0(); // leaf_methods_three.cpp
-    void Unk0x0056b5b0(); // leaf_methods_three.cpp
-};
-
-bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_node); // start_position.cpp
-
-// The same function, with the pointer whose constructor is a call.
-typedef bool (*CUnkTakeOff)(CLeaf0x00490050 p_scene, CDaviGameState* p_node);
-
-class CUnkFormItem {
-public:
-    void Unk0x0049bdf0();
-    CUnkSceneNode* Node() const { return m_hasNode ? m_node : 0; }
-    CUnkSceneNodeTimer* Timer() const { return reinterpret_cast<CUnkSceneNodeTimer*>(Node()); }
-
-    char m_unk0x00[0x94];
-    bool m_hasNode;        // 0x94
-    CUnkSceneNode* m_node; // 0x98
-    char m_unk0x9c[0x254 - 0x9c];
-    CDaviRCPtr<CDaviGameState> m_part; // 0x254
-};
-
-// Takes the part off the scene and brings the scene up to date.
-// FUNCTION: KNIGHTRIDER 0x0049bdf0
-void CUnkFormItem::Unk0x0049bdf0()
-{
-    if (m_part.Get()) {
-        reinterpret_cast<CUnkTakeOff>(Unk0x0048deb0)(
-            reinterpret_cast<CRefCounted*>(reinterpret_cast<CLeaf0x00423470*>(this)->Unk0x00423470()), m_part.Get());
-        m_part = 0;
-    }
-    Node()->Unk0x0056af70(0.0f, true);
-    Timer()->Unk0x0056b1f0();
-    Timer()->Unk0x0056b5b0();
 }

@@ -62,11 +62,75 @@ public:
     void* m_target; // 0x38
 };
 
-void Unk0x004f0340(void* p_target, float p_value); // tree_and_type_steps.cpp
+void Unk0x004f0340(void* p_target, float p_value);
 
 // STUB: KNIGHTRIDER 0x004f00b0
 void CUnkShownValue::Unk0x004f00b0()
 {
+}
+
+// The run-time type of the scene graph's objects, a chain up to the root.
+struct CUnkWalkType {
+    const char* m_name;         // 0x00
+    const CUnkWalkType* m_base; // 0x04
+};
+
+struct CUnkWalkControl {
+    char m_unk0x00[0x50];
+    float m_value; // 0x50
+    int m_changes; // 0x54
+};
+
+class CUnkWalkThing {
+public:
+    virtual void v00();
+    virtual const CUnkWalkType* GetType();
+
+    CUnkWalkControl* Unk0x0056ae80(int p_kind);
+};
+
+class CUnkWalkGroup : public CUnkWalkThing {
+public:
+    char m_unk0x04[0xe4 - 0x04];
+    CUnkWalkThing** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_size; // 0xec
+};
+
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline bool IsWalkType(CUnkWalkThing* p_object, const void* p_type)
+{
+    for (const CUnkWalkType* type = p_object->GetType(); type; type = type->m_base) {
+        if (type == p_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkWalkThing* AsWalkType(const void* p_type, CUnkWalkThing* p_object)
+{
+    return p_object ? (IsWalkType(p_object, p_type) ? p_object : 0) : 0;
+}
+
+// FUNCTION: KNIGHTRIDER 0x004f0340
+void Unk0x004f0340(void* p_target, float p_value)
+{
+    CUnkWalkThing* thing = static_cast<CUnkWalkThing*>(p_target);
+    CUnkWalkControl* control = thing->Unk0x0056ae80(3);
+    if (control) {
+        control->m_value = p_value;
+        control->m_changes++;
+    }
+    CUnkWalkGroup* group = static_cast<CUnkWalkGroup*>(AsWalkType(&g_unk0x0065cdb0, thing));
+    if (group) {
+        for (unsigned int i = 0; i < group->m_size; i++) {
+            if (group->m_children[i]) {
+                Unk0x004f0340(group->m_children[i], p_value);
+            }
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0300

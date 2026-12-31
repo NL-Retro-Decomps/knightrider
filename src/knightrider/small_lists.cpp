@@ -6,8 +6,12 @@
 
 extern unsigned int g_unk0x00636f68[256];
 
+struct CUnkSoundBank {
+    void Unk0x004d7270(int p_quality, int* p_rate, int* p_bits, int* p_channels);
+};
+
 // FUNCTION: KNIGHTRIDER 0x004d7270
-void __stdcall Unk0x004d7270(int p_quality, int* p_rate, int* p_bits, int* p_channels)
+void CUnkSoundBank::Unk0x004d7270(int p_quality, int* p_rate, int* p_bits, int* p_channels)
 {
     switch (p_quality) {
     case 2:
