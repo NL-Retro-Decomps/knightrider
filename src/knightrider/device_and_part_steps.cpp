@@ -150,7 +150,6 @@ public:
 };
 
 // Turns a move of the mouse into the two axes, from the middle of the window.
-// Does not match yet: one register is loaded again in the original.
 // FUNCTION: KNIGHTRIDER 0x004c8e30
 void CUnkAxisWindow::Unk0x004c8e30(float p_x, float p_y)
 {
