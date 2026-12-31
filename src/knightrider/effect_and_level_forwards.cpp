@@ -115,16 +115,28 @@ void CUnkGameLevel::Unk0x004e7e50(int p_value)
     }
 }
 
+// LIKELY CRaceSoundManager: the destructor stores that class's table.
+// VTABLE: KNIGHTRIDER 0x00614018
 class CUnkScriptSpeaker {
 public:
     ~CUnkScriptSpeaker();
+    virtual void Unk0x004e7fe0();
+
+    void Unk0x004e83e0(); // script_speaker_reset.cpp
+
+    DaviArray<void*> m_items; // 0x04
+    char m_unk0x10[0x1c - 0x10];
+    DaviArray<void*> m_queue; // 0x1c
+    char m_unk0x28[0x4c - 0x28];
+    DaviString m_unk0x4c;
 };
 
 extern CUnkScriptSpeaker* g_unk0x0065bbf0;
 
-// STUB: KNIGHTRIDER 0x004e7f60
+// FUNCTION: KNIGHTRIDER 0x004e7f60
 CUnkScriptSpeaker::~CUnkScriptSpeaker()
 {
+    Unk0x004e83e0();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004e7fb0

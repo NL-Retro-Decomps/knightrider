@@ -18,10 +18,19 @@ struct CUnkGlobalList {
     int m_capacity;
 };
 
-struct CUnkOwnedEntry {
-    ~CUnkOwnedEntry(); // at 0x00481760
+struct CUnkSavePart {
+    void* m_data;               // 0x00
+    class CUnkSaveIndex* m_index; // 0x04
+    int m_unk0x08;
+};
 
-    char m_unk0x00[0x10];
+struct CUnkOwnedEntry {
+    ~CUnkOwnedEntry(); // at 0x00481760, in kind_and_state_steps.cpp
+
+    void* m_data;          // 0x00
+    CUnkSavePart* m_parts; // 0x04
+    int m_count;           // 0x08
+    int m_unk0x0c;
 };
 
 // The destructor of the items and the release of their memory are two calls.

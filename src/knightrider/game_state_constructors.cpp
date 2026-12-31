@@ -640,3 +640,54 @@ bool CUnkPressedControl::Unk0x00492a60(void* p_first, CUnkPressEvent* p_event, i
     }
     return false;
 }
+
+struct CUnkNextLevel {
+    char m_unk0x00[0x3ac];
+    int* m_kind; // 0x3ac
+};
+
+struct CUnkNextInfo {
+    char m_unk0x00[8];
+    CUnkNextLevel* m_level; // 0x08
+};
+
+class CAppGameStateSimGame : public CAppGameState {
+public:
+    CAppGameStateSimGame(CUnkNextInfo* p_info);
+
+    char m_unk0x2c[0x15c - 0x2c];
+};
+
+void Unk0x004190a0(CUnkNextLevel* p_level, void* p_unk);
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004190a0
+void Unk0x004190a0(CUnkNextLevel* p_level, void* p_unk)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkStateScreen {
+public:
+    void Unk0x00414d10(void* p_unk);
+};
+
+// Goes on to the state that belongs to the kind of the level.
+// FUNCTION: KNIGHTRIDER 0x00414d10
+void CUnkStateScreen::Unk0x00414d10(void* p_unk)
+{
+    CUnkNextInfo* info = static_cast<CUnkNextInfo*>(p_unk);
+    CUnkNextLevel* level = info->m_level;
+    switch (*level->m_kind) {
+    case 0:
+    case 1:
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)
+            ->Unk0x004be8a0(12, reinterpret_cast<CUnkHeld*>(new CAppGameStateGame));
+        break;
+    case 2:
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)
+            ->Unk0x004be8a0(12, reinterpret_cast<CUnkHeld*>(new CAppGameStateSimGame(info)));
+        break;
+    }
+    Unk0x004190a0(level, reinterpret_cast<char*>(info->m_level) + 0x7c);
+}

@@ -284,20 +284,74 @@ public:
     virtual void v00();
     virtual void v01();
     virtual void Unk0x08(int p_unk0, int p_unk1);
+
+    char m_unk0x04[0xc0 - 0x04];
+    class CUnkShapeWorld* m_world; // 0xc0
 };
 
-CUnkMade* __stdcall Unk0x004d0ee0(int p_kind);
+class CDaviIniFile;
 
-// STUB: KNIGHTRIDER 0x004d0ee0
-CUnkMade* __stdcall Unk0x004d0ee0(int p_kind)
+// The original calls this Add, which it shares with other lists of pointers.
+template <>
+class DaviArray<CDaviIniFile*> {
+public:
+    void Add(CDaviIniFile* const& p_item);
+
+    CDaviIniFile** m_items; // 0x00
+    int m_count;            // 0x04
+    int m_capacity;         // 0x08
+};
+
+class CUnkMadeKind {
+public:
+    virtual CUnkMade* Make();
+
+    DaviString m_name; // 0x04
+};
+
+// What was made, and the kinds it can make.
+struct CUnkMadeRows {
+    int Find(const DaviString& p_name) const
+    {
+        int count = m_kindCount;
+        for (int i = 0; i < count; i++) {
+            if (_strcmpi(m_kinds[i]->m_name.Text(), p_name.Text()) == 0) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    CUnkMade* Make(const DaviString& p_name) const { return m_kinds[Find(p_name)]->Make(); }
+
+    DaviArray<CDaviIniFile*> m_made; // 0x00
+    CUnkMadeKind** m_kinds;          // 0x0c
+    int m_kindCount;                 // 0x10
+};
+
+class CUnkShapeWorld {
+public:
+    CUnkMade* Unk0x004d0ee0(const DaviString& p_name);
+    CUnkMade* Unk0x004d0f50(const DaviString& p_name, int p_unk0, int p_unk1);
+
+    char m_unk0x00[0x18];
+    CUnkMadeRows m_rows; // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d0ee0
+CUnkMade* CUnkShapeWorld::Unk0x004d0ee0(const DaviString& p_name)
 {
-    return 0;
+    CDaviIniFile* made = reinterpret_cast<CDaviIniFile*>(m_rows.Make(p_name));
+    m_rows.m_made.Add(made);
+    CUnkMade* last = reinterpret_cast<CUnkMade*>(m_rows.m_made.m_items[m_rows.m_made.m_count - 1]);
+    last->m_world = this;
+    return last;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d0f50
-CUnkMade* __stdcall Unk0x004d0f50(int p_kind, int p_unk0, int p_unk1)
+CUnkMade* CUnkShapeWorld::Unk0x004d0f50(const DaviString& p_name, int p_unk0, int p_unk1)
 {
-    CUnkMade* made = Unk0x004d0ee0(p_kind);
+    CUnkMade* made = Unk0x004d0ee0(p_name);
     made->Unk0x08(p_unk0, p_unk1);
     return made;
 }

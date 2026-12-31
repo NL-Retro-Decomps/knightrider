@@ -160,8 +160,5 @@ bool CDaviIniFileSystem::Close(const char* p_name)
 // TEMPLATE: KNIGHTRIDER 0x004ddb50
 // DaviArray<CDaviRCPtr<CDaviIniRawTextEntry> >::Insert
 
-// TEMPLATE: KNIGHTRIDER 0x00517fb0
-// DaviArray<CDaviIniFile *>::Add
-
 // TEMPLATE: KNIGHTRIDER 0x004a88d0
 // DaviArray<CDaviIniFile *>::Remove

@@ -658,16 +658,15 @@ CLeaf0x00481750* CLeaf0x00481750::Unk0x00481750()
 
 class CLeaf0x00490050 { // name guessed
 public:
-    CLeaf0x00490050* Unk0x00490050(CRefCounted* p_unk); // name guessed
+    CLeaf0x00490050(CRefCounted* p_unk); // name guessed
 
     CRefCounted* m_unk0x00; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x00490050
-CLeaf0x00490050* CLeaf0x00490050::Unk0x00490050(CRefCounted* p_unk)
+CLeaf0x00490050::CLeaf0x00490050(CRefCounted* p_unk)
 {
     m_unk0x00 = p_unk;
     if (p_unk) p_unk->m_unk0x04++;;
-    return this;
 }
 

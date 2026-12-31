@@ -50,15 +50,18 @@ void* __cdecl Unk0x00428890()
     return (void*)0x659658;
 }
 
+extern int g_unk0x0065caa8; // kind_and_state_steps.cpp
+extern int g_unk0x0065d0b0;
+
 // FUNCTION: KNIGHTRIDER 0x004e2a30
 void* __cdecl Unk0x004e2a30()
 {
-    return (void*)0x65d0b0;
+    return &g_unk0x0065d0b0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ff870
 void* __cdecl Unk0x004ff870()
 {
-    return (void*)0x65caa8;
+    return &g_unk0x0065caa8;
 }
 
