@@ -35,7 +35,7 @@ public:
     virtual void Unk0x14(int p_unk1, int p_unk2);
     virtual void Unk0x18(int p_unk1, int p_unk2);
 
-    void Unk0x004ccf60();
+    void Unk0x004ccf60(); // body_refresh.cpp
 
     void Refresh()
     {
@@ -101,10 +101,6 @@ void CUnkSceneNode::Unk0x0056af70(float p_time, bool p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004ccf60
-void CUnkFollowedBody::Unk0x004ccf60()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004bb1f0

@@ -197,6 +197,18 @@ public:
 
 class CAppMenuWindowBase;
 
+class CUnk0x004a6b10 {
+public:
+    CUnk0x004a6b10(const CUnk0x004a6b10& p_other); // leaf_getters_100c.cpp
+
+    void* m_object;
+};
+
+class CUnkSetMember {
+public:
+    void Unk0x004b72d0(CUnk0x004a6b10* p_place, CUnk0x004a6b10 p_next, int p_set); // kind_and_state_steps.cpp
+};
+
 // A pointer to a window that is passed as a value of a class.
 class CUnkWindowRef {
 public:
@@ -349,9 +361,12 @@ void CAppMenuWindowBase::Unk0x0053e500(CFormBaseRequester* p_requester)
         *reinterpret_cast<CUnkRequestData*>(reinterpret_cast<char*>(this) + 0x294));
 }
 
-// STUB: KNIGHTRIDER 0x004b77c0
+// FUNCTION: KNIGHTRIDER 0x004b77c0
 void CFormBaseRequester::Unk0x004b77c0(CUnkWindowRef p_window)
 {
+    reinterpret_cast<CUnkSetMember*>(this)->Unk0x004b72d0(
+        reinterpret_cast<CUnk0x004a6b10*>(reinterpret_cast<char*>(this) + 0xb0),
+        reinterpret_cast<CUnk0x004a6b10&>(p_window), 2);
 }
 #pragma auto_inline(on)
 

@@ -129,7 +129,7 @@ __forceinline void DestroyPhysics(CDaviGameObjectPhysics* p_physics)
 // The base, named after its destructor.
 class CUnkBase0x005294a0 {
 public:
-    virtual ~CUnkBase0x005294a0(); // at 0x005294a0
+    virtual ~CUnkBase0x005294a0(); // game_object_ends.cpp
 
     char m_unk0x04[0xc4 - 4];
 };
@@ -149,11 +149,6 @@ public:
 };
 
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x005294a0
-CUnkBase0x005294a0::~CUnkBase0x005294a0()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00529340
 CAppGameObjectDedicated::~CAppGameObjectDedicated()

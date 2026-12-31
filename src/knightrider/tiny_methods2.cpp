@@ -654,7 +654,7 @@ bool CUnkIdList::Unk0x00505410(int p_id) const
 
 class CUnkTwoSwitches {
 public:
-    int Unk0x00506050() const;
+    bool Unk0x00506050() const;
 
     char m_unk0x00[0x10c];
     bool m_first; // 0x10c
@@ -663,7 +663,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00506050
-int CUnkTwoSwitches::Unk0x00506050() const
+bool CUnkTwoSwitches::Unk0x00506050() const
 {
     return m_first && m_second;
 }

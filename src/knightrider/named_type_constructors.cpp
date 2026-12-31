@@ -254,7 +254,7 @@ CDaviGameObjectSPOStartEndType::CDaviGameObjectSPOStartEndType() : CDaviGameObje
 class CDaviGameObjectSPOStartEnd : public CDaviGameObjectWithPhysics {
 public:
     CDaviGameObjectSPOStartEnd(void* p_unk, CDaviGameObjectSPOStartEndType* p_type);
-    virtual ~CDaviGameObjectSPOStartEnd() { }
+    virtual ~CDaviGameObjectSPOStartEnd(); // game_object_ends.cpp
 
 private:
     CUnkIpionMember m_unk0x00dc;
