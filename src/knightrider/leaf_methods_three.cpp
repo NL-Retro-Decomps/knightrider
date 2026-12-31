@@ -1275,23 +1275,32 @@ int CUnkDistanceGauge::Unk0x00515f80(const CUnkBall* p_ball) const
 struct CUnkRingLink {
     int m_unk0x00;
     int m_to; // 0x04
+    int m_unk0x08;
+    float m_unk0x0c;
 };
 
 struct CUnkRingItem {
     char m_unk0x00[0x1c];
     CUnkRingLink* m_link; // 0x1c
-    char m_unk0x20[0x44 - 0x20];
-    int m_steps; // 0x44
+    char m_unk0x20[0x40 - 0x20];
+    int m_stepsBack; // 0x40
+    int m_steps;     // 0x44
+    float m_unk0x48;
 };
 
 class CUnkRing {
 public:
+    void Unk0x004aecf0();
+    void Unk0x004aed90();
+    void Unk0x004aee70();
     void Unk0x004aef30();
     bool Passes(int p_from, int p_to, int p_index) const;
 
     char m_unk0x00[0x08];
     CUnkRingItem** m_items; // 0x08
     int m_count;            // 0x0c
+    char m_unk0x10[0xa8 - 0x10];
+    int m_most; // 0xa8
 };
 
 inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
@@ -1327,6 +1336,44 @@ void CUnkRing::Unk0x004aef30()
                     }
                 }
             }
+        }
+    }
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004aed90
+void CUnkRing::Unk0x004aed90()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004aee70
+void CUnkRing::Unk0x004aee70()
+{
+}
+#pragma auto_inline(on)
+
+// Works out the steps of all items again. No item is further away than there are items.
+// FUNCTION: KNIGHTRIDER 0x004aecf0
+void CUnkRing::Unk0x004aecf0()
+{
+    float value = 0.0f;
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_link) {
+            value = m_items[i]->m_link->m_unk0x0c;
+        }
+        m_items[i]->m_unk0x48 = value;
+        m_items[i]->m_stepsBack = m_most;
+        m_items[i]->m_steps = m_most;
+    }
+    Unk0x004aed90();
+    Unk0x004aee70();
+    Unk0x004aef30();
+    for (int j = 0; j < m_count; j++) {
+        if (m_items[j]->m_stepsBack > m_count) {
+            m_items[j]->m_stepsBack = m_count;
+        }
+        if (m_items[j]->m_steps > m_count) {
+            m_items[j]->m_steps = m_count;
         }
     }
 }

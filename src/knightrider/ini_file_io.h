@@ -19,6 +19,7 @@ public:
     virtual bool IsGood();                                         // vtable+0x04
     virtual unsigned int Read(void* p_buffer, unsigned int p_size);        // vtable+0x08
     virtual unsigned int Write(const void* p_buffer, unsigned int p_size); // vtable+0x0c
+    int Unk0x00569220();                                           // LIKELY the size of the file
 
 private:
     char m_unknown[0x20]; // 0x04

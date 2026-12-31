@@ -104,12 +104,44 @@ public:
     int m_unk0x30;            // 0x30
 };
 
+class CUnkOwnCounted {
+public:
+    void Unk0x00403d90(); // tiny_calls.cpp: releases
+};
+
+// A counted pointer to an object of the engine.
+struct CUnkCountedPart {
+    ~CUnkCountedPart()
+    {
+        if (m_object) {
+            m_object->Unk0x00403d90();
+        }
+    }
+
+    CUnkOwnCounted* m_object; // 0x00
+};
+
 // Its constructor is at 0x0048f090, in small_families.cpp.
 class CUnk0x0048f090 {
 public:
     CUnk0x0048f090();
+    ~CUnk0x0048f090() { Empty(); }
 
-    char m_unk0x00[0x18];
+    void Empty() { DropAll(); }
+    void DropAll() { Clear(); }
+    void Clear()
+    {
+        DestroyItems(m_items, m_items + m_count);
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    CUnkCountedPart* m_items; // 0x00
+    int m_count;              // 0x04
+    int m_capacity;           // 0x08
+    int m_unk0x0c[3];
 };
 
 // The type of an object that takes part in the physics. Without a name it is called Physics.
@@ -118,7 +150,6 @@ class CDaviGameObjectWithPhysicsType : public CDaviGameObjectType {
 public:
     CDaviGameObjectWithPhysicsType();
     CDaviGameObjectWithPhysicsType(const DaviString& p_name);
-    virtual ~CDaviGameObjectWithPhysicsType();
 
     CUnk0x0048f090 m_physics; // 0x34
     bool m_unk0x4c;           // 0x4c

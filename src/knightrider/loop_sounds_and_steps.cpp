@@ -129,7 +129,7 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
 class CUnkStepLoader {
 public:
     bool Unk0x00553440(const DaviString& p_path);
-    bool Unk0x00553560(const DaviString& p_path, DaviString* p_text);
+    bool Unk0x00553560(const DaviString& p_path, DaviString* p_text); // file_stream_steps.cpp
     bool Unk0x005535d0(DaviString* p_text);
     bool Unk0x00553d10();
     bool Unk0x00555260();
@@ -139,12 +139,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00553560
-bool CUnkStepLoader::Unk0x00553560(const DaviString& p_path, DaviString* p_text)
-{
-    return false;
-}
-
 // STUB: KNIGHTRIDER 0x005535d0
 bool CUnkStepLoader::Unk0x005535d0(DaviString* p_text)
 {

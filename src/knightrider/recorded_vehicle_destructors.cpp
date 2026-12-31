@@ -35,7 +35,7 @@ public:
 
 class CVehicleMotionRecorder {
 public:
-    void Unk0x00439830(int p_unk); // motion_recorder_and_casts.cpp
+    void Unk0x00439830(const DaviString& p_name); // motion_recorder_and_casts.cpp
     CVehicleMotionRecorder(); // leaf_constructors_engine.cpp
     virtual ~CVehicleMotionRecorder();
     virtual void Unk0x04(int p_first, void* p_second); // name guessed
@@ -206,7 +206,7 @@ void CRecordedVehicle::Unk0x0043a2d0()
 {
     if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x59c)) {
         reinterpret_cast<CUnk0x00439800*>(&m_unk0x598)->Unk0x00439800();
-        m_unk0x598.Unk0x00439830(reinterpret_cast<int>(&m_unk0x594));
+        m_unk0x598.Unk0x00439830(*reinterpret_cast<const DaviString*>(&m_unk0x594));
     }
 }
 

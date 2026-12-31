@@ -150,6 +150,9 @@ CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType(const DaviString&
 {
 }
 
+// SYNTHETIC: KNIGHTRIDER 0x004bdfe0
+// CDaviGameObjectWithPhysicsType::`scalar deleting destructor'
+
 // FUNCTION: KNIGHTRIDER 0x004be080
 CDaviGameObjectWithPhysicsType::CDaviGameObjectWithPhysicsType()
     : CDaviGameObjectType("Physics"), m_unk0x4c(true)

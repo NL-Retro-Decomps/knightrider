@@ -1183,11 +1183,6 @@ CEffectParticle::~CEffectParticle()
 // SYNTHETIC: KNIGHTRIDER 0x004f2eb0
 // CEffectParticle::`scalar deleting destructor'
 
-class CUnkOwnCounted {
-public:
-    void Unk0x00403d90();
-};
-
 struct CUnkTrailRef {
     ~CUnkTrailRef()
     {
