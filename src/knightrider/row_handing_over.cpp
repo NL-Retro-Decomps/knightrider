@@ -78,6 +78,6 @@ void CUnkPhysicsHandingOver::Unk0x004be320(CUnkHandOverTarget* p_target)
         for (int i = 0; i < m_row.Count(); i++) {
             Unk0x0048ea80(m_row[i].Get(), where);
         }
-        m_row.Clear(true);
     }
+    m_row.Clear(true);
 }

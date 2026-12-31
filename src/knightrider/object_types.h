@@ -43,6 +43,14 @@ public:
     CUnk0x004dd960();
     ~CUnk0x004dd960()
     {
+        Empty();
+    }
+
+    // The steps are LIKELY: with this many, the compiler stops putting the calls in place where the original does.
+    void Empty() { DropAll(); }
+    void DropAll() { Clear(); }
+    void Clear()
+    {
         DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
