@@ -2,9 +2,13 @@
 // CTriStrip, NiTriStrips, CDaviGameObject, CDaviGameObjectSun and CDaviGameObjectSunType are the game's names
 // (from its RTTI), the others are ours.
 
-#include <typeinfo.h>
-
 #include "davi_string.h"
+
+// What typeid gives, as far as it is used. The compiler's own header needs one that not every copy has.
+class type_info {
+public:
+    const char* name() const;
+};
 
 unsigned short* Unk0x004ff880(unsigned int p_count); // handlers_and_factories.cpp
 
