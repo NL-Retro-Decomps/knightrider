@@ -2255,9 +2255,6 @@ public:
     char m_text[4]; // 0x21c
 };
 
-#pragma auto_inline(off)
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x0049ae80
 void CUnkShownThing::Unk0x0049ae80(int p_unused)
 {
@@ -8175,13 +8172,6 @@ public:
     char m_unk0x4c[0x58 - 0x4c];
     int m_current; // 0x58
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051ce80
-void CUnkStatePicker::Unk0x0051ce80(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0053c5a0
 void CUnkStatePicker::Unk0x0053c5a0(int p_unk)

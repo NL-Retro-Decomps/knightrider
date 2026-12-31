@@ -291,13 +291,6 @@ private:
     void Unk0x004d19e0();
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d19e0
-void CRayCastWheelInfo::Unk0x004d19e0()
-{
-}
-#pragma auto_inline(on)
-
 struct CUnkTouchingCar {
     char m_unk0x00[0xd8];
     CRayCastWheelInfo* m_wheels[4]; // 0xd8

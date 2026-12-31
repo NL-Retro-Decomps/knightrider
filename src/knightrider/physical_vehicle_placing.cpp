@@ -80,18 +80,6 @@ public:
     int m_wheelCount; // 0x1b4
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ccd80
-void CPhysicalObject::Unk0x004ccd80(const CUnkVector& p_place, const CUnkVector& p_angles)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004cce80
-void CPhysicalObject::Unk0x004cce80(const CUnkVector& p_place, const CUnkTurn& p_turn)
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004cdbf0
 void CPhysicalVehicle::Unk0x004cdbf0(const CUnkVector& p_place, const CUnkVector& p_angles)
 {
