@@ -8,16 +8,45 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
-class CFixedProperty;
+// Released as its deleting destructor has it elsewhere (0x0043c3d0): the count is marked here.
+class CFixedProperty : public CDaviRC {
+public:
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+};
+
+// The call of the item's destructor lies further in than the compiler puts code in place; these steps stand for
+// that.
+inline void DestroyDeeper0(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CDaviRCPtr<CFixedProperty>();
+    }
+}
+inline void DestroyDeeper1(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper0(p_from, p_end);
+}
+inline void DestroyDeeper2(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper1(p_from, p_end);
+}
+inline void DestroyDeeper3(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper2(p_from, p_end);
+}
+template <>
+inline void DestroyItems<CDaviRCPtr<CFixedProperty> >(CDaviRCPtr<CFixedProperty>* p_from, CDaviRCPtr<CFixedProperty>* p_end)
+{
+    DestroyDeeper3(p_from, p_end);
+}
 
 // Its destructor is called, not put in place.
-template <>
-class CDaviRCPtr<CFixedProperty> {
-public:
-    ~CDaviRCPtr();
-
-    CFixedProperty* m_object; // 0x00
-};
 
 // A thing that counts the pointers to it and deletes itself without marking the count first.
 class CUnkShared {
