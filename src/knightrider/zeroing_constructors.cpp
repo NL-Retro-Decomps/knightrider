@@ -2,6 +2,7 @@
 // RTTI). The base classes written here only stand for where the member is set, and their names are ours.
 
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 class CUnk0x004127d0 : public CDaviRC {};
 
@@ -16,23 +17,35 @@ CDaviGameObjectVizInfo::CDaviGameObjectVizInfo()
 {
 }
 
-class CUnk0x004da5b0 {
+class CUnkRefProp : public CDaviRC {
 public:
-    CUnk0x004da5b0() { m_unk0x04 = 0; }
-    virtual ~CUnk0x004da5b0();
-
-    int m_unk0x04;
+    int m_unk0x08; // 0x08
 };
 
 // VTABLE: KNIGHTRIDER 0x00613b28
-class CDaviObjectWithRefProp : public CUnk0x004da5b0 {
+class CDaviObjectWithRefProp : public CDaviObjectVirtual {
 public:
     CDaviObjectWithRefProp();
+    virtual ~CDaviObjectWithRefProp();
+
+    CDaviRCPtr<CUnkRefProp> m_prop; // 0x04
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004da5c0
+// CDaviObjectWithRefProp::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004da5b0
 CDaviObjectWithRefProp::CDaviObjectWithRefProp()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x004da640
+CDaviObjectWithRefProp::~CDaviObjectWithRefProp()
+{
+    if (m_prop.Get()) {
+        m_prop->m_unk0x08 = 0;
+        m_prop = 0;
+    }
 }
 
 class CUnk0x00532140 : public CDaviRC {};

@@ -112,3 +112,34 @@ CUnkObject0x0052ece0::CUnkObject0x0052ece0(int p_unk, void* p_owner)
     : CUnkObject0x0052e9e0(p_unk, p_owner), m_unk0x11c(false), m_unk0x124(false), m_unk0x128(99999.0f), m_unk0x12c("")
 {
 }
+
+struct CUnkWheelPoint {
+    CUnkWheelPoint() {}
+    CUnkWheelPoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// VTABLE: KNIGHTRIDER 0x006133cc
+class CGOPhysicalVehicle : public CDaviGameObjectPhysics {
+public:
+    CGOPhysicalVehicle();
+    virtual ~CGOPhysicalVehicle();
+
+    CUnkWheelPoint m_wheels[4]; // 0x18
+    DaviString m_unk0x48;
+    DaviString m_unk0x4c;
+    int m_unk0x50;
+    int m_unk0x54;
+    bool m_unk0x58;
+};
+
+// FUNCTION: KNIGHTRIDER 0x004c0560
+CGOPhysicalVehicle::CGOPhysicalVehicle() : m_unk0x4c(""), m_unk0x50(4), m_unk0x54(0), m_unk0x58(false)
+{
+    for (int i = 0; i < 4; i++) {
+        m_wheels[i] = CUnkWheelPoint(0, 0, 0);
+    }
+}

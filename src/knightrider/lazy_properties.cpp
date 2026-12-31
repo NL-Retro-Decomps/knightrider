@@ -228,3 +228,80 @@ CUnkPropertyC* CUnkPropertyOwnerC::Unk0x004f2970()
     }
     return m_unk0x54;
 }
+
+// The same members as CUnkNiProperty. Here the flags are written after the table.
+class CUnkFlagsAtEnd : public CUnkNiBase {
+public:
+    unsigned short m_flags; // 0x14
+};
+
+// VTABLE: KNIGHTRIDER 0x00610ef8
+class NiWireframeProperty : public CUnkFlagsAtEnd {
+public:
+    NiWireframeProperty();
+    virtual ~NiWireframeProperty();
+
+    void Toggle() { SetOn(!(m_flags & 1)); }
+    void SetOn(bool p_on)
+    {
+        if (p_on) {
+            m_flags |= 1;
+        } else {
+            m_flags &= ~1;
+        }
+    }
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0048a270
+NiWireframeProperty::NiWireframeProperty()
+{
+    m_flags = 0;
+}
+#pragma auto_inline(on)
+
+class CUnkPlain;
+
+class CUnk0x00517f80 {
+public:
+    void Unk0x00517f80(CUnkPlain* p_value); // leaf_methods_assignments.cpp
+
+    NiWireframeProperty* m_object;
+};
+
+class CUnk0x0048a1d0 {
+public:
+    void Unk0x0048a1d0(); // passing_on_values.cpp
+};
+
+class CUnkSceneNodeTimer {
+public:
+    void Unk0x0056b1f0(); // leaf_methods_three.cpp
+};
+
+class CUnkWireOwner {
+public:
+    void Unk0x0048a200();
+
+    char m_unk0x00[0x08];
+    CUnkSceneNodeTimer* m_node; // 0x08
+    char m_unk0x0c[0x20 - 0x0c];
+    CUnk0x00517f80 m_wire; // 0x20
+};
+
+// Switches the drawing of lines only, and makes the property for it the first time.
+// FUNCTION: KNIGHTRIDER 0x0048a200
+void CUnkWireOwner::Unk0x0048a200()
+{
+    if (!m_wire.m_object) {
+        m_wire.Unk0x00517f80(reinterpret_cast<CUnkPlain*>(new NiWireframeProperty));
+        reinterpret_cast<CUnkPropertyA*>(m_wire.m_object)->Unk0x004bf8f0(false, 0);
+        reinterpret_cast<CUnk0x0048a1d0*>(this)->Unk0x0048a1d0();
+    }
+    if (m_wire.m_object) {
+        m_wire.m_object->Toggle();
+        if (m_node) {
+            m_node->Unk0x0056b1f0();
+        }
+    }
+}

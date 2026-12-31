@@ -16,10 +16,27 @@ struct CUnkVector {
     float m_z; // 0x08
 };
 
+// Four numbers, of which a rotation only uses three.
+struct CUnkColumn {
+    CUnkColumn(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x; // 0x00
+    float m_y; // 0x04
+    float m_z; // 0x08
+    float m_w; // 0x0c
+};
+
 struct CUnkTurn {
     CUnkTurn() {}
 
     CUnkVector Unk0x005b2e00(const CUnkVector& p_point) const;
+    void SetColumn(int p_column, const CUnkColumn& p_values)
+    {
+        Set(0, p_column, p_values.m_x);
+        Set(1, p_column, p_values.m_y);
+        Set(2, p_column, p_values.m_z);
+    }
+    void Set(int p_row, int p_column, float p_value) { m_entry[p_row][p_column] = p_value; }
     void Unk0x005b3860(float p_x, float p_y, float p_z);
     CUnkTurn Unk0x005b2c70(const CUnkTurn& p_other) const;
     void Unk0x005b2b60(float p_angle);
@@ -29,7 +46,25 @@ struct CUnkTurn {
     float m_entry[3][3]; // 0x00
 };
 
-CUnkTurn Unk0x004d1670(const void* p_place);
+// Three rows of four numbers.
+struct CUnkPlaceRows {
+    float m_entry[3][4]; // 0x00
+};
+
+#pragma auto_inline(off)
+// The rotation in a place, which has a fourth number in each row.
+// FUNCTION: KNIGHTRIDER 0x004d1670
+CUnkTurn Unk0x004d1670(const void* p_place)
+{
+    const CUnkPlaceRows* rows = static_cast<const CUnkPlaceRows*>(p_place);
+    CUnkTurn turn;
+    turn.SetColumn(0, CUnkColumn(rows->m_entry[0][0], rows->m_entry[1][0], rows->m_entry[2][0]));
+    turn.SetColumn(1, CUnkColumn(rows->m_entry[0][1], rows->m_entry[1][1], rows->m_entry[2][1]));
+    turn.SetColumn(2, CUnkColumn(rows->m_entry[0][2], rows->m_entry[1][2], rows->m_entry[2][2]));
+    return turn;
+}
+#pragma auto_inline(on)
+
 CUnkVector operator*(const CUnkVector& p_vector, const CUnkTurn& p_turn); // body_state_copying.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004cbc50

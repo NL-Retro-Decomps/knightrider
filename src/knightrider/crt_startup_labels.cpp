@@ -52,3 +52,10 @@
 // LIKELY: the arguments are those of _access.
 // LIBRARY: KNIGHTRIDER 0x00557ec6
 // __access
+
+// The two halves of typeid(*object).name(). LIKELY, from how they are called.
+// LIBRARY: KNIGHTRIDER 0x005575f0
+// ___RTtypeid
+
+// LIBRARY: KNIGHTRIDER 0x00559cfc
+// ?name@type_info@@QBEPBDXZ
