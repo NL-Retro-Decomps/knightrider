@@ -6976,11 +6976,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004273e0
-void CUnkTrailKeeper::Unk0x004273e0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x004274e0
 void CUnkTrailKeeper::Unk0x004274e0(int p_unk)
 {
@@ -9238,7 +9233,7 @@ CDaviGameObjectCinematicDirector* CUnkDirectorMaker::Unk0x00420060(int p_unused)
 class CUnkPlayingName {
 public:
     bool Unk0x0052e0d0();
-    void Unk0x0052e0e0();
+    int Unk0x0052e0e0(); // display_choice_lookup.cpp
     void Set(const DaviString& p_name) { m_name = p_name; }
 
     DaviString m_name; // 0x00
@@ -9280,10 +9275,6 @@ bool CUnkPlayingName::Unk0x0052e0d0()
     return reinterpret_cast<CUnkWantedDisplay*>(this)->Unk0x0052dff0() == 0;
 }
 
-// STUB: KNIGHTRIDER 0x0052e0e0
-void CUnkPlayingName::Unk0x0052e0e0()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00415120
