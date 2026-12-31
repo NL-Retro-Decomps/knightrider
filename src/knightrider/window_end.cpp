@@ -170,5 +170,5 @@ CDaviMenuWindow::~CDaviMenuWindow()
 {
 }
 
-// SYNTHETIC: KNIGHTRIDER 0x004a5740
+// SYNTHETIC: KNIGHTRIDER 0x004a55d0
 // CDaviMenuWindow::`scalar deleting destructor'
