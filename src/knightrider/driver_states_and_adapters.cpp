@@ -1,5 +1,6 @@
 // What a driver decides about its state, the adapter of a vehicle's coronas and a few factories of a vehicle's
-// parts. CHumanVehicleDriver, CVehicleCoronaAdapter and CGeneralVehicle are the game's names (from its RTTI); the
+// parts. CHumanVehicleDriver, CVehicleCoronaAdapter, CGeneralVehicle and CGOPhysicalVehicle are the game's names
+// (from its RTTI); the
 // other names and all members are ours.
 
 #include <math.h>
@@ -288,23 +289,23 @@ public:
     void Unk0x004c0830(DaviString p_title, int p_value); // tiny_calls2.cpp
 };
 
-class CUnkVehiclePart0x004c0560 {
+class CGOPhysicalVehicle {
 public:
-    CUnkVehiclePart0x004c0560();
+    CGOPhysicalVehicle();
 
     char m_unk0x00[0x5c];
 };
 
 class CGeneralVehicle {
 public:
-    CUnkVehiclePart0x004c0560* Unk0x0050fc20(CUnkVehicleDescription* p_description, int p_unk);
+    CGOPhysicalVehicle* Unk0x0050fc20(CUnkVehicleDescription* p_description, int p_unk);
     CUnkVehiclePart0x004fb970* Unk0x0050fc60(CUnkVehicleDescription* p_description, int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050fc20
-CUnkVehiclePart0x004c0560* CGeneralVehicle::Unk0x0050fc20(CUnkVehicleDescription* p_description, int p_unk)
+CGOPhysicalVehicle* CGeneralVehicle::Unk0x0050fc20(CUnkVehicleDescription* p_description, int p_unk)
 {
-    CUnkVehiclePart0x004c0560* part = new CUnkVehiclePart0x004c0560;
+    CGOPhysicalVehicle* part = new CGOPhysicalVehicle;
     reinterpret_cast<CUnkTitled*>(part)->Unk0x004c0830(p_description->m_name, p_description->m_volume);
     return part;
 }

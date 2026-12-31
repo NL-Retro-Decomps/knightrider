@@ -129,14 +129,46 @@ struct CUnkMesh {
     CUnkMeshData* m_data; // 0xe8
 };
 
+struct CUnkShapePoint {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// The engine's own.
+class CUnkBound {
+public:
+    void Unk0x005b5e60(int p_count, const CUnkShapePoint* p_points);
+
+    char m_unk0x00[0x10];
+};
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x005b5e60
+// CUnkBound::Unk0x005b5e60
+
+void CUnkBound::Unk0x005b5e60(int p_count, const CUnkShapePoint* p_points)
+{
+}
+#pragma auto_inline(on)
+
+class CUnk0x00482a70 {
+public:
+    void Unk0x00482a70(); // leaf_methods_timing.cpp
+};
+
 class C2DShape {
 public:
     C2DShape(); // leaf_constructors.cpp
     virtual ~C2DShape();
     bool Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk);
     void Unk0x00482b10(bool p_free);
+    void Unk0x00482640();
 
-    char m_unk0x04[0x44 - 0x04];
+    char m_unk0x04[0x24 - 0x04];
+    DaviArray<CUnkShapePoint> m_points; // 0x24
+    int m_todo;                         // 0x30: a bit for each of the measures to take
+    CUnkBound m_bound;                  // 0x34
 };
 
 #pragma auto_inline(off)
@@ -146,9 +178,28 @@ bool C2DShape::Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk)
     return false;
 }
 
-// STUB: KNIGHTRIDER 0x00482b10
+// STUB: KNIGHTRIDER 0x00482640
+void C2DShape::Unk0x00482640()
+{
+}
+
+// Takes the measures that are still to be taken, after which the points can go.
+// FUNCTION: KNIGHTRIDER 0x00482b10
 void C2DShape::Unk0x00482b10(bool p_free)
 {
+    if (m_todo & 4) {
+        reinterpret_cast<CUnk0x00482a70*>(this)->Unk0x00482a70();
+    }
+    if (m_todo & 1) {
+        Unk0x00482640();
+    }
+    if (m_todo & 2) {
+        m_bound.Unk0x005b5e60(m_points.Count(), &m_points[0]);
+    }
+    if (p_free) {
+        m_points.Clear(true);
+    }
+    m_todo = 0;
 }
 #pragma auto_inline(on)
 

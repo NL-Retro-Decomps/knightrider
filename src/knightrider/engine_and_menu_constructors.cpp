@@ -1,6 +1,10 @@
 // Small constructors. The class names with a virtual table are the game's (from its RTTI, data/classes.tsv). The
 // base classes only stand for where a member is set; their names, and those of all members, are ours.
 
+#include "davi_array.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
+
 // The base's constructor is the engine's.
 class CUnkSceneBase0x0056aab0 {
 public:
@@ -32,32 +36,39 @@ NiDaviPhysicsStreamable::NiDaviPhysicsStreamable()
 class CGameData {
 public:
     CGameData(); // 0x0053a700
-    virtual ~CGameData();
+    virtual void Unk0x00(); // no destructor: LIKELY, from the tables of these classes
 
     int m_unk0x04; // 0x04
 };
 
-struct CUnkFourZeros {
-    CUnkFourZeros() : m_unk0x00(0), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0) {}
+struct CUnkZeroNumber {
+    CUnkZeroNumber() : m_value(0) {}
 
-    int m_unk0x00;
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
+    int m_value;
 };
 
 // VTABLE: KNIGHTRIDER 0x006166bc
 class CCampaigns : public CGameData {
 public:
     CCampaigns();
-    virtual ~CCampaigns();
+    ~CCampaigns();
+    void Reset() { Empty(); }
+    void Empty() { DropAll(); }
+    void DropAll() { m_items.Clear(false); }
 
-    CUnkFourZeros m_unk0x08; // 0x08
+    DaviArray<CDaviRCPtr<CDaviRC> > m_items; // 0x08
+    CUnkZeroNumber m_unk0x14;                // 0x14
 };
 
 // FUNCTION: KNIGHTRIDER 0x00530c20
 CCampaigns::CCampaigns()
 {
+}
+
+// FUNCTION: KNIGHTRIDER 0x00530c40
+CCampaigns::~CCampaigns()
+{
+    Reset();
 }
 
 struct CUnkZerosAndFlag {

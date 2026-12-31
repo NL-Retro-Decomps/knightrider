@@ -518,6 +518,32 @@ void CFormEnterName::On0x00542be0(void* p_sender)
     reinterpret_cast<CUnkViewAt0xf4*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)->Unk0x94(true);
 }
 
+class CUnkEditField {
+public:
+    void Unk0x00499340(bool p_unk);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00499340
+void CUnkEditField::Unk0x00499340(bool p_unk)
+{
+}
+#pragma auto_inline(on)
+
+bool Unk0x0054d990(); // trivial_methods.cpp
+
+// Does not match yet: the original gives the form to the last call as well.
+// FUNCTION: KNIGHTRIDER 0x00543180
+void CFormEnterName::Unk0x00543180()
+{
+    reinterpret_cast<CUnkViewAt0xf4*>(this)->Unk0xf4(0);
+    CDaviGameObject* control = *reinterpret_cast<CDaviGameObject**>(reinterpret_cast<char*>(this) + 0x2e8);
+    bool unk = *(reinterpret_cast<bool*>(this) + 0x322);
+    reinterpret_cast<CUnkEditField*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)
+        ->Unk0x00499340(unk);
+    Unk0x0054d990();
+}
+
 class CDaviIniFile {
 public:
     int SectionCount() const;

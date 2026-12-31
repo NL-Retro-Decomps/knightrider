@@ -1568,16 +1568,17 @@ void CUnkTwoReceivers::Unk0x004d29c0(int p_first, int p_second)
 
 class CUnkShortKeeper {
 public:
-    void Unk0x004ff8d0(short p_value);
+    short* Unk0x004ff8d0(int p_value);
 
     char m_unk0x00[0x10c];
     short* m_value; // 0x10c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ff8d0
-void CUnkShortKeeper::Unk0x004ff8d0(short p_value)
+short* CUnkShortKeeper::Unk0x004ff8d0(int p_value)
 {
-    m_value = new short(p_value);
+    m_value = new short((short) p_value);
+    return m_value;
 }
 
 class CUnkModes {

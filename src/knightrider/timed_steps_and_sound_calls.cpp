@@ -152,3 +152,69 @@ void CUnkGauge::Unk0x004de390(float p_value)
         m_rate = p_value;
     }
 }
+
+class CAppGameStateBriefing {
+public:
+    void Unk0x0040d5b0(const CUnkStepEvent* p_event);
+    void Unk0x0040ba10(const CUnkStepEvent* p_event);
+    void Unk0x0040bdb0(const CUnkStepEvent* p_event);
+    void Unk0x0040c300(const CUnkStepEvent* p_event);
+    void Unk0x0040c9d0(const CUnkStepEvent* p_event);
+    void Unk0x0040d380(const CUnkStepEvent* p_event);
+
+    char m_unk0x00[0x10];
+    int m_step; // 0x10
+};
+
+// STUB: KNIGHTRIDER 0x0040ba10
+void CAppGameStateBriefing::Unk0x0040ba10(const CUnkStepEvent* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0040bdb0
+void CAppGameStateBriefing::Unk0x0040bdb0(const CUnkStepEvent* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0040c300
+void CAppGameStateBriefing::Unk0x0040c300(const CUnkStepEvent* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0040c9d0
+void CAppGameStateBriefing::Unk0x0040c9d0(const CUnkStepEvent* p_event)
+{
+}
+
+// STUB: KNIGHTRIDER 0x0040d380
+void CAppGameStateBriefing::Unk0x0040d380(const CUnkStepEvent* p_event)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x0040d5b0
+void CAppGameStateBriefing::Unk0x0040d5b0(const CUnkStepEvent* p_event)
+{
+    switch (m_step) {
+    case 1:
+        Unk0x0040ba10(p_event);
+        break;
+    case 2:
+        Unk0x0040bdb0(p_event);
+        break;
+    case 4:
+        reinterpret_cast<CUnkTimedStep40d150*>(this)->Unk0x0040d150(p_event);
+        break;
+    case 3:
+        Unk0x0040c300(p_event);
+        break;
+    case 5:
+        Unk0x0040c9d0(p_event);
+        break;
+    case 6:
+        reinterpret_cast<CUnkTimedStep40cfc0*>(this)->Unk0x0040cfc0(p_event);
+        break;
+    case 7:
+        Unk0x0040d380(p_event);
+        break;
+    }
+}
