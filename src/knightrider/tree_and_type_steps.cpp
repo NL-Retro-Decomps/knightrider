@@ -1,4 +1,4 @@
-// Walks through the nodes of a scene, and steps of object types, vehicles.
+// Walks through the nodes of a scene, and steps of object types and vehicles.
 // CDaviGameObjectWithPhysicsType and CAppGameObjectDedicatedType are the game's names (from its RTTI), the
 // others are ours.
 
