@@ -94,7 +94,7 @@ bool Unk0x0052d2c0(CUnkParent* p_parent); // child_removal.cpp
 // A property of a node, as far as its count shows.
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp: releases
+    void Unk0x00403d90(); // node_iterators.cpp: releases
 };
 
 // The pointer of the second loop, which is released with a call.

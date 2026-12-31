@@ -954,10 +954,6 @@ void CUnkButtonForm::On0x005499c0(void* p_unk)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0049bdf0
-void CUnkFormItem::Unk0x0049bdf0()
-{
-}
 
 class CUnkStringValue {
 public:

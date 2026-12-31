@@ -106,7 +106,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp: releases
+    void Unk0x00403d90(); // node_iterators.cpp: releases
 };
 
 // A counted pointer to an object of the engine.

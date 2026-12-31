@@ -156,27 +156,111 @@ CDaviNiCamera::~CDaviNiCamera()
     }
 }
 
+struct CUnkTextPlace {
+    CUnkTextPlace() {}
+    CUnkTextPlace(float p_x, float p_y) : m_x(p_x), m_y(p_y) {}
+
+    float m_x;
+    float m_y;
+};
+
+struct CUnkTextArea {
+    CUnkTextArea() {}
+    CUnkTextArea(float p_left, float p_right, float p_top, float p_bottom)
+        : m_left(p_left), m_right(p_right), m_top(p_top), m_bottom(p_bottom)
+    {
+    }
+
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
+};
+
+struct CUnkTextColour {
+    CUnkTextColour() : m_red(1.0f), m_green(1.0f), m_blue(1.0f), m_alpha(1.0f) {}
+
+    float m_red;
+    float m_green;
+    float m_blue;
+    float m_alpha;
+};
+
+// The size of the screen that the texts are laid out for.
+// GLOBAL: KNIGHTRIDER 0x00638328
+float g_unk0x00638328 = 640.0f;
+
+// GLOBAL: KNIGHTRIDER 0x0063832c
+float g_unk0x0063832c = 480.0f;
+
 // VTABLE: KNIGHTRIDER 0x00610e9c
 class CDaviNiFontTextMgr {
 public:
-    CDaviNiFontTextMgr();
+    CDaviNiFontTextMgr(int p_unk);
     virtual ~CDaviNiFontTextMgr();
 
     DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x04;
-    int m_unk0x10;
+    float m_unk0x10;
     CDaviRCPtr<CDaviRC> m_unk0x14;
+    int m_unk0x18;
+    int m_unk0x1c;
+    CUnkTextPlace m_unk0x20;
+    CUnkTextArea m_area; // 0x28
+    float m_unk0x38;
+    CUnkTextColour m_colour; // 0x3c
+    int m_unk0x4c;
+    int m_unk0x50;
 };
 
-// Only here so that the compiler writes the table and the deleting destructor.
-CDaviNiFontTextMgr::CDaviNiFontTextMgr()
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x00488970
+CDaviNiFontTextMgr::CDaviNiFontTextMgr(int p_unk)
+    : m_unk0x10(1.0f), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(CUnkTextPlace(0.0f, 0.0f)),
+      m_area(CUnkTextArea(0.0f, g_unk0x00638328, g_unk0x0063832c, 0.0f)), m_unk0x38(0.0f), m_unk0x4c(p_unk),
+      m_unk0x50(0)
 {
 }
+#pragma auto_inline(on)
 
 // SYNTHETIC: KNIGHTRIDER 0x00488a00
 // CDaviNiFontTextMgr::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x00488aa0
 CDaviNiFontTextMgr::~CDaviNiFontTextMgr()
+{
+}
+
+// The game calls it CDaviNiTextWindow (from its RTTI).
+// VTABLE: KNIGHTRIDER 0x00610f3c
+class CUnkLazyPage : public CDaviRC {
+public:
+    CUnkLazyPage(int p_unk);
+    virtual ~CUnkLazyPage();
+
+    CDaviNiFontTextMgr m_manager; // 0x08
+    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x5c;
+    bool m_unk0x68;
+    char m_unk0x6c[0x74 - 0x6c];
+    CUnkTextColour m_colour; // 0x74
+    int m_unk0x84;
+    int m_unk0x88;
+    int m_unk0x8c;
+    bool m_unk0x90;
+    float m_unk0x94;
+    int m_unk0x98;
+    DaviArray<int> m_unk0x9c;
+    CUnkTextPlace m_unk0xa8;
+    float m_unk0xb0;
+    float m_unk0xb4;
+    CDaviRCPtr<CDaviRC> m_unk0xb8;
+    int m_unk0xbc;
+};
+
+// FUNCTION: KNIGHTRIDER 0x0048bad0
+CUnkLazyPage::CUnkLazyPage(int p_unk)
+    : m_manager(p_unk), m_unk0x68(true), m_unk0x84(10), m_unk0x88(0),
+      m_unk0x8c(0), m_unk0x90(false), m_unk0x94(1.0f), m_unk0xa8(0.0f, 0.0f),
+      m_unk0xb0(1.0f), m_unk0xb4(1.0f), m_unk0xb8(0), m_unk0xbc(p_unk)
 {
 }
 

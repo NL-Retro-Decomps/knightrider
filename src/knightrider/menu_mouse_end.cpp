@@ -14,7 +14,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp
+    void Unk0x00403d90(); // node_iterators.cpp
 };
 
 struct CUnkEngineObject;

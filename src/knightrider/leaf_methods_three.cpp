@@ -4036,27 +4036,6 @@ int CUnkFilterReader::Unk0x0052e880(CUnkIniBools* p_file)
     return flags;
 }
 
-class CDaviNiObjectIterator {
-public:
-    CDaviNiObjectIterator();
-    virtual void Unk0x00() {}
-    virtual ~CDaviNiObjectIterator() {}
-
-    DaviArray<CDaviRCPtr<CUnkFreedItem> > m_found; // 0x04
-};
-
-// Only here so that the compiler writes the table and the deleting destructor.
-// VTABLE: KNIGHTRIDER 0x0060e5e0
-// class CDaviNiObjectIterator
-
-CDaviNiObjectIterator::CDaviNiObjectIterator()
-{
-}
-
-// Shared with the other iterators.
-// SYNTHETIC: KNIGHTRIDER 0x004c0280
-// CDaviNiObjectIterator::`scalar deleting destructor'
-
 class CUnkDrivenList {
 public:
     int Unk0x0050ddc0() const; // tiny_methods3.cpp
@@ -4830,17 +4809,10 @@ void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_un
 
 class CUnkLazyPage : public CDaviRC {
 public:
-    CUnkLazyPage(int p_unk);
+    CUnkLazyPage(int p_unk); // counted_constructors_two.cpp
 
     char m_unk0x08[0xc0 - 8];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048bad0
-CUnkLazyPage::CUnkLazyPage(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkPageOwner {
 public:
@@ -9235,7 +9207,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // copy_methods.cpp
+    void Unk0x00403d90(); // node_iterators.cpp
 };
 
 struct CUnkThingRef {

@@ -11,7 +11,7 @@ class CUnkOwnCounted {
 public:
     virtual ~CUnkOwnCounted();
 
-    void Unk0x00403d90(); // tiny_calls.cpp
+    void Unk0x00403d90(); // node_iterators.cpp
 
     int m_refs; // 0x04
 };

@@ -458,7 +458,7 @@ template class DaviArray<CUnkLinkEntry>;
 // An object that counts its own references, released by the function at 0x00403d90.
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp
+    void Unk0x00403d90(); // node_iterators.cpp
 
     char m_unk0x00[4];
     int m_refs; // 0x04

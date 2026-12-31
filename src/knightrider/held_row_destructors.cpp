@@ -91,7 +91,7 @@ CDaviGameObjectCinematicDirector::~CDaviGameObjectCinematicDirector()
 // CDaviGameObjectCinematicDirector::`scalar deleting destructor'
 
 struct CUnkFontLine {
-    CUnkFontLine(int p_unk);
+    CUnkFontLine(int p_unk); // font_text_destructors.cpp
     virtual ~CUnkFontLine();
 
     char m_unk0x04[0x70];
@@ -111,11 +111,6 @@ public:
     int m_unk0x90;
     int m_unk0x94;
 };
-
-// STUB: KNIGHTRIDER 0x004870d0
-CUnkFontLine::CUnkFontLine(int p_unk)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00420960
 CDebugMenuItem::CDebugMenuItem(const DaviString& p_text)
