@@ -57,7 +57,7 @@ public:
 // GLOBAL: KNIGHTRIDER 0x0065d358
 int g_unk0x0065d358;
 
-// The number of the interface IDirectDrawSurface7, by its value.
+// The number of the interface IDirectDrawSurface, by its value (6C14DB81-A733-11CE-A521-0020AF0BE560).
 // GLOBAL: KNIGHTRIDER 0x0061b2a0
 extern const CUnkInterfaceId g_unk0x0061b2a0 = {{0x6c14db81, 0x11cea733, 0x200021a5, 0x60e50baf}};
 
