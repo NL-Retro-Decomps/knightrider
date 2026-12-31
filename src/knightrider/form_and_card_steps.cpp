@@ -674,11 +674,6 @@ void CFormOptionsGraphics::Unk0x0054ce90()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0054d7f0
-void CFormOptionsGraphics::Unk0x0054d7f0()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0054d970
 bool CFormOptionsGraphics::Unk0x0054d970()
 {
