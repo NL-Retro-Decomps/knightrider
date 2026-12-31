@@ -64,7 +64,7 @@ public:
 };
 
 struct CUnkOwnCounted {
-    void Unk0x00403d90(); // tiny_calls.cpp: releases
+    void Unk0x00403d90(); // node_iterators.cpp: releases
 };
 
 class CFixedProperty;

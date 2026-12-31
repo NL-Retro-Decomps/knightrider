@@ -503,7 +503,7 @@ void CUnkGauge::Unk0x00415440(CUnkGaugeEvent* p_event)
 class CVehicleMotionRecorder {
 public:
     CVehicleMotionRecorder();      // leaf_constructors_engine.cpp
-    void Unk0x00439810(int p_unk); // motion_recorder_and_casts.cpp
+    void Unk0x00439810(const DaviString& p_name); // motion_recorder_and_casts.cpp
 
     char m_unk0x00[0x3c];
 };
@@ -540,7 +540,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0043a610
 void CUnkRecordedPart::Unk0x0043a610()
 {
-    reinterpret_cast<CVehicleMotionRecorder*>(m_recorder)->Unk0x00439810(reinterpret_cast<int>(&m_unk0x3c8));
+    reinterpret_cast<CVehicleMotionRecorder*>(m_recorder)->Unk0x00439810(*reinterpret_cast<const DaviString*>(&m_unk0x3c8));
     reinterpret_cast<CLeaf0x004397d0*>(m_recorder)->Unk0x004397d0();
     State()->m_active = 0;
     reinterpret_cast<CUnkListenedTo*>(this)->Unk0x004b7d40();

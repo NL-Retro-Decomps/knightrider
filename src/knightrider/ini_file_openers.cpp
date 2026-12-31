@@ -205,7 +205,7 @@ struct CUnkChunkRow {
 // The drawings of the race's chunks, read from their file.
 class CUnkChunkSet {
 public:
-    void Unk0x004aecf0();
+    void Unk0x004aecf0(); // leaf_methods_three.cpp
     void Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file);
 
     char m_unk0x00[0x08];
@@ -216,11 +216,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004aecf0
-void CUnkChunkSet::Unk0x004aecf0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x004afdc0
 void CUnkChunkSet::Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file)
 {

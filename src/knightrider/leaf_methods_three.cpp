@@ -1275,26 +1275,35 @@ int CUnkDistanceGauge::Unk0x00515f80(const CUnkBall* p_ball) const
 struct CUnkRingLink {
     int m_unk0x00;
     int m_to; // 0x04
+    int m_unk0x08;
+    float m_unk0x0c;
 };
 
 struct CUnkRingItem {
     char m_unk0x00[0x1c];
     CUnkRingLink* m_link; // 0x1c
-    char m_unk0x20[0x44 - 0x20];
-    int m_steps; // 0x44
+    char m_unk0x20[0x40 - 0x20];
+    int m_stepsBack; // 0x40
+    int m_steps;     // 0x44
+    float m_unk0x48;
 };
 
-class CUnkRing {
+class CUnkChunkSet {
 public:
+    void Unk0x004aecf0();
+    void Unk0x004aed90();
+    void Unk0x004aee70();
     void Unk0x004aef30();
     bool Passes(int p_from, int p_to, int p_index) const;
 
     char m_unk0x00[0x08];
     CUnkRingItem** m_items; // 0x08
     int m_count;            // 0x0c
+    char m_unk0x10[0xa8 - 0x10];
+    int m_most; // 0xa8
 };
 
-inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
+inline bool CUnkChunkSet::Passes(int p_from, int p_to, int p_index) const
 {
     if (p_from == -1 || p_to == -1) {
         return false;
@@ -1311,7 +1320,7 @@ inline bool CUnkRing::Passes(int p_from, int p_to, int p_index) const
 // Gives every item on the way round the ring the smallest number of steps to it.
 // Does not match yet: one jump of the test is laid out differently.
 // FUNCTION: KNIGHTRIDER 0x004aef30
-void CUnkRing::Unk0x004aef30()
+void CUnkChunkSet::Unk0x004aef30()
 {
     for (int i = 0; i < m_count; i++) {
         CUnkRingLink* link = m_items[i]->m_link;
@@ -1327,6 +1336,44 @@ void CUnkRing::Unk0x004aef30()
                     }
                 }
             }
+        }
+    }
+}
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004aed90
+void CUnkChunkSet::Unk0x004aed90()
+{
+}
+
+// STUB: KNIGHTRIDER 0x004aee70
+void CUnkChunkSet::Unk0x004aee70()
+{
+}
+#pragma auto_inline(on)
+
+// Works out the steps of all items again. No item is further away than there are items.
+// FUNCTION: KNIGHTRIDER 0x004aecf0
+void CUnkChunkSet::Unk0x004aecf0()
+{
+    float value = 0.0f;
+    for (int i = 0; i < m_count; i++) {
+        if (m_items[i]->m_link) {
+            value = m_items[i]->m_link->m_unk0x0c;
+        }
+        m_items[i]->m_unk0x48 = value;
+        m_items[i]->m_stepsBack = m_most;
+        m_items[i]->m_steps = m_most;
+    }
+    Unk0x004aed90();
+    Unk0x004aee70();
+    Unk0x004aef30();
+    for (int j = 0; j < m_count; j++) {
+        if (m_items[j]->m_stepsBack > m_count) {
+            m_items[j]->m_stepsBack = m_count;
+        }
+        if (m_items[j]->m_steps > m_count) {
+            m_items[j]->m_steps = m_count;
         }
     }
 }
@@ -4027,27 +4074,6 @@ int CUnkFilterReader::Unk0x0052e880(CUnkIniBools* p_file)
     return flags;
 }
 
-class CDaviNiObjectIterator {
-public:
-    CDaviNiObjectIterator();
-    virtual void Unk0x00() {}
-    virtual ~CDaviNiObjectIterator() {}
-
-    DaviArray<CDaviRCPtr<CUnkFreedItem> > m_found; // 0x04
-};
-
-// Only here so that the compiler writes the table and the deleting destructor.
-// VTABLE: KNIGHTRIDER 0x0060e5e0
-// class CDaviNiObjectIterator
-
-CDaviNiObjectIterator::CDaviNiObjectIterator()
-{
-}
-
-// Shared with the other iterators.
-// SYNTHETIC: KNIGHTRIDER 0x004c0280
-// CDaviNiObjectIterator::`scalar deleting destructor'
-
 class CUnkDrivenList {
 public:
     int Unk0x0050ddc0() const; // tiny_methods3.cpp
@@ -4815,17 +4841,10 @@ void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_un
 
 class CUnkLazyPage : public CDaviRC {
 public:
-    CUnkLazyPage(int p_unk);
+    CUnkLazyPage(int p_unk); // counted_constructors_two.cpp
 
     char m_unk0x08[0xc0 - 8];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048bad0
-CUnkLazyPage::CUnkLazyPage(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkPageOwner {
 public:
@@ -9582,7 +9601,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // copy_methods.cpp
+    void Unk0x00403d90(); // node_iterators.cpp
 };
 
 struct CUnkThingRef {

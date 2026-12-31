@@ -47,7 +47,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp: release
+    void Unk0x00403d90(); // node_iterators.cpp: release
 };
 
 // What a CDaviRCPtr is, written out: the release is a call here, and so is the destructor

@@ -87,7 +87,7 @@ public:
 
 class CUnkOwnCounted {
 public:
-    void Unk0x00403d90(); // tiny_calls.cpp: release
+    void Unk0x00403d90(); // node_iterators.cpp: release
 };
 
 // The game's NiPointer<NiNode> stands here as a CDaviRCPtr, which compiles alike; its end is a call.

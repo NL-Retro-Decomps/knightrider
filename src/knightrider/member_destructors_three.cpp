@@ -219,11 +219,9 @@ bool CShadowSkin::Unk0x004b26a0(CRefCounted* p_node)
     return false;
 }
 
-// STUB: KNIGHTRIDER 0x004b3000
-void Unk0x004b3000(CLeaf0x00490050 p_node, CShadowSkin* p_skin, int p_unk0, int p_unk1)
-{
-}
 #pragma auto_inline(on)
+
+void Unk0x004b3000(CLeaf0x00490050 p_node, CShadowSkin* p_skin, int p_unk0, bool p_unk1); // leaf_methods_three.cpp
 
 // Makes the shadow of a node. LIKELY the second call looks further when the node itself gives nothing.
 // FUNCTION: KNIGHTRIDER 0x004b27b0
@@ -231,7 +229,7 @@ CShadowSkin* Unk0x004b27b0(CRefCounted* p_node, int p_unk)
 {
     CShadowSkin* skin = new CShadowSkin;
     if (!skin->Unk0x004b26a0(p_node)) {
-        Unk0x004b3000(p_node, skin, p_unk, 0);
+        Unk0x004b3000(p_node, skin, p_unk, false);
     }
     return skin;
 }

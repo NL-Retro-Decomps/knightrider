@@ -19,15 +19,15 @@ public:
 class CVehicleMotionBuffer {
 public:
     void Unk0x00439b70();
-    void Unk0x00439ce0(int p_unk);
-    void Unk0x00439d80(int p_unk);
+    void Unk0x00439ce0(const DaviString& p_name); // file_stream_steps.cpp
+    void Unk0x00439d80(const DaviString& p_name); // file_stream_steps.cpp
 };
 
 class CVehicleMotionRecorder {
 public:
     void Unk0x00439440();
-    void Unk0x00439810(int p_unk);
-    void Unk0x00439830(int p_unk);
+    void Unk0x00439810(const DaviString& p_name);
+    void Unk0x00439830(const DaviString& p_name);
 
     int m_unk0x00;
     bool m_unk0x04;
@@ -49,27 +49,17 @@ void CVehicleMotionRecorder::Unk0x00439440()
 }
 
 // FUNCTION: KNIGHTRIDER 0x00439810
-void CVehicleMotionRecorder::Unk0x00439810(int p_unk)
+void CVehicleMotionRecorder::Unk0x00439810(const DaviString& p_name)
 {
     Unk0x00439440();
-    m_buffer.Unk0x00439d80(p_unk);
+    m_buffer.Unk0x00439d80(p_name);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00439830
-void CVehicleMotionRecorder::Unk0x00439830(int p_unk)
+void CVehicleMotionRecorder::Unk0x00439830(const DaviString& p_name)
 {
-    m_buffer.Unk0x00439ce0(p_unk);
+    m_buffer.Unk0x00439ce0(p_name);
     Unk0x00439440();
-}
-
-// STUB: KNIGHTRIDER 0x00439ce0
-void CVehicleMotionBuffer::Unk0x00439ce0(int p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x00439d80
-void CVehicleMotionBuffer::Unk0x00439d80(int p_unk)
-{
 }
 
 class CDaviGameObject {

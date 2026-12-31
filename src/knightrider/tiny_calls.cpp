@@ -48,23 +48,6 @@ void CUnk0x004322b0::Unk0x00432300(CDaviSettingList* p_list)
     Unk0x00432330(p_list);
 }
 
-class CUnkOwnCounted {
-public:
-    virtual ~CUnkOwnCounted();
-
-    void Unk0x00403d90();
-
-    int m_refCount; // 0x04
-};
-
-// FUNCTION: KNIGHTRIDER 0x00403d90
-void CUnkOwnCounted::Unk0x00403d90()
-{
-    if (--m_refCount == 0) {
-        delete this;
-    }
-}
-
 struct CUnkTwoSinks {
     virtual void Unk0x00();
     virtual void Unk0x04();
