@@ -295,7 +295,7 @@ public:
     CMemoryCardGameState(int p_unk0, CUnkHeld* p_unk1, CUnkHeld* p_unk2, int p_unk3);
     virtual ~CMemoryCardGameState();
 
-    void Unk0x00533920();
+    void Unk0x00533920(); // card_state_steps.cpp
 
     bool m_unk0x28;
     int m_unk0x2c;
@@ -309,10 +309,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00533920
-void CMemoryCardGameState::Unk0x00533920()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00532ba0

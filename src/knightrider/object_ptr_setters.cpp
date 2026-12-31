@@ -39,7 +39,7 @@ template <class T>
 class CDaviObjectPtr {
 public:
     CDaviObjectPtr(T* p_object) : m_prop(reinterpret_cast<CDaviObjectWithRefProp*>(p_object)->Unk0x004da710()) {}
-    __forceinline ~CDaviObjectPtr()
+    ~CDaviObjectPtr()
     {
         CDaviObjectRefProp* prop = m_prop.Get();
         if (prop && prop->m_object) {
@@ -55,6 +55,21 @@ public:
     CDaviRCPtr<CDaviObjectRefProp> m_prop; // 0x00
 };
 
+// What the reference is taken as. The steps are LIKELY: with two of them, the compiler stops putting DeleteThis in
+// place where the original does.
+template <class T>
+struct CUnkTakenRefBase {
+    ~CUnkTakenRefBase() {}
+
+    CDaviObjectPtr<T> m_ref; // 0x00
+};
+
+template <class T>
+struct CUnkTakenRef : public CUnkTakenRefBase<T> {
+    ~CUnkTakenRef() {}
+    const CDaviRCPtr<CDaviObjectRefProp>& Prop() const { return m_ref.m_prop; }
+};
+
 template <class T>
 __forceinline CDaviObjectPtr<T>& CDaviObjectPtr<T>::operator=(T* p_object)
 {
@@ -62,17 +77,32 @@ __forceinline CDaviObjectPtr<T>& CDaviObjectPtr<T>::operator=(T* p_object)
         m_prop = static_cast<CDaviObjectRefProp*>(0);
     }
     else {
-        CDaviRCPtr<CDaviObjectRefProp> prop;
-        {
-            CDaviObjectPtr<T> held(p_object);
-            prop = held.m_prop;
-        }
+        typedef CUnkTakenRef<T> (CDaviObjectWithRefProp::*GetRef)();
+        CDaviRCPtr<CDaviObjectRefProp> prop((reinterpret_cast<CDaviObjectWithRefProp*>(p_object)->*reinterpret_cast<GetRef>(
+            &CDaviObjectWithRefProp::Unk0x004da710))().Prop());
         m_prop = prop;
     }
     return *this;
 }
 
 class CUnkTarget0x0043b770 : public CUnkHeldObject {};
+
+// Three steps more here, where the assignment is a function of its own. LIKELY as well.
+template <int Steps>
+struct CUnkDeeperRef : public CUnkDeeperRef<Steps - 1> {
+    ~CUnkDeeperRef() {}
+};
+
+template <>
+struct CUnkDeeperRef<0> : public CUnkTakenRefBase<CUnkTarget0x0043b770> {
+    ~CUnkDeeperRef() {}
+};
+
+template <>
+struct CUnkTakenRef<CUnkTarget0x0043b770> : public CUnkDeeperRef<2> {
+    ~CUnkTakenRef() {}
+    const CDaviRCPtr<CDaviObjectRefProp>& Prop() const { return m_ref.m_prop; }
+};
 
 // TEMPLATE: KNIGHTRIDER 0x0043b770
 // CDaviObjectPtr<CUnkTarget0x0043b770>::operator=

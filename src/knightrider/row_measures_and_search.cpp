@@ -60,8 +60,7 @@ public:
     char m_unk0x00[0x3c];
 };
 
-// GLOBAL: KNIGHTRIDER 0x00613528
-static const float c_limit = 2.0f;
+extern const float g_unk0x00613528; // float_constants.cpp: 2.0
 
 class CUnkAxleCurves {
 public:
@@ -83,8 +82,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ce460
 float CUnkAxleCurves::Unk0x004ce460(float p_value, int p_wheel)
 {
-    if (p_value > c_limit) {
-        p_value = c_limit;
+    if (p_value > g_unk0x00613528) {
+        p_value = g_unk0x00613528;
     }
     float value;
     double scale;

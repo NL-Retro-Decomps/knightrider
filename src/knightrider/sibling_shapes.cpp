@@ -26,9 +26,11 @@ int Unk0x00482080(FILE* p_file)
     return fclose(p_file);
 }
 
-class CUnkListedSlot {
+struct CUnkVector3;
+
+class CUnkSlot {
 public:
-    void Unk0x004cbdb0(int p_value); // frame_steps_and_comparisons.cpp
+    void Unk0x004cbdb0(const CUnkVector3* p_push); // vehicle_steps_two.cpp
 };
 
 class CUnkListedSlots {
@@ -36,14 +38,14 @@ public:
     void Unk0x004d23b0(int p_value, int p_index);
 
     char m_unk0x00[8];
-    CUnkListedSlot** m_slots; // 0x08
+    CUnkSlot** m_slots; // 0x08
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d23b0
 void CUnkListedSlots::Unk0x004d23b0(int p_value, int p_index)
 {
     if (m_slots[p_index]) {
-        m_slots[p_index]->Unk0x004cbdb0(p_value);
+        m_slots[p_index]->Unk0x004cbdb0(reinterpret_cast<const CUnkVector3*>(p_value));
     }
 }
 
