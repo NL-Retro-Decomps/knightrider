@@ -256,9 +256,9 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00406c00
-int Unk0x00406c00(CLeaf0x00490050 p_node, int p_unk0, bool p_unk1)
+int Unk0x00406c00(CDaviRCPtr<NiNode> p_node, int p_unk0, bool p_unk1)
 {
     CUnkCountIterator iterator(p_unk1, p_unk0);
-    iterator.Unk0x00489910(p_node.m_object);
+    iterator.Unk0x00489910(reinterpret_cast<CUnkCountedNode*>(p_node.m_object));
     return iterator.m_result;
 }
