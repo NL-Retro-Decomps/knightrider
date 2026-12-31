@@ -1109,26 +1109,9 @@ public:
     CUnkShadowInner* m_unk0x08; // 0x08
 };
 
-class CDaviNiDynamicShadow {
+class CDaviNiDynamicShadow : public CUnkProjectedShadowBase {
 public:
     CDaviNiDynamicShadow();
-    virtual ~CDaviNiDynamicShadow()
-    {
-        CUnkShadowOuter* outer = m_unk0x48.Get();
-        if (outer) {
-            CUnkShadowInner* inner = outer->m_unk0x08;
-            if (inner) {
-                if (inner->m_unk0x04) {
-                    if (inner->m_unk0x04->m_refs - 1 == 1) {
-                        inner->Unk0x00(inner->m_unk0x04->m_refs - 1);
-                    }
-                }
-            }
-        }
-    }
-
-    char m_unk0x00[0x44];
-    CDaviRCPtr<CUnkShadowOuter> m_unk0x48; // 0x48
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x00600850
