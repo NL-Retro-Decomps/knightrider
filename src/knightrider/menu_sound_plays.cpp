@@ -224,17 +224,27 @@ bool CUnkFormSlider::Unk0x0053b900(const DaviString& p_name)
     return order == 0 && m_clicked.Length() > order;
 }
 
+// An inline function, so that its static has a symbol reccmp can pair.
+inline DaviString& LastName()
+{
+    static DaviString name;
+    return name;
+}
+
 // The name that was asked for last and its guard.
 // GLOBAL: KNIGHTRIDER 0x0065c3e4
-// ?name@?1??Unk0x0053b940@CUnkFormSlider@@QAEPBDH@Z@4VDaviString@@A
+// ?name@?1??LastName@@YAAAVDaviString@@XZ@4V2@A
 
 // GLOBAL: KNIGHTRIDER 0x0065c3c8
-// ?$S3@?1??Unk0x0053b940@CUnkFormSlider@@QAEPBDH@Z@4EA
+// ??_B?1??LastName@@YAAAVDaviString@@XZ@51
+
+// SYNTHETIC: KNIGHTRIDER 0x0053b990
+// ?name@?1??LastName@@YAAAVDaviString@@XZ@$AV1@A
 
 // FUNCTION: KNIGHTRIDER 0x0053b940
 const char* CUnkFormSlider::Unk0x0053b940(int p_sound)
 {
-    static DaviString name;
+    DaviString& name = LastName();
     name = g_unk0x0064539c[p_sound];
     return name.Text();
 }

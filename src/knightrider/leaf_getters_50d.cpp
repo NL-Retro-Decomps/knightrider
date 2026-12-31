@@ -5,23 +5,6 @@
 #include <math.h>
 #include "davi_string.h"
 
-// GLOBAL: KNIGHTRIDER 0x006591f8
-int g_unk0x006591f8[16];
-
-
-class CLeaf0x00408250 { // name guessed
-public:
-    void Unk0x00408250(); // name guessed
-
-};
-
-// FUNCTION: KNIGHTRIDER 0x00408250
-void CLeaf0x00408250::Unk0x00408250() {
-    int* p = g_unk0x006591f8;
-    for (int n = 4; n; --n) { *p = 0; *(p + 1) = 0; *(p + 2) = 0; *(p + 3) = 0; p += 4; }
-}
-
-
 class CLeaf0x00422820 { // name guessed
 public:
     int Unk0x00422820(void* p_unk); // name guessed

@@ -2,7 +2,6 @@
 // CDebugMenuState, CPlayerVehicle, CDaviGameState and NiTArray are the game's names (from its RTTI), the others are
 // ours.
 
-#include "node_pointer.h"
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -393,15 +392,90 @@ public:
     int Unk0x004d18a0(); // trivial_methods.cpp
 };
 
+// The pointer of node_pointer.h, here with the parts that this file takes in.
+class NiNode : public CUnkCounted {
+};
+
+template <>
+class CDaviRCPtr<NiNode> {
+public:
+    CDaviRCPtr(NiNode* p_node); // 0x00490050
+    CDaviRCPtr(const CDaviRCPtr<NiNode>& p_other);
+    ~CDaviRCPtr()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+
+    void operator=(const CDaviRCPtr<NiNode>& p_other)
+    {
+        if (p_other.m_object) {
+            p_other.m_object->AddRef();
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_other.m_object;
+    }
+
+    NiNode* m_object; // 0x00
+};
+
+class CUnkShownModel {
+public:
+    char m_unk0x00[0x17c];
+    CDaviRCPtr<CDaviGameState> m_node; // 0x17c
+    char m_unk0x180[0x1b0 - 0x180];
+    CDaviRCPtr<NiNode> m_unk0x1b0; // 0x1b0
+};
+
+struct CUnkShownEntry {
+    char m_unk0x00[0x08];
+    CUnkShownModel* m_model; // 0x08
+};
+
 class CUnkNodeUser {
 public:
     void Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CDaviRCPtr<NiNode> p_unk, void* p_owner);
+
+    int m_unk0x00;
+    bool m_used;                         // 0x04
+    DaviArray<CUnkShownEntry*> m_entries; // 0x08
 };
 
+// What the walk over the nodes hands on.
+struct CUnkModelWalk {
+    CUnkModelWalk(CUnkNodeUser* p_user, bool p_owned) : m_user(p_user), m_owned(p_owned) {}
+
+    CUnkNodeUser* m_user;
+    bool m_owned;
+};
+
+class CUnkWalkedNode;
+struct CUnkWalkPath;
+typedef void (*CUnkVisit)(CUnkWalkedNode* p_node, void* p_user, CUnkWalkPath* p_path);
+
+void Unk0x0048dcc0(CUnkWalkedNode* p_node, CUnkVisit p_visit, void* p_user, CUnkWalkPath* p_path); // scene_node_walks.cpp
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00485b00
+// STUB: KNIGHTRIDER 0x004859b0
+void Unk0x004859b0(CUnkWalkedNode* p_node, void* p_user, CUnkWalkPath* p_path)
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x00485b00
 void CUnkNodeUser::Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CDaviRCPtr<NiNode> p_unk, void* p_owner)
 {
+    CUnkModelWalk walk(this, reinterpret_cast<bool&>(p_owner));
+    Unk0x0048dcc0(reinterpret_cast<CUnkWalkedNode*>(p_node.Get()), Unk0x004859b0, &walk, 0);
+    m_used = true;
+    for (int i = 0; i < m_entries.Count(); i++) {
+        CUnkShownModel* model = m_entries[i]->m_model;
+        model->m_node = p_node;
+        model->m_unk0x1b0 = p_unk;
+        reinterpret_cast<CUnkSceneNode*>(model)->Unk0x0056af70(0.0f, true);
+    }
 }
 #pragma auto_inline(on)
 

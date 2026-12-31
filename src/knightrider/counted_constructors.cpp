@@ -11,8 +11,14 @@
 #include "vehicle_sirene_adapter.h"
 #include "zeroed.h"
 
-extern int g_unk0x0065bc58; // defined in leaf_getters_50.cpp
-extern int g_unk0x0065bc5c;
+struct CUnkMarkPair {
+    CUnkMarkPair();
+
+    int m_first;
+    int m_second;
+};
+
+extern CUnkMarkPair g_unk0x0065bc58; // zeroed_globals_split.cpp
 
 // The two adapters have the same members.
 // SYNTHETIC: KNIGHTRIDER 0x0050c180
@@ -40,14 +46,16 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0050c120
 CVehicleCoronaAdapter::CVehicleCoronaAdapter(const DaviString& p_name)
-    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58), m_unk0x18(g_unk0x0065bc5c),
+    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58.m_first),
+      m_unk0x18(g_unk0x0065bc58.m_second),
       m_unk0x1c(0)
 {
 }
 
 // FUNCTION: KNIGHTRIDER 0x00514ac0
 CVehicleSireneAdapter::CVehicleSireneAdapter(const DaviString& p_name)
-    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58), m_unk0x18(g_unk0x0065bc5c),
+    : m_name(p_name), m_unk0x0c(false), m_unk0x10(0x11), m_unk0x14(g_unk0x0065bc58.m_first),
+      m_unk0x18(g_unk0x0065bc58.m_second),
       m_unk0x1c(0)
 {
 }

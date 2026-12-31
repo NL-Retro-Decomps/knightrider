@@ -1,10 +1,5 @@
 // The one object of CListenerObject. The class names are the game's (from its RTTI).
 
-class IVP_Listener_Object {
-public:
-    virtual ~IVP_Listener_Object();
-};
-
 class CUnkPhysicalObject { // name guessed
 public:
     void Unk0x004cd160(char p_unk);
@@ -23,14 +18,29 @@ struct CUnkListenerArgument { // name guessed
     CUnkListenerMiddle* m_unk0x04;
 };
 
+// Its destructor is in listener_object_base.cpp.
+class IVP_Listener_Object {
+public:
+    virtual void Unk0x00(CUnkListenerArgument* p_unk) = 0;
+    virtual void Unk0x04(CUnkListenerArgument* p_unk) = 0;
+    virtual void Unk0x08(CUnkListenerArgument* p_unk) = 0;
+    virtual void Unk0x0c(CUnkListenerArgument* p_unk) = 0;
+    virtual ~IVP_Listener_Object();
+};
+
 // VTABLE: KNIGHTRIDER 0x006135cc
 class CListenerObject : public IVP_Listener_Object {
 public:
     CListenerObject();
 
-    virtual void Unk0x004cbb80(CUnkListenerArgument* p_unk); // name guessed
-    virtual void Unk0x004cbb60(CUnkListenerArgument* p_unk); // name guessed
+    virtual void Unk0x00(CUnkListenerArgument* p_unk) {}
+    virtual void Unk0x04(CUnkListenerArgument* p_unk) {}
+    virtual void Unk0x08(CUnkListenerArgument* p_unk);
+    virtual void Unk0x0c(CUnkListenerArgument* p_unk);
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004cbb10
+// CListenerObject::`scalar deleting destructor'
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004cbb00
@@ -39,7 +49,7 @@ CListenerObject::CListenerObject()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004cbb60
-void CListenerObject::Unk0x004cbb60(CUnkListenerArgument* p_unk) // name guessed
+void CListenerObject::Unk0x0c(CUnkListenerArgument* p_unk)
 {
     CUnkPhysicalObject* object = p_unk->m_unk0x04->m_unk0xa4;
     if (object) {
@@ -48,7 +58,7 @@ void CListenerObject::Unk0x004cbb60(CUnkListenerArgument* p_unk) // name guessed
 }
 
 // FUNCTION: KNIGHTRIDER 0x004cbb80
-void CListenerObject::Unk0x004cbb80(CUnkListenerArgument* p_unk) // name guessed
+void CListenerObject::Unk0x08(CUnkListenerArgument* p_unk)
 {
     CUnkPhysicalObject* object = p_unk->m_unk0x04->m_unk0xa4;
     if (object) {

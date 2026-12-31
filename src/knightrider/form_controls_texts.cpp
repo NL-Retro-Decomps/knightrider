@@ -531,10 +531,14 @@ public:
     DaviString m_value;       // 0x34
 };
 
+class CUnkShownThing {
+public:
+    void Unk0x0049aeb0(); // text_style_apply.cpp
+};
+
 class CUnkControl {
 public:
     void Unk0x0049b0e0();
-    void Unk0x0049aeb0();
 
     char m_unk0x00[0x628];
     CUnkStringValue m_text; // 0x628
@@ -686,11 +690,10 @@ void CUnkStringValue::Unk0x0043b5f0(DaviString p_value)
     }
 }
 
-// The function this jumps to is not named yet.
-// STUB: KNIGHTRIDER 0x0049b0e0
+// FUNCTION: KNIGHTRIDER 0x0049b0e0
 void CUnkControl::Unk0x0049b0e0()
 {
-    Unk0x0049aeb0();
+    reinterpret_cast<CUnkShownThing*>(this)->Unk0x0049aeb0();
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053ebe0

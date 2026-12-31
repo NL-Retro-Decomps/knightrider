@@ -100,12 +100,7 @@ struct CUnkTwoFlags {
     bool m_second;
 };
 
-void Unk0x00506c10(int p_unk0, int p_unk1, CUnkTwoFlags p_flags);
-
-// STUB: KNIGHTRIDER 0x00506c10
-void Unk0x00506c10(int p_unk0, int p_unk1, CUnkTwoFlags p_flags)
-{
-}
+void Unk0x00506c10(int p_unk0, int p_unk1, CUnkTwoFlags p_flags); // node_property_strip.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00506be0
 void Unk0x00506be0(int p_unk0, int p_unk1)

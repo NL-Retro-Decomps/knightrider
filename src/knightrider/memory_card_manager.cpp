@@ -91,18 +91,26 @@ public:
     DaviArray<CDaviRCPtr<CUnkAddItemA> > m_cards; // 0x08
 };
 
-// GLOBAL: KNIGHTRIDER 0x0065acc0
-CDaviMemoryCardManager* g_unk0x0065acc0;
+class CUnkCardStatics {
+public:
+    static CDaviRCPtr<CDaviMemoryCardManager> s_manager; // card_manager_static.cpp
+};
+
+// The pointer itself: this file releases what it points to in place.
+inline CDaviMemoryCardManager*& Manager()
+{
+    return reinterpret_cast<CDaviMemoryCardManager*&>(CUnkCardStatics::s_manager);
+}
 
 static inline void KeepManager(CDaviMemoryCardManager* p_manager)
 {
     if (p_manager) {
         p_manager->AddRef();
     }
-    if (g_unk0x0065acc0) {
-        g_unk0x0065acc0->ReleaseInPlace();
+    if (Manager()) {
+        Manager()->ReleaseInPlace();
     }
-    g_unk0x0065acc0 = p_manager;
+    Manager() = p_manager;
 }
 
 class CUnkCardData;
@@ -110,8 +118,8 @@ class CUnkCardData;
 // FUNCTION: KNIGHTRIDER 0x004bfea0
 CUnkCardData* Unk0x004bfea0(int p_unk)
 {
-    if (!g_unk0x0065acc0) {
+    if (!Manager()) {
         KeepManager(new CDaviMemoryCardManager);
     }
-    return reinterpret_cast<CUnkCardData*>(g_unk0x0065acc0->m_cards.m_items[p_unk].m_object);
+    return reinterpret_cast<CUnkCardData*>(Manager()->m_cards.m_items[p_unk].m_object);
 }
