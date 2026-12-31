@@ -1719,14 +1719,6 @@ public:
     int m_mode; // 0xa0
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00429290
-void CUnkModes::Unk0x00429290(int p_first, int p_second)
-{
-}
-
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x00429470
 void CUnkModes::Unk0x00429470(int p_first, int p_second)
 {

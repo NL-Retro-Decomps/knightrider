@@ -297,12 +297,6 @@ int CUnkWheelTarget::Unk0x00449c90()
     return 0x449c90;
 }
 
-// STUB: KNIGHTRIDER 0x004e5250
-int CUnk0x004e5240::Unk0x004e5250()
-{
-    return 0x4e5250;
-}
-
 struct CUnkPiece;
 
 class CUnkPieceSink {

@@ -417,14 +417,6 @@ public:
     int Unk0x004cd1c0(const CUnkSpot& p_spot);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004cd1c0
-int CUnkRoute::Unk0x004cd1c0(const CUnkSpot& p_spot)
-{
-    return 0;
-}
-#pragma auto_inline(on)
-
 class CUnkRouteUser {
 public:
     void Unk0x00527880(float p_to, float p_from);

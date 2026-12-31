@@ -325,12 +325,6 @@ void CDaviGameObjectSPOSimWait::Unk0x004b7a00(int p_unk)
 void CDaviGameObjectSPOSimWait::Unk0x004b7820(CDaviGameState* p_node, int p_unk)
 {
 }
-// STUB: KNIGHTRIDER 0x004be160
-CEffectPhysics* CDaviGameObjectWithPhysicsType::Unk0x004be160(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file,
-                                                             int p_a, int p_b)
-{
-    return 0;
-}
 
 class CDaviSettingList;
 class CDaviSettingCategory;

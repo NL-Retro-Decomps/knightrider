@@ -6,9 +6,14 @@ struct CUnkLink {
     CUnkLink* m_previous; // 0x08
 };
 
+class CUnkLevelObjects {
+public:
+    void Unk0x004b5860(CUnkLink** p_head, CUnkLink* p_node, bool p_add);
+};
+
 // Puts a node at the head of a list, or takes it out.
 // FUNCTION: KNIGHTRIDER 0x004b5860
-void __stdcall Unk0x004b5860(CUnkLink** p_head, CUnkLink* p_node, bool p_add)
+void CUnkLevelObjects::Unk0x004b5860(CUnkLink** p_head, CUnkLink* p_node, bool p_add)
 {
     if (p_add) {
         if (!*p_head) {
