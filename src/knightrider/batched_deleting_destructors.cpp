@@ -135,19 +135,21 @@ CPhysicsDataElement::CPhysicsDataElement()
 // SYNTHETIC: KNIGHTRIDER 0x0049dc70
 // CDaviMenuEvent::`scalar deleting destructor'
 
-class CDaviMenuEvent : public CDaviObjectVirtual {
+#pragma pointers_to_members(full_generality, multiple_inheritance)
+class CUnkButtonForm;
+typedef void (CUnkButtonForm::*ButtonHandler)();
+
+class CDaviMenuEvent : public CDaviRC {
 public:
     CDaviMenuEvent();
     virtual ~CDaviMenuEvent()
     {
-        m_unk0x08 = 0;
-        m_unk0x0c = m_unk0x10 = 0;
+        m_form = 0;
+        m_handler = 0;
     }
 
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    ButtonHandler m_handler; // 0x08
+    CUnkButtonForm* m_form;  // 0x10
 };
 
 CDaviMenuEvent::CDaviMenuEvent()
