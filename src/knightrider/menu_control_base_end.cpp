@@ -1,4 +1,4 @@
-// The destructor of the base of the menu controls (CUnkBase0x00491e40 of menu_properties.h, which only declares
+// The destructor of the base of the menu controls (CDaviMenuControl of menu_properties.h, which only declares
 // it). The names are ours, except CDaviMenuNode and CDaviIOProperty, which are the game's (from its RTTI).
 
 #pragma inline_depth(2)
@@ -141,9 +141,9 @@ struct CUnkControlTargetPointer {
 };
 
 // VTABLE: KNIGHTRIDER 0x00611060
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    virtual ~CUnkBase0x00491e40();
+    virtual ~CDaviMenuControl();
 
     CUnkControlParts m_parts;          // 0xc8
     CUnkControlTargetPointer m_target; // 0xd4
@@ -156,6 +156,6 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00491e40
-CUnkBase0x00491e40::~CUnkBase0x00491e40()
+CDaviMenuControl::~CDaviMenuControl()
 {
 }

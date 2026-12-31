@@ -186,10 +186,10 @@ struct CUnkTargetPointer {
 };
 
 // VTABLE: KNIGHTRIDER 0x00611060
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    CUnkBase0x00491e40(void* p_unk, void* p_type); // 0x00491680
-    virtual ~CUnkBase0x00491e40() {}
+    CDaviMenuControl(void* p_unk, void* p_type); // 0x00491680
+    virtual ~CDaviMenuControl() {}
 
     DaviArray<CUnkAttachedPtr> m_unk0xc8;
     CUnkTargetPointer m_unk0xd4;
@@ -203,9 +203,9 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00611b14
-class CDaviMenuControlForm : public CUnkBase0x00491e40 {
+class CDaviMenuControlForm : public CDaviMenuControl {
 public:
-    CDaviMenuControlForm(void* p_unk, void* p_type) : CUnkBase0x00491e40(p_unk, p_type) {}
+    CDaviMenuControlForm(void* p_unk, void* p_type) : CDaviMenuControl(p_unk, p_type) {}
 };
 
 class CDaviMenuControlFormType {

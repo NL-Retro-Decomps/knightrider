@@ -63,9 +63,9 @@ public:
     char m_unk0x00[0x14];
 };
 
-class CUnkBase0x00491e40 {
+class CDaviMenuControl {
 public:
-    virtual ~CUnkBase0x00491e40();
+    virtual ~CDaviMenuControl();
 
     char m_unk0x004[0x218];
 };
@@ -88,7 +88,7 @@ struct CUnkMenuPairTwo : public CUnkMenuPair {
     char m_unk0x2c[0xc];
 };
 
-class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CDaviMenuControl {
 public:
     virtual ~CUnkBase0x00499ed0() {}
 
