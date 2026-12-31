@@ -33,6 +33,12 @@ public:
     virtual ~CDaviGameObject();
 };
 
+struct CUnkWaypointHeld {
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_id; // 0x08
+};
+
 class CDaviGameObjectWaypoint : public CDaviGameObject {
 public:
     bool Unk0x004ab890(int p_unk);
@@ -43,6 +49,18 @@ public:
     unsigned int m_unk0x1cBits2 : 8;
     unsigned int m_unk0x1cBit10 : 1;
     int m_unk0x20; // 0x20
+    char m_unk0x24[0x30 - 0x24];
+    CUnkWaypointHeld** m_holder; // 0x30
+    int m_state;                 // 0x34
+
+    int HeldId() const
+    {
+        CUnkWaypointHeld* held = *m_holder;
+        if (!held) {
+            return 0;
+        }
+        return held->m_id;
+    }
 
     bool Bit1() const { return m_unk0x1cBit1; }
     bool Bit10() const { return m_unk0x1cBit10; }
@@ -61,10 +79,11 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ab890
+// Does not match yet: the original takes other registers.
+// FUNCTION: KNIGHTRIDER 0x004ab890
 bool CDaviGameObjectWaypoint::Unk0x004ab890(int p_unk)
 {
-    return false;
+    return m_state == 0 || (m_state == 1 && HeldId() == p_unk);
 }
 #pragma auto_inline(on)
 

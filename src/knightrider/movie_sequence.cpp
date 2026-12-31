@@ -104,9 +104,17 @@ void CUnk0x00420450::Unk0x00420450(void* p_position)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004321f0
+class CUnkGauge {
+public:
+    void Unk0x004de390(float p_value);
+};
+
+// FUNCTION: KNIGHTRIDER 0x004321f0
 void CUnkMovieSequence::Unk0x004321f0(CUnkFrame* p_frame, float p_rate)
 {
+    char* scene = reinterpret_cast<char**>(p_frame)[2];
+    float rate = *reinterpret_cast<float*>(scene + 0x3c8);
+    reinterpret_cast<CUnkGauge*>(scene + 0x3b4)->Unk0x004de390(rate * p_rate);
 }
 
 // STUB: KNIGHTRIDER 0x00432100

@@ -2,6 +2,7 @@
 // archive. The names are ours.
 
 #include <io.h>
+#include <string.h>
 
 #pragma auto_inline(off)
 
@@ -151,9 +152,20 @@ long Unk0x00481530(int p_slot, long p_offset, int p_origin)
     return -1;
 }
 
-// STUB: KNIGHTRIDER 0x004816e0
+// GLOBAL: KNIGHTRIDER 0x0065a83c
+int g_unk0x0065a83c;
+
+// GLOBAL: KNIGHTRIDER 0x0065a73c
+char g_unk0x0065a73c[0x100];
+
+// Keeps the first text of an error.
+// FUNCTION: KNIGHTRIDER 0x004816e0
 void Unk0x004816e0(int p_error, const char* p_message)
 {
+    if (g_unk0x0065a83c != p_error) {
+        strncpy(g_unk0x0065a73c, p_message, 0xff);
+        g_unk0x0065a83c = p_error;
+    }
 }
 
 class CUnkMessageHolder {

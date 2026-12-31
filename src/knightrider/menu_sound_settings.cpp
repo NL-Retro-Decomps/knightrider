@@ -119,10 +119,24 @@ public:
     const DaviString& Unk0x004e8a50();
 };
 
-// STUB: KNIGHTRIDER 0x004e8a50
+struct CUnkNamedRecord {
+    DaviString m_unk0x00[8];
+};
+
+class CUnkNamedRecords {
+public:
+    CUnkNamedRecord* Unk0x004d4480(const DaviString& p_name) const; // leaf_methods_three.cpp
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // leaf_methods_five.cpp
+
+// FUNCTION: KNIGHTRIDER 0x004e8a50
 const DaviString& CUnkPathed::Unk0x004e8a50()
 {
-    return *reinterpret_cast<const DaviString*>(this);
+    return reinterpret_cast<CUnkNamedRecords*>(reinterpret_cast<char*>(g_unk0x0065b5f4) + 4)
+        ->Unk0x004d4480(*reinterpret_cast<const DaviString*>(this))
+        ->m_unk0x00[7];
 }
 
 int ComparePath(const char* p_a, const char* p_b);

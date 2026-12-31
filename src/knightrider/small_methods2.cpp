@@ -103,7 +103,9 @@ extern const float g_unk0x0061496c;
 
 class CUnkBase0x0050a2a0 {
 public:
-    CUnkBase0x0050a2a0();
+    CUnkBase0x0050a2a0() { Unk0x0050a2a0(); }
+
+    void Unk0x0050a2a0();
 
     float m_unk0x00;
     float m_unk0x04;
@@ -234,12 +236,18 @@ public:
 
 class CUnkBase0x0052a040 {
 public:
-    CUnkBase0x0052a040();
+    CUnkBase0x0052a040() { Unk0x0052a040(); }
+
+    void Unk0x0052a040();
+
+    unsigned int m_flag : 7; // name guessed
+    unsigned int m_unk0x00 : 25;
 };
 
-// STUB: KNIGHTRIDER 0x0052a040
-CUnkBase0x0052a040::CUnkBase0x0052a040()
+// FUNCTION: KNIGHTRIDER 0x0052a040
+void CUnkBase0x0052a040::Unk0x0052a040()
 {
+    m_flag = 0;
 }
 
 // The class of the object that CMemoryCardGameState keeps at m_0x34. name guessed
@@ -297,9 +305,14 @@ CUnkObject0x005168c0::CUnkObject0x005168c0()
     Unk0x00516a00();
 }
 
-// STUB: KNIGHTRIDER 0x0050a2a0
-CUnkBase0x0050a2a0::CUnkBase0x0050a2a0()
+extern const float g_unk0x00614968; // float_constants.cpp
+extern const float g_unk0x0061496c;
+
+// FUNCTION: KNIGHTRIDER 0x0050a2a0
+void CUnkBase0x0050a2a0::Unk0x0050a2a0()
 {
+    m_unk0x00 = g_unk0x00614968;
+    m_unk0x04 = g_unk0x0061496c;
 }
 
 class CUnk0x0040c9b0 : public CUnkCallee0x004be8a0 {

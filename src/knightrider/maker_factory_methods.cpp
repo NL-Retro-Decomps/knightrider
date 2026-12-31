@@ -649,9 +649,18 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ec1b0
+struct IniSection;
+
+class CUnkBeamShape {
+public:
+    void Unk0x004ec1d0(IniSection* p_section); // lightning_beam_settings.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004ec1b0
 void CUnkBoltPoints::Unk0x004ec1b0(CDaviIniFile* p_file)
 {
+    reinterpret_cast<CUnkBeamShape*>(this)->Unk0x004ec1d0(
+        reinterpret_cast<IniSection*>(reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("BOLT")));
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ec850

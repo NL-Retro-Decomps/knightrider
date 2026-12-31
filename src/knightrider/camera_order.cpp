@@ -1,5 +1,7 @@
 // Between CDaviCameraController and CDaviCameraProperty. The names are ours.
 
+#include <string.h>
+
 #include "davi_rc.h"
 #include "davi_string.h"
 
@@ -15,10 +17,11 @@ int CompareToValue(void* p_unused, int p_value, const int* p_other)
 typedef int (*CUnkCompare)(void* p_unused, int p_value, const int* p_other);
 
 // The second order of the camera controller.
-// STUB: KNIGHTRIDER 0x0041e370
-int Unk0x0041e370(void* p_unused, int p_value, const int* p_other)
+// Does not match yet: the original takes other registers.
+// FUNCTION: KNIGHTRIDER 0x0041e370
+int Unk0x0041e370(DaviString p_unused, DaviStringData* p_value, const DaviString* p_other)
 {
-    return 0;
+    return strcmpi(p_value->Text(), p_other->Text());
 }
 
 // A sorted row: its storage, its order and a flag.
@@ -61,6 +64,6 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0041dce0
 CDaviCameraController::CDaviCameraController(const DaviString& p_name)
     : m_name(p_name), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0),
-      m_unk0x54(0), m_compare(Unk0x0041e370), m_unk0x5c(true), m_unk0x60(false), m_unk0x61(true)
+      m_unk0x54(0), m_compare(reinterpret_cast<CUnkCompare>(Unk0x0041e370)), m_unk0x5c(true), m_unk0x60(false), m_unk0x61(true)
 {
 }

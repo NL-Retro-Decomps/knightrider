@@ -21,6 +21,7 @@ public:
 struct CUnkSoundHandle {
     CUnkSoundHandle() {}
     CUnkSoundHandle(const CUnkSoundHandle& p_other) : m_sound(p_other.m_sound) {}
+    CUnkSoundHandle(int p_sound) : m_sound(reinterpret_cast<void*>(p_sound)) {}
 
     void* m_sound;
 };
@@ -179,20 +180,47 @@ void CUnk0x004e97d0::Unk0x004e97d0(void* p_unk, CDaviIniFile* p_file)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004d2b60
-CUnkSoundHandle CUnk0x004d2870::Unk0x004d2b60(const DaviString& p_name, int p_unk1, int p_unk2)
+struct CUnkTextRecord;
+
+struct CUnkSourceHandle {
+    CUnkSourceHandle(int p_index) : m_index(p_index) {}
+
+    int m_index;
+};
+
+class CUnkSources {
+public:
+    CUnkSourceHandle Unk0x004d2c10(const CUnkTextRecord& p_record, bool p_first, bool p_second); // list_makers_and_dispatch.cpp
+    CUnkSourceHandle Unk0x004d2cf0(const CUnkTextRecord& p_record, int p_second, bool p_first);
+};
+
+struct CUnkNamedRecord;
+
+class CUnkNamedRecords {
+public:
+    CUnkNamedRecord* Unk0x004d4480(const DaviString& p_name) const; // leaf_methods_three.cpp
+};
+
+inline const CUnkTextRecord& FindRecord(CUnk0x004d2870* p_system, const DaviString& p_name)
 {
-    CUnkSoundHandle handle;
-    handle.m_sound = 0;
-    return handle;
+    return *reinterpret_cast<CUnkTextRecord*>(
+        reinterpret_cast<CUnkNamedRecords*>(reinterpret_cast<char*>(p_system) + 4)->Unk0x004d4480(p_name));
 }
 
-// STUB: KNIGHTRIDER 0x004d2ba0
+// FUNCTION: KNIGHTRIDER 0x004d2b60
+CUnkSoundHandle CUnk0x004d2870::Unk0x004d2b60(const DaviString& p_name, int p_unk1, int p_unk2)
+{
+    const CUnkTextRecord& record = FindRecord(this, p_name);
+    return CUnkSoundHandle(
+        reinterpret_cast<CUnkSources*>(this)->Unk0x004d2c10(record, reinterpret_cast<bool&>(p_unk1), reinterpret_cast<bool&>(p_unk2)).m_index);
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d2ba0
 CUnkSoundHandle CUnk0x004d2870::Unk0x004d2ba0(const DaviString& p_name, void* p_owner, int p_unk)
 {
-    CUnkSoundHandle handle;
-    handle.m_sound = 0;
-    return handle;
+    const CUnkTextRecord& record = FindRecord(this, p_name);
+    return CUnkSoundHandle(
+        reinterpret_cast<CUnkSources*>(this)->Unk0x004d2cf0(record, reinterpret_cast<int>(p_owner), reinterpret_cast<bool&>(p_unk)).m_index);
 }
 
 // GLOBAL: KNIGHTRIDER 0x0063b090

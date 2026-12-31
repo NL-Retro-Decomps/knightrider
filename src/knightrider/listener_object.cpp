@@ -56,9 +56,16 @@ void CListenerObject::Unk0x004cbb80(CUnkListenerArgument* p_unk) // name guessed
     }
 }
 
-// STUB: KNIGHTRIDER 0x004cd160
+class CUnkHandlers {
+public:
+    void Unk0x004cc750(int p_index); // tiny_calls2.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cd160
 void CUnkPhysicalObject::Unk0x004cd160(char p_unk)
 {
+    m_unk0x2c = p_unk;
+    reinterpret_cast<CUnkHandlers*>(this)->Unk0x004cc750(0);
 }
 
 // GLOBAL: KNIGHTRIDER 0x0065b52c

@@ -7,6 +7,7 @@ struct CUnkSoundHandle {
 
     CUnkSoundHandle() {}
     CUnkSoundHandle(const CUnkSoundHandle& p_other) : m_sound(p_other.m_sound) {}
+    CUnkSoundHandle(int p_sound) : m_sound(p_sound) {}
 };
 
 class CUnk0x004cbf90 {
@@ -34,10 +35,32 @@ public:
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d2be0
+struct CUnkTextRecord;
+
+struct CUnkSoundNumber {
+    CUnkSoundNumber(int p_value) : m_value(p_value) {}
+
+    int m_value;
+};
+
+class CUnkMusicSources {
+public:
+    CUnkSoundNumber Unk0x004d2de0(const CUnkTextRecord& p_record); // sound_source_creator.cpp
+};
+
+struct CUnkNamedRecord;
+
+class CUnkNamedRecords {
+public:
+    CUnkNamedRecord* Unk0x004d4480(const DaviString& p_name) const; // leaf_methods_three.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d2be0
 CUnkSoundHandle CUnk0x004d2870::Unk0x004d2be0(const DaviString& p_name)
 {
-    return CUnkSoundHandle();
+    const CUnkTextRecord* record = reinterpret_cast<CUnkTextRecord*>(
+        reinterpret_cast<CUnkNamedRecords*>(reinterpret_cast<char*>(this) + 4)->Unk0x004d4480(p_name));
+    return CUnkSoundHandle(reinterpret_cast<CUnkMusicSources*>(this)->Unk0x004d2de0(*record).m_value);
 }
 #pragma auto_inline(on)
 

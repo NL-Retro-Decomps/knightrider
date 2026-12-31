@@ -6,6 +6,8 @@
 // A pointer to a method takes two words here, as when a class can have more than one base.
 #pragma pointers_to_members(full_generality, multiple_inheritance)
 
+#include "davi_rc.h"
+
 class CUnkButtonForm;
 typedef void (CUnkButtonForm::*ButtonHandler)();
 
@@ -53,18 +55,21 @@ inline CUnkControl* CastControl(const CUnkTypeRecord* p_type, CUnkControl* p_con
     return p_control ? (p_control->IsKindOf(p_type) ? p_control : 0) : 0;
 }
 
-// What a control calls: a method of one object.
-class CUnkButtonCall {
+// What a control calls: a method of one object. The class name is the game's (from its RTTI).
+// VTABLE: KNIGHTRIDER 0x0061225c
+class CDaviMenuEvent : public CDaviRC {
 public:
-    CUnkButtonCall(CUnkButtonForm* p_form, ButtonHandler p_handler);
+    CDaviMenuEvent(CUnkButtonForm* p_form, ButtonHandler p_handler);
 
 private:
-    char m_unk0x00[0x18];
+    ButtonHandler m_handler; // 0x08
+    CUnkButtonForm* m_form;  // 0x10
+    int m_unk0x14;
 };
 
 class CUnkCallList {
 public:
-    void Add(CUnkButtonCall* p_call);
+    void Add(CDaviMenuEvent* p_call);
 };
 
 // Objects the handlers call.

@@ -131,14 +131,16 @@ public:
     float m_unk0x54;
 };
 
-// STUB: KNIGHTRIDER 0x004d7aa0
+// FUNCTION: KNIGHTRIDER 0x004d7aa0
 void CUnkVoiceFactory::Unk0x004d7aa0(int p_handle)
 {
+    SOUND_CALL(CUnkSoundCall1)(p_handle);
 }
 
-// STUB: KNIGHTRIDER 0x004d7ab0
+// FUNCTION: KNIGHTRIDER 0x004d7ab0
 void CUnkVoiceFactory::Unk0x004d7ab0(int p_handle)
 {
+    SOUND_CALL(CUnkSoundCall1)(p_handle);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d8030
@@ -345,9 +347,16 @@ public:
     char m_unk0x1e[2];
 };
 
-// STUB: KNIGHTRIDER 0x004d3590
+class CUnkPair0x004d35a0 {
+public:
+    void Unk0x004d35a0(); // tiny_calls2.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d3590
 void CUnkFormSound::Unk0x004d3590(int p_unk)
 {
+    reinterpret_cast<int*>(this)[0x38 / 4] = p_unk;
+    reinterpret_cast<CUnkPair0x004d35a0*>(this)->Unk0x004d35a0();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d5430

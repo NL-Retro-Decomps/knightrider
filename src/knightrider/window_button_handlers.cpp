@@ -774,13 +774,14 @@ struct CUnkCallRow {
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0049dc30
-CUnkButtonCall::CUnkButtonCall(CUnkButtonForm* p_form, ButtonHandler p_handler)
+// FUNCTION: KNIGHTRIDER 0x0049dc30
+CDaviMenuEvent::CDaviMenuEvent(CUnkButtonForm* p_form, ButtonHandler p_handler)
+    : m_handler(p_handler), m_form(p_form)
 {
 }
 
 // FUNCTION: KNIGHTRIDER 0x0049dd20
-void CUnkCallList::Add(CUnkButtonCall* p_call)
+void CUnkCallList::Add(CDaviMenuEvent* p_call)
 {
     CDaviRCPtr<CDaviRC> call(reinterpret_cast<CDaviRC*>(p_call));
     reinterpret_cast<CUnkCallRow*>(this)->Add(call);
