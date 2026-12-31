@@ -46,7 +46,7 @@ int g_unk0x0065d0b0;
 
 // Always false; the original looks at the types all the same.
 // FUNCTION: KNIGHTRIDER 0x0048ea80
-bool Unk0x0048ea80(CUnkNiObject* p_object)
+bool Unk0x0048ea80(CUnkNiObject* p_object, void* p_unk)
 {
     if (!g_unk0x00638380) {
         return false;

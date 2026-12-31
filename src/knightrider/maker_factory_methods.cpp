@@ -474,18 +474,11 @@ public:
     int m_refs; // 0x04
 };
 
-CUnkEffectMesh* __stdcall Unk0x004f97d0(void* p_node);
-
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f97d0
-CUnkEffectMesh* __stdcall Unk0x004f97d0(void* p_node)
-{
-    return 0;
-}
-
 // A node of a model with its name.
 struct CUnkModelNode {
     CUnkEffectMesh* Unk0x004f9860();
+    CUnkEffectMesh* Unk0x004f97d0(void* p_node); // tree_and_type_steps.cpp
 
     DaviString m_name;                  // 0x00
     CDaviRCPtr<CUnkEffectMesh> m_node; // 0x04

@@ -10358,16 +10358,8 @@ const char* g_unk0x0063e9cc[3] = {"Miles Fast 2D", "EAX 2", "A3D Interactive"};
 class CUnkProviderUser {
 public:
     bool Unk0x004e85a0(int* p_provider);
-    bool Unk0x004e8630(const DaviString& p_name);
+    bool Unk0x004e8630(const DaviString& p_name); // tree_and_type_steps.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e8630
-bool CUnkProviderUser::Unk0x004e8630(const DaviString& p_name)
-{
-    return false;
-}
-#pragma auto_inline(on)
 
 // Picks the sound provider of that number, and the first one if that fails.
 // FUNCTION: KNIGHTRIDER 0x004e85a0

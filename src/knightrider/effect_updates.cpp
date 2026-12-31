@@ -62,15 +62,10 @@ public:
     void* m_target; // 0x38
 };
 
-void Unk0x004f0340(void* p_target, float p_value);
+void Unk0x004f0340(void* p_target, float p_value); // tree_and_type_steps.cpp
 
 // STUB: KNIGHTRIDER 0x004f00b0
 void CUnkShownValue::Unk0x004f00b0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004f0340
-void Unk0x004f0340(void* p_target, float p_value)
 {
 }
 
