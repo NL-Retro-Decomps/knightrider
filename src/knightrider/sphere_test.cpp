@@ -30,8 +30,7 @@ public:
     bool m_limited; // 0xd1
 };
 
-// GLOBAL: KNIGHTRIDER 0x00615d24
-extern float g_unk0x00615d24;
+extern const float g_unk0x00615d24; // float_constants.cpp
 
 // Without a limit it always says yes; otherwise only within the sphere, scaled.
 // FUNCTION: KNIGHTRIDER 0x005294d0
@@ -43,7 +42,8 @@ bool CUnkCallee0x005294d0::Unk0x005294d0(int p_unk1, int p_unk2)
         float x = placed->m_x - sphere->m_x;
         float y = placed->m_y - sphere->m_y;
         float z = placed->m_z - sphere->m_z;
-        float radius = sphere->m_radius * g_unk0x00615d24;
+        float radius = sphere->m_radius;
+        radius *= g_unk0x00615d24;
         if (x * x + y * y + z * z > radius * radius) {
             return false;
         }
