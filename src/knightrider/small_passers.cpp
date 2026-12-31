@@ -538,9 +538,11 @@ void CEffectParticleLaunchPadParticle::Unk0x004f1f50()
     reinterpret_cast<CUnkResettable*>(this)->Unk0x004f1f60();
 }
 
+struct CUnkNodeOwner;
+
 class CUnk0x004b7660 {
 public:
-    int Unk0x004b7660();
+    void Unk0x004b7660(CUnkNodeOwner* p_owner); // list_member_owner.cpp
 };
 
 class CUnkChildFinder {
@@ -548,17 +550,15 @@ public:
     virtual void Unk0x00();
     virtual void Unk0x04();
     virtual void Unk0x08();
-    virtual CUnk0x004b7660* Unk0x0c(int p_unk);
+    virtual CUnk0x004b7660* Unk0x0c(); // vtable+0x0c
 
-    int Unk0x0050a830(int p_unk);
-    CUnk0x004b7660* Find(int p_unk) { return Unk0x0c(p_unk); }
+    void Unk0x0050a830(CUnkNodeOwner* p_owner);
 };
 
-// Does not match yet: the original takes other registers for the arguments.
 // FUNCTION: KNIGHTRIDER 0x0050a830
-int CUnkChildFinder::Unk0x0050a830(int p_unk)
+void CUnkChildFinder::Unk0x0050a830(CUnkNodeOwner* p_owner)
 {
-    return Find(p_unk)->Unk0x004b7660();
+    Unk0x0c()->Unk0x004b7660(p_owner);
 }
 
 class CUnkStateReader {
