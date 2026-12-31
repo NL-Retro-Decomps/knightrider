@@ -148,13 +148,54 @@ void CDaviGameObjectLightingProperty::Unk0x004ba790(CUnkLitFrame* p_frame)
     reinterpret_cast<CUnkTwoVoices*>(this)->Unk0x004ba8c0(p_frame->m_data->m_data, p_frame->Passed());
 }
 
-// Only their names are needed here.
-// STUB: KNIGHTRIDER 0x00602aa0
+extern const float g_unk0x0060e3cc;
+
+struct CUnkHeardPoint {
+    float m_x;
+    float m_y;
+    float m_z;
+
+    CUnkHeardPoint() {}
+    CUnkHeardPoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+    CUnkHeardPoint operator-(const CUnkHeardPoint& p_other) const
+    {
+        return CUnkHeardPoint(m_x - p_other.m_x, m_y - p_other.m_y, m_z - p_other.m_z);
+    }
+    float SquaredLength() const { return m_x * m_x + m_y * m_y + m_z * m_z; }
+};
+
+struct CUnkHeardNode {
+    char m_unk0x00[0x28];
+    float m_radius; // 0x28
+    char m_unk0x2c[0x84 - 0x2c];
+    CUnkHeardPoint m_place; // 0x84
+};
+
+struct CUnkHeardReach {
+    char m_unk0x00[8];
+    float m_radius;        // 0x08
+    CUnkHeardNode* m_node; // 0x0c
+};
+
+// Whether two spheres touch; a radius of nothing is heard everywhere.
+// Does not match yet: the original keeps the difference in memory and not on the floating-point stack.
+// FUNCTION: KNIGHTRIDER 0x00602aa0
 bool CUnkHeardShape::Unk0x00602aa0(void* p_listener)
 {
+    const CUnkHeardReach* reach = reinterpret_cast<const CUnkHeardReach*>(this);
+    if (reach->m_radius == g_unk0x0060e3cc) {
+        return true;
+    }
+    const CUnkHeardNode* listener = static_cast<const CUnkHeardNode*>(p_listener);
+    float radius = listener->m_radius + reach->m_radius;
+    CUnkHeardPoint away = listener->m_place - reach->m_node->m_place;
+    if (radius * radius > away.SquaredLength()) {
+        return true;
+    }
     return false;
 }
 
+// Only its name is needed here.
 // STUB: KNIGHTRIDER 0x00578ab0
 void CUnkLit::Unk0x00578ab0(void* p_listener)
 {

@@ -187,19 +187,32 @@ CVehicleDetectionPhantomObject::CVehicleDetectionPhantomObject()
 
 class CAppAIVehicleDriver {
 public:
-    CAppAIVehicleDriver();
+    CAppAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2, void* p_unk3); // deleting_destructors2.cpp
     virtual ~CAppAIVehicleDriver();
 
     char m_unk0x04[0x1a8];
 };
 
+extern const float g_unk0x00613b5c; // -1.0
+
+// VTABLE: KNIGHTRIDER 0x00615e24
 class CAIVehicleDriverOpponent : public CAppAIVehicleDriver {
 public:
-    CAIVehicleDriverOpponent();
+    CAIVehicleDriverOpponent(void* p_unk0, void* p_unk1, void* p_unk2, void* p_unk3);
 
-    DaviString m_unk0x1ac; // 0x1ac
+    DaviString m_name; // 0x1ac
+    int m_unk0x1b0;
+    int m_unk0x1b4;
+    int m_unk0x1b8;
+    float m_unk0x1bc;
+    float m_unk0x1c0;
+    bool m_unk0x1c4;
 };
-CAIVehicleDriverOpponent::CAIVehicleDriverOpponent()
+
+// FUNCTION: KNIGHTRIDER 0x00527290
+CAIVehicleDriverOpponent::CAIVehicleDriverOpponent(void* p_unk0, void* p_unk1, void* p_unk2, void* p_unk3)
+    : CAppAIVehicleDriver(p_unk2, p_unk3, p_unk0, p_unk1), m_name("Unknown"), m_unk0x1b0(0), m_unk0x1b4(0),
+      m_unk0x1b8(0), m_unk0x1bc(g_unk0x00613b5c), m_unk0x1c0(1.0f), m_unk0x1c4(true)
 {
 }
 

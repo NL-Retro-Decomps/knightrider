@@ -42,10 +42,7 @@ public:
 
 inline CUnkNiObject* Cast(const CUnkRtti* p_rtti, CUnkNiObject* p_object)
 {
-    if (!p_object) {
-        return 0;
-    }
-    return p_object->IsKindOf(p_rtti) ? p_object : 0;
+    return p_object ? (p_object->IsKindOf(p_rtti) ? p_object : 0) : 0;
 }
 
 class CUnkSwitched : public CUnkNiObject {
@@ -54,11 +51,20 @@ public:
     bool m_enabled; // 0xe0
 };
 
+// The same choice, written so that the result is not tested again.
+inline CUnkNiObject* CastEarly(const CUnkRtti* p_rtti, CUnkNiObject* p_object)
+{
+    if (!p_object) {
+        return 0;
+    }
+    return p_object->IsKindOf(p_rtti) ? p_object : 0;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004a5cc0
 void Unk0x004a5cc0(CUnkNiObject* p_object, int p_enabled)
 {
     if (p_object && p_object->IsKindOf(&g_unk0x0065ce40)) {
-        static_cast<CUnkSwitched*>(Cast(&g_unk0x0065ce40, p_object))->m_enabled = p_enabled != 0;
+        static_cast<CUnkSwitched*>(CastEarly(&g_unk0x0065ce40, p_object))->m_enabled = p_enabled != 0;
     }
 }
 
@@ -69,16 +75,17 @@ struct CUnkChildren {
     unsigned int m_count; // 0xec
 };
 
-// Whether a node has a child of one type.
+// The first child of a node that has one type.
 // FUNCTION: KNIGHTRIDER 0x004c5220
-bool Unk0x004c5220(const CUnkChildren* p_node)
+CUnkNiObject* Unk0x004c5220(const CUnkChildren* p_node)
 {
     for (unsigned int i = 0; i < p_node->m_count; i++) {
-        if (Cast(&g_unk0x0065cd78, p_node->m_items[i])) {
-            return true;
+        CUnkNiObject* child = Cast(&g_unk0x0065cd78, p_node->m_items[i]);
+        if (child) {
+            return child;
         }
     }
-    return false;
+    return 0;
 }
 
 class CUnkTagged : public CUnkNiObject {
