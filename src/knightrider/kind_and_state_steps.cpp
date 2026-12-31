@@ -46,16 +46,17 @@ int g_unk0x0065d0b0;
 
 // Always false; the original looks at the types all the same.
 // FUNCTION: KNIGHTRIDER 0x0048ea80
-bool Unk0x0048ea80(CUnkNiObject* p_object)
+bool Unk0x0048ea80(void* p_object, void* p_unk)
 {
     if (!g_unk0x00638380) {
         return false;
     }
-    CUnkNiObject* found = Cast(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065caa8), p_object);
+    CUnkNiObject* object = static_cast<CUnkNiObject*>(p_object);
+    CUnkNiObject* found = Cast(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065caa8), object);
     if (found) {
         return false;
     }
-    if (p_object && p_object->IsKindOf(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065d0b0))) {
+    if (object && object->IsKindOf(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065d0b0))) {
         return false;
     }
     return false;

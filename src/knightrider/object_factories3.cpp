@@ -11,16 +11,6 @@
 #include "effect_animation_controller.h"
 #include "object_types.h"
 
-#pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x0048ea80
-bool Unk0x0048ea80(void* p_unk, void* p_object)
-{
-    return false;
-}
-
-#pragma auto_inline(on)
-
 class CLeaf0x004bdf30 {
 public:
     void Unk0x004bdf30(unsigned char p_unk); // leaf_getters_50.cpp
@@ -383,7 +373,7 @@ public:
 // Keeps the call to the empty STUB at 0x00516140 out of line; /Ob2 would delete it.
 #pragma auto_inline(off)
 
-bool Unk0x0048ea80(void* p_unk, void* p_object);
+bool Unk0x0048ea80(void* p_object, void* p_unk); // kind_and_state_steps.cpp
 
 class CUnkCounted : public CDaviRC { // name guessed: counted object in the array below
 public:
