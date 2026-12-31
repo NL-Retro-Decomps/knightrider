@@ -168,6 +168,7 @@ public:
     CDaviRCPtr<CUnkLoadSession> m_session; // 0x28
 };
 
+#pragma auto_inline(off)
 // Starts over with a new session and says what went wrong.
 // FUNCTION: KNIGHTRIDER 0x00553d10
 bool CUnkStepLoader::Unk0x00553d10()
