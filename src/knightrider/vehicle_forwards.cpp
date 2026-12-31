@@ -49,12 +49,15 @@ struct CUnkWorldOfEntries {
 
 int Unk0x0051e140(void* p_object, int p_value); // leaf_methods_elements.cpp
 
-// Does not match yet: the arguments are read in another order.
+inline CUnkContactSource* FindEntry(int p_value, void* p_object)
+{
+    return reinterpret_cast<CUnkContactSource*>(Unk0x0051e140(p_object, p_value));
+}
+
 // FUNCTION: KNIGHTRIDER 0x0051e170
 CVehicle* Unk0x0051e170(void* p_object, CUnkWorldOfEntries* p_world)
 {
-    CUnkContactSource* source =
-        reinterpret_cast<CUnkContactSource*>(Unk0x0051e140(p_object, p_world->m_list->m_last));
+    CUnkContactSource* source = FindEntry(p_world->m_list->m_last, p_object);
     return dynamic_cast<CVehicle*>(source->m_object);
 }
 

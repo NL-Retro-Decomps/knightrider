@@ -29,14 +29,6 @@ public:
 
 extern CUnkScriptSpeaker* g_unk0x0065bbf0;
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e8500
-CUnkEventId CUnkScriptSpeaker::Unk0x004e8500(const DaviString& p_name, void* p_owner)
-{
-    return CUnkEventId();
-}
-#pragma auto_inline(on)
-
 inline CUnkScriptSpeaker* ScriptSpeaker()
 {
     if (!g_unk0x0065bbf0) {

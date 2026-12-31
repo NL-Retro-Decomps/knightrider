@@ -386,8 +386,4 @@ void CEffectPhysics::Unk0x004f8e80()
     *(void**)((char*)m_unk0xd8 + 4) = (void*)Unk0x004f8e50;
 }
 
-// STUB: KNIGHTRIDER 0x004f0600
-void CEffectPhysicsBody::Unk0x004f0600(CDaviGameState* p_node, CDaviIniFile* p_file)
-{
-}
 #pragma auto_inline(on)

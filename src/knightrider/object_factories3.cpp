@@ -353,7 +353,7 @@ class CAICheapTrafficVehicleType;
 
 class CAICheapTrafficVehicleUpdateState { // name guessed: the object at offset 0x2ec of CAICheapTrafficVehicle
 public:
-    void Unk0x00516140(int p_unk0, int p_unk1); // name guessed
+    bool Unk0x00516140(int p_unk0, int p_unk1); // medium_passers.cpp
 };
 
 class CAICheapTrafficVehicle {
@@ -372,11 +372,6 @@ public:
 
 // Keeps the call to the empty STUB at 0x00516140 out of line; /Ob2 would delete it.
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x00516140
-void CAICheapTrafficVehicleUpdateState::Unk0x00516140(int p_unk0, int p_unk1)
-{
-}
 
 class CAICheapTrafficVehicleType {
 public:

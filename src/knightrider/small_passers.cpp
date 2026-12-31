@@ -555,13 +555,14 @@ public:
     virtual CUnk0x004b7660* Unk0x0c(int p_unk);
 
     int Unk0x0050a830(int p_unk);
+    CUnk0x004b7660* Find(int p_unk) { return Unk0x0c(p_unk); }
 };
 
 // Does not match yet: the original takes other registers for the arguments.
 // FUNCTION: KNIGHTRIDER 0x0050a830
 int CUnkChildFinder::Unk0x0050a830(int p_unk)
 {
-    return Unk0x0c(p_unk)->Unk0x004b7660();
+    return Find(p_unk)->Unk0x004b7660();
 }
 
 class CUnkStateReader {

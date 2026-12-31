@@ -58,6 +58,8 @@ struct CUnkRange {
     int m_count;
 };
 
+struct CUnkKeyOf0x18;
+
 class CDaviInterpolatedFormula {
 public:
     CDaviInterpolatedFormula();
@@ -70,27 +72,20 @@ public:
     int m_unk0x24;      // 0x24
     int m_unk0x28;      // 0x28
     int m_unk0x2c;      // 0x2c
-    float (*m_interpolate)(float); // 0x30
+    int (*m_compare)(CUnkKeyOf0x18, const float*); // 0x30
     bool m_unk0x34;     // 0x34
     bool m_unk0x38a[3];
     bool m_unk0x38; // 0x38
 };
 
-#pragma auto_inline(off)
-// Stand-in: the function at 0x004df090.
-// STUB: KNIGHTRIDER 0x004df090
-float Unk0x004df090(float p_value)
-{
-    return p_value;
-}
-#pragma auto_inline(on)
+int Unk0x004df090(CUnkKeyOf0x18 p_key, const float* p_time); // medium_passers.cpp
 
 // VTABLE: KNIGHTRIDER 0x00613b88
 // class CDaviInterpolatedFormula
 
 // FUNCTION: KNIGHTRIDER 0x004dedd0
 CDaviInterpolatedFormula::CDaviInterpolatedFormula()
-    : m_unk0x1c(false), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_interpolate(Unk0x004df090),
+    : m_unk0x1c(false), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_compare(Unk0x004df090),
       m_unk0x34(true), m_unk0x38(false)
 {
 }
