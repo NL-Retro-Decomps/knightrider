@@ -3,6 +3,8 @@
 
 extern const float g_unk0x00613b5c;
 
+extern const float g_unk0x0060e420; // 1.0
+
 class CUnk0x00532710 {
 public:
     bool Unk0x00532710(float p_time);
@@ -64,13 +66,19 @@ float CAIGoalBreakFree::Unk0x005236a0(int p_unused)
 {
     float priority = 0.0f;
     if (m_busy) {
-        if (m_state != 4 || m_times->TooLong() > m_times->m_longest) {
-            return 1.0f;
+        if (m_state != 4) {
+            priority = g_unk0x0060e420;
         }
-        return 0.0f;
+        else if (m_times->TooLong() > m_times->m_longest) {
+            priority = g_unk0x0060e420;
+        }
+        else {
+            priority = 0.0f;
+        }
+        return priority;
     }
     if (m_times->TooLong() > m_times->m_longest) {
-        priority = 1.0f;
+        priority = g_unk0x0060e420;
     }
     return priority;
 }
