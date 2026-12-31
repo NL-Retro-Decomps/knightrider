@@ -50,7 +50,6 @@ public:
     CUnkNameRow m_unk0x110;           // 0x110
 };
 
-// Does not match yet: the game destroys the old names through DaviString's deleting destructor.
 // FUNCTION: KNIGHTRIDER 0x00423f20
 void CUnkNameLists::Unk0x00423f20(CDaviIniFile* p_file)
 {
@@ -71,7 +70,6 @@ void CUnkNameLists::Unk0x00423f20(CDaviIniFile* p_file)
     } while (strcmpi(name.Text(), "NoName") != 0);
 }
 
-// Does not match yet: the game destroys the old names through DaviString's deleting destructor.
 // FUNCTION: KNIGHTRIDER 0x004240d0
 void CUnkNameLists::Unk0x004240d0(CDaviIniFile* p_file)
 {
@@ -91,3 +89,7 @@ void CUnkNameLists::Unk0x004240d0(CDaviIniFile* p_file)
         i++;
     } while (strcmpi(name.Text(), "NoName") != 0);
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(2)

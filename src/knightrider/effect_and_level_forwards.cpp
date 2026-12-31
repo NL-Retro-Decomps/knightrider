@@ -188,6 +188,9 @@ bool CUnkBatchedSounds::Unk0x004e8000(int p_unk0, int p_unk1, int p_unk2)
 // A row of texts of which the first additions have the new capacity worked out in place.
 class CUnkTextRow : public DaviArray<DaviString> {
 public:
+    // One function deeper than Clear: the end of a text stays a call here, see the end of this file.
+    void Empty() { Clear(false); }
+
     void Push(const DaviString& p_item)
     {
         if (m_count + 1 > m_capacity) {
@@ -218,7 +221,7 @@ public:
 void CUnkTimeOfDay::Unk0x004e8bd0()
 {
     m_names.Clear(false);
-    m_values.Clear(false);
+    m_values.Empty();
     m_names.Push("<<NightTime>>");
     m_values.Push(DaviString::Format("%d", m_night));
     m_names.Add("<<DayTime>>");
@@ -308,3 +311,7 @@ void CEffectAnimationController::Unk0x004ea7e0(int p_value)
     }
     reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(4)

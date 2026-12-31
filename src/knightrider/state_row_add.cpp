@@ -5,8 +5,6 @@
 
 class CDaviGameState {
 public:
-    virtual void Destroy(int p_free);
-
     void AddRef() { m_refs++; }
     void Release()
     {
@@ -61,3 +59,7 @@ void CUnkStateRow::Unk0x005148b0(CUnkStatePtr p_state)
 {
     Add(p_state);
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(3)
