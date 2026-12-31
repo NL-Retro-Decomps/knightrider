@@ -100,6 +100,14 @@ public:
     CUnkTextNode m_unk0xe8; // 0xe8
 };
 
+class CDaviSettingInfo;
+
+struct CUnkLineList {
+    int m_unk0x00;
+    CDaviSettingInfo** m_lines; // 0x04
+    int m_count;                // 0x08
+};
+
 class CUnk0x005527f0 {
 public:
     void Unk0x005527f0();
@@ -259,6 +267,76 @@ public:
     virtual void V3c();
     virtual void Unk0x40(IniSection* p_section);
 };
+
+class CUnk0x004a6b10 {
+public:
+    int Unk0x004a6b10(); // trivial_methods.cpp
+
+    int m_unk0x00;
+};
+
+class CUnkSequencePlayer {
+public:
+    void Unk0x00490c30(); // queued_sequences.cpp
+};
+
+class CLeaf0x00423470 {
+public:
+    int Unk0x00423470(); // leaf_getters_50.cpp
+};
+
+class CUnkEngineObject {
+public:
+    virtual ~CUnkEngineObject();
+
+    int m_refs; // 0x04
+};
+
+class CUnkEnginePointer {
+public:
+    CUnkEnginePointer(CUnkEngineObject* p_object) : m_object(p_object)
+    {
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+    ~CUnkEnginePointer();
+
+    CUnkEngineObject* m_object; // 0x00
+};
+
+class CUnkPictureHolder {
+public:
+    void Unk0x00493920(CUnkEnginePointer p_picture); // cast_getters.cpp
+};
+
+class CUnkAnimationReader {
+public:
+    void Unk0x004a1100(CDaviSettingInfo* p_line); // animation_line_reader.cpp
+    void Unk0x004a1230(CDaviIniFile* p_file);
+
+    char m_unk0x00[0xc4];
+    CUnk0x004a6b10 m_animations; // 0xc4
+};
+
+// Reads the animations. When the file was made for it, it goes again.
+// FUNCTION: KNIGHTRIDER 0x004a1230
+void CUnkAnimationReader::Unk0x004a1230(CDaviIniFile* p_file)
+{
+    reinterpret_cast<CUnkSequencePlayer*>(m_animations.m_unk0x00)->Unk0x00490c30();
+    reinterpret_cast<CUnkPictureHolder*>(m_animations.Unk0x004a6b10())
+        ->Unk0x00493920(
+            reinterpret_cast<CUnkEngineObject*>(reinterpret_cast<CLeaf0x00423470*>(this)->Unk0x00423470()));
+    bool made = false;
+    CUnkLineList* lines = reinterpret_cast<CUnkLineList*>(
+        reinterpret_cast<CDGOOverlayElementAnimableText*>(this)->Unk0x004a12d0(p_file, "Animations", made));
+    for (int i = 0; i < lines->m_count; i++) {
+        Unk0x004a1100(lines->m_lines[i]);
+    }
+    if (made) {
+        delete p_file;
+    }
+}
 
 // Reads the properties. When the file was made for it, it goes again.
 // FUNCTION: KNIGHTRIDER 0x004a1650

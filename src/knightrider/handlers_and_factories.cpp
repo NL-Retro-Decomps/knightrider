@@ -217,10 +217,11 @@ public:
 CUnkWorld* g_unk0x0065b5e8;
 
 // FUNCTION: KNIGHTRIDER 0x004cba90
-void Unk0x004cba90()
+CUnkWorld* Unk0x004cba90()
 {
     CUnkWorld* world = new CUnkWorld;
     g_unk0x0065b5e8 = world;
+    return world;
 }
 
 class CVehicleEffect {

@@ -97,6 +97,13 @@ struct CUnkAttachedPtr {
 
 // A reference to a user of an object, which deletes that object when only it and one other still use it.
 struct CUnkSpawnRef {
+    void Empty()
+    {
+        if (m_object) {
+            reinterpret_cast<CDaviRC*>(m_object)->Release();
+        }
+        m_object = 0;
+    }
     ~CUnkSpawnRef()
     {
         CUnkAttached* object = m_object;
@@ -150,7 +157,19 @@ class CDaviGameLevel {
 public:
     virtual ~CDaviGameLevel();
 
-    char m_unk0x04[0x80 - 4];
+    char m_unk0x04[0x60 - 4];
+    struct CUnkLevelPart {
+        void Empty()
+        {
+            if (m_object) {
+                m_object->Drop();
+            }
+            m_object = 0;
+        }
+
+        CDaviRC* m_object; // 0x00
+    } m_unk0x60;
+    char m_unk0x64[0x80 - 0x64];
 };
 
 static inline void EmptyRow(DaviArray<CUnkAttachedPtr>& p_row)
@@ -184,3 +203,26 @@ CRaceGameLevel::~CRaceGameLevel()
 
 // SYNTHETIC: KNIGHTRIDER 0x004e7c70
 // CRaceGameLevel::`scalar deleting destructor'
+
+// VTABLE: KNIGHTRIDER 0x006123b8
+class CDaviMenuMouseLevel : public CDaviGameLevel {
+public:
+    CDaviMenuMouseLevel();
+    virtual ~CDaviMenuMouseLevel();
+
+    CUnkSpawnRef m_unk0x80; // 0x80
+};
+
+inline CDaviMenuMouseLevel::~CDaviMenuMouseLevel()
+{
+    m_unk0x60.Empty();
+    m_unk0x80.Empty();
+}
+
+// Only so that the compiler writes the table.
+CDaviMenuMouseLevel::CDaviMenuMouseLevel()
+{
+}
+
+// SYNTHETIC: KNIGHTRIDER 0x004a0ea0
+// CDaviMenuMouseLevel::`scalar deleting destructor'

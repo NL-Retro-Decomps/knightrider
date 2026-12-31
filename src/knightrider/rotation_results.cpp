@@ -133,9 +133,29 @@ void CUnkWheelRotation::Unk0x004d1980()
     m_rotation = Unk0x004d1670(&place);
 }
 
+// A vector of the physics engine.
+class CUnkEngineAxis {
+public:
+    CUnkEngineAxis(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+    float Unk0x00443bf0(const CUnkEngineAxis& p_other) const;
+
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_unk0x0c;
+};
+
+struct CUnkSpeedBody {
+    char m_unk0x00[0x98];
+    CUnkEngineAxis* m_speed; // 0x98
+};
+
 class CUnkSpeedGiver {
 public:
     CUnkVector Unk0x004cd0b0() const;
+
+    char m_unk0x00[0x0c];
+    CUnkSpeedBody* m_body; // 0x0c
 };
 
 struct CUnkSpeedOwner {
@@ -151,6 +171,36 @@ public:
     CUnkSpeedOwner* m_owner; // 0x04
     int m_index;             // 0x08
 };
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x00443bf0
+// CUnkEngineAxis::Unk0x00443bf0
+
+float CUnkEngineAxis::Unk0x00443bf0(const CUnkEngineAxis& p_other) const
+{
+    return 0.0f;
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// How much of the speed lies along each axis of the body.
+// FUNCTION: KNIGHTRIDER 0x004cd0b0
+CUnkVector CUnkSpeedGiver::Unk0x004cd0b0() const
+{
+    CUnkEngineAxis side(1.0f, 0.0f, 0.0f);
+    CUnkEngineAxis front(0.0f, -1.0f, 0.0f);
+    CUnkEngineAxis up(0.0f, 0.0f, 1.0f);
+    CUnkEngineAxis* speed = m_body->m_speed;
+    float x = speed->Unk0x00443bf0(side);
+    float y = speed->Unk0x00443bf0(front);
+    float z = speed->Unk0x00443bf0(up);
+    CUnkVector result;
+    result.m_x = x;
+    result.m_y = y;
+    result.m_z = z;
+    return result;
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004d1ba0
 float CUnkWheelSpeed::Unk0x004d1ba0() const

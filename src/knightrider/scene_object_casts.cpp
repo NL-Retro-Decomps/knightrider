@@ -16,6 +16,9 @@
 // GLOBAL: KNIGHTRIDER 0x006343a0
 // ??_R0?AVCDGOOverlayElementAnimable@@@8
 
+// GLOBAL: KNIGHTRIDER 0x00634260
+// ??_R0?AVCDGOOverlayElement@@@8
+
 // GLOBAL: KNIGHTRIDER 0x00633058
 // ??_R0?AVCAppGameStatePlaying@@@8
 
@@ -379,8 +382,47 @@ public:
 template <>
 CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other);
 
+class CDGOOverlayElement : public CDaviGameObject {};
+
+class CDaviGameObjectSPOSimWait {
+public:
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+};
+
+class CUnkAnimationReader {
+public:
+    void Unk0x004a1230(CDaviIniFile* p_file); // object_factory_methods.cpp
+};
+
+class CDGOOverlayElementAnimableText {
+public:
+    void Unk0x004a1650(CDaviIniFile* p_file); // object_factory_methods.cpp
+};
+
+DaviString Unk0x0048dda0(void* p_node); // small_forwards.cpp
+
 class CDGOOverlayElementAnimableType {
 public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual CDaviGameObject* MakeObject(const DaviString* p_name); // vtable+0x38
+    int Number() const { return m_number; }
+
+    char m_unk0x04[0x0c - 0x04];
+    int m_number; // 0x0c
+
     CDGOOverlayElementAnimable* Unk0x00552990(const CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second,
         int p_last);
     CDaviGameObject* Unk0x00552be0(CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
@@ -405,11 +447,16 @@ void CDGOOverlayElementAnimable::Unk0x00552a50()
     Time(0xe4) = key->m_end - start;
 }
 
-// STUB: KNIGHTRIDER 0x00552be0
+// FUNCTION: KNIGHTRIDER 0x00552be0
 CDaviGameObject* CDGOOverlayElementAnimableType::Unk0x00552be0(CDaviRCPtr<CDaviGameState> p_state, int p_first,
     int p_second, int p_last)
 {
-    return 0;
+    DaviString name = DaviString::Format("%s_%d", Unk0x0048dda0(p_state.Get()).Text(), Number());
+    CDGOOverlayElement* element = dynamic_cast<CDGOOverlayElement*>(MakeObject(&name));
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(element)->Unk0x004b7820(p_state.Get(), 0);
+    reinterpret_cast<CUnkAnimationReader*>(element)->Unk0x004a1230(reinterpret_cast<CDaviIniFile*>(p_first));
+    reinterpret_cast<CDGOOverlayElementAnimableText*>(element)->Unk0x004a1650(reinterpret_cast<CDaviIniFile*>(p_first));
+    return element;
 }
 #pragma auto_inline(on)
 
