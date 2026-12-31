@@ -210,10 +210,9 @@ CUnk0x004cbcd0* CUnk0x004cbcd0::Unk0x004cbcd0()
 DaviString Unk0x0048df10(void* p_from); // hundred_byte_methods.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004a3060
-void* Unk0x004a3060(void* p_to, void* p_from)
+DaviString Unk0x004a3060(void* p_from)
 {
-    reinterpret_cast<int (*)(void*, void*)>(&Unk0x0048df10)(p_to, p_from);
-    return p_to;
+    return Unk0x0048df10(p_from);
 }
 
 DaviString Unk0x0048dda0(void* p_node);
