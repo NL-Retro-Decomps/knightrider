@@ -3,6 +3,7 @@
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "read_value.h"
 
 class CUnkHeld : public CDaviRC {
 public:
@@ -143,14 +144,13 @@ private:
 };
 
 // Saves the game when that was asked for, and otherwise goes on as usual.
-// Does not match yet: the arguments of the state are read in another order.
 // FUNCTION: KNIGHTRIDER 0x00414770
 void CUnkStateOwner414840::Unk0x00414770(const CUnkSavingSource* p_source)
 {
     CUnkSavingDriver* driver = p_source->m_driver;
     if (driver->m_car->m_request != -1) {
         CMemoryCardGameState* state = new CMemoryCardGameState(
-            driver->m_car->m_request, new CAppSaveGame(reinterpret_cast<int>(driver->m_car)),
+            ReadValue(driver->m_car->m_request), new CAppSaveGame(reinterpret_cast<int>(ReadValue(driver->m_car))),
             new CAppGameStateMCMessage, Slot(driver->m_car));
         reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(15, state);
         driver->m_car->m_request = -1;
@@ -174,14 +174,13 @@ public:
 };
 
 // The same for a screen that knows the car itself.
-// Does not match yet: as 0x00414770.
 // FUNCTION: KNIGHTRIDER 0x0053be30
 void CUnkCardScreen::Unk0x0053be30()
 {
     if (m_car->m_request != -1) {
         CMemoryCardGameState* state = new CMemoryCardGameState(
-            m_car->m_request, new CAppSaveGame(reinterpret_cast<int>(m_car)), new CAppGameStateMCMessage,
-            Slot(m_car));
+            ReadValue(m_car->m_request), new CAppSaveGame(reinterpret_cast<int>(ReadValue(m_car))),
+            new CAppGameStateMCMessage, Slot(m_car));
         reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(0, state);
         m_car->m_request = -1;
     }

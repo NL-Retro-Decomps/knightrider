@@ -128,6 +128,12 @@ public:
     char m_unk0x04[0xd0 - 4];
 };
 
+template <class T>
+inline void DropAll(DaviArray<T>& p_row)
+{
+    p_row.Clear(false);
+}
+
 class CGOSpawner : public CDaviGameObject {
 public:
     virtual ~CGOSpawner();
@@ -140,14 +146,11 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00425fc0
 CGOSpawner::~CGOSpawner()
 {
-    if (m_unk0xd4.m_object) {
-        reinterpret_cast<CDaviRC*>(m_unk0xd4.m_object)->Release();
-    }
-    m_unk0xd4.m_object = 0;
+    m_unk0xd4.Empty();
     for (int i = 0; i < m_unk0xd8.Count(); i++) {
         m_unk0xd8[i].Empty();
     }
-    m_unk0xd8.Clear(false);
+    DropAll(m_unk0xd8);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00425fa0
@@ -226,3 +229,7 @@ CDaviMenuMouseLevel::CDaviMenuMouseLevel(int p_unused)
 
 // SYNTHETIC: KNIGHTRIDER 0x004a0ea0
 // CDaviMenuMouseLevel::`scalar deleting destructor'
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(3)

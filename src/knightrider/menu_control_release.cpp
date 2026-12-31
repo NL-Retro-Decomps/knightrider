@@ -13,6 +13,13 @@ public:
         delete this;
     }
 
+    void Drop()
+    {
+        if (--m_refs == 0) {
+            DeleteThis();
+        }
+    }
+
     int m_refs; // 0x04
 };
 
@@ -70,12 +77,13 @@ void CDaviMenuControlInteractive::Unk0x00491fe0()
         m_unk0xc8[i].Empty();
     }
     m_unk0xc8.Clear(false);
-    CDaviRC* object = m_unk0xc4;
-    if (object) {
-        if (--object->m_refs == 0) {
-            object->DeleteThis();
-        }
+    if (m_unk0xc4) {
+        m_unk0xc4->Drop();
     }
     m_unk0xc4 = 0;
     Unk0x004b7330();
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(2)

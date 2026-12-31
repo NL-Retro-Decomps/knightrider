@@ -1,5 +1,6 @@
 // Goes on to the next of the queued sequences. The names are ours.
 
+#define DAVI_RC_CALLS_RELEASE
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -27,6 +28,27 @@ public:
     void Unk0x0056af70(float p_time, bool p_unk); // maker_factory_methods.cpp
 };
 
+// Counted objects that are released in place.
+class CUnkShared {
+public:
+    virtual ~CUnkShared();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            DeleteThis();
+        }
+    }
+    void DeleteThis()
+    {
+        m_refs = -1;
+        delete this;
+    }
+
+    int m_refs; // 0x04
+};
+
 class CUnkSequencePlayer {
 public:
     void Unk0x00490c30();
@@ -34,8 +56,8 @@ public:
 
     char m_unk0x00[0x08];
     CUnkSceneNode* m_node; // 0x08
-    CDaviRC* m_owner;                        // 0x0c
-    DaviArray<CDaviRCPtr<CDaviRC> > m_shared; // 0x10
+    CDaviRCPtr<CDaviRC> m_owner;                        // 0x0c
+    DaviArray<CDaviRCPtr<CUnkShared> > m_shared; // 0x10
     DaviArray<CUnkSequence*> m_queue; // 0x1c
     CUnkSequenceData* m_data; // 0x28
     CUnkSequence* m_current;  // 0x2c
@@ -71,17 +93,10 @@ void CUnkSequencePlayer::Unk0x00490da0(int p_unused)
 }
 
 // Lets go of everything that was queued.
-// Does not match yet: the shared items are destroyed in another way.
 // FUNCTION: KNIGHTRIDER 0x00490c30
 void CUnkSequencePlayer::Unk0x00490c30()
 {
-    CDaviRC* owner = m_owner;
-    if (owner) {
-        // the original calls Release here
-        void (CDaviRC::*release)() = &CDaviRC::Release;
-        if (owner) {
-            (owner->*release)();
-        }
+    if (m_owner.Get()) {
         m_owner = 0;
     }
     for (int i = 0; i < m_shared.Count(); i++) {
@@ -100,3 +115,6 @@ void CUnkSequencePlayer::Unk0x00490c30()
     m_queue.Clear(false);
 }
 
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(2)

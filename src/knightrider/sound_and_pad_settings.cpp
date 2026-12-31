@@ -5,6 +5,7 @@
 #include "davi_setting.h"
 #include "davi_string.h"
 #include "ini_file.h"
+#include "read_value.h"
 
 #include <string.h>
 
@@ -83,16 +84,15 @@ public:
     bool m_loaded;   // 0x1c
 };
 
-// Does not match yet: the original keeps the sound bank and the owner in other registers.
 // FUNCTION: KNIGHTRIDER 0x004ff270
 void CAudibleVehicleTurbo::Unk0x004ff270(CDaviSettingList* p_file, void** p_owner)
 {
     CDaviSettingCategory* sounds = p_file->Unk0x004dc210("Sounds");
-    m_igniting = g_unk0x0065b5f4
+    m_igniting = ReadValue(g_unk0x0065b5f4)
                      ->Unk0x004d2ba0(sounds->Unk0x004dca10("Igniting", "")->Unk0x004dd850(), *p_owner, 0)
                      .m_sound;
     if (m_igniting != -1) {
-        m_streaming = g_unk0x0065b5f4
+        m_streaming = ReadValue(g_unk0x0065b5f4)
                           ->Unk0x004d2ba0(sounds->Unk0x004dca10("Streaming", "")->Unk0x004dd850(), *p_owner, 0)
                           .m_sound;
         if (m_streaming != -1) {

@@ -357,8 +357,8 @@ public:
 class CFixedProperty : public CDaviRC {};
 
 struct CUnkNumberedName {
-    DaviString m_name; // 0x00
-    int m_number;      // 0x04
+    int m_number;      // 0x00
+    DaviString m_name; // 0x04
 };
 
 class CDaviCameraController : public CDaviObjectVirtual {
@@ -858,30 +858,6 @@ CDaviIOAction::CDaviIOAction() : m_name(""), m_id(-1)
 {
 }
 
-// Its clearing is a call in the original (menu_properties.cpp).
-template <>
-void DaviArray<CUnkMenuValue>::Clear(bool p_free);
-
-// One binding of an action: a row of its own.
-struct CUnkBindingRow {
-    DaviArray<CUnkMenuValue> m_values;
-};
-
-// VTABLE: KNIGHTRIDER 0x00613434
-class CDaviBindedAction : public CDaviIOAction {
-public:
-    CDaviBindedAction();
-
-    DaviArray<CUnkBindingRow> m_bindings; // 0x10
-};
-
-// SYNTHETIC: KNIGHTRIDER 0x004c5e70
-// CDaviBindedAction::`scalar deleting destructor'
-
-// FUNCTION: KNIGHTRIDER 0x004c5e50
-CDaviBindedAction::CDaviBindedAction()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x004c7840
 CDaviIOAction::~CDaviIOAction()
@@ -1191,36 +1167,6 @@ CEffectParticle::~CEffectParticle()
 // SYNTHETIC: KNIGHTRIDER 0x004f2eb0
 // CEffectParticle::`scalar deleting destructor'
 
-struct CUnkTrailRef {
-    ~CUnkTrailRef()
-    {
-        if (m_object) {
-            m_object->Unk0x00403d90();
-        }
-    }
-
-    CUnkOwnCounted* m_object;
-};
-
-// VTABLE: KNIGHTRIDER 0x006146a8
-class CEffectParticleTrailSettings : public CDaviObjectVirtual {
-public:
-    virtual ~CEffectParticleTrailSettings();
-
-    char m_unk0x04[0x34];
-    DaviArray<CUnkTrailRef> m_unk0x38;
-    CDaviRCPtr<CDaviRC> m_unk0x44;
-    CDaviRCPtr<CDaviRC> m_unk0x48;
-};
-
-// FUNCTION: KNIGHTRIDER 0x004f7910
-CEffectParticleTrailSettings::~CEffectParticleTrailSettings()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004f78f0
-// CEffectParticleTrailSettings::`scalar deleting destructor'
-
 struct CUnkGearSample {
     int m_unk0x00;
 };
@@ -1427,3 +1373,7 @@ bool NiDaviPhysicsStreamable::Unk0x004d2140(void* p_unk)
 {
     return Unk0x004d2150(p_unk);
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(3)

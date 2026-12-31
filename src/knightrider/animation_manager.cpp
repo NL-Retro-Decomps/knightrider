@@ -31,7 +31,7 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00610fb4
-class CDaviMenuAnimationManager {
+class CDaviMenuAnimationManager : public CDaviObjectVirtual {
 public:
     CDaviMenuAnimationManager();
     virtual ~CDaviMenuAnimationManager()
@@ -56,3 +56,7 @@ public:
 CDaviMenuAnimationManager::CDaviMenuAnimationManager() : m_unk0x04(0x0), m_unk0x28(0x0), m_unk0x2c(0x0), m_unk0x30(0x0)
 {
 }
+
+// At this depth the end of an item in a template (davi_array.h) stays a call of the deleting destructor. The compiler
+// makes the templates at the end of the file, so that is where the depth counts.
+#pragma inline_depth(4)
