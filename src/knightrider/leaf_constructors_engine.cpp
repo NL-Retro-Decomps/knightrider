@@ -6,6 +6,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "davi_array.h"
+#include "zeroed.h"
 
 class MemoryBlock {
 public:
@@ -22,7 +23,7 @@ public:
 
     MemoryBlock m_unk0x04;
     MemoryBlock m_unk0x10;
-    int m_unk0x1c;
+    CUnkZeroed<int> m_unk0x1c;
     int m_unk0x20;
     int m_unk0x24;
     int m_unk0x28;
@@ -36,7 +37,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004d2720
 CSndEngine::CSndEngine()
-    : m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(100),
+    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(100),
       m_unk0x38(true), m_unk0x4c(false)
 {
 }

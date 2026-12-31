@@ -2,6 +2,7 @@
 // names are ours and most of their types are not known.
 
 #include "camera_property_static_base.h"
+#include "zeroed.h"
 
 // The scene inside the property; its constructor is in counted_constructors_two.cpp.
 class CDaviNiScene {
@@ -62,14 +63,14 @@ public:
     CAppCameraPropertyStaticDebugInfo();
     virtual ~CAppCameraPropertyStaticDebugInfo();
 
-    int m_unk0x0c;
+    CUnkZeroed<int> m_unk0x0c;
     int m_unk0x10;
     bool m_unk0x14;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00404000
 CAppCameraPropertyStaticDebugInfo::CAppCameraPropertyStaticDebugInfo()
-    : CDaviCameraPropertyStatic(""), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(false)
+    : CDaviCameraPropertyStatic(""), m_unk0x10(0), m_unk0x14(false)
 {
 }
 
@@ -81,13 +82,13 @@ public:
     bool m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
-    int m_unk0x18;
+    CUnkZeroed<int> m_unk0x18;
     int m_unk0x1c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00404400
 CAppCameraPropertyStaticKittInfo::CAppCameraPropertyStaticKittInfo(int p_unk)
-    : CDaviCameraPropertyStatic(""), m_unk0x0c(false), m_unk0x10(0), m_unk0x14(p_unk), m_unk0x18(0), m_unk0x1c(0)
+    : CDaviCameraPropertyStatic(""), m_unk0x0c(false), m_unk0x10(0), m_unk0x14(p_unk), m_unk0x1c(0)
 {
 }
 
@@ -97,8 +98,8 @@ public:
     CAppCameraPropertyStaticKnightVision();
     virtual ~CAppCameraPropertyStaticKnightVision();
 
-    int m_unk0x0c;
-    int m_unk0x10;
+    CUnkZeroed<int> m_unk0x0c;
+    CUnkZeroed<int> m_unk0x10;
     int m_unk0x14;
     int m_unk0x18;
     int m_unk0x1c;
@@ -110,7 +111,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00404b10
 CAppCameraPropertyStaticKnightVision::CAppCameraPropertyStaticKnightVision()
-    : CDaviCameraPropertyStatic(""), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0)
+    : CDaviCameraPropertyStatic(""), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0)
 {
 }
 
@@ -119,7 +120,7 @@ public:
     CAppCameraPropertyStaticTimeAndLapView();
     virtual ~CAppCameraPropertyStaticTimeAndLapView();
 
-    int m_unk0x0c;
+    CUnkZeroed<int> m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
     bool m_unk0x18;
@@ -127,7 +128,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00434990
 CAppCameraPropertyStaticTimeAndLapView::CAppCameraPropertyStaticTimeAndLapView()
-    : CDaviCameraPropertyStatic(""), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false)
+    : CDaviCameraPropertyStatic(""), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false)
 {
 }
 

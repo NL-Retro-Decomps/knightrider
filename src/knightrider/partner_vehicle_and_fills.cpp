@@ -3,6 +3,7 @@
 
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
+#include "zeroed.h"
 #include <math.h>
 
 #pragma auto_inline(off)
@@ -168,7 +169,7 @@ public:
     CUnkQuad m_unk0x2c;
     int m_unk0x68;
     int m_unk0x6c;
-    int m_unk0x70;
+    CUnkZeroed<int> m_unk0x70;
     int m_unk0x74;
     CDaviRCPtr<CDaviRC> m_unk0x78[2];
 };
@@ -198,8 +199,7 @@ CKRVehicleControllerStrategy::CKRVehicleControllerStrategy(int p_unk)
 // FUNCTION: KNIGHTRIDER 0x0050b9f0
 CVehicleControllerStrategy::CVehicleControllerStrategy(int p_unk)
     : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false), m_unk0x1c(1.0f), m_unk0x20(0),
-      m_unk0x24(false), m_unk0x25(false), m_unk0x26(false), m_unk0x28(p_unk), m_unk0x68(0), m_unk0x6c(0),
-      m_unk0x70(0), m_unk0x74(1)
+      m_unk0x24(false), m_unk0x25(false), m_unk0x26(false), m_unk0x28(p_unk), m_unk0x68(0), m_unk0x6c(0), m_unk0x74(1)
 {
     for (int i = 0; i < 2; i++) {
         m_unk0x78[i] = 0;

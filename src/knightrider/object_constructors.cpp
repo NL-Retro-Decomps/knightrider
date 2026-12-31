@@ -6,6 +6,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CDaviGameObjectSPOStartEndType;
 class CDaviGameObjectTriggerType;
@@ -52,7 +53,7 @@ class CDaviGameObjectEntity : public CDaviGameObject {
 public:
     CDaviGameObjectEntity(void* p_unk, void* p_type);
 
-    int m_unk0xc4;
+    CUnkZeroed<int> m_unk0xc4;
     int m_unk0xc8;
 };
 
@@ -85,7 +86,7 @@ public:
     CGOController(int p_unk, void* p_owner);
 
     DaviString m_unk0xc4;
-    int m_unk0xc8;
+    CUnkZeroed<int> m_unk0xc8;
     bool m_unk0xcc;
 };
 
@@ -122,7 +123,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004b9ca0
 CDaviGameObjectEntity::CDaviGameObjectEntity(void* p_unk, void* p_type)
-    : CDaviGameObject(p_unk, p_type), m_unk0xc4(0), m_unk0xc8(0)
+    : CDaviGameObject(p_unk, p_type), m_unk0xc8(0)
 {
 }
 
@@ -138,7 +139,7 @@ CEffect::CEffect(void* p_unk, void* p_type) : CDaviGameObject(p_unk, p_type), m_
 
 // FUNCTION: KNIGHTRIDER 0x0052de90
 CGOController::CGOController(int p_unk, void* p_owner)
-    : CDaviGameObject(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xc8(0), m_unk0xcc(false)
+    : CDaviGameObject(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xcc(false)
 {
 }
 
@@ -219,7 +220,7 @@ class CEffectAnimatedLight : public CEffect {
 public:
     CEffectAnimatedLight(void* p_unk, CEffectAnimatedLightType* p_type);
 
-    int m_unk0xd4;
+    CUnkZeroed<int> m_unk0xd4;
     int m_unk0xd8;
     int m_unk0xdc;
     int m_unk0xe0;
@@ -231,7 +232,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004eb1f0
 CEffectAnimatedLight::CEffectAnimatedLight(void* p_unk, CEffectAnimatedLightType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0), m_unk0xe8(0),
+    : CEffect(p_unk, p_type), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0), m_unk0xe4(0), m_unk0xe8(0),
       m_unk0xec(0), m_unk0xf0(0)
 {
 }
@@ -365,7 +366,7 @@ public:
     virtual ~CEffectDeformer();
 
     char m_unk0xd4[0x18];
-    int m_unk0xec;
+    CUnkZeroed<int> m_unk0xec;
     int m_unk0xf0;
     int m_unk0xf4;
     int m_unk0xf8;
@@ -376,7 +377,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004ef3f0
 CEffectDeformer::CEffectDeformer(void* p_unk, CEffectDeformerType* p_type)
-    : CEffect(p_unk, p_type), m_unk0xec(0), m_unk0xf0(0), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0), m_unk0x100(0), m_unk0x104(0)
+    : CEffect(p_unk, p_type), m_unk0xf0(0), m_unk0xf4(0), m_unk0xf8(0), m_unk0xfc(0), m_unk0x100(0), m_unk0x104(0)
 {
 }
 

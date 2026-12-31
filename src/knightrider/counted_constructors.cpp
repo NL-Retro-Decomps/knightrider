@@ -9,6 +9,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "vehicle_sirene_adapter.h"
+#include "zeroed.h"
 
 extern int g_unk0x0065bc58; // defined in leaf_getters_50.cpp
 extern int g_unk0x0065bc5c;
@@ -231,7 +232,7 @@ public:
     CAICheapTrafficGenerator(bool p_unk);
     virtual ~CAICheapTrafficGenerator();
 
-    int m_unk0x34;
+    CUnkZeroed<int> m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
     int m_unk0x40;
@@ -242,7 +243,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0051ef30
 CAICheapTrafficGenerator::CAICheapTrafficGenerator(bool p_unk)
-    : CAITrafficGeneratorBase(p_unk), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0),
+    : CAITrafficGeneratorBase(p_unk), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0),
       m_unk0x48(0), m_unk0x4c(0)
 {
 }

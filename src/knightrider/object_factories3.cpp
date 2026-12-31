@@ -11,6 +11,7 @@
 #include "app_game_object_dedicated.h"
 #include "effect_animation_controller.h"
 #include "object_types.h"
+#include "zeroed.h"
 
 class CLeaf0x004bdf30 {
 public:
@@ -190,7 +191,7 @@ public:
     virtual ~CEffectParticleNiCache();
 
     CDaviRCPtr<CDaviNiTextureCache> m_textures; // 0x08
-    void* m_unk0x0c;                            // 0x0c
+    CUnkZeroed<void*> m_unk0x0c; // 0x0c
     void* m_unk0x10;                            // 0x10
     CUnkCacheSlots m_slots;                     // 0x14
     void* m_unk0x54;                            // 0x54
@@ -199,7 +200,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004f1fd0
 CEffectParticleNiCache::CEffectParticleNiCache(CDaviNiTextureCache* p_textures)
-    : m_textures(p_textures), m_unk0x0c(0), m_unk0x10(0), m_unk0x54(0)
+    : m_textures(p_textures), m_unk0x10(0), m_unk0x54(0)
 {
     if (!m_textures.Get()) {
         m_textures = new CDaviNiTextureCache;

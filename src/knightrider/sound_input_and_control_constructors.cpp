@@ -2,6 +2,7 @@
 // are the game's (from its RTTI); members are ours.
 
 #include "davi_string.h"
+#include "zeroed.h"
 
 #pragma auto_inline(off)
 
@@ -154,13 +155,13 @@ public:
     DaviString m_unk0xf0; // 0xf0
     int m_unk0xf4;
     int m_unk0xf8;
-    int m_unk0xfc;
+    CUnkZeroed<int> m_unk0xfc;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050d3b0
 CVehicleDetectionPhantomObject::CVehicleDetectionPhantomObject(void* p_unk, void* p_type, int p_owner,
                                                                DaviString p_name)
     : CDaviGameObjectPhantom(p_unk, p_type), m_unk0xe8(false), m_unk0xec(p_owner), m_unk0xf0(p_name), m_unk0xf4(0),
-      m_unk0xf8(0), m_unk0xfc(0)
+      m_unk0xf8(0)
 {
 }

@@ -8,6 +8,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "shared_bases.h"
+#include "zeroed.h"
 
 #pragma auto_inline(off)
 
@@ -350,7 +351,7 @@ public:
         virtual ~CMaterialBasedDamageSndHandleGroup();
 
         Handle* m_handles; // 0x04
-        int m_current;     // 0x08
+        CUnkPreset<int> m_current;     // 0x08
         int m_count;       // 0x0c
     };
 

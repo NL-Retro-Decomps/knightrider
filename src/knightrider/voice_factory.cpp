@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CSoundDef2d : public CDaviRC {};
 class CSoundDef3d : public CDaviRC {};
@@ -60,8 +61,8 @@ public:
     float m_unk0x3c;
     int m_unk0x40;
     int m_unk0x44;
-    int m_unk0x48;
-    int m_unk0x4c;
+    CUnkZeroed<int> m_unk0x48;
+    CUnkZeroed<int> m_unk0x4c;
     float m_unk0x50;
     float m_unk0x54;
     float m_unk0x58;
@@ -120,8 +121,8 @@ struct CUnkSoundBank {
     int m_unk0x254;
     int m_unk0x258;
     int m_unk0x25c;
-    int m_unk0x260;
-    int m_unk0x264;
+    CUnkZeroed<int> m_unk0x260;
+    CUnkZeroed<int> m_unk0x264;
     CVoiceManager m_voices;  // 0x268
     CUnk0x004d87f0 m_unk0x294; // 0x294: the store of one of the kinds
     bool m_unk0x2ac;
@@ -176,7 +177,7 @@ CUnkSoundBank::CUnkSoundBank()
     : m_unk0x00(false), m_unk0x04(1), m_unk0x08(0), m_unk0x0c(false), m_rate(22050), m_bits(8), m_channels(2),
       m_unk0x1c(0), m_unk0x220(0), m_unk0x224(0), m_unk0x228(0), m_unk0x22c(0), m_unk0x230(0), m_unk0x234(0),
       m_unk0x238(1.0f), m_unk0x23c(0), m_unk0x240(0), m_unk0x244(0), m_unk0x248(1.0f), m_unk0x24c(0),
-      m_unk0x250(0), m_unk0x254(0), m_unk0x258(0), m_unk0x25c(0), m_unk0x260(0), m_unk0x264(0), m_unk0x2ac(true)
+      m_unk0x250(0), m_unk0x254(0), m_unk0x258(0), m_unk0x25c(0), m_unk0x2ac(true)
 {
     reinterpret_cast<CUnkFileCallbacks>(g_unk0x006adec0)(reinterpret_cast<void*>(Unk0x004d6b10), reinterpret_cast<void*>(Unk0x004d6b30),
                                                          reinterpret_cast<void*>(Unk0x004d6b40),
@@ -207,7 +208,7 @@ CVoice2d::CVoice2d(CDaviRCPtr<CSoundDef2d> p_definition, int p_unk)
 
 // FUNCTION: KNIGHTRIDER 0x004d8110
 CVoice3d::CVoice3d(CDaviRCPtr<CSoundDef3d> p_definition, int p_unk)
-    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(1.0f), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0)
+    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(1.0f), m_unk0x40(0), m_unk0x44(0)
 {
     reinterpret_cast<CDaviRCPtr<CSoundDef3d>&>(m_unk0x04) = p_definition.Get();
     m_unk0x08 = p_unk;

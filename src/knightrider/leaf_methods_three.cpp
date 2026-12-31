@@ -12,6 +12,7 @@
 #include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 // The growth is written here as the original has it in place.
 template <>
@@ -84,7 +85,7 @@ public:
     int m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
-    int m_unk0x10;
+    CUnkZeroed<int> m_unk0x10;
     bool m_unk0x14;
     bool m_unk0x15;
     int m_unk0x18;
@@ -94,7 +95,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00488e60
 CUnkObject0x00488e60::CUnkObject0x00488e60(bool p_first, bool p_second)
-    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
 {
 }
 
@@ -9502,7 +9503,7 @@ public:
     CUnkLogPair m_third[10];    // 0xb0
     int m_unk0x100;             // 0x100
     int m_unk0x104;             // 0x104
-    int m_unk0x108;             // 0x108
+    CUnkZeroed<int> m_unk0x108; // 0x108
     int m_unk0x10c;             // 0x10c
     int m_picked;               // 0x110
     DaviString m_name;          // 0x114
@@ -9511,7 +9512,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004c25d0
 CUnkPhysicsLog::CUnkPhysicsLog(const DaviString& p_name)
-    : m_on(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x100(0), m_unk0x104(0), m_unk0x108(0),
+    : m_on(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x100(0), m_unk0x104(0),
       m_unk0x10c(0), m_picked(-1), m_name(p_name),
       m_file(DaviString::Format("PhysicsDebug\\%s_out.txt", m_name.Text()))
 {

@@ -1,6 +1,8 @@
 // The constructors of five goals of the computer drivers that take two or three values. The class names are the game's
 // (from its RTTI); members and method names are ours.
 
+#include "zeroed.h"
+
 class CAIGoalComponent {
 public:
     virtual ~CAIGoalComponent();
@@ -103,13 +105,13 @@ public:
     float m_unk0x1c;
     float m_unk0x20;
     float m_unk0x24;
-    int m_unk0x28;
+    CUnkZeroed<int> m_unk0x28;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00524ac0
 CAIGoalCutoff::CAIGoalCutoff(int p_first, int p_second)
     : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_second), m_unk0x10(100.0f), m_unk0x14(100.0f), m_unk0x18(30.0f), m_unk0x1c(-40.0f), m_unk0x20(-200.0f),
-      m_unk0x24(10.0f), m_unk0x28(0)
+      m_unk0x24(10.0f)
 {
     reinterpret_cast<CAIGoalSettings524b90*>(this)->Unk0x00524b90();
 }

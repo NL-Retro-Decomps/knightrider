@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 #include <math.h>
 #include <string.h>
@@ -49,19 +50,18 @@ class CDaviGameObjectSkidMarkType : public CDaviGameObjectType {
 public:
     CDaviGameObjectSkidMarkType();
 
-    int m_unk0x34;
+    CUnkZeroed<int> m_unk0x34;
     bool m_unk0x38;
-    int m_unk0x3c;
-    int m_unk0x40;
-    int m_unk0x44;
-    int m_unk0x48;
-    int m_unk0x4c;
+    CUnkZeroed<int> m_unk0x3c;
+    CUnkZeroed<int> m_unk0x40;
+    CUnkZeroed<int> m_unk0x44;
+    CUnkZeroed<int> m_unk0x48;
+    CUnkZeroed<int> m_unk0x4c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ffd60
 CDaviGameObjectSkidMarkType::CDaviGameObjectSkidMarkType()
-    : CDaviGameObjectType("SkidMarkType"), m_unk0x34(0), m_unk0x38(true), m_unk0x3c(0), m_unk0x40(0), m_unk0x44(0),
-      m_unk0x48(0), m_unk0x4c(0)
+    : CDaviGameObjectType("SkidMarkType"), m_unk0x38(true)
 {
     reinterpret_cast<CLeaf0x004bdf30*>(this)->Unk0x004bdf30(1);
 }

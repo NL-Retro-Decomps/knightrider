@@ -534,8 +534,9 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004cc580
-CPhysicalObject::CPhysicalObject() : m_unk0x0a4(0)
+CPhysicalObject::CPhysicalObject()
 {
+    m_unk0x0a4 = 0;
     reinterpret_cast<CLeaf0x004cc740*>(this)->Unk0x004cc740(0);
     m_unk0x0c0 = 0;
     m_unk0x034 = CUnkPhysicsPoint(0.0f, 0.0f, 0.0f);
