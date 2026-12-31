@@ -3,8 +3,10 @@
 
 int g_unk0x00659200;
 
+// GLOBAL: KNIGHTRIDER 0x0065aaf8
 int g_unk0x0065aaf8;
 
+// GLOBAL: KNIGHTRIDER 0x0065aafc
 int g_unk0x0065aafc;
 
 extern int g_unk0x00675744;
@@ -12,6 +14,7 @@ extern int g_unk0x00675744;
 // GLOBAL: KNIGHTRIDER 0x00675760
 int g_unk0x00675760;
 
+// GLOBAL: KNIGHTRIDER 0x00675764
 int g_unk0x00675764;
 
 struct CIntA0;

@@ -183,7 +183,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004c77b0
 float CLeaf0x004c77b0::Unk0x004c77b0()
 {
-    if (!m_unk0x0c->m_unk0x0c) return g_unk0x0060e3cc;
+    if (!m_unk0x0c->m_unk0x0c) return 0.0f;
     return m_unk0x14;;
 }
 
@@ -199,7 +199,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004c77d0
 float CLeaf0x004c77d0::Unk0x004c77d0()
 {
-    if (!m_unk0x0c->m_unk0x0c) return g_unk0x0060e3cc;
+    if (!m_unk0x0c->m_unk0x0c) return 0.0f;
     return m_unk0x10;;
 }
 
