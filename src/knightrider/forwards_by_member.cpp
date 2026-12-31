@@ -273,11 +273,6 @@ public:
     void Unk0x00601630(CUnkSizedItem* p_item);
 };
 
-// STUB: KNIGHTRIDER 0x00601630
-void CUnkSizeCounter::Unk0x00601630(CUnkSizedItem* p_item)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x00601600
 void CUnkSizeCounter::Unk0x00601600(CUnkSizedItem* p_item)
 {

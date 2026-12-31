@@ -25,7 +25,7 @@ struct CUnkOwnedEntry {
 };
 
 // The destructor of the items and the release of their memory are two calls.
-void Unk0x004de660(void* p_memory);
+void DefaultFree(void* p_memory);
 
 struct CUnkOwnedEntries {
     CUnkOwnedEntries() : m_items(0), m_count(0), m_capacity(0) {}
@@ -35,7 +35,7 @@ struct CUnkOwnedEntries {
             for (int i = 0; i < m_count; i++) {
                 m_items[i].~CUnkOwnedEntry();
             }
-            Unk0x004de660(m_items);
+            DefaultFree(m_items);
         }
     }
 

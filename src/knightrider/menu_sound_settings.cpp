@@ -172,7 +172,7 @@ int CUnkNamedList::Unk0x004efb60(const DaviString& p_name)
     return -1;
 }
 
-void Unk0x004de660(void* p_block);
+void DefaultFree(void* p_block);
 
 // GLOBAL: KNIGHTRIDER 0x0065bbe0
 int g_unk0x0065bbe0;
@@ -192,7 +192,7 @@ PackedText::~PackedText()
     void* block = parts->m_block;
     if (block && parts->m_owns) {
         g_unk0x0065bbe0 += parts->m_size;
-        Unk0x004de660(block);
+        DefaultFree(block);
     }
 }
 

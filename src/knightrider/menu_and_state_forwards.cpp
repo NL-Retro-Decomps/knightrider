@@ -217,9 +217,17 @@ void CUnkStateOwner414100::Unk0x00414200(void* p_unk)
                                     profile->m_slot + 0x7c));
 }
 
-// STUB: KNIGHTRIDER 0x004140c0
+class CAppGameStateLegalText : public CUnkHeld {
+public:
+    CAppGameStateLegalText(int p_unk); // game_state_constructors.cpp
+
+    char m_unk0x08[0x38 - 0x08];
+};
+
+// FUNCTION: KNIGHTRIDER 0x004140c0
 void CUnkStateOwner414180::Unk0x004140c0(void* p_unk)
 {
+    reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(3, new CAppGameStateLegalText(reinterpret_cast<int>(p_unk)));
 }
 
 // STUB: KNIGHTRIDER 0x004144a0
