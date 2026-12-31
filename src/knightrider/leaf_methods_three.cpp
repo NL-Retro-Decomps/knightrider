@@ -8661,13 +8661,6 @@ public:
 
 void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth);
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005005e0
-void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth)
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x00500790
 void Unk0x00500790(CUnkGrower* p_object, int p_first, int p_second)
 {
