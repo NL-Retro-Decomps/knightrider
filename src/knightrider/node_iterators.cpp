@@ -1,5 +1,6 @@
 // Objects that go through a node of a scene and all below it. CDaviNiObjectIterator, CDaviShadowSkinIterator and
-// CDaviRaceChunkSystemIteratorStaticGeom are the game's names (from its RTTI), the others are ours.
+// CDaviRaceChunkSystemIteratorStaticGeom and
+// CDaviNiObjectIteratorRemoveGraphics are the game's names (from its RTTI), the others are ours.
 
 #define NODE_POINTER_IS_PASSED_ON
 #include "node_pointer.h"
@@ -305,17 +306,17 @@ bool g_unk0x0065ad57;
 // GLOBAL: KNIGHTRIDER 0x0063b0bd
 bool g_unk0x0063b0bd = true;
 
-// A class in between without anything of its own. That it is there is LIKELY: the destructors then nest as deep as
-// in the original.
+// A class in between without anything of its own, which the game's RTTI does not have. With it the destructors nest
+// as deep as in the original.
 class CUnkAskingBase : public CDaviNiObjectIterator {
 public:
     ~CUnkAskingBase() {}
 };
 
 // VTABLE: KNIGHTRIDER 0x006133bc
-class CUnkAskingIterator : public CUnkAskingBase {
+class CDaviNiObjectIteratorRemoveGraphics : public CUnkAskingBase {
 public:
-    CUnkAskingIterator(bool p_unk0x10) : m_unk0x10(p_unk0x10) {}
+    CDaviNiObjectIteratorRemoveGraphics(bool p_unk0x10) : m_unk0x10(p_unk0x10) {}
     virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk); // at 0x004c0000, not written yet
 
     bool m_unk0x10; // 0x10
@@ -329,7 +330,7 @@ bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk)
         return false;
     }
     g_unk0x0065ad57 = p_unk;
-    CUnkAskingIterator iterator(false);
+    CDaviNiObjectIteratorRemoveGraphics iterator(false);
     g_unk0x0063b0bd = true;
     g_unk0x0065ad56 = false;
     iterator.Unk0x00489910(p_node.Get());

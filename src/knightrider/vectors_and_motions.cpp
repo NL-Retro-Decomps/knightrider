@@ -3,6 +3,7 @@
 
 #include <math.h>
 
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
 
 struct CUnkVector3 {
@@ -30,6 +31,9 @@ struct CUnkVector3 {
     float m_y; // 0x04
     float m_z; // 0x08
 };
+
+struct CUnkTriple3;
+extern CUnkTriple3 g_unk0x0065ce60; // the zero vector, defined in small_vectors.cpp
 
 template <class T>
 inline const T& Larger(const T& p_a, const T& p_b)
@@ -76,9 +80,15 @@ public:
     void Unk0x004f1dc0(void* p_unk, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings);
     CUnkVector3 Unk0x004f1730();
 
-    char m_unk0x00[0x3c];
+    char m_unk0x00[0x2c];
+    CUnkVector3 m_before; // 0x2c
+    char m_unk0x38[0x3c - 0x38];
     int m_place; // 0x3c
-    char m_unk0x40[0x84 - 0x40];
+    char m_unk0x40[0x60 - 0x40];
+    CUnkVector3 m_now; // 0x60
+    char m_unk0x6c[0x70 - 0x6c];
+    float m_time; // 0x70
+    char m_unk0x74[0x84 - 0x74];
     CUnkEmitPlace* m_source; // 0x84
 };
 
@@ -88,10 +98,16 @@ void CUnkEmitPlace::Unk0x004f1070(void* p_place, void* p_unk, CUnkVector3* p_spe
 {
 }
 
-// STUB: KNIGHTRIDER 0x004f1730
+// How fast it moves: the way from the place it had, over the time since.
+// FUNCTION: KNIGHTRIDER 0x004f1730
 CUnkVector3 CUnkEmitter::Unk0x004f1730()
 {
-    return CUnkVector3(0.0f, 0.0f, 0.0f);
+    if (m_time > 0.0f) {
+        CUnkVector3 now = m_now;
+        CUnkVector3 before = m_before;
+        return (now - before) * (g_unk0x0060e420 / m_time);
+    }
+    return reinterpret_cast<const CUnkVector3&>(g_unk0x0065ce60);
 }
 #pragma auto_inline(on)
 
