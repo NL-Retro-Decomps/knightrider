@@ -6,7 +6,7 @@ class DaviString;
 
 class CAICheapTrafficVehicleUpdateState {
 public:
-    void Unk0x00516140(int p_unk0, int p_unk1); // object_factories3.cpp
+    bool Unk0x00516140(int p_unk0, int p_unk1); // medium_passers.cpp
 };
 
 class CDaviSettingInfo {

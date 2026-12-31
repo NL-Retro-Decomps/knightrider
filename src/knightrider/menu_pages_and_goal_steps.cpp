@@ -61,11 +61,6 @@ public:
     void Unk0x004b5210(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x0049f0e0
-void CUnkStatePage::Unk0x0049f0e0(int p_unk)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004b5210
 void CUnkStatePage::Unk0x004b5210(int p_unk)
 {

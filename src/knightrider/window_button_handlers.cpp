@@ -959,9 +959,68 @@ void CUnkFormItem::Unk0x0049bdf0()
 {
 }
 
-// STUB: KNIGHTRIDER 0x0053e570
+class CUnkStringValue {
+public:
+    void Unk0x0043b5f0(DaviString p_value); // form_controls_texts.cpp
+};
+
+class CUnkSwitchedItem {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual void Unk0x0c();
+    virtual void Unk0x10();
+    virtual void Unk0x14();
+    virtual void Unk0x18();
+    virtual void Unk0x1c();
+    virtual void Unk0x20();
+    virtual void Unk0x24();
+    virtual void Unk0x28();
+    virtual void Unk0x2c();
+    virtual void Unk0x30();
+    virtual void Unk0x34();
+    virtual void Unk0x38();
+    virtual void Unk0x3c();
+    virtual void Unk0x40();
+    virtual void Unk0x44();
+    virtual void Unk0x48();
+    virtual void Unk0x4c();
+    virtual void Unk0x50();
+    virtual void Unk0x54();
+    virtual void Unk0x58();
+    virtual void Unk0x5c();
+    virtual void Unk0x60();
+    virtual void Unk0x64();
+    virtual void Unk0x68();
+    virtual void Unk0x6c();
+    virtual void Unk0x70();
+    virtual void Unk0x74();
+    virtual void Unk0x78();
+    virtual void Unk0x7c();
+    virtual void Unk0x80();
+    virtual void Unk0x84();
+    virtual void Unk0x88();
+    virtual void Unk0x8c(bool p_on);
+
+    void Unk0x0049bde0();
+
+    char m_unk0x04[0x94 - 0x04];
+    bool m_named; // 0x94
+    char m_unk0x95[3];
+    int m_name; // 0x98
+    char m_unk0x9c[0x21c - 0x9c];
+    CUnkStringValue m_text; // 0x21c
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053e570
 void CUnkButtonForm::Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_text)
 {
+    CUnkSwitchedItem* item = reinterpret_cast<CUnkSwitchedItem*>(p_item);
+    item->Unk0x8c(false);
+    item->m_text.Unk0x0043b5f0(p_text);
+    item->Unk0x0049bde0();
+    item->Unk0x8c(true);
 }
 
 // STUB: KNIGHTRIDER 0x00545da0
@@ -1000,9 +1059,17 @@ void CUnkButtonForm::On0x00548c90(void* p_sender)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00540610
+void Unk0x0051daf0(int p_name, const DaviString& p_text, int p_unk);
+
+// FUNCTION: KNIGHTRIDER 0x00540610
 void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_name)
 {
+    CUnkSwitchedItem* item = reinterpret_cast<CUnkSwitchedItem*>(p_control);
+    if (item) {
+        item->Unk0x8c(false);
+        Unk0x0051daf0(item->m_named ? item->m_name : 0, p_name, 0);
+        item->Unk0x8c(true);
+    }
 }
 
 #pragma auto_inline(on)

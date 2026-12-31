@@ -3097,11 +3097,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00511070
-void CUnkPassDrawer::Unk0x00511070(int p_target)
-{
-}
-
 // STUB: KNIGHTRIDER 0x00510cd0
 void CUnkPassDrawer::Unk0x00510cd0(int p_a, int p_b, CUnkDrawContext* p_context)
 {
@@ -3174,9 +3169,6 @@ public:
     char m_unk0x219[0x264 - 0x219];
     CLeaf0x00485c40 m_row; // 0x264
 };
-
-#pragma auto_inline(off)
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004a5d20
 void CUnkHorned::Unk0x004a5d20(int p_value, int p_on)
@@ -3305,12 +3297,16 @@ public:
 extern const float g_unk0x00615430; // float_constants.cpp
 int Unk0x005191e0(int p_unk1, int p_unk2, int p_unk3); // leaf_getters_100d.cpp
 
-// Does not match yet: the original takes other registers.
+inline int LimitStep(int p_step, int p_last)
+{
+    return Unk0x005191e0(p_step, 0, p_last);
+}
+
 // FUNCTION: KNIGHTRIDER 0x0051adb0
 float CUnkSteps::Unk0x0051adb0(int p_step, bool p_now)
 {
     if (p_now) {
-        p_step = Unk0x005191e0(p_step, 0, m_count - 1);
+        p_step = LimitStep(p_step, m_count - 1);
     }
     float step = p_step * g_unk0x00615430;
     return step * step;
@@ -3694,9 +3690,6 @@ public:
     char m_unk0x00[0x10];
     DaviArray<CUnkStepper*> m_steppers; // 0x10
 };
-
-#pragma auto_inline(off)
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004c6f00
 void CUnkStepperSet::Unk0x004c6f00(int p_value)
@@ -7867,11 +7860,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051e4b0
-void CUnkCharacter::Unk0x0051e4b0()
-{
-}
-
 // STUB: KNIGHTRIDER 0x00527410
 void CUnkCharacter::Unk0x00527410()
 {
@@ -8297,11 +8285,6 @@ public:
 void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth);
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ff900
-void CUnkGrower::Unk0x004ff900(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x005005e0
 void Unk0x005005e0(int p_first, int p_second, int p_third, int p_fourth, int p_fifth)
 {
