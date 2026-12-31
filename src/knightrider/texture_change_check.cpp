@@ -100,8 +100,14 @@ void CUnkTextureNode::Unk0x00578d40()
 }
 #pragma auto_inline(on)
 
+struct CUnkTwoFlags {
+    bool m_first;
+    bool m_second;
+};
+
+// Its caller (0x00506c10) passes the flags on, this function does not read them.
 // FUNCTION: KNIGHTRIDER 0x00506e60
-void Unk0x00506e60(CUnkTextureNode* p_node, const bool* p_check)
+void Unk0x00506e60(CUnkTextureNode* p_node, const bool* p_check, CUnkTwoFlags p_flags)
 {
     int count = 0;
     if (*p_check) {

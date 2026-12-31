@@ -221,20 +221,6 @@ CUnkRayHitListener::CUnkRayHitListener()
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x006135e4
-class IVP_Listener_Object {
-public:
-    virtual ~IVP_Listener_Object();
-};
-
-// FUNCTION: KNIGHTRIDER 0x004cbb30
-IVP_Listener_Object::~IVP_Listener_Object()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004cbb10
-// IVP_Listener_Object::`scalar deleting destructor'
-
 // VTABLE: KNIGHTRIDER 0x00613988
 class CSndSource {
 public:

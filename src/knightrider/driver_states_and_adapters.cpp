@@ -140,9 +140,6 @@ int CUnkRider::Unk0x0050deb0(void* p_unk)
     return reinterpret_cast<CUnk0x0050df10*>(this)->Unk0x0050d550(reinterpret_cast<int>(p_unk)) ? 4 : 1;
 }
 
-extern int g_unk0x0065bc58;
-extern int g_unk0x0065bc5c;
-
 class CVehicleCoronaAdapter : public CDaviRC {
 public:
     CVehicleCoronaAdapter(const DaviString& p_name);

@@ -4,22 +4,38 @@
 
 #include <io.h>
 
-// The letters of the drives from C on that hold the file, looked for once. The listing differs only in the
-// addresses of the statics, which are not paired.
+// An inline function, so that its static has a symbol reccmp can pair.
+inline DaviString& Drives()
+{
+    static DaviString drives;
+    return drives;
+}
+
+// GLOBAL: KNIGHTRIDER 0x006591d4
+// ?drives@?1??Drives@@YAAAVDaviString@@XZ@4V2@A
+
+// GLOBAL: KNIGHTRIDER 0x00659150
+// ??_B?1??Drives@@YAAAVDaviString@@XZ@51
+
+// SYNTHETIC: KNIGHTRIDER 0x00419c10
+// ?drives@?1??Drives@@YAAAVDaviString@@XZ@$AV1@A
+
+// GLOBAL: KNIGHTRIDER 0x00631d70
+bool g_searchDrives = true;
+
+// The letters of the drives from C on that hold the file, looked for once.
 // FUNCTION: KNIGHTRIDER 0x00419b60
 const DaviString& Unk0x00419b60(const char* p_file)
 {
-    static DaviString s_drives;
-    static bool s_search = true;
-
-    if (s_search) {
-        s_search = false;
+    DaviString& drives = Drives();
+    if (g_searchDrives) {
+        g_searchDrives = false;
         for (char drive = 'C'; drive <= 'Z'; drive++) {
             DaviString path = DaviString::Format("%c:\\%s", drive, p_file);
             if (_access(path.Text(), 0) != -1) {
-                s_drives += drive;
+                drives += drive;
             }
         }
     }
-    return s_drives;
+    return drives;
 }

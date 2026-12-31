@@ -68,3 +68,9 @@
 
 // LIBRARY: KNIGHTRIDER 0x00559cfc
 // ?name@type_info@@QBEPBDXZ
+
+// STRONGLY SUPPORTED, from its use in 0x004bfcf0: it gets a size, a file is read into the result, and _free gets that
+// result. The default allocator (0x004de590) calls it with one value too, and it is directly behind _free. Its code
+// cannot be read in the file, so it is not compared.
+// LIBRARY: KNIGHTRIDER 0x00557e52
+// _malloc

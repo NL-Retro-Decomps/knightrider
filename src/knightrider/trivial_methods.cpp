@@ -1980,11 +1980,6 @@ void CUnk0x005ff1e0::Unk0x005ff1e0(int p_unk)
     m_unk0x170 = p_unk;
 }
 
-// FUNCTION: KNIGHTRIDER 0x00602b40
-void Unk0x00602b40()
-{
-}
-
 // passes its arguments on to the method above
 // FUNCTION: KNIGHTRIDER 0x0053c130
 bool CUnk0x0040d690::Unk0x0053c130(int p_unk0, int p_unk1)

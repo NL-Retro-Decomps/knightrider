@@ -24,15 +24,6 @@ extern const float g_unk0x0061342c;
 
 extern const float g_unk0x0063d6f4;
 
-// GLOBAL: KNIGHTRIDER 0x0065bda0
-int g_unk0x0065bda0;
-
-// GLOBAL: KNIGHTRIDER 0x0065bda4
-int g_unk0x0065bda4;
-
-// GLOBAL: KNIGHTRIDER 0x0065bda8
-int g_unk0x0065bda8;
-
 struct CInt254;
 struct CInt8c_2;
 
@@ -538,10 +529,3 @@ float CLeaf0x004c8e10::Unk0x004c8e10()
     return (g_unk0x0061342c - g_unk0x00613428) * m_unk0xc0 + g_unk0x00613428;;
 }
 
-// FUNCTION: KNIGHTRIDER 0x0051ef10
-void Unk0x0051ef10()
-{
-    reinterpret_cast<float&>(g_unk0x0065bda0) = 0.0f;
-    reinterpret_cast<float&>(g_unk0x0065bda4) = 0.0f;
-    reinterpret_cast<float&>(g_unk0x0065bda8) = -100000.0f;
-}

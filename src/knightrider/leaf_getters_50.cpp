@@ -19,12 +19,6 @@ unsigned char g_unk0x0065aaf1;
 // GLOBAL: KNIGHTRIDER 0x0063b0b4
 int g_unk0x0063b0b4 = 0x800;
 
-// GLOBAL: KNIGHTRIDER 0x0065bc58
-int g_unk0x0065bc58;
-
-// GLOBAL: KNIGHTRIDER 0x0065bc5c
-int g_unk0x0065bc5c;
-
 // GLOBAL: KNIGHTRIDER 0x00675748
 int g_unk0x00675748;
 
@@ -835,18 +829,6 @@ public:
 int CLeaf0x00503070::Unk0x00503070(int p_unk)
 {
     return m_unk0xe4[p_unk];
-}
-
-class CLeaf0x00506ef0 { // name guessed
-public:
-    void Unk0x00506ef0(); // name guessed
-
-};
-
-// FUNCTION: KNIGHTRIDER 0x00506ef0
-void CLeaf0x00506ef0::Unk0x00506ef0()
-{
-    g_unk0x0065bc58 = -1; g_unk0x0065bc5c = -1;
 }
 
 class CLeaf0x005173e0 { // name guessed

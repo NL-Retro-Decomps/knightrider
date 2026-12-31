@@ -122,6 +122,40 @@ CDaviGameObjectWithVehiclePhysicsWheelType::CDaviGameObjectWithVehiclePhysicsWhe
 {
 }
 
+struct CUnkEntryCount {
+    int m_unk0x00;
+    int m_count; // 0x04
+};
+
+class CUnkSkyUsed {
+public:
+    virtual void Unk0x00(int p_flags);
+
+    CUnkEntryCount* m_uses; // 0x04
+};
+
+class CUnkSky : public CDaviRC {
+public:
+    CUnkSkyUsed* m_used; // 0x08
+};
+
+// A reference to a user of an object, which deletes that object when only it and one other still use it.
+struct CUnkSkyRef {
+    CUnkSkyRef(CUnkSky* p_sky) : m_sky(p_sky) {}
+    ~CUnkSkyRef()
+    {
+        CUnkSky* sky = m_sky.Get();
+        if (sky) {
+            CUnkSkyUsed* used = sky->m_used;
+            if (used && used->m_uses && used->m_uses->m_count - 1 == 1) {
+                used->Unk0x00(1);
+            }
+        }
+    }
+
+    CDaviRCPtr<CUnkSky> m_sky;
+};
+
 class CDaviGameObjectSkyBoxType : public CDaviGameObjectType {
 public:
     CDaviGameObjectSkyBoxType(const DaviString& p_unk);
@@ -132,10 +166,13 @@ private:
     int m_unk0x34;
     int m_unk0x38;
     DaviString m_unk0x3c; // LIKELY the name of the sky's model; the argument
-    int m_unk0x40;
-    int m_unk0x44;
+    CDaviRCPtr<CDaviRC> m_unk0x40;
+    CUnkSkyRef m_unk0x44;
     int m_unk0x48;
 };
+
+// SYNTHETIC: KNIGHTRIDER 0x004bd010
+// CDaviGameObjectSkyBoxType::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x004bcf90
 CDaviGameObjectSkyBoxType::CDaviGameObjectSkyBoxType(const DaviString& p_unk)
