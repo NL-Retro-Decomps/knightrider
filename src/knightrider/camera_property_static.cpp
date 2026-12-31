@@ -1,5 +1,6 @@
 // The class names are the game's (from its RTTI). The other names are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "camera_property_static_base.h"
@@ -154,3 +155,51 @@ void CUnkChunkView::Unk0x00404350(void* p_unk)
     m_output->Unk0x00488630(&text);
 }
 
+class CUnkEventLines {
+public:
+    void Unk0x0048bf90(const DaviString& p_line);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0048bf90
+void CUnkEventLines::Unk0x0048bf90(const DaviString& p_line)
+{
+}
+#pragma auto_inline(on)
+
+struct CUnkEventState {
+    char m_unk0x00[0x08];
+    DaviArray<DaviString> m_lines; // 0x08
+};
+
+class CAppCameraPropertyStaticEventView : public CDaviCameraPropertyStatic {
+public:
+    void Unk0x00403ca0(float* p_time);
+
+    char m_unk0x0c[0x10 - sizeof(CDaviCameraPropertyStatic)];
+    CUnkEventLines* m_list;          // 0x10
+    CUnkCallee0x00488630* m_output; // 0x14
+    int m_shown;                    // 0x18
+    DaviString m_line;              // 0x1c
+    float m_blink;                  // 0x20
+};
+
+// Adds the events that are new and lets a mark blink behind the last one.
+// FUNCTION: KNIGHTRIDER 0x00403ca0
+void CAppCameraPropertyStaticEventView::Unk0x00403ca0(float* p_time)
+{
+    char* state = reinterpret_cast<char*>(Unk0x004076e0(p_time));
+    DaviArray<DaviString>& lines = (*reinterpret_cast<CUnkEventState**>(state + 0x494))->m_lines;
+    while (m_shown < lines.Count()) {
+        m_line = lines[m_shown];
+        m_list->Unk0x0048bf90(m_line);
+        m_shown++;
+    }
+    DaviString text;
+    for (int i = m_line.Length(); i > 0; i--) {
+        text += " ";
+    }
+    float turns = *p_time / m_blink;
+    text += turns - static_cast<int>(turns) >= 0.5f ? "_" : " ";
+    m_output->Unk0x00488630(&text);
+}

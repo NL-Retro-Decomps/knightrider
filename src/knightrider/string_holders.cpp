@@ -2,15 +2,76 @@
 // known; the names are ours.
 
 #include "davi_array.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
+
+extern const float g_unk0x0060e36c; // float_constants.cpp: 1.1
+
+struct CUnkPanelPoint {
+    CUnkPanelPoint(float p_x, float p_y) : m_x(p_x), m_y(p_y) {}
+
+    float m_x;
+    float m_y;
+};
+
+struct CUnkPanelColor {
+    CUnkPanelColor(float p_r, float p_g, float p_b, float p_a) : m_r(p_r), m_g(p_g), m_b(p_b), m_a(p_a) {}
+
+    float m_r;
+    float m_g;
+    float m_b;
+    float m_a;
+};
+
+class CUnkPanelFont {
+public:
+    virtual ~CUnkPanelFont();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+class CUnkCallee0x00488630 {
+public:
+    bool Unk0x00488630(const DaviString* p_unk); // camera_property_static.cpp
+    void Unk0x00488230();
+    void Unk0x004875f0(const DaviString* p_text, const CDaviRCPtr<CUnkPanelFont>& p_font, const CUnkPanelPoint& p_place,
+        int p_align, float p_size, CUnkPanelColor p_color, int p_unk0x28, const CUnkPanelPoint& p_offset,
+        const CUnkPanelColor& p_second, int p_unk0x44);
+
+    char m_unk0x00[0x08];
+    void* m_node; // 0x08
+    char m_unk0x0c[0x10 - 0x0c];
+    CUnkPanelPoint m_place; // 0x10
+    float m_size;           // 0x18
+    DaviString m_text;      // 0x1c
+    CDaviRCPtr<CUnkPanelFont> m_font; // 0x20
+    int m_align;                      // 0x24
+    int m_unk0x28;
+    CUnkPanelPoint m_offset; // 0x2c
+    CUnkPanelColor m_second; // 0x34
+    int m_unk0x44;
+    int m_unk0x48;
+    CUnkPanelColor m_color; // 0x4c
+};
 
 class CUnkTitledPanel {
 public:
     void Unk0x00420e30(const DaviString& p_title, int p_unk);
     void Unk0x00420c40(int p_unk);
 
-    char m_unk0x00[0x18];
+    char m_unk0x00[0x14];
+    bool m_shown;       // 0x14
     DaviString m_title; // 0x18
+    char m_output[4];   // 0x1c: a CUnkCallee0x00488630
 };
 
 struct CUnkVector3 {
@@ -95,9 +156,41 @@ public:
 DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default);
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00420c40
+// STUB: KNIGHTRIDER 0x00488230
+void CUnkCallee0x00488630::Unk0x00488230()
+{
+}
+
+// Gives a text on the screen all that it is drawn with.
+// FUNCTION: KNIGHTRIDER 0x004875f0
+void CUnkCallee0x00488630::Unk0x004875f0(const DaviString* p_text, const CDaviRCPtr<CUnkPanelFont>& p_font,
+    const CUnkPanelPoint& p_place, int p_align, float p_size, CUnkPanelColor p_color, int p_unk0x28,
+    const CUnkPanelPoint& p_offset, const CUnkPanelColor& p_second, int p_unk0x44)
+{
+    m_size = p_size;
+    m_font = p_font;
+    m_align = p_align;
+    m_size = p_size;
+    m_unk0x28 = p_unk0x28;
+    m_offset = p_offset;
+    m_place = p_place;
+    m_second = p_second;
+    m_unk0x44 = p_unk0x44;
+    m_color = p_color;
+    if (!m_node) {
+        Unk0x00488230();
+    }
+    Unk0x00488630(p_text);
+}
+
+// FUNCTION: KNIGHTRIDER 0x00420c40
 void CUnkTitledPanel::Unk0x00420c40(int p_unk)
 {
+    reinterpret_cast<CUnkCallee0x00488630*>(m_output)->Unk0x004875f0(&m_title,
+        *reinterpret_cast<const CDaviRCPtr<CUnkPanelFont>*>(p_unk), CUnkPanelPoint(0.0f, 0.0f), 2, g_unk0x0060e36c,
+        CUnkPanelColor(1.0f, 1.0f, 1.0f, 1.0f), 0, CUnkPanelPoint(0.0f, 0.0f),
+        CUnkPanelColor(0.0f, 1.0f, 1.0f, 0.0f), 0);
+    m_shown = true;
 }
 
 // STUB: KNIGHTRIDER 0x004cb200

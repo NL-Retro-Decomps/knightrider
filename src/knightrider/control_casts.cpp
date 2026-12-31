@@ -42,18 +42,6 @@ public:
     char m_unk0x00[0x130];
 };
 
-class CUnkObject0x005427c0 {
-public:
-    CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3, int p_unk4);
-
-    char m_unk0x00[0x324];
-};
-
-// STUB: KNIGHTRIDER 0x005427c0
-CUnkObject0x005427c0::CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3, int p_unk4)
-{
-}
-
 class CAppDbMenuWindowBase {
 public:
     CAppDbMenuWindowBase(int p_unk0, int p_unk1, int p_unk2, int p_unk3); // form_windows.cpp
@@ -66,6 +54,63 @@ public:
 
     char m_unk0x004[0x2cc - 4];
 };
+
+class CDaviMenuPropertyBase {
+public:
+    CDaviMenuPropertyBase(const DaviString& p_name); // counted_constructors_two.cpp
+    virtual ~CDaviMenuPropertyBase();
+
+    char m_unk0x04[0x10 - 0x04];
+};
+
+struct CUnkCharacterRow {
+    CUnkCharacterRow() : m_items(0), m_count(0), m_capacity(0) {}
+
+    void* m_items;
+    int m_count;
+    int m_capacity;
+};
+
+// The game's name (from its RTTI). Its table is in widget_edit_grid_constructor.cpp.
+class CDaviMenuPropertyChar : public CDaviMenuPropertyBase {
+public:
+    CDaviMenuPropertyChar(const DaviString& p_name) : CDaviMenuPropertyBase(p_name), m_unk0x10(false), m_unk0x11(false)
+    {
+        m_unk0x2c = '&';
+        m_unk0x2d = '&';
+        m_unk0x2e = '&';
+    }
+    virtual ~CDaviMenuPropertyChar();
+
+    bool m_unk0x10;
+    bool m_unk0x11;
+    CUnkCharacterRow m_unk0x14;
+    CUnkCharacterRow m_unk0x20;
+    char m_unk0x2c;
+    char m_unk0x2d;
+    char m_unk0x2e;
+};
+
+// VTABLE: KNIGHTRIDER 0x00617728
+class CUnkObject0x005427c0 : public CAppDbMenuWindowBase {
+public:
+    CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3, int p_unk4);
+    virtual ~CUnkObject0x005427c0();
+
+    CDaviMenuControlField m_title;    // 0x2cc
+    CDaviMenuControlField m_edit;     // 0x2e0
+    CDaviMenuPropertyChar m_last;     // 0x2f4
+};
+
+// FUNCTION: KNIGHTRIDER 0x005427c0
+CUnkObject0x005427c0::CUnkObject0x005427c0(int p_unk, void* p_owner, int p_unk3, int p_unk4)
+    : CAppDbMenuWindowBase(p_unk, reinterpret_cast<int>(p_owner), p_unk3, p_unk4), m_last("EndCharacter")
+{
+    m_title.m_unk0x10 = "LblTitleMain";
+    Unk0x004a5bf0Field(&m_title);
+    m_edit.m_unk0x10 = "Edit";
+    Unk0x004a5bf0Field(&m_edit);
+}
 
 extern const int g_unk0x006181ec[3];
 extern const float g_unk0x00613b5c; // -1.0

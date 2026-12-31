@@ -56,14 +56,75 @@ public:
     bool Unk0x004ffb60(); // leaf_methods_searches.cpp
 };
 
-class CUnkStepPart {
+class CUnk0x00502af0 {
 public:
-    void Unk0x005068b0(int p_kind, int p_unk, int p_value);
+    CUnk0x00502af0(); // leaf_methods_three.cpp
+
+    char m_unk0x00[0x04];
+    bool m_unk0x04;
+    char m_unk0x05[0x1c - 0x05];
 };
 
-// STUB: KNIGHTRIDER 0x005068b0
-void CUnkStepPart::Unk0x005068b0(int p_kind, int p_unk, int p_value)
+extern CUnk0x00502af0* g_unk0x0065bcc8; // twin_copies.cpp
+
+inline CUnk0x00502af0* Options()
 {
+    if (!g_unk0x0065bcc8) {
+        g_unk0x0065bcc8 = new CUnk0x00502af0;
+    }
+    return g_unk0x0065bcc8;
+}
+
+class CUnkTwoSwitches {
+public:
+    bool Unk0x00506050() const; // tiny_methods2.cpp
+};
+
+class CUnkLamps {
+public:
+    void Unk0x004ba890(bool p_on); // tiny_calls2.cpp
+};
+
+class CUnk0x004bcf10 {
+public:
+    void Unk0x004bcf10(int p_unk); // small_methods.cpp
+};
+
+class CUnkStepPart {
+public:
+    void Unk0x005068b0(int p_kind, bool p_unk, int p_value);
+
+    char m_unk0x00[0xc8];
+    int m_mode; // 0xc8
+    char m_unk0xcc[0x1ac - 0xcc];
+    CUnkLamps** m_lamps; // 0x1ac
+    int m_count;         // 0x1b0
+};
+
+// Switches the lamps by the state, and steps them.
+// Does not match yet: the branches are merged further here.
+// FUNCTION: KNIGHTRIDER 0x005068b0
+void CUnkStepPart::Unk0x005068b0(int p_kind, bool p_unk, int p_value)
+{
+    if (Options()->m_unk0x04) {
+        for (int i = 0; i < m_count; i++) {
+            int mode = reinterpret_cast<CUnkTwoSwitches*>(this)->Unk0x00506050() && p_unk ? 1 : 2;
+            if (mode != m_mode) {
+                m_mode = mode;
+                if (mode == 1) {
+                    m_lamps[i]->Unk0x004ba890(true);
+                    reinterpret_cast<CUnk0x004bcf10*>(m_lamps[i])->Unk0x004bcf10(p_value);
+                }
+                else {
+                    m_lamps[i]->Unk0x004ba890(false);
+                    reinterpret_cast<CUnk0x004bcf10*>(m_lamps[i])->Unk0x004bcf10(p_value);
+                }
+            }
+            else if (mode == 1) {
+                reinterpret_cast<CUnk0x004bcf10*>(m_lamps[i])->Unk0x004bcf10(p_value);
+            }
+        }
+    }
 }
 
 struct CUnkStepSource {
