@@ -84,7 +84,7 @@ public:
     int m_refs; // 0x04
 };
 
-bool Unk0x0048ea80(CUnkNiObject* p_object, void* p_unk); // kind_and_state_steps.cpp
+bool Unk0x0048ea80(void* p_object, void* p_unk); // kind_and_state_steps.cpp
 
 struct CUnkTypeScene {
     char m_unk0x00[0x0c];
