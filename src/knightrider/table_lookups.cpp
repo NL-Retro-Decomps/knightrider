@@ -31,8 +31,14 @@ int __stdcall Unk0x0054ce50(int p_index)
     return g_unk0x00618478[p_index];
 }
 
+class CFormOptionsGraphics {
+public:
+    int Unk0x0054ce80(int p_index);
+};
+
+// STRONGLY SUPPORTED to be a method that does not use its object: 0x0054d600 puts its own object in ecx for the call.
 // FUNCTION: KNIGHTRIDER 0x0054ce80
-int __stdcall Unk0x0054ce80(int p_index)
+int CFormOptionsGraphics::Unk0x0054ce80(int p_index)
 {
     return g_unk0x0061848c[p_index];
 }
@@ -78,23 +84,6 @@ CUnkGlobalList g_unk0x006593a0;
 CUnkOwnedEntries g_unk0x0065a730;
 
 #pragma auto_inline(on)
-
-// GLOBAL: KNIGHTRIDER 0x00675738
-int g_unk0x00675738;
-
-// GLOBAL: KNIGHTRIDER 0x0067573c
-int g_unk0x0067573c;
-
-// GLOBAL: KNIGHTRIDER 0x00675740
-int g_unk0x00675740;
-
-// FUNCTION: KNIGHTRIDER 0x00602b60
-void Unk0x00602b60()
-{
-    g_unk0x00675738 = 0;
-    g_unk0x0067573c = 0;
-    g_unk0x00675740 = 0;
-}
 
 // GLOBAL: KNIGHTRIDER 0x006133fc
 extern const unsigned short g_unk0x006133fc = 1;

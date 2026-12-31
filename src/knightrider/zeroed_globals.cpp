@@ -16,10 +16,6 @@ struct CUnkFour {
     float m_unk0x0c;
 };
 
-// GLOBAL: KNIGHTRIDER 0x006591e4
-// g_unk0x006591e4
-CUnkOne g_unk0x006591e4;
-
 // GLOBAL: KNIGHTRIDER 0x0065ad58
 // g_unk0x0065ad58
 CUnkOne g_unk0x0065ad58;

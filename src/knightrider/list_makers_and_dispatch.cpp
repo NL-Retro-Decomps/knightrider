@@ -240,7 +240,6 @@ private:
     void Unk0x0050e070(int p_unk, float p_value);
 };
 
-// Does not match yet: at the end the original keeps the holder in another register.
 // FUNCTION: KNIGHTRIDER 0x0050ddf0
 void CHumanVehicleDriver::Unk0x0050ddf0(int p_step)
 {

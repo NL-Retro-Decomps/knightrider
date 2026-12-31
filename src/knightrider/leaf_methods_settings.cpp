@@ -230,7 +230,8 @@ public:
 void CUnk0x004f4cd0::Unk0x004f4cd0(const CUnkPoint0x004f4cd0& p_move, float p_size)
 {
     m_position.Add(p_move);
-    m_count += g_unk0x0060e420;
+    float count = m_count;
+    m_count = count + g_unk0x0060e420;
     if (p_size > m_size) {
         m_size = p_size;
     }

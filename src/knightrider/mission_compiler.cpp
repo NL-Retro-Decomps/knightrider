@@ -1172,7 +1172,6 @@ Daemon::CArgument* MissionCommand0x004385b0(CUnkScriptContext* p_context, int p_
     return 0;
 }
 
-// Does not match yet: a jump in the reading of the pointer differs.
 // FUNCTION: KNIGHTRIDER 0x004385f0
 Daemon::CArgument* MissionCommand0x004385f0(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
@@ -1186,7 +1185,6 @@ Daemon::CArgument* MissionCommand0x004385f0(CUnkScriptContext* p_context, int p_
     return 0;
 }
 
-// Does not match yet: a jump in the reading of the pointer differs.
 // FUNCTION: KNIGHTRIDER 0x00438680
 Daemon::CArgument* MissionCommand0x00438680(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {

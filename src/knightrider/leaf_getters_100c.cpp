@@ -312,7 +312,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004cec70
 float CLeaf0x004cec70::Unk0x004cec70(float p_unk)
 {
-    return p_unk * g_unk0x0060f610;;
+    float value = p_unk;
+    return value * g_unk0x0060f610;
 }
 
 class CLeaf0x004d1700 { // name guessed

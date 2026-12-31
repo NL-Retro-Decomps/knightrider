@@ -35,7 +35,7 @@ CDaviCameraPropertyDynamic::CDaviCameraPropertyDynamic() : CDaviCameraProperty("
 {
 }
 
-// name guessed: the class at [g_unk0x006591e4 + 0x08], the target of Unk0x004bd920.
+// name guessed: the class at [the sky + 0x08], the target of Unk0x004bd920.
 // An object of the scene, as far as used here: the bit hides it.
 struct CUnkSkyNode {
     char m_unk0x00[0x14];
@@ -79,16 +79,19 @@ public:
     CUnkSkyPart* m_unk0xc8; // 0xc8
 };
 
-// name guessed: the object pointed to by the global at 0x006591e4.
+// name guessed: the object pointed to by the pointer at 0x006591e4.
 struct CUnk0x006591e4 {
     char m_unk0x00[0x8];
     CDaviGameObjectSkyBox* m_unk0x08;
 };
 
-// Declared as CUnkOne in zeroed_globals.cpp; the mangled name includes the type,
-// so the declaration here must use the same type and reinterpret it as a pointer.
-struct CUnkOne;
-extern CUnkOne g_unk0x006591e4;
+// The pointer is in static_pointer_6591e4.cpp.
+class CUnkSky;
+
+class CUnkSkyStatics {
+public:
+    static CDaviRCPtr<CUnkSky> s_sky;
+};
 
 // VTABLE: KNIGHTRIDER 0x0060ef10
 class CDaviCameraPropertyStaticSkyBox : public CDaviCameraPropertyStatic {
@@ -109,7 +112,7 @@ CDaviCameraPropertyStaticSkyBox::CDaviCameraPropertyStaticSkyBox() : CDaviCamera
 void CDaviCameraPropertyStaticSkyBox::Unk0x0041fb80(int p_unk, int p_unk2)
 {
     if (!p_unk2) {
-        (*reinterpret_cast<CUnk0x006591e4**>(&g_unk0x006591e4))->m_unk0x08->Unk0x004bd920(p_unk, 0);
+        reinterpret_cast<CUnk0x006591e4*>(CUnkSkyStatics::s_sky.Get())->m_unk0x08->Unk0x004bd920(p_unk, 0);
     }
 }
 

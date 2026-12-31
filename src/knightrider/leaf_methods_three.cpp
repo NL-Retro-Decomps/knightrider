@@ -720,12 +720,17 @@ CEffectTextureJitterState::CEffectTextureJitterState(CDaviRC* p_settings)
 
 #pragma auto_inline(on)
 
-int __stdcall Unk0x00553c80(char p_char); // tiny_methods3.cpp: whether it is white space
+class CUnkScriptWords {
+public:
+    bool Unk0x00553c80(char p_char); // tiny_methods3.cpp: whether it is white space
+    bool Unk0x00553cb0(const char*& p_text, const char*& p_word);
+};
 
 // Takes a word off a script: what follows it may only be a space, the end, or one of "(=;".
-// The first six characters of the word are not compared. Does not match yet: one register differs.
+// The first six characters of the word are not compared.
+// LIKELY a method that does not use its object.
 // FUNCTION: KNIGHTRIDER 0x00553cb0
-bool __stdcall Unk0x00553cb0(const char*& p_text, const char*& p_word)
+bool CUnkScriptWords::Unk0x00553cb0(const char*& p_text, const char*& p_word)
 {
     const char* text = p_text;
     const char* word = p_word + 6;
@@ -734,7 +739,7 @@ bool __stdcall Unk0x00553cb0(const char*& p_text, const char*& p_word)
             return false;
         }
     }
-    if ((static_cast<char>(Unk0x00553c80(*text)) || !*text || *text == '(' || *text == '=' || *text == ';')
+    if ((Unk0x00553c80(*text) || !*text || *text == '(' || *text == '=' || *text == ';')
         && !*word) {
         p_text = text;
         return true;
@@ -1041,7 +1046,8 @@ CUnkKindObject* Unk0x0048e5a0(CUnkKindObject* p_object, const char* p_name, int 
         CUnkSceneBranch* branch = static_cast<CUnkSceneBranch*>(CastKind(&g_unk0x0065cdb0, p_object));
         if (branch) {
             for (unsigned int i = 0; i < branch->m_size; i++) {
-                CUnkKindObject* found = Unk0x0048e5a0(branch->m_children[i], p_name, p_exact);
+                CUnkKindObject* child = branch->m_children[i];
+                CUnkKindObject* found = Unk0x0048e5a0(child, p_name, p_exact);
                 if (found) {
                     return found;
                 }
@@ -7242,7 +7248,8 @@ CUnkEffectDummy* CUnkEffectDummyType::Unk0x004efa00(CDaviRCPtr<CDaviGameState> p
                                                     int p_b)
 {
     Unk0x004e9570(p_state.Get(), p_file);
-    CUnkEffectDummy* dummy = Unk0x14(DaviString::Format("EffectDummy%d", m_number));
+    int number = m_number;
+    CUnkEffectDummy* dummy = Unk0x14(DaviString::Format("EffectDummy%d", number));
     dummy->Unk0x40(p_state.Get(), p_file);
     return dummy;
 }
@@ -7270,7 +7277,6 @@ struct CUnkBankVoices {
 
 #pragma auto_inline(off)
 // Stops and forgets every sound.
-// Does not match yet: the original adds the offset with one instruction.
 // FUNCTION: KNIGHTRIDER 0x004d2ec0
 void CSndEngine::Unk0x004d2ec0()
 {
@@ -7281,7 +7287,8 @@ void CSndEngine::Unk0x004d2ec0()
         }
     }
     m_sounds.Clear(true);
-    reinterpret_cast<CUnkBankVoices*>(Unk0x004d6cc0())->m_voices.Unk0x004d7630();
+    CUnkBankVoices* bank = reinterpret_cast<CUnkBankVoices*>(Unk0x004d6cc0());
+    bank->m_voices.Unk0x004d7630();
 }
 #pragma auto_inline(on)
 
@@ -8295,7 +8302,8 @@ CUnkDeformerBend* CUnkDeformerBendType::Unk0x004eef40(CDaviRCPtr<CDaviGameState>
                                                     int p_a, int p_b)
 {
     Unk0x004e9570(p_state.Get(), p_file);
-    CUnkDeformerBend* bend = Unk0x14(DaviString::Format("DeformerBend%d", m_number));
+    int number = m_number;
+    CUnkDeformerBend* bend = Unk0x14(DaviString::Format("DeformerBend%d", number));
     bend->Unk0x40(p_state.Get(), p_file);
     bend->Unk0x004ef560(p_state.Get(), p_file);
     return bend;
@@ -10821,7 +10829,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00485f30
 void CUnkDeviceVendor::Unk0x00485f30()
 {
-    const char* found = strstr(m_name->m_text, " on ");
+    const char* name = m_name->m_text;
+    const char* found = strstr(name, " on ");
     if (found) {
         m_vendor = found + 4;
     }

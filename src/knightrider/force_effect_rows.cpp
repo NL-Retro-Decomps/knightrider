@@ -192,7 +192,8 @@ CUnkSuspensionRows::CUnkSuspensionRows(CUnkForcedVehicle* p_vehicle, int p_count
         m_first.Add(0);
         m_second.Add(0);
     }
-    m_unk0x08 *= g_unk0x0060f548;
+    float value = m_unk0x08;
+    m_unk0x08 = value * g_unk0x0060f548;
 }
 
 #pragma auto_inline(on)

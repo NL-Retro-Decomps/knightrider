@@ -365,7 +365,7 @@ float CUnkLead::Unk0x0051ee20(void* p_first, void* p_second) const
 
 #pragma auto_inline(on)
 
-// Goes from the middle point towards one of the two others, as far as the number says. Does not match yet.
+// Goes from the middle point towards one of the two others, as far as the number says.
 // FUNCTION: KNIGHTRIDER 0x0051ee80
 float CUnkLead::Unk0x0051ee80(void* p_first, void* p_second, float* p_x, float* p_y, int p_unused)
 {

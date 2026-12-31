@@ -369,7 +369,6 @@ void CUnkCarMaker::Unk0x0051fb80(void* p_unk, void* p_object)
 }
 #pragma auto_inline(on)
 
-// Does not match yet: the stack is used differently.
 // FUNCTION: KNIGHTRIDER 0x0051fa80
 void Unk0x0051fa80(void* p_unk, CUnkMakingWorld* p_world)
 {
