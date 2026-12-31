@@ -98,64 +98,6 @@ public:
     virtual ~CUnkVendorItem();
 };
 
-// What the camera holds counts its references itself; its release does not mark the count.
-class CUnkCameraPart {
-public:
-    virtual ~CUnkCameraPart();
-
-    void AddRef() { m_refs++; }
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-};
-
-class CUnkCameraNode {
-public:
-    virtual ~CUnkCameraNode();
-
-    void AddRef() { m_refs++; }
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-    char m_unk0x08[0x174];
-    CDaviRCPtr<CUnkCameraPart> m_unk0x17c;
-};
-
-// VTABLE: KNIGHTRIDER 0x00610ec4
-class CDaviNiCamera : public CDaviRC {
-public:
-    CDaviNiCamera();
-    virtual ~CDaviNiCamera();
-
-    CDaviRCPtr<CUnkCameraNode> m_unk0x08;
-};
-
-// Only here so that the compiler writes the table and the deleting destructor.
-CDaviNiCamera::CDaviNiCamera()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x004853d0
-// CDaviNiCamera::`scalar deleting destructor'
-
-CDaviNiCamera::~CDaviNiCamera()
-{
-    CUnkCameraNode* node = m_unk0x08.Get();
-    if (node) {
-        node->m_unk0x17c = 0;
-    }
-}
-
 struct CUnkTextPlace {
     CUnkTextPlace() {}
     CUnkTextPlace(float p_x, float p_y) : m_x(p_x), m_y(p_y) {}
