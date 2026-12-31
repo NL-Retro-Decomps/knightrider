@@ -1,6 +1,7 @@
 // Small leaf functions (batch 3). Class names are ours, marked guessed;
 // all function names and members are ours, marked guessed.
 
+#include "node_pointer.h"
 #include <math.h>
 
 #include "global_lists.h"
@@ -658,17 +659,12 @@ CLeaf0x00481750* CLeaf0x00481750::Unk0x00481750()
     return this;
 }
 
-class CLeaf0x00490050 { // name guessed
-public:
-    CLeaf0x00490050(CRefCounted* p_unk); // name guessed
-
-    CRefCounted* m_unk0x00; // name guessed
-};
-
 // FUNCTION: KNIGHTRIDER 0x00490050
-CLeaf0x00490050::CLeaf0x00490050(CRefCounted* p_unk)
+CDaviRCPtr<NiNode>::CDaviRCPtr(NiNode* p_node)
 {
-    m_unk0x00 = p_unk;
-    if (p_unk) p_unk->m_unk0x04++;;
+    m_object = p_node;
+    if (p_node) {
+        reinterpret_cast<CRefCounted*>(p_node)->m_unk0x04++;
+    }
 }
 

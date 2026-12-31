@@ -74,13 +74,13 @@ CUnkValue0x004a6f90::CUnkValue0x004a6f90(const DaviString& p_name, int p_value, 
 
 class CUnkValue0x004a7150 : public CDaviMenuPropertyBase {
 public:
-    CUnkValue0x004a7150(const DaviString& p_name, bool p_value, bool p_flag);
+    CUnkValue0x004a7150(const DaviString& p_name, char p_value, bool p_flag);
 
-    CUnkHeldValue<bool> m_held; // 0x2c
+    CUnkHeldValue<char> m_held; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a7150
-CUnkValue0x004a7150::CUnkValue0x004a7150(const DaviString& p_name, bool p_value, bool p_flag)
+CUnkValue0x004a7150::CUnkValue0x004a7150(const DaviString& p_name, char p_value, bool p_flag)
     : CDaviMenuPropertyBase(p_name, p_flag), m_held(p_value)
 {
 }

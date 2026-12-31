@@ -2,6 +2,7 @@
 // CDebugMenuState, CPlayerVehicle, CDaviGameState and NiTArray are the game's names (from its RTTI), the others are
 // ours.
 
+#include "node_pointer.h"
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -379,14 +380,6 @@ CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other
 
 struct CRefCounted;
 
-// A counted pointer.
-class CLeaf0x00490050 {
-public:
-    CLeaf0x00490050(CRefCounted* p_unk); // leaf_getters_100c.cpp
-
-    CRefCounted* m_object;
-};
-
 class CUnkSceneNode {
 public:
     void Unk0x0056af70(float p_time, bool p_unk);
@@ -407,12 +400,12 @@ public:
 
 class CUnkNodeUser {
 public:
-    void Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CLeaf0x00490050 p_unk, void* p_owner);
+    void Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CDaviRCPtr<NiNode> p_unk, void* p_owner);
 };
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00485b00
-void CUnkNodeUser::Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CLeaf0x00490050 p_unk, void* p_owner)
+void CUnkNodeUser::Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CDaviRCPtr<NiNode> p_unk, void* p_owner)
 {
 }
 #pragma auto_inline(on)
@@ -435,7 +428,7 @@ void CUnkNodeOwner::Unk0x0048a0d0(void* p_owner)
         reinterpret_cast<CUnkSceneNodeTimer*>(m_node.Get())->Unk0x0056b5b0();
         m_user.Unk0x00485b00(
             m_node,
-            reinterpret_cast<CRefCounted*>(reinterpret_cast<CUnk0x004d18a0*>(Unk0x00484500())->Unk0x004d18a0()),
+            reinterpret_cast<NiNode*>(reinterpret_cast<CUnk0x004d18a0*>(Unk0x00484500())->Unk0x004d18a0()),
             p_owner);
     }
 }

@@ -3,6 +3,11 @@
 // other names are ours. The file sorts late on purpose: the linker keeps the first copy of the shared functions,
 // and those of the other files are the ones that match.
 
+#define DAVI_RC_CALLS_DELETE_THIS
+#define NODE_POINTER_IS_PASSED_ON
+#include "node_pointer.h"
+#include "davi_rc.h"
+#include "davi_rc_ptr.h"
 #include "davi_string.h"
 
 class CDaviIniFile;
@@ -40,32 +45,32 @@ public:
     int m_capacity;
 };
 
-class CUnkBase0x00491e40;
+class CDaviMenuControl;
 
 class CDaviMenuPropertyBase {
 public:
     CDaviMenuPropertyBase(const DaviString& p_name); // counted_constructors_two.cpp
     virtual ~CDaviMenuPropertyBase();
 
-    void SetFirstOwner(CUnkBase0x00491e40* p_owner);
-    void SetOwner(CUnkBase0x00491e40* p_owner);
+    void SetFirstOwner(CDaviMenuControl* p_owner);
+    void SetOwner(CDaviMenuControl* p_owner);
 
     int m_refs;                  // 0x04
-    CUnkBase0x00491e40* m_owner; // 0x08
+    CDaviMenuControl* m_owner; // 0x08
     DaviString m_name;           // 0x0c
 };
 
-class CUnkBase0x00491e40 {
+class CDaviMenuControl {
 public:
-    CUnkBase0x00491e40(void* p_unk, void* p_type); // 0x00491680
-    virtual ~CUnkBase0x00491e40();
+    CDaviMenuControl(void* p_unk, void* p_type); // 0x00491680
+    virtual ~CDaviMenuControl();
 
     char m_unk0x04[0xdc - 0x04];
     CUnkPointerList m_properties; // 0xdc
     char m_unk0xe8[0x21c - 0xe8];
 };
 
-__forceinline void CDaviMenuPropertyBase::SetFirstOwner(CUnkBase0x00491e40* p_owner)
+__forceinline void CDaviMenuPropertyBase::SetFirstOwner(CDaviMenuControl* p_owner)
 {
     if (p_owner != m_owner) {
         if (m_owner) {
@@ -84,7 +89,7 @@ __forceinline void CDaviMenuPropertyBase::SetFirstOwner(CUnkBase0x00491e40* p_ow
     }
 }
 
-__forceinline void CDaviMenuPropertyBase::SetOwner(CUnkBase0x00491e40* p_owner)
+__forceinline void CDaviMenuPropertyBase::SetOwner(CDaviMenuControl* p_owner)
 {
     if (p_owner != m_owner) {
         if (m_owner) {
@@ -181,7 +186,7 @@ public:
 
 class CDaviMenuControlProgressItemType;
 
-class CDaviMenuControlProgressItem : public CUnkBase0x00491e40 {
+class CDaviMenuControlProgressItem : public CDaviMenuControl {
 public:
     CDaviMenuControlProgressItem(void* p_unk, CDaviMenuControlProgressItemType* p_type);
     virtual ~CDaviMenuControlProgressItem();
@@ -193,7 +198,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0049c680
 CDaviMenuControlProgressItem::CDaviMenuControlProgressItem(void* p_unk, CDaviMenuControlProgressItemType* p_type)
-    : CUnkBase0x00491e40(p_unk, p_type), m_unk0x21c("Selected", false, true), m_unk0x27c("ProgressControl", 0, false),
+    : CDaviMenuControl(p_unk, p_type), m_unk0x21c("Selected", false, true), m_unk0x27c("ProgressControl", 0, false),
       m_unk0x2b4("Index", 0, false)
 {
     m_unk0x2b4.SetFirstOwner(this);
@@ -201,7 +206,7 @@ CDaviMenuControlProgressItem::CDaviMenuControlProgressItem(void* p_unk, CDaviMen
     m_unk0x27c.SetOwner(this);
 }
 
-class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CDaviMenuControl {
 public:
     CUnkBase0x00499ed0(void* p_unk, void* p_type); // 0x004999d0
     virtual ~CUnkBase0x00499ed0();
@@ -229,4 +234,114 @@ CDaviMenuControlCarousel::CDaviMenuControlCarousel(void* p_unk, CDaviMenuControl
     m_unk0x3cc.SetFirstOwner(this);
     m_unk0x404.SetOwner(this);
     m_unk0x43c.SetOwner(this);
+}
+
+class NiNode;
+
+
+template <class T>
+class CUnkMenuProperty : public CDaviMenuPropertyBase {
+public:
+    CUnkMenuProperty(const DaviString& p_name, T p_value, bool p_flag); // leaf_methods_twelve.cpp
+
+    char m_unk0x10[0x38 - 0x10];
+};
+
+// VTABLE: KNIGHTRIDER 0x0061157c
+class CDaviMenuPropertyFloat : public CUnkMenuProperty<float> {
+public:
+    CDaviMenuPropertyFloat(const DaviString& p_name, float p_value, bool p_flag)
+        : CUnkMenuProperty<float>(p_name, p_value, p_flag)
+    {
+    }
+};
+
+// menu_property_node.cpp
+class CDaviMenuPropertyCarousel : public CDaviMenuPropertyBase {
+public:
+    CDaviMenuPropertyCarousel(const DaviString& p_name, CDaviRCPtr<NiNode> p_node, bool p_flag);
+
+    char m_unk0x10[0x38 - 0x10];
+};
+
+// VTABLE: KNIGHTRIDER 0x006115a0
+class CDaviMenuPropertyCarouselItem : public CUnkValue0x004a6f90 {
+public:
+    CDaviMenuPropertyCarouselItem(const DaviString& p_name, int p_value, bool p_flag)
+        : CUnkValue0x004a6f90(p_name, p_value, p_flag)
+    {
+    }
+};
+
+struct CUnkHolder;
+
+// The link of a property, where the compiler did not put it in place (child_parent_link.cpp).
+class CUnkChild {
+public:
+    void Unk0x004a1700(CUnkHolder* p_holder);
+};
+
+class CUnkItemRef;
+
+class CDaviMenuAnimationManager : public CDaviRC {
+public:
+    CDaviMenuAnimationManager(); // animation_manager.cpp
+
+    void Add(CUnkItemRef* p_ref);
+
+    char m_unk0x08[0x1c - 0x08];
+    DaviArray<CDaviIniFile*> m_refs; // 0x1c
+    char m_unk0x28[0x34 - 0x28];
+};
+
+class CUnkItemRef {
+public:
+    CUnkItemRef(CDaviMenuPropertyCarouselItem* p_item, int p_from, int p_to, bool p_unk0x0c, bool p_unk0x0d,
+                bool p_unk0x0e); // carousel_ref_constructor.cpp
+
+    void* m_unk0x00;
+    int m_unk0x04;
+    CDaviMenuAnimationManager* m_manager; // 0x08
+    char m_unk0x0c[0x28 - 0x0c];
+};
+
+inline void CDaviMenuAnimationManager::Add(CUnkItemRef* p_ref)
+{
+    if (p_ref) {
+        p_ref->m_manager = this;
+        m_refs.Add(reinterpret_cast<CDaviIniFile* const&>(p_ref));
+    }
+}
+
+class CDaviMenuControlCarouselSimpleType;
+
+class CDaviMenuControlCarouselSimple : public CUnkBase0x00499ed0 {
+public:
+    CDaviMenuControlCarouselSimple(void* p_unk, CDaviMenuControlCarouselSimpleType* p_type);
+    virtual ~CDaviMenuControlCarouselSimple();
+
+    CDaviRCPtr<CDaviMenuAnimationManager> m_animations; // 0x3cc
+    CDaviMenuPropertyCarousel m_unk0x3d0;
+    CDaviMenuPropertyCarouselItem m_unk0x408;
+    CDaviMenuPropertyInt m_unk0x440;
+    CDaviMenuPropertyInt m_unk0x478;
+    CDaviMenuPropertyBool m_unk0x4b0;
+    CDaviMenuPropertyFloat m_unk0x510;
+};
+
+// FUNCTION: KNIGHTRIDER 0x00493dc0
+CDaviMenuControlCarouselSimple::CDaviMenuControlCarouselSimple(void* p_unk, CDaviMenuControlCarouselSimpleType* p_type)
+    : CUnkBase0x00499ed0(p_unk, p_type), m_unk0x3d0("Carousel", CDaviRCPtr<NiNode>(0), false),
+      m_unk0x408("CurrentItem", 0, true), m_unk0x440("FramesPerItem", 1, false), m_unk0x478("ItemCount", 1, false),
+      m_unk0x4b0("Looping", true, false), m_unk0x510("ScrollTime", 0.1f, false)
+{
+    m_animations = new CDaviMenuAnimationManager;
+    m_unk0x3d0.SetOwner(this);
+    m_unk0x408.SetOwner(this);
+    m_unk0x440.SetOwner(this);
+    m_unk0x478.SetOwner(this);
+    m_unk0x4b0.SetOwner(this);
+    reinterpret_cast<CUnkChild*>(&m_unk0x510)->Unk0x004a1700(reinterpret_cast<CUnkHolder*>(this));
+    m_animations->Add(new CUnkItemRef(&m_unk0x408, 0, 0, true, true,
+                                      false));
 }
