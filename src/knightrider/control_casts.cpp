@@ -71,16 +71,16 @@ struct CUnkCharacterRow {
     int m_capacity;
 };
 
-// VTABLE: KNIGHTRIDER 0x006116e4
-class CUnkCharacterProperty : public CDaviMenuPropertyBase {
+// The game's name (from its RTTI). Its table is in widget_edit_grid_constructor.cpp.
+class CDaviMenuPropertyChar : public CDaviMenuPropertyBase {
 public:
-    CUnkCharacterProperty(const DaviString& p_name) : CDaviMenuPropertyBase(p_name), m_unk0x10(false), m_unk0x11(false)
+    CDaviMenuPropertyChar(const DaviString& p_name) : CDaviMenuPropertyBase(p_name), m_unk0x10(false), m_unk0x11(false)
     {
         m_unk0x2c = '&';
         m_unk0x2d = '&';
         m_unk0x2e = '&';
     }
-    virtual ~CUnkCharacterProperty();
+    virtual ~CDaviMenuPropertyChar();
 
     bool m_unk0x10;
     bool m_unk0x11;
@@ -99,7 +99,7 @@ public:
 
     CDaviMenuControlField m_title;    // 0x2cc
     CDaviMenuControlField m_edit;     // 0x2e0
-    CUnkCharacterProperty m_last;     // 0x2f4
+    CDaviMenuPropertyChar m_last;     // 0x2f4
 };
 
 // FUNCTION: KNIGHTRIDER 0x005427c0

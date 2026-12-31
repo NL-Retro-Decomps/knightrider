@@ -1,18 +1,11 @@
 // The constructor of a race level. CRaceGameLevel, CDaviGameLevel, CTimeOfDaySettings and CDaviNiTextureCache are the
 // game's names (from its RTTI), the others are ours.
 
-struct CRefCounted;
-
-class CLeaf0x00490050 {
-public:
-    CLeaf0x00490050(CRefCounted* p_unk); // leaf_getters_100c.cpp
-
-    CRefCounted* m_object;
-};
+#include "node_pointer.h"
 
 class CDaviGameLevel {
 public:
-    CDaviGameLevel(int p_unk1, CLeaf0x00490050 p_unk2, int p_unk3);
+    CDaviGameLevel(int p_unk1, CDaviRCPtr<NiNode> p_unk2, int p_unk3);
     virtual ~CDaviGameLevel();
 
     char m_unk0x04[0x80 - 0x04];
@@ -20,7 +13,7 @@ public:
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004b45f0
-CDaviGameLevel::CDaviGameLevel(int p_unk1, CLeaf0x00490050 p_unk2, int p_unk3)
+CDaviGameLevel::CDaviGameLevel(int p_unk1, CDaviRCPtr<NiNode> p_unk2, int p_unk3)
 {
 }
 #pragma auto_inline(on)
@@ -81,7 +74,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004e7ba0
 CRaceGameLevel::CRaceGameLevel(void* p_unk, int p_unused)
-    : CDaviGameLevel(1, static_cast<CRefCounted*>(0), 0), m_unk0xa4(p_unk), m_unk0xa8(0), m_time(new CTimeOfDaySettings),
+    : CDaviGameLevel(1, static_cast<NiNode*>(0), 0), m_unk0xa4(p_unk), m_unk0xa8(0), m_time(new CTimeOfDaySettings),
       m_textures(new CDaviNiTextureCache)
 {
 }
