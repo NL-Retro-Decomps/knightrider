@@ -335,7 +335,7 @@ CEffectPhysics* CDaviGameObjectWithPhysicsType::Unk0x004be160(CDaviRCPtr<CDaviGa
 class CDaviSettingList;
 class CDaviSettingCategory;
 CDaviSettingCategory* __cdecl Unk0x004efb50(CDaviSettingList* p_list);     // effect_and_level_forwards.cpp
-void Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_unk);
+int Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_unk);
 
 // FUNCTION: KNIGHTRIDER 0x004f8f00
 void CEffectPhysics::Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file)

@@ -265,11 +265,6 @@ public:
     void Unk0x004e8a70();
 };
 
-// STUB: KNIGHTRIDER 0x004e8a70
-void CUnkListedEntry::Unk0x004e8a70()
-{
-}
-
 class CUnkBatch {
 public:
     void Unk0x004e8a10();

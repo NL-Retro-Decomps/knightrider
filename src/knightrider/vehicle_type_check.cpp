@@ -4,9 +4,8 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
-DaviString Unk0x0048dda0(void* p_node);        // small_forwards.cpp
-int Unk0x0048df10(void* p_to, void* p_from);   // the text of the node's file, as it is declared elsewhere
-typedef DaviString (*CUnkTextOfNode)(void*); // how it is used here
+DaviString Unk0x0048dda0(void* p_node); // small_forwards.cpp
+DaviString Unk0x0048df10(void* p_from); // the text of the node's file; hundred_byte_methods.cpp
 
 struct CUnkTypedName {
     char m_unk0x00[0x08];
@@ -27,7 +26,7 @@ bool CUnkTypeCheck::Unk0x004a2e40(void* p_node)
     CDaviIniFakeFile* file;
     {
         DaviString name = Unk0x0048dda0(p_node);
-        DaviString text = reinterpret_cast<CUnkTextOfNode>(&Unk0x0048df10)(p_node);
+        DaviString text = Unk0x0048df10(p_node);
         file = new CDaviIniFakeFile(name, text);
     }
     DaviString type = reinterpret_cast<CDaviSettingList*>(file)

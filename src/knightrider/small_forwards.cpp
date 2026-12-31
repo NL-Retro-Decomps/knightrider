@@ -24,7 +24,7 @@ void CUnk0x004c6270::Unk0x004c6270()
 class CUnk0x004c6ce0 {
 public:
     void Unk0x004c6ce0();
-    int Unk0x004c6bb0();
+    void Unk0x004c6bb0(); // hundred_byte_methods.cpp
     void Unk0x004c6c40();
 
     char m_unk0x00[0x1c];
@@ -207,12 +207,12 @@ CUnk0x004cbcd0* CUnk0x004cbcd0::Unk0x004cbcd0()
     return this;
 }
 
-int Unk0x0048df10(void* p_to, void* p_from);
+DaviString Unk0x0048df10(void* p_from); // hundred_byte_methods.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004a3060
 void* Unk0x004a3060(void* p_to, void* p_from)
 {
-    Unk0x0048df10(p_to, p_from);
+    reinterpret_cast<int (*)(void*, void*)>(&Unk0x0048df10)(p_to, p_from);
     return p_to;
 }
 
@@ -256,12 +256,6 @@ void CUnk0x004c6270::Unk0x004c6240()
         (*reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x4c))->Release();
         *reinterpret_cast<CUnkComObject**>(reinterpret_cast<char*>(this) + 0x4c) = 0;
     }
-}
-
-// STUB: KNIGHTRIDER 0x004c6bb0
-int CUnk0x004c6ce0::Unk0x004c6bb0()
-{
-    return 0x4c6bb0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c6c40
@@ -330,12 +324,6 @@ void CUnk0x004e99b0::Unk0x004e99a0()
 int CUnk0x004cbcd0::Unk0x0045b120()
 {
     return 0x45b120;
-}
-
-// STUB: KNIGHTRIDER 0x0048df10
-int Unk0x0048df10(void* p_to, void* p_from)
-{
-    return 0x48df10;
 }
 
 // STUB: KNIGHTRIDER 0x0048dda0

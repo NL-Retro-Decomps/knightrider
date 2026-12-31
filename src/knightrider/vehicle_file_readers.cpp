@@ -69,11 +69,6 @@ public:
 extern unsigned char g_unk0x00659438;
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00417c80
-void CUnkPlaceSaver::Unk0x00417c80(const CUnkPlaceRequest* p_request)
-{
-}
-
 // STUB: KNIGHTRIDER 0x00421b20
 void CUnkPlaceSaver::Unk0x00421b20(const CUnkPlaceRequest* p_request)
 {

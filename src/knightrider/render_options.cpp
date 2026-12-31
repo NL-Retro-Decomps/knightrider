@@ -122,8 +122,3 @@ void CUnk0x0041fd10::Unk0x0041fd10(CDaviSettingList* p_list)
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x00483ec0
-CDaviSettingList* CUnk0x00483ec0::Unk0x00483ec0()
-{
-    return 0;
-}

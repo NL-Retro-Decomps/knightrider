@@ -267,11 +267,6 @@ public:
     CUnkPowered* m_powered; // 0xd4
 };
 
-// STUB: KNIGHTRIDER 0x004eae50
-void CUnkCoronaEffect::Unk0x004eae50()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004eae10
 void CUnkCoronaEffect::Unk0x004eae10(const CUnkStep* p_step)
 {
