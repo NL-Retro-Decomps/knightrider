@@ -4,6 +4,7 @@
 
 #include "davi_array.h"
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 class CDaviMenuControl {
 public:
@@ -71,10 +72,7 @@ public:
     void Unk0x00493a90(int p_value);
 
     char m_unk0x00[0x08];
-    CDaviMenuControlCarouselSimple* Carousel() const
-    {
-        return dynamic_cast<CDaviMenuControlCarouselSimple*>(m_control);
-    }
+    CDaviMenuControl* Control() const { return m_control; }
 
     CDaviMenuControl* m_control; // 0x08
 };
@@ -84,16 +82,16 @@ public:
     CUnkItemRef(CDaviMenuPropertyCarouselItem* p_item, int p_unk0x14, int p_unk0x18, int p_unk0x1c, bool p_unk0x0c,
         bool p_unk0x0d, bool p_unk0x0e)
         : CDaviMenuAnimationRef(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
-          m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_unk0x20(0), m_carousel(0)
+          m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_carousel(0)
     {
-        m_carousel = p_item->Carousel();
+        m_carousel = dynamic_cast<CDaviMenuControlCarouselSimple*>(p_item->Control());
     }
 
     CDaviMenuPropertyCarouselItem* m_item;      // 0x10
     int m_unk0x14;                              // 0x14
     int m_unk0x18;                              // 0x18
     int m_unk0x1c;                              // 0x1c
-    int m_unk0x20;                              // 0x20
+    CDaviRCPtr<CDaviRC> m_unk0x20;              // 0x20
     CDaviMenuControlCarouselSimple* m_carousel; // 0x24
 };
 
@@ -103,10 +101,6 @@ public:
 // VTABLE: KNIGHTRIDER 0x006114c8
 // class CUnkItemRef
 
-#pragma auto_inline(off)
-#pragma auto_inline(on)
-
-// Does not match yet: a few registers and the place of one push differ.
 // FUNCTION: KNIGHTRIDER 0x00493970
 void CDaviMenuPropertyCarouselItem::Unk0x00493970(int p_value)
 {
@@ -121,7 +115,6 @@ void CDaviMenuPropertyCarouselItem::Unk0x00493970(int p_value)
     }
 }
 
-// Does not match yet: a few registers and the place of one push differ.
 // FUNCTION: KNIGHTRIDER 0x00493a90
 void CDaviMenuPropertyCarouselItem::Unk0x00493a90(int p_value)
 {

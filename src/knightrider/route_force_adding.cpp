@@ -113,3 +113,37 @@ int CUnkRoute::Unk0x004cd1c0(const CUnkSpot& p_spot)
     m_forces.Append(force);
     return index;
 }
+
+struct CUnkForcedBody {
+    char m_unk0x00[0x0c];
+    void* m_object; // 0x0c
+    CUnkActuatorSetup* Setup() const { return m_setup; }
+    char m_unk0x10[0xc0 - 0x10];
+    CUnkActuatorSetup* m_setup; // 0xc0
+};
+
+class CUnkBodyForces {
+public:
+    int Unk0x004d2270(const CUnkSpot& p_spot);
+
+    int m_unk0x00;
+    CUnkForcedBody* m_body;                         // 0x04
+    CUnkGrownRow<CPhysicalActuatorForce*> m_forces; // 0x08
+};
+
+// The same for an object that is reached through a pointer.
+// FUNCTION: KNIGHTRIDER 0x004d2270
+int CUnkBodyForces::Unk0x004d2270(const CUnkSpot& p_spot)
+{
+    CUnkRouteTemplate parts;
+    CUnkRouteAnchor anchor;
+    CUnkVector3 place = *reinterpret_cast<const CUnkVector3*>(&p_spot);
+    Unk0x004d0980(place);
+    anchor.Unk0x0045b1b0(m_body->m_object, place.m_x, place.m_y, place.m_z);
+    parts.m_from = &anchor;
+    parts.m_to = &anchor;
+    CPhysicalActuatorForce* force = new CPhysicalActuatorForce(m_body->Setup(), &parts);
+    int index = m_forces.m_count;
+    m_forces.Append(force);
+    return index;
+}
