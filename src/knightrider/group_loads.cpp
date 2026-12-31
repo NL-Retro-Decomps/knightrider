@@ -2,6 +2,8 @@
 
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#define NODE_POINTER_IS_PASSED_ON
+#include "node_pointer.h"
 
 struct CUnkRtti {
     const char* m_name; // 0x00
@@ -138,6 +140,7 @@ CDaviRCPtr<CUnkFreedItem> Unk0x00488fd0(const DaviString& p_path)
     return loaded;
 }
 
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00489070
 CDaviRCPtr<CUnkFreedItem> Unk0x00489070(const DaviString& p_path)
 {
@@ -149,4 +152,162 @@ CDaviRCPtr<CUnkFreedItem> Unk0x00489070(const DaviString& p_path)
     }
     CDaviRCPtr<CUnkFreedItem> group = stream.m_count > 0 ? CastKind(&g_unk0x0065cdb0, stream.m_objects[0]) : 0;
     return group;
+}
+#pragma auto_inline(on)
+
+int Unk0x00484500(); // the application
+
+class CUnk0x004844c0 {
+public:
+    DaviString Unk0x004844c0(const DaviString& p_name, const DaviString& p_folder); // the path of a file
+};
+
+class CUnkHeldList;
+bool Unk0x0051dc10(CUnkHeldList* p_list); // leaf_methods_three.cpp
+
+class CUnkSceneNodeTimer {
+public:
+    void Unk0x0056b1f0();
+    void Unk0x0056b5b0();
+};
+
+class CUnkModelLoader {
+public:
+    CDaviRCPtr<CUnkFreedItem> Unk0x004896a0(const DaviString& p_path, int p_mode);
+};
+
+// A node that takes a loaded model.
+class CUnkModelNode {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Unk0x60(int p_first, int p_second);
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Unk0x9c(CUnkFreedItem* p_item, int p_index);
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004896a0
+CDaviRCPtr<CUnkFreedItem> CUnkModelLoader::Unk0x004896a0(const DaviString& p_path, int p_mode)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
+// Loads the file of a model and hands it to the node.
+// FUNCTION: KNIGHTRIDER 0x0051daf0
+bool Unk0x0051daf0(CUnkModelNode* p_node, const DaviString& p_name, CUnkModelLoader* p_loader)
+{
+    if (!p_node) {
+        return false;
+    }
+    Unk0x0051dc10(reinterpret_cast<CUnkHeldList*>(p_node));
+    DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_name, "MenuNif");
+    CDaviRCPtr<CUnkFreedItem> model;
+    if (p_loader) {
+        model = p_loader->Unk0x004896a0(path, 0);
+    }
+    else {
+        model = Unk0x00489070(path);
+    }
+    p_node->Unk0x9c(model.Get(), 0);
+    p_node->Unk0x60(0, 1);
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_node)->Unk0x0056b1f0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_node)->Unk0x0056b5b0();
+    return true;
+}
+
+extern int g_unk0x0065cea8; // the type of an object of a model file, of name_links.cpp
+
+class CDaviGameState;
+class CUnkSceneNode;
+bool Unk0x0048deb0(CDaviRCPtr<CUnkSceneNode> p_scene, CDaviGameState* p_state); // leaf_methods_three.cpp
+
+class CUnkSceneNode {
+public:
+    void Unk0x0056af70(float p_time, bool p_unk); // maker_factory_methods.cpp
+};
+
+class CLeaf0x00423470 {
+public:
+    int Unk0x00423470(); // leaf_getters_50.cpp: the node, when there is one
+};
+
+// A widget that shows the model of a file.
+class CUnkModelShower {
+public:
+    void Unk0x0049bea0();
+
+    DaviString Name() const { return m_name; }
+    CUnkModelNode* Node() const { return m_hasNode ? m_node : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_hasNode; // 0x94
+    char m_unk0x95[0x98 - 0x95];
+    CUnkModelNode* m_node; // 0x98
+    char m_unk0x9c[0x250 - 0x9c];
+    DaviString m_name;                      // 0x250
+    CDaviRCPtr<CUnkFreedItem> m_model; // 0x254
+};
+
+// Loads the named model and hands it to the node in place of the old one.
+// Does not match yet: the three temporary strings are in other places on the stack.
+// FUNCTION: KNIGHTRIDER 0x0049bea0
+void CUnkModelShower::Unk0x0049bea0()
+{
+    DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(Name(), "MenuNif");
+    CUnkStream stream;
+    if (stream.Unk0x0059a450(path.Text())) {
+        CUnkFreedItem* object = stream.m_objects[0];
+        if (object && IsKindIn(object, &g_unk0x0065cea8)) {
+            if (m_model.Get()) {
+                typedef bool (*Remove)(CDaviRCPtr<NiNode>, CUnkFreedItem*);
+                reinterpret_cast<Remove>(Unk0x0048deb0)(
+                    CDaviRCPtr<NiNode>(reinterpret_cast<NiNode*>(
+                        reinterpret_cast<CLeaf0x00423470*>(this)->Unk0x00423470())),
+                    m_model.Get());
+                m_model = 0;
+            }
+            m_model = CastKind(&g_unk0x0065cea8, object);
+            Node()->Unk0x9c(m_model.Get(), 0);
+            reinterpret_cast<CUnkSceneNode*>(Node())->Unk0x0056af70(0.0f, true);
+            reinterpret_cast<CUnkSceneNodeTimer*>(Node())->Unk0x0056b1f0();
+            reinterpret_cast<CUnkSceneNodeTimer*>(Node())->Unk0x0056b5b0();
+        }
+    }
 }
