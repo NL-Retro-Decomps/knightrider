@@ -67,6 +67,9 @@ public:
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 extern const float g_unk0x0060e420;
 
+// GLOBAL: KNIGHTRIDER 0x00633238
+// ??_R0?AVCDaviGameObjectType@@@8
+
 // GLOBAL: KNIGHTRIDER 0x006358d0
 // ??_R0?AVCMovieCameraTriggerType@@@8
 
@@ -139,20 +142,21 @@ void CUnkMovieSequence::Unk0x00432100(CUnkFrame* p_frame)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00432220
+// Does not match yet: the original takes eax for the volume.
+// FUNCTION: KNIGHTRIDER 0x00432220
 void CUnkMovieSequence::Unk0x00432220(CUnkFrame* p_frame)
 {
     if (m_running) {
         CMovieCameraTriggerType* type = dynamic_cast<CMovieCameraTriggerType*>(m_type);
-        type->m_director->Unk0x00420450(reinterpret_cast<CUnk0x00431ab0*>(type)->Unk0x00431ab0());
+        CUnk0x00420450* director = type->m_director;
+        director->Unk0x00420450(reinterpret_cast<CUnk0x00431ab0*>(type)->Unk0x00431ab0());
         Unk0x004321f0(p_frame, g_unk0x0060e420 / Rate(p_frame));
         m_running = false;
         m_elapsed = 0;
         int runs = type->m_runsLeft - 1;
         if (runs == 0) {
-            int volume = type->m_unk0x68;
             // STRING: KNIGHTRIDER 0x006359ac
-            g_unk0x0065b5f4->Unk0x004d29f0("MUSIC", volume);
+            g_unk0x0065b5f4->Unk0x004d29f0("MUSIC", type->m_unk0x68);
         }
         type->m_runsLeft = runs;
     }

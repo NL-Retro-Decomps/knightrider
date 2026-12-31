@@ -159,11 +159,6 @@ public:
     void Unk0x00414600(int p_value, int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x00414600
-void CUnkDefaulted::Unk0x00414600(int p_value, int p_unk)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004145f0
 void CUnkDefaulted::Unk0x004145f0(int p_value)
 {

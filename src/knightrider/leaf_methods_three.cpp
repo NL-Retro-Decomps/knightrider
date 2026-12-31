@@ -1563,14 +1563,6 @@ public:
     char m_unk0x00;
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d31d0
-void CUnk0x004d31d0::Unk0x004d31d0(int p_first, int p_second)
-{
-}
-
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004d29c0
 void CUnkTwoReceivers::Unk0x004d29c0(int p_first, int p_second)
 {
@@ -1605,11 +1597,6 @@ public:
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00429290
 void CUnkModes::Unk0x00429290(int p_first, int p_second)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004293d0
-void CUnkModes::Unk0x004293d0(int p_first, int p_second)
 {
 }
 
@@ -3902,13 +3889,6 @@ public:
     void Unk0x0053b9e0(); // menu_sound_plays.cpp
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e83e0
-void CUnkScriptSpeaker::Unk0x004e83e0()
-{
-}
-#pragma auto_inline(on)
-
 class CMenuSoundManager {
 public:
     bool Unk0x0053b750();
@@ -5573,9 +5553,6 @@ public:
     char m_unk0x00[0xe0];
     CUnkKeyedTexts* m_texts; // 0xe0
 };
-
-#pragma auto_inline(off)
-#pragma auto_inline(on)
 
 // Whether two tables hold the same keys and names in the same order.
 // FUNCTION: KNIGHTRIDER 0x004d2150

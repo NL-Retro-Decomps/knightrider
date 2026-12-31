@@ -240,9 +240,4 @@ void CUnkStateOwner414840::Unk0x004148c0(void* p_unk)
 {
 }
 
-// STUB: KNIGHTRIDER 0x00418380
-void CUnkStateOwner418300::Unk0x00418380(void* p_unk)
-{
-}
-
 #pragma auto_inline(on)

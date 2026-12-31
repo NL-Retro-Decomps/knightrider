@@ -261,12 +261,7 @@ void Unk0x004e97a0(void* p_unk, CDaviIniFile* p_file)
 }
 
 CDaviSettingCategory* __cdecl Unk0x004efb50(CDaviSettingList* p_list);
-void Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_unk);
-
-// STUB: KNIGHTRIDER 0x004efd10
-void Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_unk)
-{
-}
+int Unk0x004efd10(void* p_properties, CDaviSettingCategory* p_category, void* p_unk);
 
 class CUnkEffectProperties {
 public:
