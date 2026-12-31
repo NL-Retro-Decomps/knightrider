@@ -1014,7 +1014,7 @@ void CLeaf0x00602100::Unk0x00602100()
 
 class CLeaf0x00602d70 { // name guessed
 public:
-    void Unk0x00602d70(); // name guessed
+    static void Unk0x00602d70(); // name guessed
 
 };
 
