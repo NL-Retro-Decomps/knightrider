@@ -79,22 +79,5 @@ CUnkOwnedEntries g_unk0x0065a730;
 
 #pragma auto_inline(on)
 
-// GLOBAL: KNIGHTRIDER 0x00675738
-int g_unk0x00675738;
-
-// GLOBAL: KNIGHTRIDER 0x0067573c
-int g_unk0x0067573c;
-
-// GLOBAL: KNIGHTRIDER 0x00675740
-int g_unk0x00675740;
-
-// FUNCTION: KNIGHTRIDER 0x00602b60
-void Unk0x00602b60()
-{
-    g_unk0x00675738 = 0;
-    g_unk0x0067573c = 0;
-    g_unk0x00675740 = 0;
-}
-
 // GLOBAL: KNIGHTRIDER 0x006133fc
 extern const unsigned short g_unk0x006133fc = 1;
