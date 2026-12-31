@@ -25,8 +25,21 @@ public:
 
 class CUnkEnginePtr {
 public:
-    CUnkEnginePtr(CUnkEngineObject* p_object) : m_object(p_object)
+    CUnkEnginePtr() : m_object(0) {}
+    CUnkEnginePtr& operator=(const CUnkEnginePtr& p_other)
     {
+        if (p_other.m_object) {
+            p_other.m_object->AddRef();
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_other.m_object;
+        return *this;
+    }
+    CUnkEnginePtr(CUnkEngineObject* p_object)
+    {
+        m_object = p_object;
         if (m_object) {
             m_object->AddRef();
         }
@@ -78,7 +91,8 @@ public:
 void CDaviNiObjectIteratorRemoveProperty::Unk0x00489eb0(CUnkSceneObject* p_object, void* p_unused)
 {
     if (p_object && IsKindIn(p_object, &g_unk0x0065cea8)) {
-        CUnkEnginePtr removed = p_object->Unk0x0056aed0(m_type).m_object;
+        CUnkEnginePtr removed;
+        removed = p_object->Unk0x0056aed0(m_type);
         if (removed.m_object) {
             m_removed++;
         }

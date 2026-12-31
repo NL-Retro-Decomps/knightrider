@@ -77,20 +77,55 @@ CEnvMapModifier::CEnvMapModifier(const char* p_path, CDaviRC* p_object, int p_un
 // SYNTHETIC: KNIGHTRIDER 0x0048f240
 // CEnvMapModifier::`scalar deleting destructor'
 
+struct CUnkTriple3 {
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+struct CUnkMatrix33 {
+    float m_values[9];
+};
+
+extern CUnkTriple3 g_unk0x0065ce60; // the zero vector, defined in small_vectors.cpp
+extern CUnkMatrix33 g_unk0x0065cee0; // defined in small_vectors.cpp
+
+class CUnk0x004cbf90 {
+public:
+    CUnk0x004cbf90(void* p_value) throw(); // table_lookups.cpp
+
+    void* m_unk0x00;
+};
+
 class CVehicleType {
 public:
-    class CCreateArgs : public CDaviRC {
+    // VTABLE: KNIGHTRIDER 0x00615268
+    class CCreateArgs : public CDaviObjectVirtual {
     public:
         CCreateArgs();
 
-        int m_unk0x08;
-        DaviString m_unk0x0c;
-        char m_unk0x10[8];
-        CDaviRCPtr<CUnkCounted> m_unk0x18;
+        int m_refs;    // 0x04
+        int m_unk0x08;                      // 0x08
+        DaviString m_unk0x0c;               // 0x0c
+        int m_unk0x10;                      // 0x10
+        int m_unk0x14;                      // 0x14
+        CDaviRCPtr<CUnkCounted> m_unk0x18;  // 0x18
+        CUnkTriple3 m_position;          // 0x1c
+        CUnkMatrix33 m_turn;                // 0x28
+        int m_unk0x4c;                      // 0x4c
+        int m_unk0x50;                      // 0x50
+        int m_unk0x54;                      // 0x54
+        int m_unk0x58;                      // 0x58
+        int m_unk0x5c;                      // 0x5c
+        void* m_unk0x60;                    // 0x60
     };
 };
 
+// FUNCTION: KNIGHTRIDER 0x0050f4b0
 CVehicleType::CCreateArgs::CCreateArgs()
+    : m_refs(0), m_unk0x08(0), m_unk0x10(0), m_unk0x14(0), m_position(g_unk0x0065ce60), m_turn(g_unk0x0065cee0),
+      m_unk0x4c(-1), m_unk0x50(2), m_unk0x54(0), m_unk0x58(-1), m_unk0x5c(-1),
+      m_unk0x60(CUnk0x004cbf90(0).m_unk0x00)
 {
 }
 
