@@ -384,6 +384,124 @@ static inline CUnkSliderView* CastSlider(CDaviGameObject* p_object)
     return reinterpret_cast<CUnkSliderView*>(p_object ? (IsSlider(p_object) ? p_object : 0) : 0);
 }
 
+extern CUnk0x0051e0a0 g_unk0x0065aa20;
+
+static inline bool IsList(CDaviGameObject* p_object)
+{
+    for (const CUnk0x0051e0a0* type = p_object->GetType(); type; type = type->m_parent) {
+        if (type == &g_unk0x0065aa20) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// The list control: the same bar as the slider, and the number of its rows.
+class CUnkListView {
+public:
+    char m_unk0x00[0x408];
+    CUnkSliderBar m_bar; // 0x408
+    char m_unk0x440[0x4ac - 0x408 - sizeof(CUnkSliderBar)];
+    int m_count; // 0x4ac
+};
+
+static inline CUnkListView* CastList(CDaviGameObject* p_object)
+{
+    return reinterpret_cast<CUnkListView*>(p_object ? (IsList(p_object) ? p_object : 0) : 0);
+}
+
+class CUnkListShowingForm {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual bool Unk0x0b8();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual int Unk0x110(); // the number of rows to show
+
+    bool Unk0x00546370();
+
+    char m_unk0x04[0x43c - 4];
+    CDaviGameObject* m_list; // 0x43c
+};
+
+// FUNCTION: KNIGHTRIDER 0x00546370
+bool CUnkListShowingForm::Unk0x00546370()
+{
+    if (CastList(m_list) && Unk0x110() > 0) {
+        CUnkListView* list = CastList(m_list);
+        int index = Unk0x110() - 1;
+        if (index >= 0 && index < list->m_count) {
+            list->m_bar.Set(index);
+        }
+        return Unk0x0b8();
+    }
+    return true;
+}
+
 class CUnkControlSettings {
 public:
     char m_unk0x00[0x194];

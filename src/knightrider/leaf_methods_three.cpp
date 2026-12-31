@@ -2244,7 +2244,7 @@ public:
 class CUnkShownThing {
 public:
     void Unk0x0049ae80(int p_unused);
-    void Unk0x0049aeb0();
+    void Unk0x0049aeb0(); // text_style_apply.cpp
     void* Held() const { return m_has ? m_held : 0; }
 
     char m_unk0x00[0x94];
@@ -2256,10 +2256,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0049aeb0
-void CUnkShownThing::Unk0x0049aeb0()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0049ae80
