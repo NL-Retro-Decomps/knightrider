@@ -5649,7 +5649,15 @@ public:
 
     int m_unk0x00;
     DaviArray<CUnkLabelled*> m_labels; // 0x04
+    void Unk0x004ddfe0(CDaviIniFile* p_file);
 };
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004ddfe0
+void CUnkLabelSet::Unk0x004ddfe0(CDaviIniFile* p_file)
+{
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004de1f0
 void CUnkLabelSet::Unk0x004de1f0()
@@ -7319,17 +7327,67 @@ void CUnkLinkedVehicle::Unk0x0050b190()
     }
 }
 
+// What a camera sees: the sides of its view and how near and far.
+struct CUnkViewFrustum {
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
+    float m_near;
+    float m_far;
+};
+
+class CUnkViewCamera {
+public:
+    void Unk0x00571270();
+
+    char m_unk0x00[0x154];
+    CUnkViewFrustum m_frustum; // 0x154
+};
+
 class CUnkPreFovPlayer {
 public:
     void Unk0x00485710(float p_value, float p_time);
+
+    char m_unk0x00[0x08];
+    CUnkViewCamera* m_camera; // 0x08
+    float m_across;           // 0x0c
+    float m_upward;           // 0x10
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00485710
+// Never nearer than these.
+extern float g_unk0x00648e3c;
+extern float g_unk0x00648e40;
+
+static inline float Larger(float p_first, float p_second)
+{
+    return p_first < p_second ? p_second : p_first;
+}
+
+// Sets the angle of view, in degrees, for a picture of the given shape.
+// FUNCTION: KNIGHTRIDER 0x00485710
 void CUnkPreFovPlayer::Unk0x00485710(float p_value, float p_time)
 {
+    p_value = static_cast<float>(tan(p_value * 0.008726646f));
+    CUnkViewFrustum frustum = m_camera->m_frustum;
+    frustum.m_bottom = -(frustum.m_top = p_value / p_time);
+    frustum.m_left = -p_value;
+    frustum.m_right = p_value;
+    p_time = frustum.m_far / g_unk0x00648e40;
+    float nearest = frustum.m_near;
+    if (frustum.m_near < p_time) {
+        nearest = p_time;
+    }
+    if (nearest < g_unk0x00648e3c) {
+        nearest = g_unk0x00648e3c;
+    }
+    frustum.m_near = nearest;
+    m_camera->m_frustum = frustum;
+    m_camera->Unk0x00571270();
+    const CUnkViewFrustum& now = m_camera->m_frustum;
+    m_across = static_cast<float>(atan2(fabs(now.m_right - now.m_left), 2.0) * 114.59155f);
+    m_upward = static_cast<float>(atan2(fabs(now.m_bottom - now.m_top), 2.0) * 114.59155f);
 }
-#pragma auto_inline(on)
 
 extern const float g_unk0x00610d6c;
 extern int g_unk0x00659448;
