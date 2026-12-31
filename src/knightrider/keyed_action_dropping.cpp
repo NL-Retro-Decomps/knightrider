@@ -240,13 +240,6 @@ public:
     CUnkCountedRow m_rows; // 0x68
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b5710
-void CUnkObjectKeeper::Unk0x004b5710(const CUnkHolderRef& p_object)
-{
-}
-#pragma auto_inline(on)
-
 // Removes the objects that have to go, and closes the gaps when a third is gone.
 // FUNCTION: KNIGHTRIDER 0x004b4970
 void CUnkObjectKeeper::Unk0x004b4970(int p_unused)

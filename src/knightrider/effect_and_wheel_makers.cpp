@@ -34,13 +34,6 @@ public:
     void Unk0x004b5560(void* p_object);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b5560
-void CUnkLevelObjects::Unk0x004b5560(void* p_object)
-{
-}
-#pragma auto_inline(on)
-
 class CUnk0x004bdeb0;
 
 DaviString Unk0x004f5b10(int p_value); // particle_setting_words.cpp
