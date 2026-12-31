@@ -120,7 +120,10 @@ public:
     float Unk0x004c6610(int p_number, float p_value); // leaf_methods_three.cpp
 };
 
-void __stdcall Unk0x004c8de0(float& p_value, float p_low, float p_high);
+class CUnkMouseInput {
+public:
+    void Unk0x004c8de0(float& p_value, float p_low, float p_high); // tiny_methods.cpp
+};
 
 struct CUnkWindowBounds {
     int m_left;   // 0x00
@@ -135,7 +138,7 @@ public:
 
     void Set(int p_axis, float* p_value)
     {
-        Unk0x004c8de0(*p_value, -1.0f, 1.0f);
+        reinterpret_cast<CUnkMouseInput*>(this)->Unk0x004c8de0(*p_value, -1.0f, 1.0f);
         reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c6610(p_axis, *p_value);
     }
 

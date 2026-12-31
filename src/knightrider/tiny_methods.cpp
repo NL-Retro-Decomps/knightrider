@@ -493,8 +493,14 @@ CUnkOptionRecord::CUnkOptionRecord(unsigned char p_a, int p_b, char p_c, char p_
 }
 
 // Keeps a number within bounds.
+class CUnkMouseInput {
+public:
+    void Unk0x004c8de0(float& p_value, float p_low, float p_high);
+};
+
+// It uses nothing of the object, but its callers pass one.
 // FUNCTION: KNIGHTRIDER 0x004c8de0
-void __stdcall Unk0x004c8de0(float& p_value, float p_low, float p_high)
+void CUnkMouseInput::Unk0x004c8de0(float& p_value, float p_low, float p_high)
 {
     if (p_value < p_low) {
         p_value = p_low;

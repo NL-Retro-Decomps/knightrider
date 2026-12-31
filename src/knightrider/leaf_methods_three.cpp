@@ -5634,10 +5634,24 @@ public:
     bool m_joined; // 0x75
 };
 
+class CUnkSessionNode : public CDaviRC {
+public:
+    int m_unk0x08;
+    DaviArray<CDaviRCPtr<CDaviRC> > m_children; // 0x0c
+};
+
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005533b0
+// Empties a session and everything below it.
+// FUNCTION: KNIGHTRIDER 0x005533b0
 void CUnkSessionHolder::Unk0x005533b0(CDaviRC* p_session)
 {
+    CUnkSessionNode* session = static_cast<CUnkSessionNode*>(p_session);
+    if (session) {
+        for (int i = 0; i < session->m_children.Count(); i++) {
+            Unk0x005533b0(session->m_children[i].Get());
+        }
+        session->m_children.Clear(true);
+    }
 }
 #pragma auto_inline(on)
 

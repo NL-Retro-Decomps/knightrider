@@ -18,6 +18,8 @@ public:
     void Unk0x00533850();
     void Unk0x005338e0();
     void Unk0x00533a90();
+    void Unk0x00533c40();
+    void Unk0x00533c80();
     void Unk0x00533e70();
     void Unk0x00533eb0();
     void Unk0x00533fc0();
@@ -44,6 +46,11 @@ public:
     virtual void v00();
     virtual void v01();
     virtual bool Unk0x08(char* p_block);
+
+    int m_unk0x04;
+    int m_unk0x08; // 0x08
+    int m_unk0x0c; // 0x0c
+    int m_unk0x10; // 0x10
 };
 
 class CUnkCardDevice {
@@ -54,12 +61,15 @@ public:
     virtual void v03();
     virtual void v04();
     virtual void v05();
-    virtual void v06();
+    virtual char* Unk0x18(void* p_name, int p_unk0, int p_unk1);
     virtual void v07();
     virtual void v08();
     virtual bool Unk0x24();
     virtual void v10();
     virtual bool Unk0x2c();
+
+    int m_unk0x04;
+    int m_error; // 0x08
 };
 
 class CUnkCardSteps {
@@ -74,18 +84,21 @@ public:
     bool Flagged() { return reinterpret_cast<CLeaf0x00533700*>(this)->Unk0x00533700() != 0; }
     CUnk0x00533850* Steps() { return reinterpret_cast<CUnk0x00533850*>(this); }
 
-    char m_unk0x00[0x2c];
+    char m_unk0x00[0x28];
+    bool m_done; // 0x28
+    char m_unk0x29[3];
     int m_kind;             // 0x2c
     CUnkCardJudge* m_judge; // 0x30
-    char m_unk0x34[4];
+    char* Open(void* p_name, int p_unk0, int p_unk1) { return m_device->Unk0x18(p_name, p_unk0, p_unk1); }
+    char* Load(CUnkCardJudge* p_judge)
+    {
+        return Open(&p_judge->m_unk0x08, p_judge->m_unk0x0c, p_judge->m_unk0x10);
+    }
+
+    void* m_table;          // 0x34
     CUnkCardDevice* m_device; // 0x38
     char* m_block;            // 0x3c
 };
-
-// STUB: KNIGHTRIDER 0x00533f10
-void CUnkCardSteps::Unk0x00533f10()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00533040
 void CUnkCardSteps::Unk0x00533040()
@@ -197,6 +210,33 @@ void CUnkDatabase::Unk0x00532480(int p_unk)
     Unk0x5c();
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(2, 0);
     Unk0x44(p_unk);
+}
+
+class CUnk0x004a6b10 {
+public:
+    int Unk0x004a6b10(); // trivial_methods.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x00533f10
+void CUnkCardSteps::Unk0x00533f10()
+{
+    m_done = false;
+    m_block = Load(m_judge);
+    if (!m_block) {
+        if (m_device->m_error == -8) {
+            if (m_kind == 1) {
+                Steps()->Unk0x00533c40();
+            } else {
+                Steps()->Unk0x00533c80();
+            }
+        } else {
+            Steps()->Unk0x00534000();
+        }
+    } else {
+        static_cast<CUnkDatabase*>(m_table)->Unk0x00532480(0x197);
+        reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
+            0x22, reinterpret_cast<CUnkHeld*>(reinterpret_cast<CUnk0x004a6b10*>(&m_table)->Unk0x004a6b10()));
+    }
 }
 
 class CUnk0x0048d0d0 {
