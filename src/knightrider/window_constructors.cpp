@@ -36,10 +36,10 @@ public:
     char m_unk0x04[0xe4];
 };
 
-class CUnkMember0x004a3570 {
+class CDaviMenuTextGenerator {
 public:
-    CUnkMember0x004a3570(void* p_owner);
-    ~CUnkMember0x004a3570();
+    CDaviMenuTextGenerator(void* p_owner);
+    ~CDaviMenuTextGenerator();
 
     char m_unk0x00[0x98];
 };
@@ -57,7 +57,7 @@ class CDGOOverlayElementAnimableText : public CUnkObject0x00552a00 {
 public:
     CDGOOverlayElementAnimableText(void* p_unk, CDGOOverlayElementAnimableTextType* p_type);
 
-    CUnkMember0x004a3570 m_unk0xe8; // 0xe8
+    CDaviMenuTextGenerator m_unk0xe8; // 0xe8
     bool m_unk0x180;
     float m_unk0x184;
     bool m_unk0x188;
@@ -71,10 +71,6 @@ CUnkFormRequesterBase::CUnkFormRequesterBase(int p_unk0, int p_unk1)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004a3570
-CUnkMember0x004a3570::CUnkMember0x004a3570(void* p_owner)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x0053e130
 CFormBaseRequester::CFormBaseRequester(int p_unk0, int p_unk1, int p_unk2)

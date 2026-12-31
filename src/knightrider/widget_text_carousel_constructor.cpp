@@ -250,10 +250,10 @@ public:
     char m_unk0x10[0x38 - 0x10];
 };
 
-class CUnkMember0x004a3570 {
+class CDaviMenuTextGenerator {
 public:
-    CUnkMember0x004a3570(void* p_owner); // window_constructors.cpp
-    ~CUnkMember0x004a3570();
+    CDaviMenuTextGenerator(void* p_owner); // window_constructors.cpp
+    ~CDaviMenuTextGenerator();
 
     char m_unk0x00[0x98];
 };
@@ -301,7 +301,7 @@ public:
     CDaviMenuControlCarouselText(void* p_unk, CDaviMenuControlCarouselTextType* p_type);
     virtual ~CDaviMenuControlCarouselText();
 
-    CUnkMember0x004a3570 m_unk0x3cc;
+    CDaviMenuTextGenerator m_unk0x3cc;
     CDaviMenuPropertyInt m_unk0x464;
     CDaviMenuPropertyInt m_unk0x49c;
     CDaviMenuPropertyBool m_unk0x4d4;

@@ -1129,6 +1129,25 @@ void CUnk0x0054ba70::Select(int p_value)
     }
 }
 
+class CFormOptionsGraphics {
+public:
+    void Unk0x0054d7f0();
+
+    char m_unk0x00[0x34c];
+    CUnkControl* m_unk0x34c; // 0x34c
+};
+
+// Selects the first entry of its list, when it has one.
+// FUNCTION: KNIGHTRIDER 0x0054d7f0
+void CFormOptionsGraphics::Unk0x0054d7f0()
+{
+    CUnkCarousel* carousel = static_cast<CUnkCarousel*>(
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), m_unk0x34c));
+    if (carousel->m_list.m_count > 0) {
+        carousel->m_list.Select(0);
+    }
+}
+
 // FUNCTION: KNIGHTRIDER 0x0054bb30
 void CUnk0x0054bb30::Select(int p_value)
 {
