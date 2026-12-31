@@ -62,8 +62,8 @@ void CUnkHornedVehicle::Unk0x004fcf50(bool p_on)
         else {
             Bank()->m_sounds[m_firstSound]->Unk0x004d36b0();
         }
-        m_shown = p_on;
     }
+    m_shown = p_on;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004fcfb0
@@ -77,8 +77,8 @@ void CUnkHornedVehicle::Unk0x004fcfb0(bool p_on)
         else {
             Bank()->m_sounds[m_secondSound]->Unk0x004d36b0();
         }
-        m_unk0x23 = p_on;
     }
+    m_unk0x23 = p_on;
 }
 
 struct CUnkSoundChoice {
@@ -743,17 +743,14 @@ public:
 void CUnkSingleSound::Unk0x004c04f0(bool p_on)
 {
     if (p_on) {
-        if (m_sound == -1) {
+        if (m_sound != -1) {
+            Bank()->m_sounds[m_sound]->Unk0x004d3680(1);
+            m_playing = true;
             return;
         }
-        Bank()->m_sounds[m_sound]->Unk0x004d3680(1);
-        m_playing = true;
     }
-    else {
-        if (m_sound == -1) {
-            return;
-        }
+    else if (m_sound != -1) {
         Bank()->m_sounds[m_sound]->Unk0x004d36b0();
-        m_playing = false;
     }
+    m_playing = false;
 }

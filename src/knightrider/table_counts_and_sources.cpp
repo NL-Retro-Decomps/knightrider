@@ -51,12 +51,12 @@ public:
 };
 
 // How many entries each of the sixteen lists of a table has.
-// Does not match yet: the original reads the key before it keeps the object.
 // FUNCTION: KNIGHTRIDER 0x00531300
 void CUnkListCounts::Unk0x00531300(const CUnkTableSource* p_source)
 {
+    CUnk0x0043fc80* tables = p_source->m_tables;
     const CUnkListTable* table = reinterpret_cast<const CUnkListTable*>(
-        p_source->m_tables->Unk0x0043fc80(1).m_object);
+        tables->Unk0x0043fc80(1).m_object);
     m_counts[0].m_count = table->m_lists[0]->Unk0x00530cd0();
     m_counts[1].m_count = table->m_lists[1]->Unk0x00530cd0();
     m_counts[2].m_count = table->m_lists[2]->Unk0x00530cd0();

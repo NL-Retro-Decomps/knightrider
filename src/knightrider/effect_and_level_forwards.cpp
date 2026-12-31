@@ -253,7 +253,8 @@ DaviString __cdecl Unk0x004e9190(void* p_unk);
 bool Unk0x004e91c0(void* p_unk, const DaviString& p_name)
 {
     int order = _strcmpi(Unk0x004e9190(p_unk).Text(), p_name.Text());
-    return order == 0;
+    bool result = order == 0;
+    return result;
 }
 
 void Unk0x004e95e0(void* p_unk, IniSection* p_section);

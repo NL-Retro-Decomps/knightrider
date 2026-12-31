@@ -111,7 +111,8 @@ bool CFormEnterName::Unk0x00543070()
 {
     Unk0xcc(0);
     bool done = reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
-    CUnkPlayerSlot* player = m_game->m_players.Unk0x00530ce0();
+    CUnkKeptGame* game = m_game;
+    CUnkPlayerSlot* player = game->m_players.Unk0x00530ce0();
     DaviString name = reinterpret_cast<CUnkTypedName*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a938), m_field))->m_text;
     switch (m_choice) {
     case 1:

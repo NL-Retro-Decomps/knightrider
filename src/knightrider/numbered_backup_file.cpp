@@ -42,7 +42,8 @@ bool Unk0x004815d0(const char* p_path, char* p_found, unsigned int p_size)
     CUnkPrefixEntry* entry = &reinterpret_cast<CUnkPrefixEntry*>(g_unk0x0065a730.m_items)[index];
     int count = entry->m_count;
     for (int i = 0; i < count; i++) {
-        CUnkNumberedFolder* item = i + entry->m_folders;
+        CUnkNumberedFolder* folders = entry->m_folders;
+        CUnkNumberedFolder* item = i + folders;
         if (!item->m_first && !item->m_second) {
             sprintf(result, "%s%s%s%s", item->m_folder, folder, name, extension);
             if (!_access(result, 0)) {

@@ -245,7 +245,6 @@ public:
 };
 
 // Changes the state when any of the others is near enough.
-// Does not match yet: the two positions sit otherwise on the stack.
 // FUNCTION: KNIGHTRIDER 0x00425a90
 void CUnkNearnessTest::Unk0x00425a90(int p_unused)
 {
@@ -256,7 +255,10 @@ void CUnkNearnessTest::Unk0x00425a90(int p_unused)
     for (int i = 0; i < count; i++) {
         CUnkPoint3 other = m_others[i]->Object()->m_position;
         CUnkPoint3 own = Object()->m_position;
-        if ((other - own).SquaredLength() < m_nearSquared) {
+        float z = other.m_z - own.m_z;
+        float y = other.m_y - own.m_y;
+        float x = other.m_x - own.m_x;
+        if (x * x + y * y + z * z < m_nearSquared) {
             reinterpret_cast<CUnkHider*>(this)->Unk0x00425180(2);
             return;
         }
@@ -264,7 +266,6 @@ void CUnkNearnessTest::Unk0x00425a90(int p_unused)
 }
 
 // Changes the state when any of the others is far away or very close.
-// Does not match yet: the two positions sit otherwise on the stack, as in the one above.
 // FUNCTION: KNIGHTRIDER 0x00425b80
 void CUnkNearnessTest::Unk0x00425b80(int p_unused)
 {
@@ -275,7 +276,10 @@ void CUnkNearnessTest::Unk0x00425b80(int p_unused)
     for (int i = 0; i < count; i++) {
         CUnkPoint3 other = m_others[i]->Object()->m_position;
         CUnkPoint3 own = Object()->m_position;
-        float distance = (other - own).SquaredLength();
+        float z = other.m_z - own.m_z;
+        float y = other.m_y - own.m_y;
+        float x = other.m_x - own.m_x;
+        float distance = x * x + y * y + z * z;
         if (distance > m_nearSquared || distance < m_closeSquared) {
             reinterpret_cast<CUnkHider*>(this)->Unk0x00425180(3);
             return;

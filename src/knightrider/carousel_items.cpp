@@ -55,9 +55,9 @@ public:
 class CDaviMenuPropertyCarouselItem;
 
 // As CDaviMenuAnimationRef in davi_menu_animation.cpp.
-class CUnkAnimationRefBase : public CDaviRC {
+class CDaviMenuAnimationRef : public CDaviRC {
 public:
-    CUnkAnimationRefBase(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
+    CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
 
     CUnkCarouselAnimation* m_animation; // 0x08
     bool m_unk0x0c;                     // 0x0c
@@ -79,11 +79,11 @@ public:
     CDaviMenuControl* m_control; // 0x08
 };
 
-class CUnkItemRef : public CUnkAnimationRefBase {
+class CUnkItemRef : public CDaviMenuAnimationRef {
 public:
     CUnkItemRef(CDaviMenuPropertyCarouselItem* p_item, int p_unk0x14, int p_unk0x18, int p_unk0x1c, bool p_unk0x0c,
         bool p_unk0x0d, bool p_unk0x0e)
-        : CUnkAnimationRefBase(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
+        : CDaviMenuAnimationRef(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
           m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_unk0x20(0), m_carousel(0)
     {
         m_carousel = p_item->Carousel();

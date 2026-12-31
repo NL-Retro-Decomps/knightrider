@@ -792,7 +792,8 @@ DaviString CUnkErrorList::Unk0x004bea60() const
             if (i > 0) {
                 text += ",\n";
             }
-            text += DaviString::Format("Error[ %d/%d ]='%s'", i, m_count, m_messages[i].Text());
+            int count = m_count;
+            text += DaviString::Format("Error[ %d/%d ]='%s'", i, count, m_messages[i].Text());
         }
     }
     return text;

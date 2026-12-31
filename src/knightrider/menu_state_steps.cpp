@@ -405,7 +405,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0053c0a0
 void CUnkShownMission::Unk0x0053c0a0()
 {
-    CUnkPlayerSlot* slot = reinterpret_cast<CUnk0x00530ce0*>(&m_window->m_slots)->Unk0x00530ce0();
+    CUnkMissionWindow* window = m_window;
+    CUnkPlayerSlot* slot = reinterpret_cast<CUnk0x00530ce0*>(&window->m_slots)->Unk0x00530ce0();
     CUnk0x00532070* lists = &m_window->m_lists;
     int mission;
     int place;

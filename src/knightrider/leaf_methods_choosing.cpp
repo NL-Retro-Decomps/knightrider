@@ -89,7 +89,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005087f0
 float CUnk0x005087f0::Unk0x005087f0(float p_value)
 {
-    float limit = (g_unk0x0060e420 - static_cast<float>(fabs(m_unk0x134)))
+    float value = m_unk0x134;
+    float limit = (g_unk0x0060e420 - static_cast<float>(fabs(value)))
                       * (m_controls->m_body->m_settings->m_values->m_unk0x134 - 0.15f)
                   + 0.15f;
     if (p_value > limit) {

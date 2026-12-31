@@ -160,8 +160,8 @@ void CUnkStillnessWatch::Unk0x0050df40(const CUnkStepTime* p_step)
         m_still = 0;
         return;
     }
-    CUnkSpot* position = &m_watched->m_object->m_position;
     m_waited = 0;
+    CUnkSpot* position = &m_watched->m_object->m_position;
     if ((*position - m_from).Length() > m_distance) {
         m_from = *position;
         m_still = 0;

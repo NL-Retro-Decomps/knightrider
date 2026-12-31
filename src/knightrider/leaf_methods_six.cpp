@@ -157,6 +157,8 @@ DaviString __stdcall Unk0x0050ee70(int p_kind)
         name = "medium";
         break;
     case 2:
+        name = "high";
+        break;
     default:
         name = "high";
         break;

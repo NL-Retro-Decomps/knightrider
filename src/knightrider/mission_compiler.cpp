@@ -757,8 +757,8 @@ CUnkScriptSpeaker::CUnkScriptSpeaker()
     : m_sounds(Unk0x004e8390, true), m_paths(Unk0x004e83b0, false), m_unk0x34(0), m_unk0x38(1.0f), m_unk0x3c(1.0f),
       m_unk0x40(true), m_unk0x41(true)
 {
-    m_unk0x44 = m_unk0x38;
     m_unk0x48 = m_unk0x3c;
+    m_unk0x44 = m_unk0x38;
 }
 
 class CUnkVolumes {
@@ -816,7 +816,10 @@ void CKittVehicle::Unk0x00430790(const DaviString& p_name)
 int CUnkScriptTalker::Unk0x004b7e80()
 {
     void* p_object = *(void**)((char*)this + 0x90);
-    return p_object ? *(int*)((char*)p_object + 8) : 0;
+    if (!p_object) {
+        return 0;
+    }
+    return *(int*)((char*)p_object + 8);
 }
 
 extern const float g_unk0x00613b5c;

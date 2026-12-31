@@ -431,7 +431,8 @@ bool CUnkHumanDriver::Unk0x00508050(int p_unk)
 {
     CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
     float slip = 0.0f;
-    float time = step->m_delta + m_brakeTime;
+    float delta = step->m_delta;
+    float time = delta + m_brakeTime;
     bool heard = false;
     CUnkDriverWheel* wheels = m_car->m_body->m_wheels;
     m_brakeTime = time;

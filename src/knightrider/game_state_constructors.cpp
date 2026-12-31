@@ -568,9 +568,11 @@ extern const float g_unk0x0060e420;
 // FUNCTION: KNIGHTRIDER 0x00509c20
 void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
 {
-    float step = p_time->m_delta * 2.75f;
+    float delta = p_time->m_delta;
+    float step = delta * 2.75f;
     if (m_fading) {
-        V10(m_volume * m_first);
+        float volume = m_volume;
+        V10(volume * m_first);
         V1c(m_second);
         float first = m_first += step;
         float second = m_second += step;

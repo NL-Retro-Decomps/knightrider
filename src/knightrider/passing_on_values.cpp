@@ -52,8 +52,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004dd930
 DaviString CDaviSettingInfo::Unk0x004dd930(unsigned int p_index)
 {
-    const char* values = strchr(((DaviString*) this)->Text(), '=') + 1;
-    return Unk0x004dec70(values, ',', p_index);
+    const char* values = strchr(((DaviString*) this)->Text(), '=');
+    return Unk0x004dec70(values + 1, ',', p_index);
 }
 
 class CUnk0x00413f70 {

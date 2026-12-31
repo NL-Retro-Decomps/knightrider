@@ -299,7 +299,6 @@ void CGOMine::Unk0x00424720(CUnkMineEvent* p_event)
     }
 }
 
-// Does not match yet: the FPU loads of the distance test come in another order.
 // FUNCTION: KNIGHTRIDER 0x004247c0
 void CGOMine::Unk0x004247c0(CUnkMineEvent* p_event)
 {
@@ -308,7 +307,10 @@ void CGOMine::Unk0x004247c0(CUnkMineEvent* p_event)
         for (int i = 0; i < count; i++) {
             CUnkMineVector target = m_unk0x128[i]->Node()->m_unk0x84;
             CUnkMineVector here = m_unk0x94.Get()->m_unk0x84;
-            if ((target - here).LengthSq() < m_unk0xec) {
+            float z = target.z - here.z;
+            float y = target.y - here.y;
+            float x = target.x - here.x;
+            if (x * x + y * y + z * z < m_unk0xec) {
                 Unk0x00423d30(2);
                 return;
             }

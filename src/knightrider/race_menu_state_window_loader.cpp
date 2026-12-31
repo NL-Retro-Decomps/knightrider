@@ -45,8 +45,8 @@ CRaceMenuStateWindowLoader::CRaceMenuStateWindowLoader(CRaceMenuState* p_state)
     CUnkWindowSource* source = reinterpret_cast<CUnkWindowSource*>(p_state);
     CUnkWindowRequest request = source->m_request;
     int tag = request.m_tag;
-    CUnkTaggedList* windows = source->m_windows;
     m_unk0x2c = tag;
+    CUnkTaggedList* windows = source->m_windows;
     CUnkTagged* found = windows->Unk0x0051c6c0(tag);
     m_unk0x30 = found;
     if (found->m_unk0x44) {

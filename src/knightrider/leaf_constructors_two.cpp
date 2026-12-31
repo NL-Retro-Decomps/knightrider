@@ -169,7 +169,8 @@ int CSndSource::Unk0x004d35c0() const
 {
     CUnkMixer* mixer = reinterpret_cast<CUnkMixer*>(g_unk0x0065b5f4);
     int volume = m_fade * m_volume / 100 * m_distance / 100 * mixer->m_volume / 100;
-    return mixer->m_shares.Unk0x004d33b0(m_groups) * volume / 100;
+    int groups = m_groups;
+    return mixer->m_shares.Unk0x004d33b0(groups) * volume / 100;
 }
 
 inline void GiveBack(void* p_block, int p_size)
@@ -191,7 +192,8 @@ struct CUnkPooledRefs {
 void CUnkPooledRefs::Unk0x004d8810()
 {
     DestroyItems(m_items, m_items + m_count);
-    GiveBack(m_items, m_capacity * sizeof(CDaviRCPtr<CDaviRC>));
+    int capacity = m_capacity;
+    GiveBack(m_items, capacity * sizeof(CDaviRCPtr<CDaviRC>));
     m_capacity = 0;
     m_count = 0;
     m_items = 0;

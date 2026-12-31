@@ -1260,7 +1260,9 @@ public:
 void CUnkTargetPasser::Unk0x004150e0(int p_unk0, int p_unk1)
 {
     CUnkPassedTarget* target = Target().Get();
-    reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
+    if (target) {
+        reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
+    }
 }
 
 // The goal that rams an opponent. CAIGoalBashByOpponent is the game's name (from its RTTI). Its constructor takes

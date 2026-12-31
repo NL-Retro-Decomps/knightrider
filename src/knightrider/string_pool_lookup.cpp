@@ -4,6 +4,21 @@
 
 int Unk0x0043c700(int p_value); // tiny_methods.cpp
 
+template <class T>
+class DaviArray;
+
+// Only the insertion, which davi_array.h has the code of: with that header it would be put in place here.
+template <>
+class DaviArray<DaviString> {
+public:
+    void Insert(DaviString* p_where, int p_count, const DaviString& p_item);
+};
+
+class CLeaf0x004a6a80 {
+public:
+    int* Unk0x004a6a80(int p_index); // leaf_getters_50.cpp: the item of a row
+};
+
 // The sorted row of the pool. Its search and insertion are in copy_constructors.cpp.
 template <class T, class K>
 class DaviSortedArray;
@@ -20,7 +35,7 @@ public:
         if (m_unique && found) {
             return -1;
         }
-        Insert(m_items + index, 1, p_item);
+        reinterpret_cast<DaviArray<DaviString>*>(this)->Insert(m_items + index, 1, p_item);
         return index;
     }
 
@@ -63,8 +78,11 @@ public:
         return found ? index : -1;
     }
 
-    void Insert(DaviString* p_where, int p_count, const DaviString& p_item);
-    DaviString& At(int p_index); // at 0x004a6a80, shared with other rows
+    // The linker kept one copy of this for several rows.
+    DaviString& At(int p_index)
+    {
+        return *reinterpret_cast<DaviString*>(reinterpret_cast<CLeaf0x004a6a80*>(this)->Unk0x004a6a80(p_index));
+    }
 
     DaviString* m_items; // 0x00
     int m_count;         // 0x04
@@ -83,7 +101,6 @@ public:
 };
 
 // Gives the pooled copy of a text, and adds it when the pool does not have it yet.
-// Does not match yet: two calls have other names than in the original.
 // FUNCTION: KNIGHTRIDER 0x004e11e0
 DaviString& CUnkPoolLookup::Unk0x004e11e0(const DaviString& p_name)
 {

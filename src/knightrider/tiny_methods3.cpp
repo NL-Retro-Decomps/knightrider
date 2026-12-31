@@ -38,14 +38,15 @@ public:
     int m_items[8]; // 0x78
 };
 
-// Does not match yet: how the second branch returns.
 // FUNCTION: KNIGHTRIDER 0x0050c0e0
 int CUnkPickRow::Unk0x0050c0e0(int p_index)
 {
     if (m_items[p_index]) {
-        return m_chosen = p_index;
+        m_chosen = p_index;
     }
-    m_chosen = 1;
+    else {
+        m_chosen = 1;
+    }
     return m_chosen;
 }
 
@@ -598,12 +599,11 @@ void CUnkTally::Unk0x00530b30()
     m_unk0x30 = 0;
 }
 
-// Does not match yet: how the answer is built.
 // FUNCTION: KNIGHTRIDER 0x00531650
 bool CUnk0x00531650::Unk0x00531650(int p_unk1, int p_unk2)
 {
-    int needed = reinterpret_cast<const int*>(this)[2 + p_unk1];
     bool open = false;
+    int needed = reinterpret_cast<const int*>(this)[2 + p_unk1];
     if (needed >= 0) {
         open = p_unk2 >= needed;
     }
