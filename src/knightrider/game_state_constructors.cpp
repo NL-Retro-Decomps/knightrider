@@ -1,6 +1,7 @@
 // Constructors of the game states. The class names and their bases are the game's (from its RTTI); the other
 // names are ours. The first argument of a state is LIKELY a number that says what it starts with.
 
+#include "countdown.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -333,13 +334,6 @@ public:
     void Unk0x005327f0(); // small_methods2.cpp
 };
 
-extern const float g_unk0x00613b5c;
-
-static inline float Unk0x00613b5cValue()
-{
-    return g_unk0x00613b5c;
-}
-
 // VTABLE: KNIGHTRIDER 0x00616744
 class CMCMessageGameState : public CDaviGameState {
 public:
@@ -348,11 +342,8 @@ public:
     bool m_unk0x28;
     int m_unk0x2c;
     DaviString m_unk0x30;
-    bool m_unk0x34;
-    float m_unk0x38;
-    float m_unk0x3c;
-    float m_unk0x40;
-    bool m_unk0x44;
+    CUnkPreset<bool> m_unk0x34;
+    CUnkCountdown m_unk0x38;
     CUnk0x004ddfc0 m_unk0x48;
 };
 
@@ -360,7 +351,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005323f0
 CMCMessageGameState::CMCMessageGameState()
     : CDaviGameState(-1, CDaviRCPtr<CUnkHeld>()), m_unk0x28(false), m_unk0x2c(-1), m_unk0x34(false),
-      m_unk0x38(Unk0x00613b5cValue()), m_unk0x3c(g_unk0x00613b5c), m_unk0x40(1.0f), m_unk0x44(true)
+      m_unk0x38(g_unk0x00613b5c)
 {
     reinterpret_cast<CUnk0x005327f0*>(this)->Unk0x005327f0();
 }
@@ -438,7 +429,7 @@ public:
     int m_unk0x70;
     float m_unk0x74;
     bool m_unk0x78;
-    int m_unk0x7c;
+    CUnkPreset<int> m_unk0x7c;
     int m_unk0x80;
 };
 

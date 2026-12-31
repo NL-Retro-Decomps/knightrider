@@ -3,6 +3,7 @@
 
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CUnk0x00401420 {
 public:
@@ -14,7 +15,7 @@ public:
     int m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
-    float m_unk0x18;
+    CUnkPreset<float> m_unk0x18;
     int m_unk0x1c;
     int m_unk0x20;
     int m_unk0x24;

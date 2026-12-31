@@ -4,6 +4,7 @@
 
 #include "davi_rc.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 // FUNCTION: KNIGHTRIDER 0x0041e350
 int CompareToValue(void* p_unused, int p_value, const int* p_other)
@@ -54,7 +55,7 @@ public:
     int m_unk0x50;
     int m_unk0x54;
     CUnkCompare m_compare; // 0x58
-    bool m_unk0x5c;
+    CUnkPreset<bool> m_unk0x5c;
     char m_unk0x5d[3];
     bool m_unk0x60;
     bool m_unk0x61;

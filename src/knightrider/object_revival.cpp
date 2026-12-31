@@ -1,6 +1,6 @@
 // Putting a game object back as it starts. All names are ours, but CAppGameObjectDedicated, the game's.
 
-extern const float g_unk0x00613b5c;
+#include "countdown.h"
 
 class CUnkGrower;
 struct CUnkPiece;
@@ -84,20 +84,7 @@ struct CUnkRevivalTarget {
     int m_unk0x40; // 0x40
 };
 
-struct CUnkRevivalRange {
-    void Set(float p_first, float p_second, float p_third, bool p_on)
-    {
-        m_first = p_first;
-        m_second = p_second;
-        m_third = p_third;
-        m_on = p_on;
-    }
-
-    float m_first;
-    float m_second;
-    float m_third;
-    bool m_on;
-};
+extern const float g_unk0x00614940; // float_constants.cpp: 0.025
 
 class CUnkRevived {
 public:
@@ -111,8 +98,8 @@ public:
     CUnkRevivalShape* m_shape; // 0xc4
     CUnkRevivalNode* m_node;   // 0xc8
     float m_unk0xcc;
-    CUnkRevivalRange m_first;  // 0xd0
-    CUnkRevivalRange m_second; // 0xe0
+    CUnkCountdown m_first;  // 0xd0
+    CUnkCountdown m_second; // 0xe0
     float m_unk0xf0;
     float m_unk0xf4;
     bool m_unk0xf8;
@@ -126,8 +113,8 @@ void CUnkRevived::Unk0x00501580(const CUnkRevivalWords& p_place)
     reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(true);
     m_node->m_place = p_place;
     m_unk0xf8 = false;
-    m_first.Set(g_unk0x00613b5c, g_unk0x00613b5c, 1.0f, true);
-    m_second.Set(0.025f, g_unk0x00613b5c, 1.0f, true);
+    m_first.Start(g_unk0x00613b5c);
+    m_second.Start(g_unk0x00614940);
     m_unk0xcc = 0;
     Unk0x00500790(reinterpret_cast<CUnkGrower*>(m_shape), m_target->m_unk0x40,
                   reinterpret_cast<int>(m_shape->m_unk0x104 + 0x0c));

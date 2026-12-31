@@ -2,6 +2,7 @@
 // a few forwards. CAICheapTrafficVehicleUpdateState, CHumanVehicleDriver, CVehicleSireneAdapter and the CForm classes
 // are the game's names (from its RTTI); the CUnk names and all members and functions are ours.
 
+#include "countdown.h"
 #include "davi_memory.h"
 #include <math.h>
 #include <stdio.h>
@@ -784,7 +785,6 @@ struct CUnkMarkedVehicle {
     int m_used; // 0x104
 };
 
-extern const float g_unk0x00613b5c;
 extern const float g_unk0x00614944;
 
 class CUnk0x00501550 {
@@ -1034,7 +1034,7 @@ public:
     CEffectTrail(void* p_unk, CEffectTrailType* p_type);
     virtual ~CEffectTrail();
 
-    int m_unk0xd4;
+    CUnkPreset<int> m_unk0xd4;
     int m_unk0xd8;
     int m_unk0xdc;
     float m_unk0xe0;
@@ -1307,7 +1307,7 @@ public:
     CAudibleVehicleTurbo();
     virtual ~CAudibleVehicleTurbo();
 
-    int m_unk0x14;
+    CUnkPreset<int> m_unk0x14;
     int m_unk0x18;
     bool m_unk0x1c;
     int m_unk0x20;
@@ -1457,6 +1457,8 @@ void CUnkSwitchOwner::Unk0x004ba820()
 extern const float g_unk0x0060f610;
 
 // A value that follows the speed, between two points of the line through them.
+inline float zKm(float v) { return v * g_unk0x0060f610; }
+
 class CUnkSpeedCurve {
 public:
     float Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const;
@@ -1469,15 +1471,18 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00430150
 float CUnkSpeedCurve::Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const
 {
-    float value = m_speed / (m_top * g_unk0x0060f610);
+    float speed = m_speed;
+    float top = m_top;
+    top *= g_unk0x0060f610;
+    float value = speed / top;
     if (value < p_from) {
         return p_low;
     }
-    if (value > p_to) {
-        return p_high;
+    if (!(value > p_to)) {
+        float slope = (p_high - p_low) / (p_to - p_from);
+        p_high = slope * value + (p_low - slope * p_from);
     }
-    float slope = (p_high - p_low) / (p_to - p_from);
-    return slope * value + (p_low - slope * p_from);
+    return p_high;
 }
 
 class CUnkDeformedMesh {
@@ -1828,39 +1833,26 @@ void CUnkPooledChain::Unk0x004a6a90()
     m_head = 0;
 }
 
-// A countdown: the time to run, the time it was last seen and its speed.
-struct CUnkCountdown {
-    float m_time;     // 0x00
-    float m_previous; // 0x04
-    float m_speed;    // 0x08
-    bool m_running;   // 0x0c
-
-    void Start(float p_time)
-    {
-        m_time = p_time;
-        m_previous = g_unk0x00613b5c;
-        m_speed = 1.0f;
-        m_running = true;
-    }
-
+// The same with its step.
+struct CUnkSteppedCountdown : public CUnkCountdown {
     // Gives false when the time is up. A time to run of -1 never ends.
     __forceinline bool Step(float p_now)
     {
         bool running = true;
-        if (m_time != g_unk0x00613b5c) {
-            if (m_previous == g_unk0x00613b5c) {
-                m_previous = p_now + m_time;
-                m_speed = 1.0f;
+        if (m_length != g_unk0x00613b5c) {
+            if (m_end == g_unk0x00613b5c) {
+                m_end = p_now + m_length;
+                m_left = 1.0f;
             }
-            else if (p_now > m_previous) {
-                m_speed = 0.0f;
+            else if (p_now > m_end) {
+                m_left = 0.0f;
                 running = false;
             }
-            else if (m_time > 0.0f) {
-                m_speed = (m_previous - p_now) / m_time;
+            else if (m_length > 0.0f) {
+                m_left = (m_end - p_now) / m_length;
             }
             else {
-                m_speed = 0.0f;
+                m_left = 0.0f;
             }
         }
         m_running = running;
@@ -1913,7 +1905,7 @@ public:
     char m_unk0xe8[0x11e - 0xe8];
     bool m_enabled; // 0x11e
     char m_unk0x11f[0x124 - 0x11f];
-    CUnkCountdown m_countdown; // 0x124
+    CUnkSteppedCountdown m_countdown; // 0x124
     int m_phase;               // 0x134
 };
 
@@ -1946,7 +1938,7 @@ public:
 
     char m_unk0x00[0xe4];
     int m_phase;               // 0xe4
-    CUnkCountdown m_countdown; // 0xe8
+    CUnkSteppedCountdown m_countdown; // 0xe8
     float m_duration;          // 0xf8
 };
 
@@ -1982,7 +1974,7 @@ void CUnkFadingEffect::Unk0x004ea450()
     float time = m_duration;
     if (time > 0.0f) {
         if (!m_phase) {
-            float left = m_countdown.m_speed;
+            float left = m_countdown.m_left;
             left = g_unk0x0060e420 - left;
             time *= left;
         }
@@ -2373,48 +2365,13 @@ float CUnkRevCurve::Unk0x0042ab00() const
 }
 
 // The goal made from three values. The names are ours.
-struct CUnkGoalCountdown {
-    CUnkGoalCountdown() : m_time(g_unk0x00613b5c), m_from(g_unk0x00613b5c), m_duration(1.0f), m_unk0x0c(true) {}
-
-    float m_time;
-    float m_from;
-    float m_duration;
-    bool m_unk0x0c;
-};
-
 // The class between the goal and the goal it makes is ours: it has its own table.
 class CUnkDriverGoalBase : public CAIGoal {
 public:
-    CUnkDriverGoalBase(int p_first, int p_second, int p_third)
-        : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_third), m_unk0x10(0.35f), m_unk0x14(0.7f),
-          m_unk0x18(50.0f), m_unk0x1c(20.0f), m_unk0x20(100.0f), m_unk0x24(2.0f), m_unk0x28(false), m_unk0x29(true),
-          m_unk0x2a(true), m_unk0x40(p_second), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(false),
-          m_unk0x74(0), m_unk0x78(0), m_unk0x7c(0)
-    {
-    }
+    CUnkDriverGoalBase(int p_first, int p_third) : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_third) {}
     virtual ~CUnkDriverGoalBase();
 
     int m_unk0x0c;
-    float m_unk0x10;
-    float m_unk0x14;
-    float m_unk0x18;
-    float m_unk0x1c;
-    float m_unk0x20;
-    float m_unk0x24;
-    bool m_unk0x28;
-    bool m_unk0x29;
-    bool m_unk0x2a;
-    char m_unk0x2b[0x40 - 0x2b];
-    int m_unk0x40;
-    int m_unk0x44;
-    int m_unk0x48;
-    int m_unk0x4c;
-    bool m_unk0x50;
-    CUnkGoalCountdown m_first;  // 0x54
-    CUnkGoalCountdown m_second; // 0x64
-    int m_unk0x74;
-    int m_unk0x78;
-    int m_unk0x7c;
 };
 
 class CUnkDriverGoal : public CUnkDriverGoalBase {
@@ -2423,12 +2380,36 @@ public:
     virtual ~CUnkDriverGoal();
 
     void Unk0x00523a60(); // driver_settings.cpp
+
+    float m_unk0x10;
+    float m_unk0x14;
+    float m_unk0x18;
+    float m_unk0x1c;
+    float m_unk0x20;
+    float m_unk0x24;
+    bool m_unk0x28;
+    CUnkPreset<bool> m_unk0x29;
+    bool m_unk0x2a;
+    char m_unk0x2b[0x40 - 0x2b];
+    int m_unk0x40;
+    int m_unk0x44;
+    int m_unk0x48;
+    int m_unk0x4c;
+    bool m_unk0x50;
+    CUnkCountdown m_first;  // 0x54
+    CUnkCountdown m_second; // 0x64
+    int m_unk0x74;
+    int m_unk0x78;
+    CUnkPreset<int> m_unk0x7c;
 };
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00523990
 CUnkDriverGoal::CUnkDriverGoal(int p_first, int p_second, int p_third)
-    : CUnkDriverGoalBase(p_first, p_second, p_third)
+    : CUnkDriverGoalBase(p_first, p_third), m_unk0x10(0.35f), m_unk0x14(0.7f), m_unk0x18(50.0f), m_unk0x1c(20.0f),
+      m_unk0x20(100.0f), m_unk0x24(2.0f), m_unk0x28(false), m_unk0x29(true), m_unk0x2a(true), m_unk0x40(p_second),
+      m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(false), m_first(g_unk0x00613b5c),
+      m_second(g_unk0x00613b5c), m_unk0x74(0), m_unk0x78(0), m_unk0x7c(0)
 {
     Unk0x00523a60();
 }
