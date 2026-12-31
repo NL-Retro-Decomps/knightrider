@@ -238,6 +238,9 @@ extern const float g_unk0x00615a58 = 1.0f;
 // GLOBAL: KNIGHTRIDER 0x00615a5c
 extern const float g_unk0x00615a5c = 9.99999975e-05f;
 
+// GLOBAL: KNIGHTRIDER 0x00615d24
+extern const float g_unk0x00615d24 = 75.0f;
+
 // GLOBAL: KNIGHTRIDER 0x00615f54
 extern const float g_unk0x00615f54 = 0.00100000005f;
 
