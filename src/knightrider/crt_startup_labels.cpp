@@ -16,6 +16,10 @@
 // LIBRARY: KNIGHTRIDER 0x00558060
 // __CIpow
 
+// fmod as the compiler calls it, with both values on the FPU stack: STRONGLY SUPPORTED, from that call.
+// LIBRARY: KNIGHTRIDER 0x00559eca
+// __CIfmod
+
 // LIBRARY: KNIGHTRIDER 0x00559d61
 // __chmod
 
