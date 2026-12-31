@@ -26,11 +26,10 @@ DaviString Unk0x004dec70(const char* p_text, char p_separator, int p_index)
 }
 
 // Gives -1 when the file cannot be opened.
-// Does not match yet: the branch for an unknown mode is placed differently.
 // FUNCTION: KNIGHTRIDER 0x00481fd0
 int Unk0x00481fd0(const char* p_path, int p_mode)
 {
-    int result = p_mode;
+    int result = 0;
     switch (p_mode) {
     case 0:
         result = reinterpret_cast<int>(fopen(p_path, "rb"));

@@ -230,7 +230,7 @@ void CUnk0x00533520::Unk0x00533250()
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const;
+    bool Unk0x004e9980() const;
 };
 
 class CUnk0x004f69c0 {
@@ -249,7 +249,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f4d70
 int CUnk0x004f4d70::Unk0x004f4d70()
 {
-    if (static_cast<char>(Unk0x004e9980()) || static_cast<char>(m_unk0xe0->Unk0x004f69c0())) {
+    if (Unk0x004e9980() || static_cast<char>(m_unk0xe0->Unk0x004f69c0())) {
         return 1;
     }
     return 0;

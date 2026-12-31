@@ -7137,13 +7137,13 @@ public:
 void CUnkPooledSound::Unk0x004d3800(int p_unk)
 {
     if (!m_voice) {
-        int voiceIndex = m_voiceIndex;
-        int first = m_first;
         int second = m_second;
+        int first = m_first;
+        int voiceIndex = m_voiceIndex;
         m_voice = Voices()->Unk0x004d76e0(m_name, voiceIndex, first, second, 0, m_looped, m_streamed);
-        reinterpret_cast<CUnkPooledList<16>*>(Voices())->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
-        reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
     }
+    reinterpret_cast<CUnkPooledList<16>*>(Voices())->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
+    reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
 }
 
 class CUnk0x004ffc80;

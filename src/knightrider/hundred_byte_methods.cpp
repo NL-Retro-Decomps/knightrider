@@ -514,7 +514,7 @@ void CUnkCoronaEffect::Unk0x004eae50()
     if (m_corona && m_corona->HasObject()) {
         CUnkCoronaShape* shape = m_corona->m_object->m_shape;
         if (shape && m_cursor) {
-            shape->m_shown = m_cursor->Value() > 0.5f ? 1 : 0;
+            shape->m_shown = m_cursor->Value() > 0.45f ? 1 : 0;
         }
     }
 }

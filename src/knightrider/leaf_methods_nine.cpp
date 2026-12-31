@@ -90,6 +90,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ff740
 bool CUnkSlide::Unk0x004ff740(float p_step)
 {
+    bool changed = true;
     if (m_length != g_unk0x00613b5c) {
         if (m_time == g_unk0x00613b5c) {
             m_time = p_step + m_length;
@@ -97,7 +98,7 @@ bool CUnkSlide::Unk0x004ff740(float p_step)
         }
         else if (p_step > m_time) {
             m_fraction = 0.0f;
-            return m_changed = false;
+            changed = false;
         }
         else if (m_length > 0.0f) {
             m_fraction = (m_time - p_step) / m_length;
@@ -106,7 +107,8 @@ bool CUnkSlide::Unk0x004ff740(float p_step)
             m_fraction = 0.0f;
         }
     }
-    return m_changed = true;
+    m_changed = changed;
+    return changed;
 }
 
 // Counted like the engine's objects: nothing is written to the count before the object is deleted.

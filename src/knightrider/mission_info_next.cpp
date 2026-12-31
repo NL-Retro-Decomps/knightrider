@@ -92,7 +92,8 @@ void CUnkMissionInfoNext::Unk0x00546240(CUnkNextChoice* p_choice)
         p_choice->m_action = 6;
         break;
     case 1: {
-        CFixedProperty* chapters = m_game->m_tree->Unk0x0043fc60(0).Get();
+        CUnk0x0043fc60* tree = m_game->m_tree;
+        CFixedProperty* chapters = tree->Unk0x0043fc60(0).Get();
         CUnkMissionRow* chapter =
             reinterpret_cast<CUnkMissionRow*>(chapters->m_list->Unk0x0043f7e0(player->m_chapter));
         if (player->m_mission + 1 >= static_cast<int>(chapter->m_missions->Unk0x00556ea0())) {

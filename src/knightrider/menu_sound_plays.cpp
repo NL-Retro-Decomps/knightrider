@@ -219,7 +219,8 @@ const char* g_unk0x0064539c[16];
 // FUNCTION: KNIGHTRIDER 0x0053b900
 bool CUnkFormSlider::Unk0x0053b900(const DaviString& p_name)
 {
-    int order = _strcmpi(m_clicked.Text(), p_name.Text());
+    const char* text = p_name.Text();
+    int order = _strcmpi(m_clicked.Text(), text);
     return order == 0 && m_clicked.Length() > order;
 }
 

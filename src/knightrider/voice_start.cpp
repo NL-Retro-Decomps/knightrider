@@ -92,20 +92,21 @@ public:
 void CUnkSpaceSource::Unk0x004d3b90(int p_unk)
 {
     if (!m_voice) {
+        int third = m_third;
         int second = m_second;
         int first = m_first;
-        int third = m_third;
         CUnkVoiceFactory* factory =
             reinterpret_cast<CUnkVoiceFactory*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268);
         m_voice = factory->Unk0x004d77e0(m_name, first, second, third, 0, m_streamed);
-        reinterpret_cast<CUnk0x004d3640*>(this)->Unk0x004d3640(m_volume);
-        Unk0x30(m_position);
-        Unk0x3c(m_velocity);
-        Unk0x38(m_front, m_up);
-        reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_unk0x38);
-        Unk0x10(m_unk0x40);
-        m_voice->Unk0x004d85b0(MinDistance(), MaxDistance());
-        reinterpret_cast<CUnkPooledList<28>*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268)
-            ->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
     }
+    reinterpret_cast<CUnk0x004d3640*>(this)->Unk0x004d3640(m_volume);
+    Unk0x30(m_position);
+    Unk0x3c(m_velocity);
+    Unk0x38(m_front, m_up);
+    reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_unk0x38);
+    Unk0x10(m_unk0x40);
+    m_voice->Unk0x004d85b0(MinDistance(), MaxDistance());
+    CUnkPooledList<28>* voices =
+        reinterpret_cast<CUnkPooledList<28>*>(reinterpret_cast<char*>(Unk0x004d6cc0()) + 0x268);
+    voices->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
 }

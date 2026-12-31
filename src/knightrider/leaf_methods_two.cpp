@@ -85,9 +85,9 @@ struct CUnkVector3 {
 // FUNCTION: KNIGHTRIDER 0x004ae1a0
 float CUnkVector3::Unk0x004ae1a0() const
 {
-    float x = m_x;
-    float y = m_y;
     float z = m_z;
+    float y = m_y;
+    float x = m_x;
     return x * x + y * y + z * z;
 }
 
@@ -214,17 +214,17 @@ public:
     virtual void Unk0x08();
     virtual void Unk0x0c();
     virtual void Unk0x10();
-    virtual bool Unk0x14(int p_value);
+    virtual bool Unk0x14(float p_value);
 
-    void Unk0x00549a80(int p_value);
+    void Unk0x00549a80(float p_value);
 
     char m_unk0x04[0x2c - 0x04];
-    int m_previous; // 0x2c
-    int m_current;  // 0x30
+    float m_previous; // 0x2c
+    float m_current;  // 0x30
 };
 
 // FUNCTION: KNIGHTRIDER 0x00549a80
-void CUnkHistory::Unk0x00549a80(int p_value)
+void CUnkHistory::Unk0x00549a80(float p_value)
 {
     if (Unk0x14(p_value)) {
         m_previous = m_current;

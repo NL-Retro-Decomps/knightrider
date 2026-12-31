@@ -125,18 +125,18 @@ void CUnkEngine::Unk0x004ca560(float p_first, float p_second, float p_third)
         *reinterpret_cast<int*>(&m_speed));
     reinterpret_cast<CUnkRevs*>(state)->Unk0x004ca650(p_first, m_load, p_second, p_third);
     m_speed = m_target;
-    if (m_target < c_limit) {
+    if (m_speed < c_limit) {
         m_speed = c_limit;
     }
     float revs = m_speed / m_ratio;
     float part = Unk0x004cbad0(revs, 0.0f, 1.0f);
-    float amount = m_curve.Unk0x004ded10(part);
-    float force;
+    float force = m_curve.Unk0x004ded10(part);
     if (m_throttle > c_least) {
-        force = amount * m_boost * m_throttle;
+        force *= m_boost;
+        force *= m_throttle;
     }
     else {
         force = c_idle;
     }
-    m_load = c_ten * c_horsepower * c_seconds * force / m_ratio;
+    m_load = c_seconds * c_horsepower * c_ten * force / m_ratio;
 }

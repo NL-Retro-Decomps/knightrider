@@ -64,14 +64,13 @@ public:
 void CSndSourceMusic::Unk0x004d3940(int p_unk)
 {
     if (!m_voice) {
+        int second = m_second;
         int first = m_first;
         int voiceIndex = m_voiceIndex;
-        int second = m_second;
         m_voice = reinterpret_cast<CUnkVoiceFactory*>(Unk0x004d6cc0Voices())
                       ->Unk0x004d7760(m_name, voiceIndex, first, second, 0, m_looped, m_streamed);
-        reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
-        Unk0x10(m_unk0x40);
-        reinterpret_cast<CUnkPooledList<4>*>(Unk0x004d6cc0Voices())
-            ->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
     }
+    reinterpret_cast<CUnkFormSound*>(this)->Unk0x004d3590(m_volume);
+    Unk0x10(m_unk0x40);
+    reinterpret_cast<CUnkPooledList<4>*>(Unk0x004d6cc0Voices())->Add(reinterpret_cast<CUnkPooledItem*>(m_voice), p_unk);
 }

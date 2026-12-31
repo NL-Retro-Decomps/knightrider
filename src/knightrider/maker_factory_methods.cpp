@@ -813,7 +813,7 @@ void CUnkEffectObject::Unk0x004f0bf0(void* p_state)
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const; // tiny_methods2.cpp
+    bool Unk0x004e9980() const; // tiny_methods2.cpp
 };
 
 class CUnkGlowEffect {
@@ -862,7 +862,6 @@ public:
         CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
-// Does not match yet: the mode is made a bool before it is passed on.
 // FUNCTION: KNIGHTRIDER 0x004ebea0
 CUnkEffectObject* CEffectBoltType::Unk0x004ebea0(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
@@ -880,7 +879,7 @@ CUnkEffectObject* CEffectBoltType::Unk0x004ebea0(
         reinterpret_cast<CDaviGameObject*>(object)->Unk0x004b9740(object->m_unk0xd8.Get(), true);
     }
     reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(
-        reinterpret_cast<CUnkModeUser*>(object)->Unk0x004e9980() != 0);
+        reinterpret_cast<CUnkModeUser*>(object)->Unk0x004e9980());
     return object;
 }
 

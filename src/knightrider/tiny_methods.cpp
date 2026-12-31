@@ -87,11 +87,11 @@ public:
     bool m_dimmed; // 0x85
 };
 
-// Does not match yet: an effective match only.
 // FUNCTION: KNIGHTRIDER 0x00420b30
 void CUnkDimGroup::Unk0x00420b30(bool p_dimmed)
 {
-    m_dimmed = p_dimmed;
+    bool& dimmed = m_dimmed;
+    dimmed = p_dimmed;
     int count = m_count;
     for (int i = 0; i < count; i++) {
         m_items[i]->m_dimmed = p_dimmed;

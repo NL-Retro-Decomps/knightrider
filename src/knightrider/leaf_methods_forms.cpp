@@ -66,7 +66,7 @@ void CUnk0x004e5240Copy::Unk0x00500510()
 
 class CUnkModeUser {
 public:
-    int Unk0x004e9980() const;
+    bool Unk0x004e9980() const;
 };
 
 class CUnk0x004eaa20 : public CUnkModeUser {
@@ -82,7 +82,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004eaa20
 bool CUnk0x004eaa20::Unk0x004eaa20()
 {
-    if (static_cast<char>(Unk0x004e9980())) {
+    if (Unk0x004e9980()) {
         return true;
     }
     if (!m_unk0xe3) {

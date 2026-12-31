@@ -21,7 +21,13 @@ struct CUnkObjectEntry {
 };
 
 struct CUnkObjectHandle {
-    CDaviGameObject* Object() const { return m_entry ? m_entry->m_object : 0; }
+    CDaviGameObject* Object() const
+    {
+        if (!m_entry) {
+            return 0;
+        }
+        return m_entry->m_object;
+    }
 
     CUnkObjectEntry* m_entry;
 };
@@ -55,9 +61,12 @@ void CUnkHullUser::Unk0x00433590()
     CUnkEntryList* list = m_list;
     for (int i = 0; i < list->m_count; i++) {
         CGOHull* hull = dynamic_cast<CGOHull*>(list->At(i).Object());
-        if (hull && !_stricmp(m_name.Text(), hull->m_name.Text())) {
-            m_hull = hull;
-            return;
+        if (hull) {
+            const char* name = hull->m_name.Text();
+            if (!_stricmp(m_name.Text(), name)) {
+                m_hull = hull;
+                return;
+            }
         }
     }
 }

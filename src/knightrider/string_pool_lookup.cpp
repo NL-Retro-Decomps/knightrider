@@ -54,7 +54,7 @@ public:
         int order;
         do {
             middle = (first + last) / 2;
-            order = Unk0x0043c700(m_compare(At(middle), p_name));
+            order = Unk0x0043c700(m_compare(*reinterpret_cast<DaviString*>(reinterpret_cast<CLeaf0x004a6a80*>(this)->Unk0x004a6a80(middle)), p_name));
             if (order == 0) {
                 p_found = true;
             }

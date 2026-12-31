@@ -141,7 +141,7 @@ struct CUnkPadState {
 
 class CUnk0x00506070 {
 public:
-    void Unk0x00506070(const CUnkPadState* p_state, void* p_unused);
+    void Unk0x00506070(void* p_unused, const CUnkPadState* p_state);
 
     char m_unk0x000[0x230];
     int m_unk0x230;
@@ -154,7 +154,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00506070
-void CUnk0x00506070::Unk0x00506070(const CUnkPadState* p_state, void* p_unused)
+void CUnk0x00506070::Unk0x00506070(void* p_unused, const CUnkPadState* p_state)
 {
     bool pushed = p_state->m_unk0x18 > 0.00100000005f;
     m_unk0x234 = pushed != 0;

@@ -207,8 +207,8 @@ public:
 
     int m_refs; // 0x04
     char m_unk0x08[0x14 - 8];
-    unsigned char m_flags; // 0x14
-    char m_unk0x15[0xe4 - 0x15];
+    unsigned short m_flags; // 0x14
+    char m_unk0x16[0xe4 - 0x16];
     CUnkChildNode** m_children; // 0xe4
     int m_unk0xe8;
     unsigned int m_childCount; // 0xec
@@ -220,7 +220,8 @@ public:
 void CDaviGameObjectStartPositionType::Unk0x00501740(int p_value)
 {
     CUnkChildNode* node = reinterpret_cast<CUnkChildNode*>(p_value);
-    node->m_flags |= 1;
+    unsigned short& flags = node->m_flags;
+    flags |= 1;
     for (unsigned int i = 0; i < node->m_childCount; i++) {
         CUnkChildNode* child = node->m_children[i];
         if (child) {

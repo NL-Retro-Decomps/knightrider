@@ -652,7 +652,8 @@ CPhysicalVehicle::CPhysicalVehicle()
     m_unk0x2c4 = 0;
     m_unk0x2cc = 0;
     m_unk0x2d0 = 0;
-    m_unk0x2d4 = 0;
+    int& value = m_unk0x2d4;
+    value = 0;
     for (i = 0; i < m_wheels; i++) {
         m_unk0x278[i] = 15000.0f;
         m_unk0x288[i] = 8000.0f;

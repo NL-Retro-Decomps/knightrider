@@ -401,7 +401,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0051e250
 void CUnkShrunk::Unk0x0051e250(int p_limit)
 {
-    m_limit = static_cast<float>(p_limit);
+    float& limit = m_limit;
+    limit = static_cast<float>(p_limit);
     for (int i = 0; i < m_count; i++) {
         CUnkSizedItem* item = m_items[i];
         if (item->m_size > m_limit) {
