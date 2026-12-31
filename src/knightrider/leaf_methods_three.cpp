@@ -5587,14 +5587,6 @@ void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
     }
 }
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00491040
-float CUnkQueuedPlay::Unk0x00491040(void* p_unk, bool p_looping, bool p_hurry)
-{
-    return 0.0f;
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004b75e0
 bool CUnkEventPasser::Unk0x004b75e0(bool p_pass, int p_unk)
 {
@@ -6223,12 +6215,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00602c00
-CUnkPoolSource* CUnkPooledCopy::Unk0x00602c00()
-{
-    return 0;
-}
-
 // STUB: KNIGHTRIDER 0x00607a40
 void CUnkPooledCopy::Unk0x00607a40(int p_unk)
 {
@@ -10486,11 +10472,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00429150
-void CUnkRevvingCar::Unk0x00429150()
-{
-}
-
 int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
 
 static inline float LimitedTurn(float p_value)

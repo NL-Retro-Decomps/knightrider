@@ -459,10 +459,7 @@ typedef void (*CUnkVisit)(CUnkWalkedNode* p_node, void* p_user, CUnkWalkPath* p_
 void Unk0x0048dcc0(CUnkWalkedNode* p_node, CUnkVisit p_visit, void* p_user, CUnkWalkPath* p_path); // scene_node_walks.cpp
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004859b0
-void Unk0x004859b0(CUnkWalkedNode* p_node, void* p_user, CUnkWalkPath* p_path)
-{
-}
+void Unk0x004859b0(CUnkWalkedNode* p_node, void* p_user, CUnkWalkPath* p_path); // camera_collecting.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00485b00
 void CUnkNodeUser::Unk0x00485b00(CDaviRCPtr<CDaviGameState> p_node, CDaviRCPtr<NiNode> p_unk, void* p_owner)

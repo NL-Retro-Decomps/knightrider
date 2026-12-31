@@ -66,6 +66,7 @@ Without `COMMON` the program still builds and the functions that match still mat
 - **What is put in place is a matter of budget, so small forms count.** In the same walks, `return false` inside the loop (not `break`) and a `while` with the step at its end (not a `for`) decided which `Release` stayed a call of `CDaviRC::DeleteThis`. Read the flags through an inline `bool` method: it gives `mov`, `shr`, `test cl, 1`, a direct test of the bit field gives `test byte ptr`.
 - **`setge al` kept, then `setne dl`.** An inline function that returns `bool` through `if (a >= b) return true; return false;`, followed by `!= 0`, gives both (0x5154d0).
 - **`sete cl` with no `xor` before it** means that the value goes into a `bool` parameter (0x49b820).
+- **`sete cl` and `test cl, cl` kept before a jump.** A counted pointer that is compared with 0 through `operator==(const Pointer&)`, so with a temporary pointer made from 0, keeps both. A comparison with a plain pointer becomes one jump. CONFIRMED by 0x4801c0 and 0x48b240.
 - **A loop count that stays in a register** was copied to a local first; used as a member, it is read on every round (0x4c6950).
 - **A source pointer that moves along** was written `*p++`, not `p[i]` (0x4c9da0).
 - **`add ecx, N`, `push esi` and a copy into the pointer argument** is a struct returned by value (0x4d3a60).

@@ -21,6 +21,10 @@ public:
 // CDaviObjectVirtual::`scalar deleting destructor'
 
 class CDaviObjectVirtualNoCopy : public CDaviObjectVirtual {
+#ifdef DAVI_RC_CALLS_BASE_CONSTRUCTOR
+public:
+    CDaviObjectVirtualNoCopy(); // some files of the original call it (member_constructors.cpp)
+#endif
 };
 
 // An object that counts the pointers to it.
