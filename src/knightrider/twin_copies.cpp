@@ -451,6 +451,8 @@ class CUnkChunkViz {
 public:
     CUnkChunkViz(bool p_unk);
     virtual ~CUnkChunkViz();
+
+    char m_unk0x04[0xc0 - 0x04];
 };
 
 // VTABLE: KNIGHTRIDER 0x00612aa0

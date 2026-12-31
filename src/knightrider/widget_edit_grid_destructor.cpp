@@ -3,7 +3,18 @@
 
 #pragma inline_depth(2)
 
+// The header declares the base with its destructor apart; here the same class has it put in place.
+#define CUnkBase0x00499ed0 CUnkBaseApart0x00499ed0
 #include "menu_properties.h"
+#undef CUnkBase0x00499ed0
+
+// Its destructor is a call here.
+class CUnkWindowSix {
+public:
+    virtual ~CUnkWindowSix(); // menu_property_six.cpp
+
+    char m_unk0x04[0x5c];
+};
 
 template <class T>
 class CDaviRCPtr;
@@ -27,12 +38,12 @@ struct CUnkHeldValueRow {
 };
 
 // The base of the menu controls (CUnkBase0x00499ed0 of menu_properties.h) as this destructor has it: put in place.
-class CUnkMenuInteractive : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
 public:
-    virtual ~CUnkMenuInteractive() {}
+    virtual ~CUnkBase0x00499ed0() {}
 
     char m_unk0x004[0x218];
-    CUnkMenuPropertySix m_unk0x21c;
+    CUnkWindowSix m_unk0x21c;
     CUnkMenuProperty m_unk0x27c;
     char m_unk0x2ac[0x8];
     CUnkMenuProperty m_unk0x2b4;
@@ -61,7 +72,7 @@ public:
 
 // The class name CDaviMenuControlEditGrid is the game's (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00611a30
-class CDaviMenuControlEditGrid : public CUnkMenuInteractive {
+class CDaviMenuControlEditGrid : public CUnkBase0x00499ed0 {
 public:
     virtual ~CDaviMenuControlEditGrid();
 

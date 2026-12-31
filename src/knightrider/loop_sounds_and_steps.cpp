@@ -1,6 +1,8 @@
 // A pair of sounds whose volumes follow a level, a fading effect and a load made of several steps. The names are
 // ours.
 
+#include "davi_rc_ptr.h"
+#include "davi_rc.h"
 #include "davi_string.h"
 
 #include <math.h>
@@ -126,17 +128,59 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
     }
 }
 
+// What the loader fills; 0x1c bytes, its constructor is not written yet.
+class CUnkLoadSession : public CDaviRC {
+public:
+    CUnkLoadSession();
+
+    char m_unk0x08[0x1c - 0x08];
+};
+
+class CUnkSessionHolder {
+public:
+    void Unk0x005533b0(CDaviRC* p_session); // leaf_methods_three.cpp
+};
+
+class CDaviSettingInfo {
+public:
+    void Unk0x004b9a60(const DaviString& p_help); // effect_target_settings.cpp
+};
+
+struct CUnkStepMessage {
+    DaviString m_text;
+    int m_unk0x04[2];
+};
+
 class CUnkStepLoader {
 public:
     bool Unk0x00553440(const DaviString& p_path);
     bool Unk0x00553560(const DaviString& p_path, DaviString* p_text); // file_stream_steps.cpp
     bool Unk0x005535d0(DaviString* p_text);
     bool Unk0x00553d10();
+    bool Unk0x00553da0(int p_first, CUnkLoadSession* p_session, int* p_failed);
     bool Unk0x00555260();
 
-    char m_unk0x00[0x18];
+    char m_unk0x00[0x08];
+    CUnkStepMessage* m_messages; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
     DaviString m_path; // 0x18
+    char m_unk0x1c[0x28 - 0x1c];
+    CDaviRCPtr<CUnkLoadSession> m_session; // 0x28
 };
+
+// Starts over with a new session and says what went wrong.
+// FUNCTION: KNIGHTRIDER 0x00553d10
+bool CUnkStepLoader::Unk0x00553d10()
+{
+    reinterpret_cast<CUnkSessionHolder*>(this)->Unk0x005533b0(m_session.Get());
+    m_session = new CUnkLoadSession;
+    int failed = 0;
+    bool loaded = Unk0x00553da0(0, m_session.Get(), &failed);
+    if (!loaded) {
+        reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(m_messages[failed].m_text);
+    }
+    return loaded;
+}
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x005535d0
@@ -145,8 +189,8 @@ bool CUnkStepLoader::Unk0x005535d0(DaviString* p_text)
     return false;
 }
 
-// STUB: KNIGHTRIDER 0x00553d10
-bool CUnkStepLoader::Unk0x00553d10()
+// STUB: KNIGHTRIDER 0x00553da0
+bool CUnkStepLoader::Unk0x00553da0(int p_first, CUnkLoadSession* p_session, int* p_failed)
 {
     return false;
 }

@@ -13,6 +13,7 @@ public:
     int Unk0x00481be0(int p_file, void* p_buffer, unsigned int p_count);
     long Unk0x00481cc0(int p_file, long p_offset, int p_origin);
     int Unk0x00481d70(int p_file);
+    int Unk0x00481aa0(const char* p_name);
     int Unk0x00481dd0(int p_file);
 };
 
@@ -192,6 +193,70 @@ struct CUnkArchiveState {
     char m_unk0x314[0x31c - 0x314];
     CUnkArchiveSlot m_slots[32]; // 0x31c
 };
+
+// The game's classes of what an image holds (from its RTTI); their functions here are those of other classes.
+class CDaviResourceItem {
+public:
+    virtual void Unk0x00();
+};
+
+class CDaviResourceFile : public CDaviResourceItem {};
+
+// GLOBAL: KNIGHTRIDER 0x00638260
+// ??_R0?AVCDaviResourceItem@@@8
+
+// GLOBAL: KNIGHTRIDER 0x00638290
+// ??_R0?AVCDaviResourceFile@@@8
+
+class CUnkPathNode {
+public:
+    CUnkPathNode* Unk0x004820d0(const char* p_path, bool p_split); // path_finding.cpp
+};
+
+class CDaviIniFile {
+public:
+    int SectionCount() const; // ini_file.cpp: the same code serves here
+};
+
+class IntList {
+public:
+    int Get(int p_index); // int_list.cpp: the same code serves here
+};
+
+class CLeaf0x00481e50 {
+public:
+    int Unk0x00481e50(); // leaf_getters_100.cpp: a free slot
+};
+
+// Takes a free slot for the named file of the image.
+// FUNCTION: KNIGHTRIDER 0x00481aa0
+int CUnkSaveArchive::Unk0x00481aa0(const char* p_name)
+{
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    int handle = reinterpret_cast<CLeaf0x00481e50*>(this)->Unk0x00481e50();
+    if (handle < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30(
+            "No free handles. Maximum number of open handles is 32.");
+        return -12;
+    }
+    while (*p_name == '.' || *p_name == '\\' || *p_name == '/') {
+        p_name++;
+    }
+    state->m_slots[handle].m_used = reinterpret_cast<int>(dynamic_cast<CDaviResourceFile*>(reinterpret_cast<CDaviResourceItem*>(
+        (*reinterpret_cast<CUnkPathNode**>(this))->Unk0x004820d0(p_name, true))));
+    if (!state->m_slots[handle].m_used) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Item not found");
+        return -10;
+    }
+    state->m_slots[handle].m_size = reinterpret_cast<CDaviIniFile*>(state->m_slots[handle].m_used)->SectionCount();
+    state->m_slots[handle].m_start = reinterpret_cast<IntList*>(state->m_slots[handle].m_used)->Get(0);
+    state->m_slots[handle].m_position = 0;
+    return handle;
+}
 
 // FUNCTION: KNIGHTRIDER 0x00481b80
 int CUnkSaveArchive::Unk0x00481b80(int p_file)

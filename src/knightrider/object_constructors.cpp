@@ -99,6 +99,7 @@ public:
 class CDGOTriggerVehicle : public CDaviGameObjectPhantom {
 public:
     CDGOTriggerVehicle(void* p_unk, CDGOTriggerVehicleType* p_type);
+    virtual ~CDGOTriggerVehicle() {}
 };
 
 class CEnvironmentalSoundTrigger : public CDaviGameObjectPhantom {

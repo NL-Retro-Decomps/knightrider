@@ -396,15 +396,88 @@ public:
     class CUnkForwardedBody* m_body; // 0x14
 };
 
+struct CUnkForceVector {
+    CUnkForceVector& operator+=(const CUnkForceVector& p_other)
+    {
+        m_x += p_other.m_x;
+        m_y += p_other.m_y;
+        m_z += p_other.m_z;
+        return *this;
+    }
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+class CUnkForceState {
+public:
+    CUnkForceState(); // force_system_constructor.cpp
+
+    CUnkForceVector m_forces[13]; // 0x00
+    CUnkForceVector m_torque;     // 0x9c
+    bool m_active;                // 0xa8
+
+    void Add(const CUnkForceState& p_other)
+    {
+        for (int i = 0; i < 13; i++) {
+            m_forces[i] += p_other.m_forces[i];
+        }
+        m_torque += p_other.m_torque;
+    }
+};
+
+class CUnkForceMaker {
+public:
+    virtual void v00();
+    virtual CUnkForceState* Unk0x04(int p_unk);
+};
+
+struct CUnkSlotSource;
+
+class CUnkSlotFiller {
+public:
+    void Unk0x004d25a0(CUnkSlotSource* p_source); // leaf_methods_three.cpp
+};
+
 class CUnkForwardedBody {
 public:
     void Unk0x004cdff0(int p_unk0, int p_unk1);
     void Unk0x004ccba0(int p_unk);
+
+    char m_unk0x00[0x44];
+    CUnkForceMaker** m_makers; // 0x44
+    int m_makerCount;          // 0x48
+    char m_unk0x4c[4];
+    CUnkSlotFiller* m_filler; // 0x50
+    char m_unk0x54[4];
+    bool m_still; // 0x58, nothing was applied the last time
 };
 
-// STUB: KNIGHTRIDER 0x004ccba0
+// The forces of every maker are added up; one time without any is handed on too.
+// FUNCTION: KNIGHTRIDER 0x004ccba0
 void CUnkForwardedBody::Unk0x004ccba0(int p_unk)
 {
+    CUnkForceState total;
+    bool any = false;
+    for (int i = 0; i < m_makerCount; i++) {
+        CUnkForceState* state = m_makers[i]->Unk0x04(p_unk);
+        if (state->m_active) {
+            total.Add(*state);
+            any = true;
+        }
+    }
+    if (any || !m_still) {
+        if (m_filler) {
+            m_filler->Unk0x004d25a0(reinterpret_cast<CUnkSlotSource*>(&total));
+        }
+        if (!any) {
+            m_still = true;
+        }
+        else {
+            m_still = false;
+        }
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c0f60

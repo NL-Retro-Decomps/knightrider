@@ -72,7 +72,6 @@ public:
 class CVehicleSireneAdapter : public CDaviRC {
 public:
     CVehicleSireneAdapter(const DaviString& p_name);
-    virtual ~CVehicleSireneAdapter() {} // vtable+0x00
 
     DaviString m_name; // 0x08
     bool m_unk0x0c;

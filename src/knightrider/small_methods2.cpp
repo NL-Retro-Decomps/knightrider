@@ -475,6 +475,31 @@ CUnk0x004cc140::CUnk0x004cc140()
 
 // The vtable addresses below are the game's (data/classes.tsv: CPhysicalObject and CMapObject);
 // the class and member names are ours. The sizes are what the program passes to operator new.
+class CLeaf0x004cc740 {
+public:
+    void Unk0x004cc740(int p_unk); // leaf_getters_50.cpp
+};
+
+// Three numbers that start at nothing.
+struct CUnkPhysicsVector {
+    CUnkPhysicsVector() : x(0.0f), y(0.0f), z(0.0f) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+// Three numbers in the room of four.
+struct CUnkPhysicsPoint {
+    CUnkPhysicsPoint() {}
+    CUnkPhysicsPoint(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+
+    float x;
+    float y;
+    float z;
+    float m_spare;
+};
+
 // VTABLE: KNIGHTRIDER 0x00613658
 class CPhysicalObject {
 public:
@@ -482,12 +507,55 @@ public:
 
     virtual ~CPhysicalObject();
 
-    char m_unk0x004[0xc0]; // the program allocates 0xc4 bytes for the object
+    char m_unk0x004[0x008 - 0x004];
+    int m_unk0x008;
+    int m_unk0x00c;
+    int m_unk0x010;
+    CUnkPhysicsVector m_unk0x014;
+    int m_unk0x020;
+    int m_unk0x024;
+    int m_unk0x028;
+    bool m_unk0x02c;
+    int m_unk0x030;
+    CUnkPhysicsPoint m_unk0x034;
+    CUnkPhysicsVector m_unk0x044;
+    int m_unk0x050;
+    int m_unk0x054;
+    bool m_unk0x058;
+    char m_unk0x059[0x0a4 - 0x059];
+    int m_unk0x0a4;
+    int m_unk0x0a8;
+    int m_unk0x0ac;
+    int m_unk0x0b0;
+    int m_unk0x0b4;
+    bool m_unk0x0b8;
+    int m_unk0x0bc;
+    int m_unk0x0c0; // the program allocates 0xc4 bytes for the object
 };
 
-// STUB: KNIGHTRIDER 0x004cc580
-CPhysicalObject::CPhysicalObject()
+// FUNCTION: KNIGHTRIDER 0x004cc580
+CPhysicalObject::CPhysicalObject() : m_unk0x0a4(0)
 {
+    reinterpret_cast<CLeaf0x004cc740*>(this)->Unk0x004cc740(0);
+    m_unk0x0c0 = 0;
+    m_unk0x034 = CUnkPhysicsPoint(0.0f, 0.0f, 0.0f);
+    m_unk0x008 = 0;
+    m_unk0x00c = 0;
+    m_unk0x010 = 0;
+    m_unk0x024 = 0;
+    m_unk0x020 = 0;
+    m_unk0x030 = 0;
+    m_unk0x02c = false;
+    m_unk0x028 = 0;
+    m_unk0x050 = 0;
+    m_unk0x054 = 0;
+    m_unk0x058 = false;
+    m_unk0x0a8 = 0;
+    m_unk0x0ac = 0;
+    m_unk0x0b0 = 0;
+    m_unk0x0b4 = 0;
+    m_unk0x0b8 = false;
+    m_unk0x0bc = 0;
 }
 
 // VTABLE: KNIGHTRIDER 0x00613938

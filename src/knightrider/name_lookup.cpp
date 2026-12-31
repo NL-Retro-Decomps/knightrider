@@ -9,7 +9,7 @@ struct CUnkNumberName {
 
 // GLOBAL: KNIGHTRIDER 0x0063c8d8
 // g_unk0x0063c8d8
-extern const CUnkNumberName g_unk0x0063c8d8[31];
+CUnkNumberName g_unk0x0063c8d8[31];
 
 class CUnk0x004c63e0 {
 public:

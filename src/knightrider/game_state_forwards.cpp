@@ -129,11 +129,87 @@ CDaviGameState* CUnkStateWindow::Unk0x00419eb0()
     return m_state.Get();
 }
 
-// STUB: KNIGHTRIDER 0x0041a5b0
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
+
+// Set until the first step: the sum of the steps starts from the clock.
+// GLOBAL: KNIGHTRIDER 0x00631d71
+bool g_unk0x00631d71 = true;
+
+// GLOBAL: KNIGHTRIDER 0x00659440
+float g_unk0x00659440;
+
+float Unk0x00568a50();
+
+class CUnkClock {
+public:
+    void Unk0x004b44f0(); // leaf_methods_thirteen.cpp
+};
+
+class CUnk0x00483ec0 {
+public:
+    float Unk0x0041a520(); // application_settings.cpp: the lowest frame rate
+};
+
+struct CUnkFrameStep {
+    void Set(float p_time, float p_delta)
+    {
+        m_time = p_time;
+        m_delta = p_delta;
+        m_unk0x0c = false;
+    }
+
+    float m_time;  // 0x00
+    float m_delta; // 0x04
+    char m_unk0x08[4];
+    bool m_unk0x0c; // 0x0c
+};
+
+struct CUnkWindowSteps {
+    char m_unk0x00[0x3b4];
+    char m_clock[0x20]; // 0x3b4
+    float m_time;       // 0x3d4
+    float m_elapsed;    // 0x3d8
+    char m_unk0x3dc[0x0c];
+    CUnkFrameStep m_step; // 0x3e8
+};
+
+// The step is no longer than the lowest frame rate allows.
+// FUNCTION: KNIGHTRIDER 0x0041a5b0
 int CUnkStateWindow::Unk0x0041a5b0(bool p_unk)
 {
-    return 0;
+    CUnkWindowSteps* window = reinterpret_cast<CUnkWindowSteps*>(this);
+    if (p_unk) {
+        reinterpret_cast<CUnkClock*>(window->m_clock)->Unk0x004b44f0();
+        CUnk0x00483ec0* settings = reinterpret_cast<CUnk0x00483ec0*>(this);
+        if (settings->Unk0x0041a520() > 0.0f) {
+            float delta = g_unk0x0060e420 / settings->Unk0x0041a520();
+            float elapsed = window->m_elapsed;
+            if (elapsed < delta) {
+                delta = elapsed;
+            }
+            if (g_unk0x00631d71) {
+                g_unk0x00631d71 = false;
+                g_unk0x00659440 = Unk0x00568a50();
+            }
+            else {
+                g_unk0x00659440 += delta;
+            }
+            window->m_step.Set(g_unk0x00659440, delta);
+        }
+        else {
+            window->m_step.Set(window->m_time, window->m_elapsed);
+        }
+    }
+    return reinterpret_cast<int>(&window->m_step);
 }
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00568a50
+float Unk0x00568a50()
+{
+    return 0.0f;
+}
+#pragma auto_inline(on)
 
 // Not written yet; here so that the call above has its name.
 #pragma auto_inline(off)

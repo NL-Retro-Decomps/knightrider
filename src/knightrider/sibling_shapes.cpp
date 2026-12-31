@@ -841,11 +841,6 @@ public:
     char m_unk0x04[0x318 - 4];
 };
 
-// STUB: KNIGHTRIDER 0x0050f590
-CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
-{
-}
-
 class CUnkRecord {
 public:
     CUnkRecord(); // small_defaults.cpp

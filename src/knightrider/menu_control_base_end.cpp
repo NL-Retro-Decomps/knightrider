@@ -100,6 +100,7 @@ struct CUnkControlParts {
 struct CUnkControlNumbers {
     ~CUnkControlNumbers()
     {
+        DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
@@ -131,7 +132,7 @@ struct CUnkControlTargetPointer {
         if (m_proxy.Get() && m_proxy->m_object) {
             CUnkControlTarget* object = m_proxy->m_object;
             if (object->m_proxy && object->m_proxy->Refs() - 1 == 1) {
-                object->Delete(1);
+                object->Delete(object->m_proxy->Refs() - 1);
             }
         }
     }
