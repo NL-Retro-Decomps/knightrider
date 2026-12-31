@@ -136,9 +136,17 @@ void CUnkCorners::Unk0x004d6f90(
     *p_fourth = m_fourth;
 }
 
+// One member, given by its constructor (0x004c5880, table_lookups.cpp).
+class CUnk0x004c5880 {
+public:
+    CUnk0x004c5880(int p_value);
+
+    int m_unk0x00;
+};
+
 class CUnkSets {
 public:
-    bool Unk0x004b7250(int p_value, int p_set);
+    bool Unk0x004b7250(CUnk0x004c5880 p_value, int p_set);
 
     char m_unk0x00[0x0c];
     DaviArray<int> m_sets[1]; // 0x0c
@@ -146,13 +154,13 @@ public:
 
 // Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x004b7250
-bool CUnkSets::Unk0x004b7250(int p_value, int p_set)
+bool CUnkSets::Unk0x004b7250(CUnk0x004c5880 p_value, int p_set)
 {
     DaviArray<int>& set = m_sets[p_set];
     int found = -1;
     int last = set.Count() - 1;
     for (int i = 0; i <= last; i++) {
-        if (set[i] == p_value) {
+        if (set[i] == p_value.m_unk0x00) {
             found = i;
             break;
         }

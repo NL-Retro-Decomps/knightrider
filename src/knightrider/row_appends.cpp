@@ -5,7 +5,13 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-struct CUnkRowEntry;
+// One member, given by its constructor (0x004c5880, table_lookups.cpp).
+class CUnk0x004c5880 {
+public:
+    CUnk0x004c5880(int p_value);
+
+    int m_unk0x00;
+};
 
 // As DaviArray, with everything put in place.
 template <class T>
@@ -37,16 +43,36 @@ struct CUnkGrownRow {
     int m_capacity; // 0x08
 };
 
+template <class T>
+class DaviArray;
+
+class CDaviIniFile;
+
+// The linker kept this copy for all rows of pointers.
+template <>
+class DaviArray<CDaviIniFile*> {
+public:
+    void Add(CDaviIniFile* const& p_item);
+
+    CUnkGrownRow<CDaviIniFile*> m_row; // 0x00
+};
+
+// FUNCTION: KNIGHTRIDER 0x00517fb0
+void DaviArray<CDaviIniFile*>::Add(CDaviIniFile* const& p_item)
+{
+    m_row.Add(p_item);
+}
+
 class CUnkEntryRows {
 public:
-    bool Unk0x004b71b0(CUnkRowEntry* p_entry, int p_row);
+    bool Unk0x004b71b0(CUnk0x004c5880 p_entry, int p_row);
 
     char m_unk0x00[0x0c];
-    CUnkGrownRow<CUnkRowEntry*> m_rows[1]; // 0x0c
+    CUnkGrownRow<CUnk0x004c5880> m_rows[1]; // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b71b0
-bool CUnkEntryRows::Unk0x004b71b0(CUnkRowEntry* p_entry, int p_row)
+bool CUnkEntryRows::Unk0x004b71b0(CUnk0x004c5880 p_entry, int p_row)
 {
     m_rows[p_row].Add(p_entry);
     return true;

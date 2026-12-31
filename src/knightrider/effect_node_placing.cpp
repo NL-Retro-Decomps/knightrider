@@ -53,9 +53,11 @@ public:
     CUnkColourData* m_data; // 0xe8
 };
 
+extern int g_unk0x0065d0b0; // kind_and_state_steps.cpp: a type
+
 static inline CUnkSceneNode* CastNode(CUnkSceneNode* p_node)
 {
-    return p_node ? (p_node->IsKindOf(reinterpret_cast<const void*>(0x65d0b0)) ? p_node : 0) : 0;
+    return p_node ? (p_node->IsKindOf(&g_unk0x0065d0b0) ? p_node : 0) : 0;
 }
 
 class CUnkEffectHolder {

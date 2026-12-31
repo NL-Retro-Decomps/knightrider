@@ -5183,11 +5183,6 @@ float CUnkSpeedSource::Unk0x004ffc30()
     return (*m_shown)->m_speed;
 }
 
-class CLeaf0x00490050 {
-public:
-    CLeaf0x00490050* Unk0x00490050(class CRefCounted* p_unk); // leaf_getters_100c.cpp
-};
-
 class CUnkSceneNode {
 public:
     virtual ~CUnkSceneNode();

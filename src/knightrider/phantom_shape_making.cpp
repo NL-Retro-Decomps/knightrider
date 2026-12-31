@@ -39,7 +39,8 @@ struct CUnkShapeSource {
 struct CUnkShapeTarget {
     char m_unk0x00[0x18];
     CUnkShapeSource* m_source; // 0x18
-    char m_unk0x1c[0x50 - 0x1c];
+    char m_unk0x1c[0x2c - 0x1c];
+    CUnkShapeTurn m_startTurn; // 0x2c
     CUnkShapeVector m_centre; // 0x50
     char m_unk0x5c[0x60 - 0x5c];
     CUnkShapeTurn m_turn;    // 0x60
@@ -47,6 +48,14 @@ struct CUnkShapeTarget {
 };
 
 struct CUnkShapeOwner {
+    CUnkShapeTarget* Target() const
+    {
+        if (m_hasTarget) {
+            return m_target;
+        }
+        return 0;
+    }
+
     char m_unk0x00[0x94];
     bool m_hasTarget;          // 0x94
     CUnkShapeTarget* m_target; // 0x98
@@ -60,15 +69,30 @@ public:
     virtual void v0c();
     virtual void v10();
     virtual void Unk0x14(const CUnkShapeVector* p_place, const CUnkShapeTurn* p_turn);
+    virtual void v18();
+    virtual void Unk0x1c(int p_unk, const CUnkShapeVector* p_centre);
 };
 
-CUnkMade* __stdcall Unk0x004d0f50(int p_kind, int p_unk0, int p_unk1); // sound_sources_and_lookups.cpp
+// sound_sources_and_lookups.cpp
+class CUnkShapeWorld {
+public:
+    CUnkMade* Unk0x004d0ee0(const DaviString& p_name);
+    CUnkMade* Unk0x004d0f50(const DaviString& p_name, int p_unk0, int p_unk1);
+};
+
+struct CUnkShapeLevel {
+    CUnkShapeWorld* World() const { return m_world; }
+
+    char m_unk0x00[0x40];
+    CUnkShapeWorld* m_world; // 0x40
+};
 
 class CUnkShapeMaker {
 public:
-    void Unk0x004bbf20(void* p_world);
+    void Unk0x004bbf20(void* p_level);
+    void Unk0x004c0860(void* p_level);
 
-    CUnkShapeTarget* Target() const { return m_owner->m_hasTarget ? m_owner->m_target : 0; }
+    CUnkShapeTarget* Target() const { return m_owner->Target(); }
 
     char m_unk0x00[4];
     CUnkShapeOwner* m_owner; // 0x04
@@ -79,12 +103,12 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004bbf20
-void CUnkShapeMaker::Unk0x004bbf20(void* p_world)
+void CUnkShapeMaker::Unk0x004bbf20(void* p_level)
 {
     CUnkShapeTarget* target = Target();
     {
         DaviString name("RealObject");
-        m_made = Unk0x004d0f50(reinterpret_cast<int>(&name), m_unk0x0c, reinterpret_cast<int>(&target->m_centre));
+        m_made = static_cast<CUnkShapeLevel*>(p_level)->World()->Unk0x004d0f50(name, m_unk0x0c, reinterpret_cast<int>(&target->m_centre));
     }
 
     CUnkShapeSource* source = target->m_source;
@@ -94,6 +118,18 @@ void CUnkShapeMaker::Unk0x004bbf20(void* p_world)
             m_made->Unk0x14(&Target()->m_place, &Target()->m_turn);
         }
     }
+}
+
+// The same for a vehicle, which is always put in place.
+// FUNCTION: KNIGHTRIDER 0x004c0860
+void CUnkShapeMaker::Unk0x004c0860(void* p_level)
+{
+    {
+        DaviString name("VehicleObject");
+        m_made = static_cast<CUnkShapeLevel*>(p_level)->World()->Unk0x004d0ee0(name);
+    }
+    m_made->Unk0x1c(m_unk0x0c, &Target()->m_centre);
+    m_made->Unk0x14(&Target()->m_centre, &Target()->m_startTurn);
 }
 
 // STUB: KNIGHTRIDER 0x005b2be0

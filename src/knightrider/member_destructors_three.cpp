@@ -184,9 +184,22 @@ DaviNiSceneColorMorpherData::CGeomElement::CGeomElement(CDaviRCPtr<CUnkColorKeys
 // SYNTHETIC: KNIGHTRIDER 0x004ac7b0
 // DaviNiSceneColorMorpherData::CGeomElement::`scalar deleting destructor'
 
+struct CRefCounted;
+
+// A counted pointer.
+class CLeaf0x00490050 {
+public:
+    CLeaf0x00490050(CRefCounted* p_unk); // leaf_getters_100c.cpp
+
+    CRefCounted* m_object;
+};
+
+// VTABLE: KNIGHTRIDER 0x00612c3c
 class CShadowSkin : public CDaviRC {
 public:
     CShadowSkin();
+
+    bool Unk0x004b26a0(CRefCounted* p_node);
 
     DaviArray<int> m_unk0x08;
     CDaviRCPtr<CUnkCounted> m_unk0x14;
@@ -198,3 +211,27 @@ CShadowSkin::CShadowSkin()
 
 // SYNTHETIC: KNIGHTRIDER 0x004b2810
 // CShadowSkin::`scalar deleting destructor'
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004b26a0
+bool CShadowSkin::Unk0x004b26a0(CRefCounted* p_node)
+{
+    return false;
+}
+
+// STUB: KNIGHTRIDER 0x004b3000
+void Unk0x004b3000(CLeaf0x00490050 p_node, CShadowSkin* p_skin, int p_unk0, int p_unk1)
+{
+}
+#pragma auto_inline(on)
+
+// Makes the shadow of a node. LIKELY the second call looks further when the node itself gives nothing.
+// FUNCTION: KNIGHTRIDER 0x004b27b0
+CShadowSkin* Unk0x004b27b0(CRefCounted* p_node, int p_unk)
+{
+    CShadowSkin* skin = new CShadowSkin;
+    if (!skin->Unk0x004b26a0(p_node)) {
+        Unk0x004b3000(p_node, skin, p_unk, 0);
+    }
+    return skin;
+}

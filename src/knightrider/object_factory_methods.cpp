@@ -94,6 +94,7 @@ class CDGOOverlayElementAnimable : public CDaviGameObject {};
 class CDGOOverlayElementAnimableText : public CDGOOverlayElementAnimable {
 public:
     void Unk0x004a1650(CDaviIniFile* p_file);
+    IniSection* Unk0x004a12d0(CDaviIniFile*& p_file, DaviString p_section, bool& p_made);
 
     char m_unk0x04[0xe8 - 0x04];
     CUnkTextNode m_unk0xe8; // 0xe8
@@ -231,8 +232,43 @@ void CUnkTextNode::Unk0x004a3f20(CDaviGameState* p_node)
 {
 }
 
-// STUB: KNIGHTRIDER 0x004a1650
+// STUB: KNIGHTRIDER 0x004a12d0
+IniSection* CDGOOverlayElementAnimableText::Unk0x004a12d0(CDaviIniFile*& p_file, DaviString p_section, bool& p_made)
+{
+    return 0;
+}
+
+// Only for one virtual call of an element.
+class CUnkViewAt0x40 {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void Unk0x40(IniSection* p_section);
+};
+
+// Reads the properties. When the file was made for it, it goes again.
+// FUNCTION: KNIGHTRIDER 0x004a1650
 void CDGOOverlayElementAnimableText::Unk0x004a1650(CDaviIniFile* p_file)
 {
+    bool made = false;
+    IniSection* section = Unk0x004a12d0(p_file, "Properties", made);
+    reinterpret_cast<CUnkViewAt0x40*>(this)->Unk0x40(section);
+    if (made) {
+        delete p_file;
+    }
 }
 #pragma auto_inline(on)
