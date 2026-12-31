@@ -16,8 +16,23 @@ struct CUnkTriple32 {
     int m_unk0x08;
 };
 
+// The growth rule as the original has it in this row.
+template <>
+inline int DaviArray<CUnkPair32>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x0fffffff) {
+        capacity = 0x0fffffff;
+    }
+    return capacity;
+}
+
 // TEMPLATE: KNIGHTRIDER 0x005188e0
 // DaviArray<CUnkPair32>::Reserve
+
+// TEMPLATE: KNIGHTRIDER 0x0043cb40
+// DaviArray<CUnkPair32>::Insert
 template class DaviArray<CUnkPair32>;
 
 // TEMPLATE: KNIGHTRIDER 0x004fb510

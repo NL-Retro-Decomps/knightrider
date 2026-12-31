@@ -56,15 +56,15 @@ CUnkScaleSet::CUnkScaleSet()
 }
 
 struct CUnkThree {
-    CUnkThree(int p_a, int p_b, int p_c);
+    CUnkThree(float p_a, float p_b, float p_c);
 
-    int m_a;
-    int m_b;
-    int m_c;
+    float m_a;
+    float m_b;
+    float m_c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0041fcd0
-CUnkThree::CUnkThree(int p_a, int p_b, int p_c)
+CUnkThree::CUnkThree(float p_a, float p_b, float p_c)
 {
     m_a = p_a;
     m_b = p_b;
