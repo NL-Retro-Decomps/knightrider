@@ -300,6 +300,10 @@ void CUnkValueListeners::Unk0x0049dcc0(int p_value)
     }
 }
 
+// The guard byte of the limit below. The compiler gives it this name.
+// GLOBAL: KNIGHTRIDER 0x0065bc98
+// ?$S1@?1??Unk0x00501240@@YAHPBM@Z@4EA
+
 // Whether a point on the flat lies outside a small circle.
 // FUNCTION: KNIGHTRIDER 0x00501240
 int Unk0x00501240(const float* p_point)
