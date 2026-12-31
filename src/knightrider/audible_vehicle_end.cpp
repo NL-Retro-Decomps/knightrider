@@ -87,11 +87,75 @@ struct CUnkAudibleSounds : public DaviArray<CUnkAudibleSound*> {
     }
 };
 
-struct CUnkAudibleRow {
-    ~CUnkAudibleRow();
+class CUnkVehiclePart {
+public:
+    ~CUnkVehiclePart(); // short_destructors.cpp
 
-    char m_unk0x00[0x20];
+    int m_unk0x00[3];
 };
+
+// Its destructor is the compiler's own.
+struct CUnkPartGroup {
+    CUnkVehiclePart m_unk0x00;
+    CUnkVehiclePart m_unk0x0c;
+    CUnkVehiclePart m_unk0x18;
+    CUnkVehiclePart m_unk0x24;
+    CUnkVehiclePart m_unk0x30;
+    CUnkVehiclePart m_unk0x3c;
+    CUnkVehiclePart m_unk0x48;
+    CUnkVehiclePart m_unk0x54;
+    CUnkVehiclePart m_unk0x60;
+    CUnkVehiclePart m_unk0x6c;
+    CUnkVehiclePart m_unk0x78;
+    CUnkVehiclePart m_unk0x84;
+    CUnkVehiclePart m_unk0x90;
+    CUnkVehiclePart m_unk0x9c;
+    CUnkVehiclePart m_unk0xa8;
+    CUnkVehiclePart m_unk0xb4;
+    int m_unk0xc0[6];
+};
+
+// Its destructor is the compiler's own too.
+struct CUnkPartGroups {
+    DaviArray<CUnkPartGroup> m_groups; // 0x00
+    int m_unk0x0c;
+    DaviString m_unk0x10; // 0x10
+    DaviString m_unk0x14; // 0x14
+    int m_unk0x18[2];
+};
+
+// SYNTHETIC: KNIGHTRIDER 0x00518dc0
+// CUnkPartGroups::`scalar deleting destructor'
+
+// The program calls the destructor of a group here: it lies further in than the compiler puts code in place.
+// These steps stand for the calls in between; they are ours.
+inline void DestroyGroups0(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~CUnkPartGroups();
+    }
+}
+inline void DestroyGroups1(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    DestroyGroups0(p_from, p_end);
+}
+inline void DestroyGroups2(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    DestroyGroups1(p_from, p_end);
+}
+inline void DestroyGroups3(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    DestroyGroups2(p_from, p_end);
+}
+inline void DestroyGroups4(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    DestroyGroups3(p_from, p_end);
+}
+template <>
+inline void DestroyItems<CUnkPartGroups>(CUnkPartGroups* p_from, CUnkPartGroups* p_end)
+{
+    DestroyGroups4(p_from, p_end);
+}
 
 class CAudibleVehicleEngine {
 public:
@@ -141,7 +205,7 @@ public:
     void* m_block; // 0x30
     char m_unk0x34[0x8];
     CAudibleVehicleEngine m_engine;    // 0x3c
-    DaviArray<CUnkAudibleRow> m_rows;  // 0xbc
+    DaviArray<CUnkPartGroups> m_rows;  // 0xbc
     char m_unk0xc8[0xd8 - 0xc8];
     DaviArray<IniEntry*> m_first;  // 0xd8
     DaviArray<IniEntry*> m_second; // 0xe4
