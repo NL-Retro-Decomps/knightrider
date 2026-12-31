@@ -17,13 +17,3 @@ void CDaviMenuNode::Unk0x004a10c0()
     m_pCounted.Clear();
     Unk0x004b7330();
 }
-
-// The callee is not decompiled yet; keep the call so the function shape matches.
-#pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x004b7330
-void CDaviGameObject::Unk0x004b7330()
-{
-}
-
-#pragma auto_inline(on)

@@ -168,14 +168,6 @@ public:
     bool m_collects;
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048f0b0
-int CUnkHullPartRow::Unk0x0048f0b0(CDaviGameState* p_node)
-{
-    return 0;
-}
-#pragma auto_inline(on)
-
 // An object that rests is taken off the list of what moves.
 // FUNCTION: KNIGHTRIDER 0x004be160
 CEffectPhysics* CDaviGameObjectWithPhysicsType::Unk0x004be160(CDaviRCPtr<CDaviGameState> p_state,

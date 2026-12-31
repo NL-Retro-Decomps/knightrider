@@ -3,6 +3,7 @@
 
 #include "davi_array.h"
 #include "davi_rc.h"
+#include "davi_rc_ptr.h"
 
 class CDaviMenuControl {
 public:
@@ -70,10 +71,7 @@ public:
     void Unk0x0049cc60(int p_value);
 
     char m_unk0x00[0x08];
-    CDaviMenuControlSlider* Slider() const
-    {
-        return dynamic_cast<CDaviMenuControlSlider*>(m_control);
-    }
+    CDaviMenuControl* Control() const { return m_control; }
 
     CDaviMenuControl* m_control; // 0x08
 };
@@ -83,23 +81,22 @@ public:
     CDaviMenuAnimationSliderRef(CUnkSliderItem* p_item, int p_unk0x14, int p_unk0x18, int p_unk0x1c, bool p_unk0x0c,
         bool p_unk0x0d, bool p_unk0x0e)
         : CDaviMenuAnimationRef(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_item(p_item), m_unk0x14(p_unk0x14),
-          m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_unk0x20(0), m_slider(0)
+          m_unk0x18(p_unk0x18), m_unk0x1c(p_unk0x1c), m_slider(0)
     {
-        m_slider = p_item->Slider();
+        m_slider = dynamic_cast<CDaviMenuControlSlider*>(p_item->Control());
     }
 
     CUnkSliderItem* m_item;      // 0x10
     int m_unk0x14;                              // 0x14
     int m_unk0x18;                              // 0x18
     int m_unk0x1c;                              // 0x1c
-    int m_unk0x20;                              // 0x20
+    CDaviRCPtr<CDaviRC> m_unk0x20;              // 0x20
     CDaviMenuControlSlider* m_slider; // 0x24
 };
 
 // VTABLE: KNIGHTRIDER 0x00612090
 // class CDaviMenuAnimationSliderRef
 
-// Does not match yet: a few registers and the place of one push differ.
 // FUNCTION: KNIGHTRIDER 0x0049cb40
 void CUnkSliderItem::Unk0x0049cb40(int p_value)
 {
@@ -114,7 +111,6 @@ void CUnkSliderItem::Unk0x0049cb40(int p_value)
     }
 }
 
-// Does not match yet: a few registers and the place of one push differ.
 // FUNCTION: KNIGHTRIDER 0x0049cc60
 void CUnkSliderItem::Unk0x0049cc60(int p_value)
 {
