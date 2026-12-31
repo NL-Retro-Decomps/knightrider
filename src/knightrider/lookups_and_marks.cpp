@@ -374,11 +374,47 @@ public:
 extern int g_unk0x0065cdb0; // name_links.cpp: the type records
 extern int g_unk0x0065cea8;
 
-CUnkRttiObject* Unk0x0048e630(int p_unk0, int p_unk1, int p_unk2);
+extern int g_unk0x0065c958;
 
-// STUB: KNIGHTRIDER 0x0048e630
+class CUnkKindObject;
+CUnkKindObject* Unk0x0048e5a0(CUnkKindObject* p_object, const char* p_name, int p_exact); // leaf_methods_three.cpp
+
+int CompareText(const char* p_a, const char* p_b, int p_exact);
+
+struct CUnkRttiBranch {
+    char m_unk0x00[0xe4];
+    CUnkKindObject** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_count; // 0xec
+};
+
+inline CUnkRttiObject* AsKind(CUnkRttiObject* p_object, const void* p_type)
+{
+    return p_object ? (p_object->IsKindOf(static_cast<const CUnkRttiType*>(p_type)) ? p_object : 0) : 0;
+}
+
+// Looks for a name in a node and in what is below it.
+// FUNCTION: KNIGHTRIDER 0x0048e630
 CUnkRttiObject* Unk0x0048e630(int p_unk0, int p_unk1, int p_unk2)
 {
+    CUnkRttiObject* object = AsKind(reinterpret_cast<CUnkRttiObject*>(p_unk0), &g_unk0x0065c958);
+    const char* name = reinterpret_cast<const char*>(p_unk1);
+    if (object) {
+        if (!CompareText(reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(object)->Unk0x004820c0()),
+                name, p_unk2)) {
+            return object;
+        }
+        CUnkRttiBranch* branch = reinterpret_cast<CUnkRttiBranch*>(AsKind(object, &g_unk0x0065cdb0));
+        if (branch) {
+            for (unsigned int i = 0; i < branch->m_count; i++) {
+                CUnkKindObject* child = branch->m_children[i];
+                CUnkKindObject* found = Unk0x0048e5a0(child, name, p_unk2);
+                if (found) {
+                    return reinterpret_cast<CUnkRttiObject*>(found);
+                }
+            }
+        }
+    }
     return 0;
 }
 

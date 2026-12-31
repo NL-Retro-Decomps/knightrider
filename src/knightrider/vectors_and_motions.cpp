@@ -1,0 +1,330 @@
+// Small sums with vectors of the vehicles, the effects and the camera. CPhysicalControllerMotion and CRayCastWheelInfo are
+// the game's names (from its RTTI), the others are ours.
+
+#include <math.h>
+
+extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
+
+struct CUnkVector3 {
+    CUnkVector3() {}
+    CUnkVector3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    CUnkVector3 operator+(const CUnkVector3& p_other) const
+    {
+        return CUnkVector3(m_x + p_other.m_x, m_y + p_other.m_y, m_z + p_other.m_z);
+    }
+    CUnkVector3 operator-(const CUnkVector3& p_other) const
+    {
+        return CUnkVector3(m_x - p_other.m_x, m_y - p_other.m_y, m_z - p_other.m_z);
+    }
+    CUnkVector3 operator*(float p_scale) const { return CUnkVector3(m_x * p_scale, m_y * p_scale, m_z * p_scale); }
+    void operator+=(const CUnkVector3& p_other)
+    {
+        m_x += p_other.m_x;
+        m_y += p_other.m_y;
+        m_z += p_other.m_z;
+    }
+    float Length() const { return static_cast<float>(sqrt(m_x * m_x + m_y * m_y + m_z * m_z)); }
+
+    float m_x; // 0x00
+    float m_y; // 0x04
+    float m_z; // 0x08
+};
+
+template <class T>
+inline const T& Larger(const T& p_a, const T& p_b)
+{
+    return p_a < p_b ? p_b : p_a;
+}
+
+struct CUnkBall {
+    CUnkBall(const CUnkVector3& p_centre, float p_radius) : m_centre(p_centre), m_radius(p_radius) {}
+
+    CUnkVector3 m_centre; // 0x00
+    float m_radius;       // 0x0c
+};
+
+// The ball around two points, with some room.
+// FUNCTION: KNIGHTRIDER 0x004ed650
+CUnkBall Unk0x004ed650(const CUnkVector3& p_from, const CUnkVector3& p_to)
+{
+    CUnkVector3 centre = (p_from + p_to) * 0.5f;
+    float radius = (p_from - p_to).Length() * 0.5f;
+    float tenth = radius;
+    tenth *= g_unk0x0060f730;
+    float room = Larger(tenth, 50.0f);
+    return CUnkBall(centre, radius + room);
+}
+
+float Unk0x004de9a0(float p_from, float p_to); // driver_settings.cpp
+
+struct CUnkEmitSettings {
+    char m_unk0x00[0x18];
+    float m_share; // 0x18
+    char m_unk0x1c[0x54 - 0x1c];
+    float m_slowest; // 0x54
+    float m_fastest; // 0x58
+};
+
+class CUnkEmitPlace {
+public:
+    void Unk0x004f1070(void* p_place, void* p_unk, CUnkVector3* p_speed);
+};
+
+class CUnkEmitter {
+public:
+    void Unk0x004f1dc0(void* p_unk, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings);
+    CUnkVector3 Unk0x004f1730();
+
+    char m_unk0x00[0x3c];
+    int m_place; // 0x3c
+    char m_unk0x40[0x84 - 0x40];
+    CUnkEmitPlace* m_source; // 0x84
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004f1070
+void CUnkEmitPlace::Unk0x004f1070(void* p_place, void* p_unk, CUnkVector3* p_speed)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004f1730
+CUnkVector3 CUnkEmitter::Unk0x004f1730()
+{
+    return CUnkVector3(0.0f, 0.0f, 0.0f);
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004f1dc0
+void CUnkEmitter::Unk0x004f1dc0(void* p_unk, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings)
+{
+    m_source->Unk0x004f1070(&m_place, p_unk, p_speed);
+    *p_speed = *p_speed * Unk0x004de9a0(p_settings->m_slowest, p_settings->m_fastest);
+    float share = p_settings->m_share;
+    *p_speed += Unk0x004f1730() * share;
+}
+
+// The engine's vectors and matrices.
+struct CUnkEngineAxis {
+    CUnkEngineAxis() {}
+    CUnkEngineAxis(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+    float m_unk0x0c;
+};
+
+class CUnkEngineMatrix {
+public:
+    CUnkEngineMatrix() {}
+    CUnkEngineMatrix(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second);
+    void Unk0x00445e20(const CUnkEngineAxis& p_from, CUnkEngineAxis& p_to) const;
+    float At(int p_row, int p_index) const { return m_rows[p_row][p_index]; }
+    void Column(int p_index, CUnkEngineAxis& p_to) const
+    {
+        p_to.m_x = At(0, p_index);
+        p_to.m_y = At(1, p_index);
+        p_to.m_z = At(2, p_index);
+    }
+
+    float m_rows[4][4];
+};
+
+class CUnkEngineTurn {
+public:
+    CUnkEngineTurn(const CUnkEngineMatrix& p_matrix);
+
+    float m_unk0x00[4];
+};
+
+class CUnkEngineBody {
+public:
+    void Unk0x0044a800(CUnkEngineMatrix& p_matrix) const;
+    void Unk0x0044b180(const CUnkEngineAxis& p_push, const CUnkEngineAxis& p_place);
+
+    char m_unk0x00[0x110];
+    CUnkEngineMatrix m_matrix; // 0x110
+};
+
+void Unk0x004d0980(CUnkVector3& p_vector); // tiny_methods2.cpp
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x004454e0
+// CUnkEngineMatrix::CUnkEngineMatrix
+
+CUnkEngineMatrix::CUnkEngineMatrix(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second)
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x00445e20
+// CUnkEngineMatrix::Unk0x00445e20
+
+void CUnkEngineMatrix::Unk0x00445e20(const CUnkEngineAxis& p_from, CUnkEngineAxis& p_to) const
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x004494a0
+// CUnkEngineTurn::CUnkEngineTurn
+
+CUnkEngineTurn::CUnkEngineTurn(const CUnkEngineMatrix& p_matrix)
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x0044a800
+// CUnkEngineBody::Unk0x0044a800
+
+void CUnkEngineBody::Unk0x0044a800(CUnkEngineMatrix& p_matrix) const
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x0044b180
+// CUnkEngineBody::Unk0x0044b180
+
+void CUnkEngineBody::Unk0x0044b180(const CUnkEngineAxis& p_push, const CUnkEngineAxis& p_place)
+{
+}
+#pragma auto_inline(on)
+
+class CUnkPushedObject {
+public:
+    void Unk0x004cccb0(const CUnkVector3& p_push, const CUnkVector3& p_place);
+
+    char m_unk0x00[0x0c];
+    CUnkEngineBody* m_body; // 0x0c
+};
+
+// FUNCTION: KNIGHTRIDER 0x004cccb0
+void CUnkPushedObject::Unk0x004cccb0(const CUnkVector3& p_push, const CUnkVector3& p_place)
+{
+    CUnkEngineMatrix matrix;
+    m_body->Unk0x0044a800(matrix);
+    CUnkVector3 push = p_push;
+    CUnkVector3 place = p_place;
+    Unk0x004d0980(push);
+    Unk0x004d0980(place);
+    CUnkEngineAxis enginePush(push.m_x, push.m_y, push.m_z);
+    CUnkEngineAxis enginePlace(place.m_x, place.m_y, place.m_z);
+    CUnkEngineAxis turned;
+    matrix.Unk0x00445e20(enginePush, turned);
+    m_body->Unk0x0044b180(turned, enginePlace);
+}
+
+class CPhysicalControllerMotion {
+public:
+    virtual void Unk0x004cc1d0(int p_unk0, int p_unk1);
+    void Unk0x00441780(const CUnkEngineTurn& p_turn);
+    void Unk0x004cc260(int p_unk0, int p_unk1);
+
+    char m_unk0x04[0x5c - 0x04];
+    CUnkEngineBody* m_body; // 0x5c
+    float m_angle;          // 0x60
+};
+
+#pragma auto_inline(off)
+// LIBRARY: KNIGHTRIDER 0x00441780
+// CPhysicalControllerMotion::Unk0x00441780
+
+void CPhysicalControllerMotion::Unk0x00441780(const CUnkEngineTurn& p_turn)
+{
+}
+
+// STUB: KNIGHTRIDER 0x004cc260
+void CPhysicalControllerMotion::Unk0x004cc260(int p_unk0, int p_unk1)
+{
+}
+#pragma auto_inline(on)
+
+// FUNCTION: KNIGHTRIDER 0x004cc1d0
+void CPhysicalControllerMotion::Unk0x004cc1d0(int p_unk0, int p_unk1)
+{
+    CUnkEngineAxis front;
+    CUnkEngineAxis up;
+    const CUnkEngineMatrix& at = m_body->m_matrix;
+    at.Column(1, front);
+    at.Column(2, up);
+    up.m_x = -static_cast<float>(sin(m_angle));
+    CUnkEngineMatrix matrix(front, 1, up);
+    CUnkEngineTurn turn(matrix);
+    Unk0x00441780(turn);
+    Unk0x004cc260(p_unk0, p_unk1);
+}
+
+class CRayCastWheelInfo {
+public:
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual bool IsTouching(); // vtable+0x14
+    const CUnkVector3& Place()
+    {
+        if (!m_unk0x11) {
+            Unk0x004d19e0();
+        }
+        return m_place;
+    }
+
+    char m_unk0x04[0x11 - 0x04];
+    bool m_unk0x11; // 0x11
+    char m_unk0x12[0x50 - 0x12];
+    CUnkVector3 m_place; // 0x50
+
+private:
+    void Unk0x004d19e0();
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x004d19e0
+void CRayCastWheelInfo::Unk0x004d19e0()
+{
+}
+#pragma auto_inline(on)
+
+struct CUnkTouchingCar {
+    char m_unk0x00[0xd8];
+    CRayCastWheelInfo* m_wheels[4]; // 0xd8
+};
+
+class CUnkSmokingCar {
+public:
+    CUnkVector3 Unk0x004290b0();
+
+    char m_unk0x00[0x9c];
+    CUnkTouchingCar* m_car; // 0x9c
+    int m_side;             // 0xa0
+    char m_unk0xa4[0x110 - 0xa4];
+    CUnkVector3 m_place; // 0x110
+};
+
+// FUNCTION: KNIGHTRIDER 0x004290b0
+CUnkVector3 CUnkSmokingCar::Unk0x004290b0()
+{
+    int back = 2;
+    int front = 0;
+    CUnkTouchingCar* car = m_car;
+    if (m_side == 2) {
+        back = 3;
+        front = 1;
+    }
+    int index = back;
+    bool touching = true;
+    if (!car->m_wheels[back]->IsTouching()) {
+        if (car->m_wheels[front]->IsTouching()) {
+            index = front;
+        }
+        else {
+            touching = false;
+        }
+    }
+    CUnkVector3 place;
+    if (touching) {
+        place = car->m_wheels[index]->Place();
+        m_place = place;
+    }
+    else {
+        place = m_place;
+    }
+    return place;
+}

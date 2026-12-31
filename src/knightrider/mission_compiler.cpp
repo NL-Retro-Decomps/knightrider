@@ -348,7 +348,7 @@ struct CUnkScriptSwitch {
 
 class CUnk0x00508cd0 {
 public:
-    void Unk0x00508cd0();
+    void Unk0x00508cd0(); // mission_state_steps.cpp
 };
 
 class CUnkScriptCompilerBox {
@@ -740,11 +740,6 @@ void CUnkScriptTargets::Unk0x0041dbd0(const DaviString& p_name, float p_progress
 const float* CUnkScriptValue::Unk0x00556d50()
 {
     return 0;
-}
-
-// STUB: KNIGHTRIDER 0x00508cd0
-void CUnk0x00508cd0::Unk0x00508cd0()
-{
 }
 
 // STUB: KNIGHTRIDER 0x00556910

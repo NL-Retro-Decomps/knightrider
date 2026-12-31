@@ -3,6 +3,7 @@
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
+#include "davi_string.h"
 
 #pragma auto_inline(off)
 
@@ -22,9 +23,12 @@ public:
     void Unk0x0041de70(void* p_unk); // leaf_getters_50f.cpp
 };
 
+struct CUnkPointerPlace;
+
 class CRaceMenuState {
 public:
     void Unk0x0051ca30(); // state_dispatchers.cpp
+    virtual void Unk0x0051cb90(const CUnkPointerPlace* p_place, int p_unk); // video_and_menu_states.cpp
 };
 
 class CUnkStateScreen {
@@ -151,9 +155,92 @@ CAppMenuManager* CMenuState::Unk0x0053bce0()
     return new CAppMenuManager(m_window, reinterpret_cast<CUnk0x0053c690*>(this)->Unk0x0053c690());
 }
 
-// STUB: KNIGHTRIDER 0x0053c380
+// The run-time type of the scene graph's objects, a chain up to the root.
+struct CUnkStateType {
+    const char* m_name;          // 0x00
+    const CUnkStateType* m_base; // 0x04
+};
+
+extern int g_unk0x0065cc58; // address_getters.cpp
+
+class CUnkShownNode {
+public:
+    virtual void Delete(int p_flags);
+    virtual const CUnkStateType* GetType() const;
+
+    bool IsType(const void* p_type) const
+    {
+        for (const CUnkStateType* type = GetType(); type; type = type->m_base) {
+            if (type == p_type) {
+                return true;
+            }
+        }
+        return false;
+    }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            Delete(1);
+        }
+    }
+
+    int m_refs; // 0x04
+    char m_unk0x08[0xfc - 0x08];
+    bool m_shown; // 0xfc
+};
+
+struct CUnkShownScreen {
+    char m_unk0x00[8];
+    CUnkShownNode* m_node; // 0x08
+};
+
+struct CUnkShownOwner {
+    char m_unk0x00[0x0c];
+    CUnkShownScreen* m_screen; // 0x0c
+};
+
+struct CUnkMenuPlace {
+    char m_unk0x00[8];
+    CUnkShownOwner* m_owner; // 0x08
+};
+
+inline CUnkShownNode* AsShown(CUnkShownNode* p_node)
+{
+    return p_node ? (p_node->IsType(&g_unk0x0065cc58) ? p_node : 0) : 0;
+}
+
+struct CUnkHeldNode {
+    CUnkHeldNode(CUnkShownNode* p_node) : m_node(p_node)
+    {
+        if (m_node) {
+            m_node->m_refs++;
+        }
+    }
+    ~CUnkHeldNode()
+    {
+        if (m_node) {
+            m_node->Release();
+        }
+    }
+
+    CUnkShownNode* m_node;
+};
+
+// The node of the pointer stays off meanwhile.
+// FUNCTION: KNIGHTRIDER 0x0053c380
 void CMenuState::Unk0x0053c380(int p_unk0, int p_unk1)
 {
+    CUnkHeldNode node = AsShown(reinterpret_cast<CUnkMenuPlace*>(p_unk0)->m_owner->m_screen->m_node);
+    bool shown;
+    if (node.m_node) {
+        shown = node.m_node->m_shown;
+        node.m_node->m_shown = false;
+    }
+    reinterpret_cast<CRaceMenuState*>(this)->CRaceMenuState::Unk0x0051cb90(
+        reinterpret_cast<const CUnkPointerPlace*>(p_unk0), p_unk1);
+    if (node.m_node) {
+        node.m_node->m_shown = shown;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053bd30
@@ -190,10 +277,80 @@ void CMenuState::Unk0x0053bd90(int p_key)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0053c200
-void CMenuState::Unk0x0053c200(int p_unk)
+class CUnkMenuSoundLoader : public CDaviRC {
+public:
+    bool Unk0x0053b660(const DaviString& p_folder, const DaviString& p_speechFolder); // menu_sound_loading.cpp
+};
+
+class CUnkSoundState {
+public:
+    void Unk0x0051cf90(int p_unk);
+    void Unk0x0053d790(int p_unk);
+    virtual void V00();
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual void V18();
+    virtual void V1c();
+    virtual void V20();
+    virtual void V24();
+    virtual void V28();
+    virtual void V2c();
+    virtual void V30();
+    virtual void V34();
+    virtual void V38();
+    virtual void V3c();
+    virtual void V40();
+    virtual void V44();
+    virtual void V48();
+    virtual void V4c();
+    virtual void V50();
+    virtual void V54();
+    virtual void V58();
+    virtual void V5c();
+    virtual void V60();
+    virtual void V64();
+    virtual void V68();
+    virtual void V6c();
+    virtual void V70();
+    virtual void V74();
+    virtual void V78();
+    virtual CUnkMenuSoundLoader* MakeSounds(int p_unk); // vtable+0x7c
+
+    char m_unk0x04[0x14 - 0x04];
+    bool m_unk0x14; // 0x14
+    char m_unk0x15[0x50 - 0x15];
+    CDaviRCPtr<CUnkMenuSoundLoader> m_soundLoader; // 0x50
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x0051cf90
+void CUnkSoundState::Unk0x0051cf90(int p_unk)
 {
 }
+
+// STUB: KNIGHTRIDER 0x0053d790
+void CUnkSoundState::Unk0x0053d790(int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0053c200
+void CMenuState::Unk0x0053c200(int p_unk)
+{
+    CUnkSoundState* state = reinterpret_cast<CUnkSoundState*>(this);
+    state->m_soundLoader = 0;
+    state->m_soundLoader = state->MakeSounds(p_unk);
+    state->Unk0x0051cf90(p_unk);
+    if (!state->m_unk0x14) {
+        state->Unk0x0053d790(p_unk);
+    }
+    state->m_soundLoader->Unk0x0053b660("SoundMenu", "SoundMenuLanguage");
+}
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0053c100
 void CMenuState::Unk0x0053c100(int p_unk)

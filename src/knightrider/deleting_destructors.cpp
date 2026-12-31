@@ -39,7 +39,7 @@ CVehicleDamageRegistration::~CVehicleDamageRegistration()
 
 class CDaviGameState : public CDaviObjectVirtual {
 public:
-    virtual ~CDaviGameState();
+    virtual ~CDaviGameState(); // base_state_and_trail.cpp
 
     int m_unk0x04;
     CDaviRCPtr<CDaviRC> m_unk0x08;
@@ -47,11 +47,6 @@ public:
     int m_unk0x10[2];
     DaviArray<DaviString> m_unk0x18;
 };
-
-// FUNCTION: KNIGHTRIDER 0x004be810
-CDaviGameState::~CDaviGameState()
-{
-}
 
 // VTABLE: KNIGHTRIDER 0x0061570c
 class CRaceMenuStateBase : public CDaviGameState {

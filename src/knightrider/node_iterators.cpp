@@ -245,3 +245,22 @@ void CDaviRaceChunkSystemIteratorStaticGeom::Unk0x00(CUnkOwnCounted* p_node, int
         }
     }
 }
+
+// VTABLE: KNIGHTRIDER 0x0060e5f0
+class CUnkCountIterator : public CDaviNiObjectIterator {
+public:
+    CUnkCountIterator(bool p_unk0x10, int p_unk0x14) : m_unk0x10(p_unk0x10), m_unk0x14(p_unk0x14), m_result(0) {}
+    virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk);
+
+    bool m_unk0x10; // 0x10
+    int m_unk0x14;  // 0x14
+    int m_result;   // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x00406c00
+int Unk0x00406c00(CLeaf0x00490050 p_node, int p_unk0, bool p_unk1)
+{
+    CUnkCountIterator iterator(p_unk1, p_unk0);
+    iterator.Unk0x00489910(p_node.m_object);
+    return iterator.m_result;
+}
