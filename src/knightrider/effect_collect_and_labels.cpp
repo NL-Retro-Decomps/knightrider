@@ -100,7 +100,6 @@ public:
     CUnkCallee0x00488630* m_label; // 0x0c
 };
 
-// Does not match yet: the label is read into another register.
 // FUNCTION: KNIGHTRIDER 0x0040b390
 void CUnkWarningLabel::Unk0x0040b390(const CUnkWarningSource* p_source)
 {

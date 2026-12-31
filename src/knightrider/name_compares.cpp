@@ -48,7 +48,6 @@ int CUnkKindTable::Unk0x0052a080(IniSection* p_section, void* p_unk)
 }
 #pragma auto_inline(on)
 
-// Does not match yet: the result is made a bool in another way.
 // FUNCTION: KNIGHTRIDER 0x0052a390
 bool CUnkSectionReader::Unk0x0052a390(IniSection* p_section)
 {

@@ -503,7 +503,6 @@ bool CLoadVisitor::Unk0x0052f7d0(CUnk0x005323b0* p_list)
     return true;
 }
 
-// Does not match yet (96%): the original passes the old flag to the last call in eax, ours in ecx.
 // FUNCTION: KNIGHTRIDER 0x0052f840
 bool CSaveVisitor::Unk0x0052f840(CUnk0x005323b0* p_list)
 {
@@ -512,7 +511,8 @@ bool CSaveVisitor::Unk0x0052f840(CUnk0x005323b0* p_list)
         p_list->Unk0x005323c0(false);
     }
     for (int i = 0; i < p_list->m_count; i++) {
-        m_archive->Unk0x004bf930(p_list->Item(i)->m_unk0x00);
+        int id = p_list->Item(i)->m_unk0x00;
+        m_archive->Unk0x004bf930(id);
         CUnkFlags* flags = p_list->Item(i);
         m_archive->Unk0x004bf920(flags->m_unk0x04 ? false : flags->m_unk0x05);
     }

@@ -5,10 +5,14 @@ struct CUnkRingOwner;
 class CUnkWaypointList;
 class CDaviGameObjectWaypoint;
 
-void* __stdcall Unk0x00526f00(const CUnkGridOwner* p_owner, int p_index);  // tiny_methods3.cpp
-bool __stdcall Unk0x00527260(const CUnkRingOwner* p_owner, int p_index);   // tiny_methods3.cpp
 CDaviGameObjectWaypoint* Unk0x00526590(CUnkWaypointList* p_list, int p_id); // scene_object_casts.cpp
 int Unk0x004de960(int p_from, int p_to);                                    // menu_pages_and_goal_steps.cpp
+
+class CUnkRoadChooser {
+public:
+    void* Unk0x00526f00(const CUnkGridOwner* p_owner, int p_index); // tiny_methods3.cpp
+    bool Unk0x00527260(const CUnkRingOwner* p_owner, int p_index);  // tiny_methods3.cpp
+};
 
 class CUnkAimer {
 public:
@@ -45,7 +49,7 @@ struct CUnkSpawnRequest {
 
 class CUnkPointPicker {
 public:
-    CDaviGameObjectWaypoint* Unk0x005270c0(CUnkSpawnRequest* p_request, int p_mode);
+    CDaviGameObjectWaypoint* Unk0x005270c0(int p_mode, CUnkSpawnRequest* p_request);
 
     char m_unk0x00[0x08];
     int m_from; // 0x08
@@ -53,16 +57,18 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x005270c0
-CDaviGameObjectWaypoint* CUnkPointPicker::Unk0x005270c0(CUnkSpawnRequest* p_request, int p_mode)
+CDaviGameObjectWaypoint* CUnkPointPicker::Unk0x005270c0(int p_mode, CUnkSpawnRequest* p_request)
 {
     CUnkRoadWorld* world = p_request->m_world;
     int count = world->m_road->m_ring->m_count;
-    int start = static_cast<CUnkAimer*>(Unk0x00526f00(reinterpret_cast<const CUnkGridOwner*>(p_request), 0))
+    int start = static_cast<CUnkAimer*>(reinterpret_cast<CUnkRoadChooser*>(this)->Unk0x00526f00(
+                                            reinterpret_cast<const CUnkGridOwner*>(p_request), 0))
                     ->Unk0x0050e020();
     int index = 0;
     bool forward = p_mode == 2 || p_mode == 0;
-    int step = p_mode == 2 || p_mode == 3;
-    bool ahead = p_request->m_world->m_rules->m_reversed ? forward : !forward;
+    bool both = p_mode == 2 || p_mode == 3;
+    int step = both ? 1 : 0;
+    bool ahead = p_request->m_world->m_rules->m_reversed == false ? forward : !forward;
     for (int i = m_from; i < m_to; i++) {
         if (ahead) {
             index = start + Unk0x004de960(m_from, m_to);
@@ -76,12 +82,15 @@ CDaviGameObjectWaypoint* CUnkPointPicker::Unk0x005270c0(CUnkSpawnRequest* p_requ
                 index += count;
             }
         }
-        if (Unk0x00527260(reinterpret_cast<const CUnkRingOwner*>(world), index)) {
+        if (reinterpret_cast<CUnkRoadChooser*>(this)->Unk0x00527260(
+                reinterpret_cast<const CUnkRingOwner*>(world), index)) {
             break;
         }
     }
-    if (!Unk0x00527260(reinterpret_cast<const CUnkRingOwner*>(world), index)) {
+    if (!reinterpret_cast<CUnkRoadChooser*>(this)->Unk0x00527260(
+                reinterpret_cast<const CUnkRingOwner*>(world), index)) {
         return 0;
     }
-    return Unk0x00526590(world->m_road->m_ring->m_points[index], step);
+    CUnkWaypointList* list = world->m_road->m_ring->m_points[index];
+    return Unk0x00526590(list, step);
 }

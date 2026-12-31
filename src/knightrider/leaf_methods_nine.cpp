@@ -37,8 +37,9 @@ void CUnkBend::Unk0x004ef240(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float angle = 3.14159265f - p_point.z / m_radius;
     p_out.x = p_point.x;
     float cosine = static_cast<float>(cos(angle));
+    float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.y = (cosine + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.y = (up + g_unk0x0060e420) * m_radius - cosine * height;
     p_out.z = sine * m_radius - sine * height;
 }
 
@@ -52,8 +53,9 @@ void CUnkBend::Unk0x004ef2d0(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float height = p_point.x;
     float angle = 3.14159265f - p_point.z / m_radius;
     float cosine = static_cast<float>(cos(angle));
+    float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.x = (cosine + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.x = (up + g_unk0x0060e420) * m_radius - cosine * height;
     p_out.y = p_point.y;
     p_out.z = sine * m_radius - sine * height;
 }
@@ -68,8 +70,9 @@ void CUnkBend::Unk0x004ef360(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float height = p_point.x;
     float angle = 3.14159265f - p_point.y / m_radius;
     float cosine = static_cast<float>(cos(angle));
+    float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.x = (cosine + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.x = (up + g_unk0x0060e420) * m_radius - cosine * height;
     p_out.y = sine * m_radius - sine * height;
     p_out.z = p_point.z;
 }

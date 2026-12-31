@@ -27,7 +27,8 @@ struct CUnkNamed0x00421e20 {
 void* CUnk0x00421e70::Unk0x00421e20(void* p_unk)
 {
     for (int i = 0; i < m_count; i++) {
-        if (m_items[i]->Name() == *static_cast<DaviString*>(p_unk)) {
+        CUnkNamed0x00421e20* item = m_items[i];
+        if (item->Name() == *static_cast<DaviString*>(p_unk)) {
             return m_items[i];
         }
     }

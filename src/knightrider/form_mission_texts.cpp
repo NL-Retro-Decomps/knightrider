@@ -98,8 +98,9 @@ void CFormSelectMission::Unk0x00547c40()
     CUnkRowSettings*& settings = *reinterpret_cast<CUnkRowSettings**>(reinterpret_cast<char*>(this) + 0x2c4);
     int* rows = settings->m_rows;
     for (int i = 0; i < rows[3]; i++) {
+        CUnkRowSettings* now = settings;
         CUnkMissionRow* row =
-            static_cast<CUnkMissionRow*>(reinterpret_cast<CUnk0x00439c70*>(&settings->m_rows)->Unk0x00439c70(i));
+            static_cast<CUnkMissionRow*>(reinterpret_cast<CUnk0x00439c70*>(&now->m_rows)->Unk0x00439c70(i));
         bool off = row->m_locked ? false : row->m_done;
         CUnkRowControl* control = reinterpret_cast<CUnkRowControl*>(Unk0x00547830(i));
         control->V8c(!off);

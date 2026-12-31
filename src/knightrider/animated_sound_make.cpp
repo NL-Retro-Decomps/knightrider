@@ -106,7 +106,8 @@ CUnkAnimatedSound* CEffectAnimatedSoundType::Unk0x004eb9d0(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
 {
     Unk0x004e9570(p_state.Get(), p_file);
-    CUnkAnimatedSound* sound = Create(DaviString::Format("EffectAnimatedSound%d", m_number));
+    int number = m_number;
+    CUnkAnimatedSound* sound = Create(DaviString::Format("EffectAnimatedSound%d", number));
     sound->Read(p_state.Get(), p_file);
     reinterpret_cast<CDaviGameObjectSPOSimWait*>(sound)->Unk0x004b7820(p_state.Get(), sound->m_unk0xcc);
     IniSection* section = p_file->FindSection("Sound");

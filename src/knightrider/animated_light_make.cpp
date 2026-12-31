@@ -103,7 +103,8 @@ CUnkAnimatedLight* CEffectAnimatedLightType::Unk0x004eb020(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
 {
     Unk0x004e9570(p_state.Get(), p_file);
-    CUnkAnimatedLight* light = Create(DaviString::Format("EffectAnimatedLight%d", m_number));
+    int number = m_number;
+    CUnkAnimatedLight* light = Create(DaviString::Format("EffectAnimatedLight%d", number));
     light->Read(p_state.Get(), p_file);
     IniSection* section = p_file->FindSection("LightEnableAnimation");
     if (section) {

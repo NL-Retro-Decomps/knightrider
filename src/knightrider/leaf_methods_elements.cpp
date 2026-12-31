@@ -135,8 +135,8 @@ struct CUnkOwner {
 // FUNCTION: KNIGHTRIDER 0x0041de40
 void Unk0x0041de40(CUnkOwner* p_owner)
 {
-    CLeaf0x00485c40* row = &p_owner->m_data->m_unk0x60->m_row;
-    int* found = reinterpret_cast<int*>(row->Unk0x00485c40());
+    CUnkRowHolder* data = p_owner->m_data->m_unk0x60;
+    int* found = reinterpret_cast<int*>(data->m_row.Unk0x00485c40());
     g_unk0x00659448 = reinterpret_cast<int>(found);
     g_unk0x00659444 = reinterpret_cast<int*>(found[2]);
 }
