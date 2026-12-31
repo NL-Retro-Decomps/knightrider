@@ -95,7 +95,7 @@ struct CUnkTimeItem {
 
 class CUnkTimeList {
 public:
-    bool Unk0x005319f0(int p_key, int p_time, int* p_found);
+    void Unk0x005319f0(int p_key, int p_time, int* p_found); // score_table_filling.cpp
     bool Unk0x005319b0(unsigned int p_time, int* p_index);
 
     char m_unk0x00[8];
@@ -155,7 +155,7 @@ class CUnkTimeTables {
 public:
     bool Unk0x00531f20(unsigned int p_time);
     bool Unk0x00531f40(int p_key, unsigned int p_time);
-    bool Unk0x00531f60(int p_key, int p_time);
+    void Unk0x00531f60(int p_key, int p_time);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00531f20
@@ -172,16 +172,10 @@ bool CUnkTimeTables::Unk0x00531f40(int p_key, unsigned int p_time)
         ->Unk0x005319b0(p_time, reinterpret_cast<int*>(&p_time));
 }
 
-// STUB: KNIGHTRIDER 0x005319f0
-bool CUnkTimeList::Unk0x005319f0(int p_key, int p_time, int* p_found)
-{
-    return false;
-}
-
 // FUNCTION: KNIGHTRIDER 0x00531f60
-bool CUnkTimeTables::Unk0x00531f60(int p_key, int p_time)
+void CUnkTimeTables::Unk0x00531f60(int p_key, int p_time)
 {
-    return reinterpret_cast<CUnkTimeList*>(reinterpret_cast<const CDaviIniFile*>(this)->SectionCount())
+    reinterpret_cast<CUnkTimeList*>(reinterpret_cast<const CDaviIniFile*>(this)->SectionCount())
         ->Unk0x005319f0(p_key, p_time, &p_time);
 }
 

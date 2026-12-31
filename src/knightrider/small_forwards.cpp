@@ -326,8 +326,60 @@ int CUnk0x004cbcd0::Unk0x0045b120()
     return 0x45b120;
 }
 
-// STUB: KNIGHTRIDER 0x0048dda0
+// The run-time type of the scene graph's objects, a chain up to the root.
+struct CUnkSceneType {
+    const char* m_name;          // 0x00
+    const CUnkSceneType* m_base; // 0x04
+};
+
+class CUnkSceneThing {
+public:
+    virtual void v00();
+    virtual const CUnkSceneType* GetType();
+};
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+extern int g_unk0x0065c958; // the type of the objects that have a name, of named_part_loading.cpp
+
+static inline bool IsSceneType(CUnkSceneThing* p_object, const void* p_type)
+{
+    for (const CUnkSceneType* type = p_object->GetType(); type; type = type->m_base) {
+        if (type == p_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkSceneThing* AsSceneType(const void* p_type, CUnkSceneThing* p_object)
+{
+    return p_object ? (IsSceneType(p_object, p_type) ? p_object : 0) : 0;
+}
+
+static inline const char* SceneNameOf(CUnkSceneThing* p_object)
+{
+    return reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_object)->Unk0x004820c0());
+}
+
+// FUNCTION: KNIGHTRIDER 0x0048dda0
 DaviString Unk0x0048dda0(void* p_node)
 {
-    return DaviString();
+    DaviString name;
+    CUnkSceneThing* named = AsSceneType(&g_unk0x0065c958, static_cast<CUnkSceneThing*>(p_node));
+    if (named) {
+        if (SceneNameOf(named)) {
+            name = SceneNameOf(named);
+        }
+        else {
+            name = DaviString::Format("<no name %p>", p_node);
+        }
+    }
+    else {
+        name = DaviString::Format("<not a NiObjectNet %p>", p_node);
+    }
+    return name;
 }
