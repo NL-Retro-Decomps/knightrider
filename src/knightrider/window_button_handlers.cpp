@@ -1080,12 +1080,6 @@ void CUnkButtonForm::Unk0x0053e570(CUnkFormItem* p_item, const DaviString& p_tex
     item->Unk0x8c(true);
 }
 
-// STUB: KNIGHTRIDER 0x00545da0
-CUnkFormItem* CUnkButtonForm::Unk0x00545da0(int p_index)
-{
-    return 0;
-}
-
 // FUNCTION: KNIGHTRIDER 0x004a6ff0
 void CUnkIntProperty::Unk0x004a6ff0(int p_value)
 {
