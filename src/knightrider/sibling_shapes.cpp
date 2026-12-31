@@ -1522,11 +1522,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ef920
 void CUnkDeformer::Unk0x004ef920(int p_unk)
 {
+    int count;
     if (V48()) {
-        int count = m_count;
+        count = m_count;
         for (int i = 0; i < count; i++) {
-            CUnkDeformedPart* part = m_parts[i];
             CUnkDeformValue value = m_values[i];
+            CUnkDeformedPart* part = m_parts[i];
             if (V4c(part->m_mesh->Count(), part->m_mesh->m_vertices, value)) {
                 part->m_mesh->m_flags |= 1;
             }
