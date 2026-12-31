@@ -103,6 +103,18 @@ struct CUnkParticle {
     char m_unk0x6c[0x70 - 0x6c];
 };
 
+// With the choice written as below, the inlined growth compares the count with one, as the original does.
+template <>
+inline int DaviArray<CUnkParticle*>::NextCapacity(int p_needed) const
+{
+    int extra = p_needed - m_count;
+    int capacity = m_count + (extra < m_count ? m_count : extra);
+    if (capacity > 0x1fffffff) {
+        capacity = 0x1fffffff;
+    }
+    return capacity;
+}
+
 class CUnkParticlePool {
 public:
     CUnkParticle* Unk0x004e4cd0();
@@ -113,6 +125,7 @@ public:
     int m_used; // 0xac
 };
 
+#pragma auto_inline(off)
 // Gives a particle that was handed back, or a new one.
 // FUNCTION: KNIGHTRIDER 0x004e4cd0
 CUnkParticle* CUnkParticlePool::Unk0x004e4cd0()
@@ -125,4 +138,29 @@ CUnkParticle* CUnkParticlePool::Unk0x004e4cd0()
     m_free.Remove(m_free.Count() - 1, 1);
     m_used++;
     return particle;
+}
+class CUnkParticleSource {
+public:
+    void Unk0x004e5b10(int p_unk);
+    void Unk0x004e5bf0(CUnkParticle* p_particle, int p_unk);
+
+    char m_unk0x00[0x6c];
+    CUnkParticlePool* m_pool; // 0x6c
+    char m_unk0x70[0x298 - 0x70];
+    DaviArray<CUnkParticle*> m_particles; // 0x298
+};
+
+// STUB: KNIGHTRIDER 0x004e5bf0
+void CUnkParticleSource::Unk0x004e5bf0(CUnkParticle* p_particle, int p_unk)
+{
+}
+#pragma auto_inline(on)
+
+// Sends out one more particle.
+// FUNCTION: KNIGHTRIDER 0x004e5b10
+void CUnkParticleSource::Unk0x004e5b10(int p_unk)
+{
+    CUnkParticle* particle = m_pool->Unk0x004e4cd0();
+    Unk0x004e5bf0(particle, p_unk);
+    m_particles.Add(particle);
 }

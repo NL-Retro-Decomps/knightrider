@@ -20,6 +20,11 @@
 // LIBRARY: KNIGHTRIDER 0x00559eca
 // __CIfmod
 
+// STRONGLY SUPPORTED: 0x0048e290 gives it the dot product of two directions of length one, and takes the result as
+// the angle between them.
+// LIBRARY: KNIGHTRIDER 0x00557f90
+// __CIacos
+
 // LIBRARY: KNIGHTRIDER 0x00559d61
 // __chmod
 

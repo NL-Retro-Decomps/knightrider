@@ -48,13 +48,7 @@ public:
     virtual bool V38();
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004bfea0
-CUnkCardData* Unk0x004bfea0(int p_unk)
-{
-    return 0;
-}
-#pragma auto_inline(on)
+CUnkCardData* Unk0x004bfea0(int p_unk); // memory_card_manager.cpp
 
 class CUnkCardSource {
 public:

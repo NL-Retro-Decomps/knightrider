@@ -3057,14 +3057,55 @@ void CUnkStarted::Unk0x00520580()
     reinterpret_cast<CAppGameObjectDedicated*>(this)->Unk0x004b7b40(false);
 }
 
+struct CUnkPiece;
+
+class CUnkPieceSink {
+public:
+    void Unk0x004b6d90(CUnkPiece* p_piece); // tiny_calls2.cpp
+};
+
+class CUnkEngineCore {
+public:
+    void Unk0x0044b010(const float* p_turn, const float* p_place, int p_unk);
+};
+
+class CUnkEngineMover {
+public:
+    void Unk0x004416e0(CUnkEngineCore* p_core, const float* p_turn, const float* p_place);
+    void Unk0x00441670(const float* p_place);
+};
+
+struct CUnkTimedHolder {
+    char m_unk0x00[0x0c];
+    CUnkEngineCore* m_core; // 0x0c
+};
+
+class CUnkEngineTurn;
+
+class CPhysicalControllerMotion {
+public:
+    void Unk0x00441780(const CUnkEngineTurn& p_turn); // vectors_and_motions.cpp
+};
+
 class CUnkTimed {
 public:
     void Unk0x0052b450(float* p_time);
     void Unk0x0052b370(int p_state);
 
-    char m_unk0x00[0x114];
-    float m_delay; // 0x114
-    char m_unk0x118[0x15c - 0x118];
+    char m_unk0x00[0x38];
+    CUnkPieceSink* m_sink; // 0x38
+    char m_unk0x3c[0xd8 - 0x3c];
+    CUnkTimedHolder* m_holder; // 0xd8
+    char m_unk0xdc[0x100 - 0xdc];
+    CUnkEngineMover* m_mover; // 0x100
+    int m_kind;               // 0x104
+    char m_unk0x108[0x114 - 0x108];
+    float m_delay;            // 0x114
+    bool m_jumps;             // 0x118
+    float m_unk0x11c[4];
+    float m_unk0x12c[4];
+    float m_unk0x13c[4];
+    float m_unk0x14c[4];
     int m_wanted;  // 0x15c
     int m_state;   // 0x160
     float m_since; // 0x164
@@ -3072,9 +3113,61 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052b370
+// LIBRARY: KNIGHTRIDER 0x0044b010
+// CUnkEngineCore::Unk0x0044b010
+
+void CUnkEngineCore::Unk0x0044b010(const float* p_turn, const float* p_place, int p_unk)
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x004416e0
+// CUnkEngineMover::Unk0x004416e0
+
+void CUnkEngineMover::Unk0x004416e0(CUnkEngineCore* p_core, const float* p_turn, const float* p_place)
+{
+}
+
+// LIBRARY: KNIGHTRIDER 0x00441670
+// CUnkEngineMover::Unk0x00441670
+
+void CUnkEngineMover::Unk0x00441670(const float* p_place)
+{
+}
+
+// Sends the object to its first or its second place.
+// FUNCTION: KNIGHTRIDER 0x0052b370
 void CUnkTimed::Unk0x0052b370(int p_state)
 {
+    if (!m_mover) {
+        return;
+    }
+    if (p_state == 0) {
+        if (m_jumps) {
+            m_holder->m_core->Unk0x0044b010(m_unk0x13c, m_unk0x11c, 0);
+        }
+        if (m_kind == 1) {
+            m_mover->Unk0x004416e0(m_holder->m_core, m_unk0x13c, m_unk0x11c);
+            reinterpret_cast<CPhysicalControllerMotion*>(m_mover)->Unk0x00441780(
+                *reinterpret_cast<const CUnkEngineTurn*>(m_unk0x13c));
+        }
+        else {
+            m_mover->Unk0x00441670(m_unk0x11c);
+        }
+    }
+    else {
+        if (m_kind == 1) {
+            m_mover->Unk0x004416e0(m_holder->m_core, m_unk0x14c, m_unk0x11c);
+            reinterpret_cast<CPhysicalControllerMotion*>(m_mover)->Unk0x00441780(
+                *reinterpret_cast<const CUnkEngineTurn*>(m_unk0x14c));
+        }
+        else {
+            m_mover->Unk0x00441670(m_unk0x12c);
+        }
+    }
+    m_state = p_state;
+    if (m_sink) {
+        m_sink->Unk0x004b6d90(reinterpret_cast<CUnkPiece*>(this));
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004be470
@@ -10317,16 +10410,22 @@ struct CUnkRevBox {
 
 class CUnkRevvingCar {
 public:
-    void Unk0x00429220(int p_first, int p_second, int p_third);
+    void Unk0x00429220(float p_first, int p_second, int p_third);
     void Unk0x00429150();
-    void Unk0x00428dd0(int p_first);
+    void Unk0x00428dd0(float p_first);
     void Unk0x004294b0(int p_second, int p_third);
     void Unk0x00428ce0();
 
-    char m_unk0x00[0x9c];
+    char m_unk0x00[0x60];
+    float m_turn; // 0x60
+    char m_unk0x64[0x68 - 0x64];
+    float m_turnScale; // 0x68
+    char m_unk0x6c[0x9c - 0x6c];
     CUnkRevBox* m_box; // 0x9c
     int m_state;       // 0xa0
-    char m_unk0xa4[0xc1 - 0xa4];
+    float m_angle;     // 0xa4
+    char m_unk0xa8[0xc0 - 0xa8];
+    bool m_stops;   // 0xc0
     bool m_running; // 0xc1
     char m_unk0xc2[0xc4 - 0xc2];
     int m_revs; // 0xc4
@@ -10338,20 +10437,78 @@ void CUnkRevvingCar::Unk0x00429150()
 {
 }
 
-// STUB: KNIGHTRIDER 0x00428dd0
-void CUnkRevvingCar::Unk0x00428dd0(int p_first)
+int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
+
+static inline float LimitedTurn(float p_value)
 {
+    return p_value > g_unk0x0060e420 ? g_unk0x0060e420 : (p_value < 0.0001f ? 0.0001f : p_value);
 }
+
+// Turns towards the angle whose cosine is given, and says when it is reached.
+// FUNCTION: KNIGHTRIDER 0x00428dd0
+void CUnkRevvingCar::Unk0x00428dd0(float p_first)
+{
+    float cosine = p_first;
+    if (m_state == 1) {
+        cosine = -p_first;
+    }
+    float difference = 0.0f;
+    int side = Unk0x004c5070(m_angle, (float) acos(cosine), 0.0f, &difference);
+    if (m_stops && (side == 0 || (m_state == 1 && side < 0) || (m_state == 2 && side > 0))) {
+        m_running = true;
+    }
+    float turn = LimitedTurn(difference * 0.63661975f);
+    turn *= side;
+    m_turn = turn * m_turnScale;
+}
+
+struct CUnkTurningBody {
+    char m_unk0x00[0x14];
+    float m_mass[3]; // 0x14
+    char m_unk0x20[0xb0 - 0x20];
+    float m_spin[3]; // 0xb0
+};
+
+struct CUnkTurnTimes {
+    float m_rate; // 0x00
+    float m_time; // 0x04
+};
 
 class CUnkRevSound {
 public:
-    void Unk0x004294e0(int p_second, int p_third);
+    void Unk0x004294e0(const CUnkTurnTimes* p_times, int p_third);
     void Unk0x004295a0(int p_second, int p_third);
+
+    char m_unk0x00[0x34];
+    float m_limits[3]; // 0x34
+    char m_unk0x40[0x50 - 0x40];
+    float m_slowing; // 0x50
+    char m_unk0x54[0x5c - 0x54];
+    CUnkTurningBody* m_body; // 0x5c
+    float m_turn;            // 0x60
 };
 
-// STUB: KNIGHTRIDER 0x004294e0
-void CUnkRevSound::Unk0x004294e0(int p_second, int p_third)
+// Slows the turning of the body and adds the wanted turn, both up to a limit.
+// Does not match yet: the original keeps the turn and the time on the floating point stack.
+// FUNCTION: KNIGHTRIDER 0x004294e0
+void CUnkRevSound::Unk0x004294e0(const CUnkTurnTimes* p_times, int p_third)
 {
+    CUnkTurningBody* body = m_body;
+    float turn = m_turn;
+    float slowing = -m_slowing;
+    float change[3];
+    change[0] = slowing * body->m_spin[0];
+    change[1] = slowing * body->m_spin[1] + turn;
+    change[2] = slowing * body->m_spin[2];
+    for (int i = 2; i >= 0; i--) {
+        float push = body->m_mass[i] * change[i];
+        if (fabs(push * p_times->m_time) >= m_limits[i]) {
+            change[i] = push * p_times->m_rate;
+        }
+    }
+    body->m_spin[0] += change[0];
+    body->m_spin[1] += change[1];
+    body->m_spin[2] += change[2];
 }
 
 // STUB: KNIGHTRIDER 0x004295a0
@@ -10362,13 +10519,13 @@ void CUnkRevSound::Unk0x004295a0(int p_second, int p_third)
 // FUNCTION: KNIGHTRIDER 0x004294b0
 void CUnkRevvingCar::Unk0x004294b0(int p_second, int p_third)
 {
-    reinterpret_cast<CUnkRevSound*>(this)->Unk0x004294e0(p_second, p_third);
+    reinterpret_cast<CUnkRevSound*>(this)->Unk0x004294e0(reinterpret_cast<const CUnkTurnTimes*>(p_second), p_third);
     reinterpret_cast<CUnkRevSound*>(this)->Unk0x004295a0(p_second, p_third);
 }
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00429220
-void CUnkRevvingCar::Unk0x00429220(int p_first, int p_second, int p_third)
+void CUnkRevvingCar::Unk0x00429220(float p_first, int p_second, int p_third)
 {
     Unk0x00429150();
     Unk0x00428dd0(p_first);

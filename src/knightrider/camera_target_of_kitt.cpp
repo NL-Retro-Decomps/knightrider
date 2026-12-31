@@ -245,3 +245,93 @@ void CUnkShownObject::Unk0x004e74f0(CDaviObjectWithRefProp* p_source)
     Unk0x004b7c90(false);
     Unk0x004b7820(m_loaded ? m_node : 0, 0);
 }
+
+class CDaviGameObject;
+
+// The reference as another file of the game takes it: here its end is a call.
+template <class T>
+class CDaviObjectPtr {
+public:
+    ~CDaviObjectPtr();
+
+    CDaviRCPtr<CFixedProperty> m_ref; // 0x00
+};
+
+typedef CDaviObjectPtr<CDaviGameObject> (CDaviObjectWithRefProp::*CUnkGetObjectPtr)();
+
+struct CUnkPlace;
+
+class CUnkPlaces {
+public:
+    CUnkPlace* Unk0x004b1690(const float* p_point, int p_kind) const; // leaf_methods_twelve.cpp
+
+    char m_unk0x00[8];
+    CUnkPlace** m_items; // 0x08
+};
+
+struct CUnkTrafficDriver {
+    char m_unk0x00[0xdc];
+    CUnkDrivenCar* m_car; // 0xdc
+};
+
+struct CUnkTrafficSlot {
+    char m_unk0x00[0x08];
+    CUnkTrafficDriver* m_driver; // 0x08
+};
+
+struct CUnkTrafficLevel {
+    char m_unk0x00[0x58];
+    CUnkPlaces* m_places; // 0x58
+    char m_unk0x5c[0x8c - 0x5c];
+    CUnkTrafficSlot** m_first; // 0x8c
+};
+
+struct CUnkTrafficContext {
+    char m_unk0x00[0x0c];
+    CUnkTrafficLevel* m_level; // 0x0c
+};
+
+class CGOCustomTrafficController {
+public:
+    void Unk0x00422e80(CUnkTrafficContext* p_context);
+
+    char m_unk0x00[0xcc];
+    float m_point[3]; // 0xcc
+    char m_unk0xd8[0xe0 - 0xd8];
+    CDaviRCPtr<CFixedProperty> m_car; // 0xe0
+    int m_unk0xe4;
+    int m_index;        // 0xe8
+    CUnkPlace* m_place; // 0xec
+    int m_kind;         // 0xf0
+};
+
+// Takes the car of the first driver, and the place on the road where the traffic starts.
+// FUNCTION: KNIGHTRIDER 0x00422e80
+void CGOCustomTrafficController::Unk0x00422e80(CUnkTrafficContext* p_context)
+{
+    CUnkTrafficLevel* level = p_context->m_level;
+    CDaviObjectWithRefProp* car =
+        reinterpret_cast<CDaviObjectWithRefProp*>((*level->m_first)->m_driver->m_car->m_vehicle);
+    if (!car) {
+        if (m_car.m_object) {
+            m_car.m_object->Release();
+        }
+        m_car.m_object = 0;
+    }
+    else {
+        CDaviRCPtr<CFixedProperty> found(
+            (car->*reinterpret_cast<CUnkGetObjectPtr>(&CDaviObjectWithRefProp::Unk0x004da710))().m_ref);
+        m_car = found;
+    }
+    CUnkPlace* place;
+    if (m_index < 0) {
+        int kind = m_kind;
+        CUnkPlaces* places = level->m_places;
+        place = places->Unk0x004b1690(m_point, kind);
+    }
+    else {
+        CUnkPlaces* places = level->m_places;
+        place = places->m_items[m_index];
+    }
+    m_place = place;
+}
