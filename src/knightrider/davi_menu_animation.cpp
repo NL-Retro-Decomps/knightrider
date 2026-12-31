@@ -22,7 +22,12 @@ public:
 class CDaviMenuControlField;
 class CDaviMenuAnimationRef;
 
-class CDaviMenuObject : public CDaviRC {};
+class CDaviMenuObject : public CDaviRC {
+public:
+    CDaviMenuObject(); // director_and_property_steps.cpp
+    // The same, put in place where the original does so; the argument is not used.
+    CDaviMenuObject(int) {}
+};
 
 // The copy of CopyItems (davi_array.h) for these pointers, which the growth below calls.
 #pragma auto_inline(off)
@@ -50,6 +55,9 @@ public:
         m_count++;
     }
 
+    // Grows as Add does, but with the Reserve of the row of pointers that the linker kept.
+    void AddThroughRow(CDaviMenuAnimationRef* p_ref);
+
     int NextCapacity(int p_added) const
     {
         int capacity = m_count + (p_added < m_count ? m_count : p_added);
@@ -74,6 +82,24 @@ public:
     int m_capacity;                  // 0x08
 };
 
+struct IniEntry;
+
+// The row of pointers whose Reserve the linker kept for all of them.
+template <>
+class DaviArray<IniEntry*> {
+public:
+    void Reserve(int p_capacity); // ini_file.cpp
+};
+
+inline void CUnkAnimationRefArray::AddThroughRow(CDaviMenuAnimationRef* p_ref)
+{
+    if (m_count + 1 > m_capacity) {
+        reinterpret_cast<DaviArray<IniEntry*>*>(this)->Reserve(NextCapacity(1));
+    }
+    new (m_items + m_count) CDaviMenuAnimationRef*(p_ref);
+    m_count++;
+}
+
 class CUnkMenuAnimation : public CDaviRC {
 public:
     void Add(CDaviMenuAnimationRef* p_ref);
@@ -86,6 +112,11 @@ public:
 class CDaviMenuAnimationRef : public CDaviMenuObject {
 public:
     CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
+        : CDaviMenuObject(0), m_animation(0), m_unk0x0c(p_unk0x0c), m_unk0x0d(p_unk0x0d), m_unk0x0e(p_unk0x0e)
+    {
+    }
+    // As above, but with a call of the constructor of the base.
+    CDaviMenuAnimationRef(bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e, int)
         : m_animation(0), m_unk0x0c(p_unk0x0c), m_unk0x0d(p_unk0x0d), m_unk0x0e(p_unk0x0e)
     {
     }
@@ -131,6 +162,10 @@ class CDaviMenuAnimationControlRef : public CDaviMenuAnimationRef {
 public:
     CDaviMenuAnimationControlRef(CUnkMenuPropertyOwner* p_control)
         : CDaviMenuAnimationRef(true, true, false), m_control(p_control)
+    {
+    }
+    CDaviMenuAnimationControlRef(CUnkMenuPropertyOwner* p_control, int)
+        : CDaviMenuAnimationRef(true, true, false, 0), m_control(p_control)
     {
     }
 
@@ -185,8 +220,8 @@ public:
     }
     ~NiPointer()
     {
-        if (m_object && --m_object->m_references == 0) {
-            delete m_object;
+        if (m_object) {
+            m_object->Release();
         }
     }
 
@@ -198,6 +233,13 @@ public:
     virtual ~NiNode();
 
     int m_references; // 0x04
+
+    void Release()
+    {
+        if (--m_references == 0) {
+            delete this;
+        }
+    }
 };
 
 class CDaviNiFont : public CDaviRC {};
@@ -306,13 +348,9 @@ struct IniEntry;
         CDaviRCPtr<CUnkMenuAnimation> animation = m_owner->m_animation;                                         \
         if (ref) {                                                                                              \
             ref->m_animation = animation.Get();                                                                 \
-            reinterpret_cast<DaviArray<IniEntry*>*>(&animation->m_refs)                                         \
-                ->Add(reinterpret_cast<IniEntry* const&>(ref));                                                 \
+            animation->m_refs.AddThroughRow(ref);                                                               \
         }                                                                                                       \
     }
-
-template <>
-void DaviArray<IniEntry*>::Reserve(int p_capacity);
 
 // TEMPLATE: KNIGHTRIDER 0x004a7ed0
 // CDaviMenuProperty<CDaviRCPtr<CDaviNiFont> >::Animate
@@ -323,3 +361,25 @@ UNK_ANIMATE_THROUGH_ROW(CDaviRCPtr<CDaviNiFont>)
 // CDaviMenuProperty<NiPointer<NiNode> >::Animate
 
 UNK_ANIMATE_THROUGH_ROW(NiPointer<NiNode>)
+
+#define UNK_ANIMATE_OWNER_THROUGH_ROW(VALUE)                                                                    \
+    template <>                                                                                                 \
+    void CDaviMenuProperty<VALUE >::AnimateOwner(VALUE p_value)                                                  \
+    {                                                                                                           \
+        CDaviMenuAnimationControlRef* ref = new CDaviMenuAnimationControlRef(m_owner, 0);                       \
+        CDaviRCPtr<CUnkMenuAnimation> animation = m_owner->m_animation;                                         \
+        if (ref) {                                                                                              \
+            ref->m_animation = animation.Get();                                                                 \
+            animation->m_refs.AddThroughRow(ref);                                                               \
+        }                                                                                                       \
+    }
+
+// TEMPLATE: KNIGHTRIDER 0x004a7df0
+// CDaviMenuProperty<CDaviRCPtr<CDaviNiFont> >::AnimateOwner
+
+UNK_ANIMATE_OWNER_THROUGH_ROW(CDaviRCPtr<CDaviNiFont>)
+
+// TEMPLATE: KNIGHTRIDER 0x004a82d0
+// CDaviMenuProperty<NiPointer<NiNode> >::AnimateOwner
+
+UNK_ANIMATE_OWNER_THROUGH_ROW(NiPointer<NiNode>)
