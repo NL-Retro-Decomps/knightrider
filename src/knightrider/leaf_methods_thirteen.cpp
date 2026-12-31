@@ -214,36 +214,98 @@ CUnkEntryRef& CUnkEntryRef::operator=(const CUnkEntryRef& p_other)
     return *this;
 }
 
+// A flag and a number in the same room. Its copy writes both, as in leaf_methods_three.cpp.
+struct CUnkTagged {
+    CUnkTagged(const CUnkTagged& p_other)
+    {
+        m_flag = p_other.m_flag;
+        m_number = p_other.m_number;
+    }
+
+    union {
+        char m_flag;
+        int m_number;
+    };
+};
+
+// A counted object that is deleted without a mark in its count. The functions below show no such mark, other than those
+// with a CDaviRC. The names are ours.
+struct CUnkPlainCounted {
+    virtual ~CUnkPlainCounted();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+struct CUnkPlainPtr {
+    CUnkPlainPtr(const CUnkPlainPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+
+    void operator=(const CUnkPlainPtr& p_other)
+    {
+        if (p_other.m_object) {
+            p_other.m_object->m_refs++;
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_other.m_object;
+    }
+
+    CUnkPlainCounted* m_object; // 0x00
+};
+
 struct CUnkNamedObject {
-    int m_id;                       // 0x00
+    CUnkTagged m_id;                // 0x00
     DaviString m_name;              // 0x04
-    CDaviRCPtr<CDaviRC> m_object;   // 0x08
+    CUnkPlainPtr m_object;          // 0x08
     int m_first;                    // 0x0c
     int m_second;                   // 0x10
     int m_third;                    // 0x14
 };
 
-// The helpers of a growing row of these (davi_array.h), each as the program has it.
+// The helpers of a growing row of these, as in davi_array.h. The loops are written out: through the templates there the
+// items are copied to other registers first.
 // FUNCTION: KNIGHTRIDER 0x00518f00
 CUnkNamedObject* Unk0x00518f00(const CUnkNamedObject* p_from, const CUnkNamedObject* p_end, CUnkNamedObject* p_to)
 {
-    return CopyItems(p_from, p_end, p_to);
+    for (; p_from != p_end; p_from++, p_to++) {
+        new (p_to) CUnkNamedObject(*p_from);
+    }
+    return p_to;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00518f70
 CUnkNamedObject* Unk0x00518f70(const CUnkNamedObject& p_item, int p_count, CUnkNamedObject* p_to)
 {
-    return FillItems(p_item, p_count, p_to);
+    for (; p_count-- > 0; p_to++) {
+        new (p_to) CUnkNamedObject(p_item);
+    }
+    return p_to;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00518fe0
 void Unk0x00518fe0(const CUnkNamedObject& p_item, int p_count, CUnkNamedObject* p_to)
 {
-    AssignItems(p_item, p_count, p_to);
+    for (; p_count-- > 0; p_to++) {
+        *p_to = p_item;
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00519060
 void Unk0x00519060(CUnkNamedObject* p_from, CUnkNamedObject* p_end, CUnkNamedObject* p_to)
 {
-    MoveItemsUp(p_from, p_end, p_to);
+    while (p_from != p_end) {
+        *--p_to = *--p_end;
+    }
 }

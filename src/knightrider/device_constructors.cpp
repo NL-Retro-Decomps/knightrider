@@ -17,6 +17,18 @@ struct CUnkAxisRange {
     int m_max;
 };
 
+// The same, set from the other end.
+struct CUnkAxisRangeBack {
+    CUnkAxisRangeBack(int p_min, int p_max)
+    {
+        m_max = p_max;
+        m_min = p_min;
+    }
+
+    int m_min;
+    int m_max;
+};
+
 class CDaviMouseDevice : public CDaviDirectInputDevice {
 public:
     CDaviMouseDevice();
@@ -31,7 +43,7 @@ public:
     int m_unk0xa8;
     int m_unk0xac;
     CUnkAxisRange m_unk0xb0;
-    CUnkAxisRange m_unk0xb8;
+    CUnkAxisRangeBack m_unk0xb8;
     float m_unk0xc0;
 };
 

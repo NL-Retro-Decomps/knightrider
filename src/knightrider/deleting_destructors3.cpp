@@ -86,8 +86,9 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004cc120
-CPhysicalCollisionFilter::CPhysicalCollisionFilter(void* p_owner) : m_owner(p_owner)
+CPhysicalCollisionFilter::CPhysicalCollisionFilter(void* p_owner)
 {
+    m_owner = p_owner;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004cc0f0

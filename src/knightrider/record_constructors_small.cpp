@@ -170,15 +170,15 @@ public:
     DaviString m_unk0xdc;
     char m_unk0xe0[0x14];
     bool m_unk0xf4;
-    int m_unk0xf8;
+    CUnkPreset<int> m_unk0xf8;
     int m_unk0xfc;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0052aa00
 CDaviGameObjectSPOSimWait::CDaviGameObjectSPOSimWait(void* p_unk, CDaviGameObjectSPOSimWaitType* p_type)
-    : CDaviGameObjectWithPhysics(p_unk, reinterpret_cast<CDaviGameObjectSPOStartEndType*>(p_type)), m_unk0xf4(false),
-      m_unk0xf8(-1), m_unk0xfc(-1)
+    : CDaviGameObjectWithPhysics(p_unk, reinterpret_cast<CDaviGameObjectSPOStartEndType*>(p_type)), m_unk0xf8(-1), m_unk0xfc(-1)
 {
+    m_unk0xf4 = false;
 }
 
 class CUnkObject0x0052e9e0 {

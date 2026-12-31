@@ -1457,8 +1457,6 @@ void CUnkSwitchOwner::Unk0x004ba820()
 extern const float g_unk0x0060f610;
 
 // A value that follows the speed, between two points of the line through them.
-inline float zKm(float v) { return v * g_unk0x0060f610; }
-
 class CUnkSpeedCurve {
 public:
     float Unk0x00430150(float p_from, float p_to, float p_low, float p_high) const;
@@ -2366,6 +2364,7 @@ float CUnkRevCurve::Unk0x0042ab00() const
 
 // The goal made from three values. The names are ours.
 // The class between the goal and the goal it makes is ours: it has its own table.
+// VTABLE: KNIGHTRIDER 0x00615cfc
 class CUnkDriverGoalBase : public CAIGoal {
 public:
     CUnkDriverGoalBase(int p_first, int p_third) : CAIGoal(reinterpret_cast<void*>(p_first)), m_unk0x0c(p_third) {}
@@ -2374,12 +2373,16 @@ public:
     int m_unk0x0c;
 };
 
+class CUnkDriverSetup {
+public:
+    void Unk0x00523a60(); // driver_settings.cpp
+};
+
+// VTABLE: KNIGHTRIDER 0x00615cc4
 class CUnkDriverGoal : public CUnkDriverGoalBase {
 public:
     CUnkDriverGoal(int p_first, int p_second, int p_third);
     virtual ~CUnkDriverGoal();
-
-    void Unk0x00523a60(); // driver_settings.cpp
 
     float m_unk0x10;
     float m_unk0x14;
@@ -2411,7 +2414,7 @@ CUnkDriverGoal::CUnkDriverGoal(int p_first, int p_second, int p_third)
       m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(false), m_first(g_unk0x00613b5c),
       m_second(g_unk0x00613b5c), m_unk0x74(0), m_unk0x78(0), m_unk0x7c(0)
 {
-    Unk0x00523a60();
+    reinterpret_cast<CUnkDriverSetup*>(this)->Unk0x00523a60();
 }
 
 // FUNCTION: KNIGHTRIDER 0x00523f60

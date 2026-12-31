@@ -132,6 +132,32 @@ CAppCameraPropertyStaticTimeAndLapView::CAppCameraPropertyStaticTimeAndLapView()
 {
 }
 
+// Two parts of the class below with constructors of their own. The names are ours.
+struct CUnkSubtitleSettings {
+    CUnkSubtitleSettings() : m_unk0x4c(0), m_unk0x50(false), m_unk0x51(false), m_unk0x54(0)
+    {
+        m_unk0x48 = 0.18f;
+        m_unk0x58 = true;
+    }
+
+    float m_unk0x48;
+    int m_unk0x4c;
+    bool m_unk0x50;
+    bool m_unk0x51;
+    int m_unk0x54;
+    bool m_unk0x58;
+};
+
+struct CUnkSubtitleOrder {
+    CUnkSubtitleOrder(int (*p_call)(int, CUnkMarkedSubtitleRef, CUnkPlainSubtitleRef, const int*), bool p_on)
+        : m_call(p_call), m_on(p_on)
+    {
+    }
+
+    int (*m_call)(int, CUnkMarkedSubtitleRef, CUnkPlainSubtitleRef, const int*);
+    bool m_on;
+};
+
 // VTABLE: KNIGHTRIDER 0x0060e658
 class CAppCameraPropertyStaticSubtitles : public CDaviCameraPropertyStatic {
 public:
@@ -151,28 +177,14 @@ public:
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
-    int (*m_unk0x40)(int, CUnkMarkedSubtitleRef, CUnkPlainSubtitleRef, const int*);
-    bool m_unk0x44;
-    float m_unk0x48;
-    int m_unk0x4c;
-    bool m_unk0x50;
-    bool m_unk0x51;
-    int m_unk0x54;
-    bool m_unk0x58;
+    CUnkSubtitleOrder m_unk0x40;
+    CUnkSubtitleSettings m_unk0x48;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00409750
 CAppCameraPropertyStaticSubtitles::CAppCameraPropertyStaticSubtitles()
-    : CDaviCameraPropertyStatic(""), m_unk0x0c(false), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0)
+    : CDaviCameraPropertyStatic(""), m_unk0x0c(false), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(Unk0x00409920, true)
 {
-    m_unk0x40 = Unk0x00409920;
-    m_unk0x44 = true;
-    m_unk0x4c = 0;
-    m_unk0x50 = false;
-    m_unk0x51 = false;
-    m_unk0x54 = 0;
-    m_unk0x48 = 0.18f;
-    m_unk0x58 = true;
 }
 
 // VTABLE: KNIGHTRIDER 0x0060e444

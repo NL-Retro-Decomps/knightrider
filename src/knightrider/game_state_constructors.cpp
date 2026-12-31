@@ -51,11 +51,11 @@ public:
     virtual ~CDaviGameState();
 
     int m_unk0x08;
-    int m_unk0x0c;
+    CUnkPreset<int> m_unk0x0c;
     int m_unk0x10;
     bool m_unk0x14;
     bool m_unk0x15;
-    int m_unk0x18;
+    CUnkPreset<int> m_unk0x18;
     int m_unk0x1c;
     int m_unk0x20;
     int m_unk0x24;
@@ -467,14 +467,14 @@ public:
     int m_unk0x30;
     int m_unk0x34;
     int m_unk0x38;
-    int m_unk0x3c;
+    CUnkPreset<int> m_unk0x3c;
     int m_unk0x40;
     bool m_unk0x44;
     int m_unk0x48;
     int m_unk0x4c;
     int m_unk0x50;
     int m_unk0x54;
-    int m_unk0x58;
+    CUnkPreset<int> m_unk0x58;
     int m_unk0x5c;
     int m_unk0x60;
 };

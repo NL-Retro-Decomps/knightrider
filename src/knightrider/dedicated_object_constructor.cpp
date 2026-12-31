@@ -37,15 +37,13 @@ public:
     int m_unk0x00;
 };
 
+// Three numbers with a constructor of their own. The name is ours.
 struct CUnkMinusOnes {
-    CUnkMinusOnes(float x, float y, float z) : m_x(x), m_y(y), m_z(z) {}
-    float m_x, m_y, m_z;
-};
+    CUnkMinusOnes(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
 
-template <class T>
-struct CP {
-    CP(T v) : m(v) {}
-    T m;
+    float m_x;
+    float m_y;
+    float m_z;
 };
 
 // VTABLE: KNIGHTRIDER 0x00615fe8
@@ -64,7 +62,7 @@ public:
     int m_unk0xfc;
     int m_unk0x100;
     int m_unk0x104;
-    CP<int> m_unk0x108;
+    CUnkPreset<int> m_unk0x108;
     int m_unk0x10c;
     CUnkMinusOnes m_unk0x110;
     bool m_unk0x11c;
