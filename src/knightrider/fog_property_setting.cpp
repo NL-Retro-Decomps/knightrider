@@ -19,10 +19,10 @@ public:
 };
 
 struct CUnkThree {
-    CUnkThree(int p_a, int p_b, int p_c);
-    int m_a;
-    int m_b;
-    int m_c;
+    CUnkThree(float p_a, float p_b, float p_c);
+    float m_a;
+    float m_b;
+    float m_c;
 };
 
 class CUnkPropertyA {
@@ -44,12 +44,12 @@ public:
 // VTABLE: KNIGHTRIDER 0x0060ef28
 class NiFogProperty : public NiProperty {
 public:
-    NiFogProperty() : m_colour(0, 0, 0)
+    NiFogProperty() : m_colour(0.0f, 0.0f, 0.0f)
     {
         reinterpret_cast<CUnkPropertyA*>(this)->Unk0x004bf8f0(false, 1);
         m_depth = 1.0f;
         reinterpret_cast<CUnkBitField*>(this)->Unk0x00403db0(0, 3, 3);
-        m_colour = CUnkThree(0, 0, 0);
+        m_colour = CUnkThree(0.0f, 0.0f, 0.0f);
     }
     virtual ~NiFogProperty();
     void SetOn(bool p_on)
