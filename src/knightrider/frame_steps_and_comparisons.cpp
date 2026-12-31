@@ -227,7 +227,6 @@ struct CUnkBrakes {
     int* m_states; // 0x2c
 };
 
-// Does not match yet: two locals have each other's place on the stack.
 // FUNCTION: KNIGHTRIDER 0x004c98e0
 void CUnkFrameParts::Unk0x004c98e0()
 {

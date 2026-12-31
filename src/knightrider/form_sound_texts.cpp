@@ -290,7 +290,8 @@ void CUnkPickingForm::Unk0x00549520()
 {
     CUnkSoundForm* form = reinterpret_cast<CUnkSoundForm*>(this);
     form->m_view->m_unk0x8c = true;
-    reinterpret_cast<CCampaign*>(Unk0x00549520Slots(form->m_settings)->Unk0x00530ce0())->Unk0x00530ac0();
+    CUnkSoundSettings* settings = form->m_settings;
+    reinterpret_cast<CCampaign*>(Unk0x00549520Slots(settings)->Unk0x00530ce0())->Unk0x00530ac0();
     reinterpret_cast<CUnkPlayerForm*>(this)->Unk0x00548f10();
     form->m_view->m_unk0x8c = false;
     reinterpret_cast<CUnkPlayerSettingsPart*>(form->m_settings)->m_state = 3;

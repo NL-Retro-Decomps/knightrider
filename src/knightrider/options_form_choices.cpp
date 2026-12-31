@@ -152,11 +152,10 @@ struct CUnkGraphicsSettings {
     char m_values[4]; // 0xcc
 };
 
-int __stdcall Unk0x0054ce80(int p_index); // table_lookups.cpp
-
 class CFormOptionsGraphics {
 public:
     void Unk0x0054d600();
+    int Unk0x0054ce80(int p_index); // table_lookups.cpp
 
     char m_unk0x00[0x2c4];
     CUnkGraphicsSettings* m_settings; // 0x2c4
@@ -169,8 +168,8 @@ void CFormOptionsGraphics::Unk0x0054d600()
 {
     CUnkControl* control = m_control;
     CUnkControl* kind = control ? (control->IsKindOf(&g_unk0x0065aa20) ? control : 0) : 0;
-    int value = Unk0x0054ce80(static_cast<CUnkPickedControl*>(kind)->m_picked);
-    reinterpret_cast<CUnk0x00531590*>(m_settings->m_values)->Unk0x00531590(value);
+    int picked = static_cast<CUnkPickedControl*>(kind)->m_picked;
+    reinterpret_cast<CUnk0x00531590*>(m_settings->m_values)->Unk0x00531590(Unk0x0054ce80(picked));
 }
 
 struct CUnkShownPart {

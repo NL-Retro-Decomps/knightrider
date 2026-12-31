@@ -134,7 +134,8 @@ bool CUnkControlsForm::Unk0x00550e90(CUnkKeyEvent* p_event)
             Unk0xcc(0);
             Unk0x00551070(g_unk0x00613400, p_event->m_data->m_command - 0x7d0);
         }
-        return reinterpret_cast<CUnkCodeFilter*>(this)->Unk0x00550f40(p_event->m_data->m_command);
+        int code = p_event->m_data->m_command;
+        return reinterpret_cast<CUnkCodeFilter*>(this)->Unk0x00550f40(code);
     }
     return false;
 }

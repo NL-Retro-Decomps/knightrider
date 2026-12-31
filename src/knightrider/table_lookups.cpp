@@ -31,8 +31,14 @@ int __stdcall Unk0x0054ce50(int p_index)
     return g_unk0x00618478[p_index];
 }
 
+class CFormOptionsGraphics {
+public:
+    int Unk0x0054ce80(int p_index);
+};
+
+// STRONGLY SUPPORTED to be a method that does not use its object: 0x0054d600 puts its own object in ecx for the call.
 // FUNCTION: KNIGHTRIDER 0x0054ce80
-int __stdcall Unk0x0054ce80(int p_index)
+int CFormOptionsGraphics::Unk0x0054ce80(int p_index)
 {
     return g_unk0x0061848c[p_index];
 }

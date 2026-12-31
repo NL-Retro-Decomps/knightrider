@@ -497,8 +497,15 @@ struct CUnkGridOwner {
     CUnkGrid* m_grid; // 0x0c
 };
 
+class CUnkRoadChooser {
+public:
+    void* Unk0x00526f00(const CUnkGridOwner* p_owner, int p_index);
+    bool Unk0x00527260(const struct CUnkRingOwner* p_owner, int p_index);
+};
+
+// STRONGLY SUPPORTED to be a method that does not use its object: 0x00526e10 keeps its own object in ecx for the call.
 // FUNCTION: KNIGHTRIDER 0x00526f00
-void* __stdcall Unk0x00526f00(const CUnkGridOwner* p_owner, int p_index)
+void* CUnkRoadChooser::Unk0x00526f00(const CUnkGridOwner* p_owner, int p_index)
 {
     CUnkGridItem** slot = &p_owner->m_grid->m_items[p_index];
     if (!*slot) {
@@ -529,7 +536,7 @@ struct CUnkRingOwner {
 };
 
 // FUNCTION: KNIGHTRIDER 0x00527260
-bool __stdcall Unk0x00527260(const CUnkRingOwner* p_owner, int p_index)
+bool CUnkRoadChooser::Unk0x00527260(const CUnkRingOwner* p_owner, int p_index)
 {
     CUnkRing* ring = p_owner->m_link->m_ring;
     if (p_index >= ring->m_count) {
@@ -615,8 +622,14 @@ int __stdcall Unk0x00553c50(char p_char)
     return (p_char >= 'a' && p_char <= 'z') || (p_char >= 'A' && p_char <= 'Z');
 }
 
+class CUnkScriptWords {
+public:
+    bool Unk0x00553c80(char p_char);
+};
+
+// LIKELY a method that does not use its object, like 0x00553cb0 that calls it.
 // FUNCTION: KNIGHTRIDER 0x00553c80
-int __stdcall Unk0x00553c80(char p_char)
+bool CUnkScriptWords::Unk0x00553c80(char p_char)
 {
     return p_char == ' ' || p_char == '\n' || p_char == '\t' || p_char == '\r';
 }

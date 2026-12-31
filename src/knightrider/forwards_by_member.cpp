@@ -128,9 +128,9 @@ void CUnkVoiceRestarter::Unk0x0041c480()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004de9d0
-int Unk0x004de9d0()
+bool Unk0x004de9d0()
 {
-    return !(rand() % 2);
+    return rand() % 2 == 0;
 }
 
 class CUnkNamedList {

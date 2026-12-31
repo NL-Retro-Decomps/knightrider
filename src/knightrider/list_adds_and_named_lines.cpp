@@ -151,7 +151,6 @@ public:
 };
 
 // Takes a panel in and lays it out.
-// Does not match yet: the growth of the list has another shape and destroys the old items through another function.
 // FUNCTION: KNIGHTRIDER 0x00420a50
 void CUnkPanelList::Unk0x00420a50(const CDaviRCPtr<CUnkOwnedPanel>& p_panel, int p_unk)
 {
