@@ -119,19 +119,44 @@ public:
     CUnkPlayingVoice* m_playing; // 0x48
 };
 
-// STUB: KNIGHTRIDER 0x004d7e70
+class CUnkVoiceSwitch {
+public:
+    virtual void V0(void* p_value);
+    virtual void V1(void* p_value);
+    void Unk0x004d7ec0(); // declared so in voice_controls.cpp
+
+    char m_unk0x04[0x10 - 4];
+    void* m_first;  // 0x10
+    void* m_second; // 0x14
+    int m_volume;   // 0x18
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d7e70
 void CUnkPlayingVoice::Unk0x004d7e70(int p_volume)
 {
+    CUnkVoiceSwitch* voice = reinterpret_cast<CUnkVoiceSwitch*>(this);
+    voice->V0(reinterpret_cast<void*>(p_volume));
+    voice->m_first = reinterpret_cast<void*>(p_volume);
 }
 
-// STUB: KNIGHTRIDER 0x004d7e90
+// FUNCTION: KNIGHTRIDER 0x004d7e90
 void SndSourcePart::Unk0x004d7e90(void* p_unk)
 {
+    CUnkVoiceSwitch* voice = reinterpret_cast<CUnkVoiceSwitch*>(this);
+    voice->V1(p_unk);
+    voice->m_second = p_unk;
 }
 
-// STUB: KNIGHTRIDER 0x004d7eb0
+class CUnkPlayingPart {
+public:
+    void Unk0x004d7ec0(); // voice_controls.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004d7eb0
 void CUnkPlayingVoice::Unk0x004d7eb0(int p_volume)
 {
+    reinterpret_cast<CUnkVoiceSwitch*>(this)->m_volume = p_volume;
+    reinterpret_cast<CUnkPlayingPart*>(this)->Unk0x004d7ec0();
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d3b10

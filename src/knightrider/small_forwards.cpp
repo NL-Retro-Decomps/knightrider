@@ -185,7 +185,7 @@ void CUnk0x004e5240::Unk0x004e5240(int p_unk)
 class CUnk0x004e99b0 {
 public:
     void Unk0x004e99b0(int p_unk);
-    int Unk0x004e99a0();
+    void Unk0x004e99a0();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004e99b0
@@ -310,10 +310,20 @@ int CUnk0x004e5240::Unk0x004e5250()
     return 0x4e5250;
 }
 
-// STUB: KNIGHTRIDER 0x004e99a0
-int CUnk0x004e99b0::Unk0x004e99a0()
+struct CUnkPiece;
+
+class CUnkPieceSink {
+public:
+    void Unk0x004b6d90(CUnkPiece* p_piece); // tiny_calls2.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x004e99a0
+void CUnk0x004e99b0::Unk0x004e99a0()
 {
-    return 0x4e99a0;
+    CUnkPieceSink* sink = reinterpret_cast<CUnkPieceSink**>(this)[0x38 / 4];
+    if (sink) {
+        sink->Unk0x004b6d90(reinterpret_cast<CUnkPiece*>(this));
+    }
 }
 
 // STUB: KNIGHTRIDER 0x0045b120

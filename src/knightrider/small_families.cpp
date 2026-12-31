@@ -138,9 +138,30 @@ public:
     void Unk0x0053df70(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x0053df70
+class CUnk0x0053ba90 {
+public:
+    bool Unk0x0053ba90(); // small_leaves2.cpp
+};
+
+class CUnkFade {
+public:
+    void Unk0x0053bc20(float p_time);
+    void Fade(float p_time) { Unk0x0053bc20(p_time); }
+};
+
+class CAppMenuWindowInGame {
+public:
+    void Unk0x004a5d60(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0053df70
 void CUnk0x00546f50::Unk0x0053df70(int p_unk)
 {
+    float* time = reinterpret_cast<float*>(p_unk);
+    reinterpret_cast<CAppMenuWindowInGame*>(this)->Unk0x004a5d60(time);
+    if (reinterpret_cast<CUnk0x0053ba90**>(this)[0x2c8 / 4]->Unk0x0053ba90()) {
+        reinterpret_cast<CUnkFade**>(this)[0x2c8 / 4]->Fade(*time);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00546f50
@@ -360,9 +381,13 @@ public:
     void Unk0x00552e00(int p_unk);
 };
 
-// STUB: KNIGHTRIDER 0x00552e00
+// FUNCTION: KNIGHTRIDER 0x00552e00
 void CUnk0x00552a30::Unk0x00552e00(int p_unk)
 {
+    CDaviSettingCategory* settings = reinterpret_cast<CDaviSettingCategory*>(p_unk);
+    reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(*reinterpret_cast<DaviString*>(settings));
+    *reinterpret_cast<DaviString*>(reinterpret_cast<char*>(this) + 0xc8) =
+        settings->Unk0x004dca10("OverlayEntity", "None")->Unk0x004dd850();
 }
 
 // FUNCTION: KNIGHTRIDER 0x00552a30

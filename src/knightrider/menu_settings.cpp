@@ -194,9 +194,12 @@ CDaviRCPtr<CUnkMenuFont> CUnkMenuFonts::Unk0x00484510(const DaviString& p_name)
     return font;
 }
 
-// STUB: KNIGHTRIDER 0x004dd910
+int Unk0x004dec40(const char* p_text, char p_separator);
+
+// FUNCTION: KNIGHTRIDER 0x004dd910
 unsigned int CDaviSettingInfo::Unk0x004dd910()
 {
-    return 0;
+    const char* values = strchr(*reinterpret_cast<char**>(this) + 6, '=') + 1;
+    return Unk0x004dec40(values, ',');
 }
 #pragma auto_inline(on)

@@ -81,6 +81,7 @@ struct CUnkSourceVoice {
     virtual void Unk0x08();
     virtual void Unk0x0c();
     virtual ~CUnkSourceVoice();
+    virtual void Unk0x14();
 };
 
 class CUnkOwnCounted {
@@ -200,9 +201,10 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004d3870
+// FUNCTION: KNIGHTRIDER 0x004d3870
 void CSndSource2d::Unk0x004d3870()
 {
+    m_unk0x48->Unk0x14();
 }
 
 // FUNCTION: KNIGHTRIDER 0x00404060

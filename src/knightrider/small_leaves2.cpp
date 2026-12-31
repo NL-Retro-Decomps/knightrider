@@ -36,14 +36,14 @@ void CUnk0x0052c420::Unk0x0052c420(float* p_value)
 
 class CUnk0x0053ba90 { // name guessed
 public:
-    int Unk0x0053ba90(); // name guessed
+    bool Unk0x0053ba90(); // name guessed
 
     char m_unk0x00[0x0c]; // name guessed
     void* m_unk0x0c; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053ba90
-int CUnk0x0053ba90::Unk0x0053ba90()
+bool CUnk0x0053ba90::Unk0x0053ba90()
 {
     return 0 < *(unsigned short*)((char*)m_unk0x0c + 2);
 }

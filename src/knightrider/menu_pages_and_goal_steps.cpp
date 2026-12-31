@@ -2,6 +2,8 @@
 // CRaceMenuState, CAIGoalRam, CAIGoalCruise, CAIGoalBash and CAICheapTrafficVehicle are the game's names (from its
 // RTTI); CUnk names and all members and functions are ours.
 
+#include <stdlib.h>
+
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -263,10 +265,16 @@ void CAICheapTrafficVehicle::Unk0x00521880()
 
 int Unk0x004de960(int p_from, int p_to);
 
-// STUB: KNIGHTRIDER 0x004de960
+// FUNCTION: KNIGHTRIDER 0x004de960
 int Unk0x004de960(int p_from, int p_to)
 {
-    return 0;
+    if (p_from < p_to) {
+        return rand() % (p_to - p_from + 1) + p_from;
+    }
+    if (p_from > p_to) {
+        return rand() % (p_from - p_to + 1) + p_to;
+    }
+    return p_from;
 }
 
 class CUnkCallee0x004ffad0 {

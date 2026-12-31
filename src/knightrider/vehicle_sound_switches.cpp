@@ -387,16 +387,29 @@ class CUnkThrottle {
 public:
     void Unk0x00502270(float p_value);
     void Unk0x005022a0(float p_change);
-    void Unk0x00501df0(int p_up);
+    bool Unk0x00501df0(char p_up);
 
     char m_unk0x00[8];
     float m_value; // 0x08
     float m_limit; // 0x0c
+    char m_unk0x10[0x38 - 0x10];
+    char m_up; // 0x38
 };
 
-// STUB: KNIGHTRIDER 0x00501df0
-void CUnkThrottle::Unk0x00501df0(int p_up)
+class CUnkPropertySwapper {
+public:
+    void Unk0x00501d20(); // node_property_swap.cpp
+};
+
+// FUNCTION: KNIGHTRIDER 0x00501df0
+bool CUnkThrottle::Unk0x00501df0(char p_up)
 {
+    if (m_up == p_up) {
+        return false;
+    }
+    m_up = p_up;
+    reinterpret_cast<CUnkPropertySwapper*>(this)->Unk0x00501d20();
+    return true;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00502270

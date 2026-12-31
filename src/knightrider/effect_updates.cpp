@@ -253,7 +253,7 @@ struct CUnkStep {
 
 class CUnk0x004e99b0 {
 public:
-    int Unk0x004e99a0();
+    void Unk0x004e99a0();
 };
 
 class CUnkCoronaEffect {

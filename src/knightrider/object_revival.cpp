@@ -19,7 +19,9 @@ public:
 
 class CUnkBase0x0050a2a0 {
 public:
-    CUnkBase0x0050a2a0(); // small_methods2.cpp
+    CUnkBase0x0050a2a0() { Unk0x0050a2a0(); }
+
+    void Unk0x0050a2a0(); // small_methods2.cpp
 
     int m_unk0x00;
 };
@@ -131,7 +133,7 @@ void CUnkRevived::Unk0x00501580(const CUnkRevivalWords& p_place)
                   reinterpret_cast<int>(m_shape->m_unk0x104 + 0x0c));
     m_node->Update(-1.0f, true);
     reinterpret_cast<CUnkResetUser*>(this)->Unk0x00501310(false);
-    m_unk0x108.CUnkBase0x0050a2a0::CUnkBase0x0050a2a0();
+    m_unk0x108.Unk0x0050a2a0();
     m_unk0xf0 = -1.0f;
     m_unk0xf4 = -1.0f;
     reinterpret_cast<CUnkListenedTo*>(this)->Unk0x004b7d40();

@@ -29,10 +29,10 @@ NiDaviPhysicsStreamable::NiDaviPhysicsStreamable()
 {
 }
 
-class CUnkScoresBase {
+class CGameData {
 public:
-    CUnkScoresBase(); // 0x0053a700
-    virtual ~CUnkScoresBase();
+    CGameData(); // 0x0053a700
+    virtual ~CGameData();
 
     int m_unk0x04; // 0x04
 };
@@ -47,7 +47,7 @@ struct CUnkFourZeros {
 };
 
 // VTABLE: KNIGHTRIDER 0x006166bc
-class CCampaigns : public CUnkScoresBase {
+class CCampaigns : public CGameData {
 public:
     CCampaigns();
     virtual ~CCampaigns();
@@ -70,7 +70,7 @@ struct CUnkZerosAndFlag {
 };
 
 // VTABLE: KNIGHTRIDER 0x00616734
-class CSecrets : public CUnkScoresBase {
+class CSecrets : public CGameData {
 public:
     CSecrets();
     virtual ~CSecrets();

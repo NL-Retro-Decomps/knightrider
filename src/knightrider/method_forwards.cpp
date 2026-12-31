@@ -63,10 +63,29 @@ public:
 
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x0051e610
+struct CUnkDriverStep;
+
+class CAIVehicleDriver {
+public:
+    void Unk0x0051a5a0(const CUnkDriverStep* p_step); // ai_braking_timer.cpp
+};
+
+class CUnk0x0051e670 {
+public:
+    int Unk0x0051e670(); // trivial_methods.cpp
+};
+
+class CUnkCheapStep {
+public:
+    virtual void V0();
+    virtual void* V1(void* p_unk);
+};
+
+// FUNCTION: KNIGHTRIDER 0x0051e610
 void* CUnk0x00527700::Unk0x0051e610(void* p_unk)
 {
-    return 0;
+    reinterpret_cast<CAIVehicleDriver*>(this)->Unk0x0051a5a0(static_cast<const CUnkDriverStep*>(p_unk));
+    return reinterpret_cast<CUnkCheapStep*>(reinterpret_cast<CUnk0x0051e670*>(this)->Unk0x0051e670())->V1(p_unk);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00527700
