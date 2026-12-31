@@ -64,7 +64,7 @@ public:
 
 class CUnkTimeList {
 public:
-    bool Unk0x005319f0(int p_key, int p_time, int* p_found);
+    void Unk0x005319f0(int p_key, int p_time, int* p_found); // score_table_filling.cpp
 };
 
 struct CUnkKeyed;
@@ -197,13 +197,13 @@ void __stdcall Unk0x00430e10(CUnkIndexedRow* p_row, const float* p_point, int* p
 
 class CUnk0x00531f80 {
 public:
-    bool Unk0x00531f80(int p_key, int p_time, int p_found);
+    void Unk0x00531f80(int p_key, int p_time, int p_found);
 };
 
 // FUNCTION: KNIGHTRIDER 0x00531f80
-bool CUnk0x00531f80::Unk0x00531f80(int p_key, int p_time, int p_found)
+void CUnk0x00531f80::Unk0x00531f80(int p_key, int p_time, int p_found)
 {
-    return ((CUnkTimeList*) ((CUnkKeyedList*) this)->Unk0x00531ee0(p_key))->Unk0x005319f0(p_time, p_found, &p_found);
+    ((CUnkTimeList*) ((CUnkKeyedList*) this)->Unk0x00531ee0(p_key))->Unk0x005319f0(p_time, p_found, &p_found);
 }
 
 class CUnkWorld {

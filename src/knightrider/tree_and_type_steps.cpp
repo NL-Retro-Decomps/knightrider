@@ -1,4 +1,4 @@
-// Walks through the nodes of a scene, and steps of object types, vehicles.
+// A walk through the nodes of a scene, and steps of object types, vehicles.
 // CDaviGameObjectWithPhysicsType and CAppGameObjectDedicatedType are the game's names (from its RTTI), the
 // others are ours.
 
@@ -14,17 +14,10 @@ struct CUnkRtti {
 
 extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
 
-struct CUnkShownPart {
-    char m_unk0x00[0x50];
-    float m_value; // 0x50
-    int m_changes; // 0x54
-};
-
 class CUnkEffectMesh {
 public:
     virtual void Unk0x00();
     virtual const CUnkRtti* GetRtti() const; // vtable+0x04
-    CUnkShownPart* Unk0x0056ae80(int p_kind);
 
     bool IsKindOf(const CUnkRtti* p_rtti) const
     {
@@ -42,42 +35,10 @@ public:
     unsigned int m_size; // 0xec
 };
 
-// The engine's own.
-#pragma auto_inline(off)
-// LIBRARY: KNIGHTRIDER 0x0056ae80
-// CUnkEffectMesh::Unk0x0056ae80
-
-CUnkShownPart* CUnkEffectMesh::Unk0x0056ae80(int p_kind)
-{
-    return 0;
-}
-#pragma auto_inline(on)
-
 // The node when it is a group.
 inline CUnkEffectMesh* Group(CUnkEffectMesh* p_node)
 {
     return p_node ? (p_node->IsKindOf(reinterpret_cast<const CUnkRtti*>(&g_unk0x0065cdb0)) ? p_node : 0) : 0;
-}
-
-// Gives a value to a node and to all below it.
-// FUNCTION: KNIGHTRIDER 0x004f0340
-void Unk0x004f0340(void* p_target, float p_value)
-{
-    CUnkEffectMesh* node = static_cast<CUnkEffectMesh*>(p_target);
-    CUnkShownPart* part = node->Unk0x0056ae80(3);
-    if (part) {
-        part->m_value = p_value;
-        part->m_changes++;
-    }
-    CUnkEffectMesh* group = Group(node);
-    if (group) {
-        for (unsigned int i = 0; i < group->m_size; i++) {
-            CUnkEffectMesh* child = group->m_children[i];
-            if (child) {
-                Unk0x004f0340(child, p_value);
-            }
-        }
-    }
 }
 
 bool Unk0x004e91c0(void* p_unk, const DaviString& p_name); // effect_and_level_forwards.cpp
