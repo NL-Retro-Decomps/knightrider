@@ -2,6 +2,7 @@
 // that start with CUnk; the function and parameter names are ours. Classes are declared only as far as
 // needed here: the constructors are not matched yet. The sizes are what the program passes to operator new.
 
+#include <string.h>
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -139,20 +140,71 @@ private:
     char m_unk0x00[0x100];
 };
 
-// A counted object of 0x68 bytes; its constructor is not written yet.
-class CUnkParticleShared : public CDaviRC {
+// The textures the particles are drawn with; its constructor is inline in the game.
+class CDaviNiTextureCache : public CDaviRC {
 public:
-    CUnkParticleShared(int p_unk);
+    CDaviNiTextureCache() : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0) {}
+    virtual ~CDaviNiTextureCache();
 
-    char m_unk0x08[0x68 - 0x08];
+    int m_unk0x08;
+    int m_unk0x0c;
+    int m_unk0x10;
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f1fd0
-CUnkParticleShared::CUnkParticleShared(int p_unk)
+// The slots, cleared as a whole.
+struct CUnkCacheSlots {
+    CUnkCacheSlots()
+    {
+        for (int i = 0; i < 16; i++) {
+            m_slots[i] = 0;
+        }
+    }
+
+    void* m_slots[16];
+};
+
+// A hash table of 37 chains.
+class CUnkOwnedTable {
+public:
+    virtual void Unk0x00();
+
+    CUnkOwnedTable()
+    {
+        m_size = 0x25;
+        m_count = 0;
+        m_chains = operator new(m_size * sizeof(void*));
+        memset(m_chains, 0, m_size * sizeof(void*));
+    }
+
+    ~CUnkOwnedTable(); // deleting_destructors.cpp
+
+    int m_count;
+    int m_size;
+    void* m_chains; // 0x0c
+};
+
+// Its destructor is in deleting_destructors.cpp.
+class CEffectParticleNiCache : public CDaviRC {
+public:
+    CEffectParticleNiCache(CDaviNiTextureCache* p_textures);
+    virtual ~CEffectParticleNiCache();
+
+    CDaviRCPtr<CDaviNiTextureCache> m_textures; // 0x08
+    void* m_unk0x0c;                            // 0x0c
+    void* m_unk0x10;                            // 0x10
+    CUnkCacheSlots m_slots;                     // 0x14
+    void* m_unk0x54;                            // 0x54
+    CUnkOwnedTable m_table;                     // 0x58
+};
+
+// FUNCTION: KNIGHTRIDER 0x004f1fd0
+CEffectParticleNiCache::CEffectParticleNiCache(CDaviNiTextureCache* p_textures)
+    : m_textures(p_textures), m_unk0x0c(0), m_unk0x10(0), m_unk0x54(0)
 {
+    if (!m_textures.Get()) {
+        m_textures = new CDaviNiTextureCache;
+    }
 }
-#pragma auto_inline(on)
 
 // VTABLE: KNIGHTRIDER 0x00614638
 class CEffectParticleSystemStats : public CDaviRC {
@@ -163,7 +215,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004f2cb0
 CEffectParticleSystemType::CEffectParticleSystemType()
-    : CDaviGameObjectType("EffectParticleSystem"), m_unk0x34(new CUnkParticleShared(0)),
+    : CDaviGameObjectType("EffectParticleSystem"), m_unk0x34(new CEffectParticleNiCache(0)),
       m_unk0x38(new CEffectParticleSystemStats)
 {
     reinterpret_cast<CLeaf0x004bdf30*>(this)->Unk0x004bdf30(1);
@@ -298,6 +350,7 @@ public:
 // Only as far as the destructor of CVehicle reaches; of vehicle_destructors.cpp.
 class CVehicleBase {
 public:
+    CVehicleBase(void* p_unk, void* p_type); // constructors_with_steps.cpp
     virtual ~CVehicleBase();
 
     char m_unk0x04[0xc4 - 4];
@@ -324,6 +377,13 @@ public:
     virtual void Destroy(int p_free);
 };
 
+// Made by leaf_methods_five.cpp.
+struct CUnkQuad {
+    CUnkQuad();
+
+    char m_unk0x00[0x3c];
+};
+
 // VTABLE: KNIGHTRIDER 0x00615270
 class CVehicle : public CVehicleBase {
 public:
@@ -337,10 +397,44 @@ public:
     CDaviRCPtr<CDaviRC> m_second; // 0x280
     CDaviRCPtr<CDaviRC> m_third; // 0x284
     DaviArray<void*> m_rows;     // 0x288
-    char m_unk0x294[0x2a4 - 0x294];
+    int m_unk0x294;
+    bool m_unk0x298;
+    int m_unk0x29c;
+    bool m_unk0x2a0;
     DaviString m_name; // 0x2a4
-    char m_unk0x2a8[0x318 - 0x2a8];
+    CUnkQuad m_quad;   // 0x2a8
+    float m_unk0x2e4;
+    char m_unk0x2e8[0x2f8 - 0x2e8];
+    int m_unk0x2f8;
+    int m_unk0x2fc;
+    int m_unk0x300;
+    int m_unk0x304;
+    bool m_unk0x308;
+    int m_unk0x30c;
+    bool m_unk0x310;
+    char m_unk0x311[0x314 - 0x311];
+    bool m_unk0x314;
+    bool m_unk0x315;
+    bool m_unk0x316;
 };
+
+// FUNCTION: KNIGHTRIDER 0x0050f590
+CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
+    : CVehicleBase(p_unk, p_type), m_extra(0), m_effect(0), m_unk0x294(0), m_unk0x298(false), m_unk0x29c(0),
+      m_unk0x2a0(false), m_name("")
+{
+    m_unk0x2e4 = -1.0f;
+    m_unk0x2f8 = 0;
+    m_unk0x2fc = 0;
+    m_unk0x300 = 0;
+    m_unk0x304 = 0;
+    m_unk0x308 = false;
+    m_unk0x30c = -1;
+    m_unk0x310 = true;
+    m_unk0x316 = true;
+    m_unk0x314 = false;
+    m_unk0x315 = false;
+}
 
 
 // FUNCTION: KNIGHTRIDER 0x0050ed60

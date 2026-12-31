@@ -8943,10 +8943,10 @@ void CUnkNamePlayer::Unk0x00415120(int p_first, int p_second)
     }
 }
 
-class CUnkPhysicsMover {
+class CPhysicalObjectTemplate {
 public:
-    CUnkPhysicsMover();
-    virtual ~CUnkPhysicsMover();
+    CPhysicalObjectTemplate();
+    virtual ~CPhysicalObjectTemplate();
 
     char m_unk0x04[0xbc - 0x04];
 };
@@ -8960,22 +8960,15 @@ public:
 
     int m_first;                // 0x04
     char m_unk0x08[0x0c - 0x08];
-    CUnkPhysicsMover* m_mover; // 0x0c
+    CPhysicalObjectTemplate* m_mover; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004cc400
-CUnkPhysicsMover::CUnkPhysicsMover()
-{
-}
-#pragma auto_inline(on)
 
 // Builds with a mover that lasts only as long as the building.
 // FUNCTION: KNIGHTRIDER 0x004bc050
 void CUnkPhysicsBuilder::Unk0x004bc050(int p_first, int p_second, int p_third, int p_fourth, int p_fifth)
 {
     m_first = p_first;
-    m_mover = new CUnkPhysicsMover;
+    m_mover = new CPhysicalObjectTemplate;
     Unk0x04(p_first, p_second, p_third, p_fourth, p_fifth);
     Unk0x00(p_third);
     delete m_mover;

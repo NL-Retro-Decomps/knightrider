@@ -341,11 +341,11 @@ CUnkCameraTarget* CStaticCameraTargetType::Unk0x004327a0(
     return target;
 }
 
-// The mover that the phantom's physics part is built with. Its constructor is the stub at 0x004cc400.
-class CUnkPhysicsMover {
+// The mover that the phantom's physics part is built with. Its constructor is in release_destructors.cpp.
+class CPhysicalObjectTemplate {
 public:
-    CUnkPhysicsMover();
-    virtual ~CUnkPhysicsMover();
+    CPhysicalObjectTemplate();
+    virtual ~CPhysicalObjectTemplate();
 
     char m_unk0x04[0x10 - 0x04];
     int m_unk0x10; // 0x10
@@ -360,7 +360,7 @@ public:
 
     void* m_unk0x04; // 0x04
     char m_unk0x08[0x0c - 0x08];
-    CUnkPhysicsMover* m_mover; // 0x0c
+    CPhysicalObjectTemplate* m_mover; // 0x0c
 };
 
 class CUnkPhantomWithPhysics {
@@ -375,7 +375,7 @@ void CDaviGameObjectPhantomType::Unk0x30(void* p_object, CDaviIniFile* p_file, i
 {
     CUnkPhantomPhysicsPart* physics = &reinterpret_cast<CUnkPhantomWithPhysics*>(p_object)->m_physics;
     physics->m_unk0x04 = p_object;
-    physics->m_mover = new CUnkPhysicsMover;
+    physics->m_mover = new CPhysicalObjectTemplate;
     physics->Unk0x04(p_object, p_file, p_a, p_b, 0);
     physics->m_mover->m_unk0x10 = 1;
     physics->Unk0x00(p_a);
@@ -474,18 +474,50 @@ public:
     int m_refs; // 0x04
 };
 
-CUnkEffectMesh* __stdcall Unk0x004f97d0(void* p_node);
+// The run-time type of the scene graph's objects, a chain up to the root.
+struct CUnkMeshType {
+    const char* m_name;         // 0x00
+    const CUnkMeshType* m_base; // 0x04
+};
+
+class CUnkMeshThing {
+public:
+    virtual void v00();
+    virtual const CUnkMeshType* GetType();
+};
+
+class CUnkMeshGroup : public CUnkMeshThing {
+public:
+    char m_unk0x04[0xe4 - 0x04];
+    CUnkMeshThing** m_children; // 0xe4
+    int m_unk0xe8;
+    unsigned int m_size; // 0xec
+};
+
+bool Unk0x004e91c0(void* p_unk, const DaviString& p_name); // effect_and_level_forwards.cpp
+extern int g_unk0x0065cdb0; // the type of a group, of name_links.cpp
+
+static inline bool IsMeshType(CUnkMeshThing* p_object, const void* p_type)
+{
+    for (const CUnkMeshType* type = p_object->GetType(); type; type = type->m_base) {
+        if (type == p_type) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline CUnkMeshThing* AsMeshType(const void* p_type, CUnkMeshThing* p_object)
+{
+    return p_object ? (IsMeshType(p_object, p_type) ? p_object : 0) : 0;
+}
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f97d0
-CUnkEffectMesh* __stdcall Unk0x004f97d0(void* p_node)
-{
-    return 0;
-}
 
 // A node of a model with its name.
 struct CUnkModelNode {
     CUnkEffectMesh* Unk0x004f9860();
+    CUnkEffectMesh* Unk0x004f97d0(void* p_node);
 
     DaviString m_name;                  // 0x00
     CDaviRCPtr<CUnkEffectMesh> m_node; // 0x04
@@ -495,6 +527,29 @@ struct CUnkModelNode {
 CUnkEffectMesh* CUnkModelNode::Unk0x004f9860()
 {
     return Unk0x004f97d0(m_node.Get());
+}
+
+// The first object of the graph below that bears the node's name.
+// FUNCTION: KNIGHTRIDER 0x004f97d0
+CUnkEffectMesh* CUnkModelNode::Unk0x004f97d0(void* p_node)
+{
+    if (Unk0x004e91c0(p_node, m_name)) {
+        return static_cast<CUnkEffectMesh*>(p_node);
+    }
+    CUnkMeshGroup* group = static_cast<CUnkMeshGroup*>(p_node);
+    for (unsigned int i = 0; i < group->m_size; i++) {
+        CUnkMeshThing* child = group->m_children[i];
+        if (child) {
+            CUnkMeshThing* below = AsMeshType(&g_unk0x0065cdb0, group->m_children[i]);
+            if (below) {
+                CUnkEffectMesh* found = Unk0x004f97d0(below);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 CUnkModelNode Unk0x004f96a0(void* p_state, const DaviString& p_name);

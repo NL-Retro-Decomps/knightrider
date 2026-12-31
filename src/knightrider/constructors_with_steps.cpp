@@ -278,19 +278,84 @@ CUnkReadColour Unk0x004fae20(const DaviString& p_text, CUnkColourChange* p_chang
     return colour;
 }
 
+class CUnkVoiceCurves {
+public:
+    void Unk0x004d51d0(int p_value, int p_unk, bool p_first, bool p_all, int* p_out); // voice_curve_sampling.cpp
+
+    char m_unk0x00[0xd8];
+};
+
+class CUnkFormSound {
+public:
+    void Unk0x004d3590(int p_unk); // voice_controls.cpp
+};
+
+class CUnk0x004d37e0 {
+public:
+    void Unk0x004d37e0(int p_unk0, int p_unk1, int p_unk2, int p_unk3, int p_unk4, int p_unk5, int p_unk6,
+                       int p_unk7); // trivial_methods.cpp
+};
+
+class CUnk0x004d3640 {
+public:
+    void Unk0x004d3640(int p_volume); // leaf_methods_settings.cpp
+};
+
+struct CUnkSoundTable {
+    char m_unk0x00[0x1c];
+    void** m_sounds; // 0x1c
+
+    void* At(int p_index) const { return m_sounds[p_index]; }
+};
+
+class CUnk0x004d2870;
+extern CUnk0x004d2870* g_unk0x0065b5f4; // the sounds, of car_settings.cpp
+
 class CUnkFilterItem {
 public:
     void Unk0x004d5a00(int p_index, int p_percent, int p_before, int p_unk0, bool p_unk1);
 
-    char m_unk0x00[0x20];
+    void Restart(int p_first, int p_volume)
+    {
+        CUnkFormSound* sound = static_cast<CUnkFormSound*>(Sound());
+        sound->Unk0x004d3590(p_first);
+        reinterpret_cast<CUnk0x004d3640*>(sound)->Unk0x004d3640(p_volume);
+    }
+
+    void* Sound() const { return reinterpret_cast<CUnkSoundTable*>(g_unk0x0065b5f4)->At(m_sound); }
+
+    CUnkVoiceCurves* m_curves; // 0x00
+    char m_unk0x04[0x0c - 0x04];
+    bool m_spatial; // 0x0c
+    char m_unk0x0d[0x18 - 0x0d];
+    int m_sound;  // 0x18
+    bool m_ready; // 0x1c
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d5a00
+// FUNCTION: KNIGHTRIDER 0x004d5a00
 void CUnkFilterItem::Unk0x004d5a00(int p_index, int p_percent, int p_before, int p_unk0, bool p_unk1)
 {
+    if (m_ready) {
+        int values[8];
+        m_curves[p_index].Unk0x004d51d0(p_percent, p_before, p_unk0 != 0, m_spatial, values);
+        if (p_unk1) {
+            CUnkFormSound* sound = static_cast<CUnkFormSound*>(Sound());
+            sound->Unk0x004d3590(values[0]);
+            if (m_spatial) {
+                reinterpret_cast<CUnk0x004d37e0*>(sound)->Unk0x004d37e0(1, values[1], values[2], values[3], values[4],
+                                                                       values[5], values[6], values[7]);
+            }
+            else {
+                reinterpret_cast<CUnk0x004d3640*>(sound)->Unk0x004d3640(values[7]);
+            }
+        }
+        else {
+            CUnkFormSound* sound = static_cast<CUnkFormSound*>(Sound());
+            sound->Unk0x004d3590(values[0]);
+            reinterpret_cast<CUnk0x004d3640*>(sound)->Unk0x004d3640(values[7]);
+        }
+    }
 }
-#pragma auto_inline(on)
 
 class CUnkFilterRows {
 public:

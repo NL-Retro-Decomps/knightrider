@@ -157,6 +157,7 @@ NiAlphaAccumulator::NiAlphaAccumulator()
 
 class CUnkPhysicsText {
 public:
+    CUnkPhysicsText();  // 0x004645b0
     ~CUnkPhysicsText(); // 0x00464600
 
     char* m_text; // 0x00
@@ -164,9 +165,23 @@ public:
 
 class IVP_Template_Object {
 public:
-    IVP_Template_Object();
-
     CUnkPhysicsText m_name; // 0x04
+};
+
+// Three numbers.
+struct CUnkTemplatePoint {
+    CUnkTemplatePoint() {}
+    CUnkTemplatePoint(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
+    void operator=(const CUnkTemplatePoint& p_other)
+    {
+        x = p_other.x;
+        y = p_other.y;
+        z = p_other.z;
+    }
+
+    float x;
+    float y;
+    float z;
 };
 
 // VTABLE: KNIGHTRIDER 0x00613650
@@ -177,12 +192,36 @@ public:
 
     char m_unk0x08[0x58 - 0x08];
     DaviString m_unk0x58; // 0x58
+    char m_unk0x5c[0x60 - 0x5c];
+    bool m_unk0x60;
+    float m_unk0x64;
+    int m_unk0x68;
+    CUnkTemplatePoint m_unk0x6c;
+    char m_unk0x78[0x9c - 0x78];
+    CUnkTemplatePoint m_unk0x9c;
+    bool m_unk0xa8;
+    bool m_unk0xa9;
+    int m_unk0xac;
+    int m_unk0xb0;
+    int m_unk0xb4;
+    int m_unk0xb8;
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004cc490
 // CPhysicalObjectTemplate::`scalar deleting destructor'
 
-// Only so that the compiler writes the table.
+// FUNCTION: KNIGHTRIDER 0x004cc400
 CPhysicalObjectTemplate::CPhysicalObjectTemplate()
 {
+    m_unk0x6c = CUnkTemplatePoint(0.0f, 0.0f, 0.0f);
+    m_unk0x68 = 0;
+    m_unk0x60 = false;
+    m_unk0x9c = CUnkTemplatePoint(0.0f, 0.0f, 0.0f);
+    m_unk0xac = 0;
+    m_unk0xb0 = 0;
+    m_unk0xa8 = false;
+    m_unk0xa9 = false;
+    m_unk0xb4 = 0;
+    m_unk0xb8 = 0;
+    m_unk0x64 = 1.0f;
 }
