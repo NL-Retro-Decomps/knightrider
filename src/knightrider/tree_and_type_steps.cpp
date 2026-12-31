@@ -1,8 +1,6 @@
-// Walks through the nodes of a scene, and steps of object types, vehicles and the sound settings.
+// Walks through the nodes of a scene, and steps of object types, vehicles.
 // CDaviGameObjectWithPhysicsType and CAppGameObjectDedicatedType are the game's names (from its RTTI), the
 // others are ours.
-
-#include <string.h>
 
 #include "davi_array.h"
 #include "davi_rc.h"
@@ -219,71 +217,6 @@ void CUnkPartOwner::Unk0x00504730(int p_unk0, int p_unk1)
 {
     m_part = new CUnkDrivenPart(m_unk0x174.Get(), p_unk0, p_unk1);
     m_part->m_on = IsOn();
-}
-
-class CLeaf0x004d7090 {
-public:
-    char* Unk0x004d7090(int p_unk); // leaf_getters_50.cpp
-};
-
-class CUnkProviderChoice {
-public:
-    bool Unk0x004d70a0(int p_index); // provider_choosing.cpp
-};
-
-struct CUnkSoundBank {
-    char m_unk0x00[0x228];
-    int m_providerCount; // 0x228
-};
-
-CUnkSoundBank* Unk0x004d6cc0(); // voice_factory.cpp
-
-class CUnk0x004d2870 {
-public:
-    int ProviderCount() const { return m_unk0x38 ? Unk0x004d6cc0()->m_providerCount : 0; }
-    const DaviString& ProviderName(int p_index) const
-    {
-        // LIKELY: both ways were the same in the original too, as only the test is left of it.
-        if (!m_unk0x38) {
-            return *reinterpret_cast<const DaviString*>(
-                reinterpret_cast<CLeaf0x004d7090*>(Unk0x004d6cc0())->Unk0x004d7090(p_index));
-        }
-        return *reinterpret_cast<const DaviString*>(
-            reinterpret_cast<CLeaf0x004d7090*>(Unk0x004d6cc0())->Unk0x004d7090(p_index));
-    }
-    bool Choose(int p_index) const
-    {
-        if (!m_unk0x38) {
-            return true;
-        }
-        return reinterpret_cast<CUnkProviderChoice*>(Unk0x004d6cc0())->Unk0x004d70a0(p_index);
-    }
-
-    char m_unk0x00[0x38];
-    bool m_unk0x38; // 0x38
-};
-
-extern CUnk0x004d2870* g_unk0x0065b5f4;
-
-class CUnkProviderUser {
-public:
-    bool Unk0x004e8630(const DaviString& p_name);
-};
-
-// Takes the first sound provider whose name has this text in it and that works.
-// FUNCTION: KNIGHTRIDER 0x004e8630
-bool CUnkProviderUser::Unk0x004e8630(const DaviString& p_name)
-{
-    bool found = false;
-    for (int i = 0; i < g_unk0x0065b5f4->ProviderCount(); i++) {
-        if (strstr(g_unk0x0065b5f4->ProviderName(i).Text(), p_name.Text())) {
-            found = g_unk0x0065b5f4->Choose(i);
-            if (found) {
-                break;
-            }
-        }
-    }
-    return found;
 }
 
 class CDaviGameState : public CUnkNiObject {

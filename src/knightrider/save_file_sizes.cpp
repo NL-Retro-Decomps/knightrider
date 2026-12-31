@@ -2,6 +2,7 @@
 // archive. The names are ours.
 
 #include <io.h>
+#include <stdio.h>
 #include <string.h>
 
 #pragma auto_inline(off)
@@ -173,9 +174,14 @@ public:
     void Unk0x00481e30(const char* p_text); // crt_forwards.cpp
 };
 
+// From crt_forwards.cpp.
+size_t Unk0x00482060(void* p_buffer, size_t p_size, size_t p_count, FILE* p_file);
+int Unk0x00482090(FILE* p_file, long p_offset, int p_origin);
+long Unk0x004820b0(FILE* p_file);
+
 struct CUnkArchiveSlot {
-    int m_used; // 0x00
-    int m_unk0x04;
+    int m_used;  // 0x00
+    int m_start; // 0x04
     int m_size; // 0x08
     int m_position; // 0x0c
 };
@@ -242,10 +248,30 @@ int CUnkSaveArchive::Unk0x00481dd0(int p_file)
     return -13;
 }
 
-// STUB: KNIGHTRIDER 0x00481be0
+// FUNCTION: KNIGHTRIDER 0x00481be0
 int CUnkSaveArchive::Unk0x00481be0(int p_file, void* p_buffer, unsigned int p_count)
 {
-    return 0;
+    CUnkArchiveState* state = reinterpret_cast<CUnkArchiveState*>(this);
+    if (state->m_image < 0) {
+        reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("No image file loaded.");
+        return -4;
+    }
+    if (p_file >= 0 && p_file <= 31) {
+        if (state->m_slots[p_file].m_used) {
+            if (state->m_slots[p_file].m_position >= state->m_slots[p_file].m_size) {
+                return -11;
+            }
+            long offset = state->m_slots[p_file].m_start + state->m_slots[p_file].m_position;
+            if (offset != Unk0x004820b0(reinterpret_cast<FILE*>(state->m_image))) {
+                Unk0x00482090(reinterpret_cast<FILE*>(state->m_image), offset, 0);
+            }
+            int count = Unk0x00482060(p_buffer, 1, p_count, reinterpret_cast<FILE*>(state->m_image));
+            state->m_slots[p_file].m_position += count;
+            return count;
+        }
+    }
+    reinterpret_cast<CUnkMessageHolder*>(this)->Unk0x00481e30("Invalid handle.");
+    return -13;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00481cc0
