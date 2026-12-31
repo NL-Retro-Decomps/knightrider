@@ -552,13 +552,22 @@ public:
     void Unk0x00501580(const CUnkRevivalWords& p_place); // object_revival.cpp
 };
 
+class CUnkMarkParent;
+
 class CUnkKeyedStore {
 public:
     void* Unk0x00500410(int p_key);
     void* Unk0x00500300(int p_key, int p_value);
     void Unk0x005003e0(int p_key, int p_value);
 
-    char m_unk0x00[0x44];
+    char m_unk0x00[0x0c];
+    int Number() const { return m_number; }
+
+    int m_number; // 0x0c
+    int m_gone;   // 0x10
+    char m_unk0x14[0x3c - 0x14];
+    CUnkMarkParent* m_parent;          // 0x3c
+    void* m_source;                    // 0x40
     DaviArray<CUnkRevived*> m_waiting; // 0x44
 };
 
@@ -574,11 +583,80 @@ void* CUnkKeyedStore::Unk0x00500410(int p_key)
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x00500300
+class CTriStrip;
+CTriStrip* Unk0x005007e0(void* p_source); // strip_factory.cpp
+
+class CUnkMarkNode;
+
+class CUnkMarkParent {
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0c();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1c();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2c();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3c();
+    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4c();
+    virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5c();
+    virtual void Update(float p_time, bool p_children); // vtable+0x60
+    virtual void V64(); virtual void V68(); virtual void V6c();
+    virtual void V70(); virtual void V74(); virtual void V78(); virtual void V7c();
+    virtual void V80(); virtual void V84(); virtual void V88(); virtual void V8c();
+    virtual void V90(); virtual void V94(); virtual void V98();
+    virtual void Attach(CUnkMarkNode* p_child, bool p_first); // vtable+0x9c
+};
+
+class CUnkSceneNodeTimer {
+public:
+    void Unk0x0056b1f0(); // leaf_methods_three.cpp
+    void Unk0x0056b5b0(); // leaf_methods_three.cpp
+};
+
+class CUnkLevelObjects {
+public:
+    void Unk0x004b5560(void* p_object); // effect_and_wheel_makers.cpp
+};
+
+struct CUnkMarkLevel {
+    char m_unk0x00[0x0c];
+    CUnkLevelObjects* m_objects; // 0x0c
+};
+
+class CUnkSkidMark {
+public:
+    CUnkSkidMark(const DaviString& p_name, CTriStrip* p_strip, int p_place, CUnkKeyedStore* p_type);
+
+    CUnkMarkNode* Node() const { return m_loaded ? m_node : 0; }
+
+    char m_unk0x00[0x94];
+    bool m_loaded;        // 0x94
+    CUnkMarkNode* m_node; // 0x98
+    char m_unk0x9c[0x110 - 0x9c];
+};
+
+#pragma auto_inline(off)
+// STUB: KNIGHTRIDER 0x00500880
+CUnkSkidMark::CUnkSkidMark(const DaviString& p_name, CTriStrip* p_strip, int p_place, CUnkKeyedStore* p_type)
+{
+}
+
+// Makes one more skid mark, as long as there are fewer than twenty.
+// FUNCTION: KNIGHTRIDER 0x00500300
 void* CUnkKeyedStore::Unk0x00500300(int p_key, int p_value)
 {
-    return 0;
+    CUnkSkidMark* mark = 0;
+    if (m_number - m_gone < 20) {
+        void* source = m_source;
+        CTriStrip* strip = Unk0x005007e0(source);
+        mark = new CUnkSkidMark(DaviString::Format("Skid%d", Number()), strip, p_key, this);
+        CUnkMarkParent* parent = m_parent;
+        parent->Attach(mark->Node(), true);
+        reinterpret_cast<CUnkSceneNodeTimer*>(parent)->Unk0x0056b1f0();
+        reinterpret_cast<CUnkSceneNodeTimer*>(parent)->Unk0x0056b5b0();
+        parent->Update(-1.0f, true);
+        reinterpret_cast<CUnkMarkLevel*>(p_value)->m_objects->Unk0x004b5560(mark);
+    }
+    return mark;
 }
+#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x005003e0
 void CUnkKeyedStore::Unk0x005003e0(int p_key, int p_value)
