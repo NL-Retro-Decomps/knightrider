@@ -272,9 +272,19 @@ public:
     CDaviMenuAnimationManager* m_object; // 0x00
 };
 
+template <class T>
+class CDaviRCPtr;
+class NiNode;
+
+template <>
+class CDaviRCPtr<NiNode> : public CUnkEnginePointer {
+public:
+    CDaviRCPtr(const CDaviRCPtr<NiNode>& p_other) : CUnkEnginePointer(p_other) {}
+};
+
 class CDaviMenuControlEditGridCell : public CDaviMenuObject {
 public:
-    CDaviMenuControlEditGridCell(CUnkEnginePointer p_picture, int p_unk0x10, int p_unk0x14);
+    CDaviMenuControlEditGridCell(CDaviRCPtr<NiNode> p_picture, int p_unk0x10, int p_unk0x14);
     virtual ~CDaviMenuControlEditGridCell() {}
 
     void Unk0x00497b70(int p_unk);
@@ -290,7 +300,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00497a00
 CDaviMenuControlEditGridCell::CDaviMenuControlEditGridCell(
-    CUnkEnginePointer p_picture, int p_unk0x10, int p_unk0x14)
+    CDaviRCPtr<NiNode> p_picture, int p_unk0x10, int p_unk0x14)
     : CDaviMenuObject(0), m_picture(p_picture), m_unk0x10(p_unk0x10), m_unk0x14(p_unk0x14), m_unk0x18(false), m_unk0x19(false)
 {
     m_manager = new CDaviMenuAnimationManager;
