@@ -87,7 +87,6 @@ public:
     bool m_streamed; // 0x80
 };
 
-// Does not match yet: the three numbers land in other registers.
 // FUNCTION: KNIGHTRIDER 0x004d3b90
 void CUnkSpaceSource::Unk0x004d3b90(int p_unk)
 {

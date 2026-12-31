@@ -195,7 +195,7 @@ public:
 class CUnkPhantomBody {
 public:
     void Unk0x0044af90(CUnkPhantomShape* p_shape);
-    void Unk0x00449ca0(bool p_unk);
+    void Unk0x00449ca0(int p_unk);
 
     char m_unk0x00[0x1c];
     CUnkPhantomWorld* m_unk0x1c; // 0x1c
@@ -439,7 +439,7 @@ void CUnkPhantomBody::Unk0x0044af90(CUnkPhantomShape* p_shape)
 }
 
 // STUB: KNIGHTRIDER 0x00449ca0
-void CUnkPhantomBody::Unk0x00449ca0(bool p_unk)
+void CUnkPhantomBody::Unk0x00449ca0(int p_unk)
 {
 }
 #pragma auto_inline(on)

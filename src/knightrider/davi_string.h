@@ -1,6 +1,8 @@
 #ifndef DAVI_STRING_H
 #define DAVI_STRING_H
 
+#include <string.h>
+
 // The class name is the game's (it is in the names of templates). Members and functions are ours.
 
 // The text of a string, shared by every DaviString that has the same value.
@@ -12,6 +14,12 @@ struct DaviStringData {
     unsigned short m_refs;     // 0x00
     unsigned short m_length;   // 0x02
     unsigned short m_capacity; // 0x04
+};
+
+// The header with its text as a member.
+struct DaviStringChars {
+    unsigned short m_unk0x00[3];
+    char m_text[1]; // 0x06
 };
 
 class DaviString {
@@ -58,6 +66,18 @@ public:
 
     const char* Text() const { return m_data->Text(); }
     unsigned int Length() const { return m_data->m_length; }
+
+    // LIKELY the game has a comparison like this: reading the other text first gives the instructions of 0x004b4770,
+    // 0x00438490, 0x004e0130 and 0x00509050. The name is ours.
+    int CompareNoCase(const DaviString& p_other) const
+    {
+        const char* other = p_other.Text();
+        return strcmpi(Text(), other);
+    }
+
+    // One character. LIKELY the game has an operator for this: reading through a member gives the instructions of
+    // 0x004a1b40, and Text()[p_index] does not.
+    char At(int p_index) const { return reinterpret_cast<const DaviStringChars*>(m_data)->m_text[p_index]; }
 
 private:
     DaviString(DaviStringData* p_data) : m_data(p_data) {}

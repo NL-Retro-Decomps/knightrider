@@ -481,7 +481,7 @@ class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
 class CUnkPathed;
-int Unk0x004e8390(DaviString* const& p_first, DaviString* const& p_second); // forwards_by_member.cpp
+int Unk0x004e8390(const DaviString& p_first, const DaviString& p_second); // forwards_by_member.cpp
 int Unk0x004e83b0(CUnkPathed* p_path, const DaviString& p_name);             // menu_sound_settings.cpp
 
 // A table the speaker searches with a comparison of its own.
@@ -509,7 +509,7 @@ public:
 
     virtual ~CUnkScriptSpeaker();
 
-    CUnkSpeakerTable<int (*)(DaviString* const&, DaviString* const&)> m_sounds; // 0x04
+    CUnkSpeakerTable<int (*)(const DaviString&, const DaviString&)> m_sounds; // 0x04
     CUnkSpeakerTable<int (*)(CUnkPathed*, const DaviString&)> m_paths;          // 0x1c
     int m_unk0x34;
     float m_unk0x38;

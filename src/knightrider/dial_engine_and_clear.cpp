@@ -90,11 +90,14 @@ public:
     float Unk0x004ded10(float p_value); // sibling_shapes.cpp
 };
 
+// GLOBAL: KNIGHTRIDER 0x00613544
 static const float c_limit = 400.0f;
-static const float c_least = 0.0001f;
+// GLOBAL: KNIGHTRIDER 0x00613550
 static const float c_idle = -125.0f;
-static const float c_seconds = 60.0f;
+extern const float g_unk0x00613538; // float_constants.cpp: 60.0
+// GLOBAL: KNIGHTRIDER 0x00613534
 static const float c_horsepower = 745.7f;
+// GLOBAL: KNIGHTRIDER 0x0061353c
 static const float c_ten = 10.0f;
 
 class CUnkEngine {
@@ -115,7 +118,6 @@ public:
 };
 
 // The force of the engine at its speed; 745.7 is the number of watts in a horsepower.
-// Does not match yet: the original takes the constants from the pool and orders the stack otherwise.
 // FUNCTION: KNIGHTRIDER 0x004ca560
 void CUnkEngine::Unk0x004ca560(float p_first, float p_second, float p_third)
 {
@@ -131,12 +133,12 @@ void CUnkEngine::Unk0x004ca560(float p_first, float p_second, float p_third)
     float revs = m_speed / m_ratio;
     float part = Unk0x004cbad0(revs, 0.0f, 1.0f);
     float force = m_curve.Unk0x004ded10(part);
-    if (m_throttle > c_least) {
+    if (m_throttle > 0.0001f) {
         force *= m_boost;
         force *= m_throttle;
     }
     else {
         force = c_idle;
     }
-    m_load = c_seconds * c_horsepower * c_ten * force / m_ratio;
+    m_load = c_ten * c_horsepower * g_unk0x00613538 * force / m_ratio;
 }

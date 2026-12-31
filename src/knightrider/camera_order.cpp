@@ -17,11 +17,10 @@ int CompareToValue(void* p_unused, int p_value, const int* p_other)
 typedef int (*CUnkCompare)(void* p_unused, int p_value, const int* p_other);
 
 // The second order of the camera controller.
-// Does not match yet: the original takes other registers.
 // FUNCTION: KNIGHTRIDER 0x0041e370
-int Unk0x0041e370(DaviString p_unused, DaviStringData* p_value, const DaviString* p_other)
+int Unk0x0041e370(int p_unused, DaviString p_value, const DaviString& p_other)
 {
-    return strcmpi(p_value->Text(), p_other->Text());
+    return p_value.CompareNoCase(p_other);
 }
 
 // A sorted row: its storage, its order and a flag.

@@ -110,7 +110,6 @@ float CUnkScriptValueFormula::Unk0x004665b0()
 #pragma auto_inline(on)
 
 #pragma inline_depth(2)
-// Does not match yet: two registers are swapped.
 // FUNCTION: KNIGHTRIDER 0x00438490
 Daemon::CArgument* MissionCommand0x00438490(CUnkScriptContext* p_context, int p_unused, CUnkScriptArguments& p_arguments)
 {
@@ -122,7 +121,7 @@ Daemon::CArgument* MissionCommand0x00438490(CUnkScriptContext* p_context, int p_
     float value = 0.0f;
     for (int i = 0; i < static_cast<int>(reinterpret_cast<CFixedPropIntList*>(mission->m_unk0x48)->Unk0x00556ea0()); i++) {
         CUnkScriptDifficulty* entry = reinterpret_cast<CUnkScriptDifficulty*>(mission->m_unk0x48->Unk0x0043f7e0(i));
-        if (!_strcmpi(static_cast<DaviString*>(entry->m_unk0x24->Unk0x0043fcc0())->Text(), name.Text())) {
+        if (!static_cast<DaviString*>(entry->m_unk0x24->Unk0x0043fcc0())->CompareNoCase(name)) {
             switch (spm->m_unk0x90) {
             case 0:
                 value = entry->m_unk0x18->Unk0x004665b0();

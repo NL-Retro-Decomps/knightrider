@@ -59,7 +59,6 @@ public:
     bool m_streamed; // 0x51
 };
 
-// Does not match yet: the original uses other registers for the three numbers.
 // FUNCTION: KNIGHTRIDER 0x004d3940
 void CSndSourceMusic::Unk0x004d3940(int p_unk)
 {

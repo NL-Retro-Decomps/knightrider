@@ -33,7 +33,7 @@ bool CUnkWordCondition::Unk0x004e0130(const DaviString& p_text) const
         return p_text.Find(m_word, 0) >= 0;
     case 4:
         if (!m_exact) {
-            return !strcmpi(p_text.Text(), m_word.Text());
+            return !p_text.CompareNoCase(m_word);
         }
         return !strcmp(p_text.Text(), m_word.Text());
     }

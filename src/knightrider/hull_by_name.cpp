@@ -15,6 +15,9 @@ public:
     DaviString m_name; // 0xc4
 };
 
+// GLOBAL: KNIGHTRIDER 0x00635c30
+// ??_R0?AVCGOHull@@@8
+
 struct CUnkObjectEntry {
     char m_unk0x00[0x08];
     CDaviGameObject* m_object; // 0x08
@@ -51,7 +54,6 @@ public:
     CGOHull* m_hull;   // 0xcc
 };
 
-// Does not match yet: the empty case of the entry is laid out differently and two registers are swapped.
 // FUNCTION: KNIGHTRIDER 0x00433590
 void CUnkHullUser::Unk0x00433590()
 {

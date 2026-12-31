@@ -26,8 +26,8 @@ bool CUnk0x00532710::Unk0x00532710(float p_time)
             m_left = 1.0f;
         }
         else if (p_time > m_end) {
-            running = false;
             m_left = 0.0f;
+            running = false;
         }
         else if (m_length > 0.0f) {
             m_left = (m_end - p_time) / m_length;

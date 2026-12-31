@@ -166,13 +166,9 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00552c90
 CUnkObject0x00552c90::CUnkObject0x00552c90(int p_unk, void* p_owner)
-    : CDaviMenuNode(reinterpret_cast<void*>(p_unk), p_owner)
+    : CDaviMenuNode(reinterpret_cast<void*>(p_unk), p_owner), m_unk0xcc(true), m_unk0xcd(false), m_unk0xd0(1.0f),
+      m_unk0xd8(1), m_unk0xdc(false)
 {
-    m_unk0xcd = false;
-    m_unk0xdc = false;
-    m_unk0xcc = true;
-    m_unk0xd0 = 1.0f;
-    m_unk0xd8 = 1;
 }
 
 // VTABLE: KNIGHTRIDER 0x00618830
