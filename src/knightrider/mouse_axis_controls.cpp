@@ -39,7 +39,8 @@ void CUnkMouseInput::Unk0x004c8fe0(float p_x, float p_y)
     Unk0x004c8de0(m_y, -1.0f, 1.0f);
     input->Unk0x004c6670(3, m_y);
     if (m_x < 0.0f) {
-        input->Unk0x004c6670(0xa, static_cast<float>(fabs(m_x)));
+        float t2 = static_cast<float>(fabs(m_x));
+        input->Unk0x004c6670(0xa, t2);
         input->Unk0x004c6670(0xb, 0.0f);
     }
     else {
@@ -47,7 +48,8 @@ void CUnkMouseInput::Unk0x004c8fe0(float p_x, float p_y)
         input->Unk0x004c6670(0xb, m_x);
     }
     if (m_y < 0.0f) {
-        input->Unk0x004c6670(0xc, static_cast<float>(fabs(m_y)));
+        float t = static_cast<float>(fabs(m_y));
+        input->Unk0x004c6670(0xc, t);
         input->Unk0x004c6670(0xd, 0.0f);
     }
     else {
