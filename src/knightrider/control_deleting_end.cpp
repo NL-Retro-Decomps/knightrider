@@ -189,9 +189,9 @@ struct CUnkTargetPointer {
     CDaviRCPtr<CFixedProperty> m_proxy;
 };
 
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    virtual ~CUnkBase0x00491e40() {}
+    virtual ~CDaviMenuControl() {}
 
     DaviArray<CUnkAttachedPtr> m_unk0xc8;
     CUnkTargetPointer m_unk0xd4;
@@ -204,7 +204,7 @@ public:
 };
 
 // Only here so that the compiler writes the deleting destructor.
-class CUnkControlEnd : public CUnkBase0x00491e40 {
+class CUnkControlEnd : public CDaviMenuControl {
 public:
     CUnkControlEnd();
 };
@@ -214,4 +214,4 @@ CUnkControlEnd::CUnkControlEnd()
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x00491c00
-// CUnkBase0x00491e40::`scalar deleting destructor'
+// CDaviMenuControl::`scalar deleting destructor'

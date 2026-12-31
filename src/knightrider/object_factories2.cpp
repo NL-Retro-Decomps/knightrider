@@ -450,7 +450,7 @@ CDaviMenuControlEditGrid* CDaviMenuControlEditGridType::Unk0x004978f0(void* p_un
 class CDaviMenuControlLabelType;
 
 // VTABLE: KNIGHTRIDER 0x00611c2c
-class CDaviMenuControlLabel : public CUnkBase0x00491e40 {
+class CDaviMenuControlLabel : public CDaviMenuControl {
 public:
     CDaviMenuControlLabel(void* p_unk, CDaviMenuControlLabelType* p_type);
 

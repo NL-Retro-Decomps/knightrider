@@ -34,31 +34,31 @@ public:
     int m_capacity;
 };
 
-class CUnkBase0x00491e40;
+class CDaviMenuControl;
 
 class CDaviMenuPropertyBase {
 public:
     CDaviMenuPropertyBase(const DaviString& p_name); // counted_constructors_two.cpp
     virtual ~CDaviMenuPropertyBase();
 
-    void SetOwner(CUnkBase0x00491e40* p_owner);
+    void SetOwner(CDaviMenuControl* p_owner);
 
     int m_refs;                  // 0x04
-    CUnkBase0x00491e40* m_owner; // 0x08
+    CDaviMenuControl* m_owner; // 0x08
     DaviString m_name;           // 0x0c
 };
 
-class CUnkBase0x00491e40 {
+class CDaviMenuControl {
 public:
-    CUnkBase0x00491e40(void* p_unk, void* p_type); // 0x00491680
-    virtual ~CUnkBase0x00491e40();
+    CDaviMenuControl(void* p_unk, void* p_type); // 0x00491680
+    virtual ~CDaviMenuControl();
 
     char m_unk0x04[0xdc - 0x04];
     DaviArray<CDaviIniFile*> m_properties; // 0xdc
     char m_unk0xe8[0x21c - 0xe8];
 };
 
-inline void CDaviMenuPropertyBase::SetOwner(CUnkBase0x00491e40* p_owner)
+inline void CDaviMenuPropertyBase::SetOwner(CDaviMenuControl* p_owner)
 {
     if (p_owner != m_owner) {
         if (m_owner) {
@@ -101,7 +101,7 @@ public:
 
 class CDaviMenuControlStateType;
 
-class CDaviMenuControlState : public CUnkBase0x00491e40 {
+class CDaviMenuControlState : public CDaviMenuControl {
 public:
     CDaviMenuControlState(void* p_unk, CDaviMenuControlStateType* p_type);
     virtual ~CDaviMenuControlState();
@@ -112,7 +112,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0049d900
 CDaviMenuControlState::CDaviMenuControlState(void* p_unk, CDaviMenuControlStateType* p_type)
-    : CUnkBase0x00491e40(p_unk, p_type), m_unk0x21c("CurrentState", 0, true), m_unk0x254("StateCount", 1, false)
+    : CDaviMenuControl(p_unk, p_type), m_unk0x21c("CurrentState", 0, true), m_unk0x254("StateCount", 1, false)
 {
     m_unk0x21c.SetOwner(this);
     m_unk0x254.SetOwner(this);

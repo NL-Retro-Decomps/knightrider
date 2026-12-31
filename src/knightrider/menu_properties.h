@@ -60,9 +60,9 @@ public:
     char m_unk0x00[0x30];
 };
 
-class CUnkBase0x00491e40 {
+class CDaviMenuControl {
 public:
-    virtual ~CUnkBase0x00491e40();
+    virtual ~CDaviMenuControl();
 };
 
 // four arrays on top of a property
@@ -112,7 +112,7 @@ public:
 // The destructor at 0x00499ed0, of the class with the virtual table 0x00611318: CDaviMenuControlInteractive in
 // the RTTI, where only the methods of that name are declared so far.
 // VTABLE: KNIGHTRIDER 0x00611318
-class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CDaviMenuControl {
 public:
     virtual ~CUnkBase0x00499ed0();
 

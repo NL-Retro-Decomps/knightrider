@@ -115,9 +115,9 @@ struct CUnkFourRows : public CUnkMenuProperty {
 };
 
 // VTABLE: KNIGHTRIDER 0x00611060
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    virtual ~CUnkBase0x00491e40() {}
+    virtual ~CDaviMenuControl() {}
 
     DaviArray<CUnkAttachedPtr> m_unk0xc8;
     CDaviObjectPtr<CDaviGameObject> m_unk0xd4;
@@ -140,7 +140,7 @@ struct CUnkStateText : public CDaviObjectVirtual {
 };
 
 // VTABLE: KNIGHTRIDER 0x006121c8
-class CDaviMenuControlState : public CUnkBase0x00491e40 {
+class CDaviMenuControlState : public CDaviMenuControl {
 public:
     CDaviMenuControlState();
     virtual ~CDaviMenuControlState() {}

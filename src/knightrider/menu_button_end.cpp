@@ -105,9 +105,9 @@ public:
     virtual ~CDaviIOProperty();
 };
 
-class CUnkBase0x00491e40 {
+class CDaviMenuControl {
 public:
-    virtual ~CUnkBase0x00491e40();
+    virtual ~CDaviMenuControl();
 
     char m_unk0x004[0x218];
 };
@@ -145,7 +145,7 @@ struct CUnkSixRows : public CUnkMenuPair {
     DaviArray<CUnkMenuValue> m_unk0x54;
 };
 
-class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CDaviMenuControl {
 public:
     virtual ~CUnkBase0x00499ed0() {}
 

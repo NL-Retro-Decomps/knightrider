@@ -5,9 +5,9 @@
 #pragma inline_depth(2)
 
 // The header declares this base with its destructor apart; here the same class has it put in place.
-#define CUnkBase0x00491e40 CUnkBaseApart0x00491e40
+#define CDaviMenuControl CUnkBaseApart0x00491e40
 #include "menu_properties.h"
-#undef CUnkBase0x00491e40
+#undef CDaviMenuControl
 #include "davi_rc_ptr.h"
 
 class CDaviGameObject;
@@ -135,9 +135,9 @@ struct CUnkWindowFour : public CUnkMenuProperty {
 };
 
 // The class between, whose destructor is put in place.
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    virtual ~CUnkBase0x00491e40() {}
+    virtual ~CDaviMenuControl() {}
 
     DaviArray<CUnkAttachedPtr> m_attached;      // 0xc8
     CDaviObjectPtr<CDaviGameObject> m_focused;  // 0xd4
@@ -152,7 +152,7 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00612564
-class CDaviMenuWindow : public CUnkBase0x00491e40 {
+class CDaviMenuWindow : public CDaviMenuControl {
 public:
     virtual ~CDaviMenuWindow();
 

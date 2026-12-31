@@ -38,7 +38,7 @@ struct CUnkHeldValueRow {
 };
 
 // The base of the menu controls (CUnkBase0x00499ed0 of menu_properties.h) as this destructor has it: put in place.
-class CUnkBase0x00499ed0 : public CUnkBase0x00491e40 {
+class CUnkBase0x00499ed0 : public CDaviMenuControl {
 public:
     virtual ~CUnkBase0x00499ed0() {}
 

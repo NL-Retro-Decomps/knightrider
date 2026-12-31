@@ -135,9 +135,9 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x00611060
-class CUnkBase0x00491e40 : public CDaviMenuNode {
+class CDaviMenuControl : public CDaviMenuNode {
 public:
-    virtual ~CUnkBase0x00491e40() {}
+    virtual ~CDaviMenuControl() {}
 
     DaviArray<CUnkAttachedPtr> m_unk0xc8;
     CDaviObjectPtr<CDaviGameObject> m_unk0xd4;
@@ -182,7 +182,7 @@ struct CUnkItemText : public CDaviObjectVirtual {
 };
 
 // VTABLE: KNIGHTRIDER 0x00611f9c
-class CDaviMenuControlProgressItem : public CUnkBase0x00491e40 {
+class CDaviMenuControlProgressItem : public CDaviMenuControl {
 public:
     CDaviMenuControlProgressItem();
     virtual ~CDaviMenuControlProgressItem() {}
