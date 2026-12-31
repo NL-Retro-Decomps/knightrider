@@ -12,6 +12,7 @@
 #include "davi_setting.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 // The growth is written here as the original has it in place.
 template <>
@@ -84,7 +85,7 @@ public:
     int m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
-    int m_unk0x10;
+    CUnkZeroed<int> m_unk0x10;
     bool m_unk0x14;
     bool m_unk0x15;
     int m_unk0x18;
@@ -94,7 +95,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00488e60
 CUnkObject0x00488e60::CUnkObject0x00488e60(bool p_first, bool p_second)
-    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x14(p_first), m_unk0x15(p_second), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0)
 {
 }
 
@@ -643,7 +644,8 @@ public:
 void CUnkJitterState::Unk0x004f9d80()
 {
     m_unk0x0c = m_unk0x10 = Unk0x004de9a0(m_unk0x1c->m_from, m_unk0x1c->m_to);
-    m_unk0x14 = Unk0x004de960(0, m_unk0x1c->m_count - 1);
+    int last = m_unk0x1c->m_count - 1;
+    m_unk0x14 = Unk0x004de960(0, last);
     m_unk0x16 = Unk0x004de960(0, 1) != 0;
 }
 
@@ -4407,7 +4409,6 @@ bool Unk0x004b7ec0(bool p_value, const DaviString& p_word);
 
 #pragma auto_inline(off)
 // Applies the word of a command to a setting.
-// Does not match yet: the original leaves the upper part of eax alone at the last return.
 // FUNCTION: KNIGHTRIDER 0x004b7ec0
 bool Unk0x004b7ec0(bool p_value, const DaviString& p_word)
 {
@@ -4420,7 +4421,8 @@ bool Unk0x004b7ec0(bool p_value, const DaviString& p_word)
     if (!_stricmp(p_word.Text(), "off")) {
         return p_value;
     }
-    return _stricmp(p_word.Text(), "toggle") == 0;
+    bool same = _stricmp(p_word.Text(), "toggle") == 0;
+    return same;
 }
 #pragma auto_inline(on)
 
@@ -8746,7 +8748,8 @@ public:
 int CUnkRamParser::Unk0x0051e5c0(const DaviString& p_word, int p_unk)
 {
     if (strcmpi(p_word.Text(), "Drive") == 0) {
-        return reinterpret_cast<int>(Unk0x00525810(p_unk, m_target, reinterpret_cast<int>(this)));
+        int target = m_target;
+        return reinterpret_cast<int>(Unk0x00525810(p_unk, target, reinterpret_cast<int>(this)));
     }
     return reinterpret_cast<CUnkDriveParser*>(this)->Unk0x00519f60(p_word, p_unk);
 }
@@ -9493,7 +9496,7 @@ public:
     CUnkLogPair m_third[10];    // 0xb0
     int m_unk0x100;             // 0x100
     int m_unk0x104;             // 0x104
-    int m_unk0x108;             // 0x108
+    CUnkZeroed<int> m_unk0x108; // 0x108
     int m_unk0x10c;             // 0x10c
     int m_picked;               // 0x110
     DaviString m_name;          // 0x114
@@ -9502,7 +9505,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004c25d0
 CUnkPhysicsLog::CUnkPhysicsLog(const DaviString& p_name)
-    : m_on(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x100(0), m_unk0x104(0), m_unk0x108(0),
+    : m_on(false), m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x100(0), m_unk0x104(0),
       m_unk0x10c(0), m_picked(-1), m_name(p_name),
       m_file(DaviString::Format("PhysicsDebug\\%s_out.txt", m_name.Text()))
 {
@@ -10430,7 +10433,8 @@ void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
 {
     if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
         && p_impact->m_angle > 0.5f) {
-        Unk0x004ce140(true, p_part, p_impact->m_force * 0.25f);
+        float force = p_impact->m_force;
+        Unk0x004ce140(true, p_part, force * 0.25f);
     }
 }
 
@@ -11045,7 +11049,8 @@ void CUnkGrowingList::Unk0x004b3850(int p_capacity)
     if (p_capacity > m_capacity) {
         void** items = static_cast<void**>(operator new(p_capacity * sizeof(void*)));
         void** target = items;
-        for (void** source = m_items; source != m_items + m_count; source++, target++) {
+        void** end = m_items + m_count;
+        for (void** source = m_items; source != end; source++, target++) {
             new (target) void*(*source);
         }
         operator delete(m_items);

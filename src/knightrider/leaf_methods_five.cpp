@@ -362,8 +362,8 @@ public:
 void CUnkView::Unk0x00485480()
 {
     float* rect = &m_rect->m_left;
-    m_angleX = atan2(fabs(rect[1] - rect[0]), 2.0) * 114.591552734375f;
-    m_angleY = atan2(fabs(rect[3] - rect[2]), 2.0) * 114.591552734375f;
+    m_angleX = static_cast<float>(atan2(fabs(rect[1] - rect[0]), 2.0)) * 114.591552734375f;
+    m_angleY = static_cast<float>(atan2(fabs(rect[3] - rect[2]), 2.0)) * 114.591552734375f;
 }
 
 class CLeaf0x004c77b0 {

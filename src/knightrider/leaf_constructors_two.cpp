@@ -7,6 +7,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "shared_bases.h"
+#include "zeroed.h"
 
 class CDaviGameObject {
 public:
@@ -30,7 +31,7 @@ public:
 
     CUnkPlace3 m_place;  // 0xc4
     DaviString m_target; // 0xd0
-    int m_unk0xd4;
+    CUnkZeroed<int> m_unk0xd4;
     int m_unk0xd8;
     int m_unk0xdc;
     int m_unk0xe0;
@@ -38,7 +39,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00425f30
 CGOSpawner::CGOSpawner(void* p_name, void* p_type, const CUnkPlace3& p_place, const DaviString& p_target)
-    : CDaviGameObject(p_name, p_type), m_unk0xd4(0), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
+    : CDaviGameObject(p_name, p_type), m_unk0xd8(0), m_unk0xdc(0), m_unk0xe0(0)
 {
     m_place = p_place;
     m_target = p_target;
@@ -59,14 +60,14 @@ public:
     int m_unk0x50;
     CUnk0x0048f090 m_unk0x54;
     int m_unk0x6c;
-    int m_unk0x70;
-    int m_unk0x74;
+    CUnkZeroed<int> m_unk0x70;
+    CUnkZeroed<int> m_unk0x74;
 };
 
 // FUNCTION: KNIGHTRIDER 0x005291d0
 CAppGameObjectDedicatedType::CAppGameObjectDedicatedType(const DaviString& p_name, CDaviRCPtr<CDaviRC> p_data)
     : CRaceGameObjectEntityType(p_name), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(false),
-      m_data(p_data), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0), m_unk0x70(0), m_unk0x74(0)
+      m_data(p_data), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0)
 {
 }
 
@@ -168,7 +169,8 @@ int CSndSource::Unk0x004d35c0() const
 {
     CUnkMixer* mixer = reinterpret_cast<CUnkMixer*>(g_unk0x0065b5f4);
     int volume = m_fade * m_volume / 100 * m_distance / 100 * mixer->m_volume / 100;
-    return mixer->m_shares.Unk0x004d33b0(m_groups) * volume / 100;
+    int groups = m_groups;
+    return mixer->m_shares.Unk0x004d33b0(groups) * volume / 100;
 }
 
 inline void GiveBack(void* p_block, int p_size)
@@ -190,7 +192,8 @@ struct CUnkPooledRefs {
 void CUnkPooledRefs::Unk0x004d8810()
 {
     DestroyItems(m_items, m_items + m_count);
-    GiveBack(m_items, m_capacity * sizeof(CDaviRCPtr<CDaviRC>));
+    int capacity = m_capacity;
+    GiveBack(m_items, capacity * sizeof(CDaviRCPtr<CDaviRC>));
     m_capacity = 0;
     m_count = 0;
     m_items = 0;

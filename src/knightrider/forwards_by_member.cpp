@@ -256,7 +256,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004cc7c0
 void CUnkBuiltObject::Unk0x004cc7c0(int p_unk)
 {
-    m_built = m_owner->m_builder->Unk0x005f6110(p_unk);
+    CUnkTreeBuilder* builder = m_owner->m_builder;
+    m_built = builder->Unk0x005f6110(p_unk);
 }
 
 // Compares two strings held by pointer.

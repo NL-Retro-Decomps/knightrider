@@ -349,8 +349,7 @@ struct CUnkMissionRows {
 // FUNCTION: KNIGHTRIDER 0x0043fc80
 CUnkMissionRef CUnk0x0043fc80::Unk0x0043fc80(int p_id)
 {
-    int index = reinterpret_cast<CUnk0x0043fc20*>(this)->Unk0x0043fc20(p_id);
-    CUnkMissionRef* row = &reinterpret_cast<CUnkMissionRows*>(this)->m_rows[index];
+    CUnkMissionRef* row = &reinterpret_cast<CUnkMissionRows*>(this)->m_rows[reinterpret_cast<CUnk0x0043fc20*>(this)->Unk0x0043fc20(p_id)];
     return *row;
 }
 

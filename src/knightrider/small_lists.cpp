@@ -152,7 +152,6 @@ public:
     DaviArray<int> m_sets[1]; // 0x0c
 };
 
-// Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x004b7250
 bool CUnkSets::Unk0x004b7250(CUnk0x004c5880 p_value, int p_set)
 {
@@ -165,11 +164,11 @@ bool CUnkSets::Unk0x004b7250(CUnk0x004c5880 p_value, int p_set)
             break;
         }
     }
-    if (found == -1) {
-        return false;
+    if (found != -1) {
+        set.Remove(found, 1);
+        return true;
     }
-    set.Remove(found, 1);
-    return true;
+    return false;
 }
 
 struct CUnkMarked {

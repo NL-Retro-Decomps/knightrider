@@ -7,6 +7,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 // The same counting as CDaviRC, for the rows whose release the original puts in place as a whole.
 class CUnkHeld {
@@ -49,13 +50,13 @@ public:
     int m_descending; // 0xc0
     CUnkNameCompare m_compare;
     bool m_unique;
-    int m_unk0xcc;
+    CUnkZeroed<int> m_unk0xcc;
 };
 
 // name_comparators.cpp
 // FUNCTION: KNIGHTRIDER 0x0040b480
 CAppGameLevel::CAppGameLevel(void* p_unk)
-    : CRaceGameLevel(p_unk, 0), m_descending(0), m_compare(Unk0x0040b4d0), m_unique(true), m_unk0xcc(0)
+    : CRaceGameLevel(p_unk, 0), m_descending(0), m_compare(Unk0x0040b4d0), m_unique(true)
 {
 }
 

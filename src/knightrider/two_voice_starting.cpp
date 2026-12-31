@@ -38,10 +38,10 @@ struct CUnkVoiceSource {
 // The data of a source, or none.
 static inline void* DataOf(CUnkVoiceSource* p_source)
 {
-    if (p_source) {
-        return p_source->m_unk0x08;
+    if (!p_source) {
+        return 0;
     }
-    return 0;
+    return p_source->m_unk0x08;
 }
 
 class CUnkVoiceMaker {

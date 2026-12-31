@@ -32,7 +32,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ce290
 void CUnkWheelMonitor::Unk0x004ce290()
 {
-    for (int i = 0; i < m_count; i++) {
+    int i = 0;
+    for (; i < m_count; i++) {
         if (!m_wheels[i]->Unk0x14()) {
             m_slip[i] = 0;
         }
@@ -46,8 +47,8 @@ void CUnkWheelMonitor::Unk0x004ce290()
                 m_slip[i] = 0;
             }
             else {
-                float value = difference > 5.0f ? g_unk0x0060e420 : (difference *= 0.2f);
-                m_slip[i] = side > 0 ? -value : value;
+                difference = difference > 5.0f ? g_unk0x0060e420 : difference * 0.2f;
+                m_slip[i] = side > 0 ? -difference : difference;
             }
         }
     }

@@ -207,14 +207,13 @@ public:
     int m_unk0x44;  // 0x44
 };
 
-// Does not match yet: where the zero is loaded.
 // FUNCTION: KNIGHTRIDER 0x004d34a0
 bool CUnkVolume::Unk0x004d34a0()
 {
+    m_unk0x3c = 0;
     m_unk0x38 = 100;
     m_unk0x44 = 100;
     m_unk0x40 = 100;
-    m_unk0x3c = 0;
     m_muted = false;
     return true;
 }

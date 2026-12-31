@@ -353,7 +353,6 @@ public:
     bool m_forced; // 0x1a8
 };
 
-// Does not match yet: the registers of the last test.
 // FUNCTION: KNIGHTRIDER 0x0051e680
 bool CUnkOvertake::Unk0x0051e680()
 {
@@ -361,7 +360,10 @@ bool CUnkOvertake::Unk0x0051e680()
     if (over > m_allowed) {
         return true;
     }
-    return m_forced != 0;
+    if (m_forced) {
+        return true;
+    }
+    return false;
 }
 
 struct CUnkTransform {

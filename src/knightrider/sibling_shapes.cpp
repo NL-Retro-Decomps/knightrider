@@ -9,6 +9,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 #pragma auto_inline(off)
 
@@ -878,7 +879,7 @@ public:
 
     bool m_unk0x3b0;
     bool m_unk0x3b1;
-    int m_unk0x3b4;
+    CUnkZeroed<int> m_unk0x3b4;
     int m_unk0x3b8;
     int m_unk0x3bc;
     int m_unk0x3c0;
@@ -887,8 +888,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00422450
 CGeneralVehicle::CGeneralVehicle(void* p_unk, CGeneralVehicleType* p_type)
-    : CPlayerVehicle(p_unk, reinterpret_cast<CPlayerVehicleType*>(p_type)), m_unk0x3b0(true), m_unk0x3b1(true),
-      m_unk0x3b4(0), m_unk0x3b8(0), m_unk0x3bc(0), m_unk0x3c0(0), m_unk0x3c4(0)
+    : CPlayerVehicle(p_unk, reinterpret_cast<CPlayerVehicleType*>(p_type)), m_unk0x3b0(true), m_unk0x3b1(true), m_unk0x3b8(0), m_unk0x3bc(0), m_unk0x3c0(0), m_unk0x3c4(0)
 {
 }
 
@@ -902,13 +902,13 @@ public:
     int m_unk0x408;
     int m_unk0x40c;
     bool m_unk0x410;
-    int m_unk0x414;
+    CUnkZeroed<int> m_unk0x414;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043a530
 CPlayedBackVehicle::CPlayedBackVehicle(void* p_unk, CPlayedBackVehicleType* p_type)
     : CGeneralVehicle(p_unk, reinterpret_cast<CGeneralVehicleType*>(p_type)), m_unk0x408(5), m_unk0x40c(10),
-      m_unk0x410(false), m_unk0x414(0)
+      m_unk0x410(false)
 {
 }
 
@@ -1089,14 +1089,14 @@ public:
     int m_unk0x50;
     CUnk0x0048f090 m_unk0x54;
     int m_unk0x6c;
-    int m_unk0x70;
-    int m_unk0x74;
+    CUnkZeroed<int> m_unk0x70;
+    CUnkZeroed<int> m_unk0x74;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00529140
 CAppGameObjectDedicatedType::CAppGameObjectDedicatedType(CDaviRCPtr<CDaviRC> p_unk)
     : CRaceGameObjectEntityType("DedicatedObject"), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0), m_unk0x40(false),
-      m_unk0x44(p_unk), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0), m_unk0x70(0), m_unk0x74(0)
+      m_unk0x44(p_unk), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x6c(0)
 {
 }
 
@@ -1260,7 +1260,9 @@ public:
 void CUnkTargetPasser::Unk0x004150e0(int p_unk0, int p_unk1)
 {
     CUnkPassedTarget* target = Target().Get();
-    reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
+    if (target) {
+        reinterpret_cast<CMemoryCardTarget*>(target)->Unk0x004be9a0(p_unk0, p_unk1);
+    }
 }
 
 // The goal that rams an opponent. CAIGoalBashByOpponent is the game's name (from its RTTI). Its constructor takes
@@ -1280,7 +1282,7 @@ public:
     int m_unk0x3c;
     float m_unk0x40;
     float m_unk0x44;
-    int m_unk0x48;
+    CUnkPreset<int> m_unk0x48;
     bool m_unk0x4c;
 };
 

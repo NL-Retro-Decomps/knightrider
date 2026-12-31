@@ -208,7 +208,7 @@ void CLeaf0x004c5830::Unk0x004c5830(CNode* p_unk)
     int prev = p_unk->m_unk0x04;
     if (next) ((CNode*)next)->m_unk0x04 = prev;
     if (prev) ((CNode*)prev)->m_unk0x08 = next;
-    if (m_unk0x00 == (int)p_unk) m_unk0x00 = prev;;
+    if ((int)p_unk == m_unk0x00) m_unk0x00 = prev;;
 }
 
 // A pointer that is passed by value.

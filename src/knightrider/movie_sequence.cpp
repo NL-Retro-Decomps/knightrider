@@ -142,12 +142,12 @@ void CUnkMovieSequence::Unk0x00432100(CUnkFrame* p_frame)
     }
 }
 
-// Does not match yet: the original takes eax for the volume.
 // FUNCTION: KNIGHTRIDER 0x00432220
 void CUnkMovieSequence::Unk0x00432220(CUnkFrame* p_frame)
 {
     if (m_running) {
-        CMovieCameraTriggerType* type = dynamic_cast<CMovieCameraTriggerType*>(m_type);
+        CDaviGameObjectType* ownType = m_type;
+        CMovieCameraTriggerType* type = dynamic_cast<CMovieCameraTriggerType*>(ownType);
         CUnk0x00420450* director = type->m_director;
         director->Unk0x00420450(reinterpret_cast<CUnk0x00431ab0*>(type)->Unk0x00431ab0());
         Unk0x004321f0(p_frame, g_unk0x0060e420 / Rate(p_frame));

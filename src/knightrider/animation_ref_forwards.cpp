@@ -272,16 +272,15 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004a0f80
 void* Unk0x004a0f80(CUnkNode* p_node)
 {
-    for (;;) {
+    void* found = 0;
+    while (!found) {
         p_node = p_node->m_parent;
         if (!p_node) {
             return 0;
         }
-        void* found = Unk0x004bac50(p_node);
-        if (found) {
-            return found;
-        }
+        found = Unk0x004bac50(p_node);
     }
+    return found;
 }
 
 class CDaviGameObject {

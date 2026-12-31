@@ -354,7 +354,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00520b10
 void CUnkPicker::Unk0x00520b10()
 {
-    m_list->Unk0x004ffad0(Unk0x004de960(0, m_list->m_count - 1));
+    int count = m_list->m_count;
+    m_list->Unk0x004ffad0(Unk0x004de960(0, count - 1));
 }
 
 class CUnkColorArgs {

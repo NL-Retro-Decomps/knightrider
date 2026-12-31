@@ -134,7 +134,10 @@ struct CUnkSphere {
     float m_radius;
 };
 
-// Whether a sphere reaches the inner side of every plane.
+// Whether a sphere lies on the outer side of one of the planes.
+// Does not match yet, and the two answers are SWAPPED here. CONFIRMED: the original returns true for the first plane
+// that has the sphere outside (0x0048eb26 to 0x0048eb32) and false after the last one (0x0048eb36). Written like that
+// the compiler puts the end of the loop in another order, which scores lower than this.
 // FUNCTION: KNIGHTRIDER 0x0048eae0
 bool Unk0x0048eae0(const CUnkPlaneSet* p_set, const CUnkSphere* p_sphere)
 {

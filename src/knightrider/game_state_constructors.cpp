@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 // What a state holds on to, LIKELY the state that follows it.
 class CUnkHeld : public CDaviRC {
@@ -72,12 +73,12 @@ class CAppGameState : public CDaviGameState {
 public:
     CAppGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held);
 
-    int m_unk0x28;
+    CUnkZeroed<int> m_unk0x28;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0040b5c0
 CAppGameState::CAppGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held)
-    : CDaviGameState(p_state, p_held), m_unk0x28(0)
+    : CDaviGameState(p_state, p_held)
 {
 }
 #pragma auto_inline(on)
@@ -87,7 +88,7 @@ public:
     CAppGameStateLoading();
 
     int m_unk0x2c;
-    int m_unk0x30;
+    CUnkZeroed<int> m_unk0x30;
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
@@ -97,7 +98,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0040e7f0
 CAppGameStateLoading::CAppGameStateLoading()
-    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0),
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x34(0), m_unk0x38(0), m_unk0x3c(0),
       m_unk0x40(0), m_unk0x44(false)
 {
     reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
@@ -108,14 +109,14 @@ class CAppGameStateMain : public CAppGameState {
 public:
     CAppGameStateMain();
 
-    int m_unk0x2c;
+    CUnkZeroed<int> m_unk0x2c;
     bool m_unk0x30;
     CUnkStateLabel m_unk0x34;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00413e50
 CAppGameStateMain::CAppGameStateMain()
-    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(0), m_unk0x30(true)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x30(true)
 {
     reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
 }
@@ -129,7 +130,7 @@ public:
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
-    int m_unk0x40;
+    CUnkPreset<int> m_unk0x40;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00418140
@@ -145,13 +146,13 @@ public:
 
     int m_unk0x2c;
     int m_unk0x30;
-    int m_unk0x34;
+    CUnkZeroed<int> m_unk0x34;
     bool m_unk0x38;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00415c00
 CAppGameStatePlaying::CAppGameStatePlaying(int p_unk)
-    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_unk), m_unk0x30(0), m_unk0x34(0), m_unk0x38(false)
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_unk), m_unk0x30(0), m_unk0x38(false)
 {
     reinterpret_cast<CUnk0x0051da00*>(this)->Unk0x0051da00();
 }
@@ -166,7 +167,7 @@ public:
     int m_unk0x34;
     int m_unk0x38;
     int m_unk0x3c;
-    int m_unk0x40;
+    CUnkPreset<int> m_unk0x40;
     int m_unk0x44;
     int m_unk0x48;
     int m_unk0x4c;
@@ -264,7 +265,7 @@ public:
 
     CDaviRCPtr<CUnkHeld> m_unk0x2c;
     char m_unk0x30[8];
-    int m_unk0x38;
+    CUnkZeroed<int> m_unk0x38;
     int m_unk0x3c;
     CDaviGameClock m_clock; // 0x40
     int m_unk0x74;
@@ -283,7 +284,7 @@ void CAppGameStatePause::Unk0x00415750(int p_unk)
 
 // FUNCTION: KNIGHTRIDER 0x004152f0
 CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)
-    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x38(0), m_unk0x3c(0), m_clock(0x3e4ccccd),
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x3c(0), m_clock(0x3e4ccccd),
       m_unk0x74(0), m_unk0x78(0), m_unk0x7c(false), m_unk0xb0(0)
 {
     m_unk0x14 = false;
@@ -567,9 +568,11 @@ extern const float g_unk0x0060e420;
 // FUNCTION: KNIGHTRIDER 0x00509c20
 void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
 {
-    float step = p_time->m_delta * 2.75f;
+    float delta = p_time->m_delta;
+    float step = delta * 2.75f;
     if (m_fading) {
-        V10(m_volume * m_first);
+        float volume = m_volume;
+        V10(volume * m_first);
         V1c(m_second);
         float first = m_first += step;
         float second = m_second += step;

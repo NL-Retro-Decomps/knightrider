@@ -27,7 +27,8 @@ struct CUnkNamedRow {
 // FUNCTION: KNIGHTRIDER 0x004d0410
 int Unk0x004d0410(const CUnkNamedRow* p_left, const CUnkNamedRow* p_right)
 {
-    return _strcmpi(p_left->m_name.Text(), p_right->m_name.Text());
+    const char* right = p_right->m_name.Text();
+    return _strcmpi(p_left->m_name.Text(), right);
 }
 
 struct CUnkLaterNamedRow {
@@ -38,7 +39,8 @@ struct CUnkLaterNamedRow {
 // FUNCTION: KNIGHTRIDER 0x004d0430
 int Unk0x004d0430(const CUnkLaterNamedRow* p_left, const CUnkNamedRow* p_right)
 {
-    return _strcmpi(p_left->m_name.Text(), p_right->m_name.Text());
+    const char* right = p_right->m_name.Text();
+    return _strcmpi(p_left->m_name.Text(), right);
 }
 
 class CUnkFrameParts {

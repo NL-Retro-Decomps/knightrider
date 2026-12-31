@@ -136,7 +136,7 @@ void CUnkSwitchedObject::Unk0x0052d790(void* p_from, const DaviString& p_text)
     Unk0x004b7570(p_from, p_text);
 }
 
-static const float c_timeScale = 2.0f;
+extern const float g_unk0x00613528; // float_constants.cpp: 2.0
 
 class CUnkSixSet {
 public:
@@ -172,18 +172,17 @@ public:
 };
 
 
-// Does not match yet: the original uses the shared constant 2.0 for the scale.
 // FUNCTION: KNIGHTRIDER 0x004cdb50
 void CUnkCurvePair::Unk0x004cdb50(const CUnkCurveTable* p_table)
 {
     for (int i = 0; i < 10; i++) {
-        m_first.Unk0x004df0c0(p_table->m_first[i].m_time * c_timeScale, p_table->m_first[i].m_value);
-        m_second.Unk0x004df0c0(p_table->m_second[i].m_time * c_timeScale, p_table->m_second[i].m_value);
+        m_first.Unk0x004df0c0(p_table->m_first[i].m_time * g_unk0x00613528, p_table->m_first[i].m_value);
+        m_second.Unk0x004df0c0(p_table->m_second[i].m_time * g_unk0x00613528, p_table->m_second[i].m_value);
     }
     m_first.Unk0x004dee20();
     m_second.Unk0x004dee20();
     reinterpret_cast<CUnkSixSet*>(&m_first)->Unk0x004dece0(
-        0, *reinterpret_cast<const int*>(&c_timeScale), 0, 0x3f800000, 1, 1);
+        0, *reinterpret_cast<const int*>(&g_unk0x00613528), 0, 0x3f800000, 1, 1);
     reinterpret_cast<CUnkSixSet*>(&m_second)->Unk0x004dece0(
-        0, *reinterpret_cast<const int*>(&c_timeScale), 0, 0x3f800000, 1, 1);
+        0, *reinterpret_cast<const int*>(&g_unk0x00613528), 0, 0x3f800000, 1, 1);
 }

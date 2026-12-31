@@ -284,7 +284,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004a5140
 void CLeaf0x004a5140::Unk0x004a5140(int p_unk)
 {
-    if (p_unk != m_unk0x4c) { m_unk0x4c = p_unk;
+    if (m_unk0x4c != p_unk) { m_unk0x4c = p_unk;
     m_unk0x51 = 1;
     };
 }
@@ -301,7 +301,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004a5160
 void CLeaf0x004a5160::Unk0x004a5160(unsigned char p_unk)
 {
-    if (p_unk != m_unk0x50) { m_unk0x50 = p_unk;
+    if (m_unk0x50 != p_unk) { m_unk0x50 = p_unk;
     m_unk0x51 = 1;
     };
 }

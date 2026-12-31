@@ -34,7 +34,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004d8500
 void CVoice3d::Unk0x004d8500(int p_unk)
 {
-    if (m_on) {
+    bool on = m_on;
+    if (on) {
         if (m_sample && AIL_3D_sample_status(m_sample) == 4) {
             m_distance = Distance();
             if (m_distance > m_reach) {

@@ -150,7 +150,8 @@ void CUnkChunkView::Unk0x00404350(void* p_unk)
         text += "-";
     }
     else {
-        text += DaviString::Format("%d", *reinterpret_cast<int*>(chunk + 8));
+        int number = *reinterpret_cast<int*>(chunk + 8);
+        text += DaviString::Format("%d", number);
     }
     m_output->Unk0x00488630(&text);
 }

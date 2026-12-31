@@ -428,11 +428,11 @@ public:
     int m_kind; // 0x08
 };
 
-// Does not match yet: an effective match only.
 // FUNCTION: KNIGHTRIDER 0x004b84d0
 CUnkStartable* CUnkCloner::Unk0x004b84d0()
 {
-    CUnkStartable* made = Unk0x04(m_kind);
+    int kind = m_kind;
+    CUnkStartable* made = Unk0x04(kind);
     made->Unk0x0c();
     return made;
 }

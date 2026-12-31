@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CUnkSide {
 public:
@@ -318,7 +319,7 @@ class CUnkNamed0x00515370 : public CDaviRC {
 public:
     CUnkNamed0x00515370(int p_value, const DaviString& p_name);
 
-    int m_unk0x08;
+    CUnkZeroed<int> m_unk0x08;
     int m_unk0x0c;
     int m_unk0x10;
     int m_unk0x14;
@@ -327,7 +328,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00515370
 CUnkNamed0x00515370::CUnkNamed0x00515370(int p_value, const DaviString& p_name)
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_value), m_name(p_name)
+    : m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_value), m_name(p_name)
 {
 }
 
@@ -401,12 +402,12 @@ public:
     CDaviVehicleLODInfo();
     virtual ~CDaviVehicleLODInfo();
 
-    int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
+    CUnkZeroed<int> m_unk0x08;
+    CUnkZeroed<int> m_unk0x0c;
+    CUnkZeroed<int> m_unk0x10;
+    CUnkZeroed<int> m_unk0x14;
     bool m_unk0x18;
-    int m_unk0x1c;
+    CUnkZeroed<int> m_unk0x1c;
     bool m_unk0x20;
     CUnkZeroed0x005118f0 m_unk0x24; // 0x24
     int m_unk0x60;
@@ -421,7 +422,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x005026e0
 CDaviVehicleLODInfo::CDaviVehicleLODInfo()
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(false), m_unk0x1c(0), m_unk0x20(false),
+    : m_unk0x18(false), m_unk0x20(false),
       m_unk0x60(0), m_unk0x64(""), m_unk0x68(""), m_unk0x6c(""), m_unk0x70(""), m_unk0x74(0), m_unk0x78(0),
       m_unk0x7c(0)
 {
@@ -791,7 +792,8 @@ DaviString CUnkErrorList::Unk0x004bea60() const
             if (i > 0) {
                 text += ",\n";
             }
-            text += DaviString::Format("Error[ %d/%d ]='%s'", i, m_count, m_messages[i].Text());
+            int count = m_count;
+            text += DaviString::Format("Error[ %d/%d ]='%s'", i, count, m_messages[i].Text());
         }
     }
     return text;

@@ -2,6 +2,7 @@
 // class names are the game's (from its RTTI); the member names are ours and many types are not known.
 
 #include "davi_string.h"
+#include "zeroed.h"
 
 class CEffectAnimatedSoundType;
 class CEffectDeformerBendType;
@@ -169,7 +170,7 @@ public:
     int m_unk0xe8;
     int m_unk0xec;
     int m_unk0xf0;
-    int m_unk0xf4;
+    CUnkPreset<int> m_unk0xf4;
     int m_unk0xf8;
     int m_unk0xfc;
 };
