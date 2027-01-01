@@ -1,5 +1,5 @@
-// Making a particle event and keeping it when it could be set up. CEffectParticleSystemEvent is the game's name
-// (from its RTTI), the others are ours.
+// Making a particle event and keeping it when it could be set up. CEffectParticleSystemEvent and
+// CEffectParticleSystemSettings are the game's names (from its RTTI), the others are ours.
 
 #include <new.h>
 
@@ -37,14 +37,14 @@ struct CUnkCountedRow {
     int m_capacity;               // 0x08
 };
 
-class CUnkParticleList;
-class CUnkParticleSource;
-class CUnkParticleTarget;
+struct IniSection; // ini_file.h
+class CEffectParticleSystemSettings;
 
 class CEffectParticleSystemEvent : public CDaviRC {
 public:
     CEffectParticleSystemEvent(); // held_row_destructors.cpp
-    void Unk0x004f5bb0(CUnkParticleSource* p_source, CUnkParticleList* p_list, CUnkParticleTarget* p_target);
+    // particle_event_reading.cpp
+    void Unk0x004f5bb0(IniSection* p_section, CEffectParticleSystemSettings* p_parent, void* p_level);
 
     char m_unk0x08[0x24 - 0x08];
 };
@@ -54,19 +54,19 @@ public:
     int Unk0x004f5e60() const; // tiny_methods2.cpp
 };
 
-class CUnkParticleList {
+class CEffectParticleSystemSettings {
 public:
-    void Unk0x004f6f50(CUnkParticleSource* p_source, CUnkParticleTarget* p_target);
+    void Unk0x004f6f50(IniSection* p_section, void* p_level);
 
     char m_unk0x00[0x64];
     CUnkCountedRow<CEffectParticleSystemEvent> m_events; // 0x64
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f6f50
-void CUnkParticleList::Unk0x004f6f50(CUnkParticleSource* p_source, CUnkParticleTarget* p_target)
+void CEffectParticleSystemSettings::Unk0x004f6f50(IniSection* p_section, void* p_level)
 {
     CDaviRCPtr<CEffectParticleSystemEvent> event = new CEffectParticleSystemEvent;
-    event->Unk0x004f5bb0(p_source, this, p_target);
+    event->Unk0x004f5bb0(p_section, this, p_level);
     if (static_cast<char>(reinterpret_cast<CUnkReady*>(event.Get())->Unk0x004f5e60())) {
         m_events.Add(event);
     }
