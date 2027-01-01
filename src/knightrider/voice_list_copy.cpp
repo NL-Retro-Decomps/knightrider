@@ -132,8 +132,8 @@ public:
 class CUnkMovedFirstRow : public CUnkTwiceTag, public CUnkPairsCopy {
 };
 
-// A second kind of item of the same size and destructor: three rows like the others and thirteen
-// whose copy is a call.
+// The same item as CUnkVoiceItem: 0x004d5480 uses 0x004d6460 and 0x004d67d0 on one row. It is described a second time
+// because its copy is put in place in 0x004d67d0, with three rows like the others and thirteen whose copy is a call.
 class CUnkMovedItem {
 public:
     CUnkMovedFirstRow m_first; // 0x00

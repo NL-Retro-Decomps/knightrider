@@ -68,7 +68,7 @@ class CUnkSoundStarter {
 public:
     CUnkSoundHandle Unk0x004e82e0(const DaviString& p_name, int p_kind);
     bool Unk0x004d5390(
-        const DaviString& p_looped, const DaviString& p_once, int p_loop, bool p_positional, void** p_owner);
+        const DaviString& p_pcm, const DaviString& p_vag, int p_effects, bool p_flat, void** p_owner);
 
     char m_unk0x00[0x18];
     int m_sound; // 0x18
@@ -94,20 +94,23 @@ CUnkSoundHandle CUnkSoundStarter::Unk0x004e82e0(const DaviString& p_name, int p_
     return none;
 }
 
+// Makes the sound of a layer of an engine: 0x004d5480 passes the values of "SoundNamePCM" and "SoundNameVAG".
+// CONFIRMED: with p_flat it is a CSndSource2d (0x004d2b60, 0x004d2c10 and 0x004d3740, which writes the table 0x006139bc),
+// else a CSndSource3d (0x004d2ba0, 0x004d2cf0 and 0x004d3a00, table 0x00613a24), which gets the owner.
 // FUNCTION: KNIGHTRIDER 0x004d5390
 bool CUnkSoundStarter::Unk0x004d5390(
-    const DaviString& p_looped, const DaviString& p_once, int p_loop, bool p_positional, void** p_owner)
+    const DaviString& p_pcm, const DaviString& p_vag, int p_effects, bool p_flat, void** p_owner)
 {
     DaviString name;
     // Only the low byte of the flag is tested; all of it is passed on.
-    if (static_cast<char>(p_loop)) {
-        name = p_looped;
+    if (static_cast<char>(p_effects)) {
+        name = p_pcm;
     }
     else {
-        name = p_once;
+        name = p_vag;
     }
-    if (p_positional) {
-        m_sound = g_unk0x0065b5f4->Unk0x004d2b60(name, p_loop, 0).m_sound;
+    if (p_flat) {
+        m_sound = g_unk0x0065b5f4->Unk0x004d2b60(name, p_effects, 0).m_sound;
         return true;
     }
     m_sound = g_unk0x0065b5f4->Unk0x004d2ba0(name, *p_owner, 0).m_sound;
