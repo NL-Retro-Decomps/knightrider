@@ -1,5 +1,6 @@
-// Reading the events of a particle system and making the effect that each sets off. CEffectParticleSystemEvent and
-// CDaviObjectPtr are the game's names (from its RTTI and its templates); the others are ours.
+// Reading the events of a particle system and making the effect that each sets off. CEffectParticleSystemEvent,
+// CEffectParticleSystemSettings and CDaviObjectPtr are the game's names (from its RTTI and its templates); the others are
+// ours.
 
 // The original calls both here.
 #define DAVI_RC_CALLS_DELETE_THIS
@@ -15,8 +16,6 @@ class CDaviGameState;
 class CDaviGameObject;
 class CFixedProperty;
 class CUnkMarked;
-class CUnkParticleSource;
-class CUnkParticleTarget;
 
 // The linker kept one copy of equal copy constructors, the one of game_state_tree.cpp.
 template <>
@@ -200,9 +199,9 @@ public:
     CUnkEffectPtr m_effect;           // 0x1c
 };
 
-class CUnkParticleList {
+class CEffectParticleSystemSettings {
 public:
-    void Unk0x004f6f50(CUnkParticleSource* p_source, CUnkParticleTarget* p_target); // particle_event_list.cpp
+    void Unk0x004f6f50(IniSection* p_section, void* p_level); // particle_event_list.cpp
 };
 
 class CUnkParticleReader {
@@ -213,7 +212,8 @@ public:
     DaviArray<CDaviRCPtr<CEffectParticleSystemEvent> > m_events; // 0x64
 };
 
-// Reads the events until more than ten numbers are missing. Events with the same file share their effect.
+// Reads the events until more than ten numbers are missing. Events with the same file share their effect. The last
+// argument is the level, which 0x004f60c0 makes the effect in.
 // FUNCTION: KNIGHTRIDER 0x004f7090
 void CUnkParticleReader::Unk0x004f7090(void* p_unk, CDaviIniFile* p_file, int p_last)
 {
@@ -222,8 +222,8 @@ void CUnkParticleReader::Unk0x004f7090(void* p_unk, CDaviIniFile* p_file, int p_
         DaviString name = DaviString::Format("Event%d", i);
         IniSection* section = p_file->FindSection(name.Text());
         if (section) {
-            reinterpret_cast<CUnkParticleList*>(this)->Unk0x004f6f50(
-                reinterpret_cast<CUnkParticleSource*>(section), reinterpret_cast<CUnkParticleTarget*>(p_last));
+            reinterpret_cast<CEffectParticleSystemSettings*>(this)->Unk0x004f6f50(
+                section, reinterpret_cast<void*>(p_last));
         }
         else if (++missing > 10) {
             break;
