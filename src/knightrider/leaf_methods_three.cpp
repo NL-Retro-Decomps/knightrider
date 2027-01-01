@@ -5059,50 +5059,23 @@ public:
     void Unk0x00418300(void* p_unk); // menu_and_state_forwards.cpp
 };
 
-class CUnkSixWay {
+class CAppGameStateSubmission {
 public:
     void Unk0x00418da0(void* p_unk);
-    void Unk0x004181c0(void* p_unk);
-    void Unk0x00418400(void* p_unk);
-    void Unk0x004186f0(void* p_unk);
-    void Unk0x004188b0(void* p_unk);
-    void Unk0x00418c20(void* p_unk);
+    void Unk0x004181c0(void* p_unk); // submission_steps.cpp
+    void Unk0x00418400(void* p_unk); // submission_part_end.cpp
+    void Unk0x004186f0(void* p_unk); // submission_steps.cpp
+    void Unk0x004188b0(void* p_unk); // submission_steps.cpp
+    void Unk0x00418c20(void* p_unk); // submission_fade.cpp
 
     char m_unk0x00[0x10];
-    int m_kind; // 0x10
+    int m_stage; // 0x10
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004181c0
-void CUnkSixWay::Unk0x004181c0(void* p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x00418400
-void CUnkSixWay::Unk0x00418400(void* p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004186f0
-void CUnkSixWay::Unk0x004186f0(void* p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004188b0
-void CUnkSixWay::Unk0x004188b0(void* p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x00418c20
-void CUnkSixWay::Unk0x00418c20(void* p_unk)
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x00418da0
-void CUnkSixWay::Unk0x00418da0(void* p_unk)
+void CAppGameStateSubmission::Unk0x00418da0(void* p_unk)
 {
-    switch (m_kind) {
+    switch (m_stage) {
     case 1:
         Unk0x004181c0(p_unk);
         break;
