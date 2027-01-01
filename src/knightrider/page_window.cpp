@@ -44,7 +44,7 @@ struct CUnkPicturePointer {
 
 class CUnkPageItem {
 public:
-    CUnkPageItem() throw(); // 0x005ff590
+    CUnkPageItem() throw(); // screen_polygon_item.cpp
 
     char m_unk0x00[0x27c];
 };
@@ -78,11 +78,6 @@ public:
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00606860
 void Unk0x00606860(int p_unk) throw()
-{
-}
-
-// STUB: KNIGHTRIDER 0x005ff590
-CUnkPageItem::CUnkPageItem() throw()
 {
 }
 #pragma auto_inline(on)

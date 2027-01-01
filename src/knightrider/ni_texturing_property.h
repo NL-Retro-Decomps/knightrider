@@ -41,6 +41,8 @@ public:
     CUnkNiObject* m_object;
 };
 
+// One map of a texturing property: the program's RTTI calls the class of this table NiTexturingProperty::Map. The
+// property that holds the maps is CUnkPictureProperty in our files (constructor 0x0059f4d0).
 // VTABLE: KNIGHTRIDER 0x0060e550
 class NiTexturingProperty {
 public:
