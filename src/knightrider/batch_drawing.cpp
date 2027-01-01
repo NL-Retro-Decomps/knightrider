@@ -1,4 +1,5 @@
-// Handing the batches of a row of entries to a target. CBatchMgr is the game's name (from its RTTI); the others are ours.
+// Handing the batches of a row of entries to a target. CBatch and CBatchMgr are the game's names (from their RTTI); the
+// others are ours.
 
 #include "davi_rc_ptr.h"
 
@@ -92,7 +93,7 @@ public:
     virtual void Unk0xb0(CUnkBatchData* p_data, int p_unk, void* p_place, void* p_bound); // vtable+0xb0
 };
 
-class CBatchMgr {
+class CBatch {
 public:
     int Unk0x004a9a90(const CUnkPlaneSet* p_view, CUnkBatchTarget* p_target, bool* p_changed, int p_unk, CUnkBatchCounts* p_counts);
 
@@ -103,10 +104,11 @@ public:
     CUnkBatchState* m_unk0x24;
 };
 
-struct CUnkBatchRow {
+class CBatchMgr {
+public:
     int m_unk0x00[2];
-    CBatchMgr** m_items; // 0x08
-    int m_count;         // 0x0c
+    CBatch** m_items; // 0x08
+    int m_count;      // 0x0c
 };
 
 // Its setter for m_row is in counted_setters.cpp (0x004aad60).
@@ -114,7 +116,7 @@ struct CUnkBatchEntry {
     char m_unk0x00[0x18];
     bool m_hidden; // 0x18
     char m_unk0x19[0x4c - 0x19];
-    CUnkBatchRow* m_row; // 0x4c
+    CBatchMgr* m_row; // 0x4c
 };
 
 class CUnkBatchEntries {
@@ -131,7 +133,7 @@ public:
 #pragma auto_inline(off)
 // Draws the batches that are in view and gives their number. The state is set only before the first one.
 // FUNCTION: KNIGHTRIDER 0x004a9a90
-int CBatchMgr::Unk0x004a9a90(const CUnkPlaneSet* p_view, CUnkBatchTarget* p_target, bool* p_changed, int p_unk, CUnkBatchCounts* p_counts)
+int CBatch::Unk0x004a9a90(const CUnkPlaneSet* p_view, CUnkBatchTarget* p_target, bool* p_changed, int p_unk, CUnkBatchCounts* p_counts)
 {
     int drawn = 0;
     for (int i = 0; i < m_count; i++) {
@@ -178,14 +180,14 @@ int CBatchMgr::Unk0x004a9a90(const CUnkPlaneSet* p_view, CUnkBatchTarget* p_targ
 // FUNCTION: KNIGHTRIDER 0x004aadc0
 void CUnkBatchEntries::Unk0x004aadc0(const CUnkPlaneSet* p_view, CUnkBatchTarget* p_target, CUnkBatchCounts* p_counts)
 {
-    CUnkBatchRow* row = 0;
+    CBatchMgr* row = 0;
     for (int i = 0; i < m_count; i++) {
         CUnkBatchEntry* entry = m_entries[i];
         if (!entry->m_hidden && entry->m_row != row) {
             row = entry->m_row;
             if (row) {
                 for (int j = 0; j < row->m_count; j++) {
-                    CBatchMgr* batches = row->m_items[j];
+                    CBatch* batches = row->m_items[j];
                     bool changed = false;
                     batches->Unk0x004a9a90(p_view, p_target, &changed, m_unk0x30, p_counts);
                     if (changed) {
