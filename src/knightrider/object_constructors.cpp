@@ -293,7 +293,6 @@ CGOHull::CGOHull(void* p_unk, CGOHullType* p_type)
 class CEffectAnimationControllerType;
 
 // VTABLE: KNIGHTRIDER 0x006140ac
-// VTABLE: KNIGHTRIDER 0x006140ac
 class CEffectAnimationController : public CEffect {
 public:
     CEffectAnimationController(void* p_unk, CEffectAnimationControllerType* p_type);

@@ -1,44 +1,17 @@
 // How an animation controller fades in and out. The class name CEffectAnimationController is the game's (from its
 // RTTI); the other names are ours.
 
-extern const float g_unk0x00613b5c;
-
-class CEffectAnimationController {
-public:
-    void Unk0x004ea370();
-    void Unk0x004ea3a0();
-    void Unk0x004ea450(); // sibling_shapes.cpp
-    void Unk0x004ea500();
-
-    void Set(float p_value)
-    {
-        m_value = p_value;
-        m_rate = g_unk0x00613b5c;
-        m_scale = 1.0f;
-        m_fresh = true;
-    }
-
-    char m_unk0x00[0xc4];
-    bool m_fading; // 0xc4
-    char m_unk0xc5[0xe3 - 0xc5];
-    bool m_running; // 0xe3
-    int m_state;    // 0xe4
-    float m_value;  // 0xe8
-    float m_rate;   // 0xec
-    float m_scale;  // 0xf0
-    bool m_fresh;   // 0xf4
-    float m_down;   // 0xf8
-    float m_up;     // 0xfc
-    char m_unk0x100[0x108 - 0x100];
-    int m_unk0x108; // 0x108
-};
+#include "effect_animation_controller.h"
 
 #pragma auto_inline(off)
 
+// Starts the first phase when the effect is on, and the last when it is off.
+// Every instruction is that of the original. The score is low because the size of this function in
+// data/knightrider.csv (224 bytes) takes in the next one, 0x004ea3a0.
 // FUNCTION: KNIGHTRIDER 0x004ea370
 void CEffectAnimationController::Unk0x004ea370()
 {
-    if (m_fading) {
+    if (m_on) {
         if (m_running) {
             Unk0x004ea3a0();
         }
@@ -48,36 +21,52 @@ void CEffectAnimationController::Unk0x004ea370()
     }
 }
 
+// Starts the first phase when the effect is in the last one or gone. In the last one the start delay is multiplied by
+// the share of that phase that is left.
 // FUNCTION: KNIGHTRIDER 0x004ea3a0
 void CEffectAnimationController::Unk0x004ea3a0()
 {
-    if (m_state >= 2 && m_state <= 3) {
-        float left = m_up;
-        if (left > 0.0f) {
-            if (m_state == 2) {
-                left *= m_scale;
+    if (m_phase >= c_phaseOut && m_phase <= c_phaseGone) {
+        float time = m_startDelay;
+        if (time > 0.0f) {
+            if (m_phase == c_phaseOut) {
+                time *= m_countdown.m_left;
             }
-            if (left > 0.0f) {
-                m_state = 0;
-                Set(left);
+            if (time > 0.0f) {
+                m_phase = c_phaseIn;
+                m_countdown.Start(time);
                 return;
             }
         }
-        m_state = 1;
-        m_unk0x108 = 0;
-        Set(g_unk0x00613b5c);
+        m_phase = c_phaseFull;
+        m_fullTime = 0.0f;
+        m_countdown.Start(g_unk0x00613b5c);
     }
 }
 
+// Whether the last phase has still to begin. That this is a function of its own was found by trying: only so does the
+// compiler make the jump table of 0x004ea500.
+static inline bool IsBeforeLastPhase(const CEffectAnimationController* p_effect)
+{
+    switch (p_effect->m_phase) {
+    case c_phaseIn:
+    case c_phaseFull:
+        return true;
+    case c_phaseOut:
+    case c_phaseGone:
+        return false;
+    default:
+        return true;
+    }
+}
+
+// Starts the last phase, unless the effect is in it already or gone.
+// Every instruction and the jump table at 0x004ea518 are those of the original. The score is lower because the size in
+// data/knightrider.csv (24 bytes) leaves the table out.
 // FUNCTION: KNIGHTRIDER 0x004ea500
 void CEffectAnimationController::Unk0x004ea500()
 {
-    switch (m_state) {
-    case 1:
-    case 2:
-        break;
-    default:
+    if (IsBeforeLastPhase(this)) {
         Unk0x004ea450();
-        break;
     }
 }
