@@ -142,6 +142,7 @@ struct CUnkPartRow {
     CUnk0x00530cd0* m_bonus; // 0x44
     char m_unk0x48[0x4c - 0x48];
     CUnk0x00530cd0* m_time; // 0x4c
+    CUnk0x00530cd0* m_goal; // 0x50: the text that the display of the car gets (0x0040d180)
 };
 
 struct CUnkSpeechRow {
@@ -209,7 +210,8 @@ public:
 
     char m_unk0x08[0x74 - 0x08];
     bool m_generateMessages; // 0x74
-    char m_unk0x75[0xc0 - 0x75];
+    bool m_unk0x75;
+    char m_unk0x76[0xc0 - 0x76];
 };
 
 struct CUnkPlayApp {
@@ -277,6 +279,7 @@ public:
     CVehicle* m_vehicle; // 0x34
     char m_unk0x38[0x54 - 0x38];
     unsigned int m_score; // 0x54
+    class CUnk0x0040ad90* m_unk0x58;
 };
 
 struct CUnkFade {

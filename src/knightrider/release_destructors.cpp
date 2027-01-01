@@ -206,6 +206,7 @@ public:
     char* m_text; // 0x00
 };
 
+// In the RTTI IVP_Template_Real_Object stands between this class and CPhysicalObjectTemplate; it is left out here.
 class IVP_Template_Object {
 public:
     IVP_Template_Object();
@@ -272,24 +273,4 @@ CPhysicalObjectTemplate::CPhysicalObjectTemplate()
     m_unk0xa9 = false;
     m_unk0xb4 = 0;
     m_unk0xb8 = 0;
-}
-
-// VTABLE: KNIGHTRIDER 0x00613738
-class CPhysicalVehicleTemplate : public CPhysicalObjectTemplate {
-public:
-    CPhysicalVehicleTemplate();
-    virtual ~CPhysicalVehicleTemplate() {}
-
-    CPhysicalObjectTemplate m_unk0xbc;
-    CPhysicalObjectTemplate m_unk0x178;
-    CPhysicalObjectTemplate m_unk0x234;
-    CPhysicalObjectTemplate m_unk0x2f0;
-};
-
-// SYNTHETIC: KNIGHTRIDER 0x004cf100
-// CPhysicalVehicleTemplate::`scalar deleting destructor'
-
-// Only so that the compiler writes the table.
-CPhysicalVehicleTemplate::CPhysicalVehicleTemplate()
-{
 }
