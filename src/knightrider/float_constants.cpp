@@ -313,6 +313,9 @@ extern const float g_unk0x00615430 = 2.0f;
 // The ones below are read by functions as globals. Those without a GLOBAL line lie where other functions have the
 // same number as a literal, so their address is not given.
 
+// GLOBAL: KNIGHTRIDER 0x0060e3c4
+extern const float g_unk0x0060e3c4 = 10.0f;
+
 extern const float g_unk0x0060e3cc = 0.0f;
 
 extern const float g_unk0x0060e458 = 0.0500000007f;
