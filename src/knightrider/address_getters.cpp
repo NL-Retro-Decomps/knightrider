@@ -137,6 +137,7 @@ void* NiZBufferProperty::Unk0x00403f10()
     return &g_unk0x0065cde0;
 }
 
+// Only this function; the class is in application_renderer_start.cpp.
 class NiAlphaAccumulator {
 public:
     void* Unk0x00419ff0();

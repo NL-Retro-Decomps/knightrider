@@ -331,19 +331,6 @@ CAppGameStatePlaying::~CAppGameStatePlaying()
 // SYNTHETIC: KNIGHTRIDER 0x00415c40
 // CAppGameStatePlaying::`scalar deleting destructor'
 
-class CApplication {
-public:
-    virtual ~CApplication();
-};
-
-// STUB: KNIGHTRIDER 0x00419c40
-CApplication::~CApplication()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x00419c20
-// CApplication::`scalar deleting destructor'
-
 class CAppOverlayController {
 public:
     virtual ~CAppOverlayController();

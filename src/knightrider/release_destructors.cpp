@@ -199,26 +199,6 @@ struct CUnkObjectToCreate {
 // A row that grows destroys its old items through that function.
 template class DaviArray<CUnkObjectToCreate>;
 
-class NiClusterAccumulator {
-public:
-    virtual ~NiClusterAccumulator(); // 0x00572560
-};
-
-// VTABLE: KNIGHTRIDER 0x0060ebbc
-class NiAlphaAccumulator : public NiClusterAccumulator {
-public:
-    NiAlphaAccumulator();
-    virtual ~NiAlphaAccumulator() {}
-};
-
-// SYNTHETIC: KNIGHTRIDER 0x0041a000
-// NiAlphaAccumulator::`scalar deleting destructor'
-
-// Only so that the compiler writes the table.
-NiAlphaAccumulator::NiAlphaAccumulator()
-{
-}
-
 class CUnkPhysicsText {
 public:
     ~CUnkPhysicsText(); // 0x00464600
