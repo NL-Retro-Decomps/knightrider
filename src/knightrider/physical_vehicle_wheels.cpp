@@ -16,10 +16,10 @@ public:
 // The level, as far as this file uses it.
 struct CUnkWheelLevel {
     // Found by trying forms: reading through this gives the registers of the original.
-    CUnkMaterialShelf* Materials() const { return m_materials; }
+    CUnkMaterialShelf* Physics() const { return m_physics; }
 
     char m_unk0x00[0x40];
-    CUnkMaterialShelf* m_materials; // 0x40
+    CUnkMaterialShelf* m_physics; // 0x40: the CPhysicalWorldManager of the level (game_level_constructor.cpp)
 };
 
 // The name that the engine keeps of an object.
@@ -134,15 +134,13 @@ public:
     int m_capacity;   // 0x08
 };
 
-class CUnkMarkedSetup {
-public:
-    void Unk0x004c48a0(); // level_node_and_log_methods.cpp: reads the sets
-};
-
-// All sets, read when the first one is asked for.
+// All sets, read when the first one is asked for. The same class as in physics_data_sets.h, which this file cannot use:
+// 0x004c05f0 calls the constructor of the row, and 0x004c0ab0 has it in place.
 class CUnkPhysicsSets {
 public:
-    CUnkPhysicsSets() : m_unk0x00(false), m_done(false) { reinterpret_cast<CUnkMarkedSetup*>(this)->Unk0x004c48a0(); }
+    CUnkPhysicsSets() : m_unk0x00(false), m_done(false) { Unk0x004c48a0(); }
+
+    void Unk0x004c48a0(); // level_node_and_log_methods.cpp: reads the sets
 
     static CUnkPhysicsSets* Get();
 
@@ -233,7 +231,7 @@ void CGOPhysicalVehicle::Unk0x004c05f0(
     DaviString name = DaviString::Format("wheel%d", g_unk0x0065ad5c++);
     DaviString material;
     material = DaviString::Format("Mat_Vehicle%sWheel%d", m_owner->m_name.Text(), g_unk0x0065ad5c);
-    p_wheel->m_material = p_level->Materials()->Unk0x004d1010(material, 1.0f, 0.1f);
+    p_wheel->m_material = p_level->Physics()->Unk0x004d1010(material, 1.0f, 0.1f);
     p_wheel->m_unk0x60 = true;
     DaviString physics;
     if (Unk0x004c0d40(m_unk0x4c, m_unk0x54, physics)) {
