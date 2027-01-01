@@ -517,14 +517,15 @@ void CFormEnterName::On0x00542be0(void* p_sender)
     reinterpret_cast<CUnkViewAt0xf4*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)->Unk0x94(true);
 }
 
-class CUnkEditField {
+// The class is the one of g_unk0x0065a938 (name_links.cpp).
+class CDaviMenuControlEditGrid {
 public:
-    void Unk0x00499340(bool p_unk);
+    void Unk0x00499340(char p_character); // makes the cell of a character the current one
 };
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x00499340
-void CUnkEditField::Unk0x00499340(bool p_unk)
+void CDaviMenuControlEditGrid::Unk0x00499340(char p_character)
 {
 }
 #pragma auto_inline(on)
@@ -537,9 +538,9 @@ void CFormEnterName::Unk0x00543180()
 {
     reinterpret_cast<CUnkViewAt0xf4*>(this)->Unk0xf4(0);
     CDaviGameObject* control = *reinterpret_cast<CDaviGameObject**>(reinterpret_cast<char*>(this) + 0x2e8);
-    bool unk = *(reinterpret_cast<bool*>(this) + 0x322);
-    reinterpret_cast<CUnkEditField*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)
-        ->Unk0x00499340(unk);
+    char character = *(reinterpret_cast<char*>(this) + 0x322);
+    reinterpret_cast<CDaviMenuControlEditGrid*>(control ? (control->IsKindOf(&g_unk0x0065a938) ? control : 0) : 0)
+        ->Unk0x00499340(character);
     Unk0x0054d990();
 }
 
