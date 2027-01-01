@@ -238,8 +238,14 @@ struct CUnkText {
     CUnkTextData* m_data;
 };
 
+// 0x0040c300 calls it as a method, though it does not use the object.
+class CUnk0x0040c950 {
+public:
+    int Unk0x0040c950(const CUnkText& p_text);
+};
+
 // FUNCTION: KNIGHTRIDER 0x0040c950
-int __stdcall Unk0x0040c950(const CUnkText& p_text)
+int CUnk0x0040c950::Unk0x0040c950(const CUnkText& p_text)
 {
     int words = 0;
     CUnkTextData* data = p_text.m_data;
