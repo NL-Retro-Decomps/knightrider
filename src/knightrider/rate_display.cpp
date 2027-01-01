@@ -153,11 +153,15 @@ struct CUnkRatePoint {
     float m_z;
 };
 
-// LIKELY a flat shape on the screen: 0x00480840 makes it from four corners.
-class CUnkRateQuad : public CUnkRateCounted {
+struct CUnkTriple3;
+struct CUnkPicturePlace;
+struct CUnkVector4;
+
+// LIKELY the engine's flat shape on the screen (see screen_polygon_item.cpp): 0x00480840 makes it from four corners.
+class NiScreenPolygon : public CUnkRateCounted {
 public:
-    CUnkRateQuad(unsigned short p_count, const CUnkRatePoint* p_corners, const CUnkUv* p_uvs,
-        const CUnkRateColour* p_colours);
+    NiScreenPolygon(unsigned short p_count, const CUnkTriple3* p_places, const CUnkPicturePlace* p_pictures,
+        const CUnkVector4* p_colors); // 0x00591ae0, the engine's
 
     CUnkRateLook* m_look; // 0x08
     char m_unk0x0c[0x24 - 0x0c];
@@ -319,7 +323,7 @@ public:
     void Unk0x00480b90();
 
     CUnkRatePoint m_corners[3][4];                  // 0x00
-    CUnkRatePointer<CUnkRateQuad> m_quads[3];       // 0x90
+    CUnkRatePointer<NiScreenPolygon> m_quads[3];    // 0x90
     CUnkRatePointer<CUnkRateProperty> m_digits[11]; // 0x9c
     CUnkRatePointer<CUnkRateProperty> m_alpha;      // 0xc8
     CUnkRatePointer<CUnkRateProperty> m_colouring;  // 0xcc
@@ -498,7 +502,8 @@ void CUnkApplicationPart::Unk0x00480840()
         colours[i] = m_colour;
     }
     for (i = 0; i < 3; i++) {
-        CUnkRateQuad* quad = new CUnkRateQuad(4, m_corners[i], g_unk0x0065a4f0, colours);
+        NiScreenPolygon* quad = new NiScreenPolygon(4, reinterpret_cast<const CUnkTriple3*>(m_corners[i]),
+            reinterpret_cast<const CUnkPicturePlace*>(g_unk0x0065a4f0), reinterpret_cast<const CUnkVector4*>(colours));
         if (quad) {
             quad->m_look->Clear();
             quad->m_look->SetTexture(m_digits[c_blank]);
