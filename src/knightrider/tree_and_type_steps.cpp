@@ -1,5 +1,6 @@
 // Steps of vehicles and of a row of rows. CDaviGameState is the game's name (from its RTTI), the others are ours.
 
+#include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -67,12 +68,28 @@ class CDaviGameState : public CUnkNiObject {
 template <>
 CDaviRCPtr<CDaviGameState>::CDaviRCPtr(const CDaviRCPtr<CDaviGameState>& p_other);
 
-class CUnkTripleRow {
-public:
-    void* m_items;  // 0x00
-    int m_count;    // 0x04
-    int m_capacity; // 0x08
+struct CUnkTriple32 {
+    int m_unk0x00[3];
 };
+
+class CUnkTripleRow : public DaviArray<CUnkTriple32> {
+};
+
+// The functions that paint the points of a node, which have the node as another type.
+class NiNode;
+struct CUnkScaleRow;
+struct CUnkPreviousScaleRow;
+int Unk0x0048d960(CDaviRCPtr<NiNode> p_node, int p_kind, bool p_unk); // vertex_painting.cpp: makes it grey
+int Unk0x0048da30( // vertex_painting_by_scales.cpp
+    CDaviRCPtr<NiNode> p_node, const CUnkScaleRow& p_scales, int p_kind, bool p_unk);
+int Unk0x0048db60( // vertex_painting_by_scales.cpp
+    CDaviRCPtr<NiNode> p_node, const CUnkScaleRow& p_scales, const CUnkPreviousScaleRow& p_previousScales, int p_kind,
+    bool p_unk);
+
+typedef int (*PaintGrey)(CDaviRCPtr<CDaviGameState> p_node, int p_kind, bool p_unk);
+typedef int (*PaintScales)(CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row, int p_kind, bool p_unk);
+typedef int (*PaintNewScales)(
+    CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row, const CUnkTripleRow& p_old, int p_kind, bool p_unk);
 
 class CUnkTripleHolder {
 public:
@@ -81,15 +98,35 @@ public:
 
 class CUnkRowUser {
 public:
-    void Unk0x0048d0e0(CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row);
+    int Unk0x0048d0e0(CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row);
 
-    char m_unk0x00[0x110 - 0xdc];
+    CDaviRCPtr<CDaviGameState> m_node; // 0x00
+    bool m_fresh;                      // 0x04: a node that was not painted yet
+    CUnkTripleRow m_row;               // 0x08
+    int m_kind;                        // 0x14
+    char m_unk0x18[0x34 - 0x18];
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048d0e0
-void CUnkRowUser::Unk0x0048d0e0(CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row)
+// Paints a node by a row of numbers and keeps the row; gives how many objects were changed.
+// FUNCTION: KNIGHTRIDER 0x0048d0e0
+int CUnkRowUser::Unk0x0048d0e0(CDaviRCPtr<CDaviGameState> p_node, const CUnkTripleRow& p_row)
 {
+    int changes;
+    if (p_node.Get() != m_node.Get()) {
+        m_node = p_node;
+        m_fresh = true;
+    }
+    if (m_fresh) {
+        reinterpret_cast<PaintGrey>(Unk0x0048d960)(m_node, m_kind, false);
+        changes = reinterpret_cast<PaintScales>(Unk0x0048da30)(m_node, p_row, m_kind, false);
+        m_fresh = false;
+    }
+    else {
+        changes = reinterpret_cast<PaintNewScales>(Unk0x0048db60)(m_node, p_row, m_row, m_kind, false);
+    }
+    m_row = p_row;
+    return changes;
 }
 #pragma auto_inline(on)
 

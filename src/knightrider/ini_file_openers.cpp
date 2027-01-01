@@ -99,17 +99,12 @@ CDaviIniFile* Unk0x00519ee0()
 class CUnkShooter {
 public:
     void Unk0x0041a3d0();
-    void Unk0x00484230();
+    void Unk0x00484230(); // application_drawing.cpp
     void Unk0x00484600();
 
     char m_unk0x00[0x3f8];
     unsigned short m_frames; // 0x3f8
 };
-
-// STUB: KNIGHTRIDER 0x00484230
-void CUnkShooter::Unk0x00484230()
-{
-}
 
 // STUB: KNIGHTRIDER 0x00484600
 void CUnkShooter::Unk0x00484600()
