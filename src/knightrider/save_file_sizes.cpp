@@ -209,7 +209,7 @@ class CDaviResourceFile : public CDaviResourceItem {};
 
 class CUnkPathNode {
 public:
-    CUnkPathNode* Unk0x004820d0(const char* p_path, bool p_split); // path_finding.cpp
+    CUnkPathNode* Unk0x004820d0(const char* p_path, bool p_split); // memory_card_path.cpp
 };
 
 class CDaviIniFile {

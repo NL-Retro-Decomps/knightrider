@@ -202,25 +202,6 @@ CSkiModeController::~CSkiModeController()
 // SYNTHETIC: KNIGHTRIDER 0x004288b0
 // CSkiModeController::`scalar deleting destructor'
 
-// Its functions are in ray_hit_listener.cpp.
-class IVP_Ray_Hit_Listener {
-public:
-    virtual ~IVP_Ray_Hit_Listener();
-};
-
-// The name is ours: the program has no type information for the table at 0x0061002c.
-class CUnkRayHitListener : public IVP_Ray_Hit_Listener {
-public:
-    CUnkRayHitListener();
-};
-
-// SYNTHETIC: KNIGHTRIDER 0x0043ff80
-// CUnkRayHitListener::`scalar deleting destructor'
-
-CUnkRayHitListener::CUnkRayHitListener()
-{
-}
-
 // VTABLE: KNIGHTRIDER 0x00613988
 class CSndSource {
 public:
