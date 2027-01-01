@@ -1,5 +1,5 @@
-// Takes the surfaces that the scene of a level brings along for the physics. NiDaviPhysicsStreamable is the program's
-// name; the other names are ours.
+// Takes the surfaces that the scene of a level brings along for the physics. NiDaviPhysicsStreamable and
+// CPhysicalWorldManager are the program's names; the other names are ours.
 
 #include "davi_string.h"
 
@@ -84,10 +84,11 @@ public:
     void Unk0x004cb160(void* p_surface); // engine_and_menu_constructors.cpp
 };
 
-class CUnk0x004d09e0 {
+// The manager of the physics, physical_world_shapes.cpp.
+class CPhysicalWorldManager {
 public:
     void* Unk0x004d09e0(const DaviString& p_name); // name_lookups.cpp: finds an item by its name
-    CUnkSurfaceOwner* Unk0x004d0a70(const DaviString& p_name, int p_kind, CUnkPointXyz p_first, CUnkPointXyz p_second);
+    CUnkSurfaceOwner* Unk0x004d0a70(const DaviString& p_name, int p_kind, CUnkPointXyz p_size, CUnkPointXyz p_first);
 };
 
 struct CUnkPhysicsView {
@@ -97,10 +98,10 @@ struct CUnkPhysicsView {
 
 // The same object as CDaviGameLevel in game_level_constructor.cpp.
 struct CUnkPhysicsLevel {
-    CUnk0x004d09e0* Physics() const { return m_physics; }
+    CPhysicalWorldManager* Physics() const { return m_physics; }
 
     char m_unk0x00[0x40];
-    CUnk0x004d09e0* m_physics; // 0x40
+    CPhysicalWorldManager* m_physics; // 0x40
     char m_unk0x44[0x60 - 0x44];
     CUnkPhysicsView* m_view; // 0x60
 };
