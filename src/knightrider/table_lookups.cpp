@@ -25,18 +25,20 @@ char* Unk0x0048fb70(int p_index)
     return g_unk0x0065a888[p_index] + 6;
 }
 
+class CFormOptionsGraphics {
+public:
+    int Unk0x0054ce50(int p_index);
+    int Unk0x0054ce80(int p_index);
+};
+
+// STRONGLY SUPPORTED to be methods that do not use their object: 0x0054d150 and 0x0054d600 put their own object in ecx
+// for the call.
 // FUNCTION: KNIGHTRIDER 0x0054ce50
-int __stdcall Unk0x0054ce50(int p_index)
+int CFormOptionsGraphics::Unk0x0054ce50(int p_index)
 {
     return g_unk0x00618478[p_index];
 }
 
-class CFormOptionsGraphics {
-public:
-    int Unk0x0054ce80(int p_index);
-};
-
-// STRONGLY SUPPORTED to be a method that does not use its object: 0x0054d600 puts its own object in ecx for the call.
 // FUNCTION: KNIGHTRIDER 0x0054ce80
 int CFormOptionsGraphics::Unk0x0054ce80(int p_index)
 {
