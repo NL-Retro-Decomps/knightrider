@@ -178,11 +178,12 @@ CEffectParticleSystem::CEffectParticleSystem(void* p_unk, CEffectParticleSystemT
 
 class CEffectBoltType;
 
+// The settings of a bolt; launch_settings.cpp has the constructor and the members.
 class CUnk0x004ec160 {
 public:
-    CUnk0x004ec160(); // launch_settings.cpp
+    CUnk0x004ec160();
 
-    char m_unk0x00[0x18];
+    char m_unk0x00[0x2c];
 };
 
 // VTABLE: KNIGHTRIDER 0x006142b4

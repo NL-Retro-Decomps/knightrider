@@ -4539,10 +4539,10 @@ public:
     void Unk0x004e99a0(); // effect_updates.cpp
 };
 
-class CUnkTimedSound {
+class CEffectAnimatedSound {
 public:
     void Unk0x004ebc40(CUnkStep0x04* p_step);
-    void Unk0x004ebba0();
+    void Unk0x004ebba0(); // effect_sound_placing.cpp
 
     char m_unk0x00[0xc4];
     bool m_on; // 0xc4
@@ -4553,15 +4553,8 @@ public:
     float m_passed; // 0xe0
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ebba0
-void CUnkTimedSound::Unk0x004ebba0()
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004ebc40
-void CUnkTimedSound::Unk0x004ebc40(CUnkStep0x04* p_step)
+void CEffectAnimatedSound::Unk0x004ebc40(CUnkStep0x04* p_step)
 {
     if (m_on) {
         if (m_sound != -1) {

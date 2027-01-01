@@ -612,7 +612,6 @@ public:
     void Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file);
     bool Unk0x004ec850(void* p_state);
     bool Unk0x004ec920(void* p_state);
-    void Unk0x004eca10(void* p_state, CDaviIniFile* p_file);
     void Unk0x004f0bf0(void* p_state);
     void Unk0x004f0cb0(void* p_node, int p_depth);
 
@@ -782,10 +781,7 @@ bool CUnkEffectObject::Unk0x004ec920(void* p_state)
     return done;
 }
 
-// STUB: KNIGHTRIDER 0x004eca10
-void CUnkEffectObject::Unk0x004eca10(void* p_state, CDaviIniFile* p_file)
-{
-}
+class CUnkSceneGroup;
 
 // STUB: KNIGHTRIDER 0x004f0cb0
 void CUnkEffectObject::Unk0x004f0cb0(void* p_node, int p_depth)
@@ -844,6 +840,11 @@ CUnkGlowAnimation::CUnkGlowAnimation()
 }
 #pragma auto_inline(on)
 
+class CEffectBolt {
+public:
+    void Unk0x004eca10(void* p_state, CDaviIniFile* p_file); // bolt_skins_reading.cpp
+};
+
 class CEffectBoltType : public CUnk0x004bdeb0 {
 public:
     CUnkEffectObject* Unk0x004ebea0(
@@ -874,7 +875,7 @@ CUnkEffectObject* CEffectBoltType::Unk0x004ebea0(
     reinterpret_cast<CUnkBoltPoints*>(reinterpret_cast<char*>(object) + 0x118)->Unk0x004ec1b0(p_file);
     object->Unk0x004ec850(p_state.Get());
     object->Unk0x004ec920(p_state.Get());
-    object->Unk0x004eca10(p_state.Get(), p_file);
+    reinterpret_cast<CEffectBolt*>(object)->Unk0x004eca10(p_state.Get(), p_file);
     if (object->m_unk0xd8.Get()) {
         reinterpret_cast<CDaviGameObject*>(object)->Unk0x004b9740(object->m_unk0xd8.Get(), true);
     }

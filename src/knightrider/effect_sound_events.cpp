@@ -1,4 +1,5 @@
-// What two sound effects do when they are sent a word. The names are ours.
+// What two effects do when they are sent a word. CEffectAnimatedSound is the game's name (from its RTTI), the others
+// are ours.
 
 #include "davi_string.h"
 
@@ -26,9 +27,9 @@ public:
     void Unk0x004eaa50();
 };
 
-class CUnkTimedSound {
+class CEffectAnimatedSound {
 public:
-    void Unk0x004ebba0(); // leaf_methods_three.cpp
+    void Unk0x004ebba0(); // effect_sound_placing.cpp
     void Unk0x004ebcb0(void* p_from, int p_event);
 
     char m_unk0x00[0xc4];
@@ -80,7 +81,7 @@ void CUnkSwitchedEffect::Unk0x004ea530(void* p_from, int p_event)
 
 // Does not match yet: the loop flag is pushed as a byte, so 0x004d3680 LIKELY takes a bool.
 // FUNCTION: KNIGHTRIDER 0x004ebcb0
-void CUnkTimedSound::Unk0x004ebcb0(void* p_from, int p_event)
+void CEffectAnimatedSound::Unk0x004ebcb0(void* p_from, int p_event)
 {
     const DaviString& word = reinterpret_cast<CUnkToggledParts*>(this)->Unk0x004e9960(p_event);
     bool on = m_on;

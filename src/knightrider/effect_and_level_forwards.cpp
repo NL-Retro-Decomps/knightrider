@@ -255,12 +255,7 @@ bool Unk0x004e91c0(void* p_unk, const DaviString& p_name)
     return result;
 }
 
-void Unk0x004e95e0(void* p_unk, IniSection* p_section);
-
-// STUB: KNIGHTRIDER 0x004e95e0
-void Unk0x004e95e0(void* p_unk, IniSection* p_section)
-{
-}
+void Unk0x004e95e0(void* p_unk, IniSection* p_section); // effect_depth_settings.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004e97a0
 void Unk0x004e97a0(void* p_unk, CDaviIniFile* p_file)

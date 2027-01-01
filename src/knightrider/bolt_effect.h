@@ -7,6 +7,8 @@
 #include "corona_and_bolt_nodes.h"
 #include "davi_array.h"
 
+class CDaviIniFile;
+
 struct CUnkVector3 {
     CUnkVector3() {}
     CUnkVector3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -121,6 +123,7 @@ struct CUnkBoltSkin {
 
 class CEffectBolt {
 public:
+    void Unk0x004eca10(void* p_state, CDaviIniFile* p_file); // bolt_skins_reading.cpp
     void Unk0x004ecc40(float p_time, const CUnkVector3& p_from, const CUnkVector3& p_to, const CUnkVector3& p_line,
         const CUnkVector3& p_side);
     void Unk0x004ed060(
@@ -138,14 +141,16 @@ public:
     DaviArray<CUnkBoltPoint> m_points;  // 0xf4: as shown
     DaviArray<CUnkBoltPoint> m_targets; // 0x100: where they go
     DaviArray<CUnkVector3> m_path;      // 0x10c
-    float m_width;                      // 0x118: how far a point goes aside
-    float m_shift;                      // 0x11c: how far it goes along the line
-    int m_unk0x120;
+    // The settings of the section "BOLT": 0x004ebea0 has them read from 0x118 on, by 0x004ec1b0 and 0x004ec1d0.
+    float m_amplitude; // 0x118: "Amplitude1", how far a point goes aside
+    float m_shift;     // 0x11c: "Amplitude2", how far it goes along the line
+    float m_width;     // 0x120: "Width"
     float m_frequency; // 0x124
     int m_pointCount;  // 0x128
-    bool m_unk0x12c;
-    bool m_single; // 0x12d: one strip, or one for each part of the path
-    bool m_smooth; // 0x12e
+    bool m_adjust;     // 0x12c: "AdjustJointLength"
+    bool m_single;     // 0x12d: one strip, or one for each part of the path
+    bool m_smooth;     // 0x12e
+    int m_wantedSkins; // 0x130: "NrSkins"
 };
 
 #endif
