@@ -59,6 +59,7 @@ public:
     unsigned int m_maxSize; // 0x08
     unsigned int m_size;    // 0x0c
     unsigned int m_used;    // 0x10
+    unsigned int m_growBy;  // 0x14: added to an index that does not fit (0x0059f4d0, which starts it at 1)
 };
 
 template <class T>
