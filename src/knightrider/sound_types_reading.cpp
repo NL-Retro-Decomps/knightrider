@@ -56,20 +56,13 @@ public:
 class CUnk0x004d4790 {
 public:
     void Unk0x004d4600(class CDaviIniFile* p_file, const class DaviString& p_folder, void* p_other);
-    void Unk0x004d44e0(const CUnkTwoTexts& p_type);
+    void Unk0x004d44e0(const CUnkTwoTexts& p_type); // sound_type_adding.cpp
 
     char m_unk0x00;
 };
 
 // GLOBAL: KNIGHTRIDER 0x00613978
 extern const char* g_unk0x00613978 = "SndTypes";
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d44e0
-void CUnk0x004d4790::Unk0x004d44e0(const CUnkTwoTexts& p_type)
-{
-}
-#pragma auto_inline(on)
 
 static inline CDaviSettingInfo* Entry(IniSection* p_section, int p_index)
 {

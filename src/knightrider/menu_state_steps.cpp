@@ -326,11 +326,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051cf90
-void CUnkSoundState::Unk0x0051cf90(int p_unk)
-{
-}
-
 // STUB: KNIGHTRIDER 0x0053d790
 void CUnkSoundState::Unk0x0053d790(int p_unk)
 {

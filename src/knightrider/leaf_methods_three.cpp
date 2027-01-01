@@ -4431,14 +4431,6 @@ public:
     CDaviRCPtr<CUnkStateTarget> m_target; // 0x0c
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004151c0
-void CUnkTargetScreen::Unk0x004151c0(void* p_event)
-{
-}
-
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x00414290
 void CUnkTargetScreen::Unk0x00414290(void* p_event)
 {
