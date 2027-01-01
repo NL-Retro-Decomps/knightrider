@@ -1517,7 +1517,7 @@ public:
     CUnkDeformedPart** m_parts; // 0xf0
     int m_count;                // 0xf4
     int m_unk0xf8;
-    CUnkDeformValue* m_values; // 0xfc
+    CUnkDeformValue* m_forms; // 0xfc
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ef920
@@ -1527,7 +1527,7 @@ void CUnkDeformer::Unk0x004ef920(int p_unk)
     if (V48()) {
         count = m_count;
         for (int i = 0; i < count; i++) {
-            CUnkDeformValue value = m_values[i];
+            CUnkDeformValue value = m_forms[i];
             CUnkDeformedPart* part = m_parts[i];
             if (V4c(part->m_mesh->Count(), part->m_mesh->m_vertices, value)) {
                 part->m_mesh->m_flags |= 1;

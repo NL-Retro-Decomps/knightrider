@@ -613,7 +613,6 @@ public:
     bool Unk0x004ec850(void* p_state);
     bool Unk0x004ec920(void* p_state);
     void Unk0x004f0bf0(void* p_state);
-    void Unk0x004f0cb0(void* p_node, int p_depth);
 
     char m_unk0x04[0xcc - 0x04];
     int m_unk0xcc;                  // 0xcc
@@ -783,10 +782,10 @@ bool CUnkEffectObject::Unk0x004ec920(void* p_state)
 
 class CUnkSceneGroup;
 
-// STUB: KNIGHTRIDER 0x004f0cb0
-void CUnkEffectObject::Unk0x004f0cb0(void* p_node, int p_depth)
-{
-}
+class CEffectGlowableTexture {
+public:
+    void Unk0x004f0cb0(CUnkSceneGroup* p_node, int p_depth); // effect_glowing_shapes.cpp
+};
 
 // FUNCTION: KNIGHTRIDER 0x004f0bf0
 void CUnkEffectObject::Unk0x004f0bf0(void* p_state)
@@ -796,12 +795,12 @@ void CUnkEffectObject::Unk0x004f0bf0(void* p_state)
         CUnkModelNode model = Unk0x004f96a0(p_state, name);
         CUnkEffectMesh* mesh = model.Unk0x004f9860();
         if (mesh) {
-            Unk0x004f0cb0(mesh, 0);
+            reinterpret_cast<CEffectGlowableTexture*>(this)->Unk0x004f0cb0(reinterpret_cast<CUnkSceneGroup*>(mesh), 0);
             Unk0x004e9200(reinterpret_cast<CDaviGameState*>(mesh), false);
         }
     }
     else {
-        Unk0x004f0cb0(p_state, 0);
+        reinterpret_cast<CEffectGlowableTexture*>(this)->Unk0x004f0cb0(static_cast<CUnkSceneGroup*>(p_state), 0);
     }
 }
 #pragma auto_inline(on)

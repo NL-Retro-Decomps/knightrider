@@ -48,18 +48,18 @@ public:
     char m_unk0xcc[0xd0 - 0xc8 - sizeof(DaviString)];
     CDaviRCPtr<CDaviRC> m_unk0xd0;
     char m_unk0xd4[0x18];
-    CDaviRCPtr<CUnkPlainDeformer> m_unk0xec;
-    DaviArray<CUnkHullPartPtr> m_hulls;        // 0xf0
-    DaviArray<CUnkDeformerRecord*> m_records; // 0xfc
+    CDaviRCPtr<CUnkPlainDeformer> m_group;   // 0xec
+    DaviArray<CUnkHullPartPtr> m_parts;      // 0xf0
+    DaviArray<CUnkDeformerRecord*> m_forms; // 0xfc: the points of each part, of effect_deformer_loading.cpp
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ef460
 CEffectDeformer::~CEffectDeformer()
 {
-    int count = m_records.Count();
+    int count = m_forms.Count();
     for (int i = 0; i < count; i++) {
-        delete m_records[i];
-        m_records[i] = 0;
+        delete m_forms[i];
+        m_forms[i] = 0;
     }
 }
 
