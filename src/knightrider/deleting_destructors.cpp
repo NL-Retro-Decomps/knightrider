@@ -673,7 +673,7 @@ public:
     virtual void Unk0x0c();
     // name guessed
     virtual void Unk0x004f060(int p_first, int p_second);
-    void Unk0x004b5060(int p_first, int p_second);
+    void Unk0x004b5060(int p_first, int p_second); // game_level_drawing.cpp
 
     char m_unk0x04[0x94 - 0x04];
     CUnkMenuLevelTarget* m_unk0x94; // name guessed
@@ -705,11 +705,6 @@ NiDynamicEffectState::~NiDynamicEffectState()
 
 // SYNTHETIC: KNIGHTRIDER 0x004a9a50
 // NiDynamicEffectState::`scalar deleting destructor'
-
-// STUB: KNIGHTRIDER 0x004b5060
-void CDaviMenuLevel::Unk0x004b5060(int p_first, int p_second)
-{
-}
 
 class CDaviGameObjectNiNodeExtraData {
 public:
