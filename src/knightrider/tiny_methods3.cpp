@@ -16,14 +16,14 @@ struct CUnkTriple3 {
 
 class CUnkTimer {
 public:
-    int Unk0x00509e60(float p_delta, float p_limit);
+    bool Unk0x00509e60(float p_delta, float p_limit);
 
     char m_unk0x00[0x0c];
     float m_time; // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00509e60
-int CUnkTimer::Unk0x00509e60(float p_delta, float p_limit)
+bool CUnkTimer::Unk0x00509e60(float p_delta, float p_limit)
 {
     m_time += p_delta;
     return m_time >= p_limit;

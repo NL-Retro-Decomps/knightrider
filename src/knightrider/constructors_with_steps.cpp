@@ -85,7 +85,7 @@ class CVehicleBase : public CRaceGameObjectEntity {
 public:
     CVehicleBase(void* p_unk, void* p_type);
     virtual ~CVehicleBase();
-    void Unk0x0050b240(int p_unk0, int p_unk1);
+    void Unk0x0050b240(int p_others, int p_extra); // vehicle_links_refill.cpp
 
     int m_unk0x0d0;
     CUnkCameraStateWithFlags m_camera; // 0xd4
@@ -94,13 +94,6 @@ public:
     DaviArray<int> m_unk0x258;
     DaviArray<int> m_unk0x264;
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050b240
-void CVehicleBase::Unk0x0050b240(int p_unk0, int p_unk1)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0050ada0
 CVehicleBase::CVehicleBase(void* p_unk, void* p_type) : CRaceGameObjectEntity(p_unk, p_type), m_unk0x0d0(0)

@@ -93,7 +93,7 @@ public:
 
 class CUnkCallee0x0050b470 {
 public:
-    void Unk0x0050b470(int p_unk);
+    void Unk0x0050b470(float p_damage);
 };
 
 class CUnkCallee0x0053b9a0 {
@@ -124,11 +124,10 @@ void CUnkCallee0x004a4630::Unk0x004a4630()
 }
 
 // FUNCTION: KNIGHTRIDER 0x0050b470
-void CUnkCallee0x0050b470::Unk0x0050b470(int p_unk)
+void CUnkCallee0x0050b470::Unk0x0050b470(float p_damage)
 {
-    float value = *reinterpret_cast<float*>(&p_unk); // the callers pass the bits on
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x260) = value;
-    if (value >= 1.0f) {
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x260) = p_damage;
+    if (p_damage >= 1.0f) {
         *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x264) = true;
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x260) = 1.0f;
     }
@@ -535,7 +534,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0050a740
 void CUnk0x0050a740::Unk0x0050a740(int p_unk)
 {
-    m_unk0x274->Unk0x0050b470(p_unk);
+    // Only the bits are passed on: p_unk is a float, the damage (0x004248b0 in mine_blast_push.cpp gives one).
+    m_unk0x274->Unk0x0050b470(reinterpret_cast<float&>(p_unk));
 }
 
 class CUnk0x0050af10 {
