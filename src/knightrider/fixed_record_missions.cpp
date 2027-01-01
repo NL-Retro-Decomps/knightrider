@@ -78,8 +78,7 @@ CTrackMission::CTrackMission()
     m_unk0x58 = Add("FadeoutDuration", type58);
 }
 
-// The function list counts this factory and the constructor it jumps to as one, so it cannot be compared.
-// STUB: KNIGHTRIDER 0x00535d60
+// FUNCTION: KNIGHTRIDER 0x00535d60
 CFixedRecord* NewCTrackMission()
 {
     return new CTrackMission;
@@ -155,8 +154,7 @@ CSubMission::CSubMission()
     m_unk0x54 = Add("EnableKittDuringBriefing", type54);
 }
 
-// The function list counts this factory and the constructor it jumps to as one, so it cannot be compared.
-// STUB: KNIGHTRIDER 0x005368c0
+// FUNCTION: KNIGHTRIDER 0x005368c0
 CFixedRecord* NewCSubMission()
 {
     return new CSubMission;
@@ -235,8 +233,7 @@ CCommonSettings::CCommonSettings()
     m_unk0x60 = Add("DefaultQuitKey", type60);
 }
 
-// The function list counts this factory and the constructor it jumps to as one, so it cannot be compared.
-// STUB: KNIGHTRIDER 0x00538e10
+// FUNCTION: KNIGHTRIDER 0x00538e10
 CFixedRecord* NewCCommonSettings()
 {
     return new CCommonSettings;

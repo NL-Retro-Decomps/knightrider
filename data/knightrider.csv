@@ -8344,10 +8344,12 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00535a00|162|game||||CAppDatabase::CAdventureType-CAppDatabase::CMissionType|1|||
 00535ab0|444|game|CAppDatabase::CMissionType||||7|||
 00535c70|226|game|CMission||||1|||
-00535d60|2552|game|CAppDatabase::CTrackMissionType||||7|||
+00535d60|24|game|CAppDatabase::CTrackMissionType||||1|||
+00535d80|2520|game||||CAppDatabase::CTrackMissionType-CTrackMission|7|||
 00536760|232|game|CTrackMission||||3|||
 00536850|112|game||||CTrackMission-CAppDatabase::CSubMissionType|1|||
-005368c0|2376|game|CAppDatabase::CSubMissionType||||7|||
+005368c0|24|game|CAppDatabase::CSubMissionType||||1|||
+005368e0|2344|game||||CAppDatabase::CSubMissionType-CSubMission|7|||
 00537210|224|game|CSubMission||||2|||
 005372f0|533|game|CAppDatabase::CTargetType||||8|||
 00537510|213|game|CTarget||||2|||
@@ -8367,7 +8369,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00538a60|376|game|CAppDatabase::CTrafficCollisionWarningListType||||6|||
 00538be0|349|game|CAppDatabase::CTrafficCollisionWarningType||||4|00537bb0||
 00538d40|201|game|CAppDatabase::CSlideShowType||||4|||
-00538e10|2387|game|CAppDatabase::CCommonSettingsType||||5|||
+00538e10|24|game|CAppDatabase::CCommonSettingsType||||1|||
+00538e30|2355|game||||CAppDatabase::CCommonSettingsType-CCommonSettings|5|||
 00539770|244|game|CCommonSettings||||3|||
 00539870|446|game|CAppDatabase::CCommonDifficultySettingsType||||5|||
 00539a30|446|game|CAppDatabase::CSubMissionKindType||||5|00539870||

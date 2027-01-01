@@ -229,16 +229,24 @@ class Analyzer:
 
         A global object's exit code is `mov ecx, <object>; jmp <destructor>`. When the linker
         put the destructor right behind it, trace() takes the jump for a branch inside one
-        function. They are two functions when the jump goes to the first 16-byte boundary
+        function. So is a factory: `push <size>; call <operator new>; add esp, 4; ...; jmp
+        <constructor>`. They are two functions when the jump goes to the first 16-byte boundary
         behind the code and its padding, when nothing before it leaves the stack changed or
         branches past the padding, and when nothing behind it branches back."""
         for a in sorted(funcs):
             code = sorted(x for x in self.trace(a, starts)[0] if x < funcs[a])
+            pushed = 0
             for x in code:
                 ins = self.insn(x)
-                if ins.mnemonic in ('push', 'pop', 'leave') or 'esp' in ins.op_str:
+                if ins.mnemonic == 'push':
+                    pushed += 4
+                    continue
+                if ins.mnemonic == 'add' and ins.op_str.startswith('esp,') and ins.operands[1].imm == pushed:
+                    pushed = 0
+                    continue
+                if ins.mnemonic in ('pop', 'leave') or 'esp' in ins.op_str:
                     break
-                if ins.mnemonic != 'jmp' or ins.operands[0].type != x86.X86_OP_IMM:
+                if ins.mnemonic != 'jmp' or ins.operands[0].type != x86.X86_OP_IMM or pushed:
                     continue
                 t = ins.operands[0].imm
                 if not x < t < funcs[a] or t % 16 or t in starts:
