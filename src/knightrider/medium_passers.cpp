@@ -186,6 +186,14 @@ public:
     bool Unk0x00519b90(CDaviIniFile* p_file); // target_settings.cpp
 };
 
+class CAIVehicleDriver {
+public:
+    void Unk0x00519eb0();                         // small_passers.cpp
+    void Unk0x0051a140(const DaviString& p_name); // ai_driver_settings.cpp
+};
+
+// The same object as CAIVehicleDriver: its vtable 0x006154c4 has 0x00519eb0 at 0x54 and 0x00519ee0 at 0x5c, and
+// ai_vehicle_driver.h has the handbrake at 0x148 too.
 class CUnkDriverSettings {
 public:
     virtual void Unk0x00();
@@ -213,8 +221,7 @@ public:
     virtual void Unk0x58();
     virtual CDaviIniDiskFile* Unk0x5c();
 
-    void Unk0x00519e70(int p_unk);
-    void Unk0x0051a140(int p_unk);
+    void Unk0x00519e70(const DaviString& p_name);
 
     char m_unk0x04[0x108 - 0x04];
     bool m_loaded; // 0x108
@@ -223,19 +230,14 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00519e70
-void CUnkDriverSettings::Unk0x00519e70(int p_unk)
+void CUnkDriverSettings::Unk0x00519e70(const DaviString& p_name)
 {
     Unk0x54();
-    Unk0x0051a140(p_unk);
+    reinterpret_cast<CAIVehicleDriver*>(this)->Unk0x0051a140(p_name);
     m_handbrake.Unk0x00519b90(Unk0x5c());
     Unk0x5c()->Save();
     m_loaded = true;
 }
-
-class CAIVehicleDriver {
-public:
-    void Unk0x00519eb0(); // small_passers.cpp
-};
 
 class CUnkDriverLimits {
 public:
