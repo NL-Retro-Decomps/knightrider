@@ -8,7 +8,7 @@
 
 class CAppGameStateBriefing : public CUnkHeld {
 public:
-    CAppGameStateBriefing(CAppGameStateGame* p_game, int p_count); // not written yet, at 0x0040b6f0
+    CAppGameStateBriefing(CAppGameStateGame* p_game, int p_count); // briefing_state_constructor.cpp
 
     char m_unk0x08[0x9c - 0x08];
 };
