@@ -1,11 +1,6 @@
 // Stopping an effect's sound and asking for a 3D sample. CEffectAnimatedSound is the game's name (from its
 // RTTI); the rest is ours.
 
-class CUnkTimedSound {
-public:
-    void Unk0x004ebba0(); // leaf_methods_three.cpp
-};
-
 class CUnkFormSound {
 public:
     void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp
@@ -24,6 +19,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4; // small_calls.cpp
 class CEffectAnimatedSound {
 public:
     void Unk0x004ebb50(bool p_stop);
+    void Unk0x004ebba0(); // effect_sound_placing.cpp
 
     char m_unk0x00[0xd4];
     int m_sound;  // 0xd4
@@ -36,7 +32,7 @@ public:
 void CEffectAnimatedSound::Unk0x004ebb50(bool p_stop)
 {
     if (p_stop && m_sound != -1) {
-        reinterpret_cast<CUnkTimedSound*>(this)->Unk0x004ebba0();
+        Unk0x004ebba0();
         (g_unk0x0065b5f4->m_sounds[m_sound]->*reinterpret_cast<CUnkSoundSwitch>(&CUnkFormSound::Unk0x004d3680))(m_loop);
         m_unk0xe0 = 0;
     }

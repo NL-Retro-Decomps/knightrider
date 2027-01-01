@@ -61,20 +61,21 @@ void CUnk0x00427270::Unk0x00427270(CDaviSettingCategory* p_category)
     m_unk0x2c = p_category->Unk0x004dca10(g_unk0x0065929c.Text(), "5.0")->Unk0x004dd850().ToFloat();
 }
 
-// An object that the next function makes and does not use.
+// The settings of a bolt as they are before the file is read. The next function makes one and does not use it. The
+// members are named as in lightning_beam_settings.cpp, where the same object is CUnkBeamShape.
 class CUnk0x004ec160 {
 public:
     CUnk0x004ec160();
 
-    float m_unk0x00;
-    float m_unk0x04;
-    float m_unk0x08;
-    float m_unk0x0c;
-    int m_unk0x10;
-    bool m_unk0x14;
-    bool m_unk0x15;
-    bool m_unk0x16;
-    int m_unk0x18;
+    float m_first;     // 0x00
+    float m_second;    // 0x04
+    float m_width;     // 0x08
+    float m_frequency; // 0x0c
+    int m_points;      // 0x10
+    bool m_adjust;     // 0x14
+    bool m_single;     // 0x15
+    bool m_smooth;     // 0x16
+    int m_skins;       // 0x18
     int m_unk0x1c;
     int m_unk0x20;
     int m_unk0x24;
@@ -192,22 +193,95 @@ int __cdecl Unk0x004f11d0(const DaviString& p_name)
 // FUNCTION: KNIGHTRIDER 0x004ec160
 CUnk0x004ec160::CUnk0x004ec160()
 {
-    m_unk0x00 = 1.0f;
-    m_unk0x04 = 0.5f;
-    m_unk0x08 = 1.0f;
-    m_unk0x0c = 20.0f;
-    m_unk0x10 = 10;
-    m_unk0x14 = true;
-    m_unk0x15 = false;
-    m_unk0x16 = false;
-    m_unk0x18 = 1;
+    m_first = 1.0f;
+    m_second = 0.5f;
+    m_width = 1.0f;
+    m_frequency = 20.0f;
+    m_points = 10;
+    m_adjust = true;
+    m_single = false;
+    m_smooth = false;
+    m_skins = 1;
     m_unk0x1c = 0;
     m_unk0x20 = 0;
     m_unk0x24 = 0;
     m_unk0x28 = 1.0f;
 }
 
-// STUB: KNIGHTRIDER 0x004ec430
+// The settings of one skin, as in bolt_settings.cpp.
+struct CUnkBoltSkinDefaults {
+    CUnkBoltSkinDefaults() : m_frequency(20.0f) {}
+
+    DaviString m_material; // 0x00
+    float m_frequency;     // 0x04
+};
+
+struct CUnkDivided;
+void Unk0x004ec070(CDaviSettingList* p_file, int p_index, const CUnkDivided* p_divided); // bolt_settings.cpp
+
+// Puts the settings of a bolt with three skins and their help texts in the file. "AdjustJointLength" comes twice and
+// the number of points does not come at all, and the defaults of a skin are made and not used: the original does so
+// too.
+// FUNCTION: KNIGHTRIDER 0x004ec430
 void __cdecl Unk0x004ec430(CDaviIniFile* p_file)
 {
+    CDaviSettingList* list = reinterpret_cast<CDaviSettingList*>(p_file);
+    IniSection* section = reinterpret_cast<IniSection*>(list->Unk0x004dc210("BOLT"));
+    CUnk0x004ec160 bolt;
+    bolt.m_skins = 3;
+    {
+        DaviString help(
+            "(only relevant when SingleStrip=false); AdjustJointLength=1: attempts to make smoother joints");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddBool("AdjustJointLength", bolt.m_adjust))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help("Sideways amplitude of the ray points");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddFloat("Amplitude1", bolt.m_first, 2))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help("Amplitude of the ray points in the 'along' direction");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddFloat("Amplitude2", bolt.m_second, 2))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help("Width of the ray(segments)");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddFloat("Width", bolt.m_width, 2))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help(
+            "Update frequency (updates per second). Frames between updates are smoothly interpolated.");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddFloat("Frequency", bolt.m_frequency, 2))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help(
+            "(only relevant when SingleStrip=false); AdjustJointLength=1: attempts to make smoother joints");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddBool("AdjustJointLength", bolt.m_adjust))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help(
+            "SingleStrip=1; entire ray is one strip; SingleStrip=0; a new strip is started at each joint");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddInt("SingleStrip", bolt.m_single))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help(
+            "NrSkins determines how many 'images' of the ray are rendered. Each skin has a separate section "
+            "specifying frequency and material.");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddInt("NrSkins", bolt.m_skins))
+            ->Unk0x004b9a60(help);
+    }
+    {
+        DaviString help("SmoothMovement=1 gives interpolated updates; SmoothMovement=0 gives 'jerky' updates.");
+        reinterpret_cast<CDaviSettingInfo*>(section->FindOrAddBool("SmoothMovement", bolt.m_smooth))
+            ->Unk0x004b9a60(help);
+    }
+    for (int i = 0; i < bolt.m_skins; i++) {
+        CUnkBoltSkinDefaults unused;
+        Unk0x004ec070(list, i, reinterpret_cast<const CUnkDivided*>(&bolt));
+    }
 }

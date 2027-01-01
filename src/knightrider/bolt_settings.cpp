@@ -10,8 +10,8 @@ DaviString Unk0x004ebfd0(int p_value);                                          
 
 class CUnkBoltSettings {
 public:
-    void Unk0x004ebff0(void* p_unk, int p_index, IniSection* p_section);
-    void Unk0x004ebf60(CDaviSettingList* p_file, int p_index, IniSection* p_section);
+    void Unk0x004ebff0(IniSection* p_section, int p_index, const CUnkDivided* p_divided);
+    void Unk0x004ebf60(CDaviSettingList* p_file, int p_index, const CUnkDivided* p_divided);
 
     DaviString m_material; // 0x00
     float m_frequency;     // 0x04
@@ -19,25 +19,23 @@ public:
 
 // auto_inline is off so that the caller below calls this method, as the original does.
 #pragma auto_inline(off)
-// Does not match yet: other registers and another order of the pushes.
 // FUNCTION: KNIGHTRIDER 0x004ebff0
-void CUnkBoltSettings::Unk0x004ebff0(void* p_unk, int p_index, IniSection* p_section)
+void CUnkBoltSettings::Unk0x004ebff0(IniSection* p_section, int p_index, const CUnkDivided* p_divided)
 {
-    float frequency = Unk0x004ebfb0(m_frequency, p_index, reinterpret_cast<const CUnkDivided*>(p_section));
-    m_frequency = p_section->GetFloat("Frequency", frequency);
+    m_frequency = p_section->GetFloat("Frequency", Unk0x004ebfb0(m_frequency, p_index, p_divided));
     m_material = p_section->ReadString("CloneMaterialFrom", Unk0x004ebfd0(p_index));
 }
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004ebf60
-void CUnkBoltSettings::Unk0x004ebf60(CDaviSettingList* p_file, int p_index, IniSection* p_section)
+void CUnkBoltSettings::Unk0x004ebf60(CDaviSettingList* p_file, int p_index, const CUnkDivided* p_divided)
 {
     CDaviSettingCategory* skin;
     {
         DaviString name = DaviString::Format("BoltSkin%d", p_index);
         skin = p_file->Unk0x004dc210(name.Text());
     }
-    Unk0x004ebff0(skin, p_index, p_section);
+    Unk0x004ebff0(reinterpret_cast<IniSection*>(skin), p_index, p_divided);
 }
 
 // The settings of one skin as they are before the file is read.

@@ -32,25 +32,25 @@ void CEffectBolt::Unk0x004ecc40(float p_time, const CUnkVector3& p_from, const C
         for (int i = 1; i < m_points.Count() - 1; i++) {
             float along = i + Unk0x004de9a0(-m_shift, m_shift);
             m_targets[i].m_along = along;
-            float width = m_width;
+            float amplitude = m_amplitude;
             float step;
             switch (Unk0x004de960(0, 2)) {
             case 1:
-                step = Unk0x004de9a0(width * 0.5f, width);
+                step = Unk0x004de9a0(amplitude * 0.5f, amplitude);
                 break;
             default:
-                step = Unk0x004de9a0(0.0f, width * 0.2f);
+                step = Unk0x004de9a0(0.0f, amplitude * 0.2f);
                 break;
             }
             if (m_targets[i].m_rising) {
                 m_targets[i].m_aside += step;
-                if (m_targets[i].m_aside > width) {
+                if (m_targets[i].m_aside > amplitude) {
                     m_targets[i].m_rising = !m_targets[i].m_rising;
                 }
             }
             else {
                 m_targets[i].m_aside -= step;
-                if (m_targets[i].m_aside < -width) {
+                if (m_targets[i].m_aside < -amplitude) {
                     m_targets[i].m_rising = !m_targets[i].m_rising;
                 }
             }
