@@ -14,7 +14,9 @@ struct CUnkPoint3 {
     float m_z;
 };
 
-// LIKELY the corners of squares of 60 by 60: the values are only -30, 0 and 30.
+// The places around the centre of a body where a force can act (CONFIRMED: 0x004d23d0 in force_actuator_making.cpp adds
+// each to the centre and makes a force there). Nine different places, three by three in steps of 30 with z always 0; the
+// last four are the corners once more.
 // GLOBAL: KNIGHTRIDER 0x0065b530
 // g_unk0x0065b530
 CUnkPoint3 g_unk0x0065b530[13] = {

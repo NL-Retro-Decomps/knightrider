@@ -64,13 +64,17 @@ struct CUnkPointXyz {
 
 class CUnkPointSink;
 
-// The physics of a level, the same object as CUnkPointSource in leaf_methods_three.cpp and game_level_destructor.cpp (which
-// knows its virtual functions).
+// The physics of a level, by the name that one of its functions has in leaf_methods_three.cpp.
 class CUnkPointSource {
 public:
-    CUnkPointSource() throw();              // 0x004d02d0
-    void Unk0x004d0560(float p_scale);      // declaration only
     void Unk0x004d0940(CUnkPointXyz p_way); // leaf_methods_three.cpp
+};
+
+// The same object, by the game's name (from its RTTI): physical_world_making.cpp has the whole class.
+class CPhysicalWorldManager {
+public:
+    CPhysicalWorldManager() throw();
+    void Unk0x004d0560(float p_scale);
 
     char m_unk0x00[0x14];
     CUnkPointSink* m_sink; // 0x14
@@ -151,7 +155,7 @@ public:
     void* m_drawn;               // 0x34
     void* m_shown;               // 0x38
     void* m_leaving;             // 0x3c
-    CUnkPointSource* m_physics;  // 0x40
+    CPhysicalWorldManager* m_physics; // 0x40
     CDaviRCPtr<CDaviRC> m_materials; // 0x44
     bool m_physicsOn;            // 0x48
     bool m_done;                 // 0x49: 0x004b4b80 sets it when the types and the materials are ready
@@ -170,8 +174,7 @@ public:
 };
 
 // Does not match yet: the original writes the table and the first three members before it loads p_vizMgr, here p_vizMgr
-// is loaded first; and the call at 0x004b46b9 does not pair, because 0x004d0560 is not written yet. The rest of the code
-// is the same.
+// is loaded first. The rest of the code is the same.
 // FUNCTION: KNIGHTRIDER 0x004b45f0
 CDaviGameLevel::CDaviGameLevel(bool p_physics, CDaviRCPtr<NiNode> p_vizMgr, int p_unused)
     : m_removed(0), m_types(CompareIniUse), m_stepped(0), m_drawn(0), m_shown(0), m_leaving(0), m_physics(0),
@@ -179,10 +182,10 @@ CDaviGameLevel::CDaviGameLevel(bool p_physics, CDaviRCPtr<NiNode> p_vizMgr, int 
       m_unk0x5c(0), m_vizMgr(p_vizMgr)
 {
     if (p_physics) {
-        m_physics = new CUnkPointSource;
+        m_physics = new CPhysicalWorldManager;
         m_physics->Unk0x004d0560(g_unk0x0060e420 / World()->Scale());
         // The pull of the earth, in metres for each second squared (LIKELY: the value is -9.81).
-        m_physics->Unk0x004d0940(CUnkPointXyz(0.0f, 0.0f, -9.81f));
+        reinterpret_cast<CUnkPointSource*>(m_physics)->Unk0x004d0940(CUnkPointXyz(0.0f, 0.0f, -9.81f));
     }
     m_waypoints = new CDaviWaypointSystem;
     m_unk0x5c = new CUnkPageWindow(Renderer(), reinterpret_cast<int>(p_vizMgr.Get()), 0);
