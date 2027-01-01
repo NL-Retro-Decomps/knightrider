@@ -26,12 +26,12 @@ public:
 
 class CUnkItemSink {
 public:
-    void Unk0x004b5470(int p_item); // leaf_methods_three.cpp
+    void Unk0x004b5470(int p_item); // game_level_type_adding.cpp
 };
 
 class CDaviGameLevel {
 public:
-    CDaviGameLevel(int p_unk1, CDaviRCPtr<NiNode> p_unk2, int p_unk3); // race_level_constructor.cpp
+    CDaviGameLevel(bool p_physics, CDaviRCPtr<NiNode> p_vizMgr, int p_unused); // game_level_constructor.cpp
     virtual ~CDaviGameLevel();
 
     char m_unk0x04[0x60 - 0x04];
@@ -50,7 +50,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004a0da0
 CDaviMenuMouseLevel::CDaviMenuMouseLevel()
-    : CDaviGameLevel(0, CDaviRCPtr<NiNode>(0), 0)
+    : CDaviGameLevel(false, CDaviRCPtr<NiNode>(0), 0)
 {
     m_scene = CDaviRCPtr<CDaviNiScene>(new CDaviNiScene);
     reinterpret_cast<CUnkItemSink*>(this)->Unk0x004b5470(reinterpret_cast<int>(new CDaviMenuMouseType));

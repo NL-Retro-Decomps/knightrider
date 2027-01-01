@@ -5,18 +5,11 @@
 
 class CDaviGameLevel {
 public:
-    CDaviGameLevel(int p_unk1, CDaviRCPtr<NiNode> p_unk2, int p_unk3);
+    CDaviGameLevel(bool p_physics, CDaviRCPtr<NiNode> p_vizMgr, int p_unused); // game_level_constructor.cpp
     virtual ~CDaviGameLevel();
 
     char m_unk0x04[0x80 - 0x04];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b45f0
-CDaviGameLevel::CDaviGameLevel(int p_unk1, CDaviRCPtr<NiNode> p_unk2, int p_unk3)
-{
-}
-#pragma auto_inline(on)
 
 class CTimeOfDaySettings {
 public:
@@ -74,7 +67,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004e7ba0
 CRaceGameLevel::CRaceGameLevel(void* p_unk, int p_unused)
-    : CDaviGameLevel(1, static_cast<NiNode*>(0), 0), m_unk0xa4(p_unk), m_unk0xa8(0), m_time(new CTimeOfDaySettings),
+    : CDaviGameLevel(true, static_cast<NiNode*>(0), 0), m_unk0xa4(p_unk), m_unk0xa8(0), m_time(new CTimeOfDaySettings),
       m_textures(new CDaviNiTextureCache)
 {
 }
