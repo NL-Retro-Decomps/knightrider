@@ -1139,6 +1139,8 @@ struct CUnkPair2 {
     float m_y;
 };
 
+// These two are a letter of a font and the font: CUnkGlyph and CDaviNiFont in menu_text_generator.h. font_text.h
+// declares 0x00486d80 under the name that it has here.
 struct CUnkGaugeEntry {
     float m_unk0x00;
     float m_unk0x04;
@@ -9619,14 +9621,10 @@ void CUnkFadingMenu::Unk0x00414560(int p_step)
     }
 }
 
-struct CUnkTextSize {
-    float m_width;
-    float m_height;
-};
-
+// CDaviNiFont (menu_text_generator.h), with what is used here.
 class CUnkFontMetrics {
 public:
-    CUnkTextSize Unk0x00486e00(const void* p_text, int p_font) const;
+    CUnkPair2 Unk0x00486e00(const DaviString& p_text, float p_scale) const; // font_text_measures.cpp
 
     char m_unk0x00[0x142c];
     float m_spacing; // 0x142c
@@ -9644,12 +9642,13 @@ public:
     char m_unk0x00[0x10];
     CUnkFontMetrics* m_font; // 0x10
     char m_unk0x14[0x18 - 0x14];
-    int m_style;      // 0x18
+    float m_scale;    // 0x18
     float m_fixed;    // 0x1c
     float m_tracking; // 0x20
 };
 
-// The width of a text: a fixed width per character, or measured with the font.
+// The width of a text: a fixed width per character, or measured with the font. The parameter is a const DaviString&:
+// it goes to 0x00486e00 as it is. text_line_break.cpp calls this function with the type that it has here.
 // Does not match yet: the original orders the floating-point work differently.
 // FUNCTION: KNIGHTRIDER 0x00401450
 float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
@@ -9658,9 +9657,9 @@ float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
     if (m_fixed != 0.0f) {
         return length * m_fixed;
     }
-    CUnkTextSize size;
-    size = m_font->Unk0x00486e00(p_text, m_style);
-    return (m_font->m_spacing + m_tracking) * length + size.m_width;
+    CUnkPair2 size;
+    size = m_font->Unk0x00486e00(reinterpret_cast<const DaviString&>(*p_text), m_scale);
+    return (m_font->m_spacing + m_tracking) * length + size.m_x;
 }
 
 float __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk); // small_families.cpp

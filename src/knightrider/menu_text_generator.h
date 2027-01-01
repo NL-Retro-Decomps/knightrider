@@ -3,8 +3,8 @@
 
 // What makes the picture of a menu text, and the font it does that with. CDaviMenuTextGenerator, CDaviMenuObject,
 // CDaviNiFont and NiTriStrips are the game's names (from its RTTI); members, functions and the other names are ours.
-// Nothing here is constructed in the files that include this: the constructors are in menu_text_generator_constructor.cpp
-// and leaf_methods_four.cpp, which have declarations of their own.
+// The files that include this construct points and glyphs only: the constructors of the other classes, and the one that
+// clears a glyph, are in menu_text_generator_constructor.cpp and leaf_methods_four.cpp, which have declarations of their own.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -47,15 +47,24 @@ struct CUnkTextColour {
 
 // The place of a character in the picture of the font, as in leaf_methods_four.cpp.
 struct CUnkGlyph {
+    // 0x004868b0 copies the corners as two points, after the letter.
+    CUnkGlyph(const CUnkPoint2& p_start, const CUnkPoint2& p_end, unsigned char p_letter)
+    {
+        m_letter = p_letter;
+        m_known = true;
+        reinterpret_cast<CUnkPoint2&>(m_left) = p_start;
+        reinterpret_cast<CUnkPoint2&>(m_right) = p_end;
+    }
+
     float Width() { return reinterpret_cast<CUnk0x00486300*>(this)->Unk0x00486300(); }
     float Height() { return reinterpret_cast<CUnk0x004862f0*>(this)->Unk0x004862f0(); }
 
-    float m_left;   // 0x00
-    float m_top;    // 0x04
-    float m_right;  // 0x08
-    float m_bottom; // 0x0c
-    bool m_unk0x10;
-    bool m_unk0x11;
+    float m_left;           // 0x00
+    float m_top;            // 0x04
+    float m_right;          // 0x08
+    float m_bottom;         // 0x0c
+    unsigned char m_letter; // 0x10: the code of the character (0x004868b0)
+    bool m_known;           // 0x11: whether the font has it (set by 0x004868b0, tested by 0x00486d80)
 };
 
 // The font (table 0x00610ed0). The names of the settings that fill it are in font_description_reading.cpp.
