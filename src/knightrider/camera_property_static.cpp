@@ -130,6 +130,7 @@ public:
     bool Unk0x00488630(const DaviString* p_unk);
 };
 
+// This is CAppCameraPropertyStaticDebugInfo: 0x00404350 is vtable+0x0c of 0x0060e560.
 class CUnkChunkView : public CDaviCameraPropertyStatic {
 public:
     void Unk0x00404350(void* p_unk);
