@@ -379,8 +379,8 @@ public:
 };
 
 // Made by leaf_methods_five.cpp.
-struct CUnkQuad {
-    CUnkQuad();
+struct CUnkImpact {
+    CUnkImpact();
 
     char m_unk0x00[0x3c];
 };
@@ -403,7 +403,7 @@ public:
     int m_unk0x29c;
     bool m_unk0x2a0;
     DaviString m_name; // 0x2a4
-    CUnkQuad m_quad;   // 0x2a8
+    CUnkImpact m_impact;   // 0x2a8
     float m_unk0x2e4;
     char m_unk0x2e8[0x2f8 - 0x2e8];
     int m_unk0x2f8;

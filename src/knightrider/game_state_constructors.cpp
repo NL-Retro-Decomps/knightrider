@@ -534,7 +534,7 @@ public:
     void Unk0x00509c20(const struct CUnkFrameTime* p_time);
 
     char m_unk0x04[0x10 - 4];
-    float m_volume; // 0x10
+    float m_gas; // 0x10: LIKELY, as m_unk0x10 in vehicle_controller_strategy.h
     char m_unk0x14[0x80 - 0x14];
     bool m_fading;  // 0x80
     float m_first;  // 0x84
@@ -555,8 +555,8 @@ void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
     float delta = p_time->m_delta;
     float step = delta * 2.75f;
     if (m_fading) {
-        float volume = m_volume;
-        V10(volume * m_first);
+        float gas = m_gas;
+        V10(gas * m_first);
         V1c(m_second);
         float first = m_first += step;
         float second = m_second += step;

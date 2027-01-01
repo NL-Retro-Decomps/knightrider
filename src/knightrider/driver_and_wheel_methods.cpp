@@ -1,6 +1,6 @@
 // Short methods of drivers, gearboxes and vehicles: a wheel's name, signed powers, a driver's checks of one frame.
-// CManualGearboxStrategy, CHumanVehicleDriver, CPlayerVehicleControllerStrategy and CGeneralVehicle are the game's
-// names (from its RTTI) and are not declared here; the names below are ours.
+// CManualGearboxStrategy, CHumanVehicleDriver and CGeneralVehicle are the game's names (from its RTTI) and are not declared
+// here; the names below are ours.
 
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
@@ -302,7 +302,7 @@ struct CUnkDriverDrive {
 
 struct CUnkDriverWheel {
     char m_unk0x00[0x38];
-    float m_slip; // 0x38
+    float m_noise; // 0x38
     char m_unk0x3c[4];
 };
 
@@ -425,7 +425,7 @@ bool CUnkHumanDriver::Unk0x00508200(int p_unk)
 bool CUnkHumanDriver::Unk0x00508050(int p_unk)
 {
     CUnkDriverStep* step = reinterpret_cast<CUnkDriverStep*>(p_unk);
-    float slip = 0.0f;
+    float noise = 0.0f;
     float delta = step->m_delta;
     float time = delta + m_brakeTime;
     bool heard = false;
@@ -437,9 +437,9 @@ bool CUnkHumanDriver::Unk0x00508050(int p_unk)
             m_brakeTime = static_cast<float>(fmod(time, 0.14285715f));
         }
         for (int i = 0; i < 4; i++) {
-            slip += wheels[i].m_slip;
+            noise += wheels[i].m_noise;
         }
-        if (slip * 0.25f > 0.3f) {
+        if (noise * 0.25f > 0.3f) {
             volume = 0.75f;
             heard = true;
         }
@@ -500,68 +500,4 @@ void CUnkPicked::Unk0x00504810(CUnkIndexOf* p_index, int p_unk)
     if (index >= 0 && index < m_count) {
         reinterpret_cast<CUnkCallee0x004ffad0*>(this)->Unk0x004ffad0(index);
     }
-}
-
-struct CUnkDrivenParts {
-    char m_unk0x00[0xe0];
-    int m_has; // 0xe0
-};
-
-struct CUnkDrivenCar {
-    char m_unk0x00[0x270];
-    CUnkDrivenParts* m_parts; // 0x270
-};
-
-struct CUnkDrivenHolder {
-    char m_unk0x00[8];
-    CUnkDrivenCar* m_car; // 0x08
-};
-
-int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
-
-class CUnkPlayerStrategy {
-public:
-    void Unk0x00509a00(int p_unk);
-    int Unk0x00509a40();
-    void Unk0x00509a90(int p_value, int p_unk);
-    void Unk0x0050bdf0(int p_unk);
-
-    char m_unk0x00[0x28];
-    CUnkDrivenHolder* m_holder; // 0x28
-};
-
-// FUNCTION: KNIGHTRIDER 0x00509a40
-int CUnkPlayerStrategy::Unk0x00509a40()
-{
-    int sign = 0;
-    float difference = 0.0f;
-    char* vehicle = *reinterpret_cast<char**>(reinterpret_cast<char*>(m_holder) + 8);
-    float speed = *reinterpret_cast<float*>(vehicle + 0x240);
-    int result = Unk0x004c5070(speed, 0.0f, 2.5f, &difference);
-    if (result > 0) {
-        return 1;
-    }
-    if (result < 0) {
-        return -1;
-    }
-    return sign;
-}
-
-// STUB: KNIGHTRIDER 0x00509a90
-void CUnkPlayerStrategy::Unk0x00509a90(int p_value, int p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0050bdf0
-void CUnkPlayerStrategy::Unk0x0050bdf0(int p_unk)
-{
-}
-
-// FUNCTION: KNIGHTRIDER 0x00509a00
-void CUnkPlayerStrategy::Unk0x00509a00(int p_unk)
-{
-    if (m_holder->m_car->m_parts->m_has) {
-        Unk0x00509a90(Unk0x00509a40(), p_unk);
-    }
-    Unk0x0050bdf0(p_unk);
 }

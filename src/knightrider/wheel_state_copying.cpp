@@ -36,15 +36,15 @@ struct CUnkSimBody {
     CUnkDriveTrain* m_train; // 0x118
     char m_unk0x11c[4];
     float m_speed; // 0x120
-    float m_slip;  // 0x124
+    float m_topSpeed; // 0x124: as in down_force_system.cpp
     char m_unk0x128[0x1e0 - 0x128];
-    float m_load[4];  // 0x1e0
-    float m_grip[4];  // 0x1f0
+    float m_slip[4];  // 0x1e0: from -1 to 1 (0x004ce290)
+    float m_noise[4]; // 0x1f0: as in vehicle_steps_two.cpp (0x004ce370)
 
     float Speed() const { return m_speed; }
-    float Slip() const { return m_slip; }
-    float Load(int p_wheel) const { return m_load[p_wheel]; }
-    float Grip(int p_wheel) const { return m_grip[p_wheel]; }
+    float TopSpeed() const { return m_topSpeed; }
+    float Slip(int p_wheel) const { return m_slip[p_wheel]; }
+    float Noise(int p_wheel) const { return m_noise[p_wheel]; }
 };
 
 struct CUnkSimHolder {
@@ -57,8 +57,8 @@ struct CUnkShownWheel {
     CUnkWheelTurn m_turn;   // 0x0c
     float m_spin;           // 0x30
     int m_unk0x34;          // 0x34
-    float m_grip;           // 0x38
-    float m_load;           // 0x3c
+    float m_noise;          // 0x38
+    float m_slip;           // 0x3c
 };
 
 class CUnkBodyCopier {
@@ -75,10 +75,10 @@ public:
     char m_unk0xc8[0xf8 - 0xc8];
     CUnkShownWheel m_wheels[4]; // 0xf8
     char m_unk0x1f8[0x240 - 0x1f8];
-    float m_speed; // 0x240
-    float m_slip;  // 0x244
-    int m_gear;    // 0x248
-    float m_revs;  // 0x24c
+    float m_speed;    // 0x240
+    float m_topSpeed; // 0x244
+    int m_gear;       // 0x248
+    float m_revs;     // 0x24c
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050a670
@@ -88,7 +88,7 @@ void CGeneralVehicle::Unk0x0050a670()
 
     CUnkSimBody* body = m_holder->m_body;
     m_speed = body->Speed();
-    m_slip = body->Slip();
+    m_topSpeed = body->TopSpeed();
     m_gear = body->m_train->m_gear;
     m_revs = body->m_train->Revs();
 
@@ -97,7 +97,7 @@ void CGeneralVehicle::Unk0x0050a670()
         m_wheels[i].m_turn = body->m_wheels[i]->Turn();
         m_wheels[i].m_spin = body->m_wheels[i]->Spin();
         m_wheels[i].m_unk0x34 = 0;
-        m_wheels[i].m_load = body->Load(i);
-        m_wheels[i].m_grip = body->Grip(i);
+        m_wheels[i].m_slip = body->Slip(i);
+        m_wheels[i].m_noise = body->Noise(i);
     }
 }

@@ -1,4 +1,4 @@
-// A table of sines, the factors of a controller and two getters of a body's vectors. The names are ours.
+// A table of sines, the brakes of a controller and two getters of a body's vectors. The names are ours.
 
 #include <math.h>
 
@@ -26,22 +26,23 @@ extern const float g_unk0x0061492c;
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high);
 
+// The controller: CVehicleControllerStrategy of vehicle_controller_strategy.h, where this is SetBrake.
 class CUnkFactors0x0050c030 {
 public:
     void Unk0x0050c030(float p_value);
 
     char m_unk0x00[0x14];
-    float m_value; // 0x14
+    float m_brake; // 0x14
     char m_unk0x18[0x48 - 0x18];
-    float m_factors[4]; // 0x48
+    float m_brakes[4]; // 0x48: the same for each wheel, from 0 to 1
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050c030
 void CUnkFactors0x0050c030::Unk0x0050c030(float p_value)
 {
-    m_value = p_value;
+    m_brake = p_value;
     for (int i = 0; i < 4; i++) {
-        m_factors[i] = Unk0x004cbad0(m_value, g_unk0x00614928, g_unk0x0061492c);
+        m_brakes[i] = Unk0x004cbad0(m_brake, g_unk0x00614928, g_unk0x0061492c);
     }
 }
 

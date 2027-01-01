@@ -100,8 +100,8 @@ CAppAIVehicleDriver::CAppAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk
     m_handler = new CAppAIVehicleCollisionHandler(this);
 }
 
-struct CUnkQuad {
-    CUnkQuad();
+struct CUnkImpact {
+    CUnkImpact();
 
     int m_unk0x00[4];
     float m_unk0x10;
@@ -113,7 +113,7 @@ struct CUnkQuad {
 };
 
 // FUNCTION: KNIGHTRIDER 0x004c9650
-CUnkQuad::CUnkQuad()
+CUnkImpact::CUnkImpact()
 {
     m_unk0x00[0] = 0;
     m_unk0x00[1] = 0;

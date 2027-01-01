@@ -58,12 +58,12 @@ CUnkIntFloat CFormMissionInfo::Unk0x005465d0()
     return CUnkIntFloat(m_unk0x28c, g_unk0x0060f514);
 }
 
-// name guessed
+// name guessed: the controller, CVehicleControllerStrategy of vehicle_controller_strategy.h
 struct CUnkBrakingData {
     char m_unk0x00[0x14];
-    float m_unk0x14;    // 0x14
+    float m_brake; // 0x14
     char m_unk0x18[0x30];
-    float m_unk0x48[4]; // 0x48
+    float m_brakes[4]; // 0x48: for each wheel
 };
 
 // name guessed
@@ -78,7 +78,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005028d0
 void CDefaultBrakingStrategy::Unk0x005028d0(float p_unk)
 {
-    float value = m_data->m_unk0x14;
+    float value = m_data->m_brake;
     if (value < 0.0f) {
         value = 0.0f;
     }
