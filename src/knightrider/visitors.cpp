@@ -113,6 +113,12 @@ public:
     bool m_unk0x05; // 0x05
 };
 
+// The row at 0x08 of the class below.
+struct CUnkFlagsRow {
+    CUnkFlags** m_items; // 0x00
+    int m_count;         // 0x04
+};
+
 class CUnk0x005323b0 {
 public:
     bool Unk0x005323b0();
@@ -481,9 +487,10 @@ void CUnk0x00531710::Unk0x00531710(const DaviString& p_value)
 void CUnk0x005323b0::Unk0x005323c0(bool p_unk)
 {
     m_unk0x14 = p_unk;
-    for (int i = 0; i < m_count; i++) {
-        if (m_unk0x08[i]) {
-            m_unk0x08[i]->m_unk0x04 = p_unk;
+    const CUnkFlagsRow& row = reinterpret_cast<const CUnkFlagsRow&>(m_unk0x08);
+    for (int i = 0; i < row.m_count; i++) {
+        if (row.m_items[i]) {
+            row.m_items[i]->m_unk0x04 = p_unk;
         }
     }
 }

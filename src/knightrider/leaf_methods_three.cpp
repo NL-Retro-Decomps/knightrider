@@ -3530,7 +3530,7 @@ float CUnkSteps::Unk0x0051adb0(int p_step, bool p_now)
 // FUNCTION: KNIGHTRIDER 0x0051ad00
 float CUnkSteps::Unk0x0051ad00(float p_value)
 {
-    float size = static_cast<float>(fabs(p_value));
+    float size = fabsf(p_value);
     int step;
     for (step = 0; step < m_count - 1; step++) {
         if (m_limits[step] > size) {

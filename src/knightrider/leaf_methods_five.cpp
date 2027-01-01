@@ -480,7 +480,8 @@ public:
 void CAudibleVehicleEngine::Unk0x004fe650(int p_unk)
 {
     for (int i = 0; i < m_count; i++) {
-        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[m_sounds[i]]->Unk0x30(p_unk);
+        int sound = m_sounds[i];
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[sound]->Unk0x30(p_unk);
     }
 }
 
@@ -488,7 +489,8 @@ void CAudibleVehicleEngine::Unk0x004fe650(int p_unk)
 void CAudibleVehicleEngine::Unk0x004fe690(int p_unk)
 {
     for (int i = 0; i < m_count; i++) {
-        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[m_sounds[i]]->Unk0x3c(p_unk);
+        int sound = m_sounds[i];
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[sound]->Unk0x3c(p_unk);
     }
 }
 
@@ -496,7 +498,8 @@ void CAudibleVehicleEngine::Unk0x004fe690(int p_unk)
 void CAudibleVehicleEngine::Unk0x004fe6d0(int p_first, int p_second)
 {
     for (int i = 0; i < m_count; i++) {
-        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[m_sounds[i]]->Unk0x38(p_first, p_second);
+        int sound = m_sounds[i];
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[sound]->Unk0x38(p_first, p_second);
     }
 }
 
