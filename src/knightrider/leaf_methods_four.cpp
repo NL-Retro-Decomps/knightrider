@@ -520,14 +520,14 @@ void CUnkContactSender::Unk0x004cd410(CUnkContactEvent* p_event)
 }
 
 struct CUnkGlyph {
-    CUnkGlyph() : m_left(0), m_top(0), m_right(0), m_bottom(0), m_unk0x10(false), m_unk0x11(false) {}
+    CUnkGlyph() : m_left(0), m_top(0), m_right(0), m_bottom(0), m_letter(0), m_known(false) {}
 
     float m_left;
     float m_top;
     float m_right;
     float m_bottom;
-    bool m_unk0x10;
-    bool m_unk0x11;
+    unsigned char m_letter; // 0x10: the code of the character (0x004868b0)
+    bool m_known;           // 0x11: whether the font has it (set by 0x004868b0, tested by 0x00486d80)
 };
 
 extern float g_unk0x00610d7c;
