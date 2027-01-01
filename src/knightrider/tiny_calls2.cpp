@@ -644,11 +644,11 @@ public:
     int m_voice; // 0x18
 };
 
-// Does not match yet: the order in which the bank and the voice are loaded.
 // FUNCTION: KNIGHTRIDER 0x004d5ae0
 void CUnkVoiceHandle::Unk0x004d5ae0(int p_value)
 {
-    Unk0x0065b5f4Voices()->Voice(m_voice)->Unk0x30(p_value);
+    CUnkVoiceBank* bank = reinterpret_cast<CUnkVoiceBank*>(g_unk0x0065b5f4);
+    bank->m_voices[m_voice]->Unk0x30(p_value);
 }
 
 class CUnkTitled {
