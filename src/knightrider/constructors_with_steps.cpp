@@ -308,7 +308,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4; // the sounds, of car_settings.cpp
 
 class CUnkFilterItem {
 public:
-    void Unk0x004d5a00(int p_index, int p_percent, int p_before, int p_unk0, bool p_unk1);
+    void Unk0x004d5a00(int p_index, int p_percent, int p_before, bool p_up, bool p_unk1);
 
     void Restart(int p_first, int p_volume)
     {
@@ -328,11 +328,11 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d5a00
-void CUnkFilterItem::Unk0x004d5a00(int p_index, int p_percent, int p_before, int p_unk0, bool p_unk1)
+void CUnkFilterItem::Unk0x004d5a00(int p_index, int p_percent, int p_before, bool p_up, bool p_unk1)
 {
     if (m_ready) {
         int values[8];
-        m_curves[p_index].Unk0x004d51d0(p_percent, p_before, p_unk0 != 0, m_spatial, values);
+        m_curves[p_index].Unk0x004d51d0(p_percent, p_before, p_up, m_spatial, values);
         if (p_unk1) {
             CUnkFormSound* sound = static_cast<CUnkFormSound*>(Sound());
             sound->Unk0x004d3590(values[0]);
@@ -354,7 +354,7 @@ void CUnkFilterItem::Unk0x004d5a00(int p_index, int p_percent, int p_before, int
 
 class CUnkFilterRows {
 public:
-    void Unk0x004d6240(int p_index, int p_value, int p_unk);
+    void Unk0x004d6240(int p_index, int p_value, bool p_up);
 
     DaviArray<CUnkFilterItem> m_items; // 0x00
     char m_unk0x0c[0x1c - 0x0c];
@@ -367,8 +367,9 @@ public:
     int m_percent; // 0x3c
 };
 
+// With p_up, 0x004d51d0 takes the first curve of each pair: LIKELY the "Up" ones of sound_layer_reading.cpp.
 // FUNCTION: KNIGHTRIDER 0x004d6240
-void CUnkFilterRows::Unk0x004d6240(int p_index, int p_value, int p_unk)
+void CUnkFilterRows::Unk0x004d6240(int p_index, int p_value, bool p_up)
 {
     if (m_on) {
         int from = m_from[p_index];
@@ -380,7 +381,7 @@ void CUnkFilterRows::Unk0x004d6240(int p_index, int p_value, int p_unk)
             percent = 100;
         }
         for (int i = 0; i < m_items.Count(); i++) {
-            m_items[i].Unk0x004d5a00(p_index, percent, m_percent, p_unk, m_unk0x38);
+            m_items[i].Unk0x004d5a00(p_index, percent, m_percent, p_up, m_unk0x38);
         }
         m_percent = percent;
     }

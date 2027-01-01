@@ -427,22 +427,24 @@ void CUnkEffectFader::Unk0x004efe90(int p_unk, CFloat50* p_world)
     m_hit = true;
 }
 
-class CLeaf0x004fed40 { // name guessed
-public:
-    CLeaf0x004fed40* Unk0x004fed40(CInt0* p_unk1, int p_unk2, int p_unk3); // name guessed
+struct CUnkEventId {
+    int m_id;
+};
 
-    int m_unk0x00; // name guessed
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
+// A step of the sounds of a burning engine, as in audible_vehicle.h. The names are ours; those of the two numbers come
+// from the settings that 0x004fe940 reads.
+struct CUnkFireStep {
+    CUnkFireStep(const CUnkEventId& p_sound, float p_damage, float p_volume);
+
+    int m_sound;           // 0x00
+    float m_minimalDamage; // 0x04
+    float m_volume;        // 0x08
 };
 
 // FUNCTION: KNIGHTRIDER 0x004fed40
-CLeaf0x004fed40* CLeaf0x004fed40::Unk0x004fed40(CInt0* p_unk1, int p_unk2, int p_unk3)
+CUnkFireStep::CUnkFireStep(const CUnkEventId& p_sound, float p_damage, float p_volume)
+    : m_sound(p_sound.m_id), m_minimalDamage(p_damage), m_volume(p_volume)
 {
-    m_unk0x00 = p_unk1->m_unk0x00;
-    m_unk0x04 = p_unk2;
-    m_unk0x08 = p_unk3;;
-    return this;
 }
 
 
