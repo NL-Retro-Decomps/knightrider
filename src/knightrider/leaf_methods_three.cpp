@@ -6911,19 +6911,12 @@ class CUnkTrailKeeper {
 public:
     CUnkTrail* Unk0x00427390(int p_unk);
     void Unk0x004273e0();
-    void Unk0x004274e0(int p_unk);
+    void Unk0x004274e0(int p_unk); // vehicle_trail_wheel_forces.cpp
 
     char m_unk0x00[0x04];
     CUnkTrailVehicle* m_vehicle; // 0x04
     CUnkTrail* m_trail;          // 0x08
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004274e0
-void CUnkTrailKeeper::Unk0x004274e0(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00427390
 CUnkTrail* CUnkTrailKeeper::Unk0x00427390(int p_unk)
@@ -10452,7 +10445,7 @@ struct CUnkTurnTimes {
 class CUnkRevSound {
 public:
     void Unk0x004294e0(const CUnkTurnTimes* p_times, int p_third);
-    void Unk0x004295a0(int p_second, int p_third);
+    void Unk0x004295a0(int p_second, int p_third); // car_turn_pushing.cpp
 
     char m_unk0x00[0x34];
     float m_limits[3]; // 0x34
@@ -10484,11 +10477,6 @@ void CUnkRevSound::Unk0x004294e0(const CUnkTurnTimes* p_times, int p_third)
     body->m_spin[0] += change[0];
     body->m_spin[1] += change[1];
     body->m_spin[2] += change[2];
-}
-
-// STUB: KNIGHTRIDER 0x004295a0
-void CUnkRevSound::Unk0x004295a0(int p_second, int p_third)
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x004294b0

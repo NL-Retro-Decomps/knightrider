@@ -120,21 +120,13 @@ public:
 class CUnkRevvingCar {
 public:
     void Unk0x00429150();
-    float Unk0x00428eb0(CUnkVector3 p_direction);
+    float Unk0x00428eb0(CUnkVector3 p_normal); // car_turn_axes.cpp
 
     char m_unk0x00[0x9c];
     CUnkModeCar* m_box; // 0x9c
     int m_state;        // 0xa0
     float m_angle;      // 0xa4
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00428eb0
-float CUnkRevvingCar::Unk0x00428eb0(CUnkVector3 p_direction)
-{
-    return 0.0f;
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00429150
 void CUnkRevvingCar::Unk0x00429150()
