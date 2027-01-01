@@ -88,6 +88,7 @@ public:
     CDaviNiApplication(void* p_instance, const DaviString& p_title, const DaviString& p_folder, int p_unk0, int p_unk1);
     virtual ~CDaviNiApplication();
     void Unk0x00483a60(); // lets go of everything
+    DaviString Unk0x004843a0(const DaviString& p_name, const DaviString& p_kind); // data_folder_paths.cpp
 
     DaviString m_title;  // 0xd4
     DaviString m_folder; // 0xd8

@@ -1,11 +1,15 @@
-// Where on the disk a data file is looked for, by the kind of file. The names are ours.
+// Where on the disk a data file is looked for, by the kind of file. CDaviNiApplication is the game's name (from its RTTI);
+// the other names are ours.
 
 #include "davi_string.h"
+#include "ni_application.h"
 
 #include <string.h>
 
+// A function of the application that does not use the application: 0x0041a920, which calls it, hands its own object on
+// (0x0041add8).
 // FUNCTION: KNIGHTRIDER 0x004843a0
-DaviString __stdcall Unk0x004843a0(const DaviString& p_name, const DaviString& p_kind)
+DaviString CDaviNiApplication::Unk0x004843a0(const DaviString& p_name, const DaviString& p_kind)
 {
     if (stricmp(p_kind.Text(), "root") == 0) {
         return p_name;

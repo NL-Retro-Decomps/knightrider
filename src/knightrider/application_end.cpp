@@ -4,9 +4,9 @@
 // At this depth the bases of the members stay calls, as in the original. Found by trying.
 #pragma inline_depth(2)
 
+#include "application_object.h"
 #include "davi_rc.h"
 #include "davi_string.h"
-#include "ni_application.h"
 
 class CUnkSoundGroups {
 public:
@@ -77,55 +77,12 @@ struct CUnkPlaySetup {
     CUnkSoundGroups m_sounds;     // 0x1f0
 };
 
-// A counted object that is ended in place.
-class CUnkEnded : public CDaviRC {
-public:
-    void End()
-    {
-        m_refs = -1;
-        delete this;
-    }
-    __forceinline void ReleaseInPlace()
-    {
-        if (--m_refs == 0) {
-            m_refs = -1;
-            delete this;
-        }
-    }
-};
-
-struct CUnkEndedPointer {
-    ~CUnkEndedPointer()
-    {
-        if (m_object) {
-            m_object->ReleaseInPlace();
-        }
-    }
-    void End()
-    {
-        if (m_object) {
-            m_object->End();
-            m_object = 0;
-        }
-    }
-
-    CUnkEnded* m_object; // 0x00
-};
-
 void Unk0x004ddfc0(); // small_calls.cpp: ends the text table
 void Unk0x004e7fb0(); // effect_and_level_forwards.cpp: ends the speaker of the scripts
 void Unk0x004d2870(); // small_calls.cpp: ends the sound bank
 
 // VTABLE: KNIGHTRIDER 0x0060eae4
-class CApplication : public CDaviNiApplication {
-public:
-    virtual ~CApplication();
-
-    char m_unk0x398[0x3a8 - 0x398]; // whether these are of this class or of its base is not known
-    CUnkEndedPointer m_state;       // 0x3a8: a CAppGameStateMain (game_state_forwards.cpp)
-    CUnkPlaySetup* m_setup;         // 0x3ac
-    CUnkEndedPointer m_compiler;    // 0x3b0: a CAppMissionCompiler (submission_part_end.cpp)
-};
+// class CApplication
 
 #pragma auto_inline(off)
 // The state is ended here whoever else still points to it; its pointer is then empty.
