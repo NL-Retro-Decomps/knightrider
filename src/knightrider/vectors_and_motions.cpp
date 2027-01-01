@@ -1,5 +1,8 @@
-// Small sums with vectors of the vehicles, the effects and the camera. CPhysicalControllerMotion and CRayCastWheelInfo are
-// the game's names (from its RTTI), the others are ours.
+// Small sums with vectors of the vehicles, the effects and the camera. CPhysicalControllerMotion, CRayCastWheelInfo,
+// CEffectParticleLaunchPad and CEffectParticleLaunchPadSettings are the game's names (from its RTTI), the others are
+// ours.
+
+#include "launch_pad_settings.h"
 
 #include <math.h>
 
@@ -70,41 +73,37 @@ struct CUnkEmitSettings {
     float m_fastest; // 0x58
 };
 
-class CUnkEmitPlace {
+// As in particle_pad_speed.cpp, where 0x004f15a0 uses all of both.
+class CUnkScaledPlace {
 public:
-    void Unk0x004f1070(void* p_place, void* p_unk, CUnkVector3* p_speed);
+    float m_turn[3][3];  // 0x00
+    CUnkVector3 m_place; // 0x24
+    float m_scale;       // 0x30
 };
 
-class CUnkEmitter {
+// CONFIRMED that it is this class: 0x004f1dc0 is in the vtables of three classes below it (0x0061454c, 0x00614584 and
+// 0x006145a0).
+class CEffectParticleLaunchPad {
 public:
-    void Unk0x004f1dc0(void* p_unk, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings);
+    void Unk0x004f1dc0(CUnkVector3* p_place, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings);
     CUnkVector3 Unk0x004f1730();
 
-    char m_unk0x00[0x2c];
-    CUnkVector3 m_before; // 0x2c
-    char m_unk0x38[0x3c - 0x38];
-    int m_place; // 0x3c
-    char m_unk0x40[0x60 - 0x40];
-    CUnkVector3 m_now; // 0x60
-    char m_unk0x6c[0x70 - 0x6c];
-    float m_time; // 0x70
+    char m_unk0x00[0x08];
+    CUnkScaledPlace m_before; // 0x08
+    CUnkScaledPlace m_now;    // 0x3c
+    float m_time;             // 0x70
     char m_unk0x74[0x84 - 0x74];
-    CUnkEmitPlace* m_source; // 0x84
+    CEffectParticleLaunchPadSettings* m_settings; // 0x84
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f1070
-void CUnkEmitPlace::Unk0x004f1070(void* p_place, void* p_unk, CUnkVector3* p_speed)
-{
-}
-
 // How fast it moves: the way from the place it had, over the time since.
 // FUNCTION: KNIGHTRIDER 0x004f1730
-CUnkVector3 CUnkEmitter::Unk0x004f1730()
+CUnkVector3 CEffectParticleLaunchPad::Unk0x004f1730()
 {
     if (m_time > 0.0f) {
-        CUnkVector3 now = m_now;
-        CUnkVector3 before = m_before;
+        CUnkVector3 now = m_now.m_place;
+        CUnkVector3 before = m_before.m_place;
         return (now - before) * (g_unk0x0060e420 / m_time);
     }
     return reinterpret_cast<const CUnkVector3&>(g_unk0x0065ce60);
@@ -112,9 +111,10 @@ CUnkVector3 CUnkEmitter::Unk0x004f1730()
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f1dc0
-void CUnkEmitter::Unk0x004f1dc0(void* p_unk, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings)
+void CEffectParticleLaunchPad::Unk0x004f1dc0(
+    CUnkVector3* p_place, CUnkVector3* p_speed, const CUnkEmitSettings* p_settings)
 {
-    m_source->Unk0x004f1070(&m_place, p_unk, p_speed);
+    m_settings->Unk0x004f1070(&m_now, p_place, p_speed);
     *p_speed = *p_speed * Unk0x004de9a0(p_settings->m_slowest, p_settings->m_fastest);
     float share = p_settings->m_share;
     *p_speed += Unk0x004f1730() * share;

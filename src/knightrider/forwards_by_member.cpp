@@ -9,21 +9,30 @@
 
 struct IniSection;
 
-class CUnkParticleMaker {
+class CUnkHullPart;
+
+struct CUnkParticleProperties {
+    CUnkHullPart** m_items; // 0x00
+    int m_count;            // 0x04
+    int m_capacity;         // 0x08
+};
+
+// The name is the game's (from its RTTI).
+class CEffectParticleNiCache {
 public:
-    void Unk0x004f2720(IniSection* p_section, int* p_properties); // effect_updates.cpp
+    void Unk0x004f2720(IniSection* p_section, CUnkParticleProperties* p_properties); // particle_picture_properties.cpp
 };
 
 class CUnkPropertySet {
 public:
-    void Unk0x004f7ae0(IniSection* p_section, CUnkParticleMaker* p_maker);
+    void Unk0x004f7ae0(IniSection* p_section, CEffectParticleNiCache* p_maker);
 
     char m_unk0x00[0x38];
-    int m_properties; // 0x38
+    CUnkParticleProperties m_properties; // 0x38
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f7ae0
-void CUnkPropertySet::Unk0x004f7ae0(IniSection* p_section, CUnkParticleMaker* p_maker)
+void CUnkPropertySet::Unk0x004f7ae0(IniSection* p_section, CEffectParticleNiCache* p_maker)
 {
     p_maker->Unk0x004f2720(p_section, &m_properties);
 }

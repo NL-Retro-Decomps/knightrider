@@ -412,28 +412,33 @@ bool CUnkKeyedParticles::Unk0x004f4da0(int p_key, int p_value)
     return false;
 }
 
-class CUnkParticleMaker {
-public:
-    void Unk0x004f2720(IniSection* p_section, int* p_properties);
+class CUnkHullPart;
+
+struct CUnkParticleProperties {
+    CUnkHullPart** m_items; // 0x00
+    int m_count;            // 0x04
+    int m_capacity;         // 0x08
 };
 
-// STUB: KNIGHTRIDER 0x004f2720
-void CUnkParticleMaker::Unk0x004f2720(IniSection* p_section, int* p_properties)
-{
-}
+class CEffectParticleNiCache {
+public:
+    void Unk0x004f2720(IniSection* p_section, CUnkParticleProperties* p_properties); // particle_picture_properties.cpp
+};
 
-class CUnkParticleSource {
+// The names of this class and of CEffectParticleNiCache are the game's (from its RTTI). LIKELY this one: 0x004f72b0 passes
+// one object to all readers of the settings, and the cache at 0x08 and the row at 0x1c fit its constructor (0x004f61a0).
+class CEffectParticleSystemSettings {
 public:
     void Unk0x004f7280(int p_unk, CDaviIniFile* p_file);
 
     char m_unk0x00[8];
-    CUnkParticleMaker* m_maker; // 0x08
+    CEffectParticleNiCache* m_maker; // 0x08
     char m_unk0x0c[0x10];
-    int m_properties; // 0x1c
+    CUnkParticleProperties m_properties; // 0x1c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f7280
-void CUnkParticleSource::Unk0x004f7280(int p_unk, CDaviIniFile* p_file)
+void CEffectParticleSystemSettings::Unk0x004f7280(int p_unk, CDaviIniFile* p_file)
 {
     IniSection* section = p_file->FindSection("ParticleNiProperties");
     if (section) {

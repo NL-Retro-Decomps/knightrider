@@ -14,6 +14,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 #include "zeroed.h"
+#include "launch_pad_settings.h"
 
 // The growth is written here as the original has it in place.
 template <>
@@ -100,26 +101,11 @@ CUnkObject0x00488e60::CUnkObject0x00488e60(bool p_first, bool p_second)
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x00614524
-class CUnkObject0x004f1000 {
-public:
-    CUnkObject0x004f1000();
-    virtual void Unk0x00() {}
-
-    int m_unk0x04;
-    int m_unk0x08;
-    int m_unk0x0c;
-    float m_unk0x10;
-    float m_unk0x14;
-    float m_unk0x18;
-    int m_unk0x1c;
-    float m_unk0x20;
-};
-
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004f1000
-CUnkObject0x004f1000::CUnkObject0x004f1000()
-    : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(3.1415927f), m_unk0x14(-3.1415927f), m_unk0x18(3.1415927f), m_unk0x1c(0), m_unk0x20(5.0f)
+CEffectParticleLaunchPadSettings::CEffectParticleLaunchPadSettings()
+    : m_shape(0), m_minZ(0.0f), m_maxZ(3.1415927f), m_minY(-3.1415927f), m_maxY(3.1415927f), m_minRadius(0.0f),
+      m_maxRadius(5.0f)
 {
 }
 #pragma auto_inline(on)
@@ -1631,18 +1617,13 @@ void CUnkSlots::Unk0x004905f0(unsigned int p_room)
     }
 }
 
-class CUnk0x004f1220 {
-public:
-    void Unk0x004f1220(IniSection* p_section); // launch_settings.cpp
-};
-
-// Makes the object and reads it from a section.
+// Makes the settings of a launch pad and reads them from a section.
 // FUNCTION: KNIGHTRIDER 0x004f1030
-CUnk0x004f1220* Unk0x004f1030(IniSection* p_section)
+CEffectParticleLaunchPadSettings* Unk0x004f1030(IniSection* p_section)
 {
-    CUnk0x004f1220* shape = reinterpret_cast<CUnk0x004f1220*>(new CUnkObject0x004f1000);
-    shape->Unk0x004f1220(p_section);
-    return shape;
+    CEffectParticleLaunchPadSettings* settings = new CEffectParticleLaunchPadSettings;
+    settings->Unk0x004f1220(p_section);
+    return settings;
 }
 
 class CUnk0x00483ec0 {
@@ -6683,7 +6664,7 @@ class CUnkGoalItem : public CDaviRC {};
 
 CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner);
 
-class CUnkParticleMaker;
+class CEffectParticleNiCache;
 
 class CEffectParticleTrailSettings {
 public:
@@ -6704,7 +6685,7 @@ public:
 
 class CUnkPropertySet {
 public:
-    void Unk0x004f7ae0(IniSection* p_section, CUnkParticleMaker* p_maker); // forwards_by_member.cpp
+    void Unk0x004f7ae0(IniSection* p_section, CEffectParticleNiCache* p_maker); // forwards_by_member.cpp
 };
 
 class CUnk0x004f7ad0 {
@@ -6731,7 +6712,7 @@ CUnkGoalItem* Unk0x004f79d0(int p_name, int p_owner)
             reinterpret_cast<const IniSection*>(file->Unk0x004dc210("ParticleTrailOptimization")));
         reinterpret_cast<CUnkPropertySet*>(settings)->Unk0x004f7ae0(
             reinterpret_cast<IniSection*>(file->Unk0x004dc210("ParticleTrailNiProperties")),
-            reinterpret_cast<CUnkParticleMaker*>(p_owner));
+            reinterpret_cast<CEffectParticleNiCache*>(p_owner));
         reinterpret_cast<CUnk0x004f7ad0*>(settings)->Unk0x004f7ad0(
             reinterpret_cast<int>(file->Unk0x004dc210("ParticleTrailSkin")));
         reinterpret_cast<CUnk0x004f7a70*>(settings)->Unk0x004f7a70(

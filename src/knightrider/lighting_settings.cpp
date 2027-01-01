@@ -1,5 +1,5 @@
-// The lighting settings of an object, and the shadow that they ask for. CDaviGameObjectLightingProperty and the
-// settings are the game's names; the other classes, the functions and the members are ours.
+// The lighting settings of an object, and the shadow that they ask for. CDaviGameObjectLightingProperty,
+// CEffectParticleNiCache and the settings are the game's names; the other classes, the functions and the members are ours.
 
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
@@ -237,26 +237,20 @@ public:
     int m_refs; // 0x04
 };
 
-class CUnkBitmapUser {
+class CUnkHullPart;
+
+class CEffectParticleNiCache {
 public:
-    int Unk0x004f21a0(const DaviString& p_name);
-    int Unk0x004f2290(void* p_bitmap);
+    CUnkHullPart* Unk0x004f21a0(const DaviString& p_name);
+    CUnkHullPart* Unk0x004f2290(CUnkHullPart* p_picture); // particle_picture_properties.cpp
 
     char m_unk0x00[0x08];
-    CUnkBitmaps* m_bitmaps; // 0x08
+    CUnkBitmaps* m_textures; // 0x08: the CDaviNiTextureCache of object_factories3.cpp (0x004f1fd0)
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f2290
-int CUnkBitmapUser::Unk0x004f2290(void* p_bitmap)
-{
-    return 0;
-}
-#pragma auto_inline(on)
 
 // A name without a folder is looked for among the bitmaps.
 // FUNCTION: KNIGHTRIDER 0x004f21a0
-int CUnkBitmapUser::Unk0x004f21a0(const DaviString& p_name)
+CUnkHullPart* CEffectParticleNiCache::Unk0x004f21a0(const DaviString& p_name)
 {
     DaviString path(p_name);
     if (!strchr(p_name.Text(), '\\') && !strchr(p_name.Text(), '/') && !strchr(p_name.Text(), ':')) {
@@ -265,6 +259,6 @@ int CUnkBitmapUser::Unk0x004f21a0(const DaviString& p_name)
     else {
         path = p_name;
     }
-    CDaviRCPtr<CUnkCountedBitmap> bitmap(static_cast<CUnkCountedBitmap*>(m_bitmaps->Unk0x0048cbf0(path)));
-    return Unk0x004f2290(bitmap.Get());
+    CDaviRCPtr<CUnkCountedBitmap> bitmap(static_cast<CUnkCountedBitmap*>(m_textures->Unk0x0048cbf0(path)));
+    return Unk0x004f2290(reinterpret_cast<CUnkHullPart*>(bitmap.Get()));
 }

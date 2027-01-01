@@ -1,5 +1,5 @@
-// Adding the launch pad of a section of the settings to the particle system. The class names of the launch pads are
-// the game's (from its RTTI); CUnkLaunchPads, members and functions are ours.
+// Adding the launch pad of a section of the settings to the particle system. The class names of the launch pads and of
+// their settings are the game's (from its RTTI); CUnkLaunchPads, members and functions are ours.
 
 #define DAVI_RC_CALLS_DELETE_THIS
 
@@ -8,6 +8,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "launch_pad_settings.h"
 
 // A section of the settings, of ini_file.cpp.
 struct IniSection {
@@ -75,16 +76,6 @@ struct CUnkModelNode {
 };
 
 CUnkModelNode Unk0x004f96a0(void* p_state, const DaviString& p_name);
-
-class CUnk0x004f1220;
-CUnk0x004f1220* Unk0x004f1030(IniSection* p_section); // leaf_methods_three.cpp: makes it and reads it
-
-class CUnkObject0x004f1000 {
-public:
-    CUnkObject0x004f1000(); // leaf_methods_three.cpp
-
-    char m_unk0x00[0x24];
-};
 
 // The game has no such class here: the counted pointer to a pad ends with the function that the linker kept for all of
 // them, and that one has the name of this type (0x0043b940, ini_file_system.cpp).
@@ -167,6 +158,8 @@ public:
 // The section can name a part of the node. The pad is then at the first shape of that part, or at the part itself
 // when it has none; without such a part it is at the whole node.
 // Which helpers are forced in place was found by trying: the original has three releases in place, then two calls.
+// The casts of the settings to their base class serve the match too: with more than one plain conversion in their place the
+// compiler puts the last release in place.
 // FUNCTION: KNIGHTRIDER 0x004f6590
 void CUnkLaunchPads::Unk0x004f6590(void* p_node, IniSection* p_section)
 {
@@ -198,6 +191,6 @@ void CUnkLaunchPads::Unk0x004f6590(void* p_node, IniSection* p_section)
     }
     else {
         m_pads.Add(new CEffectParticleLaunchPadNode(
-            static_cast<CDaviRC*>(p_node), reinterpret_cast<CDaviRC*>(new CUnkObject0x004f1000)));
+            static_cast<CDaviRC*>(p_node), reinterpret_cast<CDaviRC*>(new CEffectParticleLaunchPadSettings)));
     }
 }
