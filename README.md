@@ -59,6 +59,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 tools/setup.sh      # says what is still missing, and checks that your version of the game is ours
 ```
 
+Run `tools/setup.sh` again when a `git pull` changed `requirements.txt`: it says whether you need a newer reccmp, and how to get it.
+
 ## Layout
 
 | Path | Contents |
