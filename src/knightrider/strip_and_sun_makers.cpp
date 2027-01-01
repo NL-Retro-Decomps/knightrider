@@ -134,7 +134,7 @@ public:
 class CUnkInitializer {
 public:
     void Unk0x004b4b80(void* p_unk);
-    void Unk0x004b4bf0(void* p_unk);
+    void Unk0x004b4bf0(void* p_unk); // game_level_materials_reading.cpp
 
     char m_unk0x00[0x18];
     CUnkInitialized** m_items; // 0x18
@@ -142,13 +142,6 @@ public:
     char m_unk0x20[0x49 - 0x20];
     bool m_done; // 0x49
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b4bf0
-void CUnkInitializer::Unk0x004b4bf0(void* p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // The text was for a log; it is made and thrown away.
 // FUNCTION: KNIGHTRIDER 0x004b4b80

@@ -3730,15 +3730,8 @@ void CUnkHornSounds::Unk0x005199b0(void* p_owner)
 
 class CUnkItemSink {
 public:
-    void Unk0x004b5470(int p_item);
+    void Unk0x004b5470(int p_item); // game_level_type_adding.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b5470
-void CUnkItemSink::Unk0x004b5470(int p_item)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkTwoLists {
 public:
