@@ -14,6 +14,13 @@ file() { if [ -e "$1" ]; then ok "$1"; else miss "$1" "$2"; fi; }
 echo "Tools:"
 if command -v wine >/dev/null 2>&1; then ok wine; else miss wine "it runs the compiler (32-bit)"; fi
 if .venv/bin/python -c 'import reccmp, capstone, pefile' 2>/dev/null; then ok "Python packages in .venv"
+    # Every version of our reccmp has the same number, so pip does not replace an older one by itself.
+    want=$(sed -n 's/^reccmp @ .*@//p' requirements.txt)
+    have=$(.venv/bin/python -c 'import importlib.metadata as m, json
+print(json.loads(m.distribution("reccmp").read_text("direct_url.json") or "{}").get("vcs_info", {}).get("commit_id", ""))' 2>/dev/null)
+    if [ "$have" = "$want" ]; then ok "the reccmp of requirements.txt"
+    else miss "the reccmp of requirements.txt (this is another version: it can give other results)" \
+        ".venv/bin/pip install --force-reinstall --no-deps \"\$(grep '^reccmp' requirements.txt)\""; fi
 else miss "Python packages in .venv" "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"; fi
 file reccmp-user.yml ".venv/bin/reccmp-project detect --search-path orig"
 echo "Compiler:"
