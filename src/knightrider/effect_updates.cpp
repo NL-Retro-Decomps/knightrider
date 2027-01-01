@@ -1,8 +1,9 @@
 // Short methods of the effects: what they do each step, their settings and a word for a launch direction. The class
 // names CEffectAnimatedCorona, CEffectGlowableTexture and CEffectParticleSystem are the game's (from its RTTI) and
-// are not declared here; the names below are ours.
+// are not declared here; the names below are ours unless a comment says otherwise.
 
 #include "davi_string.h"
+#include "effect_fader.h"
 #include "ini_file.h"
 
 #include "davi_rc.h"
@@ -51,23 +52,7 @@ const DaviString& CUnkNamedList::Unk0x004efe00(const DaviString& p_name)
     return p_name;
 }
 
-class CUnkShownValue {
-public:
-    void Unk0x004f0300(float p_value);
-    void Unk0x004f00b0();
-
-    char m_unk0x00[0x20];
-    float m_value; // 0x20
-    char m_unk0x24[0x38 - 0x24];
-    void* m_target; // 0x38
-};
-
 void Unk0x004f0340(void* p_target, float p_value);
-
-// STUB: KNIGHTRIDER 0x004f00b0
-void CUnkShownValue::Unk0x004f00b0()
-{
-}
 
 // The run-time type of the scene graph's objects, a chain up to the root.
 struct CUnkWalkType {
@@ -134,40 +119,24 @@ void Unk0x004f0340(void* p_target, float p_value)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0300
-void CUnkShownValue::Unk0x004f0300(float p_value)
+void CUnkEffectFader::Unk0x004f0300(float p_value)
 {
-    if (p_value != m_value) {
-        void* target = m_target;
-        m_value = p_value;
-        if (target) {
+    if (p_value != m_shown) {
+        CUnkCountedNode* node = m_node.Get();
+        m_shown = p_value;
+        if (node) {
             Unk0x004f00b0();
-            Unk0x004f0340(target, p_value);
+            Unk0x004f0340(node, p_value);
         }
     }
 }
 
-class CUnk0x004f03d0 {
-public:
-    void Unk0x004f03d0(IniSection* p_section);
-};
-
-class CUnkFadingEffect {
-public:
-    void Unk0x004f05d0(CDaviIniFile* p_file);
-    void Unk0x004f0450();
-};
-
-// STUB: KNIGHTRIDER 0x004f0450
-void CUnkFadingEffect::Unk0x004f0450()
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004f05d0
-void CUnkFadingEffect::Unk0x004f05d0(CDaviIniFile* p_file)
+void CUnkEffectFader::Unk0x004f05d0(CDaviIniFile* p_file)
 {
     IniSection* section = p_file->FindSection("EffectFade");
     if (section) {
-        reinterpret_cast<CUnk0x004f03d0*>(this)->Unk0x004f03d0(section);
+        Unk0x004f03d0(section);
     }
     else {
         Unk0x004f0450();
@@ -180,11 +149,13 @@ struct CUnkFadeValues {
     float Value() const { return m_value; }
 };
 
+// The effect itself, a CEffectPhysics: 0x004f8e50 (effect_factory_methods.cpp) takes it from the same body.
 struct CUnkFadeHolder {
     char m_unk0x00[0x34];
     CUnkFadeValues* m_values; // 0x34
 };
 
+// The same as CUnkCollidingBody of effect_factory_methods.cpp.
 struct CUnkFadeInfo {
     char m_unk0x00[0x2c];
     bool m_has; // 0x2c
@@ -192,27 +163,16 @@ struct CUnkFadeInfo {
     CUnkFadeHolder* m_holder; // 0x30
 };
 
-class CUnkFader {
-public:
-    void Unk0x004f0280();
-    void Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info);
-
-    char m_unk0x00[0x10];
-    float m_value; // 0x10
-    char m_unk0x14[8];
-    bool m_fading; // 0x1c
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f0850
-void CUnkFader::Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info)
+void CUnkEffectFader::Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info)
 {
     if (p_info->m_has) {
-        m_value = p_info->m_holder->m_values->Value();
+        m_startTime = p_info->m_holder->m_values->Value();
     }
     else {
-        m_value = -1.0f;
+        m_startTime = -1.0f;
     }
-    if (m_fading && !p_info->m_has) {
+    if (m_hit && !p_info->m_has) {
         Unk0x004f0280();
     }
 }

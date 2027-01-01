@@ -1,6 +1,8 @@
 // Small methods of vehicles, forms, effects and others. The class names that are not the game's RTTI names, and
 // all member names, are ours.
 
+#include "effect_fader.h"
+
 class CUnkChoice {
 public:
     void Unk0x004210c0();
@@ -188,11 +190,6 @@ void CUnk0x004ff340::Unk0x004ff370()
     }
 }
 
-class CLeaf0x004f0090 {
-public:
-    bool Unk0x004f0090();
-};
-
 class CUnkChecked0x004f8f50 {
 public:
     virtual void V0();
@@ -208,14 +205,14 @@ public:
     char m_unk0x00[0xc4];
     CUnkChecked0x004f8f50 m_unk0xc4;
     char m_unk0xc8[0x18];
-    CLeaf0x004f0090 m_unk0xe0;
+    CUnkEffectFader m_fader; // 0xe0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f8f50
 int CEffectPhysics::Unk0x004f8f50()
 {
     CUnkChecked0x004f8f50* checked = &m_unk0xc4;
-    if (checked->Unk0x0c() || m_unk0xe0.Unk0x004f0090()) {
+    if (checked->Unk0x0c() || m_fader.Unk0x004f0090()) {
         return 1;
     }
     return 0;

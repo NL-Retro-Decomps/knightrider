@@ -2,6 +2,7 @@
 // class names are the game's (from its RTTI); the member names are ours and many types are not known.
 
 #include "davi_string.h"
+#include "effect_fader.h"
 #include "zeroed.h"
 
 class CEffectAnimatedSoundType;
@@ -68,14 +69,6 @@ public:
     char m_unk0x04[0xd8];
 };
 
-class CUnkFader {
-public:
-    CUnkFader();
-
-    float m_unk0x00;
-    int m_unk0x04[3];
-};
-
 // VTABLE: KNIGHTRIDER 0x00614708
 class CEffectPhysics : public CDaviGameObjectWithPhysics {
 public:
@@ -83,7 +76,7 @@ public:
     virtual ~CEffectPhysics();
 
     int m_unk0xdc;
-    CUnkFader m_unk0xe0;
+    CUnkEffectFader m_fader; // 0xe0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f8da0

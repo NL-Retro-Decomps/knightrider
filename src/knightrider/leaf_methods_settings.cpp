@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "effect_fader.h"
 
 struct CUnkSoundSettings0x004d3640 {
     char m_unk0x00[0x38];
@@ -265,13 +266,6 @@ void CUnk0x0040dd60::Unk0x0040dd60(void* p_unused)
     state->Unk0x004beb00();
 }
 
-struct CFloat50;
-
-class CLeaf0x004efe90 {
-public:
-    void Unk0x004efe90(int p_unk1, CFloat50* p_unk2);
-};
-
 class CEffectPhysics {
 public:
     virtual void V0();
@@ -292,14 +286,14 @@ public:
     char m_unk0x04[0x30];
     void* m_unk0x34;
     char m_unk0x38[0xa8];
-    char m_sounds; // 0xe0
+    CUnkEffectFader m_fader; // 0xe0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f8e90
 void CEffectPhysics::Unk0x004f8e90(int p_unk)
 {
     Unk0x2c(0, "Collide");
-    reinterpret_cast<CLeaf0x004efe90*>(&m_sounds)->Unk0x004efe90(p_unk, reinterpret_cast<CFloat50*>(m_unk0x34));
+    m_fader.Unk0x004efe90(p_unk, reinterpret_cast<CFloat50*>(m_unk0x34));
 }
 
 class CUnk0x004b5270 {

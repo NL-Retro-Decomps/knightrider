@@ -7,25 +7,13 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "effect_fader.h"
 #include "ini_file.h"
 #include "davi_setting.h"
 
 int Unk0x00484500(); // trivial_methods.cpp
 
-// A counted pointer to an object of NetImmerse, which does not mark its count when it deletes itself.
-struct CUnkCountedNode {
-    virtual ~CUnkCountedNode();
-
-    void Release()
-    {
-        if (--m_refs == 0) {
-            delete this;
-        }
-    }
-
-    int m_refs; // 0x04
-};
-
+// A counted pointer to an object of NetImmerse.
 struct CUnkNodePtr {
     void operator=(CUnkCountedNode* p_node)
     {
@@ -297,37 +285,21 @@ void CUnkCharacter::Unk0x0051e4b0()
     m_limits.Unk0x0051eb30(Unk0x5c()->Unk0x004dc210(name.Text()));
 }
 
-class CUnkFadingEffect {
-public:
-    void Unk0x004f05d0(CDaviIniFile* p_file); // effect_updates.cpp
-};
-
 class CUnkSceneNodeTimer {
 public:
     void Unk0x0056b1f0(); // leaf_methods_three.cpp
 };
 
-class CDaviGameState;
-void Unk0x004f0660(CUnkCountedNode* p_node, int p_unk);
-
-class CEffectPhysicsBody {
-public:
-    void Unk0x004f0600(CDaviGameState* p_node, CDaviIniFile* p_file);
-
-    char m_unk0x00[0x1d];
-    bool m_prepare; // 0x1d
-    char m_unk0x1e[0x38 - 0x1e];
-    CUnkNodePtr m_node; // 0x38
-};
+bool Unk0x004f0660(CUnkCountedNode* p_node, bool p_copy); // effect_fade_steps.cpp
 
 // FUNCTION: KNIGHTRIDER 0x004f0600
-void CEffectPhysicsBody::Unk0x004f0600(CDaviGameState* p_node, CDaviIniFile* p_file)
+void CUnkEffectFader::Unk0x004f0600(CDaviGameState* p_node, CDaviIniFile* p_file)
 {
     m_node = reinterpret_cast<CUnkCountedNode*>(p_node);
-    reinterpret_cast<CUnkFadingEffect*>(this)->Unk0x004f05d0(p_file);
-    if (m_prepare) {
-        Unk0x004f0660(m_node.m_node, 0);
-        reinterpret_cast<CUnkSceneNodeTimer*>(m_node.m_node)->Unk0x0056b1f0();
+    Unk0x004f05d0(p_file);
+    if (m_enabled) {
+        Unk0x004f0660(m_node.Get(), false);
+        reinterpret_cast<CUnkSceneNodeTimer*>(m_node.Get())->Unk0x0056b1f0();
     }
 }
 

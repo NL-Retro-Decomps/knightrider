@@ -59,8 +59,11 @@ public:
     CEffectPhysics();
 
     CDaviRCPtr<CDaviRC> m_unk0xdc;
+    // 0xe0 to 0x11c is the CUnkEffectFader of effect_fader.h; only its last member, the node, has a destructor. With
+    // that class here, the constructor below makes this file write a destructor of the base class that differs
+    // (0x004be400).
     char m_unk0xe0[0x118 - 0xe0];
-    CUnkPlainHandle m_unk0x118;
+    CUnkPlainHandle m_node; // 0x118
 };
 
 CEffectPhysics::CEffectPhysics()

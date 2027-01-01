@@ -2,6 +2,7 @@
 // the program's texts; the names of the classes, functions and members are ours.
 
 #include "davi_setting.h"
+#include "effect_fader.h"
 #include "ini_file.h"
 
 // As in table_lookups.cpp, sound_settings.cpp and small_methods.cpp.
@@ -179,20 +180,8 @@ void CUnk0x0052a6e0::Unk0x0052a6e0(CUnkTriggerSounds* p_sounds, CDaviIniFile* p_
     }
 }
 
-class CUnk0x004f03d0 {
-public:
-    void Unk0x004f03d0(IniSection* p_section);
-
-    float m_maxTime;      // 0x00
-    float m_maxSinceHit;  // 0x04
-    float m_delay;        // 0x08
-    float m_fadeTime;     // 0x0c
-    char m_unk0x10[0x0d];
-    bool m_enabled;       // 0x1d
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f03d0
-void CUnk0x004f03d0::Unk0x004f03d0(IniSection* p_section)
+void CUnkEffectFader::Unk0x004f03d0(IniSection* p_section)
 {
     m_enabled = p_section->GetBool("Enabled", m_enabled);
     m_delay = p_section->GetFloat("DelayBeforeFade", m_delay);
