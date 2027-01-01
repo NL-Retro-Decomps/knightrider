@@ -288,12 +288,15 @@ void CUnkSwitchedEffect::Unk0x0048b330()
     }
 }
 
-void Unk0x0048eb50(void* p_unk, int p_value);
+struct CUnkJoinedRow;
 
+void* Unk0x0048eb50(CUnkJoinedRow* p_row, int p_value); // scene_shape_joining.cpp: makes one shape of a row of them
+
+// Gives the new shape: the caller keeps it as a counted pointer (0x00607dfe).
 // FUNCTION: KNIGHTRIDER 0x0048eb40
-void Unk0x0048eb40(void* p_unk)
+void* Unk0x0048eb40(void* p_unk)
 {
-    Unk0x0048eb50(p_unk, -2);
+    return Unk0x0048eb50(static_cast<CUnkJoinedRow*>(p_unk), -2);
 }
 
 class CUnkShownControl {
