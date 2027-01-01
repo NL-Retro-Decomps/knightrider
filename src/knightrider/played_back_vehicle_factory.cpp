@@ -61,10 +61,19 @@ public:
     CDaviRCPtr<CUnkScript> m_script;  // 0x414
 };
 
-// The function at 0x00421f80, in vehicle_factories.cpp.
-class CBattleVehicleType {
+class CDaviIniFile;
+struct CUnkRaceContext;
+
+class CVehicleType {
 public:
-    CVehicle* Unk0x00421f80(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last);
+    class CCreateArgs;
+};
+
+// The function at 0x00421f80, in vehicle_general_making.cpp.
+class CGeneralVehicleType : public CVehicleType {
+public:
+    CVehicle* Unk0x00421f80(CVehicleType::CCreateArgs* p_args, CUnkRaceContext* p_context, CDaviRCPtr<CDaviGameState> p_state,
+        CDaviIniFile* p_settings);
 };
 
 class CUnkChunkScripts {
@@ -129,10 +138,11 @@ CPlayedBackVehicle* CPlayedBackVehicleType::Unk0x0043a3b0(CUnkScriptSource* p_so
     const CDaviRCPtr<CDaviGameState> p_state, int p_last)
 {
     CPlayedBackVehicle* vehicle = dynamic_cast<CPlayedBackVehicle*>(
-        reinterpret_cast<CBattleVehicleType*>(this)->Unk0x00421f80(reinterpret_cast<int>(p_source),
-            reinterpret_cast<int>(p_context),
+        reinterpret_cast<CGeneralVehicleType*>(this)->Unk0x00421f80(
+            reinterpret_cast<CVehicleType::CCreateArgs*>(p_source),
+            p_context,
             p_state,
-            p_last));
+            reinterpret_cast<CDaviIniFile*>(p_last)));
     vehicle->m_script = reinterpret_cast<CUnkChunkScripts*>(p_context->m_application->Compiler())
                             ->Unk0x005560b0(vehicle, p_source->m_unk0x0c, "chunkNr");
     return vehicle;

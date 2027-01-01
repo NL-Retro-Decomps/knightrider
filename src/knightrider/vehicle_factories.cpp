@@ -48,10 +48,24 @@ public:
 class CBattleVehicle : public CVehicle {};
 class CRecordedVehicle : public CVehicle {};
 
-class CBattleVehicleType {
+class CDaviIniFile;
+struct CUnkRaceContext;
+
+class CVehicleType {
+public:
+    class CCreateArgs;
+};
+
+class CGeneralVehicleType : public CVehicleType {
+public:
+    // vehicle_general_making.cpp
+    CVehicle* Unk0x00421f80(CVehicleType::CCreateArgs* p_args, CUnkRaceContext* p_context, CDaviRCPtr<CDaviGameState> p_state,
+        CDaviIniFile* p_settings);
+};
+
+class CBattleVehicleType : public CGeneralVehicleType {
 public:
     CBattleVehicle* Unk0x00439fc0(int p_first, int p_second, const CDaviRCPtr<CDaviGameState> p_state, int p_last);
-    CVehicle* Unk0x00421f80(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last);
 };
 
 class CRecordedVehicleType {
@@ -65,7 +79,6 @@ public:
     CDGOTriggerVehicle* Unk0x0052e210(const CDaviRCPtr<CDaviGameState> p_state, int p_first, int p_second, int p_last);
 };
 
-class CDaviIniFile;
 class CUnkPhantom;
 
 // The function at 0x004baf30, in maker_factory_methods.cpp.
@@ -75,12 +88,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00421f80
-CVehicle* CBattleVehicleType::Unk0x00421f80(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
-{
-    return 0;
-}
-
 // STUB: KNIGHTRIDER 0x0042c690
 CVehicle* CRecordedVehicleType::Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
 {
@@ -92,7 +99,10 @@ CVehicle* CRecordedVehicleType::Unk0x0042c690(int p_first, int p_second, CDaviRC
 CBattleVehicle* CBattleVehicleType::Unk0x00439fc0(int p_first, int p_second,
     const CDaviRCPtr<CDaviGameState> p_state, int p_last)
 {
-    return dynamic_cast<CBattleVehicle*>(Unk0x00421f80(p_first, p_second, p_state, p_last));
+    return dynamic_cast<CBattleVehicle*>(Unk0x00421f80(reinterpret_cast<CCreateArgs*>(p_first),
+        reinterpret_cast<CUnkRaceContext*>(p_second),
+        p_state,
+        reinterpret_cast<CDaviIniFile*>(p_last)));
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a1c0
