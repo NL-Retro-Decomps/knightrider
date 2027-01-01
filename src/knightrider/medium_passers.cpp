@@ -479,36 +479,45 @@ void CUnkSizeCounter::Unk0x00601630(CUnkSizedItem* p_item)
 
 int CompareMemory(const void* p_a, unsigned int p_sizeA, const void* p_b, unsigned int p_sizeB, int p_exact); // text_util.cpp
 
+// In the first two, p_key is really the address of the name of the setting, a const char*: 0x0050fcf0 passes "General" and
+// "Type". It is a number only because their callers (scene_node_texts.cpp, vehicle_wheel_objects.cpp) declare it so.
 class CUnkTextPart {
 public:
-    bool Unk0x004dfed0(const char* p_text, unsigned int p_length, const char* p_word, int p_exact);
-    bool Unk0x004dff40(const char* p_text, unsigned int p_length, const char* p_default, DaviString& p_part);
-    bool Unk0x004dfa90(const char* p_text, unsigned int p_length, const char** p_start, unsigned int* p_count);
+    bool Unk0x004dfed0(const char* p_section, unsigned int p_key, const char* p_word, int p_exact);
+    bool Unk0x004dff40(const char* p_section, unsigned int p_key, const char* p_default, DaviString& p_part);
+    // text_setting_finding.cpp: looks up a setting of a section
+    bool Unk0x004dfa90(const char* p_section, const char* p_key, const char** p_start, int* p_count);
 };
 
+// Whether a setting has this value.
 // FUNCTION: KNIGHTRIDER 0x004dfed0
-bool CUnkTextPart::Unk0x004dfed0(const char* p_text, unsigned int p_length, const char* p_word, int p_exact)
+bool CUnkTextPart::Unk0x004dfed0(const char* p_section, unsigned int p_key, const char* p_word, int p_exact)
 {
-    if (Unk0x004dfa90(p_text, p_length, &p_text, &p_length)) {
-        unsigned int length = strlen(p_word);
-        return length == p_length && CompareMemory(p_word, length, p_text, p_length, p_exact) == 0;
+    const char* start;
+    int count;
+    if (Unk0x004dfa90(p_section, reinterpret_cast<const char*>(p_key), &start, &count)) { // the cast: see the class
+        int length = strlen(p_word);
+        return length == count && CompareMemory(p_word, length, start, count, p_exact) == 0;
     }
     return false;
 }
 
+// Gives the value of a setting, or the default when there is none. The result says whether the setting was there.
 // FUNCTION: KNIGHTRIDER 0x004dff40
-bool CUnkTextPart::Unk0x004dff40(const char* p_text, unsigned int p_length, const char* p_default, DaviString& p_part)
+bool CUnkTextPart::Unk0x004dff40(const char* p_section, unsigned int p_key, const char* p_default, DaviString& p_part)
 {
+    const char* start;
+    int count;
     bool found;
-    if (Unk0x004dfa90(p_text, p_length, &p_text, &p_length)) {
+    if (Unk0x004dfa90(p_section, reinterpret_cast<const char*>(p_key), &start, &count)) { // the cast: see the class
         found = true;
     }
     else {
-        p_text = p_default;
-        p_length = strlen(p_default);
+        start = p_default;
+        count = strlen(p_default);
         found = false;
     }
-    p_part = DaviString(p_text, 0, p_length);
+    p_part = DaviString(start, 0, count);
     return found;
 }
 
