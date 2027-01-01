@@ -240,8 +240,8 @@ void CUnk0x004c6270::Unk0x004c6210()
     if (g_unk0x0065b51c && g_unk0x0065b520 == 1) {
         reinterpret_cast<CUnkComObject*>(g_unk0x0065b51c)->Release();
         g_unk0x0065b51c = 0;
-        --g_unk0x0065b520;
     }
+    --g_unk0x0065b520;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004c6240
