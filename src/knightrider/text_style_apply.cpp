@@ -2,8 +2,6 @@
 
 #include "davi_string.h"
 
-struct CRefCounted;
-
 class CFixedProperty {
 public:
     void* m_unk0x00;
@@ -27,7 +25,7 @@ public:
 
 class CLeaf0x004a8090 {
 public:
-    void Unk0x004a8090(CRefCounted** p_out, int p_unk); // leaf_getters_100.cpp
+    CDaviRCPtr<CFixedProperty> Unk0x004a8090(int p_unk); // leaf_getters_100.cpp
 };
 
 class CLeaf0x004a5160 {
@@ -232,8 +230,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004956d0
 void CUnkTextForm::Unk0x004956d0()
 {
-    CDaviRCPtr<CFixedProperty> font;
-    reinterpret_cast<CLeaf0x004a8090*>(m_fonts)->Unk0x004a8090(reinterpret_cast<CRefCounted**>(&font), 2);
+    CDaviRCPtr<CFixedProperty> font = reinterpret_cast<CLeaf0x004a8090*>(m_fonts)->Unk0x004a8090(2);
     CUnkStyledText* text = &m_text;
     text->SetFirst(m_unk0x568);
     text->SetSecond(m_unk0x59a);
@@ -310,8 +307,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0049aeb0
 void CUnkShownThing::Unk0x0049aeb0()
 {
-    CDaviRCPtr<CFixedProperty> font;
-    reinterpret_cast<CLeaf0x004a8090*>(&m_fonts)->Unk0x004a8090(reinterpret_cast<CRefCounted**>(&font), 2);
+    CDaviRCPtr<CFixedProperty> font = reinterpret_cast<CLeaf0x004a8090*>(&m_fonts)->Unk0x004a8090(2);
     CUnkStyledText* text = &m_text;
     text->SetFirst(m_unk0x2e8);
     text->SetSecond(m_unk0x31a);

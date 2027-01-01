@@ -307,19 +307,41 @@ void CLeaf0x004a5160::Unk0x004a5160(unsigned char p_unk)
 }
 
 
+class CFixedProperty {
+public:
+    void* m_unk0x00;
+    int m_refs; // 0x04
+};
+
+// The counted pointer of davi_rc_ptr.h, as far as used here. The function below returns one by value.
+template <class T>
+class CDaviRCPtr;
+
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    CDaviRCPtr(const CDaviRCPtr<CFixedProperty>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_refs++;
+        }
+    }
+
+    CFixedProperty* m_object; // 0x00
+};
+
 class CLeaf0x004a8090 { // name guessed
 public:
-    void Unk0x004a8090(CRefCounted** p_out, int p_unk); // name guessed
+    CDaviRCPtr<CFixedProperty> Unk0x004a8090(int p_unk); // name guessed
 
     char m_unk0x00[0x2c];
-    CRefCounted* m_unk0x2c; // name guessed
+    CDaviRCPtr<CFixedProperty> m_unk0x2c[1]; // name guessed; how many there are is not known
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a8090
-void CLeaf0x004a8090::Unk0x004a8090(CRefCounted** p_out, int p_unk)
+CDaviRCPtr<CFixedProperty> CLeaf0x004a8090::Unk0x004a8090(int p_unk)
 {
-    *p_out = ((CRefCounted**)((char*)this + 0x2c))[p_unk];
-    if (*p_out) (*p_out)->m_unk0x04++;;
+    return m_unk0x2c[p_unk];
 }
 
 class CLeaf0x004a9840 { // name guessed

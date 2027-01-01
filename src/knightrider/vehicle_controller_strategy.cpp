@@ -90,13 +90,12 @@ void CPlayerVehicleControllerStrategy::Unk0x00509a90(int p_way, int p_unk)
     }
 }
 
-// The comparison counts this one as effective: here the push of p_unk comes before the call of 0x00509a40, in the original
-// after it.
 // FUNCTION: KNIGHTRIDER 0x00509a00
 void CPlayerVehicleControllerStrategy::Unk0x04(int p_unk)
 {
     if (m_holder->m_car->m_driver->m_state) {
-        Unk0x00509a90(Unk0x00509a40(), p_unk);
+        int way = Unk0x00509a40();
+        Unk0x00509a90(way, p_unk);
     }
     CVehicleControllerStrategy::Unk0x04(p_unk);
 }

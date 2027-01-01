@@ -13,12 +13,6 @@ public:
 
     void Unk0x005161a0(const float* p_point);
 
-    void SetPosition(float p_x, float p_y)
-    {
-        m_x = p_x;
-        m_y = p_y;
-    }
-
     char m_unk0x04[0x20];
     float m_x; // 0x24
     float m_y; // 0x28
@@ -27,7 +21,10 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005161a0
 void CUnk0x005161a0::Unk0x005161a0(const float* p_point)
 {
-    SetPosition(p_point[0], p_point[1]);
+    float x = p_point[0];
+    m_x = x;
+    float y = p_point[1];
+    m_y = y;
     Unk0x08(p_point);
 }
 

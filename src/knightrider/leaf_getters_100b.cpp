@@ -154,20 +154,36 @@ CDaviRCPtr<CDaviRC> CLeaf0x0053de60::Unk0x0053de60() const
     return m_unk0x04;
 }
 
+// A counted pointer, as far as used here. The function below returns one by value.
+struct CUnkRefPtr {
+    CUnkRefPtr(CRefCounted* p_object) : m_object(p_object)
+    {
+        if (m_object) {
+            m_object->m_unk0x04++;
+        }
+    }
+    CUnkRefPtr(const CUnkRefPtr& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->m_unk0x04++;
+        }
+    }
+
+    CRefCounted* m_object; // 0x00
+};
+
 class CLeaf0x0053de80 { // name guessed
 public:
-    void Unk0x0053de80(CRefCounted** p_out); // name guessed
+    CUnkRefPtr Unk0x0053de80(); // name guessed
 
     char m_unk0x00[0x28];
     CInt4Ptr* m_unk0x28; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053de80
-void CLeaf0x0053de80::Unk0x0053de80(CRefCounted** p_out)
+CUnkRefPtr CLeaf0x0053de80::Unk0x0053de80()
 {
-    CRefCounted* value = m_unk0x28->m_unk0x04;
-    *p_out = value;
-    if (value) value->m_unk0x04++;;
+    return m_unk0x28->m_unk0x04;
 }
 
 class CLeaf0x004a0650 { // name guessed
@@ -452,22 +468,28 @@ void CLeaf0x00530b10::Unk0x00530b10()
 }
 
 
+struct CUnkFlaggedItem {
+    char m_unk0x00[0x08];
+    bool m_unk0x08;
+    char m_unk0x09[0x2c - 0x09];
+};
+
 class CLeaf0x00512b60 { // name guessed
 public:
     void Unk0x00512b60(); // name guessed
 
     char m_unk0x00[0x20];
-    unsigned char* m_unk0x20; // name guessed
+    CUnkFlaggedItem* m_unk0x20; // name guessed
     int m_unk0x24; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x00512b60
 void CLeaf0x00512b60::Unk0x00512b60()
 {
-    for (int i = 0;
-    i < m_unk0x24;
-    i++) { m_unk0x20[8 + i * 0x2c] = 1;
-    };
+    for (int i = 0; i < m_unk0x24; i++) {
+        CUnkFlaggedItem& item = m_unk0x20[i];
+        item.m_unk0x08 = true;
+    }
 }
 
 
