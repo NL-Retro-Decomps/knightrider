@@ -88,9 +88,9 @@ public:
     CUnkPlace m_unk0x54;    // 0x54
     CUnkPlace m_unk0x60;    // 0x60
     CUnkHeld m_unk0x6c;     // 0x6c
-    int m_unk0x70;          // 0x70
-    int m_unk0x74;          // 0x74
-    int m_unk0x78;          // 0x78
+    float m_height;         // 0x70: as in menu_text_generator.h, which has names for the others too
+    float m_width;          // 0x74
+    float m_lineHeight;     // 0x78
     CUnkPlace m_unk0x7c;    // 0x7c
     DaviString m_unk0x88;   // 0x88
     DaviString m_name;      // 0x8c
@@ -103,7 +103,7 @@ CDaviMenuTextGenerator::CDaviMenuTextGenerator(void* p_name)
     : m_unk0x08(0), m_unk0x0c(true), m_unk0x10(CUnkPoint(0.0f, 0.0f)), m_unk0x18(false), m_unk0x1c(CUnkColour(1.0f, 1.0f, 1.0f, 1.0f)),
       m_unk0x2c(0x7e), m_unk0x30(CUnkPoint(0.0f, 0.0f)), m_unk0x38(true), m_unk0x39(true), m_unk0x40(1), m_unk0x44(1.0f),
       m_unk0x4c(-1), m_unk0x50(false), m_unk0x51(true), m_unk0x52(true), m_unk0x53(true), m_unk0x54(CUnkPlace(0.0f, 0.0f, 0.0f)),
-      m_unk0x60(CUnkPlace(0.0f, 0.0f, 0.0f)), m_unk0x70(0), m_unk0x74(0), m_unk0x78(0), m_unk0x7c(CUnkPlace(0.0f, 0.0f, 0.0f)),
+      m_unk0x60(CUnkPlace(0.0f, 0.0f, 0.0f)), m_height(0.0f), m_width(0.0f), m_lineHeight(0.0f), m_unk0x7c(CUnkPlace(0.0f, 0.0f, 0.0f)),
       m_name(*static_cast<const DaviString*>(p_name))
 {
 }
