@@ -175,7 +175,7 @@ CDaviMenuPropertyNodeRef::CDaviMenuPropertyNodeRef()
 class CUnkMaterialBase {
 public:
     CUnkMaterialBase() {}
-    CUnkMaterialBase(int p_first, int p_second);
+    CUnkMaterialBase(float p_friction, float p_elasticity);
     virtual ~CUnkMaterialBase();
 
     char m_unk0x04[0x18];
@@ -188,8 +188,8 @@ public:
 class CPhysicalMaterial : public CUnkMaterialBase {
 public:
     CPhysicalMaterial();
-    CPhysicalMaterial(const DaviString& p_name, int p_first, int p_second)
-        : CUnkMaterialBase(p_first, p_second), m_unk0x1c(p_name)
+    CPhysicalMaterial(const DaviString& p_name, float p_friction, float p_elasticity)
+        : CUnkMaterialBase(p_friction, p_elasticity), m_unk0x1c(p_name)
     {
     }
     virtual ~CPhysicalMaterial() {}
@@ -208,15 +208,25 @@ CUnkMaterialBase::~CUnkMaterialBase()
 
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004665e0
-CUnkMaterialBase::CUnkMaterialBase(int p_first, int p_second)
+CUnkMaterialBase::CUnkMaterialBase(float p_friction, float p_elasticity)
 {
 }
 #pragma auto_inline(on)
 
+class CDaviIniFile;
+
+// The table is annotated in game_level_materials_reading.cpp.
+class CDaviGameLevelMaterialHandler : public CDaviRC {
+public:
+    virtual CPhysicalMaterial* MakeMaterial(
+        CDaviIniFile* p_file, const DaviString& p_name, float p_friction, float p_elasticity); // vtable+0x04
+};
+
+// The physics of a level, as far as it holds the materials. That the two numbers are the friction and the elasticity
+// is STRONGLY SUPPORTED: material_reader.cpp reads them under those names and hands them to MakeMaterial.
 class CUnkMaterialShelf {
 public:
-    CPhysicalMaterial* Unk0x004b59f0(int p_unused, const DaviString& p_name, int p_first, int p_second);
-    CPhysicalMaterial* Unk0x004d1010(const DaviString& p_name, int p_first, int p_second);
+    CPhysicalMaterial* Unk0x004d1010(const DaviString& p_name, float p_friction, float p_elasticity);
     void Unk0x004d1070(CPhysicalMaterial* p_material);
 };
 
@@ -228,15 +238,16 @@ void CUnkMaterialShelf::Unk0x004d1070(CPhysicalMaterial* p_material)
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004b59f0
-CPhysicalMaterial* CUnkMaterialShelf::Unk0x004b59f0(int p_unused, const DaviString& p_name, int p_first, int p_second)
+CPhysicalMaterial* CDaviGameLevelMaterialHandler::MakeMaterial(
+    CDaviIniFile* p_file, const DaviString& p_name, float p_friction, float p_elasticity)
 {
-    return new CPhysicalMaterial(p_name, p_first, p_second);
+    return new CPhysicalMaterial(p_name, p_friction, p_elasticity);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004d1010
-CPhysicalMaterial* CUnkMaterialShelf::Unk0x004d1010(const DaviString& p_name, int p_first, int p_second)
+CPhysicalMaterial* CUnkMaterialShelf::Unk0x004d1010(const DaviString& p_name, float p_friction, float p_elasticity)
 {
-    CPhysicalMaterial* material = new CPhysicalMaterial(p_name, p_first, p_second);
+    CPhysicalMaterial* material = new CPhysicalMaterial(p_name, p_friction, p_elasticity);
     Unk0x004d1070(material);
     return material;
 }

@@ -83,7 +83,7 @@ public:
     CDaviGameLevelNodeInfo(int p_unk0, int p_unk1, int p_unk2);
     virtual ~CDaviGameLevelNodeInfo();
 
-    void Unk0x004b5be0(int p_unk0, int p_unk1, int p_unk2);
+    void Unk0x004b5be0(int p_unk0, int p_unk1, int p_unk2); // game_level_node_settings.cpp
 
     bool m_owns;                // 0x04
     CUnkNodeContent* m_content; // 0x08
