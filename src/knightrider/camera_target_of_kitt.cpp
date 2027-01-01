@@ -216,7 +216,7 @@ typedef CUnkCarPtr (CDaviObjectWithRefProp::*CUnkGetCarPtr)();
 class CUnkShownObject {
 public:
     void Unk0x004b7c90(bool p_attached);                   // leaf_methods_three.cpp
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
     void Unk0x004e74f0(CDaviObjectWithRefProp* p_source);
 
     char m_unk0x00[0x94];

@@ -36,7 +36,7 @@ public:
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
 };
 
 struct CUnkTunedVehicle;

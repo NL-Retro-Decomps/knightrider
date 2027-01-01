@@ -444,21 +444,13 @@ struct CUnkScaled {
 class CUnkScaler {
 public:
     void Unk0x0048d460(CUnkScaled* p_target, CUnkSceneObject* p_object);
-    int Unk0x0048d2e0(CDaviRCPtr<CUnkSceneObject> p_object);
+    int Unk0x0048d2e0(CDaviRCPtr<CUnkSceneObject> p_object); // node_colour_index.cpp
 
     char m_unk0x00[0x24];
     CUnkSpot* m_scales; // 0x24
     char m_unk0x28[0x38 - 0x28];
     int m_changes; // 0x38
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048d2e0
-int CUnkScaler::Unk0x0048d2e0(CDaviRCPtr<CUnkSceneObject> p_object)
-{
-    return -1;
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0048d460
 void CUnkScaler::Unk0x0048d460(CUnkScaled* p_target, CUnkSceneObject* p_object)

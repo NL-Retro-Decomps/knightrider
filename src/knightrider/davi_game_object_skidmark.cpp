@@ -24,7 +24,7 @@ class CDaviGameState;
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // not written yet
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
 };
 
 class CUnkMarkParent {

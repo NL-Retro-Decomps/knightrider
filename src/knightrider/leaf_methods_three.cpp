@@ -2963,7 +2963,7 @@ struct CUnkSimObject {
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
     void Unk0x004be470(void* p_unk);
 };
 
@@ -8289,7 +8289,7 @@ void CUnkPager::Unk0x004fe590(int p_index)
 
 class CUnkCarriedSet {
 public:
-    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value);
+    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value); // carried_removal.cpp
     void Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value);
 
     CDaviRCPtr<CUnkPlainCounted> m_item; // 0x00
@@ -8297,11 +8297,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048fc80
-void CUnkCarriedSet::Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0043b270
 void CUnkCarriedSet::Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value)
 {

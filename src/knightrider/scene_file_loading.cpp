@@ -79,7 +79,7 @@ public:
 
 class CUnkCarriedSet {
 public:
-    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value); // leaf_methods_three.cpp: takes one out
+    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value); // carried_removal.cpp: takes one out
     void Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value); // leaf_methods_three.cpp: puts one in
 };
 
