@@ -85,7 +85,8 @@ struct CUnkFoundRef {
             if (object) {
                 int uses = reinterpret_cast<CLeaf0x00401c60*>(object)->Unk0x00401c60();
                 if (uses == 1) {
-                    // The original passes the count itself, which is 1 here, as the flag that frees the memory.
+                    // The flag 1 frees the memory. LIKELY the original has a 1 here: the compiler passes the register
+                    // that it has just compared with 1.
                     object->V00(uses);
                 }
             }
@@ -142,7 +143,7 @@ public:
 struct CUnkPageWindow;
 
 struct CUnkPageView {
-    CUnkPageItem* Unk0x0049f140(); // not written yet
+    CUnkPageItem* Unk0x0049f140(); // menu_level_picking.cpp
     bool Unk0x0049f410(int p_x, int p_y);
 
     char m_unk0x00[0x90];
