@@ -56,6 +56,7 @@ inline CUnkVoiceFactory* Voices()
 class CUnkRankedList {
 public:
     void* Unk0x004d7a20(int p_rank); // vehicle_noises.cpp
+    void* Unk0x004d7a60(int p_priority, float p_time); // vehicle_noises.cpp
 };
 
 inline CUnkRankedList* Ranks()
@@ -108,8 +109,54 @@ public:
     int m_handle; // 0x1c
 };
 
+class CUnkCornerWatcher {
+public:
+    float Unk0x004d8420(); // corner_direction.cpp
+};
+
+class CUnkPlayingVoice {
+public:
+    void Unk0x004d7e70(int p_volume); // sound_sources_and_lookups.cpp
+    void Unk0x004d7eb0(int p_volume); // sound_sources_and_lookups.cpp
+};
+
+// What the sound library wants to know of a sample. LIKELY: 0x004d81f0 hands it to a call with two arguments, and the
+// program imports _AIL_set_3D_sample_info@8 from mss32.dll. The names of the members are SPECULATIVE.
+struct CUnkSampleInfo {
+    int m_format;     // 0x00
+    int m_data;       // 0x04
+    int m_length;     // 0x08
+    int m_rate;       // 0x0c
+    int m_bits;       // 0x10
+    int m_channels;   // 0x14
+    int m_samples;    // 0x18
+    int m_blockSize;  // 0x1c
+    int m_unk0x20;
+};
+
+struct CUnkVoiceSound {
+    char m_unk0x00[0x08];
+    int m_data; // 0x08
+    char m_unk0x0c[0x18 - 0x0c];
+    int m_length;   // 0x18
+    int m_rate;     // 0x1c
+    int m_bits;     // 0x20
+    int m_channels; // 0x24
+};
+
 class CVoice3d {
 public:
+    float Distance() { return reinterpret_cast<CUnkCornerWatcher*>(this)->Unk0x004d8420(); }
+    void TellAll()
+    {
+        reinterpret_cast<CUnkPlayingVoice*>(this)->Unk0x004d7e70(m_volume);
+        Unk0x004d85b0(m_unk0x50, m_unk0x54);
+        Unk0x004d85e0(m_unk0x20);
+        Unk0x004d8620(m_place);
+        reinterpret_cast<CUnkPlayingVoice*>(this)->Unk0x004d7eb0(m_unk0x18);
+    }
+
+    void Unk0x004d81f0(bool p_loop);
     void Unk0x004d8370();
     void Unk0x004d83b0(int p_value);
     void Unk0x004d83d0(int p_volume);
@@ -120,15 +167,19 @@ public:
 
     int m_unk0x00;
     CUnkVoiceOwner* m_owner; // 0x04
-    char m_unk0x08[4];
+    int m_rank;     // 0x08
     bool m_playing; // 0x0c
-    char m_unk0x0d[0x1c - 0x0d];
+    bool m_loop;    // 0x0d
+    int m_volume;   // 0x10
+    char m_unk0x14[4];
+    int m_unk0x18;
     int m_handle; // 0x1c
     CUnkTriple m_unk0x20;
     CUnkFloatTriple m_place; // 0x2c
     char m_unk0x38[0x50 - 0x38];
     float m_unk0x50;
     float m_unk0x54;
+    float m_distance; // 0x58
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d7aa0
@@ -187,6 +238,42 @@ void CVoice2d::Unk0x004d80c0(int p_unk)
         if (status(m_handle) == 2) {
             m_playing = false;
         }
+    }
+}
+
+// Starts the sound when the listener is near enough.
+// FUNCTION: KNIGHTRIDER 0x004d81f0
+void CVoice3d::Unk0x004d81f0(bool p_loop)
+{
+    m_distance = Distance();
+    if (!m_handle && m_distance < m_unk0x54) {
+        m_handle = reinterpret_cast<int>(Ranks()->Unk0x004d7a60(m_rank, Distance()));
+        if (m_handle) {
+            const CUnkVoiceSound* sound = reinterpret_cast<const CUnkVoiceSound*>(m_owner);
+            CUnkSampleInfo info;
+            info.m_format = 1;
+            info.m_data = sound->m_data;
+            info.m_length = sound->m_length;
+            info.m_rate = sound->m_rate;
+            info.m_bits = sound->m_bits;
+            info.m_channels = sound->m_channels;
+            info.m_samples = 0;
+            info.m_blockSize = 0;
+            SOUND_CALL(CUnkSoundCall2)(m_handle, reinterpret_cast<int>(&info));
+            SOUND_CALL(CUnkSoundCall2)(m_handle, !p_loop);
+            TellAll();
+            SOUND_CALL(CUnkSoundCall1)(m_handle);
+        }
+    }
+    if (m_handle) {
+        TellAll();
+    }
+    m_loop = p_loop;
+    if ((p_loop || m_handle) && m_distance < m_unk0x54) {
+        m_playing = true;
+    }
+    else {
+        m_playing = false;
     }
 }
 
