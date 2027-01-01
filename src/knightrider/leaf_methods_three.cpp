@@ -2198,19 +2198,12 @@ void CUnkThreeDistances::Unk0x004ab8c0(int p_unused)
 
 class CUnkRepeated {
 public:
-    void Unk0x00512c20(int p_value);
+    void Unk0x00512c20(int p_value); // lit_part_morphing.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00512c20
-void CUnkRepeated::Unk0x00512c20(int p_value)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkThrice {
 public:
-    void Unk0x005069c0(int p_value);
+    void Unk0x005069c0(float p_value);
 
     char m_unk0x00[0x110];
     int m_state; // 0x110
@@ -2219,11 +2212,12 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x005069c0
-void CUnkThrice::Unk0x005069c0(int p_value)
+void CUnkThrice::Unk0x005069c0(float p_value)
 {
     if (m_state == 1) {
         for (int i = 0; i < 3; i++) {
-            m_part.Unk0x00512c20(p_value);
+            // Only the bits are passed on: the value is a time (0x00512c20 gives it to 0x00512b90 as a float).
+            m_part.Unk0x00512c20(reinterpret_cast<int&>(p_value));
         }
     }
 }
@@ -7817,32 +7811,41 @@ void CUnk0x004d4790::Unk0x004d4790(int p_first, int p_second, void* p_other)
 }
 #pragma auto_inline(on)
 
+// The names are those of vehicle_morph_part.h.
+class CUnkMorphShape {
+public:
+    virtual ~CUnkMorphShape();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
 class CUnkTextured {
 public:
     void Unk0x00511a90();
-    void Unk0x00511d50(CDaviRCPtr<CDaviRC> p_texture);
+    void Unk0x00511d50(CDaviRCPtr<CUnkMorphShape> p_shape); // vehicle_morph_part_placing.cpp
 
     char m_unk0x00[0x10];
-    CDaviRCPtr<CDaviRC> m_base;   // 0x10
-    CDaviRCPtr<CDaviRC> m_damage; // 0x14
-    CDaviRCPtr<CDaviRC> m_extra;  // 0x18
+    CDaviRCPtr<CUnkMorphShape> m_from;  // 0x10
+    CDaviRCPtr<CUnkMorphShape> m_full;  // 0x14
+    CDaviRCPtr<CUnkMorphShape> m_shown; // 0x18
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00511d50
-void CUnkTextured::Unk0x00511d50(CDaviRCPtr<CDaviRC> p_texture)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00511a90
 void CUnkTextured::Unk0x00511a90()
 {
     if (Unk0x0065bcc8Options()->m_damageModel) {
-        Unk0x00511d50(m_damage);
+        Unk0x00511d50(m_full);
     }
-    Unk0x00511d50(m_base);
-    Unk0x00511d50(m_extra);
+    Unk0x00511d50(m_from);
+    Unk0x00511d50(m_shown);
 }
 
 class CUnkChannelTarget;

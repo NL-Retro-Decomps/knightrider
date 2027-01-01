@@ -410,6 +410,9 @@ struct CUnkNamedValues : public CUnkNoMembers {
 // DaviArray<CUnkNamedValues>::Reserve
 template class DaviArray<CUnkNamedValues>;
 
+// A region of a vehicle that morphs, 0x1c bytes: CUnkRecord0x005137a0, CUnkFullRecord, CUnkSortedEntry and CUnkLightSpot of
+// other files are the same record (vehicle_morph_collecting.cpp adds to this row). Structs with this name in the files that
+// are not about morphing, such as effect_updates.cpp and menu_named_entry.cpp, are something else.
 struct CUnkNamedEntry : public CUnkNoMembers {
     int m_unk0x00;
     int m_unk0x04;
