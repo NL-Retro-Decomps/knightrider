@@ -1,8 +1,9 @@
 #ifndef HUD_PARTS_H
 #define HUD_PARTS_H
 
-// What the parts of the screen while driving need when they are made: a font of the application, and a text on the screen.
-// The names of this file are ours. camera_debug_info_start.cpp makes its text in the same way.
+// What the parts of the screen while driving need when they start and in each step: a font and the renderer of the
+// application, what a step is given, and a text on the screen. The names of this file are ours.
+// camera_debug_info_start.cpp makes its text in the same way.
 
 #include "camera_property_static_base.h"
 #include "davi_rc.h"
@@ -37,13 +38,31 @@ public:
     CUnkLoadedFont* Unk0x00486f70(const DaviString& p_name, void* p_application); // font_row_finding.cpp
 };
 
-// The application, as far as it has to do with fonts.
+// What draws on the screen, the engine's. That these two are its size is LIKELY: 0x00407970 divides the size of a picture
+// by them. application_renderer_start.cpp, video_state_step.cpp and camera_director_type_constructor.cpp call this same
+// object, at 0x0c of the application, CUnkPixelTexture.
+class CUnkHudRenderer {
+public:
+    virtual ~CUnkHudRenderer();
+    virtual void V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c(), V30(), V34(), V38(), V3c(),
+        V40(), V44(), V48(), V4c(), V50();
+    virtual unsigned int Width();  // vtable+0x54
+    virtual unsigned int Height(); // vtable+0x58
+
+    void AddRef() { m_refs++; }
+
+    int m_refs; // 0x04
+};
+
+// The application, as far as it has to do with fonts and with drawing.
 class CUnkMenuFonts {
 public:
     CDaviRCPtr<CUnkMenuFont> Unk0x00484510(const DaviString& p_name); // menu_settings.cpp
 
-    char m_unk0x00[0xf0];
-    CUnkFontRows m_rows; // 0xf0
+    char m_unk0x00[0x0c];
+    CUnkHudRenderer* m_renderer; // 0x0c
+    char m_unk0x10[0xf0 - 0x10];
+    CUnkFontRows m_rows;         // 0xf0
 };
 
 class CUnk0x00483ec0 {
@@ -57,12 +76,14 @@ public:
     bool Save(); // ini_file.cpp
 };
 
-// What a part of the screen is given when it starts.
+// What a part of the screen is given when it starts and in each step. LIKELY CUnkFrameStep of application_object.h, which
+// has the same members.
 struct CUnkStepInfo {
     CUnkMenuFonts* Application() const { return m_application; }
     CDaviSettingList* Settings() const { return reinterpret_cast<CUnk0x00483ec0*>(m_application)->Unk0x00483ec0(); }
 
-    char m_unk0x00[0x08];
+    char m_unk0x00[0x04];
+    float m_delta;                // 0x04: LIKELY the time since the last step (0x00407970 adds it up)
     CUnkMenuFonts* m_application; // 0x08
 };
 
