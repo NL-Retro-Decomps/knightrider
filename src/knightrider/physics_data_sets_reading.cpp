@@ -52,10 +52,23 @@ inline void CUnkPhysicsSets::Add(CUnkPhysicsSet* const& p_set)
     m_sets.m_count++;
 }
 
+// The same object, by the name of vehicle_templates_making.cpp.
+class CUnkVehicleTemplates {
+public:
+    bool Unk0x004c4730();
+};
+
+#pragma auto_inline(off)
+// Reads one table of values from a file.
+// STUB: KNIGHTRIDER 0x004c29c0
+CUnkValueTable* CUnkPhysicsSet::Unk0x004c29c0(const DaviString& p_path)
+{
+    return 0;
+}
+#pragma auto_inline(on)
+
 // Reads the upgrades of one kind of vehicle: its section says how many there are and which file each one has.
 // Quirk of the original: it makes the name of the log a last time for each file, and does nothing with it.
-// Does not match yet: the code is the same, but two calls do not pair: 0x004c29c0 is not written, and 0x004c4730 is not
-// defined under this class.
 // FUNCTION: KNIGHTRIDER 0x004c26a0
 bool CUnkPhysicsSet::Unk0x004c26a0(const DaviString& p_name, CDaviIniFile* p_file)
 {
@@ -75,7 +88,7 @@ bool CUnkPhysicsSet::Unk0x004c26a0(const DaviString& p_name, CDaviIniFile* p_fil
         CUnkValueTable* table = Unk0x004c29c0(path);
         m_tables.Append(table);
     }
-    Unk0x004c4730();
+    reinterpret_cast<CUnkVehicleTemplates*>(this)->Unk0x004c4730();
     return true;
 }
 

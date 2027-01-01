@@ -263,7 +263,7 @@ public:
     void Unk0x004e6250();
     // Virtual in the game too: vtable+0x04 of 0x00613f38.
     void Unk0x004e6e60(const CUnkParticleStep* p_step); // particle_system_step.cpp
-    void Unk0x004e64b0(const CUnkParticleStep* p_step); // steps the particles; not written yet
+    void Unk0x004e64b0(const CUnkParticleStep* p_step); // particle_system_step.cpp: steps the particles
 
     float m_airFriction;                                 // 0xc4: "AirFriction"
     CUnkTriple3 m_side;                                  // 0xc8

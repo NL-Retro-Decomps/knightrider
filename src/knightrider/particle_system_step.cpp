@@ -13,6 +13,14 @@ struct CUnkParticleStep {
     float m_elapsed; // 0x04
 };
 
+#pragma auto_inline(off)
+// Steps the particles.
+// STUB: KNIGHTRIDER 0x004e64b0
+void CParticleSystem::Unk0x004e64b0(const CUnkParticleStep* p_step)
+{
+}
+#pragma auto_inline(on)
+
 // A rotation of the engine.
 struct CUnkTurn {
     CUnkTurn Unk0x005b2c70(const CUnkTurn& p_other) const;       // rotation_results.cpp: the product
@@ -165,9 +173,6 @@ inline void Follow(CParticleSystem* p_system)
     p_system->m_rotation = reinterpret_cast<const CUnkMatrix33&>(world.m_turn);
 }
 
-// Does not match yet: the code is the same, but 0x005b2e00 (the engine's) and 0x004e64b0 are not written yet. CONFIRMED:
-// in our build the calls of both (at +0xce, +0x205 and +0x2d7) go to one address, where the original has two. So LIKELY
-// it becomes exact when 0x004e64b0 is written.
 // FUNCTION: KNIGHTRIDER 0x004e6e60
 void CParticleSystem::Unk0x004e6e60(const CUnkParticleStep* p_step)
 {
