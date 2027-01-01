@@ -60,7 +60,9 @@ struct CUnkTurningVehicle {
     float m_speed;    // 0x240
     float m_topSpeed; // 0x244
     char m_unk0x248[0x564 - 0x248];
-    float m_brake;     // 0x564: STRONGLY SUPPORTED: 0x00429af0 gives the same value to the brake call 0x0050b950
+    // STRONGLY SUPPORTED that it is the brake: in the ski mode 0x00429af0 stores the value of the action "BRAKE" here and
+    // gives 0 to the brake call 0x0050b950; outside it, it stores 0 here and that call gets the value (0 while 0x56c is set).
+    float m_brake;     // 0x564
     float m_direction; // 0x568
 };
 
