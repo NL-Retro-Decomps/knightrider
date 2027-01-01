@@ -299,7 +299,7 @@ int __stdcall Unk0x004d6b60(int p_slot, void* p_buffer, unsigned int p_count)
 
 struct CUnkSteeringValues {
     char m_unk0x00[8];
-    float m_speed; // 0x08
+    float m_steering; // 0x08: as in vehicle_controller_strategy.h
     char m_unk0x0c[0x34 - 0xc];
     float m_factor; // 0x34
 };
@@ -321,7 +321,7 @@ static inline float Unk0x004fb940Size(float p_value)
 void CAidedSteeringStrategy::Unk0x004fb940(void* p_unk)
 {
     CUnkSteeringValues* values = m_values;
-    values->m_factor = Unk0x004cbad0(Unk0x004fb940Size(values->m_speed), g_unk0x00614928, g_unk0x0061492c);
+    values->m_factor = Unk0x004cbad0(Unk0x004fb940Size(values->m_steering), g_unk0x00614928, g_unk0x0061492c);
 }
 
 class CUnkVehicleContact;

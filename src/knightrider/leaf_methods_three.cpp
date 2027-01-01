@@ -4296,24 +4296,26 @@ public:
     void Unk0x004330e0(int p_value); // small_math.cpp
 };
 
-class CUnkPlayerStrategy {
+class CVehicleControllerStrategy {
 public:
-    void Unk0x0050bdf0(int p_unk); // driver_and_wheel_methods.cpp
+    virtual ~CVehicleControllerStrategy();
+    virtual void Unk0x04(int p_unk); // vtable+0x04: 0x0050bdf0 (vehicle_controller_strategy.cpp)
 };
 
-struct CUnkGearSettings {
+// The names are those of vehicle_controller_strategy.h.
+struct CUnkVehicleDriver {
     char m_unk0x00[0xe0];
-    int m_manual; // 0xe0
+    int m_state; // 0xe0: LIKELY what the driver does now (0x0050ddf0)
 };
 
-struct CUnkDriverRecord {
+struct CUnkDrivenCar {
     char m_unk0x00[0x270];
-    CUnkGearSettings* m_gears; // 0x270
+    CUnkVehicleDriver* m_driver; // 0x270
 };
 
-struct CUnkDriverLink {
+struct CUnkDrivenHolder {
     char m_unk0x00[8];
-    CUnkDriverRecord* m_record; // 0x08
+    CUnkDrivenCar* m_car; // 0x08
 };
 
 class CUnkGearShifter {
@@ -4322,7 +4324,7 @@ public:
     void Unk0x00433180(int p_gear, float p_difference, int p_time);
 
     char m_unk0x00[0x28];
-    CUnkDriverLink* m_driver; // 0x28
+    CUnkDrivenHolder* m_holder; // 0x28
 };
 
 #pragma auto_inline(off)
@@ -4336,12 +4338,12 @@ void CUnkGearShifter::Unk0x00433180(int p_gear, float p_difference, int p_time)
 // FUNCTION: KNIGHTRIDER 0x00433080
 void CUnkGearShifter::Unk0x00433080(int p_time)
 {
-    if (m_driver->m_record->m_gears->m_manual) {
+    if (m_holder->m_car->m_driver->m_state) {
         float difference = 0.0f;
         int gear = reinterpret_cast<CUnk0x00433130*>(this)->Unk0x00433130(&difference);
         Unk0x00433180(gear, difference, p_time);
         reinterpret_cast<CUnk0x004330e0*>(this)->Unk0x004330e0(p_time);
-        reinterpret_cast<CUnkPlayerStrategy*>(this)->Unk0x0050bdf0(p_time);
+        reinterpret_cast<CVehicleControllerStrategy*>(this)->CVehicleControllerStrategy::Unk0x04(p_time);
     }
 }
 
@@ -9294,10 +9296,10 @@ void CUnkDownForceUser::Unk0x00422560()
 
 struct CUnkDragCar {
     char m_unk0x00[0x240];
-    float m_speed; // 0x240
-    float m_load;  // 0x244
+    float m_speed;    // 0x240
+    float m_topSpeed; // 0x244
 
-    float HalfLoad() const { return m_load * 0.5f; }
+    float HalfTopSpeed() const { return m_topSpeed * 0.5f; }
 };
 
 struct CUnkDragOwner {
@@ -9329,7 +9331,7 @@ void CUnkBrakeForce::Unk0x00429ff0(float p_floor, float* p_value, bool* p_revers
         *p_reversed = true;
         difference = -difference;
         CUnkDragCar* car = m_owner->m_car;
-        float limit = car->HalfLoad() * -0.27777779f;
+        float limit = car->HalfTopSpeed() * -0.27777779f;
         float speed = car->m_speed;
         if (speed < limit + 3.0f) {
             difference *= -(limit - car->m_speed) * 0.33333334f;

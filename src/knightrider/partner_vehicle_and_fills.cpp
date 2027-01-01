@@ -143,9 +143,9 @@ void CUnkRampFill::Unk0x00438f40(int p_unused)
     m_owner->m_flags |= 2;
 }
 
-class CUnkQuad {
+class CUnkImpact {
 public:
-    CUnkQuad();
+    CUnkImpact();
 
     int m_unk0x00[0xf];
 };
@@ -166,7 +166,7 @@ public:
     bool m_unk0x25;
     bool m_unk0x26;
     int m_unk0x28;
-    CUnkQuad m_unk0x2c;
+    CUnkImpact m_unk0x2c;
     int m_unk0x68;
     int m_unk0x6c;
     CUnkZeroed<int> m_unk0x70;
@@ -179,7 +179,7 @@ class CKRVehicleControllerStrategy : public CVehicleControllerStrategy {
 public:
     CKRVehicleControllerStrategy(int p_unk);
 
-    CUnkQuad m_unk0x80;
+    CUnkImpact m_unk0x80;
     CDaviRCPtr<CDaviRC> m_unk0xbc;
     CDaviRCPtr<CDaviRC> m_unk0xc0;
     CDaviRCPtr<CDaviRC> m_unk0xc4;
