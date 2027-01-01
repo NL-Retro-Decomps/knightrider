@@ -134,12 +134,12 @@ public:
 
 class CUnk0x0050b950 {
 public:
-    void Unk0x0050b950(int p_unk);
+    void Unk0x0050b950(float p_brake);
 };
 
 class CUnk0x0050b930 {
 public:
-    void Unk0x0050b930(int p_unk);
+    void Unk0x0050b930(float p_gas);
 };
 
 class CUnk0x0050b9b0 {
@@ -935,8 +935,8 @@ Daemon::CArgument* MissionCommand0x00437bf0(CUnkScriptContext* p_context, int p_
     World()->m_unk0x88->m_unk0x08->m_unk0x198 = false;
     World()->m_unk0x88->m_unk0x08->m_unk0x199 = false;
     static_cast<CUnk0x0050b9d0*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b9d0(1);
-    static_cast<CUnk0x0050b950*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b950(0x3f800000);
-    static_cast<CUnk0x0050b930*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b930(0);
+    static_cast<CUnk0x0050b950*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b950(1.0f);
+    static_cast<CUnk0x0050b930*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b930(0.0f);
     static_cast<CUnk0x0050b9b0*>(World()->m_unk0x88->m_unk0x08->m_unk0xdc)->Unk0x0050b9b0(1);
     return 0;
 }

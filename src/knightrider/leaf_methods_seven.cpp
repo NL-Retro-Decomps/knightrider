@@ -216,7 +216,7 @@ void CUnkJoystick::Unk0x004c79c0()
 
 class CUnk0x0050b8f0 {
 public:
-    void Unk0x0050b8f0(int p_unk);
+    void Unk0x0050b8f0(float p_steering);
 };
 
 class CUnk0x0050b910 {
@@ -226,17 +226,17 @@ public:
 
 class CUnk0x0050b930 {
 public:
-    void Unk0x0050b930(int p_unk);
+    void Unk0x0050b930(float p_gas);
 };
 
 class CUnk0x0050b950 {
 public:
-    void Unk0x0050b950(int p_unk);
+    void Unk0x0050b950(float p_brake);
 };
 
 class CUnk0x0050b970 {
 public:
-    void Unk0x0050b970(int p_unk);
+    void Unk0x0050b970(bool p_boosted);
 };
 
 class CUnk0x0050b990 {
@@ -269,11 +269,11 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0050b850
 void CUnkControls::Unk0x0050b850()
 {
-    reinterpret_cast<CUnk0x0050b8f0*>(this)->Unk0x0050b8f0(0);
+    reinterpret_cast<CUnk0x0050b8f0*>(this)->Unk0x0050b8f0(0.0f);
     reinterpret_cast<CUnk0x0050b910*>(this)->Unk0x0050b910(0);
-    reinterpret_cast<CUnk0x0050b930*>(this)->Unk0x0050b930(0);
-    reinterpret_cast<CUnk0x0050b950*>(this)->Unk0x0050b950(0);
-    reinterpret_cast<CUnk0x0050b970*>(this)->Unk0x0050b970(0);
+    reinterpret_cast<CUnk0x0050b930*>(this)->Unk0x0050b930(0.0f);
+    reinterpret_cast<CUnk0x0050b950*>(this)->Unk0x0050b950(0.0f);
+    reinterpret_cast<CUnk0x0050b970*>(this)->Unk0x0050b970(false);
     reinterpret_cast<CUnk0x0050b990*>(this)->Unk0x0050b990(0x3f800000); // 1.0f
     reinterpret_cast<CUnk0x0050b9b0*>(this)->Unk0x0050b9b0(1);
     reinterpret_cast<CUnk0x0050b8b0*>(this)->Unk0x0050b8b0(0);
