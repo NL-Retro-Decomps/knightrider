@@ -175,7 +175,7 @@ bool CDaviVideoPlayerPC::Open(const DaviString& p_name, CUnkPixelTexture* p_rend
     char path[0x200];
     const char* text = name.Text();
     // 0x004815d0 looks the file up in the folders of the prefix of the path ("Prefix not defined." when there is none). The only
-    // one seen is "file:", which 0x00419800 defines with the present folder and a number of drives. A path that has a prefix
+    // one seen is "file:", which 0x00419820 defines with the present folder and a number of drives. A path that has a prefix
     // stays as it is. One without a colon, or that begins with a drive and a slash, gets "file:" in front.
     const char* colon = strchr(text, ':');
     if (colon

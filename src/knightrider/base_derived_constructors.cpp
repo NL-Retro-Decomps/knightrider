@@ -58,21 +58,24 @@ public:
     char m_unk0x04[0x1c];
 };
 
+// 0x004b44f0 (leaf_methods_thirteen.cpp) makes a new frame: a step that is longer than 0x2c (the comparison is at
+// 0x004b452a) becomes that long, and what was cut off is added to 0x30.
 // VTABLE: KNIGHTRIDER 0x00612cc0
 class CDaviGameClock : public CUnkStopwatch {
 public:
-    CDaviGameClock(int p_unk);
+    CDaviGameClock(float p_maxStep);
     virtual ~CDaviGameClock();
 
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28;
-    int m_unk0x2c;
-    int m_unk0x30;
+    float m_now;     // 0x20
+    float m_step;    // 0x24
+    int m_frames;    // 0x28
+    float m_maxStep; // 0x2c
+    float m_lost;    // 0x30
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b44b0
-CDaviGameClock::CDaviGameClock(int p_unk) : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(p_unk), m_unk0x30(0)
+CDaviGameClock::CDaviGameClock(float p_maxStep)
+    : m_now(0.0f), m_step(0.0f), m_frames(0), m_maxStep(p_maxStep), m_lost(0.0f)
 {
 }
 

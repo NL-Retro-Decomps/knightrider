@@ -42,12 +42,12 @@ extern void(__stdcall* g_unk0x006adec0)(void*); // deleting_destructors.cpp
 extern "C" void Unk0x005cdcf0();
 
 struct CUnkSoundBank {
-    bool Unk0x004d6cf0(int p_window);
+    bool Unk0x004d6cf0(int p_quality);
     void Unk0x004d7270(int p_quality, int* p_rate, int* p_bits, int* p_channels); // small_lists.cpp
 
     bool m_ready; // 0x00
     char m_unk0x01[3];
-    int m_window; // 0x04
+    int m_quality; // 0x04: 0, 1 or 2; 0x004d7270 chooses the rate and the bits by it
     char m_unk0x08[8];
     int m_rate;     // 0x10
     int m_bits;     // 0x14
@@ -67,15 +67,15 @@ CUnkSoundBank* Unk0x004d6cc0(); // voice_factory.cpp
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d6cf0
-bool CUnkSoundBank::Unk0x004d6cf0(int p_window)
+bool CUnkSoundBank::Unk0x004d6cf0(int p_quality)
 {
-    m_window = p_window;
+    m_quality = p_quality;
     reinterpret_cast<void(__stdcall*)(const char*)>(g_unk0x006adec0)("redist\\");
     Unk0x005cdcf0();
     if (!reinterpret_cast<int(__stdcall*)()>(g_unk0x006adec0)()) {
         return false;
     }
-    Unk0x004d7270(p_window, &m_rate, &m_bits, &m_channels);
+    Unk0x004d7270(p_quality, &m_rate, &m_bits, &m_channels);
     m_driver = reinterpret_cast<int(__stdcall*)(int, int, int, int)>(g_unk0x006adec0)(m_rate, m_bits, m_channels, 0);
     if (!m_driver) {
         return false;
@@ -108,22 +108,22 @@ inline int DaviArray<CUnkTransform>::NextCapacity(int p_needed) const
 
 class CUnkSoundStart {
 public:
-    bool Unk0x004d2890(int p_window, bool p_sound);
+    bool Unk0x004d2890(int p_quality, bool p_disabled);
 
     char m_unk0x00[0x28];
     DaviArray<CUnkTransform> m_places; // 0x28
     char m_unk0x34[0x38 - 0x34];
-    bool m_silent; // 0x38
+    bool m_hasSound; // 0x38
     char m_unk0x39[0x4c - 0x39];
     bool m_ready; // 0x4c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d2890
-bool CUnkSoundStart::Unk0x004d2890(int p_window, bool p_sound)
+bool CUnkSoundStart::Unk0x004d2890(int p_quality, bool p_disabled)
 {
-    m_silent = !p_sound;
-    if (m_silent) {
-        m_ready = Unk0x004d6cc0()->Unk0x004d6cf0(p_window);
+    m_hasSound = !p_disabled;
+    if (m_hasSound) {
+        m_ready = Unk0x004d6cc0()->Unk0x004d6cf0(p_quality);
     }
     else {
         m_ready = true;

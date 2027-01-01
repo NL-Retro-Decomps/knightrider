@@ -251,7 +251,7 @@ CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
 
 class CDaviGameClock {
 public:
-    CDaviGameClock(int p_unk); // base_derived_constructors.cpp
+    CDaviGameClock(float p_maxStep); // base_derived_constructors.cpp
     virtual ~CDaviGameClock();
 
     char m_unk0x04[0x34 - 4];
@@ -278,7 +278,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004152f0
 CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)
-    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x3c(0), m_clock(0x3e4ccccd),
+    : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x3c(0), m_clock(0.2f),
       m_unk0x74(0), m_unk0x78(0), m_unk0x7c(false), m_unk0xb0(0)
 {
     m_done = false;
