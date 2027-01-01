@@ -29,7 +29,7 @@ struct CUnkMenuEvent {
 
 class CUnkGameLevelBase {
 public:
-    void Unk0x004b4ec0(int p_value); // effect_and_level_forwards.cpp
+    void Unk0x004b4ec0(int p_value); // game_level_updating.cpp
 };
 
 class CDaviMenuLevel {

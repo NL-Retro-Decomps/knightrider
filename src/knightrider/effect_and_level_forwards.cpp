@@ -84,7 +84,7 @@ bool CUnkVolumes::Unk0x004e86c0(int* p_voice)
 
 class CUnkGameLevelBase {
 public:
-    void Unk0x004b4ec0(int p_value);
+    void Unk0x004b4ec0(int p_value); // game_level_updating.cpp
 };
 
 class CUnkLevelPart {
@@ -100,11 +100,6 @@ public:
     char m_unk0x00[0xa4];
     CUnkLevelPart* m_part; // 0xa4
 };
-
-// STUB: KNIGHTRIDER 0x004b4ec0
-void CUnkGameLevelBase::Unk0x004b4ec0(int p_value)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x004e7e50
 void CUnkGameLevel::Unk0x004e7e50(int p_value)

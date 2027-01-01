@@ -189,7 +189,7 @@ CUnkCameraStateWithFlags::CUnkCameraStateWithFlags() : m_unk0x1c(0), m_unk0x20(f
 class CUnkShadowLayer {
 public:
     void Unk0x005ffc10();
-    void Unk0x005ffb10(int p_unk);
+    void Unk0x005ffb10(float p_delta);
 };
 
 // STUB: KNIGHTRIDER 0x005ffc10
@@ -198,24 +198,24 @@ void CUnkShadowLayer::Unk0x005ffc10()
 }
 
 // STUB: KNIGHTRIDER 0x005ffb10
-void CUnkShadowLayer::Unk0x005ffb10(int p_unk)
+void CUnkShadowLayer::Unk0x005ffb10(float p_delta)
 {
 }
 
 class CUnkShadowLayers {
 public:
     void Unk0x00605aa0();
-    void Unk0x00605a70(int p_unk);
+    void Unk0x00605a70(float p_delta);
 
     char m_unk0x00[0x58];
     CUnkShadowLayer* m_layers[32]; // 0x58
 };
 
 // FUNCTION: KNIGHTRIDER 0x00605a70
-void CUnkShadowLayers::Unk0x00605a70(int p_unk)
+void CUnkShadowLayers::Unk0x00605a70(float p_delta)
 {
     for (int i = 0; i < 32; i++) {
-        m_layers[i]->Unk0x005ffb10(p_unk);
+        m_layers[i]->Unk0x005ffb10(p_delta);
     }
 }
 
