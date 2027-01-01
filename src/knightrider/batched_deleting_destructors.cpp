@@ -210,15 +210,8 @@ public:
 class CUnkMaterialShelf {
 public:
     CPhysicalMaterial* Unk0x004d1010(const DaviString& p_name, float p_friction, float p_elasticity);
-    void Unk0x004d1070(CPhysicalMaterial* p_material);
+    void Unk0x004d1070(CPhysicalMaterial* p_material); // material_shelving.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d1070
-void CUnkMaterialShelf::Unk0x004d1070(CPhysicalMaterial* p_material)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004b59f0
 CPhysicalMaterial* CDaviGameLevelMaterialHandler::MakeMaterial(
