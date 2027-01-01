@@ -1,9 +1,9 @@
-// Methods of CDaviGameObjectEntity that pass work on to the object at 0xc4 when it is set. All names are ours
-// (name guessed); the function they call is a stub in small_forwards.cpp.
+// Methods of CDaviGameObjectEntity that pass work on to the physics at 0xc4 when it is set. CDaviGameObjectEntity and
+// CDaviGameObjectPhysics are the game's names (from its RTTI); the other names are ours.
 
-class CUnkTarget0x004bc0c0 {
+class CDaviGameObjectPhysics {
 public:
-    int Unk0x004bc0c0();
+    void Unk0x004bc0c0(); // game_object_physics_constraint.cpp
 };
 
 class CDaviGameObjectEntity {
@@ -12,7 +12,7 @@ public:
 
 private:
     char m_unk0x00[0xc4];
-    CUnkTarget0x004bc0c0* m_unk0xc4;
+    CDaviGameObjectPhysics* m_unk0xc4;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b9ff0

@@ -88,6 +88,8 @@ class CDaviGameObjectPhysics {
 public:
     virtual ~CDaviGameObjectPhysics(); // deleting_destructors3.cpp
 
+    void Unk0x004bc0c0(); // game_object_physics_constraint.cpp
+
     char m_unk0x04[0xdc - 0xc8];
 };
 
@@ -171,25 +173,18 @@ void CDaviMenuLevel::Unk0x0049f720()
     reinterpret_cast<CDaviObjectNoCopy*>(this)->CDaviObjectNoCopy::~CDaviObjectNoCopy();
 }
 
-class CUnkTarget0x004bc0c0 {
-public:
-    int Unk0x004bc0c0(); // small_forwards.cpp
-
-    int m_unk0x00;
-};
-
 class CUnkPhysicsForward {
 public:
-    int Unk0x004be590();
+    void Unk0x004be590();
 
     char m_unk0x00[0xc4];
-    CUnkTarget0x004bc0c0 m_physics; // 0xc4
+    CDaviGameObjectPhysics m_physics; // 0xc4
 };
 
 // FUNCTION: KNIGHTRIDER 0x004be590
-int CUnkPhysicsForward::Unk0x004be590()
+void CUnkPhysicsForward::Unk0x004be590()
 {
-    return m_physics.Unk0x004bc0c0();
+    m_physics.Unk0x004bc0c0();
 }
 
 // Four pointers, three of which are dropped before the members go.
