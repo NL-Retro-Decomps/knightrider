@@ -74,3 +74,8 @@
 // cannot be read in the file, so it is not compared.
 // LIBRARY: KNIGHTRIDER 0x00557e52
 // _malloc
+
+// STRONGLY SUPPORTED, from its use in 0x004bd0e0 (a text and a character, and the name goes on behind the result) and from
+// its place between _strpbrk (0x00559180) and _strstr (0x005591f0). It is not compared.
+// LIBRARY: KNIGHTRIDER 0x005591c0
+// _strrchr
