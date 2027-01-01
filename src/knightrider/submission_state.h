@@ -6,9 +6,9 @@
 // the game's names (from its RTTI); the other names are ours.
 //
 // Only for the submission_*.cpp files and, through briefing_state.h, for the briefing_*.cpp files,
-// loading_mission_vehicles.cpp and the files of loading_state.h. The DAVI_RC_CALLS macros and SUBMISSION_ENDS_POINTERS
-// give the same classes other bodies in each of them, as the original needs. Not together with fixed_record.h or
-// form_texts.h, which describe some of the same classes in another way.
+// loading_mission_vehicles.cpp, mission_vehicles_making.cpp and the files of loading_state.h. The DAVI_RC_CALLS macros
+// and SUBMISSION_ENDS_POINTERS give the same classes other bodies in each of them, as the original needs. Not together
+// with fixed_record.h or form_texts.h, which describe some of the same classes in another way.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
