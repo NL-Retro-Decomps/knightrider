@@ -196,14 +196,24 @@ class CUnkManyArguments {
 public:
     void Unk0x004af010(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
     void Unk0x004af150(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
-    void Unk0x004af260(int p0, int p1, int p2, int p3, int p4);
+};
+
+struct CUnkTriple3;
+struct CUnkGroundColour;
+struct CUnkFollowState;
+
+class CUnkRoadFollower {
+public:
+    int Unk0x004af260(const CUnkTriple3& p_place, CUnkGroundColour* p_colour, bool* p_flag, CUnkTriple3* p_ground,
+        const CUnkFollowState* p_state); // road_ground_colour.cpp
 };
 
 class CUnkArgumentForwarder {
 public:
     void Unk0x004b0c20(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
     void Unk0x004b0c50(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
-    void Unk0x004b1110(int p0, int p1, int p2, int p3, int p4);
+    void Unk0x004b1110(const CUnkTriple3& p_place, CUnkGroundColour* p_colour, bool* p_flag, CUnkTriple3* p_ground,
+        const CUnkFollowState* p_state);
 
     char m_unk0x00[0x14];
     CUnkManyArguments* m_target; // 0x14
@@ -222,9 +232,10 @@ void CUnkArgumentForwarder::Unk0x004b0c50(int p0, int p1, int p2, int p3, int p4
 }
 
 // FUNCTION: KNIGHTRIDER 0x004b1110
-void CUnkArgumentForwarder::Unk0x004b1110(int p0, int p1, int p2, int p3, int p4)
+void CUnkArgumentForwarder::Unk0x004b1110(const CUnkTriple3& p_place, CUnkGroundColour* p_colour, bool* p_flag,
+    CUnkTriple3* p_ground, const CUnkFollowState* p_state)
 {
-    m_target->Unk0x004af260(p0, p1, p2, p3, p4);
+    reinterpret_cast<CUnkRoadFollower*>(m_target)->Unk0x004af260(p_place, p_colour, p_flag, p_ground, p_state);
 }
 
 struct CUnkPlainRef {
