@@ -1,6 +1,6 @@
-// The speed the road ahead allows a computer driver, and how much it wants to drive on. CAIGoalDriveWithCatchup is the
-// game's name (from its RTTI), the others are ours; the members that the ini file sets are named after its keys
-// (0x005254a0 in ai_goal_settings.cpp).
+// The speed the road ahead allows a computer driver, and how much it wants to drive on. CAIGoalDriveWithCatchup and
+// CAIGoalDrive are the game's names (from its RTTI), the others are ours; the members that the ini file sets are named
+// after its keys (0x005254a0 and 0x00519550 in ai_goal_settings.cpp).
 
 #include "ai_goal_driver.h"
 
@@ -83,6 +83,7 @@ float CUnkRivalGoal::Unk0x0051ab50(CUnkRivalDriver* p_driver)
     return lowest;
 }
 
+// Only serves the match: with the call written out, 0x005198c0 and 0x00525840 do not match.
 inline float AllowedSpeed(CUnkAIDriver* p_driver, CUnkRivalDriver* p_waypoint)
 {
     return reinterpret_cast<CUnkRivalGoal*>(p_driver)->Unk0x0051ab50(p_waypoint);
@@ -153,6 +154,47 @@ float CAIGoalDriveWithCatchup::Unk0x00525840(CUnkGoalTick* p_tick)
     }
     else if (slow > wish) {
         wish = slow;
+    }
+    return (m_maxWeight - m_minWeight) * wish + m_minWeight;
+}
+
+class CAIGoalDrive {
+public:
+    float Unk0x005198c0(CUnkGoalTick* p_tick); // vtable+0x0c
+
+    int m_unk0x00[3];       // the vtable and CAIGoal, see ai_goal_driver.h
+    CUnkAIDriver* m_driver; // 0x0c
+    float m_minWeight;      // 0x10: MinWeight
+    float m_maxWeight;      // 0x14: MaxWeight
+    float m_maxDistance;    // 0x18: MaxDistanceToWaypoint
+    float m_minCornerSpeed; // 0x1c: MinCornerSpeed
+    float m_maxCornerSpeed; // 0x20: MaxCornerSpeed
+};
+
+// As 0x00525840 above, with the same two quirks, but without the place in the race: only the distance to the waypoint and
+// the speed of the road count.
+// FUNCTION: KNIGHTRIDER 0x005198c0
+float CAIGoalDrive::Unk0x005198c0(CUnkGoalTick* p_tick)
+{
+    float off;
+    CUnkBody* body = m_driver->m_holder->m_body;
+    if (body->m_waypoint) {
+        float part = (float) fabs(body->m_waypoint->m_place.m_x - body->m_place.m_x) / m_maxDistance;
+        off = Unk0x004cbad0(part, 0.0f, 1.0f);
+    }
+    else {
+        off = 0.0f;
+    }
+    float allowed = AllowedSpeed(m_driver, m_driver->m_holder->m_body->m_waypoint);
+    float slow = g_unk0x0060e420
+        - (Unk0x004cbad0(allowed, m_minCornerSpeed, m_maxCornerSpeed) - m_minCornerSpeed)
+            / (m_maxCornerSpeed - m_minCornerSpeed);
+    float wish;
+    if (off > slow) {
+        wish = off > 0.0f ? off : 0.0f;
+    }
+    else {
+        wish = slow > 0.0f ? slow : 0.0f;
     }
     return (m_maxWeight - m_minWeight) * wish + m_minWeight;
 }

@@ -667,10 +667,10 @@ public:
 
 class CUnk0x00520600 {
 public:
-    void Unk0x00520600(int p_unk);
+    void Unk0x00520600(float p_unk);
 
     char m_unk0x00[0x2c0];
-    int m_unk0x2c0;
+    float m_unk0x2c0; // STRONGLY SUPPORTED: the speed limit of a cheap traffic vehicle, see cheap_traffic_making.cpp
 };
 
 class CUnk0x00520610 {
@@ -678,7 +678,7 @@ public:
     float Unk0x00520610();
 
     char m_unk0x00[0x2c0];
-    float m_unk0x2c0;
+    float m_unk0x2c0; // the same as in CUnk0x00520600
 };
 
 class CUnk0x00520620 {
@@ -1638,7 +1638,7 @@ int CUnk0x0051e670::Unk0x0051e670()
 }
 
 // FUNCTION: KNIGHTRIDER 0x00520600
-void CUnk0x00520600::Unk0x00520600(int p_unk)
+void CUnk0x00520600::Unk0x00520600(float p_unk)
 {
     m_unk0x2c0 = p_unk;
 }
