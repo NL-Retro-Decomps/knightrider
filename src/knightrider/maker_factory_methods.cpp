@@ -821,23 +821,16 @@ public:
     void Unk0x004b8340(IniSection* p_section, void* p_unk); // tiny_calls2.cpp
 };
 
-// The animation of a texture's glow; its constructor is not written yet.
-class CUnkGlowAnimation : public CDaviRC {
+// The animation of a texture's glow (float_animation_property.cpp).
+class CDaviGameObjectFloatAnimationProperty : public CDaviRC {
 public:
-    CUnkGlowAnimation();
+    CDaviGameObjectFloatAnimationProperty();
 
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
 
     char m_unk0x08[0x1c - 0x08];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b86b0
-CUnkGlowAnimation::CUnkGlowAnimation()
-{
-}
-#pragma auto_inline(on)
 
 class CEffectBolt {
 public:
@@ -908,8 +901,8 @@ CUnkEffectObject* CEffectGlowableTextureType::Unk0x004f0980(
     reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
     IniSection* section = p_file->FindSection("GlowAnimation");
     if (section) {
-        CUnkGlowAnimation* animation = new CUnkGlowAnimation;
-        *reinterpret_cast<CDaviRCPtr<CUnkGlowAnimation>*>(&object->m_unk0xd4) = animation;
+        CDaviGameObjectFloatAnimationProperty* animation = new CDaviGameObjectFloatAnimationProperty;
+        *reinterpret_cast<CDaviRCPtr<CDaviGameObjectFloatAnimationProperty>*>(&object->m_unk0xd4) = animation;
         reinterpret_cast<CUnkReadThenDone*>(animation)->Unk0x004b8340(section, p_state.Get());
         object->Unk0x004f0bf0(p_state.Get());
         reinterpret_cast<CUnkGlowEffect*>(object)->Unk0x004f0f00();

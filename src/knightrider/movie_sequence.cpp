@@ -10,7 +10,7 @@ public:
 
 class CUnk0x00420450 {
 public:
-    void Unk0x00420450(void* p_position);
+    void Unk0x00420450(void* p_position); // director_state_adding.cpp
 };
 
 class CMovieCameraTriggerType : public CDaviGameObjectType {
@@ -104,11 +104,6 @@ public:
 };
 
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x00420450
-void CUnk0x00420450::Unk0x00420450(void* p_position)
-{
-}
 
 class CUnkGauge {
 public:

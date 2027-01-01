@@ -75,7 +75,7 @@ public:
     }
 };
 
-// batched_deleting_destructors.cpp has the class with its base and its destructor; the layouts agree.
+// float_animation_property.cpp has the class with its base and its constructor; the layouts agree.
 class CDaviGameObjectAnimationPropertyFloatData {
 public:
     void VUnk0x04(IniSection* p_section, int p_unk);
