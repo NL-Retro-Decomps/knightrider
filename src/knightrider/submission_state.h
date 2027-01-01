@@ -151,7 +151,10 @@ struct CUnkPartRow {
 
 struct CUnkSpeechRow {
     char m_unk0x00[0x18];
-    CUnk0x0043fcc0* m_sound; // 0x18
+    CUnk0x0043fcc0* m_sound;     // 0x18
+    CUnk0x00530cd0* m_speaker;   // 0x1c: LIKELY: 0x0040adc0 chooses what belongs to this number
+    CFixedPropIntList* m_texts;  // 0x20: the numbers of its texts
+    CUnk0x00530cd0* m_lengths[3]; // 0x24: how long it is, by m_unk0xc8 of the setup (0x0040c300)
 };
 
 struct CUnkBonusRow {
@@ -208,7 +211,9 @@ struct CUnkPlaySetup {
     char m_unk0x6c[0x90 - 0x6c];
     int m_difficulty;        // 0x90
     CUnkPlayResult m_result; // 0x94
-    char m_unk0xa8[0x16c - 0xa8];
+    char m_unk0xa8[0xc8 - 0xa8];
+    int m_unk0xc8;
+    char m_unk0xcc[0x16c - 0xcc];
     int m_unk0x16c;
 };
 

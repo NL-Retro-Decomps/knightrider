@@ -26,8 +26,11 @@ public:
 class CUnk0x00401420 {
 public:
     CUnk0x00401420(); // record_constructors_small.cpp
+    bool Unk0x004015a0(); // record_constructors_small.cpp: divides the text into lines
 
-    char m_unk0x00[0x28];
+    DaviString m_text;             // 0x00
+    DaviArray<DaviString> m_lines; // 0x04
+    char m_unk0x10[0x28 - 0x10];
 };
 
 // A copy of the pointer to a state that is made with 0x004b4340 and released with 0x0043b940.
@@ -103,6 +106,7 @@ public:
     void Unk0x0040ba10(CUnkPlayStep* p_step);
     void Unk0x0040bdb0(CUnkPlayStep* p_step);
     void Unk0x0040c1d0(CUnkPlayStep* p_step);
+    void Unk0x0040c300(CUnkPlayStep* p_step);
     void Unk0x0040c9d0(CUnkPlayStep* p_step);
     void Unk0x0040ce70(CUnkPlayStep* p_step);
     void Unk0x0040cff0(CUnkPlayStep* p_step);
