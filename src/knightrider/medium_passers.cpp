@@ -392,9 +392,11 @@ public:
     CDaviSettingList* Unk0x00483ec0(); // render_options.cpp
 };
 
+class CUnkLoadedFont;
+
 class CUnkFontRows {
 public:
-    void Unk0x00486f70(const DaviString& p_name, void* p_application);
+    CUnkLoadedFont* Unk0x00486f70(const DaviString& p_name, void* p_application);
 };
 
 inline void LoadFont(char* p_application, const DaviString& p_name)
