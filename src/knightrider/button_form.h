@@ -37,6 +37,8 @@ public:
     virtual void V0e();
     virtual const CUnkTypeRecord* GetType() const; // vtable+0x3c
 
+    void Unk0x0049b0e0(); // form_controls_texts.cpp
+
     bool IsKindOf(const CUnkTypeRecord* p_type) const
     {
         const CUnkTypeRecord* type = GetType();
@@ -238,6 +240,7 @@ public:
     void On0x005470b0(void* p_sender);
     void On0x00548280(void* p_sender);
     void On0x005483b0();
+    void On0x00548e90(void* p_sender);
     void On0x00549ab0();
     void On0x00549ac0();
     void On0x00549ad0();
