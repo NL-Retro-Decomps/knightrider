@@ -309,8 +309,10 @@ void CDaviGameObjectSPOSimWait::Unk0x004b7a00(int p_unk)
         char* owner = *reinterpret_cast<char**>(reinterpret_cast<char*>(this) + 0x34);
         m_unk0x3c = p_unk;
         if (owner && *reinterpret_cast<CUnkSimAction**>(owner + 0x64)) {
-            running = *reinterpret_cast<CUnkSimAction**>(owner + 0x64);
-            if (enabled && p_unk) {
+            CUnkSimAction* action = *reinterpret_cast<CUnkSimAction**>(owner + 0x64);
+            int on = enabled;
+            running = action;
+            if (on && p_unk) {
                 running->Unk0x28(this);
             }
         }
