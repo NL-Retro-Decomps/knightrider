@@ -15,25 +15,32 @@ struct CUnkCorner {
 
 struct CUnkCornerData {
     char m_unk0x00[0x18];
-    CUnkCorner* m_corners; // 0x18
-    unsigned char m_flags; // 0x1c
+    CUnkCorner* m_corners;  // 0x18
+    unsigned short m_flags; // 0x1c
+};
+
+// As in screen_bitmap.h.
+struct CUnkPlainColour {
+    float m_red;
+    float m_green;
+    float m_blue;
 };
 
 class CUnkQuad0x0048ac50 {
 public:
-    void Unk0x0048ac50(float p_x, float p_y, float p_z);
+    void Unk0x0048ac50(CUnkPlainColour p_colour);
 
     int m_unk0x00[2];
     CUnkCornerData* m_data; // 0x08
 };
 
 // FUNCTION: KNIGHTRIDER 0x0048ac50
-void CUnkQuad0x0048ac50::Unk0x0048ac50(float p_x, float p_y, float p_z)
+void CUnkQuad0x0048ac50::Unk0x0048ac50(CUnkPlainColour p_colour)
 {
     for (int i = 0; i < 4; i++) {
-        m_data->m_corners[i].m_x = p_x;
-        m_data->m_corners[i].m_y = p_y;
-        m_data->m_corners[i].m_z = p_z;
+        m_data->m_corners[i].m_x = p_colour.m_red;
+        m_data->m_corners[i].m_y = p_colour.m_green;
+        m_data->m_corners[i].m_z = p_colour.m_blue;
     }
     m_data->m_flags |= 2;
 }
