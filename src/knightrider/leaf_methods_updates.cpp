@@ -79,8 +79,10 @@ void CAudibleVehicleTurbo::Unk0x004ff3b0(int p_unused)
 void CAudibleVehicleTurbo::Unk0x004ff400(int p_value)
 {
     if (m_on) {
-        SOUNDS->Sound(m_sound)->Unk0x30(p_value);
-        SOUNDS->Sound(m_blowSound)->Unk0x30(p_value);
+        int sound = m_sound;
+        SOUNDS->m_sounds[sound]->Unk0x30(p_value);
+        int blowSound = m_blowSound;
+        SOUNDS->m_sounds[blowSound]->Unk0x30(p_value);
     }
 }
 
@@ -88,8 +90,10 @@ void CAudibleVehicleTurbo::Unk0x004ff400(int p_value)
 void CAudibleVehicleTurbo::Unk0x004ff440(int p_value)
 {
     if (m_on) {
-        SOUNDS->Sound(m_sound)->Unk0x3c(p_value);
-        SOUNDS->Sound(m_blowSound)->Unk0x3c(p_value);
+        int sound = m_sound;
+        SOUNDS->m_sounds[sound]->Unk0x3c(p_value);
+        int blowSound = m_blowSound;
+        SOUNDS->m_sounds[blowSound]->Unk0x3c(p_value);
     }
 }
 
@@ -97,8 +101,10 @@ void CAudibleVehicleTurbo::Unk0x004ff440(int p_value)
 void CAudibleVehicleTurbo::Unk0x004ff480(int p_first, int p_second)
 {
     if (m_on) {
-        SOUNDS->Sound(m_sound)->Unk0x38(p_first, p_second);
-        SOUNDS->Sound(m_blowSound)->Unk0x38(p_first, p_second);
+        int sound = m_sound;
+        SOUNDS->m_sounds[sound]->Unk0x38(p_first, p_second);
+        int blowSound = m_blowSound;
+        SOUNDS->m_sounds[blowSound]->Unk0x38(p_first, p_second);
     }
 }
 
