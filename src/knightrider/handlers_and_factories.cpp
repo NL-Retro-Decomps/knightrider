@@ -178,21 +178,32 @@ void CUnk0x0042d7d0::Unk0x0042d7d0(int p_unk)
     ((CUnkStoppingSound*) g_unk0x0065b5f4)->Unk0x004d3000(0xbf800000, 0xbf800000, -1.0f);
 }
 
-struct CUnkIndexedItem {
+// As in race_chunk_construction.cpp and chunk_system_end.cpp, with only what is used here.
+class CDaviRaceChunk {
+public:
     int m_unk0x00;
-    int m_unk0x04; // 0x04
+    int m_index; // 0x04
 };
 
-struct CUnkIndexedRow {
+class CDaviRaceChunkSystem {
+public:
     char m_unk0x00[0x08];
-    CUnkIndexedItem** m_unk0x08; // 0x08
+    CDaviRaceChunk** m_chunks; // 0x08
 };
 
+class CKittVehicle {
+public:
+    CDaviRaceChunk* Unk0x00430e10(CDaviRaceChunkSystem* p_system, const float* p_point, int* p_index);
+};
+
+// The chunk that is closest to a point, and its number. It does not use its object, but 0x00430930 calls it as a method and
+// uses the chunk that it gives. That these are the race chunks is STRONGLY SUPPORTED (see kitt_target_guiding.cpp).
 // FUNCTION: KNIGHTRIDER 0x00430e10
-void __stdcall Unk0x00430e10(CUnkIndexedRow* p_row, const float* p_point, int* p_value)
+CDaviRaceChunk* CKittVehicle::Unk0x00430e10(CDaviRaceChunkSystem* p_system, const float* p_point, int* p_index)
 {
-    int index = ((CUnkNearestList*) p_row)->Unk0x004ae1c0(p_point);
-    *p_value = p_row->m_unk0x08[index]->m_unk0x04;
+    CDaviRaceChunk* chunk = p_system->m_chunks[((CUnkNearestList*) p_system)->Unk0x004ae1c0(p_point)];
+    *p_index = chunk->m_index;
+    return chunk;
 }
 
 class CUnk0x00531f80 {

@@ -461,9 +461,11 @@ float CUnkGauge::Unk0x0042f260() const
     return 0.0f;
 }
 
-struct CUnkSpotSeeker {
+// As in race_chunk_construction.cpp, with only what is used here.
+class CDaviRaceChunk {
+public:
     int m_unk0x00;
-    int m_id;          // 0x04
+    int m_index;       // 0x04
     float m_point[3];  // 0x08
 };
 
@@ -474,14 +476,20 @@ struct CUnkFoundSpot {
     float m_point[3]; // 0x24
 };
 
-// The point of the closest spot that belongs to the seeker, or the seeker's own.
+class CKittVehicle {
+public:
+    const float* Unk0x00430de0(const CDaviRaceChunk* p_chunk);
+};
+
+// The point of the closest spot that belongs to the chunk, or the chunk's own. It does not use its object, but 0x00430930
+// calls it as a method. That it is a race chunk is STRONGLY SUPPORTED (see kitt_target_guiding.cpp).
 // FUNCTION: KNIGHTRIDER 0x00430de0
-const float* __stdcall Unk0x00430de0(const CUnkSpotSeeker* p_seeker)
+const float* CKittVehicle::Unk0x00430de0(const CDaviRaceChunk* p_chunk)
 {
     CUnkFoundSpot* spot = reinterpret_cast<CUnkFoundSpot*>(
-        reinterpret_cast<const CUnkSpots*>(p_seeker)->Unk0x004ad2b0(p_seeker->m_point, -1));
-    if (spot && spot->m_id == p_seeker->m_id) {
+        reinterpret_cast<const CUnkSpots*>(p_chunk)->Unk0x004ad2b0(p_chunk->m_point, -1));
+    if (spot && spot->m_id == p_chunk->m_index) {
         return spot->m_point;
     }
-    return p_seeker->m_point;
+    return p_chunk->m_point;
 }
