@@ -33,7 +33,7 @@ struct CUnkAdapterSystem {
 
 class CVehicleParticleSystemDirector : public CDaviRC {
 public:
-    CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_vehicle); // counted_pair_copies.cpp
+    CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_adapter); // counted_pair_copies.cpp
 
     char m_unk0x08[0x10 - 0x08];
 };
