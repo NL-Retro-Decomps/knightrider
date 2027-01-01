@@ -38,7 +38,7 @@ class CUnk0x004dd880 {
 public:
     float Unk0x004dd880(int p_unk);
     int Unk0x004dd8b0(int p_unk);
-    int Unk0x004dd8e0(int p_unk);
+    bool Unk0x004dd8e0(int p_unk);
 };
 
 class CUnk0x004844c0 {
@@ -87,7 +87,7 @@ void CUnk0x004d4790::Unk0x004d4600(CDaviIniFile* p_file, const DaviString& p_fol
         DaviString path =
             reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(file, p_folder);
         type.Path() = path;
-        type.m_unk0x00 = static_cast<char>(Numbers(section, i)->Unk0x004dd8e0(2));
+        type.m_unk0x00 = Numbers(section, i)->Unk0x004dd8e0(2);
         type.m_unk0x14 = Numbers(section, i)->Unk0x004dd8b0(3);
         type.m_unk0x18 = Numbers(section, i)->Unk0x004dd8b0(4);
         CUnk0x004dd880* entry = Numbers(section, i);
