@@ -141,7 +141,7 @@ public:
     void Unk0x004d14a0(); // physics_world_report.cpp
 };
 
-// The physics of a level, the same object as CUnkPointSource in game_level_constructor.cpp, which has its members.
+// The physics of a level, the same object as CPhysicalWorldManager: physical_world_making.cpp has its members.
 class CUnkPointSource {
 public:
     virtual void V00();
