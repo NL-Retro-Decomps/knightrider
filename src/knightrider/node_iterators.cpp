@@ -63,20 +63,13 @@ public:
     CDaviNiObjectIterator() {}
     virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk) = 0;
     virtual ~CDaviNiObjectIterator() {}
-    virtual void Unk0x00489910(void* p_node);
+    virtual void Unk0x00489910(void* p_node); // node_iterator_step.cpp
 
     CUnkFoundRow m_found; // 0x04
 };
 
 // VTABLE: KNIGHTRIDER 0x0060e5e0
 // class CDaviNiObjectIterator
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00489910
-void CDaviNiObjectIterator::Unk0x00489910(void* p_node)
-{
-}
-#pragma auto_inline(on)
 
 // Shared with the other iterators.
 // SYNTHETIC: KNIGHTRIDER 0x004c0280

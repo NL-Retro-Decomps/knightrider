@@ -4310,18 +4310,11 @@ struct CUnkDrivenHolder {
 class CUnkGearShifter {
 public:
     void Unk0x00433080(int p_time);
-    void Unk0x00433180(int p_gear, float p_difference, int p_time);
+    void Unk0x00433180(int p_gear, float p_difference, int p_time); // reverse_shifting.cpp
 
     char m_unk0x00[0x28];
     CUnkDrivenHolder* m_holder; // 0x28
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00433180
-void CUnkGearShifter::Unk0x00433180(int p_gear, float p_difference, int p_time)
-{
-}
-#pragma auto_inline(on)
 
 // Does not match yet: the original keeps the difference in the argument's place on the stack.
 // FUNCTION: KNIGHTRIDER 0x00433080

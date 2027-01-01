@@ -36,7 +36,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4;
 class CDaviGameObjectCinematicDirector {
 public:
     void Unk0x00420210(CUnkOwner* p_owner);
-    void Unk0x004206e0(CUnkOwner* p_owner);
+    void Unk0x004206e0(CUnkOwner* p_owner); // director_listening.cpp
 
     char m_unk0x00[0xc4];
     CUnkListeners** m_shots; // 0xc4
@@ -44,13 +44,6 @@ public:
     int m_shot;     // 0xdc
     int m_nextShot; // 0xe0
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004206e0
-void CDaviGameObjectCinematicDirector::Unk0x004206e0(CUnkOwner* p_owner)
-{
-}
-#pragma auto_inline(on)
 
 // Goes on with the shot that plays; at a change the old shot is ended and the new one started.
 // FUNCTION: KNIGHTRIDER 0x00420210
