@@ -349,7 +349,7 @@ class CUnkListedCar;
 
 class CUnkCarMaker {
 public:
-    void Unk0x0051fb80(void* p_unk, void* p_object);
+    void* Unk0x0051fb80(void* p_unk, void* p_object); // cheap_traffic_vehicle_making.cpp
 };
 
 class CUnk0x004b5270 {
@@ -361,13 +361,6 @@ struct CUnkMakingWorld {
     char m_unk0x00[0x0c];
     CUnk0x004b5270* m_types; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0051fb80
-void CUnkCarMaker::Unk0x0051fb80(void* p_unk, void* p_object)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0051fa80
 void Unk0x0051fa80(void* p_unk, CUnkMakingWorld* p_world)
