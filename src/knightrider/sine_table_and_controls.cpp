@@ -1,4 +1,5 @@
-// A table of sines, the brakes of a controller and two getters of a body's vectors. The names are ours.
+// A table of sines, the brakes of a controller and two getters of a body's vectors. CDaviGameObjectWater is the game's
+// name (from its RTTI), the others are ours.
 
 #include <math.h>
 
@@ -9,8 +10,15 @@ bool g_unk0x0065c39c;
 // GLOBAL: KNIGHTRIDER 0x0065bdc4
 float g_unk0x0065bdc4[360];
 
+// The whole class is in davi_game_object_water.h.
+class CDaviGameObjectWater {
+public:
+    void Unk0x0052c210();
+};
+
+// Fills the table of sines once. It does not use its object, but the constructor of the water (0x0052c100) gives it one.
 // FUNCTION: KNIGHTRIDER 0x0052c210
-void Unk0x0052c210()
+void CDaviGameObjectWater::Unk0x0052c210()
 {
     if (!g_unk0x0065c39c) {
         for (int i = 0; i < 360; i++) {
