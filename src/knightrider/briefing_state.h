@@ -17,7 +17,8 @@ public:
     virtual ~CAppGameState();
 
     CDaviRCPtr<CDaviGameState> m_parent; // 0x08: as in submission_state.h
-    char m_unk0x0c[0x15 - 0x0c];
+    char m_unk0x0c[0x14 - 0x0c];
+    bool m_finished; // 0x14
     bool m_unk0x15; // 0x15
     char m_unk0x16[0x2c - 0x16];
 };
@@ -97,18 +98,26 @@ public:
     CAppGameStateBriefing(CAppGameStateGame* p_game, int p_count);
     virtual ~CAppGameStateBriefing(); // game_state_row_destructor.cpp
 
+    void Unk0x0040ba10(CUnkPlayStep* p_step);
+    void Unk0x0040bdb0(CUnkPlayStep* p_step);
     void Unk0x0040c1d0(CUnkPlayStep* p_step);
     void Unk0x0040ce70(CUnkPlayStep* p_step);
     void Unk0x0040cff0(CUnkPlayStep* p_step);
     void Unk0x0040d180(CUnkPlayStep* p_step);
+    void Unk0x0040d380(CUnkPlayStep* p_step);
     void Unk0x0040d6a0(CUnkDriverNumbers& p_numbers, CUnkPlayStep* p_step);
     void Unk0x0040d820(CUnkPlayStep* p_step, bool p_stop);
     void Unk0x0040d9e0(CUnkPlayStep* p_step);
 
     static CUnkTables* Tables(CUnkPlayStep* p_step) { return &p_step->m_app->m_setup->m_tables; }
 
-    // The state that holds this one is the submission; twice the same, with the pointer released differently.
+    // The state that holds this one is the submission; three times the same, with the pointer released differently.
     CUnkReleased* Parent() const { return reinterpret_cast<CUnkReleased*>(m_parent.m_object); }
+    CDaviRCPtr<CDaviGameState> ParentCopy() const { return m_parent; }
+    CAppGameStateSubmission* Submission() const
+    {
+        return dynamic_cast<CAppGameStateSubmission*>(ParentCopy().Get());
+    }
     CUnkParentInPlace ParentInPlace() const { return CUnkParentInPlace(Parent()); }
     CAppGameStateSubmission* SubmissionInPlace() const
     {
