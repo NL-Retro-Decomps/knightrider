@@ -181,24 +181,21 @@ CUnkOptionKeys::CUnkOptionKeys()
 }
 
 struct CUnkThreeChoices {
+    void Clear()
+    {
+        for (int i = 0; i < 3; i++) {
+            m_values[i] = -1;
+        }
+    }
     void Reset(int p_first, int p_second, int p_third)
     {
         Clear();
-        m_first = p_first;
-        m_second = p_second;
-        m_third = p_third;
+        m_values[0] = p_first;
+        m_values[1] = p_second;
+        m_values[2] = p_third;
     }
 
-    void Clear()
-    {
-        m_first = -1;
-        m_second = -1;
-        m_third = -1;
-    }
-
-    int m_first;
-    int m_second;
-    int m_third;
+    int m_values[3];
 };
 
 // VTABLE: KNIGHTRIDER 0x006166dc
@@ -227,9 +224,8 @@ CGeneralOptions::CGeneralOptions()
     : m_unk0x9c(0), m_unk0xa0(1), m_unk0xa4(100), m_unk0xa8(75), m_unk0xac(75), m_unk0xb0(1), m_unk0xb4(0),
       m_unk0xb8(5), m_unk0xbc(1), m_unk0xc0(0), m_unk0xc4(""), m_unk0xc8(50)
 {
-    CUnkThreeChoices& choices = m_unk0x08;
-    choices.Clear();
-    choices.m_first = 3;
-    choices.m_second = 5;
-    choices.m_third = -1;
+    m_unk0x08.Clear();
+    m_unk0x08.m_values[0] = 3;
+    m_unk0x08.m_values[1] = 5;
+    m_unk0x08.m_values[2] = -1;
 }

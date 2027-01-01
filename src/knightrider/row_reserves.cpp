@@ -44,8 +44,27 @@ struct CUnkModifierRow : public CUnkRowTag {
     char m_flag;         // 0x08
 };
 
+// A counted pointer that lets go through a call of Release (0x00401c40). The pointer to the member LIKELY only serves the
+// match: it keeps the compiler from putting the function in place.
+struct CUnkCalledRef {
+    CUnkCalledRef(const CUnkCalledRef& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkCalledRef()
+    {
+        if (m_object) {
+            (m_object->*(&CDaviRC::Release))();
+        }
+    }
+
+    CDaviRC* m_object;
+};
+
 struct CUnkChunkRow : public CUnkRowTag {
-    CDaviRCPtr<CDaviRC> m_first;  // 0x00
+    CUnkCalledRef m_first;        // 0x00
     CDaviRCPtr<CDaviRC> m_second; // 0x04
 };
 
@@ -83,7 +102,6 @@ public:
     int m_capacity; // 0x08
 };
 
-// Does not match yet: the release of the first pointer is put in place; the original calls it.
 // FUNCTION: KNIGHTRIDER 0x004b4030
 void CUnkChunkRows::Unk0x004b4030(int p_capacity)
 {

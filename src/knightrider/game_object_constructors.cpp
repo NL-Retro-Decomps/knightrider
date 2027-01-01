@@ -138,6 +138,16 @@ CGOMine::CGOMine(void* p_name, void* p_type)
 // SYNTHETIC: KNIGHTRIDER 0x00423bd0
 // CGOMine::`scalar deleting destructor'
 
+// Lets go through a call of Release (0x00401c40). The pointer to the member LIKELY only serves the match: it keeps the
+// compiler from putting the function in place.
+static inline void ClearByCall(CDaviRCPtr<CDaviRC>& p_pointer)
+{
+    if (p_pointer.Get()) {
+        (p_pointer.Get()->*(&CDaviRC::Release))();
+    }
+    p_pointer.Clear();
+}
+
 class CGOCustomTrafficController : public CDaviGameObject {
 public:
     CGOCustomTrafficController(void* p_name, void* p_type);
@@ -161,5 +171,5 @@ CGOCustomTrafficController::CGOCustomTrafficController(void* p_name, void* p_typ
       m_unk0xdc(10), m_unk0xe8(-1), m_unk0xf0(1)
 {
     m_unk0xe0 = 0;
-    m_unk0xe4 = 0;
+    ClearByCall(m_unk0xe4);
 }
