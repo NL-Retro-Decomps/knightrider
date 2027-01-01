@@ -395,7 +395,9 @@ bool CUnkWheels::Unk0x004c5d80()
     return above == count;
 }
 
-struct CUnkLevelled {
+// The steering angle goes through the slots at 0x4c and 0x50. STRONGLY SUPPORTED by CPhysicalRayController, whose slot
+// at 0x4c (0x005f7210) turns the axles of a number of wheels with it, one by one.
+struct CUnkSteeredWheels {
     virtual void Unk0x00();
     virtual void Unk0x04();
     virtual void Unk0x08();
@@ -415,27 +417,27 @@ struct CUnkLevelled {
     virtual void Unk0x40();
     virtual void Unk0x44();
     virtual void Unk0x48();
-    virtual void Unk0x4c(int p_level);
-    virtual void Unk0x50(int p_level);
+    virtual void Unk0x4c(float p_steering);
+    virtual void Unk0x50(float p_steering);
 };
 
-class CUnkLevelOwner {
+class CUnkSteeredVehicle {
 public:
-    void Unk0x004ce420(int p_level, int p_unk);
+    void Unk0x004ce420(float p_steering, bool p_unk);
 
     char m_unk0x00[0xc4];
-    CUnkLevelled* m_levelled; // 0xc4
+    CUnkSteeredWheels* m_system; // 0xc4
     char m_unk0xc8[0x15c - 0xc8];
-    int m_level; // 0x15c
+    float m_steering; // 0x15c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004ce420
-void CUnkLevelOwner::Unk0x004ce420(int p_level, int p_unk)
+void CUnkSteeredVehicle::Unk0x004ce420(float p_steering, bool p_unk)
 {
-    m_level = p_level;
-    m_levelled->Unk0x4c(p_level);
-    m_levelled->Unk0x50(m_level);
-    m_levelled->Unk0x3c();
+    m_steering = p_steering;
+    m_system->Unk0x4c(p_steering);
+    m_system->Unk0x50(m_steering);
+    m_system->Unk0x3c();
 }
 
 struct CUnkPlayedSound {

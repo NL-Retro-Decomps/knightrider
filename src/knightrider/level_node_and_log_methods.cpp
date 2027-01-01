@@ -393,7 +393,7 @@ public:
     void Unk0x004c0f60(int p_unk0, int p_unk1);
 
     char m_unk0x00[0x14];
-    class CUnkForwardedBody* m_body; // 0x14
+    class CPhysicalVehicle* m_body; // 0x14
 };
 
 struct CUnkForceVector {
@@ -440,9 +440,10 @@ public:
     void Unk0x004d25a0(CUnkSlotSource* p_source); // leaf_methods_three.cpp
 };
 
-class CUnkForwardedBody {
+// The vehicle of the physics; CPhysicalVehicle is the game's name (from its RTTI).
+class CPhysicalVehicle {
 public:
-    void Unk0x004cdff0(int p_unk0, int p_unk1);
+    void Unk0x004cdff0(int p_unk0, int p_unk1); // physvehicle_driving.cpp
     void Unk0x004ccba0(int p_unk);
 
     char m_unk0x00[0x44];
@@ -456,7 +457,7 @@ public:
 
 // The forces of every maker are added up; one time without any is handed on too.
 // FUNCTION: KNIGHTRIDER 0x004ccba0
-void CUnkForwardedBody::Unk0x004ccba0(int p_unk)
+void CPhysicalVehicle::Unk0x004ccba0(int p_unk)
 {
     CUnkForceState total;
     bool any = false;
