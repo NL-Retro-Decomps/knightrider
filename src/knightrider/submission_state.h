@@ -5,9 +5,10 @@
 // CAppGameStateGame, CAppGameStatePlaying, CAppGameStateBriefing, CAppMissionCompiler, CVehicle and CKittVehicle are
 // the game's names (from its RTTI); the other names are ours.
 //
-// Only for the submission_*.cpp files. The DAVI_RC_CALLS macros and SUBMISSION_ENDS_POINTERS give the same classes
-// other bodies in each of them, as the original needs. Not together with fixed_record.h or form_texts.h, which describe
-// some of the same classes in another way.
+// Only for the submission_*.cpp files and, through briefing_state.h, for the briefing_*.cpp files and
+// loading_mission_vehicles.cpp. The DAVI_RC_CALLS macros and SUBMISSION_ENDS_POINTERS give the same classes other
+// bodies in each of them, as the original needs. Not together with fixed_record.h or form_texts.h, which describe some
+// of the same classes in another way.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -106,6 +107,11 @@ public:
     unsigned int Unk0x00556ea0();   // fixed_property.cpp: how many
 };
 
+class CFixedPropFloatList {
+public:
+    float Unk0x0043f4d0(int p_index); // fixed_property.cpp
+};
+
 // A row of one of the tables of the game. Each table has rows of its own shape.
 class CUnkMissionData : public CDaviRC {};
 
@@ -126,9 +132,12 @@ struct CUnkMissionRow {
 struct CUnkPartRow {
     char m_unk0x00[0x24];
     CFixedPropIntList* m_briefings; // 0x24
-    char m_unk0x28[0x2c - 0x28];
-    CFixedPropIntList* m_speeches; // 0x2c
-    char m_unk0x30[0x40 - 0x30];
+    CFixedPropFloatList* m_waits;   // 0x28: how long to wait before each briefing (0x0040cff0)
+    CFixedPropIntList* m_speeches;  // 0x2c
+    char m_unk0x30[0x34 - 0x30];
+    CUnk0x00530cd0* m_lastWait; // 0x34: how long to wait in the sixth step of the briefing (0x0040ce70)
+    char m_unk0x38[0x3c - 0x38];
+    CFixedPropIntList* m_vehicles; // 0x3c: STRONGLY SUPPORTED, 0x0040f920 makes the vehicles of these numbers
     CUnk0x00530cd0* m_score; // 0x40
     CUnk0x00530cd0* m_bonus; // 0x44
     char m_unk0x48[0x4c - 0x48];
@@ -169,7 +178,9 @@ struct CUnkTables {
     CUnk0x0043fc80* m_parts;    // 0x1c
     char m_unk0x20[0x30 - 0x20];
     CUnk0x0043fc80* m_speeches; // 0x30
-    char m_unk0x34[0x5c - 0x34];
+    char m_unk0x34[0x38 - 0x34];
+    CUnk0x0043fc80* m_vehicles; // 0x38: as m_vehicles of CUnkPartRow
+    char m_unk0x3c[0x5c - 0x3c];
     CUnk0x0043fc80* m_levels;  // 0x5c
     CUnk0x0043fc80* m_bonuses; // 0x60
 };
