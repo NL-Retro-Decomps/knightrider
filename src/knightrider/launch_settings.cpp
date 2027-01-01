@@ -146,9 +146,11 @@ public:
     T* m_object;
 };
 
+// The settings of a placeholder. The same object is CUnkReplaceSettings in placeholder_replacing.cpp, which uses it,
+// and in level_node_and_log_methods.cpp, which has the constructor.
 class CUnk0x004bcb50 {
 public:
-    void Unk0x004bcb50(CUnkRefObject* p_object, CDaviIniFile* p_file, CDaviIniFile* p_geometry);
+    void Unk0x004bcb50(CUnkRefObject* p_object, CDaviIniFile* p_file, CDaviRC* p_geometry);
 
     bool m_copyTransform;               // 0x00
     bool m_childrenOnly;                // 0x01
@@ -157,11 +159,11 @@ public:
     DaviString m_objectName;            // 0x0c
     CUnkPointer<CUnkRefObject> m_object; // 0x10
     CUnkPointer<CUnkRefObject> m_unk0x14; // 0x14
-    CUnkPointer<CDaviIniFile> m_geometry; // 0x18
+    CUnkPointer<CDaviRC> m_geometry;      // 0x18: the geometry cache (CDaviNiGeometryCache)
 };
 
 // FUNCTION: KNIGHTRIDER 0x004bcb50
-void CUnk0x004bcb50::Unk0x004bcb50(CUnkRefObject* p_object, CDaviIniFile* p_file, CDaviIniFile* p_geometry)
+void CUnk0x004bcb50::Unk0x004bcb50(CUnkRefObject* p_object, CDaviIniFile* p_file, CDaviRC* p_geometry)
 {
     CDaviSettingCategory* category = reinterpret_cast<CDaviSettingList*>(p_file)->Unk0x004dc210("Replace");
     bool share = category->Unk0x004dca10("ShareGeometry", "1")->Unk0x004dd850().ToBool(true);

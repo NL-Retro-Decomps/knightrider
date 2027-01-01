@@ -205,9 +205,11 @@ void CUnkFollowedBody::Unk0x004b9fd0()
     }
 }
 
-class CUnkThreeTexts {
+// The settings of a placeholder. The same class is in placeholder_replacing.cpp, with names for the members, and
+// 0x004bcb50 in launch_settings.cpp reads them (there CUnk0x004bcb50).
+class CUnkReplaceSettings {
 public:
-    CUnkThreeTexts();
+    CUnkReplaceSettings();
 
     bool m_unk0x00;
     bool m_unk0x01;
@@ -220,7 +222,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004bccd0
-CUnkThreeTexts::CUnkThreeTexts() : m_unk0x00(true), m_unk0x01(false), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
+CUnkReplaceSettings::CUnkReplaceSettings() : m_unk0x00(true), m_unk0x01(false), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0)
 {
 }
 
