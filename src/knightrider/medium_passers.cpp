@@ -113,7 +113,7 @@ public:
     void Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file); // leaf_methods_three.cpp
 };
 
-class CUnkParticleSource {
+class CEffectParticleSystemSettings {
 public:
     void Unk0x004f7280(int p_unk, CDaviIniFile* p_file); // effect_updates.cpp
 };
@@ -138,7 +138,7 @@ void CUnkParticleReader::Unk0x004f72b0(void* p_unk, CDaviIniFile* p_file, int p_
     reinterpret_cast<CUnkLaunchPads*>(this)->Unk0x004f64e0(p_unk, p_file);
     reinterpret_cast<CUnkParticleColors*>(this)->Unk0x004f6e10(p_unk, p_file);
     reinterpret_cast<CUnkJitterOwner*>(this)->Unk0x004f6ed0(reinterpret_cast<int>(p_unk), p_file);
-    reinterpret_cast<CUnkParticleSource*>(this)->Unk0x004f7280(reinterpret_cast<int>(p_unk), p_file);
+    reinterpret_cast<CEffectParticleSystemSettings*>(this)->Unk0x004f7280(reinterpret_cast<int>(p_unk), p_file);
     Unk0x004f7090(p_unk, p_file, p_last);
     reinterpret_cast<CUnkGoalHolder*>(this)->Unk0x004f7040(reinterpret_cast<int>(p_unk), reinterpret_cast<int>(p_file));
 }

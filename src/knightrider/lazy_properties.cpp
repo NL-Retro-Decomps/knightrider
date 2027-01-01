@@ -152,17 +152,22 @@ CUnkPropertyB* CUnkPropertyOwnerB::Unk0x004e48d0()
     return m_unk0x58;
 }
 
-// The same, in a class that keeps the property elsewhere.
-class CUnkOtherPropertyOwnerB {
+// The name is the game's (from its RTTI); its other functions and members are in particle_picture_properties.cpp.
+class CEffectParticleNiCache {
 public:
+    CUnkPropertyA* Unk0x004f2470();
     CUnkPropertyB* Unk0x004f2510();
+    CUnkPropertyC* Unk0x004f2970();
 
-    char m_unk0x00[0x10];
+    char m_unk0x00[0x0c];
+    CUnkNiPointer<CUnkPropertyA> m_unk0x0c; // 0x0c
     CUnkNiPointer<CUnkPropertyB> m_unk0x10; // 0x10
+    char m_unk0x14[0x54 - 0x14];
+    CUnkNiPointer<CUnkPropertyC> m_unk0x54; // 0x54
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f2510
-CUnkPropertyB* CUnkOtherPropertyOwnerB::Unk0x004f2510()
+CUnkPropertyB* CEffectParticleNiCache::Unk0x004f2510()
 {
     if (!m_unk0x10) {
         m_unk0x10 = new CUnkPropertyB;
@@ -191,35 +196,19 @@ CUnkPropertyA* CUnkPropertyOwnerA::Unk0x004e4830()
     return m_unk0x54;
 }
 
-class CUnkOtherPropertyOwnerA {
-public:
-    CUnkPropertyA* Unk0x004f2470();
-
-    char m_unk0x00[0xc];
-    CUnkNiPointer<CUnkPropertyA> m_unk0xc; // 0xc
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f2470
-CUnkPropertyA* CUnkOtherPropertyOwnerA::Unk0x004f2470()
+CUnkPropertyA* CEffectParticleNiCache::Unk0x004f2470()
 {
-    if (!m_unk0xc) {
-        m_unk0xc = new CUnkPropertyA;
-        m_unk0xc->m_flags &= ~2;
-        m_unk0xc->m_flags |= 1;
+    if (!m_unk0x0c) {
+        m_unk0x0c = new CUnkPropertyA;
+        m_unk0x0c->m_flags &= ~2;
+        m_unk0x0c->m_flags |= 1;
     }
-    return m_unk0xc;
+    return m_unk0x0c;
 }
 
-class CUnkPropertyOwnerC {
-public:
-    CUnkPropertyC* Unk0x004f2970();
-
-    char m_unk0x00[0x54];
-    CUnkNiPointer<CUnkPropertyC> m_unk0x54; // 0x54
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f2970
-CUnkPropertyC* CUnkPropertyOwnerC::Unk0x004f2970()
+CUnkPropertyC* CEffectParticleNiCache::Unk0x004f2970()
 {
     if (!m_unk0x54) {
         m_unk0x54 = new CUnkPropertyC;

@@ -1,8 +1,10 @@
 // Functions that read the settings of effects and of the vehicle's forces. The setting names are the
-// program's texts; the names of the classes, functions and members are ours.
+// program's texts and CEffectParticleLaunchPadSettings is its name too (from its RTTI); the names of the other classes,
+// of the functions and of the members are ours.
 
 #include "davi_setting.h"
 #include "ini_file.h"
+#include "launch_pad_settings.h"
 
 #include <string.h>
 
@@ -25,22 +27,8 @@ static inline float ToRadians(float p_angle)
     return p_angle * (3.1415927f / 180.0f);
 }
 
-class CUnk0x004f1220 {
-public:
-    void Unk0x004f1220(IniSection* p_section);
-
-    char m_unk0x00[8];
-    int m_shape;       // 0x08
-    float m_minZ;      // 0x0c
-    float m_maxZ;      // 0x10
-    float m_minY;      // 0x14
-    float m_maxY;      // 0x18
-    float m_minRadius; // 0x1c
-    float m_maxRadius; // 0x20
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f1220
-void CUnk0x004f1220::Unk0x004f1220(IniSection* p_section)
+void CEffectParticleLaunchPadSettings::Unk0x004f1220(IniSection* p_section)
 {
     m_shape = Unk0x004f11d0(p_section->ReadString("LaunchShape", Unk0x004f11b0(m_shape)));
     m_minZ = ToRadians(p_section->GetFloat("LaunchAngleFromZMin", ToDegrees(m_minZ)));
