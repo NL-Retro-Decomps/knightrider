@@ -7,11 +7,6 @@
 
 #pragma auto_inline(off)
 
-struct CUnkTableName {
-    char m_unk0x00[0x18];
-    DaviString m_name; // 0x18
-};
-
 struct CUnkTableItem {
     char m_unk0x00[0x14];
     int m_value; // 0x14
@@ -20,28 +15,18 @@ struct CUnkTableItem {
 
 class CUnk0x0048d0d0 {
 public:
-    void Unk0x0048d0d0(int p_unk); // form_sound_texts.cpp
+    void Unk0x0048d0d0(int p_unk); // trivial_methods.cpp: sets a value of the item
 };
 
 class CUnkNameTable {
 public:
-    void Unk0x00517ca0(const DaviString& p_name, int p_value);
+    void Unk0x00517ca0(int p_value, const DaviString& p_name);
     int Unk0x00517d10(const DaviString& p_name);
-
-    int Find(const DaviString& p_name) const
-    {
-        for (int i = 0; i < m_nameCount; i++) {
-            if (!_strcmpi(m_names[i]->m_name.Text(), p_name.Text())) {
-                return i;
-            }
-        }
-        return -1;
-    }
 
     int Seek(const DaviString& p_name) const
     {
         for (int i = 0; i < m_nameCount; i++) {
-            if (!_strcmpi(p_name.Text(), m_names[i]->m_name.Text())) {
+            if (p_name.CompareNoCase(m_names[i]) == 0) {
                 return i;
             }
         }
@@ -52,23 +37,28 @@ public:
     CUnkTableItem** m_items; // 0x0c
     int m_itemCount;         // 0x10
     char m_unk0x14[4];
-    CUnkTableName** m_names; // 0x18
+    DaviString* m_names;     // 0x18
     int m_nameCount;         // 0x1c
 };
 
+// Hands p_value to every item with this name. Capitals do not count in a name.
+// The comparison is written out here: with CompareNoCase, as in Seek, the function does not match.
 // FUNCTION: KNIGHTRIDER 0x00517ca0
-void CUnkNameTable::Unk0x00517ca0(const DaviString& p_name, int p_value)
+void CUnkNameTable::Unk0x00517ca0(int p_value, const DaviString& p_name)
 {
-    int name = Find(p_name);
-    if (name != -1) {
-        for (int i = 0; i < m_itemCount; i++) {
-            if (m_items[i]->m_name == name) {
-                reinterpret_cast<CUnk0x0048d0d0*>(m_items[i])->Unk0x0048d0d0(p_value);
+    for (int name = 0; name < m_nameCount; name++) {
+        if (!_strcmpi(m_names[name].Text(), p_name.Text())) {
+            for (int i = 0; i < m_itemCount; i++) {
+                if (m_items[i]->m_name == name) {
+                    reinterpret_cast<CUnk0x0048d0d0*>(m_items[i])->Unk0x0048d0d0(p_value);
+                }
             }
+            return;
         }
     }
 }
 
+// The value of the first item with this name, or 3 without one. CompareNoCase in Seek was found by trying.
 // FUNCTION: KNIGHTRIDER 0x00517d10
 int CUnkNameTable::Unk0x00517d10(const DaviString& p_name)
 {
