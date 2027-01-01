@@ -97,7 +97,7 @@ struct CUnkMarkerSettings {
 // VTABLE: KNIGHTRIDER 0x0060f218
 class CGOPopUpMarker : public CDaviGameObject {
 public:
-    CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type);
+    CGOPopUpMarker(const DaviString& p_name, CGOPopUpMarkerType* p_type);
 
     CUnkMarkerSettings m_settings; // 0xc4
     int m_unk0xe0;
@@ -110,7 +110,7 @@ public:
 // CGOPopUpMarker::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x00425030
-CGOPopUpMarker::CGOPopUpMarker(void* p_name, CGOPopUpMarkerType* p_type)
-    : CDaviGameObject(p_name, p_type), m_unk0xe0(0), m_unk0xe4(false)
+CGOPopUpMarker::CGOPopUpMarker(const DaviString& p_name, CGOPopUpMarkerType* p_type)
+    : CDaviGameObject(const_cast<DaviString*>(&p_name), p_type), m_unk0xe0(0), m_unk0xe4(false)
 {
 }

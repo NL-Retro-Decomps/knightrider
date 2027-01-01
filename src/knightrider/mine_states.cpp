@@ -224,12 +224,12 @@ public:
     virtual bool Unk0x40();
 
     void Unk0x00423d30(int p_state);
-    void Unk0x00424280(CUnkMineContact* p_contact);
-    void Unk0x004244d0(CUnkMineContact* p_contact);
+    void Unk0x00424280(CUnkMineContact* p_contact); // mine_target_lookup.cpp
+    void Unk0x004244d0(CUnkMineContact* p_contact); // mine_target_lookup.cpp
     void Unk0x00424c90(CUnkMineEvent* p_event);
     void Unk0x00424720(CUnkMineEvent* p_event);
     void Unk0x004247c0(CUnkMineEvent* p_event);
-    void Unk0x004248b0(void* p_object, float p_time);
+    void Unk0x004248b0(void* p_object, float p_time); // mine_blast_push.cpp
     void Unk0x00424b30(CUnkMineEvent* p_event);
     void Unk0x00424c00(CUnkMineEvent* p_event);
     void Unk0x00424cc0(CUnkMineEvent* p_event);
@@ -390,21 +390,6 @@ void CGOMine::Unk0x00423d30(int p_state)
 {
     m_unk0xd8 = p_state;
     m_unk0x100 = p_state && p_state != 4 && p_state != 3;
-}
-
-// STUB: KNIGHTRIDER 0x00424280
-void CGOMine::Unk0x00424280(CUnkMineContact* p_contact)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004244d0
-void CGOMine::Unk0x004244d0(CUnkMineContact* p_contact)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004248b0
-void CGOMine::Unk0x004248b0(void* p_object, float p_time)
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x004b7510

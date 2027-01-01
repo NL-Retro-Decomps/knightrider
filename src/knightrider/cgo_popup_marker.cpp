@@ -1,15 +1,7 @@
 // CGOPopUpMarker: the game's name (data/classes.tsv). All other names here are ours.
-// The classes hold only what the functions in this file need; the padding lands the members at their offsets.
+// The classes hold only what the function in this file needs; the padding lands the members at their offsets.
 
-// Keeps the call to the empty STUB at 0x004256b0 out of line; /Ob2 would delete it.
-#pragma auto_inline(off)
-
-class CUnkPopUpMarkerList { // name guessed: the object Unk0x4256b0 walks
-public:
-    void* m_unk0x00;
-    void** m_unk0x08; // name guessed: array of items
-    int m_unk0x0c;    // name guessed: item count
-};
+class CUnkPopUpMarkerList; // popup_marker_targets.cpp: the objects that 0x004256b0 goes through
 
 class CUnkPopUpMarkerEvent { // name guessed: the argument of VUnk0x3c
 public:
@@ -25,13 +17,8 @@ public:
     char m_unk0xc4; // name guessed: a flag VUnk0x3c clears
 
     void VUnk0x3c(CUnkPopUpMarkerEvent* p_unk); // name guessed: vtable 0x0060f218 slot 15
-    void Unk0x4256b0(CUnkPopUpMarkerList* p_unk); // name guessed
+    void Unk0x4256b0(CUnkPopUpMarkerList* p_unk); // popup_marker_targets.cpp
 };
-
-// STUB: KNIGHTRIDER 0x004256b0
-void CGOPopUpMarker::Unk0x4256b0(CUnkPopUpMarkerList* p_unk)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00425900
 void CGOPopUpMarker::VUnk0x3c(CUnkPopUpMarkerEvent* p_unk)
