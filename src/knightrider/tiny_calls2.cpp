@@ -1,4 +1,5 @@
-// Small functions that pass on to other functions, second batch. All names are ours.
+// Small functions that pass on to other functions, second batch. CDaviRaceGameObjectVizInfo is the game's name (from its
+// RTTI), the others are ours.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -257,20 +258,20 @@ void __stdcall Unk0x004b07e0(CUnkWordRef p_object, const CUnkFlagWord16* p_sourc
 }
 
 // VTABLE: KNIGHTRIDER 0x0060e860
-// class CUnkMade0x004b0e60
+// class CDaviRaceGameObjectVizInfo
 
-class CUnkMade0x004b0e60 : public CDaviRC {
+class CDaviRaceGameObjectVizInfo : public CDaviRC {
 public:
-    CUnkMade0x004b0e60() : m_id(-1), m_on(false) {}
+    CDaviRaceGameObjectVizInfo() : m_id(-1), m_on(false) {}
 
     int m_id;  // 0x08
     bool m_on; // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b0e60
-CUnkMade0x004b0e60* Unk0x004b0e60()
+CDaviRaceGameObjectVizInfo* Unk0x004b0e60()
 {
-    return new CUnkMade0x004b0e60;
+    return new CDaviRaceGameObjectVizInfo;
 }
 
 struct CUnkSource {
