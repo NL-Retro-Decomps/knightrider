@@ -5,6 +5,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "env_map_modifier.h"
 
 // What the pointers below release. name guessed
 class CUnkCounted {
@@ -39,38 +40,18 @@ CDaviNiDeviceDesc::CDaviNiDeviceDesc()
 // SYNTHETIC: KNIGHTRIDER 0x00485ef0
 // CDaviNiDeviceDesc::`scalar deleting destructor'
 
-// menu_sound_settings.cpp has the constructor.
-class CUnkOpenedText {
-public:
-    CUnkOpenedText() {}
-    CUnkOpenedText(const char* p_path);
-
-    DaviString m_text; // 0x00
-    int m_unk0x04;
-    bool m_unk0x08;
-};
-
 // VTABLE: KNIGHTRIDER 0x00610f58
-class CEnvMapModifier : public CDaviRC {
-public:
-    CEnvMapModifier();
-    CEnvMapModifier(const char* p_path, CDaviRC* p_object, int p_unk0, bool p_unk1, bool p_unk2);
-
-    CUnkOpenedText m_unk0x08;
-    CDaviRCPtr<CUnkCounted> m_unk0x14;
-    int m_unk0x18;
-    bool m_unk0x1c;
-    bool m_unk0x1d;
-};
+// class CEnvMapModifier
 
 CEnvMapModifier::CEnvMapModifier()
 {
 }
 
 // FUNCTION: KNIGHTRIDER 0x0048f1f0
-CEnvMapModifier::CEnvMapModifier(const char* p_path, CDaviRC* p_object, int p_unk0, bool p_unk1, bool p_unk2)
-    : m_unk0x08(p_path), m_unk0x14(reinterpret_cast<CUnkCounted*>(p_object)), m_unk0x18(p_unk0), m_unk0x1c(p_unk1),
-      m_unk0x1d(p_unk2)
+CEnvMapModifier::CEnvMapModifier(
+    const DaviString& p_names, CUnkEnvironmentPicture* p_picture, float p_strength, bool p_follows, bool p_unk0x1d)
+    : m_names(reinterpret_cast<const char*>(&p_names)), m_picture(p_picture), m_strength(p_strength),
+      m_follows(p_follows), m_unk0x1d(p_unk0x1d)
 {
 }
 

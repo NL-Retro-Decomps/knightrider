@@ -412,7 +412,7 @@ class CUnk0x004dd880 {
 public:
     float Unk0x004dd880(int p_unk);
     int Unk0x004dd8b0(int p_unk);
-    int Unk0x004dd8e0(int p_unk);
+    bool Unk0x004dd8e0(int p_unk);
 
     char* m_line;
 };
@@ -485,7 +485,7 @@ int CUnk0x004dd880::Unk0x004dd8b0(int p_unk)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004deb80
-int __cdecl Unk0x004deb80(const char* p_text, char p_separator, int p_unk)
+bool __cdecl Unk0x004deb80(const char* p_text, char p_separator, int p_unk)
 {
     char buffer[101];
     const char* start;
@@ -503,7 +503,7 @@ int __cdecl Unk0x004deb80(const char* p_text, char p_separator, int p_unk)
 }
 
 // FUNCTION: KNIGHTRIDER 0x004dd8e0
-int CUnk0x004dd880::Unk0x004dd8e0(int p_unk)
+bool CUnk0x004dd880::Unk0x004dd8e0(int p_unk)
 {
     const char* value = strchr(m_line + 6, '=') + 1;
     return Unk0x004deb80(value, ',', p_unk);

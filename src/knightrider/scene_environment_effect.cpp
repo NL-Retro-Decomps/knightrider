@@ -4,6 +4,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "env_map_modifier.h"
 
 #include <math.h>
 
@@ -262,24 +263,6 @@ public:
     bool m_exact;      // 0x08
 };
 
-struct CUnkEnvironmentPicture {
-    char m_unk0x00[0x24];
-    bool m_unk0x24; // 0x24
-};
-
-// member_destructors_two.cpp has the constructor, with another description: 0x18 is an int there, but 0x0048f290 loads
-// a float (0x0048f68a), and 0x08 is a CUnkOpenedText, but 0x0048f290 calls 0x004e0130 of CUnkWordCondition on it.
-class CEnvMapModifier : public CDaviRC {
-public:
-    int Unk0x0048f290(NiTextureEffect* p_effect, CUnkTurnedNode* p_node);
-
-    CUnkWordCondition m_names;         // 0x08
-    CUnkEnvironmentPicture* m_picture; // 0x14
-    float m_strength;                  // 0x18
-    bool m_follows;                    // 0x1c
-    bool m_unk0x1d;                    // 0x1d
-};
-
 extern int g_unk0x0065d060; // scene_texture_counting.cpp: the type of NiSourceTexture
 
 inline CUnkEffectPicture* Cast(const void* p_type, CUnkEffectPicture* p_object)
@@ -331,8 +314,8 @@ int CEnvMapModifier::Unk0x0048f290(NiTextureEffect* p_effect, CUnkTurnedNode* p_
     DaviString fileName(picture->m_fileName);
     CUnkSplitPath path(fileName.Text());
     DaviString name(path.m_name);
-    if (m_names.Unk0x004e0130(name)) {
-        p_effect->m_picture.Unk0x00517f80(reinterpret_cast<CUnkPlain*>(m_picture));
+    if (reinterpret_cast<const CUnkWordCondition&>(m_names).Unk0x004e0130(name)) {
+        p_effect->m_picture.Unk0x00517f80(reinterpret_cast<CUnkPlain*>(m_picture.Get()));
         if (m_unk0x1d) {
             p_effect->m_unk0x19c = 1;
         }
