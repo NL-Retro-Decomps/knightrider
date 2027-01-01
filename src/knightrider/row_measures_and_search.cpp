@@ -1,10 +1,12 @@
-// A few calculations and an append of bytes. The names are ours.
+// A few calculations and an append of bytes. CDaviMenuTextGenerator is the game's name (from its RTTI); the other names
+// are ours.
 
 #include <new.h>
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "menu_text_generator.h"
 
 class CUnkNumberedB : public CDaviRC {};
 
@@ -105,49 +107,17 @@ float CUnkAxleCurves::Unk0x004ce460(float p_value, int p_wheel)
     return result;
 }
 
-class CUnk0x004862f0 {
-public:
-    float Unk0x004862f0(); // leaf_getters.cpp
-};
-
-class CUnk0x00486300 {
-public:
-    float Unk0x00486300(); // leaf_getters.cpp
-};
-
-struct CUnkPoint2 {
-    CUnkPoint2(float p_x, float p_y) : m_x(p_x), m_y(p_y) {}
-
-    float m_x;
-    float m_y;
-};
-
-struct CUnkAspect {
-    char m_unk0x00[0x1414];
-    float m_width;  // 0x1414
-    float m_height; // 0x1418
-};
-
-class CUnkScaledBar {
-public:
-    CUnkPoint2 Unk0x004a3830(void* p_meter);
-
-    char m_unk0x00[0x3c];
-    CUnkAspect* m_aspect; // 0x3c
-    char m_unk0x40[0x78 - 0x40];
-    float m_size; // 0x78
-};
-
-// The size of the bar for how full the meter is.
+// The size of a glyph on the screen. The height is that of a line; the width follows from the shape that the glyph has in
+// the picture of the font.
 // FUNCTION: KNIGHTRIDER 0x004a3830
-CUnkPoint2 CUnkScaledBar::Unk0x004a3830(void* p_meter)
+CUnkPoint2 CDaviMenuTextGenerator::Unk0x004a3830(CUnkGlyph* p_glyph)
 {
-    if (static_cast<CUnk0x004862f0*>(p_meter)->Unk0x004862f0() > 0.0f) {
-        float level = static_cast<CUnk0x00486300*>(p_meter)->Unk0x00486300();
-        float part = level / static_cast<CUnk0x004862f0*>(p_meter)->Unk0x004862f0();
-        return CUnkPoint2(m_aspect->m_width / m_aspect->m_height * part * m_size, m_size);
+    if (p_glyph->Height() > 0.0f) {
+        float width = p_glyph->Width();
+        float part = width / p_glyph->Height();
+        return CUnkPoint2(m_font->m_textureWidth / m_font->m_textureHeight * part * m_lineHeight, m_lineHeight);
     }
-    return CUnkPoint2(0.0f, m_size);
+    return CUnkPoint2(0.0f, m_lineHeight);
 }
 
 // As DaviArray, with everything put in place.
