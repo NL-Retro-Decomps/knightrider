@@ -4,14 +4,14 @@
 
 class CLeaf0x00421e00 {
 public:
-    void Unk0x00421e00(); // leaf_getters_50f.cpp
-    void Unk0x00421e10();
+    int Unk0x00421e00(); // leaf_getters_50f.cpp
+    int Unk0x00421e10();
 };
 
 // FUNCTION: KNIGHTRIDER 0x00421e10
-void CLeaf0x00421e00::Unk0x00421e10()
+int CLeaf0x00421e00::Unk0x00421e10()
 {
-    Unk0x00421e00();
+    return Unk0x00421e00();
 }
 
 class CLeaf0x00602d70 {

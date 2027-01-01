@@ -124,13 +124,13 @@ public:
 
 class CLeaf0x00421e00 { // name guessed
 public:
-    void Unk0x00421e00(); // name guessed
+    int Unk0x00421e00(); // name guessed
 
 };
 
 // FUNCTION: KNIGHTRIDER 0x00421e00
-void CLeaf0x00421e00::Unk0x00421e00() {
-    reinterpret_cast<CUnkTextList*>(this)->Unk0x00421dc0(*reinterpret_cast<DaviString*>((char*)this + 0x1c));
+int CLeaf0x00421e00::Unk0x00421e00() {
+    return reinterpret_cast<CUnkTextList*>(this)->Unk0x00421dc0(*reinterpret_cast<DaviString*>((char*)this + 0x1c));
 }
 
 
