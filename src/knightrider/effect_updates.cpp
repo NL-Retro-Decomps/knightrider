@@ -380,7 +380,7 @@ class CUnkKeyedParticles {
 public:
     bool Unk0x004f4da0(int p_key, int p_value);
     bool Unk0x004f4e60(int p_value);
-    bool Unk0x004f8940(int p_value);
+    bool Unk0x004f8940(int p_value); // particle_trail_drawing.cpp
 
     char m_unk0x00[0xe4];
     int m_firstKey; // 0xe4
@@ -390,12 +390,6 @@ public:
 
 // STUB: KNIGHTRIDER 0x004f4e60
 bool CUnkKeyedParticles::Unk0x004f4e60(int p_value)
-{
-    return false;
-}
-
-// STUB: KNIGHTRIDER 0x004f8940
-bool CUnkKeyedParticles::Unk0x004f8940(int p_value)
 {
     return false;
 }

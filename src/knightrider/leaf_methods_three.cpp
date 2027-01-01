@@ -6762,19 +6762,11 @@ void CUnkSoundKeeper::Unk0x0048cb80()
 class CUnkTakenRing {
 public:
     int Unk0x00603c60(unsigned short p_index);
-    bool Unk0x00603aa0(int p_index);
+    bool Unk0x00603aa0(unsigned short p_index); // corner_sharpness.cpp
 
     char m_unk0x00[0x0c];
     unsigned short m_size; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00603aa0
-bool CUnkTakenRing::Unk0x00603aa0(int p_index)
-{
-    return false;
-}
-#pragma auto_inline(on)
 
 // Whether neither neighbour of a place in the ring is taken.
 // FUNCTION: KNIGHTRIDER 0x00603c60
@@ -10460,21 +10452,11 @@ public:
     void Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission);
     void Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission);
     void Unk0x0042f890(CUnkTuneEvent* p_event, int p_mission);
-    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind);
+    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind); // mission_tune_lookup.cpp
 
     char m_unk0x00[0x41c];
     int m_previous; // 0x41c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0042f590
-CUnkTune CUnkTunePlayer::Unk0x0042f590(CUnkMissionData* p_mission, int p_kind)
-{
-    CUnkTune tune;
-    tune.m_sound = 0;
-    return tune;
-}
-#pragma auto_inline(on)
 
 // Starts the tune of the mission and stops the one before it.
 // FUNCTION: KNIGHTRIDER 0x0042f7f0
@@ -11275,7 +11257,7 @@ void CUnkToggledParts::Unk0x004e90d0(int p_from, const DaviString& p_name)
 
 class CUnkVoiceSender {
 public:
-    void Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1);
+    void Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1); // chunk_system_step.cpp
 };
 
 class CUnkVoiceRelayTwo {
@@ -11291,14 +11273,6 @@ void CUnkVoiceRelayTwo::Unk0x004b0830(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p
 {
     m_sender->Unk0x004aeb30(p_voice, p_unk0, p_unk1);
 }
-
-// Not written yet; here so that the call above has its name.
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004aeb30
-void CUnkVoiceSender::Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1)
-{
-}
-#pragma auto_inline(on)
 
 // The new particle system, as far as it is filled and placed here.
 class CUnkBuiltSystem {
