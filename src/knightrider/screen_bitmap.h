@@ -69,6 +69,10 @@ struct CUnkScreenPoint {
 // Up is the larger y.
 struct CUnkScreenRect {
     CUnkScreenRect() : m_left(0.0f), m_right(0.0f), m_top(0.0f), m_bottom(0.0f) {}
+    CUnkScreenRect(float p_left, float p_right, float p_top, float p_bottom)
+        : m_left(p_left), m_right(p_right), m_top(p_top), m_bottom(p_bottom)
+    {
+    }
 
     float m_left;   // 0x00
     float m_right;  // 0x04
