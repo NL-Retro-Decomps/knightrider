@@ -25,15 +25,8 @@ public:
 
 class CUnkRateShower {
 public:
-    void Unk0x00483bb0();
+    void Unk0x00483bb0(); // rate_view_making.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00483bb0
-void CUnkRateShower::Unk0x00483bb0()
-{
-}
-#pragma auto_inline(on)
 
 // GLOBAL: KNIGHTRIDER 0x00659439
 bool g_unk0x00659439;
