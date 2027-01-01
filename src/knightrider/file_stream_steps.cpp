@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 
+#include "davi_array.h"
 #include "davi_list.h"
 #include "davi_memory.h"
 #include "davi_rc_ptr.h"
@@ -102,8 +103,8 @@ public:
         return static_cast<CUnkPose*>(reinterpret_cast<CUnk0x00439c70*>(this)->Unk0x00439c70(p_index));
     }
 
-    char m_unk0x00[0x0c];
-    int m_count; // 0x0c
+    char m_unk0x00[0x08];
+    DaviArray<CUnkPose*> m_samples; // 0x08
 };
 
 // Writes the recorded places to a file.
@@ -112,7 +113,7 @@ void CVehicleMotionBuffer::Unk0x00439ce0(const DaviString& p_name)
 {
     DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_name, "Vehicle");
     NiFile file(path.Text(), NiFile::c_write);
-    int count = m_count;
+    int count = m_samples.Count();
     Unk0x00439c80(Stream(file), count);
     for (int i = 0; i < count; i++) {
         Pose(i)->Unk0x00439e30(Stream(file));

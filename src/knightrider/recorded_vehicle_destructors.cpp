@@ -33,12 +33,15 @@ public:
     char m_unk0x04[0x14];
 };
 
+struct CUnkStepTime;
+struct CUnkRecordedVehicle;
+
 class CVehicleMotionRecorder {
 public:
     void Unk0x00439830(const DaviString& p_name); // motion_recorder_and_casts.cpp
     CVehicleMotionRecorder(); // leaf_constructors_engine.cpp
     virtual ~CVehicleMotionRecorder();
-    virtual void Unk0x04(int p_first, void* p_second); // name guessed
+    virtual void Unk0x00439470(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle); // leaf_methods_three.cpp
 };
 
 class CDaviCameraPropertyStatic {
@@ -85,7 +88,7 @@ public:
     CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type);
     virtual ~CRecordedVehicle();
     void Unk0x0043a2d0();
-    void Unk0x0043a300(int p_unk); // name guessed
+    void Unk0x0043a300(const CUnkStepTime* p_time);
 
     char m_unk0x04[0x594 - 4];
     DaviString m_unk0x594;
@@ -210,11 +213,11 @@ void CRecordedVehicle::Unk0x0043a2d0()
     }
 }
 
-// FUNCTION: KNIGHTRIDER 0x0043a300 // name guessed
-void CRecordedVehicle::Unk0x0043a300(int p_unk)
+// FUNCTION: KNIGHTRIDER 0x0043a300
+void CRecordedVehicle::Unk0x0043a300(const CUnkStepTime* p_time)
 {
-    Unk0x0042d7f0(p_unk);
-    m_unk0x598.Unk0x04(p_unk, this);
+    Unk0x0042d7f0(reinterpret_cast<int>(p_time));
+    m_unk0x598.Unk0x00439470(p_time, reinterpret_cast<CUnkRecordedVehicle*>(this));
 }
 
 // FUNCTION: KNIGHTRIDER 0x0043a670

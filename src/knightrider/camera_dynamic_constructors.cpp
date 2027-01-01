@@ -83,11 +83,11 @@ public:
     CAppCameraPropertyAnimation();
     virtual ~CAppCameraPropertyAnimation();
 
-    int m_unk0x28;
+    int m_animation; // 0x28
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043af60
-CAppCameraPropertyAnimation::CAppCameraPropertyAnimation() : m_unk0x28(0)
+CAppCameraPropertyAnimation::CAppCameraPropertyAnimation() : m_animation(0)
 {
 }
 

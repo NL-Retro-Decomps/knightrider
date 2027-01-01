@@ -592,20 +592,19 @@ CAppCameraPropertyStaticFadeOut::~CAppCameraPropertyStaticFadeOut()
 // CAppCameraPropertyStaticFadeOut::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x0060fba0
-class CVehicleMotionBuffer : public CDaviObjectVirtual {
+class CVehicleMotionBuffer : public CDaviRC {
 public:
-    CVehicleMotionBuffer(int p_unk);
+    CVehicleMotionBuffer(float p_interval);
     virtual ~CVehicleMotionBuffer();
     void Unk0x00439b70();
 
-    int m_unk0x04;
-    DaviArray<int> m_unk0x08;
+    DaviArray<int> m_samples; // 0x08
     int m_unk0x14;
-    int m_unk0x18;
+    float m_interval; // 0x18
 };
 
 // FUNCTION: KNIGHTRIDER 0x00439ae0
-CVehicleMotionBuffer::CVehicleMotionBuffer(int p_unk) : m_unk0x04(0), m_unk0x14(0), m_unk0x18(p_unk)
+CVehicleMotionBuffer::CVehicleMotionBuffer(float p_interval) : m_unk0x14(0), m_interval(p_interval)
 {
 }
 

@@ -428,27 +428,29 @@ void CDaviGameObjectDestinationTrigger::Unk0x0052edb0(int p_first, int p_second)
     }
 }
 
-class CUnkRecorder0x00439470 {
+struct CUnkRecordedVehicle;
+struct CUnkStepTime; // vehicle_motion_recording.cpp
+
+// The recording and the playing are written in vehicle_motion_recording.cpp.
+class CVehicleMotionRecorder {
 public:
-    virtual void Unk0x00();
-    virtual void Unk0x04();
-    virtual void Unk0x08(int p_first, int p_second);
-    virtual void Unk0x0c(int p_first, int p_second);
+    virtual ~CVehicleMotionRecorder();
+    virtual void Unk0x00439470(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle);
+    virtual void Unk0x004394b0(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle);
+    virtual void Unk0x004396e0(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle);
 
-    void Unk0x00439470(int p_first, int p_second);
-
-    bool m_unk0x04;
-    bool m_unk0x05;
+    bool m_recording; // 0x04
+    bool m_playing;   // 0x05
 };
 
 // FUNCTION: KNIGHTRIDER 0x00439470
-void CUnkRecorder0x00439470::Unk0x00439470(int p_first, int p_second)
+void CVehicleMotionRecorder::Unk0x00439470(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle)
 {
-    if (m_unk0x04) {
-        Unk0x08(p_first, p_second);
+    if (m_recording) {
+        Unk0x004394b0(p_time, p_vehicle);
     }
-    if (m_unk0x05) {
-        Unk0x0c(p_first, p_second);
+    if (m_playing) {
+        Unk0x004396e0(p_time, p_vehicle);
     }
 }
 

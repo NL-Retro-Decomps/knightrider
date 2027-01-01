@@ -1,5 +1,6 @@
-// The step of a car that drives a recorded route. CPlayedBackVehicle, CBattleVehicle and Daemon::CArgument are the
-// game's names (from its RTTI), the others are ours. That it adapts its speed to the player is LIKELY.
+// The step of a car that drives a recorded route. CPlayedBackVehicle, CBattleVehicle, CVehicleMotionRecorder and
+// Daemon::CArgument are the game's names (from its RTTI), the others are ours. That it adapts its speed to the player
+// is LIKELY.
 
 #define DAVI_RC_CALLS_BASE_CONSTRUCTOR
 #include "davi_rc.h"
@@ -46,14 +47,17 @@ struct CUnkStepLevel {
 };
 
 struct CUnkStepTime {
-    int m_unk0x00[3];
+    float m_time; // 0x00: read by vehicle_motion_recording.cpp
+    int m_unk0x04[2];
     CUnkStepLevel* m_level; // 0x0c
 };
 
-class CUnkPlayer {
+struct CUnkRecordedVehicle;
+
+class CVehicleMotionRecorder {
 public:
-    virtual void Slot0();
-    virtual void Unk0x04(CUnkStepTime* p_time, void* p_vehicle);
+    virtual ~CVehicleMotionRecorder();
+    virtual void Unk0x00439470(const CUnkStepTime* p_time, CUnkRecordedVehicle* p_vehicle); // leaf_methods_three.cpp
 };
 
 class CPlayedBackVehicle {
@@ -63,7 +67,7 @@ public:
     char m_unk0x00[0x254];
     CUnkLapDriver* m_driver; // 0x254
     char m_unk0x258[0x3cc - 0x258];
-    CUnkPlayer m_player; // 0x3cc
+    CVehicleMotionRecorder m_recorder; // 0x3cc
     char m_unk0x3d0[0x404 - 0x3d0];
     float m_speed; // 0x404
     int m_from; // 0x408
@@ -101,6 +105,6 @@ void CPlayedBackVehicle::Unk0x0043a6d0(CUnkStepTime* p_time)
         }
     }
     m_speed = speed;
-    CUnkPlayer* other = &m_player;
-    other->Unk0x04(p_time, this);
+    CVehicleMotionRecorder* recorder = &m_recorder;
+    recorder->Unk0x00439470(p_time, reinterpret_cast<CUnkRecordedVehicle*>(this));
 }
