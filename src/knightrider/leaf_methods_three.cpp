@@ -3790,16 +3790,16 @@ public:
     char m_unk0x00[8];
     CUnkOwnedShape* m_shape; // 0x08
     char m_unk0x0c[8];
-    bool m_fresh; // 0x14
+    bool m_collecting; // 0x14
 };
 
-// Makes a new shape in place of the old one.
+// Makes a new shape in place of the old one; 0x004cb6b0 adds triangles to it and 0x004cb850 makes a surface of them.
 // FUNCTION: KNIGHTRIDER 0x004cb660
 void CUnkShapeHolder::Unk0x004cb660()
 {
     delete m_shape;
     m_shape = new CUnkOwnedShape;
-    m_fresh = true;
+    m_collecting = true;
 }
 
 class CUnkSwitchReader {

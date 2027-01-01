@@ -80,24 +80,31 @@ struct CUnkVector3 {
     float m_z;
 };
 
+class CUnkOwnedShape;
+class IVP_SurfaceManager_Polygon;
+
+// A named solid; physvehicle_solids.cpp says how the parts of this class were found.
 class CUnkShapeHolder {
 public:
     void Unk0x004cb0a0(
         int p_unk0x04,
         DaviString p_name,
         int p_type,
-        CUnkVector3 p_position,
-        CUnkVector3 p_size);
-    void Unk0x004cb120(int p_unk0x04, DaviString p_name, int p_first, int p_second);
+        CUnkVector3 p_size,
+        CUnkVector3 p_first);
+    void Unk0x004cb120(int p_unk0x04, DaviString p_name, int p_count, const CUnkVector3* p_corners);
 
-    int Unk0x004cb200(const CUnkVector3* p_position);
-    int Unk0x004cb4a0(const CUnkVector3* p_position, const CUnkVector3* p_size);
-    int Unk0x004cb3a0(int p_first, int p_second);
+    // physvehicle_solids.cpp
+    IVP_SurfaceManager_Polygon* Unk0x004cb200(const CUnkVector3* p_size);
+    IVP_SurfaceManager_Polygon* Unk0x004cb4a0(const CUnkVector3* p_second, const CUnkVector3* p_first);
+    IVP_SurfaceManager_Polygon* Unk0x004cb3a0(int p_count, const CUnkVector3* p_corners);
 
     DaviString m_name; // 0x00
     int m_unk0x04;
-    int m_unk0x08;
-    int m_shape; // 0x0c
+    CUnkOwnedShape* m_shape;               // 0x08
+    IVP_SurfaceManager_Polygon* m_manager; // 0x0c
+    void* m_surface;                       // 0x10
+    bool m_collecting;                     // 0x14
 };
 
 class CUnkIdList {
@@ -193,24 +200,6 @@ void CUnkTitledPanel::Unk0x00420c40(int p_unk)
     m_shown = true;
 }
 
-// STUB: KNIGHTRIDER 0x004cb200
-int CUnkShapeHolder::Unk0x004cb200(const CUnkVector3* p_position)
-{
-    return 0;
-}
-
-// STUB: KNIGHTRIDER 0x004cb3a0
-int CUnkShapeHolder::Unk0x004cb3a0(int p_first, int p_second)
-{
-    return 0;
-}
-
-// STUB: KNIGHTRIDER 0x004cb4a0
-int CUnkShapeHolder::Unk0x004cb4a0(const CUnkVector3* p_position, const CUnkVector3* p_size)
-{
-    return 0;
-}
-
 // The row of kinds grows here: through DaviArray's own Add the compiler does not put the growing in place.
 class CUnkKindRow : public DaviArray<int> {
 public:
@@ -246,40 +235,42 @@ void CUnkTitledPanel::Unk0x00420e30(const DaviString& p_title, int p_unk)
     Unk0x00420c40(p_unk);
 }
 
+// Makes the solid of a kind: 1 is a box between two corners (p_size is the second one), 4 gets its triangles later
+// (0x004cb6b0), the others are a box of a size.
 // Does not match yet: two branches that call the same function are merged further here.
 // FUNCTION: KNIGHTRIDER 0x004cb0a0
 void CUnkShapeHolder::Unk0x004cb0a0(
     int p_unk0x04,
     DaviString p_name,
     int p_type,
-    CUnkVector3 p_position,
-    CUnkVector3 p_size)
+    CUnkVector3 p_size,
+    CUnkVector3 p_first)
 {
     m_name = p_name;
     m_unk0x04 = p_unk0x04;
     switch (p_type) {
     case 0:
     case 3:
-        m_shape = Unk0x004cb200(&p_position);
+        m_manager = Unk0x004cb200(&p_size);
         break;
     case 1:
-        m_shape = Unk0x004cb4a0(&p_position, &p_size);
+        m_manager = Unk0x004cb4a0(&p_size, &p_first);
         break;
     case 4:
         break;
     case 2:
     default:
-        m_shape = Unk0x004cb200(&p_position);
+        m_manager = Unk0x004cb200(&p_size);
         break;
     }
 }
 
 // FUNCTION: KNIGHTRIDER 0x004cb120
-void CUnkShapeHolder::Unk0x004cb120(int p_unk0x04, DaviString p_name, int p_first, int p_second)
+void CUnkShapeHolder::Unk0x004cb120(int p_unk0x04, DaviString p_name, int p_count, const CUnkVector3* p_corners)
 {
     m_name = p_name;
     m_unk0x04 = p_unk0x04;
-    m_shape = Unk0x004cb3a0(p_first, p_second);
+    m_manager = Unk0x004cb3a0(p_count, p_corners);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00505500

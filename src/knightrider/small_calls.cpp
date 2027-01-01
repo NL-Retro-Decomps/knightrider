@@ -37,14 +37,19 @@ void CUnk0x00430770::Unk0x00430770(int p_unk0, int p_unk1)
     Unk0x004b7740(p_unk0, p_unk1);
 }
 
-class CUnk0x004cd390 {
+class CPhysicalObject { // the game's name (from its RTTI)
+public:
+    void Unk0x004cc7e0(int p_unk0, int p_unk1); // physvehicle_body_making.cpp
+};
+
+// The game's name; the table of CRealObject has the same function.
+class CMapObject : public CPhysicalObject {
 public:
     void Unk0x004cd390(int p_unk0, int p_unk1);
-    void Unk0x004cc7e0(int p_unk0, int p_unk1);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004cd390
-void CUnk0x004cd390::Unk0x004cd390(int p_unk0, int p_unk1)
+void CMapObject::Unk0x004cd390(int p_unk0, int p_unk1)
 {
     Unk0x004cc7e0(p_unk0, p_unk1);
 }
