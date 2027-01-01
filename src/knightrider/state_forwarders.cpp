@@ -90,14 +90,15 @@ void CUnkPasser::Unk0x004b6d30(CDaviRCPtr<CDaviGameState> p_passed, int p_first)
 class CDaviGameObjectCoronaType {
 public:
     void* Unk0x004b8df0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second, int p_third);
-    void* Unk0x004b8ac0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second, int p_third, int p_fourth);
+    // corona_making.cpp
+    void* Unk0x004b8ac0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second, int p_third, bool p_fourth);
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b8df0
 void* CDaviGameObjectCoronaType::Unk0x004b8df0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second,
                                                int p_third)
 {
-    return Unk0x004b8ac0(p_passed, p_first, p_second, p_third, 0);
+    return Unk0x004b8ac0(p_passed, p_first, p_second, p_third, false);
 }
 
 #pragma auto_inline(off)
@@ -117,12 +118,5 @@ float CUnkStopwatch::Unk0x004de360()
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10) = now;
     }
     return (now - *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10)) * *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x14) + *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xc);
-}
-
-// STUB: KNIGHTRIDER 0x004b8ac0
-void* CDaviGameObjectCoronaType::Unk0x004b8ac0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second,
-                                               int p_third, int p_fourth)
-{
-    return 0;
 }
 #pragma auto_inline(on)
