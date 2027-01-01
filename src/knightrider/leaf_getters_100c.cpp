@@ -1,6 +1,7 @@
 // Small leaf functions (batch 3). Class names are ours, marked guessed;
 // all function names and members are ours, marked guessed.
 
+#include "effect_fader.h"
 #include "node_pointer.h"
 #include <math.h>
 
@@ -417,23 +418,13 @@ CLeaf0x004e7b20* CLeaf0x004e7b20::Unk0x004e7b20()
     return this;
 }
 
-class CLeaf0x004efe90 { // name guessed
-public:
-    void Unk0x004efe90(int p_unk1, CFloat50* p_unk2); // name guessed
-
-    char m_unk0x00[0x14];
-    float m_unk0x14; // name guessed
-    float m_unk0x18; // name guessed
-    unsigned char m_unk0x1c; // name guessed
-};
-
 // FUNCTION: KNIGHTRIDER 0x004efe90
-void CLeaf0x004efe90::Unk0x004efe90(int p_unk1, CFloat50* p_unk2)
+void CUnkEffectFader::Unk0x004efe90(int p_unk, CFloat50* p_world)
 {
-    float value = p_unk2->m_unk0x50;
-    m_unk0x18 = value;
-    if (!m_unk0x1c) m_unk0x14 = value;
-    m_unk0x1c = 1;;
+    float now = p_world->m_unk0x50;
+    m_lastHit = now;
+    if (!m_hit) m_firstHit = now;
+    m_hit = true;
 }
 
 class CLeaf0x004fed40 { // name guessed

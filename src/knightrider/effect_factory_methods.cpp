@@ -5,6 +5,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_setting.h"
 #include "davi_string.h"
+#include "effect_fader.h"
 #include "ini_file.h"
 
 #include <string.h>
@@ -81,11 +82,6 @@ CGOSoundTrigger* CGOSoundTriggerType::Unk0x00426750(CDaviRCPtr<CDaviGameState> p
     return trigger;
 }
 
-class CEffectPhysicsBody {
-public:
-    void Unk0x004f0600(CDaviGameState* p_node, CDaviIniFile* p_file);
-};
-
 class CEffectPhysics {
 public:
     virtual void Unk0x00();
@@ -111,7 +107,7 @@ public:
     char m_unk0x04[0xd8 - 0x04];
     void* m_unk0xd8; // name guessed
     char m_unk0xdc[0xe0 - 0xdc];
-    CEffectPhysicsBody m_unk0xe0; // 0xe0
+    CUnkEffectFader m_fader; // 0xe0
 };
 
 void Unk0x004e9570(void* p_unk, CDaviIniFile* p_file);
@@ -193,7 +189,7 @@ CEffectPhysics* CEffectPhysicsType::Unk0x004f8c90(CDaviRCPtr<CDaviGameState> p_s
         effect->Unk0x004f8f00(p_state.Get(), p_file);
         Unk0x004e9200(p_state.Get(), false);
         effect->Unk0x004f8e80();
-        effect->m_unk0xe0.Unk0x004f0600(p_state.Get(), p_file);
+        effect->m_fader.Unk0x004f0600(p_state.Get(), p_file);
         // declared for another class so far; both inherit it
         reinterpret_cast<CAppGameObjectDedicated*>(effect)->Unk0x004b7b40(effect->Unk0x3c());
         return effect;
@@ -337,36 +333,18 @@ void CEffectPhysics::Unk0x004f8f00(CDaviGameState* p_node, CDaviIniFile* p_file)
     Unk0x004efd10(m_unk0xdc, Unk0x004efb50(reinterpret_cast<CDaviSettingList*>(p_file)), p_node);
 }
 
-struct CUnkFadeInfo;
-
-class CUnkFader {
-public:
-    void Unk0x004f0850(int p_unk, const CUnkFadeInfo* p_info); // effect_updates.cpp
-};
-
-// The effect a body belongs to, as far as the callback reads it.
-class CUnkBodyEffect {
-public:
-    virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
-    virtual void V30(), V34(), V38();
-    virtual bool V3c();
-
-
-    char m_unk0x04[0xe0 - 4];
-    CUnkFader m_fader; // 0xe0
-};
-
+// A body and the effect it belongs to. The same as CUnkFadeInfo of effect_updates.cpp.
 struct CUnkCollidingBody {
     char m_unk0x00[0x30];
-    CUnkBodyEffect* m_effect; // 0x30
+    CEffectPhysics* m_effect; // 0x30
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f8e50
 void __cdecl Unk0x004f8e50(int p_unk, const CUnkCollidingBody* p_body)
 {
-    CUnkBodyEffect* effect = p_body->m_effect;
+    CEffectPhysics* effect = p_body->m_effect;
     effect->m_fader.Unk0x004f0850(p_unk, reinterpret_cast<const CUnkFadeInfo*>(p_body));
-    reinterpret_cast<CAppGameObjectDedicated*>(effect)->Unk0x004b7b40(effect->V3c());
+    reinterpret_cast<CAppGameObjectDedicated*>(effect)->Unk0x004b7b40(effect->Unk0x3c());
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f8e80

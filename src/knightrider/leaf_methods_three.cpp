@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "effect_fader.h"
 #include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
@@ -8124,18 +8125,6 @@ void CUnkStatePicker::Unk0x0053c5a0(int p_unk)
     }
 }
 
-class CUnkEffectParts {
-public:
-    void Unk0x004efec0(void* p_node);
-};
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004efec0
-void CUnkEffectParts::Unk0x004efec0(void* p_node)
-{
-}
-#pragma auto_inline(on)
-
 class CUnk0x004b7eb0 {
 public:
     int Unk0x004b7eb0(); // scene_object_casts.cpp
@@ -8149,22 +8138,20 @@ public:
     CDaviGameObject* Unk0x004b7e90(int p_index); // scene_object_casts.cpp
 };
 
-class CUnkShownEffect {
+class CEffectPhysics {
 public:
-    void Unk0x004f8f80(void* p_node);
+    void Unk0x004f8f80(void* p_step);
 
     char m_unk0x00[0xe0];
-    CUnkEffectParts m_parts; // 0xe0
-    char m_unk0xe1[0xff - 0xe1];
-    bool m_active; // 0xff
+    CUnkEffectFader m_fader; // 0xe0
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f8f80
-void CUnkShownEffect::Unk0x004f8f80(void* p_node)
+void CEffectPhysics::Unk0x004f8f80(void* p_step)
 {
-    reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004be470(p_node);
-    m_parts.Unk0x004efec0(p_node);
-    if (m_active) {
+    reinterpret_cast<CDaviGameObjectSPOSimWait*>(this)->Unk0x004be470(p_step);
+    m_fader.Unk0x004efec0(static_cast<const CUnkFadeStep*>(p_step));
+    if (m_fader.m_finished) {
         reinterpret_cast<CUnkTreeNode*>(this)->Unk0x004b7a60();
         for (int i = 0; i < reinterpret_cast<CUnk0x004b7eb0*>(this)->Unk0x004b7eb0(); i++) {
             CDaviGameObject* child = reinterpret_cast<CEffect*>(this)->Unk0x004b7e90(i);

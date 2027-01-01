@@ -4,6 +4,7 @@
 
 #include <math.h>
 #include "davi_string.h"
+#include "effect_fader.h"
 
 class CLeaf0x00422820 { // name guessed
 public:
@@ -66,21 +67,9 @@ bool CLeaf0x004c0540::Unk0x004c0540() {
 }
 
 
-class CLeaf0x004f0090 { // name guessed
-public:
-    bool Unk0x004f0090(); // name guessed
-
-    char m_unk0x00[0x1d];
-    unsigned char m_unk0x1d; // name guessed
-    char m_unk0x1e;
-    unsigned char m_unk0x1f; // name guessed
-    char m_unk0x20[0x14];
-    int m_unk0x34; // name guessed
-};
-
 // FUNCTION: KNIGHTRIDER 0x004f0090
-bool CLeaf0x004f0090::Unk0x004f0090() {
-    return !m_unk0x1f && m_unk0x1d && m_unk0x34;
+bool CUnkEffectFader::Unk0x004f0090() {
+    return !m_finished && m_enabled && m_stage;
 }
 
 

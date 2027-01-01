@@ -1,5 +1,7 @@
 // Small functions on linked lists and state fields. All names are ours.
 
+#include "effect_fader.h"
+
 struct CUnkLink {
     int m_unk0x00;
     CUnkLink* m_next;     // 0x04
@@ -110,75 +112,29 @@ bool CUnkParts::Unk0x00529fc0()
     return false;
 }
 
-extern const float g_unk0x00613b5c;
-
-class CUnkFader {
-public:
-    CUnkFader();
-    void Unk0x004f0280();
-    void Start(float p_time)
-    {
-        m_time = p_time;
-        m_value = g_unk0x00613b5c;
-        m_scale = 1.0f;
-        m_running = true;
-    }
-
-    float m_unk0x00;
-    float m_unk0x04;
-    float m_first;  // 0x08
-    float m_second; // 0x0c
-    float m_unk0x10;
-    float m_unk0x14;
-    float m_unk0x18;
-    bool m_unk0x1c;
-    bool m_enabled;  // 0x1d
-    bool m_unk0x1e;
-    bool m_finished; // 0x1f
-    float m_unk0x20;
-    float m_time;    // 0x24
-    float m_value;   // 0x28
-    float m_scale;   // 0x2c
-    bool m_running;  // 0x30
-    int m_stage;     // 0x34
-    int m_unk0x38;
-};
-
 // FUNCTION: KNIGHTRIDER 0x004efe30
-CUnkFader::CUnkFader()
+CUnkEffectFader::CUnkEffectFader()
+    : m_maxTime(-1.0f), m_maxSinceHit(-1.0f), m_delay(3.0f), m_fadeTime(8.0f), m_startTime(-1.0f), m_firstHit(-1.0f),
+      m_lastHit(-1.0f), m_hit(false), m_enabled(true), m_ready(false), m_finished(false), m_shown(1.0f),
+      m_countdown(g_unk0x00613b5c), m_stage(0)
 {
-    m_unk0x00 = -1.0f;
-    m_unk0x04 = -1.0f;
-    m_unk0x10 = -1.0f;
-    m_unk0x14 = -1.0f;
-    m_unk0x18 = -1.0f;
-    m_first = 3.0f;
-    m_second = 8.0f;
-    m_unk0x1c = false;
-    m_enabled = true;
-    m_unk0x1e = false;
-    m_finished = false;
-    m_unk0x20 = 1.0f;
-    Start(g_unk0x00613b5c);
-    m_stage = 0;
-    m_unk0x38 = 0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004f0280
-void CUnkFader::Unk0x004f0280()
+void CUnkEffectFader::Unk0x004f0280()
 {
     if (!m_enabled || m_stage || m_finished) {
         return;
     }
-    float time = m_first;
+    float time = m_delay;
     if (time > 0.0f) {
-        Start(time);
+        m_countdown.Start(time);
         m_stage = 1;
         return;
     }
-    time = m_second;
+    time = m_fadeTime;
     if (time > 0.0f) {
-        Start(time);
+        m_countdown.Start(time);
         m_stage = 2;
         return;
     }
