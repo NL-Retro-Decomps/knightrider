@@ -194,7 +194,6 @@ void CUnkTextProperty4a8bb0::Unk0x004a8bb0()
 
 class CUnkManyArguments {
 public:
-    void Unk0x004af010(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
     void Unk0x004af150(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
 };
 
@@ -204,13 +203,16 @@ struct CUnkFollowState;
 
 class CUnkRoadFollower {
 public:
+    void Unk0x004af010(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius, unsigned int p_most,
+        void** p_found, unsigned int& p_count, const CUnkFollowState* p_state); // road_things_near.cpp
     int Unk0x004af260(const CUnkTriple3& p_place, CUnkGroundColour* p_colour, bool* p_flag, CUnkTriple3* p_ground,
         const CUnkFollowState* p_state); // road_ground_colour.cpp
 };
 
 class CUnkArgumentForwarder {
 public:
-    void Unk0x004b0c20(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
+    void Unk0x004b0c20(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius, unsigned int p_most,
+        void** p_found, unsigned int& p_count, const CUnkFollowState* p_state);
     void Unk0x004b0c50(int p0, int p1, int p2, int p3, int p4, int p5, int p6);
     void Unk0x004b1110(const CUnkTriple3& p_place, CUnkGroundColour* p_colour, bool* p_flag, CUnkTriple3* p_ground,
         const CUnkFollowState* p_state);
@@ -220,9 +222,11 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004b0c20
-void CUnkArgumentForwarder::Unk0x004b0c20(int p0, int p1, int p2, int p3, int p4, int p5, int p6)
+void CUnkArgumentForwarder::Unk0x004b0c20(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius,
+    unsigned int p_most, void** p_found, unsigned int& p_count, const CUnkFollowState* p_state)
 {
-    m_target->Unk0x004af010(p0, p1, p2, p3, p4, p5, p6);
+    reinterpret_cast<CUnkRoadFollower*>(m_target)->Unk0x004af010(
+        p_center, p_offset, p_radius, p_most, p_found, p_count, p_state);
 }
 
 // FUNCTION: KNIGHTRIDER 0x004b0c50
