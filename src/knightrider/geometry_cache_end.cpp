@@ -8,15 +8,18 @@
 #include "davi_rc.h"
 #include "davi_string.h"
 
-// What the cache holds.
-class CUnkCachedBase {
+// The engine's reader of scene files, as in named_part_attaching.cpp. It must have this name: otherwise the call of its
+// destructor (0x005997f0, at 0x00488d1f) does not pair. CONFIRMED that the cache holds such readers: 0x00489140 makes them
+// and puts them in the row at 0x08.
+class CUnkStream {
 public:
-    ~CUnkCachedBase(); // at 0x005997f0
+    ~CUnkStream();
 
     char m_unk0x00[0x98];
 };
 
-class CUnkCached : public CUnkCachedBase {
+// What the cache holds: a reader and the path of its file. named_part_attaching.cpp calls it CUnkLoadedFile.
+class CUnkCached : public CUnkStream {
 public:
     DaviString m_name; // 0x98
 };
