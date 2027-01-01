@@ -714,17 +714,16 @@ CEffectTextureJitterState::CEffectTextureJitterState(CDaviRC* p_settings)
 class CUnkScriptWords {
 public:
     bool Unk0x00553c80(char p_char); // tiny_methods3.cpp: whether it is white space
-    bool Unk0x00553cb0(const char*& p_text, const char*& p_word);
+    bool Unk0x00553cb0(const char*& p_text, const DaviString& p_word);
 };
 
 // Takes a word off a script: what follows it may only be a space, the end, or one of "(=;".
-// The first six characters of the word are not compared.
 // LIKELY a method that does not use its object.
 // FUNCTION: KNIGHTRIDER 0x00553cb0
-bool CUnkScriptWords::Unk0x00553cb0(const char*& p_text, const char*& p_word)
+bool CUnkScriptWords::Unk0x00553cb0(const char*& p_text, const DaviString& p_word)
 {
     const char* text = p_text;
-    const char* word = p_word + 6;
+    const char* word = p_word.Text();
     for (; *text && *word; text++, word++) {
         if (*text != *word) {
             return false;
