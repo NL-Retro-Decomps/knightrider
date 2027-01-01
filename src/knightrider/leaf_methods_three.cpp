@@ -8385,20 +8385,13 @@ public:
 
     void Unk0x00527550();
     void Unk0x0051e4b0();
-    void Unk0x00527410();
+    void Unk0x00527410(); // opponent_phantom_settings.cpp
 
     char m_unk0x04[0xd4 - 0x04];
     int m_number; // 0xd4
     char m_unk0xd8[0x1ac - 0xd8];
     DaviString m_title; // 0x1ac
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00527410
-void CUnkCharacter::Unk0x00527410()
-{
-}
-#pragma auto_inline(on)
 
 // Reads the character's name from the settings.
 // FUNCTION: KNIGHTRIDER 0x00527550
