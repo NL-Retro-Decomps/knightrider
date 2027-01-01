@@ -96,11 +96,12 @@ struct CUnkScreenPoint {
 struct CUnkScreenRect {
     float m_left;   // 0x00
     float m_right;  // 0x04
-    float m_bottom; // 0x08
-    float m_top;    // 0x0c
+    float m_top;    // 0x08
+    float m_bottom; // 0x0c
 };
 
-class CUnkScreenBitmap {
+// The game's name (from its RTTI); screen_bitmap.h has the whole class.
+class CDaviNiScreenPolyBitmap {
 public:
     void Unk0x0048b450(const CUnkScreenRect& p_rect);
     void Unk0x0048b640(const CUnkScreenPoint& p_place);
@@ -112,13 +113,13 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0048b640
-void CUnkScreenBitmap::Unk0x0048b640(const CUnkScreenPoint& p_place)
+void CDaviNiScreenPolyBitmap::Unk0x0048b640(const CUnkScreenPoint& p_place)
 {
     CUnkScreenRect rect;
     rect.m_left = p_place.m_x - (m_place.m_x - m_rect.m_left);
-    rect.m_top = p_place.m_y - (m_place.m_y - m_rect.m_top);
+    rect.m_bottom = p_place.m_y - (m_place.m_y - m_rect.m_bottom);
     m_place = p_place;
     rect.m_right = rect.m_left + (m_rect.m_right - m_rect.m_left);
-    rect.m_bottom = rect.m_top + (m_rect.m_bottom - m_rect.m_top);
+    rect.m_top = rect.m_bottom + (m_rect.m_top - m_rect.m_bottom);
     Unk0x0048b450(rect);
 }

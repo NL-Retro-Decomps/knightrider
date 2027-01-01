@@ -1162,13 +1162,15 @@ public:
     float m_unk0x1430;
 };
 
+extern const float g_unk0x00610d80; // 0.0333, screen_bitmap_finding.cpp
+
 // FUNCTION: KNIGHTRIDER 0x00486d80
 CUnkPair2 CUnkGauges::Unk0x00486d80(unsigned char p_index, float p_amount) const
 {
     CUnkPair2 result = {0.0f, 0.0f};
     const CUnkGaugeEntry& entry = m_entries[p_index];
     if (entry.m_on) {
-        result.m_y = 0.0333f * p_amount;
+        result.m_y = g_unk0x00610d80 * p_amount;
         result.m_x = (entry.m_unk0x08 - entry.m_unk0x00) / (entry.m_unk0x0c - entry.m_unk0x04) *
             (m_unk0x1414 / m_unk0x1418) * m_unk0x1430 * result.m_y;
     }
