@@ -239,19 +239,6 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004097d0
 // CAppCameraPropertyStaticSubtitles::`scalar deleting destructor'
 
-class CAppGameStateGame {
-public:
-    virtual ~CAppGameStateGame();
-};
-
-// STUB: KNIGHTRIDER 0x0040db80
-CAppGameStateGame::~CAppGameStateGame()
-{
-}
-
-// SYNTHETIC: KNIGHTRIDER 0x0040db60
-// CAppGameStateGame::`scalar deleting destructor'
-
 // As far as the destructors below show it; derived_classes.cpp has its own destructor.
 class CAppGameState {
 public:

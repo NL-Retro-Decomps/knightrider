@@ -63,20 +63,13 @@ public:
     void Unk0x00417b20(const CUnkPlaceRequest* p_request);
     void Unk0x00417b70(const CUnkPlaceRequest* p_request); // sibling_shapes.cpp
     void Unk0x00417c80(const CUnkPlaceRequest* p_request);
-    void Unk0x00421b20(const CUnkPlaceRequest* p_request);
+    void Unk0x00421b20(const CUnkPlaceRequest* p_request); // debug_menu_blinking.cpp
 
     char m_unk0x00[0x14];
     bool m_saved; // 0x14
 };
 
 extern unsigned char g_unk0x00659438;
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00421b20
-void CUnkPlaceSaver::Unk0x00421b20(const CUnkPlaceRequest* p_request)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00417b20
 void CUnkPlaceSaver::Unk0x00417b20(const CUnkPlaceRequest* p_request)

@@ -162,6 +162,7 @@ CAppGameStatePlaying::CAppGameStatePlaying(int p_unk)
 class CAppGameStateGame : public CAppGameState {
 public:
     CAppGameStateGame();
+    virtual ~CAppGameStateGame(); // game_state_game_end.cpp
 
     int m_unk0x2c;
     int m_unk0x30;
