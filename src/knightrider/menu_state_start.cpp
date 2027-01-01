@@ -25,7 +25,7 @@ public:
 
 class CUnkMenuRoot : public CDaviRC {
 public:
-    void Unk0x0049eb80();
+    void Unk0x0049eb80(); // menu_type_adding.cpp
 
     void Drop()
     {
@@ -163,11 +163,6 @@ public:
     int m_unk0x2c;
     int m_list; // 0x30
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0049eb80
-void CUnkMenuRoot::Unk0x0049eb80() {}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0051cf90
 void CUnkSoundState::Unk0x0051cf90(int p_unk)

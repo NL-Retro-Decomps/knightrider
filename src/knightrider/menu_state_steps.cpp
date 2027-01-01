@@ -285,7 +285,7 @@ public:
 class CUnkSoundState {
 public:
     void Unk0x0051cf90(int p_unk);
-    void Unk0x0053d790(int p_unk);
+    void Unk0x0053d790(int p_unk); // menu_state_keys.cpp
     virtual void V00();
     virtual void V04();
     virtual void V08();
@@ -324,13 +324,6 @@ public:
     char m_unk0x15[0x50 - 0x15];
     CDaviRCPtr<CUnkMenuSoundLoader> m_soundLoader; // 0x50
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0053d790
-void CUnkSoundState::Unk0x0053d790(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x0053c200

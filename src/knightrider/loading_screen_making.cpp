@@ -19,7 +19,7 @@ public:
 
 class CUnkMenuRoot {
 public:
-    void Unk0x0049eb80(); // menu_state_start.cpp
+    void Unk0x0049eb80(); // menu_type_adding.cpp
 };
 
 class CUnkItemSink {
