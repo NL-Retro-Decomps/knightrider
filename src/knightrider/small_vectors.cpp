@@ -197,17 +197,19 @@ CUnkQuad* Unk0x004fb660(const CUnkQuad* p_first, const CUnkQuad* p_last, CUnkQua
     return p_to;
 }
 
+// A particle system (particle_system.h): its rows of start and end colours. Each colour has four numbers, of which
+// 0x004e73d0 sets the first three, in the first colour of both rows.
 struct CUnkTwice {
     void Set(const CUnkTriple3& p_value)
     {
-        *m_current = p_value;
-        *m_previous = p_value;
+        *m_startColors = p_value;
+        *m_endColors = p_value;
     }
 
     char m_unk0x00[0x1fc];
-    CUnkTriple3* m_current; // 0x1fc
+    CUnkTriple3* m_startColors; // 0x1fc
     char m_unk0x200[0x208 - 0x200];
-    CUnkTriple3* m_previous; // 0x208
+    CUnkTriple3* m_endColors; // 0x208
 };
 
 class CUnkTwiceUser : public CUnkTwice {
@@ -218,12 +220,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004e73d0
 void CUnkTwiceUser::Unk0x004e73d0(const CUnkTriple3& p_value)
 {
-    m_current->m_x = p_value.m_x;
-    m_current->m_y = p_value.m_y;
-    m_current->m_z = p_value.m_z;
-    m_previous->m_x = p_value.m_x;
-    m_previous->m_y = p_value.m_y;
-    m_previous->m_z = p_value.m_z;
+    m_startColors->m_x = p_value.m_x;
+    m_startColors->m_y = p_value.m_y;
+    m_startColors->m_z = p_value.m_z;
+    m_endColors->m_x = p_value.m_x;
+    m_endColors->m_y = p_value.m_y;
+    m_endColors->m_z = p_value.m_z;
 }
 
 struct CUnkMatrix33 {
