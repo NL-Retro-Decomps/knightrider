@@ -4,8 +4,8 @@
 // The state of the game in which a part of a mission is introduced; the state of the submission makes it (0x004181c0).
 // CAppGameState and CAppGameStateBriefing are the game's names (from its RTTI); the other names are ours.
 //
-// Only for the briefing_*.cpp files, loading_mission_vehicles.cpp and the files of loading_state.h. They choose the releases of
-// counted pointers as submission_state.h says.
+// Only for the briefing_*.cpp files, loading_mission_vehicles.cpp, mission_vehicles_making.cpp and the files of
+// loading_state.h. They choose the releases of counted pointers as submission_state.h says.
 
 #include "davi_array.h"
 #include "submission_state.h"
