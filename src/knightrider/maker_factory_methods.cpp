@@ -1044,13 +1044,8 @@ void Unk0x004b7f70(void* p_node)
 class CUnkTimeAnimation : public CDaviGameObject {
 public:
     void Unk0x0052d360(void* p_state);
-    void Unk0x0052d510(CDaviIniFile* p_file);
+    void Unk0x0052d510(CDaviIniFile* p_file); // object_time_animation_settings.cpp
 };
-
-// STUB: KNIGHTRIDER 0x0052d510
-void CUnkTimeAnimation::Unk0x0052d510(CDaviIniFile* p_file)
-{
-}
 #pragma auto_inline(on)
 
 class CDaviRaceGameObjectAnimationType;
