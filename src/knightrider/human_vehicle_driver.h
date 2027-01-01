@@ -199,7 +199,9 @@ public:
     char m_unk0x180[0x190 - 0x180];
 
     // LIKELY, from what 0x00507a60 does with them: whether a control is followed as far as it is pushed. 0x00410280
-    // gives true, false and false, so a driver that it makes steers with 0x005089a0, with the keys too.
+    // gives true, false and false, so a driver that it makes steers with 0x005089a0, with the keys too. For KITT they are
+    // true, false and true (0x004297f0 passes the first one again as the third), but its own step, 0x00429af0, does not
+    // read them.
     bool m_analogSteering; // 0x190
     bool m_analogGas;      // 0x191
     bool m_analogBrake;    // 0x192
