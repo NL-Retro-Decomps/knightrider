@@ -9,19 +9,19 @@ struct CUnkStepEvent {
 
 struct CUnkPlayStep; // the same event, as briefing_state.h describes it
 
-// The ones that take a CUnkPlayStep are in briefing_script.cpp, briefing_start.cpp and
-// briefing_steps.cpp; the other steps are below.
+// The ones that take a CUnkPlayStep are in briefing_script.cpp, briefing_start.cpp,
+// briefing_steps.cpp and briefing_targets.cpp; the other step is below.
 class CAppGameStateBriefing {
 public:
     void Unk0x0040ba10(CUnkPlayStep* p_step);
     void Unk0x0040bdb0(CUnkPlayStep* p_step);
     void Unk0x0040c1d0(CUnkPlayStep* p_step);
+    void Unk0x0040c9d0(CUnkPlayStep* p_step);
     void Unk0x0040d180(CUnkPlayStep* p_step);
     void Unk0x0040d380(CUnkPlayStep* p_step);
 
     void Unk0x0040d5b0(const CUnkStepEvent* p_event);
     void Unk0x0040c300(const CUnkStepEvent* p_event);
-    void Unk0x0040c9d0(const CUnkStepEvent* p_event);
 
     char m_unk0x00[0x10];
     int m_step; // 0x10
@@ -171,11 +171,6 @@ void CAppGameStateBriefing::Unk0x0040c300(const CUnkStepEvent* p_event)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0040c9d0
-void CAppGameStateBriefing::Unk0x0040c9d0(const CUnkStepEvent* p_event)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0040d5b0
 void CAppGameStateBriefing::Unk0x0040d5b0(const CUnkStepEvent* p_event)
 {
@@ -193,7 +188,7 @@ void CAppGameStateBriefing::Unk0x0040d5b0(const CUnkStepEvent* p_event)
         Unk0x0040c300(p_event);
         break;
     case 5:
-        Unk0x0040c9d0(p_event);
+        Unk0x0040c9d0(PlayStep(p_event));
         break;
     case 6:
         reinterpret_cast<CUnkTimedStep40cfc0*>(this)->Unk0x0040cfc0(p_event);

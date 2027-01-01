@@ -85,6 +85,8 @@ struct CUnkParentByDeleteThis {
 struct CUnkPartVehicleRow {
     char m_unk0x00[0x20];
     CUnk0x00530cd0* m_number; // 0x20: the number of its driver, which 0x0040f920 hands to 0x00410900
+    char m_unk0x24[0x28 - 0x24];
+    CUnk0x00530cd0* m_target; // 0x28: the number of the target that it is (0x0040c9d0)
 };
 
 class CDaviCameraPropertyDynamicFollowStatic;
@@ -101,6 +103,7 @@ public:
     void Unk0x0040ba10(CUnkPlayStep* p_step);
     void Unk0x0040bdb0(CUnkPlayStep* p_step);
     void Unk0x0040c1d0(CUnkPlayStep* p_step);
+    void Unk0x0040c9d0(CUnkPlayStep* p_step);
     void Unk0x0040ce70(CUnkPlayStep* p_step);
     void Unk0x0040cff0(CUnkPlayStep* p_step);
     void Unk0x0040d180(CUnkPlayStep* p_step);
