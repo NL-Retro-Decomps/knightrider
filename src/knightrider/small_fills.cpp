@@ -217,38 +217,40 @@ void CUnkTrail::Unk0x004ca9e0()
     m_started = false;
 }
 
-class CUnkRumble {
+// The lighting of a vehicle (the game's name), as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting {
 public:
     void Unk0x005114f0();
 
     char m_unk0x00[0x60];
-    float m_unk0x60;
-    float m_unk0x64;
-    float m_unk0x68;
+    float m_dimmer;    // 0x60
+    float m_maxDimmer; // 0x64
+    float m_multiply;  // 0x68
     char m_unk0x6c[0x84 - 0x6c];
-    bool m_unk0x84;
-    int m_unk0x88;
-    bool m_unk0x8c;
-    float m_unk0x90;
+    bool m_quadratic;     // 0x84
+    int m_ambient;        // 0x88
+    bool m_rangeInUse;    // 0x8c
+    float m_rangeFromMin; // 0x90
     char m_unk0x94[0x9c - 0x94];
-    float m_unk0x9c;
-    CUnkTriple3 m_unk0xa0;
-    float m_unk0xac;
+    float m_rangeToMax;  // 0x9c
+    CUnkTriple3 m_fixed; // 0xa0
+    float m_vertexColor; // 0xac
 };
 
+// Takes the values for the night; level_light_settings.cpp calls it before it reads the settings.
 // FUNCTION: KNIGHTRIDER 0x005114f0
-void CUnkRumble::Unk0x005114f0()
+void CVehicleLighting::Unk0x005114f0()
 {
-    m_unk0x88 = 0;
-    m_unk0x8c = true;
-    m_unk0x90 = 0.1f;
-    m_unk0x9c = 0.3f;
-    m_unk0x60 = 0.2f;
-    m_unk0x64 = 0.8f;
-    m_unk0xac = 1.5f;
-    m_unk0x68 = 1.5f;
-    m_unk0x84 = true;
-    m_unk0xa0 = CUnkTriple3(0, 0, 0);
+    m_ambient = 0;
+    m_rangeInUse = true;
+    m_rangeFromMin = 0.1f;
+    m_rangeToMax = 0.3f;
+    m_dimmer = 0.2f;
+    m_maxDimmer = 0.8f;
+    m_vertexColor = 1.5f;
+    m_multiply = 1.5f;
+    m_quadratic = true;
+    m_fixed = CUnkTriple3(0, 0, 0);
 }
 
 struct CUnkMeshFlags {

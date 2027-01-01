@@ -3313,49 +3313,44 @@ CUnkBuiltThing* CUnkBuiltOwner::Unk0x004f7770(int p_value, int p_a, int p_b, int
     return thing;
 }
 
+struct CUnkLitLevel;
+struct CUnkTriple3;
+struct CUnkFollowState;
+
 struct CUnkDrawContext {
     char m_unk0x00[0x0c];
-    int m_target; // 0x0c
+    CUnkLitLevel* m_level; // 0x0c
 };
 
-class CUnkPassDrawer {
+// The lighting of a vehicle, as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting {
 public:
-    void Unk0x005110d0(int p_a, int p_b, CUnkDrawContext* p_context);
-    void Unk0x00511070(int p_target);
-    void Unk0x00510cd0(int p_a, int p_b, CUnkDrawContext* p_context);
-    void Unk0x00510f10(CUnkDrawContext* p_context);
+    // vehicle_lighting_steps.cpp
+    void Unk0x00510cd0(const CUnkFollowState* p_state, const CUnkTriple3* p_place, CUnkDrawContext* p_context);
+    void Unk0x00510f10(CUnkDrawContext* p_context); // vehicle_lighting_steps.cpp
+    void Unk0x00511070(CUnkLitLevel* p_level);      // medium_passers.cpp
+    void Unk0x005110d0(const CUnkFollowState* p_state, const CUnkTriple3* p_place, CUnkDrawContext* p_context);
 
     char m_unk0x00[0x0d];
-    bool m_visible; // 0x0d
+    bool m_looks; // 0x0d
     char m_unk0x0e[0x1c - 0x0e];
-    int m_built; // 0x1c
+    void* m_light; // 0x1c
     char m_unk0x20[0x5c - 0x20];
-    bool m_always; // 0x5c
-    bool m_after;  // 0x5d
+    bool m_follows; // 0x5c
+    bool m_fades;   // 0x5d
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00510cd0
-void CUnkPassDrawer::Unk0x00510cd0(int p_a, int p_b, CUnkDrawContext* p_context)
-{
-}
-
-// STUB: KNIGHTRIDER 0x00510f10
-void CUnkPassDrawer::Unk0x00510f10(CUnkDrawContext* p_context)
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x005110d0
-void CUnkPassDrawer::Unk0x005110d0(int p_a, int p_b, CUnkDrawContext* p_context)
+void CVehicleLighting::Unk0x005110d0(
+    const CUnkFollowState* p_state, const CUnkTriple3* p_place, CUnkDrawContext* p_context)
 {
-    if (!m_built) {
-        Unk0x00511070(p_context->m_target);
+    if (!m_light) {
+        Unk0x00511070(p_context->m_level);
     }
-    if (m_always || m_visible) {
-        Unk0x00510cd0(p_a, p_b, p_context);
+    if (m_follows || m_looks) {
+        Unk0x00510cd0(p_state, p_place, p_context);
     }
-    if (m_after) {
+    if (m_fades) {
         Unk0x00510f10(p_context);
     }
 }
@@ -8631,20 +8626,20 @@ struct CUnkDrawSource {
 
 class CUnkPassForwarder {
 public:
-    void Unk0x00506990(int p_first, bool p_on, CUnkDrawContext* p_context);
+    void Unk0x00506990(const CUnkFollowState* p_state, bool p_on, CUnkDrawContext* p_context);
 
     char m_unk0x00[0x174];
     char* m_source; // 0x174
     char m_unk0x178[0x1a8 - 0x178];
-    CUnkPassDrawer* m_drawer; // 0x1a8
+    CVehicleLighting* m_lighting; // 0x1a8
 };
 
 #pragma inline_depth(0)
 // FUNCTION: KNIGHTRIDER 0x00506990
-void CUnkPassForwarder::Unk0x00506990(int p_first, bool p_on, CUnkDrawContext* p_context)
+void CUnkPassForwarder::Unk0x00506990(const CUnkFollowState* p_state, bool p_on, CUnkDrawContext* p_context)
 {
-    if (m_drawer && p_on) {
-        m_drawer->Unk0x005110d0(p_first, reinterpret_cast<int>(m_source + 0x50), p_context);
+    if (m_lighting && p_on) {
+        m_lighting->Unk0x005110d0(p_state, reinterpret_cast<const CUnkTriple3*>(m_source + 0x50), p_context);
     }
 }
 #pragma inline_depth()
@@ -11414,8 +11409,11 @@ public:
     virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12();
     virtual void v13(), v14(), v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23();
     virtual void Unk0x60(float p_time, bool p_unk);
+};
 
-    void Unk0x0058c460(const char* p_name);
+class CUnkNamedParticles {
+public:
+    void Unk0x0058c460(const char* p_name); // the engine's: sets the name of a node
 };
 
 class CUnkBuiltParent {
@@ -11466,10 +11464,14 @@ void CUnkBuiltOwner::Unk0x004f7670(CUnkBuiltThing* p_thing, int p_a, int p_b, in
     }
     reinterpret_cast<CUnkBuiltPlace*>(p_b)->m_node->m_parent->Unk0x9c(p_thing, true);
     CUnkBuiltSystem* system = reinterpret_cast<CUnkBuiltSystem*>(p_thing);
-    system->Unk0x0058c460(DaviString::Format("EffectParticleSystem %s %s",
-                                             static_cast<char>(p_c) ? "TRAIL" : "PARTICLE",
-                                             reinterpret_cast<const DaviString*>(p_a)->Text())
-                              .Text());
+    reinterpret_cast<CUnkNamedParticles*>(system)->Unk0x0058c460(
+        DaviString::Format(
+            "EffectParticleSystem %s %s",
+            static_cast<char>(p_c) ? "TRAIL" : "PARTICLE",
+            reinterpret_cast<const DaviString*>(p_a)->Text()
+        )
+            .Text()
+    );
     reinterpret_cast<CUnkSceneNodeTimer*>(p_thing)->Unk0x0056b5b0();
     reinterpret_cast<CUnkSceneNodeTimer*>(p_thing)->Unk0x0056b1f0();
     system->Unk0x60(-1.0f, true);

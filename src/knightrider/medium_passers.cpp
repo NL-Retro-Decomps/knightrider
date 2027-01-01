@@ -335,27 +335,31 @@ struct CUnkThreeWords {
     int m_values[3];
 };
 
-class CUnkPassDrawer {
+struct CUnkLitLevel;
+class NiDirectionalLight;
+
+// The lighting of a vehicle, as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting {
 public:
-    void Unk0x00511070(int p_target);
-    CUnkCountedNode* Unk0x00510a50(int p_target);
+    void Unk0x00511070(CUnkLitLevel* p_level);
+    NiDirectionalLight* Unk0x00510a50(CUnkLitLevel* p_level); // vehicle_lighting_construction.cpp
 
     char m_unk0x00[0x0c];
-    bool m_ready;   // 0x0c
-    bool m_visible; // 0x0d
+    bool m_first; // 0x0c
+    bool m_looks; // 0x0d
     char m_unk0x0e[0x1c - 0x0e];
-    CUnkNodePtr m_built; // 0x1c
+    CUnkNodePtr m_light; // 0x1c
     char m_unk0x20[0x38 - 0x20];
-    CUnkThreeWords m_color; // 0x38
+    CUnkThreeWords m_colour; // 0x38
 };
 
 // FUNCTION: KNIGHTRIDER 0x00511070
-void CUnkPassDrawer::Unk0x00511070(int p_target)
+void CVehicleLighting::Unk0x00511070(CUnkLitLevel* p_level)
 {
-    m_built = Unk0x00510a50(p_target);
-    m_color = *reinterpret_cast<CUnkThreeWords*>(reinterpret_cast<char*>(m_built.m_node) + 0x100);
-    m_ready = true;
-    m_visible = true;
+    m_light = reinterpret_cast<CUnkCountedNode*>(Unk0x00510a50(p_level));
+    m_colour = *reinterpret_cast<CUnkThreeWords*>(reinterpret_cast<char*>(m_light.m_node) + 0x100);
+    m_first = true;
+    m_looks = true;
 }
 
 struct CUnkEventId {

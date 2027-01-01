@@ -475,14 +475,13 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x006152f4
-class CVehicleLighting : public CDaviObjectVirtual {
+class CVehicleLighting : public CDaviRC {
 public:
     virtual ~CVehicleLighting();
 
-    int m_unk0x04;
-    CDaviRCPtr<CUnkPlainCounted> m_unk0x08;
+    CDaviRCPtr<CUnkPlainCounted> m_node; // 0x08
     char m_unk0x0c[0x10];
-    CDaviRCPtr<CUnkPlainCounted> m_unk0x1c;
+    CDaviRCPtr<CUnkPlainCounted> m_light; // 0x1c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00510790
