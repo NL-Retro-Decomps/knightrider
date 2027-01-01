@@ -317,7 +317,7 @@ public:
 class CDaviNiObjectIteratorRemoveGraphics : public CUnkAskingBase {
 public:
     CDaviNiObjectIteratorRemoveGraphics(bool p_unk0x10) : m_unk0x10(p_unk0x10) {}
-    virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk); // at 0x004c0000, not written yet
+    virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk); // node_iterator_remove_graphics.cpp
 
     bool m_unk0x10; // 0x10
 };
