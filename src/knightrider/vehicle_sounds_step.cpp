@@ -38,12 +38,14 @@ struct CUnkVehicleTick {
     CUnkStepLevel* m_level; // 0x0c
 };
 
+class CDaviSettingList;
+
 class CAudibleVehicle {
 public:
-    virtual void V00();                                        // 0x004fbc30
-    virtual void Unk0x004fc730(const CUnkVehicleTick* p_tick); // the step of the sounds; not written yet
-    virtual void Unk0x004fcc20(const CUnkTriple3* p_place);    // audible_vehicle_update.cpp
-    virtual void Unk0x004fcd80(const CUnkTriple3* p_velocity); // audible_vehicle_update.cpp, where it is an int
+    virtual void Unk0x004fbc30(CDaviSettingList* p_file, void** p_owner); // audible_vehicle_reading.cpp
+    virtual void Unk0x004fc730(const CUnkVehicleTick* p_tick);            // audible_vehicle_step.cpp: the step of the sounds
+    virtual void Unk0x004fcc20(const CUnkTriple3* p_place);               // audible_vehicle_update.cpp
+    virtual void Unk0x004fcd80(const CUnkTriple3* p_velocity);            // audible_vehicle_update.cpp, where it is an int
 };
 
 // The same object under the names that the files of these methods give it.
