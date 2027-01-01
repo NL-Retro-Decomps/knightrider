@@ -183,15 +183,15 @@ public:
 
     char m_unk0x00[0xd4];
     CUnkImageHolder0x004f0fb0* m_holder; // 0xd4
-    int m_unk0xd8;
-    int m_glow; // 0xdc
+    void* m_glowing;    // 0xd8: a row, of effect_glowing_shapes.cpp
+    int m_glowingCount; // 0xdc
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f0fb0
 int CEffectGlowableTexture::Unk0x004f0fb0()
 {
     if (!reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()) {
-        if (!m_holder || !(static_cast<float>(m_holder->m_image->Unk0x08()) > g_unk0x0060e420) || m_glow <= 0) {
+        if (!m_holder || !(static_cast<float>(m_holder->m_image->Unk0x08()) > g_unk0x0060e420) || m_glowingCount <= 0) {
             return 0;
         }
     }

@@ -8155,16 +8155,12 @@ public:
     virtual void V14();
     virtual void V15();
     virtual void Unk0x40(CDaviGameState* p_state, CDaviIniFile* p_file);
-
-    void Unk0x004ef560(CDaviGameState* p_state, CDaviIniFile* p_file);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ef560
-void CUnkDeformerBend::Unk0x004ef560(CDaviGameState* p_state, CDaviIniFile* p_file)
-{
-}
-#pragma auto_inline(on)
+class CEffectDeformer {
+public:
+    void Unk0x004ef560(CDaviGameState* p_state, CDaviIniFile* p_file); // effect_deformer_loading.cpp
+};
 
 class CUnkDeformerBendType {
 public:
@@ -8189,7 +8185,7 @@ CUnkDeformerBend* CUnkDeformerBendType::Unk0x004eef40(CDaviRCPtr<CDaviGameState>
     int number = m_number;
     CUnkDeformerBend* bend = Unk0x14(DaviString::Format("DeformerBend%d", number));
     bend->Unk0x40(p_state.Get(), p_file);
-    bend->Unk0x004ef560(p_state.Get(), p_file);
+    reinterpret_cast<CEffectDeformer*>(bend)->Unk0x004ef560(p_state.Get(), p_file);
     return bend;
 }
 
