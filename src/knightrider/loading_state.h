@@ -128,6 +128,11 @@ public:
     virtual CPlayerVehicle* Unk0x0040f740(CVehicleType::CCreateArgs* p_args, CUnkPlayStep* p_step, CUnkNamedRecord p_place,
         const DaviString& p_name, CVehicleType* p_type);
     void Unk0x00413bf0(CUnkPlayStep* p_step);
+    // These make the drivers. CONFIRMED that they are methods of this state: 0x0040f920 calls them with its own this
+    // pointer, and they use m_game and m_parent.
+    void Unk0x00410280(CUnkPlayStep* p_step, CPlayerVehicle* p_vehicle); // loading_player_driver_making.cpp
+    void Unk0x00410900(CUnkPlayStep* p_step, CPlayerVehicle* p_vehicle, const DaviString* p_name,
+        int p_number); // loading_opponent_making.cpp
 
     static const CUnkLoadedSetup* Setup(CUnkPlayStep* p_step)
     {
@@ -155,6 +160,30 @@ public:
     {
         if (!m_game) {
             m_game = dynamic_cast<CAppGameStateGame*>(CUnkParentByCall(m_parent).Get());
+        }
+        return m_game;
+    }
+
+    // As Game and GameByCall, with the call of the function that gives the parent.
+    CAppGameStateGame* GameByGetter()
+    {
+        if (!m_game) {
+            typedef CDaviRCPtr<CDaviGameState> (CLeaf0x0040bd90::*Getter)() const;
+            Getter get = reinterpret_cast<Getter>(&CLeaf0x0040bd90::Unk0x0040bd90);
+            m_game = dynamic_cast<CAppGameStateGame*>((reinterpret_cast<const CLeaf0x0040bd90*>(this)->*get)().Get());
+        }
+        return m_game;
+    }
+    // With the copy of the parent in a variable (found by trying); 0x0040f740 uses GameByCall, which has none. It is made
+    // here and not with CUnkParentByCall, because the compiler calls the constructor of that class in 0x00410280 and
+    // 0x00410900.
+    CAppGameStateGame* GameByCopy()
+    {
+        if (!m_game) {
+            CUnkPointerByCall copy;
+            CDaviRCPtr<CDaviGameState>* parent = reinterpret_cast<CDaviRCPtr<CDaviGameState>*>(&copy);
+            parent->CDaviRCPtr<CDaviGameState>::CDaviRCPtr<CDaviGameState>(m_parent);
+            m_game = dynamic_cast<CAppGameStateGame*>(static_cast<CDaviGameState*>(copy.Get()));
         }
         return m_game;
     }
