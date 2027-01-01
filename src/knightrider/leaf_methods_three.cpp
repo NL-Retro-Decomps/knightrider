@@ -3804,20 +3804,13 @@ struct CUnkRate {
 class CUnkRepeating {
 public:
     void Unk0x004f7ef0(int p_value, CUnkStep0x04* p_step);
-    void Unk0x004f7f50(int p_value);
+    void Unk0x004f7f50(int p_value); // particle_trail_points.cpp
 
     char m_unk0x00[0x0c];
     CUnkRate* m_rate; // 0x0c
     char m_unk0x10[0x20 - 0x10];
     float m_left; // 0x20
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f7f50
-void CUnkRepeating::Unk0x004f7f50(int p_value)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f7ef0
 void CUnkRepeating::Unk0x004f7ef0(int p_value, CUnkStep0x04* p_step)
@@ -4936,20 +4929,13 @@ class CUnkPlayedVoice : public CUnkFreedItem {};
 class CUnkVoiceTaker {
 public:
     void Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused);
-    void Unk0x004ab210(CUnkPlayedVoice* p_voice);
+    void Unk0x004ab210(CUnkPlayedVoice* p_voice); // chunk_system_showing.cpp, where it is a camera
 
     char m_unk0x00[0x2c];
     CUnkPlayFlags* m_flags; // 0x2c
     char m_unk0x30[8];
     int* m_velocity; // 0x38
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ab210
-void CUnkVoiceTaker::Unk0x004ab210(CUnkPlayedVoice* p_voice)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004af6a0
 void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused)
@@ -6126,18 +6112,11 @@ public:
     void Unk0x006079d0(CUnkPoolSource* p_source, int p_unk);
     void Unk0x00607a00(void* p_a, int p_count, int p_unk);
     CUnkPoolSource* Unk0x00602c00();
-    void Unk0x00607a40(int p_unk);
+    void Unk0x00607a40(int p_unk); // shadow_plane_making.cpp
 
     CUnkPoolSource* m_source;   // 0x00
     CUnkPoolEntry16* m_entries; // 0x04
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00607a40
-void CUnkPooledCopy::Unk0x00607a40(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x006079d0
 void CUnkPooledCopy::Unk0x006079d0(CUnkPoolSource* p_source, int p_unk)

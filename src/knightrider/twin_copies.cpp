@@ -410,11 +410,11 @@ struct CUnkChunkDescription {
     bool m_unk0x01;
 };
 
-// STUB: KNIGHTRIDER 0x004ad780
-class CUnkChunkViz {
+// chunk_system_making.cpp has its constructor.
+class CDaviRaceChunkSystem {
 public:
-    CUnkChunkViz(bool p_unk);
-    virtual ~CUnkChunkViz();
+    CDaviRaceChunkSystem(bool p_inParts);
+    virtual ~CDaviRaceChunkSystem();
 
     char m_unk0x04[0xc0 - 0x04];
 };
@@ -430,7 +430,7 @@ public:
     }
 
     char m_unk0x0c[8];
-    CUnkChunkViz* m_unk0x14;
+    CDaviRaceChunkSystem* m_unk0x14;
     bool m_unk0x18;
     DaviString m_unk0x1c;
 };
@@ -439,7 +439,7 @@ public:
 CDaviRaceChunkVizMgr::CDaviRaceChunkVizMgr(const CUnkChunkDescription* p_description)
     : CDaviGameLevelVizMgr("CRaceChunkVizMgr", p_description->m_unk0x01), m_unk0x18(true), m_unk0x1c("")
 {
-    m_unk0x14 = new CUnkChunkViz(p_description->m_unk0x00);
+    m_unk0x14 = new CDaviRaceChunkSystem(p_description->m_unk0x00);
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004b0540

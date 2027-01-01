@@ -61,16 +61,12 @@ CUnkTuning::CUnkTuning()
 
 class CAIVehicleDriver {
 public:
-    CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2);
+    CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2); // ai_vehicle_driver_making.cpp
     virtual ~CAIVehicleDriver();
 
     char m_unk0x04[0x174 - 0x04];
 };
 
-// STUB: KNIGHTRIDER 0x00519cc0
-CAIVehicleDriver::CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2)
-{
-}
 #pragma auto_inline(on)
 
 class CAppAIVehicleCollisionHandler {

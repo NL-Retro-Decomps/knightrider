@@ -115,7 +115,9 @@ public:
     void Unk0x0048d780(CUnkShapeNode* p_shape, int p_index);
     void Unk0x0048d890(CUnkShapeNode* p_shape);
 
-    char m_unk0x00[0x24];
+    char m_unk0x00[0x18];
+    CUnkSpot* m_colors; // 0x18
+    char m_unk0x1c[0x24 - 0x1c];
     CUnkSpot* m_scales; // 0x24
     char m_unk0x28[0x34 - 0x28];
     bool m_unk0x34; // 0x34
@@ -123,9 +125,29 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048d780
+// Takes a colour out of every point again: one part is divided by that of the colour, and the other two become the same.
+// FUNCTION: KNIGHTRIDER 0x0048d780
 void CUnkScaler::Unk0x0048d780(CUnkShapeNode* p_shape, int p_index)
 {
+    CUnkShapeColor* colors = p_shape->m_data->m_colors;
+    if (!colors) {
+        return;
+    }
+    for (int i = 0; i < p_shape->m_data->m_count; i++) {
+        if (colors[i].m_r > 0.0f && m_colors[p_index].m_x > 0.0f) {
+            colors[i].m_g = colors[i].m_r = colors[i].m_r / m_colors[p_index].m_x;
+            colors[i].m_b = colors[i].m_r;
+        }
+        else if (colors[i].m_g > 0.0f && m_colors[p_index].m_y > 0.0f) {
+            colors[i].m_r = colors[i].m_g = colors[i].m_g / m_colors[p_index].m_y;
+            colors[i].m_b = colors[i].m_g;
+        }
+        else if (colors[i].m_b > 0.0f && m_colors[p_index].m_z > 0.0f) {
+            colors[i].m_r = colors[i].m_b = colors[i].m_b / m_colors[p_index].m_z;
+            colors[i].m_g = colors[i].m_b;
+        }
+    }
+    p_shape->m_data->m_changed |= 4;
 }
 #pragma auto_inline(on)
 
