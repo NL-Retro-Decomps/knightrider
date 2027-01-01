@@ -96,6 +96,11 @@ public:
     void Unk0x0040c9b0(int p_unused); // small_methods2.cpp: starts the fifth step
 };
 
+class CUnkTextMeasurer {
+public:
+    bool Unk0x004015a0(); // text_line_break.cpp: divides the text into lines
+};
+
 struct CUnkText;
 
 class CUnk0x0040c950 {
@@ -225,7 +230,7 @@ void CAppGameStateBriefing::Unk0x0040c300(CUnkPlayStep* p_step)
         if (static_cast<int>(speech->m_texts->Unk0x00556ea0()) > 0) {
             CFixedPropIntList* texts = speech->m_texts;
             m_unk0x64.m_text = Texts()->Unk0x004de250(texts->Unk0x0043f280(0));
-            m_unk0x64.Unk0x004015a0();
+            reinterpret_cast<CUnkTextMeasurer*>(&m_unk0x64)->Unk0x004015a0();
             int words = 0;
             CUnkRow<DaviString>& lines = reinterpret_cast<CUnkRow<DaviString>&>(m_unk0x40);
             lines.Clear();

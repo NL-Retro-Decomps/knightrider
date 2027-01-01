@@ -8,7 +8,6 @@
 class CUnk0x00401420 {
 public:
     CUnk0x00401420();
-    bool Unk0x004015a0();
 
     DaviString m_unk0x00;
     int m_unk0x04;
@@ -27,13 +26,6 @@ CUnk0x00401420::CUnk0x00401420()
     : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(1.0f), m_unk0x1c(0),
       m_unk0x20(0), m_unk0x24(0)
 {
-}
-
-// Divides the text at 0x00 into the lines at 0x04, when there is a font (0x10) and a width (0x14).
-// STUB: KNIGHTRIDER 0x004015a0
-bool CUnk0x00401420::Unk0x004015a0()
-{
-    return false;
 }
 
 struct CUnkQuad0x004898c0 {

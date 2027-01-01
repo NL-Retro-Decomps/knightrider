@@ -26,7 +26,6 @@ public:
 class CUnk0x00401420 {
 public:
     CUnk0x00401420(); // record_constructors_small.cpp
-    bool Unk0x004015a0(); // record_constructors_small.cpp: divides the text into lines
 
     DaviString m_text;             // 0x00
     DaviArray<DaviString> m_lines; // 0x04
