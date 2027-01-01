@@ -83,14 +83,14 @@ struct CUnkKittEnginePointer {
     CUnkKittEngineObject* m_object;
 };
 
-struct CUnkIdText {
+struct CUnkNumberedName {
     char m_unk0x00[8];
 };
 
-void Unk0x0043ca80(CUnkIdText* p_first, CUnkIdText* p_last); // tiny_calls.cpp
+void Unk0x0043ca80(CUnkNumberedName* p_first, CUnkNumberedName* p_last); // tiny_calls.cpp
 
-struct CUnkIdTextList {
-    ~CUnkIdTextList()
+struct CUnkNumberedNameList {
+    ~CUnkNumberedNameList()
     {
         Unk0x0043ca80(m_items, m_items + m_count);
         operator delete(m_items);
@@ -99,9 +99,9 @@ struct CUnkIdTextList {
         m_items = 0;
     }
 
-    CUnkIdText* m_items; // 0x00
-    int m_count;         // 0x04
-    int m_capacity;      // 0x08
+    CUnkNumberedName* m_items; // 0x00
+    int m_count;               // 0x04
+    int m_capacity;            // 0x08
 };
 
 struct IniEntry;
@@ -138,7 +138,7 @@ class CKittVehicle : public CPlayerVehicle {
 public:
     virtual ~CKittVehicle();
 
-    CUnkIdTextList m_texts; // 0x410
+    CUnkNumberedNameList m_names; // 0x410
     char m_unk0x41c[0x490 - 0x41c];
     CUnkKittEnginePointer m_engineObject; // 0x490
     CUnkKittCalledPointer m_called;       // 0x494

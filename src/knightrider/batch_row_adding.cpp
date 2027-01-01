@@ -44,7 +44,10 @@ CDaviRCPtr<CDaviRC>* Unk0x004b4400(
     const CDaviRCPtr<CDaviRC>& p_value, int p_count, CDaviRCPtr<CDaviRC>* p_target); // row_appends.cpp: fills
 void Unk0x004b4440(
     const CDaviRCPtr<CDaviRC>& p_item, int p_count, CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_three.cpp: assigns
-void Unk0x005566b0(void* p_from, void* p_end, void* p_to);                       // declaration only: moves up
+
+// LIKELY moves them up, from the last to the first: only its calls can be read, because it lies in the scrambled pages
+// (docs/research/open-questions.md).
+void Unk0x005566b0(void* p_from, void* p_end, void* p_to);
 
 class CLeaf0x004a6a80 {
 public:

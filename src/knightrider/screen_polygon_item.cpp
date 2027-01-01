@@ -360,9 +360,20 @@ struct CUnkThingRef {
     NiScreenPolygon* m_object; // 0x00
 };
 
-class CUnkThingList {
+class CUnkHullPartPtr;
+
+// part_array_growing.cpp says what is known about it. Its table is a plain member here: a virtual destructor would give
+// the camera and the item below one too.
+class CUnkPartArray {
 public:
-    void Unk0x0043b3f0(CUnkThingRef& p_thing); // leaf_methods_three.cpp
+    int Unk0x0043b3f0(const CUnkHullPartPtr& p_part); // part_array_growing.cpp
+
+    void* m_vtable;           // 0x00
+    CUnkHullPartPtr* m_parts; // 0x04
+    unsigned int m_capacity;  // 0x08
+    unsigned int m_size;      // 0x0c
+    unsigned int m_used;      // 0x10
+    unsigned int m_growBy;    // 0x14
 };
 
 class CUnkViewCamera {
@@ -370,8 +381,8 @@ public:
     CUnkViewCamera(); // 0x0056f120, the engine's
 
     char m_unk0x00[0x180];
-    CUnkThingList m_things; // 0x180
-    char m_unk0x181[0x250 - 0x181];
+    CUnkPartArray m_things; // 0x180
+    char m_unk0x198[0x250 - 0x198];
 };
 
 class CUnkPageItem {
@@ -435,6 +446,6 @@ CUnkPageItem::CUnkPageItem() throw()
     m_polygon->m_properties->PutInPlace(m_picture);
 
     NiScreenPolygon* polygon = m_polygon.m_object;
-    m_camera.m_things.Unk0x0043b3f0(CUnkThingRef(polygon));
+    m_camera.m_things.Unk0x0043b3f0(reinterpret_cast<const CUnkHullPartPtr&>(CUnkThingRef(polygon)));
     polygon->m_flags |= 1;
 }

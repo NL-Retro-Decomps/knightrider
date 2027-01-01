@@ -185,15 +185,15 @@ public:
     int m_refs; // 0x04
 };
 
-struct CUnkCountedPair0x0043d240 {
-    ~CUnkCountedPair0x0043d240();
+struct CUnkNumberedPair {
+    ~CUnkNumberedPair();
 
-    int m_unk0x00;
-    CDaviRCPtr<CDaviRC> m_first;          // 0x04
+    int m_number;                          // 0x00
+    CDaviRCPtr<CDaviRC> m_first;           // 0x04
     CDaviRCPtr<CUnkPlainCounted> m_second; // 0x08
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043d240
-CUnkCountedPair0x0043d240::~CUnkCountedPair0x0043d240()
+CUnkNumberedPair::~CUnkNumberedPair()
 {
 }
