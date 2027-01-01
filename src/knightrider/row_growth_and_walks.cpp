@@ -116,7 +116,7 @@ public:
 };
 
 struct CUnkCarriedNode {
-    CDaviRC* m_item;          // 0x00
+    CUnkPlainCounted* m_item; // 0x00
     CUnkCarriedNode* m_next;  // 0x04
 };
 
@@ -132,14 +132,15 @@ struct CUnkCarrier {
 
 // Hands every object of one list to the set of another owner, and counts them.
 // FUNCTION: KNIGHTRIDER 0x0048e800
-int __stdcall Unk0x0048e800(CUnkCarriedList* p_from, CUnkCarrier* p_to)
+int Unk0x0048e800(CUnkCarriedList* p_from, CUnkCarrier* p_to)
 {
     int count = 0;
     for (CUnkCarriedNode* node = &p_from->m_first; node; node = node->m_next) {
-        CUnkPlainCounted* value = (CUnkPlainCounted*) node->m_item;
+        // The counted pointer is gone at the end of this line: it counts the object up and down again, and deletes one
+        // that nobody else counts. The original does the same, and uses the object after it.
+        CUnkPlainCounted* value = CDaviRCPtr<CUnkPlainCounted>(node->m_item).Get();
         if (value) {
-            CDaviRCPtr<CUnkPlainCounted> item(value);
-            p_to->m_unk0xbc.Unk0x0043b270(item);
+            p_to->m_unk0xbc.Unk0x0043b270(value);
             count++;
         }
     }
