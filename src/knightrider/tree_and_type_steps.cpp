@@ -3,22 +3,20 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-class CUnkDrivenPart : public CDaviRC {
+class CUnkEngineNode;
+struct CUnkLevelEvent;
+class CDaviIniFile;
+
+// The lighting of a vehicle, as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting : public CDaviRC {
 public:
-    CUnkDrivenPart(void* p_owner, int p_unk0, int p_unk1);
-    virtual ~CUnkDrivenPart();
+    CVehicleLighting(CUnkEngineNode* p_node, const CUnkLevelEvent* p_event, CDaviIniFile* p_file);
+    virtual ~CVehicleLighting();
 
     char m_unk0x08[0x0e - 0x08];
-    bool m_on; // 0x0e
+    bool m_unk0x0e; // 0x0e
     char m_unk0x0f[0xb0 - 0x0f];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005105e0
-CUnkDrivenPart::CUnkDrivenPart(void* p_owner, int p_unk0, int p_unk1)
-{
-}
-#pragma auto_inline(on)
 
 struct CUnkDrivenType {
     char m_unk0x00[0x14];
@@ -27,7 +25,7 @@ struct CUnkDrivenType {
 
 class CUnkPartOwner {
 public:
-    void Unk0x00504730(int p_unk0, int p_unk1);
+    void Unk0x00504730(const CUnkLevelEvent* p_event, CDaviIniFile* p_file);
     bool IsOn() const { return m_unk0x08 || m_type->m_unk0x14; }
 
     char m_unk0x00[8];
@@ -37,14 +35,14 @@ public:
     char m_unk0x70[0x174 - 0x70];
     CDaviRCPtr<CDaviRC> m_unk0x174;
     char m_unk0x178[0x1a8 - 0x178];
-    CDaviRCPtr<CUnkDrivenPart> m_part; // 0x1a8
+    CDaviRCPtr<CVehicleLighting> m_lighting; // 0x1a8
 };
 
 // FUNCTION: KNIGHTRIDER 0x00504730
-void CUnkPartOwner::Unk0x00504730(int p_unk0, int p_unk1)
+void CUnkPartOwner::Unk0x00504730(const CUnkLevelEvent* p_event, CDaviIniFile* p_file)
 {
-    m_part = new CUnkDrivenPart(m_unk0x174.Get(), p_unk0, p_unk1);
-    m_part->m_on = IsOn();
+    m_lighting = new CVehicleLighting(reinterpret_cast<CUnkEngineNode*>(m_unk0x174.Get()), p_event, p_file);
+    m_lighting->m_unk0x0e = IsOn();
 }
 
 class CUnkNiObject {

@@ -119,26 +119,27 @@ int CUnkNearestList::Unk0x004ae1c0(const float* p_point) const
     return result;
 }
 
-class CUnkShade {
+// The lighting of a vehicle (the game's name), as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting {
 public:
     float Unk0x00510810(const float* p_colour) const;
 
     char m_unk0x00[0x60];
-    float m_low;    // 0x60
-    float m_high;   // 0x64
-    float m_factor; // 0x68
+    float m_dimmer;    // 0x60
+    float m_maxDimmer; // 0x64
+    float m_multiply;  // 0x68
     char m_unk0x6c[0x84 - 0x6c];
-    bool m_squared; // 0x84
+    bool m_quadratic; // 0x84
 };
 
 // FUNCTION: KNIGHTRIDER 0x00510810
-float CUnkShade::Unk0x00510810(const float* p_colour) const
+float CVehicleLighting::Unk0x00510810(const float* p_colour) const
 {
     float value = p_colour[2] * 0.114f + p_colour[1] * 0.587f + p_colour[0] * 0.299f;
-    if (m_squared) {
+    if (m_quadratic) {
         value *= value;
     }
-    value = (value * (m_high - m_low) + m_low) * m_factor;
+    value = (value * (m_maxDimmer - m_dimmer) + m_dimmer) * m_multiply;
     if (value > g_unk0x0060e420) {
         return g_unk0x0060e420;
     }

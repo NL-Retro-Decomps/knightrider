@@ -8,7 +8,7 @@
 
 extern const float g_unk0x0061497c;
 
-struct CUnkTriple {
+struct CUnkTriple3 {
     float m_x;
     float m_y;
     float m_z;
@@ -157,68 +157,68 @@ int CUnkAimer::Unk0x0050e020() const
     return locked->m_number;
 }
 
-struct CUnkKeyMask {
+// A place on the road, as far as it is needed here; vehicle_road_placing.cpp has more of it.
+struct CUnkPlace {
     char m_unk0x00[0x1c];
     unsigned int m_bits; // 0x1c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00510590
-int Unk0x00510590(const CUnkKeyMask* p_keys, bool p_first)
+unsigned char Unk0x00510590(const CUnkPlace* p_place, bool p_first)
 {
     if (p_first) {
-        return (p_keys->m_bits >> 2) & 1;
+        return static_cast<unsigned char>((p_place->m_bits >> 2) & 1);
     }
-    return (p_keys->m_bits >> 3) & 1;
+    return static_cast<unsigned char>((p_place->m_bits >> 3) & 1);
 }
 
-class CUnkSummed {
-public:
-    void Unk0x005107e0(const CUnkTriple& p_values);
-
-    char m_unk0x00[0x70];
-    CUnkTriple m_values; // 0x70
-    float m_w;           // 0x7c
-    float m_sum;         // 0x80
-};
-
-// FUNCTION: KNIGHTRIDER 0x005107e0
-void CUnkSummed::Unk0x005107e0(const CUnkTriple& p_values)
-{
-    m_values.m_x = p_values.m_x;
-    m_values.m_y = p_values.m_y;
-    m_values.m_z = p_values.m_z;
-    m_w = 1.0f;
-    float sum = m_values.m_z;
-    sum += m_values.m_y;
-    sum += m_values.m_x;
-    m_sum = sum;
-}
-
-struct CUnkSpeeding {
+// The engine's light, as far as it is needed here; vehicle_lighting.h has more of it.
+struct NiDirectionalLight {
     char m_unk0x00[0xfc];
-    float m_speed; // 0xfc
+    float m_dimmer; // 0xfc
 };
+
+// The lighting of a vehicle (the game's name), as far as it is needed here; vehicle_lighting.h has all of it.
+class CVehicleLighting {
+public:
+    void Unk0x005107e0(const CUnkTriple3& p_colour);
+    void Unk0x00510a20(CUnkTriple3& p_colour, float& p_level) const;
+
+    char m_unk0x00[0x1c];
+    NiDirectionalLight* m_light; // 0x1c
+    char m_unk0x20[0x38 - 0x20];
+    CUnkTriple3 m_colour; // 0x38
+    char m_unk0x44[0x70 - 0x44];
+    CUnkTriple3 m_darkest; // 0x70
+    float m_darkestA;      // 0x7c
+    float m_darkestSum;    // 0x80
+};
+
+// Sets the darkest colour.
+// FUNCTION: KNIGHTRIDER 0x005107e0
+void CVehicleLighting::Unk0x005107e0(const CUnkTriple3& p_colour)
+{
+    m_darkest.m_x = p_colour.m_x;
+    m_darkest.m_y = p_colour.m_y;
+    m_darkest.m_z = p_colour.m_z;
+    m_darkestA = 1.0f;
+    float sum = m_darkest.m_z;
+    sum += m_darkest.m_y;
+    sum += m_darkest.m_x;
+    m_darkestSum = sum;
+}
 
 inline void Unk0x00510a20Give(float& p_to, float p_value)
 {
     p_to = p_value;
 }
 
-class CUnkTracked {
-public:
-    void Unk0x00510a20(CUnkTriple& p_position, float& p_speed) const;
-
-    char m_unk0x00[0x1c];
-    CUnkSpeeding* m_body; // 0x1c
-    char m_unk0x20[0x38 - 0x20];
-    CUnkTriple m_position; // 0x38
-};
-
+// Gives the colour and the level that the light has now.
 // FUNCTION: KNIGHTRIDER 0x00510a20
-void CUnkTracked::Unk0x00510a20(CUnkTriple& p_position, float& p_speed) const
+void CVehicleLighting::Unk0x00510a20(CUnkTriple3& p_colour, float& p_level) const
 {
-    p_position = m_position;
-    Unk0x00510a20Give(p_speed, m_body->m_speed);
+    p_colour = m_colour;
+    Unk0x00510a20Give(p_level, m_light->m_dimmer);
 }
 
 struct CUnkLink {
