@@ -19,11 +19,9 @@ extern const float g_unk0x0060f610;
 
 extern const float g_unk0x0061497c;
 
-// GLOBAL: KNIGHTRIDER 0x00615418
-int g_unk0x00615418;
-
-// GLOBAL: KNIGHTRIDER 0x0061541c
-int g_unk0x0061541c;
+// ai_driver_numbers_plain.cpp
+extern const float g_unk0x00615418; // 0.25
+extern const float g_unk0x0061541c; // 33.33
 
 struct CInt8 { // name guessed
     char m_unk0x00[0x08];
@@ -538,14 +536,15 @@ void CLeaf0x005105c0::Unk0x005105c0(int p_unk1, unsigned char p_unk2)
 
 
 
+// The settings of the handbrake of a computer driver: CUnkHandbrake in target_settings.cpp.
 class CLeaf0x00519b70 { // name guessed
 public:
     CLeaf0x00519b70* Unk0x00519b70(); // name guessed
 
     unsigned char m_unk0x00; // name guessed
     char m_unk0x01[0x3];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
+    float m_unk0x04; // name guessed
+    float m_unk0x08; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x00519b70
@@ -553,7 +552,7 @@ CLeaf0x00519b70* CLeaf0x00519b70::Unk0x00519b70()
 {
     m_unk0x00 = 1;
     m_unk0x04 = g_unk0x00615418;
-    m_unk0x08 = g_unk0x0061541c;;
+    m_unk0x08 = g_unk0x0061541c;
     return this;
 }
 
