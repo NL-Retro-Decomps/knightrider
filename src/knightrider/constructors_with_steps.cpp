@@ -514,7 +514,7 @@ inline CUnkNiObject* Cast(const CUnkRtti* p_rtti, CUnkNiObject* p_object)
 
 class CUnkChildRow {
 public:
-    void Unk0x004b36e0();
+    void Unk0x004b36e0(); // node_children_compacting.cpp
     void DropEmptyEnd()
     {
         while (m_size > 0) {
@@ -531,13 +531,6 @@ public:
     int m_unk0x08;
     unsigned int m_size; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b36e0
-void CUnkChildRow::Unk0x004b36e0()
-{
-}
-#pragma auto_inline(on)
 
 class CUnkGroup : public CUnkNiObject {
 public:

@@ -1,7 +1,7 @@
 // A step of the cinematic director, the constructor of a menu property and a test of the shadow iterator.
 // CDaviGameObjectCinematicDirector, CDaviMenuObject, CDaviMenuPropertyBase, CDaviMenuProperty,
-// CDaviMenuPropertyBool, CDaviShadowSkinIterator and CDaviGameLevelNodeInfo are the game's names (from its
-// RTTI), the others are ours.
+// CDaviMenuPropertyBool, CDaviShadowSkinIterator, CShadowSkin and CDaviGameLevelNodeInfo are the game's names
+// (from its RTTI), the others are ours.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -209,24 +209,17 @@ struct CUnkShadowSettings {
     int m_unk0x0c;
 };
 
-class CUnkShadowMaker {
+class CShadowSkin {
 public:
-    void Unk0x004b2880(CDaviRCPtr<CUnkSceneNode> p_node);
+    void Unk0x004b2880(CDaviRCPtr<CUnkSceneNode> p_node); // shadow_skin_point_collecting.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004b2880
-void CUnkShadowMaker::Unk0x004b2880(CDaviRCPtr<CUnkSceneNode> p_node)
-{
-}
-#pragma auto_inline(on)
 
 class CDaviShadowSkinIterator {
 public:
     void Unk0x004b30b0(CUnkSceneNode* p_node, bool* p_goOn);
 
     char m_unk0x00[0x14];
-    CUnkShadowMaker* m_maker;       // 0x14
+    CShadowSkin* m_target;          // 0x14
     CUnkShadowSettings* m_settings; // 0x18
 };
 
@@ -237,7 +230,7 @@ void CDaviShadowSkinIterator::Unk0x004b30b0(CUnkSceneNode* p_node, bool* p_goOn)
         CDaviRCPtr<CUnkSceneNode> node(p_node);
         CDaviGameLevelNodeInfo info(reinterpret_cast<int>(p_node), m_settings->m_unk0x0c, 0);
         if (info.m_unk0x1a) {
-            m_maker->Unk0x004b2880(p_node);
+            m_target->Unk0x004b2880(p_node);
             *p_goOn = false;
         }
     }
