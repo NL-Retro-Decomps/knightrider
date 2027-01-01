@@ -963,6 +963,9 @@ public:
     CSoundDef3d(void* p_unk1, void* p_unk2);
 public:
     virtual ~CSoundDef3d();
+    virtual void Unk0x04();
+
+    void Unk0x004d90b0();
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d9090
@@ -975,6 +978,17 @@ CSoundDef3d::~CSoundDef3d()
 
 // SYNTHETIC: KNIGHTRIDER 0x004d9070
 // CSoundDef3d::`scalar deleting destructor'
+
+// STUB: KNIGHTRIDER 0x004d90b0
+void CSoundDef3d::Unk0x004d90b0()
+{
+}
+
+// FUNCTION: KNIGHTRIDER 0x004d91f0
+void CSoundDef3d::Unk0x04()
+{
+    Unk0x004d90b0();
+}
 
 class CTriStrip {
 public:

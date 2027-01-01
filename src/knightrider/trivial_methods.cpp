@@ -1042,14 +1042,6 @@ float g_unk0x00616a3c = 0.2f;
 // g_unk0x0065a51c
 int g_unk0x0065a51c;
 
-// GLOBAL: KNIGHTRIDER 0x0065a84c
-// g_unk0x0065a84c
-int g_unk0x0065a84c;
-
-// GLOBAL: KNIGHTRIDER 0x0065a88c
-// g_unk0x0065a88c
-int g_unk0x0065a88c;
-
 // GLOBAL: KNIGHTRIDER 0x0065b51c
 // g_unk0x0065b51c
 int g_unk0x0065b51c;
@@ -1249,18 +1241,6 @@ void CUnk0x0048d0d0::Unk0x0048d0d0(int p_unk)
 int CUnk0x0048d950::Unk0x0048d950()
 {
     return m_unk0x18;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0048fac0
-int Unk0x0048fac0()
-{
-    return g_unk0x0065a84c;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0048fb60
-int Unk0x0048fb60()
-{
-    return g_unk0x0065a88c;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0048fc70
