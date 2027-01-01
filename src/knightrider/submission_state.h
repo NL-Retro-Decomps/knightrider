@@ -130,7 +130,10 @@ struct CUnkMissionRow {
 };
 
 struct CUnkPartRow {
-    char m_unk0x00[0x24];
+    char m_unk0x00[0x18];
+    CUnk0x0043fcc0* m_script; // 0x18: the name of the file with the script of the part (0x0040ba10)
+    CUnk0x0043fcc0* m_camera; // 0x1c: the name of the camera in the briefing (0x0040bdb0)
+    char m_unk0x20[0x24 - 0x20];
     CFixedPropIntList* m_briefings; // 0x24
     CFixedPropFloatList* m_waits;   // 0x28: how long to wait before each briefing (0x0040cff0)
     CFixedPropIntList* m_speeches;  // 0x2c
@@ -143,6 +146,7 @@ struct CUnkPartRow {
     char m_unk0x48[0x4c - 0x48];
     CUnk0x00530cd0* m_time; // 0x4c
     CUnk0x00530cd0* m_goal; // 0x50: the text that the display of the car gets (0x0040d180)
+    CUnk0x00530cd0* m_unk0x54; // 0x54
 };
 
 struct CUnkSpeechRow {
@@ -177,7 +181,8 @@ struct CUnkTables {
     char m_unk0x00[0x18];
     CUnk0x0043fc80* m_missions; // 0x18
     CUnk0x0043fc80* m_parts;    // 0x1c
-    char m_unk0x20[0x30 - 0x20];
+    char m_unk0x20[0x2c - 0x20];
+    class CUnk0x0043fc60* m_cameras; // 0x2c: the cameras that films use (0x0040d380)
     CUnk0x0043fc80* m_speeches; // 0x30
     char m_unk0x34[0x38 - 0x34];
     CUnk0x0043fc80* m_vehicles; // 0x38: as m_vehicles of CUnkPartRow
@@ -202,6 +207,8 @@ struct CUnkPlaySetup {
     char m_unk0x6c[0x90 - 0x6c];
     int m_difficulty;        // 0x90
     CUnkPlayResult m_result; // 0x94
+    char m_unk0xa8[0x16c - 0xa8];
+    int m_unk0x16c;
 };
 
 class CAppMissionCompiler : public CDaviRC {
@@ -211,7 +218,9 @@ public:
     char m_unk0x08[0x74 - 0x08];
     bool m_generateMessages; // 0x74
     bool m_unk0x75;
-    char m_unk0x76[0xc0 - 0x76];
+    char m_unk0x76[0xb8 - 0x76];
+    int m_part; // 0xb8: the number of the part (0x0040ba10)
+    char m_unk0xbc[0xc0 - 0xbc];
 };
 
 struct CUnkPlayApp {
@@ -277,7 +286,8 @@ public:
     CUnkPlayTriggers* m_triggers; // 0x2c
     char m_unk0x30[0x34 - 0x30];
     CVehicle* m_vehicle; // 0x34
-    char m_unk0x38[0x54 - 0x38];
+    class CUnkNamedStates* m_director; // 0x38: a CDaviGameObjectCinematicDirector, LIKELY as in movie_camera_trigger.cpp
+    char m_unk0x3c[0x54 - 0x3c];
     unsigned int m_score; // 0x54
     class CUnk0x0040ad90* m_unk0x58;
 };

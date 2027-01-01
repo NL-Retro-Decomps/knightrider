@@ -9,18 +9,19 @@ struct CUnkStepEvent {
 
 struct CUnkPlayStep; // the same event, as briefing_state.h describes it
 
-// These two are in briefing_steps.cpp; the other steps are below.
+// The ones that take a CUnkPlayStep are in briefing_script.cpp, briefing_start.cpp and
+// briefing_steps.cpp; the other steps are below.
 class CAppGameStateBriefing {
 public:
+    void Unk0x0040ba10(CUnkPlayStep* p_step);
+    void Unk0x0040bdb0(CUnkPlayStep* p_step);
     void Unk0x0040c1d0(CUnkPlayStep* p_step);
     void Unk0x0040d180(CUnkPlayStep* p_step);
+    void Unk0x0040d380(CUnkPlayStep* p_step);
 
     void Unk0x0040d5b0(const CUnkStepEvent* p_event);
-    void Unk0x0040ba10(const CUnkStepEvent* p_event);
-    void Unk0x0040bdb0(const CUnkStepEvent* p_event);
     void Unk0x0040c300(const CUnkStepEvent* p_event);
     void Unk0x0040c9d0(const CUnkStepEvent* p_event);
-    void Unk0x0040d380(const CUnkStepEvent* p_event);
 
     char m_unk0x00[0x10];
     int m_step; // 0x10
@@ -165,16 +166,6 @@ void CUnkGauge::Unk0x004de390(float p_value)
     }
 }
 
-// STUB: KNIGHTRIDER 0x0040ba10
-void CAppGameStateBriefing::Unk0x0040ba10(const CUnkStepEvent* p_event)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0040bdb0
-void CAppGameStateBriefing::Unk0x0040bdb0(const CUnkStepEvent* p_event)
-{
-}
-
 // STUB: KNIGHTRIDER 0x0040c300
 void CAppGameStateBriefing::Unk0x0040c300(const CUnkStepEvent* p_event)
 {
@@ -185,20 +176,15 @@ void CAppGameStateBriefing::Unk0x0040c9d0(const CUnkStepEvent* p_event)
 {
 }
 
-// STUB: KNIGHTRIDER 0x0040d380
-void CAppGameStateBriefing::Unk0x0040d380(const CUnkStepEvent* p_event)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0040d5b0
 void CAppGameStateBriefing::Unk0x0040d5b0(const CUnkStepEvent* p_event)
 {
     switch (m_step) {
     case 1:
-        Unk0x0040ba10(p_event);
+        Unk0x0040ba10(PlayStep(p_event));
         break;
     case 2:
-        Unk0x0040bdb0(p_event);
+        Unk0x0040bdb0(PlayStep(p_event));
         break;
     case 4:
         reinterpret_cast<CUnkTimedStep40d150*>(this)->Unk0x0040d150(p_event);
@@ -213,7 +199,7 @@ void CAppGameStateBriefing::Unk0x0040d5b0(const CUnkStepEvent* p_event)
         reinterpret_cast<CUnkTimedStep40cfc0*>(this)->Unk0x0040cfc0(p_event);
         break;
     case 7:
-        Unk0x0040d380(p_event);
+        Unk0x0040d380(PlayStep(p_event));
         break;
     }
 }
