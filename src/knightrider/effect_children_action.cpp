@@ -36,7 +36,7 @@ public:
 
 class CUnkChildRow {
 public:
-    void Unk0x004b36e0(); // constructors_with_steps.cpp
+    void Unk0x004b36e0(); // node_children_compacting.cpp
 
     void DropEmptyEnd()
     {
