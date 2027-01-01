@@ -88,7 +88,7 @@ public:
 
 class CUnkWalkedNode;
 class CUnkRowObject : public CDaviRC {};
-CUnkRowObject* Unk0x004aa2e0(CUnkWalkedNode* p_node); // scene_node_walks.cpp
+CUnkRowObject* Unk0x004aa2e0(CUnkWalkedNode* p_node); // scene_node_chunk_bridge.cpp
 void Unk0x004aa570(CUnkWalkedNode* p_node, DaviArray<CDaviRCPtr<CUnkRowObject> >* p_row);
 
 struct CUnkMadeObject {

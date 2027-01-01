@@ -31,10 +31,10 @@ struct CUnkRoadThing {
 };
 
 struct CUnkRoadPoint {
-    int Take(void** p_found, bool p_both)
+    int Take(bool p_both, void** p_found) const
     {
-        int count = 1;
         p_found[0] = m_first;
+        int count = 1;
         if (p_both) {
             p_found[1] = m_second;
             count = 2;
@@ -70,7 +70,7 @@ public:
     void Unk0x004af150(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius, unsigned int p_most,
         void** p_found, unsigned int& p_count, const CUnkFollowState* p_state);
 
-    CUnkRoadPoint* Around(int p_index) { return m_points[(p_index + m_points.Count() * 10) % m_points.Count()]; }
+    static int Wrap(int p_index, int p_count) { return (p_index + p_count * 10) % p_count; }
 
     char m_unk0x00[0x08];
     DaviArray<CUnkRoadPoint*> m_points; // 0x08
@@ -103,7 +103,6 @@ void CUnkRoadFollower::Unk0x004af010(const CUnkTriple3& p_center, const CUnkTrip
 }
 
 // Collects what is shown of the road: all of it, or the nearest point with the one before it and the one after it.
-// Does not match yet: the original works out the place of the point before and that of the one after separately.
 // FUNCTION: KNIGHTRIDER 0x004af150
 void CUnkRoadFollower::Unk0x004af150(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius,
     unsigned int p_most, void** p_found, unsigned int& p_count, const CUnkFollowState* p_state)
@@ -118,13 +117,13 @@ void CUnkRoadFollower::Unk0x004af150(const CUnkTriple3& p_center, const CUnkTrip
         return;
     }
     int index = p_state->m_index;
-    int nearest = Unk0x004ae240(p_center + p_offset, index);
+    index = Unk0x004ae240(p_center + p_offset, index);
     CUnkRoadPoint* points[3];
-    points[0] = Around(nearest - 1);
-    points[1] = m_points[nearest];
-    points[2] = Around(nearest + 1);
+    points[0] = m_points[Wrap(index - 1, m_points.Count())];
+    points[1] = m_points[index];
+    points[2] = m_points[Wrap(index + 1, m_points.Count())];
     p_count = 0;
     for (int i = 0; i < 3; i++) {
-        p_count += points[i]->Take(p_found + p_count, i == 0);
+        p_count += points[i]->Take(i == 0, p_found + p_count);
     }
 }
