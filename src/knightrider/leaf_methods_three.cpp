@@ -6481,10 +6481,7 @@ public:
     char m_unk0x08[0x15c - 0x08];
 };
 
-// STUB: KNIGHTRIDER 0x004190a0
-void Unk0x004190a0(CUnkStateApp* p_app, void* p_unk)
-{
-}
+void Unk0x004190a0(CUnkStateApp* p_app, void* p_unk); // application_action_binding.cpp
 
 // FUNCTION: KNIGHTRIDER 0x00414d10
 void CUnkStateScreen::Unk0x00414d10(void* p_unk)
