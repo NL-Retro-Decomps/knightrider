@@ -11,6 +11,15 @@
 // What a state holds on to, LIKELY the state that follows it.
 class CUnkHeld : public CDaviRC {
 public:
+    // The pointer to the member LIKELY only serves the match: it keeps the compiler from putting the function in place.
+    void DeleteThisByCall() { (this->*(&CDaviRC::DeleteThis))(); }
+    void ReleaseByCall()
+    {
+        if (--m_refs == 0) {
+            DeleteThisByCall();
+        }
+    }
+
     CDaviRCPtr<CUnkHeld> m_next; // 0x08
 };
 
@@ -162,6 +171,7 @@ CAppGameStatePlaying::CAppGameStatePlaying(int p_unk)
 class CAppGameStateGame : public CAppGameState {
 public:
     CAppGameStateGame();
+    virtual ~CAppGameStateGame(); // game_state_game_end.cpp
 
     int m_unk0x2c;
     int m_unk0x30;
@@ -492,6 +502,35 @@ public:
 
 struct CUnkTextInfo;
 
+// A counted pointer whose end lets go through a call of DeleteThis (0x00401c20).
+struct CUnkHeldByCall {
+    CUnkHeldByCall(const CDaviRCPtr<CUnkHeld>& p_other) : m_object(p_other.Get())
+    {
+        if (m_object) {
+            m_object->AddRef();
+        }
+    }
+    ~CUnkHeldByCall()
+    {
+        if (m_object) {
+            m_object->ReleaseByCall();
+        }
+    }
+
+    void operator=(CUnkHeld* p_object)
+    {
+        if (p_object) {
+            p_object->AddRef();
+        }
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = p_object;
+    }
+
+    CUnkHeld* m_object; // 0x00
+};
+
 // menu_window_state_building.cpp has the work of this state, and a declaration of its own with the same names of members;
 // it says why there are two. There m_level, m_lines, m_type and m_window have the types that the work shows.
 // VTABLE: KNIGHTRIDER 0x00612458
@@ -509,7 +548,7 @@ public:
     }
     virtual void Unk0x004a3080(const CUnkTextInfo* p_info); // vtable+0x04
 
-    CDaviRCPtr<CUnkHeld> m_level;        // 0x28
+    CUnkHeldByCall m_level;              // 0x28
     DaviArray<CUnkOwnedByState*> m_tree; // 0x2c
     CDaviRCPtr<CUnkHeld> m_lines;        // 0x38
     int m_type;                          // 0x3c: a pointer

@@ -13,7 +13,7 @@ public:
     DaviString m_name; // 0x140c
 };
 
-CUnkLoadedFont* Unk0x00486c00(const DaviString& p_name, void* p_application);
+CUnkLoadedFont* Unk0x00486c00(const DaviString& p_name, void* p_application); // font_loading.cpp
 
 CDaviRCPtr<CDaviRC>* Unk0x004c9460(
     CDaviRCPtr<CDaviRC>* p_first,
@@ -73,11 +73,3 @@ CUnkLoadedFont* CUnkFontRows::Unk0x00486f70(const DaviString& p_name, void* p_ap
     }
     return font;
 }
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00486c00
-CUnkLoadedFont* Unk0x00486c00(const DaviString& p_name, void* p_application)
-{
-    return 0;
-}
-#pragma auto_inline(on)

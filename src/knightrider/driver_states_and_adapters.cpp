@@ -307,16 +307,11 @@ struct CUnkPlainHandle {
 class CUnkRefreshed {
 public:
     void Unk0x00502e10(CUnkPlainCounted* p_object);
-    void Unk0x00502e50();
+    void Unk0x00502e50(); // own_texture_map.cpp
 
     char m_unk0x00[0x0c];
     CUnkPlainHandle m_object; // 0x0c
 };
-
-// STUB: KNIGHTRIDER 0x00502e50
-void CUnkRefreshed::Unk0x00502e50()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00502e10
 void CUnkRefreshed::Unk0x00502e10(CUnkPlainCounted* p_object)

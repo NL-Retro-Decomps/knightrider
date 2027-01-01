@@ -180,6 +180,13 @@ public:
     int Unk0x004820c0(); // trivial_methods.cpp: the name
 };
 
+static inline void ReleaseNode(CUnkWalkedNode* p_node)
+{
+    if (--p_node->m_refs == 0) {
+        delete p_node;
+    }
+}
+
 // The counted pointer the object keeps its shadow in.
 class CUnkShadowQuad {
 public:
@@ -188,9 +195,8 @@ public:
         if (p_node) {
             p_node->m_refs++;
         }
-        CUnkWalkedNode* old = m_node;
-        if (old && --old->m_refs == 0) {
-            delete old;
+        if (m_node) {
+            ReleaseNode(m_node);
         }
         m_node = p_node;
     }

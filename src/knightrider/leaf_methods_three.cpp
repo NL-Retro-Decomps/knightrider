@@ -5421,7 +5421,6 @@ struct CUnkPlayingQueue {
     float m_time;              // 0x30
 };
 
-// Does not match yet: the original puts the block that advances right after the first test.
 // FUNCTION: KNIGHTRIDER 0x00490e50
 void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
 {
@@ -5432,21 +5431,24 @@ void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
         if (queue->m_waiting) {
             if (queue->m_queued) {
                 if (queue->m_waiting->m_finished) {
-                advance:
                     player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
-                    continue;
                 }
-                bool hurry = queue->m_waiting->m_hurries && queue->m_queued > 3;
-                if (!queue->m_current) {
-                    goto advance;
-                }
-                float time = queue->m_current->Unk0x00491040(p_unk, false, hurry);
-                queue->m_time = time;
-                if (queue->m_node) {
-                    static_cast<CUnkSceneNode*>(queue->m_node)->Unk0x0056af70(time, true);
-                }
-                if (!queue->m_current->m_finished) {
-                    return;
+                else {
+                    bool hurry = queue->m_waiting->m_hurries && queue->m_queued > 3;
+                    if (queue->m_current) {
+                        float time = queue->m_current->Unk0x00491040(p_unk, false, hurry);
+                        queue->m_time = time;
+                        if (queue->m_node) {
+                            static_cast<CUnkSceneNode*>(queue->m_node)->Unk0x0056af70(time, true);
+                        }
+                        if (!queue->m_current->m_finished) {
+                            return;
+                        }
+                        player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
+                    }
+                    else {
+                        player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
+                    }
                 }
             }
             else {
@@ -5470,10 +5472,12 @@ void CUnkVehiclePart::Unk0x00490e50(void* p_unk)
                 return;
             }
         }
-        else if (queue->m_queued <= 0) {
-            return;
+        else {
+            if (queue->m_queued <= 0) {
+                return;
+            }
+            player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
         }
-        player->Unk0x00490da0(reinterpret_cast<int>(p_unk));
     }
 }
 

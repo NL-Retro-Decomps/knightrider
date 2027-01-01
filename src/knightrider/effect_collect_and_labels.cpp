@@ -16,7 +16,22 @@ public:
     int Unk0x004eb570(CUnkSceneGroup* p_group);
 };
 
-class CUnkEffectMesh : public CDaviRC {};
+// Counted like a CDaviRC, but its count is not marked before it goes.
+class CUnkEffectMesh {
+public:
+    virtual ~CUnkEffectMesh();
+
+    void AddRef() { m_refs++; }
+    int Drop() { return --m_refs; }
+    void Release()
+    {
+        if (Drop() == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
 
 struct CUnkModelNode {
     CUnkEffectMesh* Unk0x004f9860(); // maker_factory_methods.cpp
@@ -30,7 +45,6 @@ DaviString Unk0x004e9130(void* p_unk);
 void Unk0x004e9200(CDaviGameState* p_node, bool p_children);
 
 // The effect can name a part of the node; without a name the whole node counts.
-// Does not match yet: the node is released in another way.
 // FUNCTION: KNIGHTRIDER 0x004eb710
 void CUnkSceneCollector::Unk0x004eb710(CUnkSceneGroup* p_node)
 {

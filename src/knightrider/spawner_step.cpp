@@ -56,12 +56,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00426280
 void CGOSpawner::Unk0x00426280(const float* p_time)
 {
-    if (Followed()) {
+    if (m_followed && m_followed->m_object) {
         CUnkSpawnPoint at = m_followed->m_object->Node()->m_position;
         Node()->m_position = at + m_offset;
         Node()->Unk0x0056af70(0.0f, true);
-        if (!(static_cast<int>(*p_time) % 5)) {
-            reinterpret_cast<CUnkDedicatedPool*>(this)->Unk0x00426370(const_cast<float*>(p_time));
-        }
+    }
+    if (!(static_cast<int>(*p_time) % 5)) {
+        reinterpret_cast<CUnkDedicatedPool*>(this)->Unk0x00426370(const_cast<float*>(p_time));
     }
 }
