@@ -42,11 +42,11 @@ CSndEngine::CSndEngine()
 {
 }
 
-extern const int g_unk0x0060e3c8;
+extern const float g_unk0x0060e3c8; // 0.2: the time between two samples
 
 class CVehicleMotionBuffer {
 public:
-    CVehicleMotionBuffer(int p_unk);
+    CVehicleMotionBuffer(float p_interval);
 
     int m_unk0x00[7];
 };
@@ -57,22 +57,22 @@ public:
     CVehicleMotionRecorder();
     virtual ~CVehicleMotionRecorder();
 
-    bool m_unk0x04;
-    bool m_unk0x05;
-    CVehicleMotionBuffer m_unk0x08;
-    int m_unk0x24;
-    int m_unk0x28;
-    int m_unk0x2c;
-    int m_unk0x30;
-    bool m_unk0x34;
-    bool m_unk0x35;
-    float m_unk0x38;
+    bool m_recording;              // 0x04
+    bool m_playing;                // 0x05
+    CVehicleMotionBuffer m_buffer; // 0x08
+    float m_recordedAt;            // 0x24
+    float m_recordTime;            // 0x28
+    float m_playedAt;              // 0x2c
+    float m_playTime;              // 0x30
+    bool m_recordStart;            // 0x34
+    bool m_playStart;              // 0x35
+    float m_playSpeed;             // 0x38
 };
 
 // FUNCTION: KNIGHTRIDER 0x004393c0
 CVehicleMotionRecorder::CVehicleMotionRecorder()
-    : m_unk0x04(false), m_unk0x05(false), m_unk0x08(g_unk0x0060e3c8), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0),
-      m_unk0x30(0), m_unk0x34(true), m_unk0x35(true), m_unk0x38(1.0f)
+    : m_recording(false), m_playing(false), m_buffer(g_unk0x0060e3c8), m_recordedAt(0.0f), m_recordTime(0.0f),
+      m_playedAt(0.0f), m_playTime(0.0f), m_recordStart(true), m_playStart(true), m_playSpeed(1.0f)
 {
 }
 

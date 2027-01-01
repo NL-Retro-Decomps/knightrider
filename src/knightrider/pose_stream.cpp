@@ -34,23 +34,27 @@ struct CUnkStreamMatrix {
     float m_entry[3][3]; // 0x00
 };
 
+struct CUnkPosePlace {
+    float m_x; // 0x00
+    float m_y; // 0x04
+    float m_z; // 0x08
+};
+
 class CUnkPose {
 public:
     CUnkPose(CUnkStream* p_stream);
     void Unk0x00439e30(CUnkStream* p_stream) const;
 
-    float m_x;                 // 0x00
-    float m_y;                 // 0x04
-    float m_z;                 // 0x08
+    CUnkPosePlace m_place;     // 0x00
     CUnkStreamMatrix m_matrix; // 0x0c
 };
 
 // FUNCTION: KNIGHTRIDER 0x00439e30
 void CUnkPose::Unk0x00439e30(CUnkStream* p_stream) const
 {
-    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_x);
-    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_y);
-    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_z);
+    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_place.m_x);
+    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_place.m_y);
+    reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_place.m_z);
     for (int row = 0; row < 3; row++) {
         for (int column = 0; column < 3; column++) {
             reinterpret_cast<CUnkWriteFloat>(Unk0x00439c80)(p_stream, m_matrix.GetEntry(row, column));
@@ -61,9 +65,9 @@ void CUnkPose::Unk0x00439e30(CUnkStream* p_stream) const
 // FUNCTION: KNIGHTRIDER 0x00439eb0
 CUnkPose::CUnkPose(CUnkStream* p_stream)
 {
-    m_x = Unk0x00439cc0(p_stream);
-    m_y = Unk0x00439cc0(p_stream);
-    m_z = Unk0x00439cc0(p_stream);
+    m_place.m_x = Unk0x00439cc0(p_stream);
+    m_place.m_y = Unk0x00439cc0(p_stream);
+    m_place.m_z = Unk0x00439cc0(p_stream);
     for (int row = 0; row < 3; row++) {
         for (int column = 0; column < 3; column++) {
             m_matrix.SetEntry(row, column, Unk0x00439cc0(p_stream));

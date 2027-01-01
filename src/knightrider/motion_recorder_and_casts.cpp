@@ -30,8 +30,8 @@ public:
     void Unk0x00439830(const DaviString& p_name);
 
     int m_unk0x00;
-    bool m_unk0x04;
-    bool m_unk0x05;
+    bool m_recording; // 0x04
+    bool m_playing;   // 0x05
     char m_unk0x06[2];
     CVehicleMotionBuffer m_buffer; // 0x08
 };
@@ -39,10 +39,10 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00439440
 void CVehicleMotionRecorder::Unk0x00439440()
 {
-    if (m_unk0x04) {
+    if (m_recording) {
         reinterpret_cast<CUnk0x00439800*>(this)->Unk0x00439800();
     }
-    if (m_unk0x05) {
+    if (m_playing) {
         reinterpret_cast<CUnk0x004397f0*>(this)->Unk0x004397f0();
     }
     m_buffer.Unk0x00439b70();
