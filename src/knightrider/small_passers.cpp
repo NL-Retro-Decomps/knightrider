@@ -721,21 +721,26 @@ void CAppAIVehicleDriver::Unk0x0051e650(int p_unk)
     reinterpret_cast<CUnk0x0051e1b0*>(reinterpret_cast<CUnk0x0051e670*>(this)->Unk0x0051e670())->Unk0x0051e1b0(p_unk);
 }
 
-class CUnkTrafficMaker {
+// The game's name (from its RTTI). That 0x0051f900 is a member of it is STRONGLY SUPPORTED: it passes its `this` on to
+// 0x0051f3f0, and both use the member at 0x38.
+class CAICheapTrafficGenerator {
 public:
-    void Unk0x0051f900(int p_unk0, int p_unk1);
+    int Unk0x0051f900(int p_unk0, int p_unk1);
 
-    void Unk0x0051f3f0(int p_unk0, int p_number, int p_unk1);
+    int Unk0x0051f3f0(int p_unk0, int p_unk1, int p_unk2); // leaf_methods_choices.cpp
+
+    // Ours, and only for the match: through it the member is loaded before the arguments.
+    int Count() const { return m_unk0x38; }
 
     char m_unk0x00[0x38];
-    int m_number; // 0x38
+    int m_unk0x38; // the number of cars in the row at 0x34, to which 0x0051f3f0 adds
 };
 
-// Does not match yet: the original takes other registers for the arguments.
+// Gives what 0x0051f3f0 gives: its caller 0x00422f50 uses that as the car.
 // FUNCTION: KNIGHTRIDER 0x0051f900
-void CUnkTrafficMaker::Unk0x0051f900(int p_unk0, int p_unk1)
+int CAICheapTrafficGenerator::Unk0x0051f900(int p_unk0, int p_unk1)
 {
-    Unk0x0051f3f0(p_unk0, 1 + m_number, p_unk1);
+    return Unk0x0051f3f0(p_unk0, Count() + 1, p_unk1);
 }
 
 class CDaviGameObjectSPOSimWait {
