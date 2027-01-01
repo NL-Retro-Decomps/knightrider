@@ -15,7 +15,7 @@ public:
 
 class StateTarget {
 public:
-    bool Unk0x0049fdf0(int p_value); // state_forward.cpp
+    bool Unk0x0049fdf0(int p_value); // menu_level_command_passing.cpp
 };
 
 class CUnkMenuPage : public CDaviRC {
@@ -30,11 +30,107 @@ bool CUnkMenuPage::Unk0x0049f770(int p_unk0, int p_unk1)
     return false;
 }
 
-// STUB: KNIGHTRIDER 0x0049fac0
-bool CUnkMenuPage::Unk0x0049fac0(int p_unk0, int p_unk1)
+class CUnkWindowState {
+public:
+    int Unk0x004c7630() const; // tiny_methods.cpp
+    int Unk0x004c7660() const;
+
+    char m_unk0x00[0x08];
+    int m_state; // 0x08
+};
+
+class CLeaf0x00528000 {
+public:
+    bool Unk0x00528000(); // leaf_getters_50e.cpp
+};
+
+class CDaviMenuMouse {
+public:
+    void Unk0x004a0bb0(bool p_next);
+};
+
+struct CDaviMenuMouseHolder {
+    char m_unk0x00[0x08];
+    CDaviMenuMouse* m_list; // 0x08
+};
+
+struct CUnkPageSlot {
+    CDaviMenuMouseHolder* m_holder; // 0x00
+};
+
+struct CUnkPageWindow {
+    char m_unk0x00[0x80];
+    CUnkPageSlot m_slot; // 0x80
+};
+
+class CUnkPageItem {
+public:
+    virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09(), v10(), v11(), v12();
+    virtual void v13(), v14(), v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23(), v24();
+    virtual bool Unk0x64(int p_unk0, int p_unk1, int p_value);
+};
+
+struct CUnkPageView {
+    CUnkPageItem* Unk0x0049f140();
+    bool Unk0x0049f410(int p_unk0, int p_unk1);
+    bool Unk0x0049f530(int p_unk0, int p_unk1);
+
+    char m_unk0x00[0x90];
+    int m_value;              // 0x90
+    CUnkPageWindow* m_window; // 0x94
+};
+
+static inline bool TurnPage(CDaviMenuMouse* p_list, CUnkWindowState* p_input)
 {
+    if (p_input->m_state >= 2 && p_input->m_state <= 3) {
+        return false;
+    }
+    if (static_cast<char>(p_input->Unk0x004c7630())) {
+        p_list->Unk0x004a0bb0(true);
+        return true;
+    }
+    if (static_cast<char>(p_input->Unk0x004c7660())) {
+        p_list->Unk0x004a0bb0(false);
+        return true;
+    }
     return false;
 }
+
+// Keys that turn the page go to the list of pages, the others to the item that 0x0049f140 gives.
+// Does not match yet: the original keeps the address of the input in a register.
+// FUNCTION: KNIGHTRIDER 0x0049fac0
+bool CUnkMenuPage::Unk0x0049fac0(int p_unk0, int p_unk1)
+{
+    bool handled = false;
+#define view reinterpret_cast<CUnkPageView*>(this)
+#define input reinterpret_cast<CUnkWindowState**>(p_unk1)
+    if (view->m_window) {
+        CUnkPageSlot* slot = &view->m_window->m_slot;
+        handled = !reinterpret_cast<CLeaf0x00528000*>(slot)->Unk0x00528000()
+                      ? TurnPage(slot->m_holder->m_list, *input)
+                      : false;
+    }
+    if ((*input)->m_state >= 2 && (*input)->m_state <= 3) {
+        if (static_cast<char>((*input)->Unk0x004c7630())) {
+            return view->Unk0x0049f410(p_unk0, p_unk1);
+        }
+    }
+    else {
+        if (static_cast<char>((*input)->Unk0x004c7630())) {
+            handled = view->Unk0x0049f530(p_unk0, p_unk1);
+        }
+        if (static_cast<char>((*input)->Unk0x004c7660())) {
+            CUnkPageItem* item = view->Unk0x0049f140();
+            if (item) {
+                return item->Unk0x64(p_unk0, p_unk1, view->m_value);
+            }
+            return false;
+        }
+    }
+    return handled;
+}
+#undef view
+#undef input
 
 struct CUnkPageHolder {
     int m_unk0x00;
