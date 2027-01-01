@@ -13,6 +13,9 @@ public:
 // VTABLE: KNIGHTRIDER 0x0060e610
 class CDaviObjectVirtual : public CDaviObject {
 public:
+#ifdef DAVI_RC_PUTS_BASE_CONSTRUCTOR_IN_PLACE
+    __forceinline CDaviObjectVirtual() {} // in a large function the compiler otherwise calls it
+#endif
     // FUNCTION: KNIGHTRIDER 0x00419d50
     virtual ~CDaviObjectVirtual() {} // vtable+0x00
 };

@@ -92,9 +92,8 @@ struct CUnkSetRow {
 class CUnkPhysicsSet {
 public:
     bool Unk0x004c26a0(const DaviString& p_name, CDaviIniFile* p_file);
-    CUnkValueTable* Unk0x004c29c0(const DaviString& p_path);                 // declaration only: reads one table
+    CUnkValueTable* Unk0x004c29c0(const DaviString& p_path);                 // physics_data_sets_reading.cpp: reads one table
     void Unk0x004c38e0(int p_upgrade, CPhysicalVehicleTemplate* p_template); // declaration only: fills one template
-    bool Unk0x004c4730();
 
     bool m_unk0x00;
     CUnkSetRow<CUnkValueTable*> m_tables; // 0x04

@@ -145,9 +145,8 @@ CUnkVehicleLink::~CUnkVehicleLink()
     if (m_object && m_object->m_used && m_object->m_used->m_uses && m_object->m_used->m_uses->m_count - 1 == 1) {
         m_object->m_used->Unk0x00(1);
     }
-    CUnkLinked* object = m_object;
-    if (object) {
-        object->Release();
+    if (m_object) {
+        m_object->Release();
     }
 }
 

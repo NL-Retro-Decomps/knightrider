@@ -71,22 +71,21 @@ public:
     int m_kind; // 0x1c
 };
 
-// The kind from the settings wins unless it is unset, or the kind of the name is set and differs.
-// Does not match yet: the two strings are kept in each other's slots.
+// The kind from the settings wins, unless it is unset (0x11) and the name gives one.
 // FUNCTION: KNIGHTRIDER 0x00502d40
 void CUnkKindHolder::Unk0x00502d40(void* p_object)
 {
     DaviString name = Unk0x0048dda0(p_object);
     DaviString setting = Unk0x0048e3d0(p_object, "glowobject", "lightname", "");
-    int fromSetting = Unk0x0050a850(setting);
     int fromName = Unk0x0050a850(name);
-    if (fromSetting == fromName) {
-        m_kind = fromSetting;
+    int fromSetting = Unk0x0050a850(setting);
+    if (fromName == fromSetting) {
+        m_kind = fromName;
     }
-    else if (fromSetting != 0x11 && fromName == 0x11) {
-        m_kind = fromSetting;
+    else if (fromName != 0x11 && fromSetting == 0x11) {
+        m_kind = fromName;
     }
     else {
-        m_kind = fromName;
+        m_kind = fromSetting;
     }
 }

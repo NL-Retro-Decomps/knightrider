@@ -20,6 +20,18 @@ struct CUnkMarkPair {
 
 extern CUnkMarkPair g_unk0x0065bc58; // zeroed_globals_split.cpp
 
+struct CUnkCoronaLink : public CUnkSirenePtr {
+    // The pointer to the member LIKELY only serves the match: it keeps the compiler from putting the release (0x00401c40) in
+    // place.
+    void Clear()
+    {
+        if (m_object) {
+            (reinterpret_cast<CDaviRC*>(m_object)->*(&CDaviRC::Release))();
+        }
+        m_object = 0;
+    }
+};
+
 // The two adapters have the same members.
 // SYNTHETIC: KNIGHTRIDER 0x0050c180
 // CVehicleCoronaAdapter::`scalar deleting destructor'
@@ -30,10 +42,7 @@ public:
     CVehicleCoronaAdapter(const DaviString& p_name);
     virtual ~CVehicleCoronaAdapter()
     {
-        if (m_unk0x1c.m_object) {
-            reinterpret_cast<CDaviRC*>(m_unk0x1c.m_object)->Release();
-        }
-        m_unk0x1c.m_object = 0;
+        static_cast<CUnkCoronaLink&>(m_unk0x1c).Clear();
     }
 
     DaviString m_name; // 0x08
