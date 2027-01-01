@@ -10,10 +10,27 @@ struct CUnkNumberedName {
     DaviString m_name; // 0x04
 };
 
+// Counted like a CDaviRC, but its count is not marked before it goes (leaf_constructors_engine.cpp).
+class CUnkPlainCounted {
+public:
+    virtual ~CUnkPlainCounted();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// The destructor (0x0043d240) and the assignment (0x0043ba90) show that the second pointer is of the other kind.
 struct CUnkNumberedPair {
-    int m_number;               // 0x00
-    CDaviRCPtr<CDaviRC> m_first;  // 0x04
-    CDaviRCPtr<CDaviRC> m_second; // 0x08
+    int m_number;                          // 0x00
+    CDaviRCPtr<CDaviRC> m_first;           // 0x04
+    CDaviRCPtr<CUnkPlainCounted> m_second; // 0x08
 };
 
 struct CUnkFlaggedName {

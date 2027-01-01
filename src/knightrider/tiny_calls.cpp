@@ -195,27 +195,17 @@ void Unk0x0043ba00(DaviString* p_first, DaviString* p_last)
     }
 }
 
-struct CUnkIdText {
-    CUnkIdText& Unk0x0043d280(const CUnkIdText& p_other);
-
-    int m_id;
-    DaviString m_text; // 0x04
+struct CUnkNumberedName {
+    int m_number;      // 0x00
+    DaviString m_name; // 0x04
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043ca80
-void Unk0x0043ca80(CUnkIdText* p_first, CUnkIdText* p_last)
+void Unk0x0043ca80(CUnkNumberedName* p_first, CUnkNumberedName* p_last)
 {
     for (; p_first != p_last; ++p_first) {
-        p_first->~CUnkIdText();
+        p_first->~CUnkNumberedName();
     }
-}
-
-// FUNCTION: KNIGHTRIDER 0x0043d280
-CUnkIdText& CUnkIdText::Unk0x0043d280(const CUnkIdText& p_other)
-{
-    m_id = p_other.m_id;
-    m_text = p_other.m_text;
-    return *this;
 }
 
 struct CUnkWalked {

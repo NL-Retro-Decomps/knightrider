@@ -41,7 +41,7 @@ class CUnkPartArray {
 public:
     virtual ~CUnkPartArray();
 
-    unsigned int Unk0x0043bae0(unsigned int p_index, const CUnkHullPartPtr& p_part);
+    unsigned int Unk0x0043bae0(unsigned int p_index, const CUnkHullPartPtr& p_part); // part_array_growing.cpp
     void Add(const CUnkHullPartPtr& p_part)
     {
         if (p_part == 0) {
@@ -61,16 +61,8 @@ public:
     unsigned int m_capacity;  // 0x08
     unsigned int m_size;      // 0x0c
     unsigned int m_used;      // 0x10
+    unsigned int m_growBy;    // 0x14
 };
-
-// Makes the array larger when needed and sets the entry (it has the texts of SetAt in counted_slot_arrays.cpp).
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0043bae0
-unsigned int CUnkPartArray::Unk0x0043bae0(unsigned int p_index, const CUnkHullPartPtr& p_part)
-{
-    return p_index;
-}
-#pragma auto_inline(on)
 
 struct CUnkPartHolder {
     char m_unk0x00[0x180];

@@ -9829,14 +9829,24 @@ struct CUnkThingRef {
     CUnkListedThing* m_thing;
 };
 
-class CUnkThingList {
+class CUnkHullPartPtr;
+
+// part_array_growing.cpp says what is known about it.
+class CUnkPartArray {
 public:
-    void Unk0x0043b3f0(CUnkThingRef& p_thing);
+    virtual ~CUnkPartArray();
+    int Unk0x0043b3f0(const CUnkHullPartPtr& p_part); // part_array_growing.cpp
+
+    CUnkHullPartPtr* m_parts; // 0x04
+    unsigned int m_capacity;  // 0x08
+    unsigned int m_size;      // 0x0c
+    unsigned int m_used;      // 0x10
+    unsigned int m_growBy;    // 0x14
 };
 
 struct CUnkThingWorld {
     char m_unk0x00[0x180];
-    CUnkThingList m_list; // 0x180
+    CUnkPartArray m_list; // 0x180
 };
 
 class CUnkThingSink {
@@ -9903,13 +9913,6 @@ public:
     int m_mode; // 0x70
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0043b3f0
-void CUnkThingList::Unk0x0043b3f0(CUnkThingRef& p_thing)
-{
-}
-#pragma auto_inline(on)
-
 // Shows every entry that is switched on, in the way the mode asks for.
 // Does not match yet: the original keeps the index and the offset in each other's registers.
 // FUNCTION: KNIGHTRIDER 0x00488590
@@ -9923,7 +9926,7 @@ void CUnkThingShower::Unk0x00488590()
                 CUnkListedThing* thing = entry.m_thing;
                 {
                     CUnkThingRef held(thing);
-                    m_world->m_list.Unk0x0043b3f0(held);
+                    m_world->m_list.Unk0x0043b3f0(reinterpret_cast<const CUnkHullPartPtr&>(held));
                 }
                 thing->m_flags |= 1;
                 break;

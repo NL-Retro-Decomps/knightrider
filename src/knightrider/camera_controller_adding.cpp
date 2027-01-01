@@ -90,7 +90,7 @@ public:
     DaviArray();
     ~DaviArray();
     int Count() const { return m_count; }
-    void Insert(CUnkNumberedName* p_where, int p_count, const CUnkNumberedName& p_item); // 0x0043cd30
+    void Insert(CUnkNumberedName* p_where, int p_count, const CUnkNumberedName& p_item); // numbered_row_inserting.cpp
     void InsertAt(int p_index, const CUnkNumberedName& p_item) { Insert(m_items + p_index, 1, p_item); }
     const CUnkNumberedName& operator[](int p_index) const;
 
