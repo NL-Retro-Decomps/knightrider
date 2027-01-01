@@ -10,6 +10,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
+#include "effect_animation_controller.h"
 #include "zeroed.h"
 
 #pragma auto_inline(off)
@@ -1884,7 +1885,7 @@ struct CUnkFadeTarget {
     virtual void Unk0x54();
     virtual void Unk0x58();
     virtual void Unk0x5c();
-    virtual void Unk0x60(void* p_from, int p_unk); // vtable+0x60
+    virtual void Unk0x60(float p_time, int p_unk); // vtable+0x60
 };
 
 class CUnkTreeNode {
@@ -1930,60 +1931,49 @@ void CUnkBlinking::Unk0x00529f10()
 
 extern const float g_unk0x0060e420;
 
-class CUnkFadingEffect {
-public:
-    void Unk0x004ea450();
-    void Unk0x004ea5d0(void* p_from, float p_now, bool p_show);
-
-    char m_unk0x00[0xe4];
-    int m_phase;               // 0xe4
-    CUnkSteppedCountdown m_countdown; // 0xe8
-    float m_duration;          // 0xf8
-};
-
-// Goes through the steps of the fade: in, full, out and gone.
+// Goes through the phases of the effect: in, full, out and gone. It gives the time to the node at 0x98 when asked to.
 // FUNCTION: KNIGHTRIDER 0x004ea5d0
-void CUnkFadingEffect::Unk0x004ea5d0(void* p_from, float p_now, bool p_show)
+void CEffectAnimationController::Unk0x004ea5d0(float p_time, float p_now, unsigned char p_show)
 {
-    if (m_phase != 3) {
-        if (m_phase == 0) {
-            if (!m_countdown.Step(p_now)) {
-                m_phase = 1;
-                *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x108) = 0;
+    if (m_phase != c_phaseGone) {
+        if (m_phase == c_phaseIn) {
+            if (!static_cast<CUnkSteppedCountdown&>(m_countdown).Step(p_now)) {
+                m_phase = c_phaseFull;
+                m_fullTime = 0.0f;
                 m_countdown.Start(g_unk0x00613b5c);
             }
         }
-        else if (m_phase == 2) {
-            if (!m_countdown.Step(p_now)) {
+        else if (m_phase == c_phaseOut) {
+            if (!static_cast<CUnkSteppedCountdown&>(m_countdown).Step(p_now)) {
                 m_countdown.Start(g_unk0x00613b5c);
-                m_phase = 3;
+                m_phase = c_phaseGone;
                 reinterpret_cast<CEffect*>(this)->Unk0x004e9050(false, false);
             }
         }
         if (p_show) {
-            (*reinterpret_cast<CUnkFadeTarget**>(reinterpret_cast<char*>(this) + 0x98))->Unk0x60(p_from, 1);
+            (*reinterpret_cast<CUnkFadeTarget**>(reinterpret_cast<char*>(this) + 0x98))->Unk0x60(p_time, 1);
         }
     }
 }
 
-// Starts the fade out, for what is left of it when it is still fading in.
+// Starts the last phase. In the first one the stop delay is multiplied by the share of that phase that has passed.
 // FUNCTION: KNIGHTRIDER 0x004ea450
-void CUnkFadingEffect::Unk0x004ea450()
+void CEffectAnimationController::Unk0x004ea450()
 {
-    float time = m_duration;
+    float time = m_stopDelay;
     if (time > 0.0f) {
-        if (!m_phase) {
+        if (m_phase == c_phaseIn) {
             float left = m_countdown.m_left;
             left = g_unk0x0060e420 - left;
             time *= left;
         }
         if (time > 0.0f) {
-            m_phase = 2;
+            m_phase = c_phaseOut;
             m_countdown.Start(time);
             return;
         }
     }
-    m_phase = 3;
+    m_phase = c_phaseGone;
     m_countdown.Start(g_unk0x00613b5c);
     reinterpret_cast<CEffect*>(this)->Unk0x004e9050(false, false);
 }

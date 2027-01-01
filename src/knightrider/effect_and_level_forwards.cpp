@@ -293,16 +293,11 @@ public:
     void Unk0x004e99a0();
 };
 
-// STUB: KNIGHTRIDER 0x004ea810
-void CEffectAnimationController::Unk0x004ea810(int p_value)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004ea7e0
-void CEffectAnimationController::Unk0x004ea7e0(int p_value)
+void CEffectAnimationController::Unk0x004ea7e0(const CUnkEffectStep* p_step)
 {
     if (m_active) {
-        Unk0x004ea810(p_value);
+        Unk0x004ea810(p_step);
     }
     reinterpret_cast<CUnk0x004e99b0*>(this)->Unk0x004e99a0();
 }
