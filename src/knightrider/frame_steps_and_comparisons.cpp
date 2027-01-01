@@ -385,17 +385,12 @@ void CUnkFrameCar::Unk0x004ca040(int p_value)
 class CUnkTwoWays {
 public:
     void Unk0x004ce600(int p_value);
-    void Unk0x004ce7d0(int p_value);
+    void Unk0x004ce7d0(int p_value); // physvehicle_holding.cpp
     void Unk0x004cea20(int p_value);
 
     char m_unk0x00[0x30c];
     bool m_off; // 0x30c
 };
-
-// STUB: KNIGHTRIDER 0x004ce7d0
-void CUnkTwoWays::Unk0x004ce7d0(int p_value)
-{
-}
 
 // STUB: KNIGHTRIDER 0x004cea20
 void CUnkTwoWays::Unk0x004cea20(int p_value)

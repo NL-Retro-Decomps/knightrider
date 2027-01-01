@@ -10286,13 +10286,15 @@ void CUnkLabelledScreen::Unk0x00414310(CUnkLabelEvent* p_event)
     reinterpret_cast<CUnkTargetScreen*>(this)->Unk0x00414360(p_event);
 }
 
+// Not an impact: LIKELY what a driver asks for, with a brake for each wheel (the whole of it is in
+// physvehicle_driving.cpp).
 struct CUnkImpact {
-    int m_unk0x00;
-    float m_force; // 0x04
-    int m_unk0x08;
-    float m_angle; // 0x0c
+    float m_steering; // 0x00
+    float m_force;    // 0x04
+    float m_unk0x08;
+    float m_unk0x0c;
     char m_unk0x10[0x19 - 0x10];
-    bool m_ignored; // 0x19
+    bool m_unk0x19; // 0x19
 };
 
 struct CUnkImpactGear {
@@ -10331,9 +10333,9 @@ public:
     float m_speed;    // 0x120
     float m_topSpeed; // 0x124
     char m_unk0x128[0x130 - 0x128];
-    int m_gear; // 0x130
+    int m_touching; // 0x130: the wheels on the ground, counted by 0x004cde30
     char m_unk0x134[0x1b4 - 0x134];
-    int m_gears; // 0x1b4
+    int m_wheelCount; // 0x1b4
 };
 
 struct CUnkPush {
@@ -10350,12 +10352,12 @@ public:
 };
 
 #pragma auto_inline(off)
-// Pushes the car in its highest gear, less as it gets closer to its top speed.
+// Pushes the car when no more than one of its wheels is in the air, less as it gets closer to its top speed.
 // Does not match yet: the original keeps the speed, the force and the zero on the floating point stack.
 // FUNCTION: KNIGHTRIDER 0x004ce140
 void CUnkImpactReceiver::Unk0x004ce140(bool p_kind, int p_part, float p_amount)
 {
-    if (p_kind && m_topSpeed * 0.2777777910232544f > m_speed && m_gear >= m_gears - 1) {
+    if (p_kind && m_topSpeed * 0.2777777910232544f > m_speed && m_touching >= m_wheelCount - 1) {
         float speed = m_speed;
         if (speed < 0.0f) {
             speed = 0.0f;
@@ -10367,12 +10369,13 @@ void CUnkImpactReceiver::Unk0x004ce140(bool p_kind, int p_part, float p_amount)
 }
 #pragma auto_inline(on)
 
-// Passes on a hard enough impact of a moving, driven car.
+// Pushes a moving car with a quarter of m_force; not when m_unk0x19 is set: then 0x004cdff0 pushes it with the whole
+// amount.
 // FUNCTION: KNIGHTRIDER 0x004ce210
 void CUnkImpactReceiver::Unk0x004ce210(const CUnkImpact* p_impact, int p_part)
 {
-    if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_ignored && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
-        && p_impact->m_angle > 0.5f) {
+    if (p_impact->m_force >= 0.0010000000474974513f && !p_impact->m_unk0x19 && m_speed > 0.18000000715255737f && m_engine->m_gear.Current() > 0.0f
+        && p_impact->m_unk0x0c > 0.5f) {
         float force = p_impact->m_force;
         Unk0x004ce140(true, p_part, force * 0.25f);
     }

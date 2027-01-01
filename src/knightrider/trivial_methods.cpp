@@ -343,18 +343,18 @@ public:
 
 class CUnk0x004ca3c0 {
 public:
-    void Unk0x004ca3c0(int p_unk);
+    void Unk0x004ca3c0(float p_unk);
 
     char m_unk0x00[0x8];
-    int m_unk0x08;
+    float m_unk0x08;
 };
 
 class CUnk0x004ca3d0 {
 public:
-    void Unk0x004ca3d0(int p_unk);
+    void Unk0x004ca3d0(float p_unk);
 
     char m_unk0x00[0xc];
-    int m_unk0x0c;
+    float m_unk0x0c;
 };
 
 class CUnk0x004ca3e0 {
@@ -1399,13 +1399,13 @@ void* CUnk0x004c9ac0::Unk0x004c9ac0()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ca3c0
-void CUnk0x004ca3c0::Unk0x004ca3c0(int p_unk)
+void CUnk0x004ca3c0::Unk0x004ca3c0(float p_unk)
 {
     m_unk0x08 = p_unk;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004ca3d0
-void CUnk0x004ca3d0::Unk0x004ca3d0(int p_unk)
+void CUnk0x004ca3d0::Unk0x004ca3d0(float p_unk)
 {
     m_unk0x0c = p_unk;
 }
