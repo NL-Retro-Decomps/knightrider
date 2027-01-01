@@ -157,7 +157,7 @@ public:
 
 class CUnkPooledCopy {
 public:
-    CUnkPoolSource* Unk0x00602c00();
+    static CUnkPoolSource* Unk0x00602c00();
 };
 
 class CUnk0x00602fc0 {
@@ -174,7 +174,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00602fc0
 CUnkPoolSource* CUnk0x00602fc0::Unk0x00602fc0()
 {
-    CUnkPoolSource* source = ((CUnkPooledCopy*) this)->Unk0x00602c00();
+    CUnkPoolSource* source = CUnkPooledCopy::Unk0x00602c00();
     source->Unk0x04(m_unk0x08, m_unk0x0c, m_unk0x10);
     source->m_unk0x04 = 0;
     return source;

@@ -6097,7 +6097,7 @@ class CUnkPooledCopy {
 public:
     void Unk0x006079d0(CUnkPoolSource* p_source, int p_unk);
     void Unk0x00607a00(void* p_a, int p_count, int p_unk);
-    CUnkPoolSource* Unk0x00602c00();
+    static CUnkPoolSource* Unk0x00602c00();
     void Unk0x00607a40(int p_unk); // shadow_plane_making.cpp
 
     CUnkPoolSource* m_source;   // 0x00
@@ -7427,10 +7427,11 @@ public:
     float m_upward;           // 0x10
 };
 
-// Never nearer than these.
+// The near distance of a camera is at least this.
 // GLOBAL: KNIGHTRIDER 0x00648e3c
 float g_unk0x00648e3c = 0.1f;
 
+// And it is at least the far distance divided by this.
 // GLOBAL: KNIGHTRIDER 0x00648e40
 float g_unk0x00648e40 = 10000.0f;
 
@@ -10565,7 +10566,7 @@ public:
     virtual int Value(CUnkTableItem* p_item);
 
     void Unk0x0043eeb0();
-    void Unk0x0043ec50();
+    void Unk0x0043ec50(); // fixed_record_linking.cpp
 
     CUnkTableItem** m_items; // 0x04
     int m_count;             // 0x08
@@ -10586,11 +10587,6 @@ void CUnkTableItem::Unk0x0043fd40(int p_value)
         reinterpret_cast<CUnkBroadcaster*>(entry.Get())->Unk0x0043fb00(category);
         m_entries.Add(entry);
     }
-}
-
-// STUB: KNIGHTRIDER 0x0043ec50
-void CUnkTableRefresher::Unk0x0043ec50()
-{
 }
 #pragma auto_inline(on)
 
