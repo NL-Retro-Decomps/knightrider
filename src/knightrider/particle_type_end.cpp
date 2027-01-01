@@ -53,10 +53,10 @@ public:
 
 inline void DaviArray<CDaviRCPtr<CUnkSelfDeleting> >::Free()
 {
-    CDaviRCPtr<CUnkAddItemC>* effect = static_cast<CDaviRCPtr<CUnkAddItemC>*>(m_items);
-    CDaviRCPtr<CUnkAddItemC>* end = effect + m_count;
-    for (; effect != end; effect++) {
-        effect->~CDaviRCPtr<CUnkAddItemC>();
+    CDaviRCPtr<CUnkAddItemC>* item = static_cast<CDaviRCPtr<CUnkAddItemC>*>(m_items);
+    CDaviRCPtr<CUnkAddItemC>* end = item + m_count;
+    for (; item != end; item++) {
+        item->~CDaviRCPtr<CUnkAddItemC>();
     }
     operator delete(m_items);
     m_capacity = 0;
@@ -111,7 +111,7 @@ struct CUnkParticlePicturePointer {
     CUnkParticlePicture* m_object;
 };
 
-// The list of the blocks, which the destructor walks first.
+// The list of the free particles, which the destructor walks first.
 class CUnkParticleBlocks : public DaviArray<int> {
 public:
     int Number() const { return Count(); }
@@ -129,28 +129,30 @@ class CParticleSystemType : public CDaviGameObjectType {
 public:
     virtual ~CParticleSystemType();
 
-    CDaviRCPtr<CDaviRC> m_shared;           // 0x50
-    CUnkParticlePicturePointer m_texture;   // 0x54
-    CUnkParticlePicturePointer m_material;  // 0x58
-    CUnkParticlePicturePointer m_frames[4]; // 0x5c
-    CUnkOwnedTable m_table;                 // 0x6c
-    CUnkParticleBlocks m_blocks;            // 0x7c
-    DaviArray<IniEntry*> m_names;           // 0x88
-    DaviArray<IniEntry*> m_values;          // 0x94
-    DaviArray<CDaviRCPtr<CUnkSelfDeleting> > m_effects; // 0xa0
+    CDaviRCPtr<CDaviRC> m_textures;             // 0x50
+    CUnkParticlePicturePointer m_depthProperty; // 0x54: the NiZBufferProperty (0x004e4830)
+    CUnkParticlePicturePointer m_colorProperty; // 0x58: the NiVertexColorProperty (0x004e48d0)
+    CUnkParticlePicturePointer m_blends[4];     // 0x5c: a property for each way of blending (0x004e4970)
+    CUnkOwnedTable m_properties;                // 0x6c: the properties by texture
+    CUnkParticleBlocks m_freeParticles;         // 0x7c
+    DaviArray<IniEntry*> m_free;                // 0x88: the free geometries
+    DaviArray<IniEntry*> m_returned;            // 0x94: the geometries that were handed back (0x004e5390)
+    DaviArray<CDaviRCPtr<CUnkSelfDeleting> > m_all; // 0xa0: all geometries
 };
 
+// Does not match yet: the original destroys the items of the last list through their deleting destructor, with the
+// argument 0 (0x004e353f).
 // FUNCTION: KNIGHTRIDER 0x004e34d0
 CParticleSystemType::~CParticleSystemType()
 {
-    int count = m_blocks.Number();
+    int count = m_freeParticles.Number();
     for (int i = 0; i < count; i++) {
-        if (m_blocks[i]) {
-            operator delete(reinterpret_cast<void*>(m_blocks[i]));
+        if (m_freeParticles[i]) {
+            operator delete(reinterpret_cast<void*>(m_freeParticles[i]));
         }
     }
-    m_names.Free();
-    m_effects.Free();
+    m_free.Free();
+    m_all.Free();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x004e34b0

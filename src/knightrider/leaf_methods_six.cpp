@@ -1,6 +1,7 @@
 // Functions that had no stub yet: constructors, game state handlers and small updates. The class names that
 // start with C and no CUnk are the game's (from its RTTI); member names and method names are ours.
 
+#include "countdown.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -112,37 +113,31 @@ bool CUnkShownRows::Unk0x004e72e0(const float* p_first, const float* p_second, f
 }
 
 float Unk0x004de9a0(float p_from, float p_to);
-extern const float g_unk0x00613b5c;
 
+// A particle system (particle_system.h).
 class CUnkDrawn {
 public:
     void Unk0x004e7440();
 
     char m_unk0x00[0x134];
-    float m_unk0x134;
-    float m_unk0x138;
-    float m_unk0x13c;
-    bool m_unk0x140;
-    char m_unk0x141[0x14c - 0x141];
+    CUnkCountdown m_life; // 0x134
+    char m_unk0x144[0x14c - 0x144];
     float m_to;   // 0x14c
     float m_from; // 0x150
     char m_unk0x154[0x1e4 - 0x154];
     bool m_unk0x1e4;
     bool m_unk0x1e5;
     char m_unk0x1e6[0x26c - 0x1e6];
-    int m_unk0x26c;
+    float m_waited; // 0x26c: of the delay (0x004e711a, 0x004e7141)
 };
 
 // FUNCTION: KNIGHTRIDER 0x004e7440
 void CUnkDrawn::Unk0x004e7440()
 {
-    m_unk0x134 = Unk0x004de9a0(m_from, m_to);
-    m_unk0x138 = g_unk0x00613b5c;
-    m_unk0x13c = 1.0f;
-    m_unk0x140 = true;
+    m_life.Start(Unk0x004de9a0(m_from, m_to));
     m_unk0x1e4 = false;
     m_unk0x1e5 = true;
-    m_unk0x26c = 0;
+    m_waited = 0.0f;
 }
 
 // FUNCTION: KNIGHTRIDER 0x0050ee70

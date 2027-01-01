@@ -121,6 +121,8 @@ public:
     char m_unk0x04[0x1cc - 4];
 };
 
+// The node that the system is drawn with (NiParticleSystemNode), and its pointer back to the system. Another class has
+// this name in key_close_and_pool.cpp: there it is the system.
 struct CUnkParticleSource {
     char m_unk0x00[0x110];
     int m_unk0x110;
@@ -142,13 +144,14 @@ public:
     DaviString m_name;                   // 0x1e8
     DaviString m_path;                   // 0x1ec
     char m_unk0x1f0[0x1fc - 0x1f0];
-    DaviArray<int> m_positions;          // 0x1fc
-    DaviArray<int> m_speeds;             // 0x208
+    // The elements of these two are colours of 16 bytes (particle_system.h); int is right for the deletion only.
+    DaviArray<int> m_startColors;        // 0x1fc
+    DaviArray<int> m_endColors;          // 0x208
     char m_unk0x214[0x27c - 0x214];
-    DaviArray<IniEntry*> m_entries;      // 0x27c
+    DaviArray<IniEntry*> m_geometries;   // 0x27c
     char m_unk0x288[0x294 - 0x288];
-    CUnkParticleObjectPointer m_source;  // 0x294
-    DaviArray<IniEntry*> m_values;       // 0x298
+    CUnkParticleObjectPointer m_node;    // 0x294
+    DaviArray<IniEntry*> m_particles;    // 0x298
     CUnkParticleTargetPointer m_target;  // 0x2a4
     CUnkParticleCalledPointer m_emitter; // 0x2a8
     char m_unk0x2ac[0x3dc - 0x2ac];
@@ -159,8 +162,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004e5880
 CParticleSystem::~CParticleSystem()
 {
-    if (m_source.m_object) {
-        reinterpret_cast<CUnkParticleSource*>(m_source.m_object)->m_unk0x110 = 0;
+    if (m_node.m_object) {
+        reinterpret_cast<CUnkParticleSource*>(m_node.m_object)->m_unk0x110 = 0;
     }
     reinterpret_cast<CUnkOrders*>(this)->Unk0x004e5a50();
 }
