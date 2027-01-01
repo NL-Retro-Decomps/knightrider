@@ -195,20 +195,23 @@ public:
     float m_angle; // 0x08
 };
 
+struct CUnkSteeringTick; // kitt_steering.cpp
+
+// CKITTSteeringStrategy of derived_classes.cpp: 0x0042aa80 is slot 1 of its vtable (0x0060f604).
 class CUnkSteering {
 public:
-    void Unk0x0042ab80(int p_unk, float* p_angle);
-    void Unk0x0042aa80(int p_unk);
+    void Unk0x0042ab80(const CUnkSteeringTick* p_tick, float* p_angle); // kitt_steering.cpp
+    void Unk0x0042aa80(const CUnkSteeringTick* p_tick);
 
     char m_unk0x00[0x08];
     CUnkSteered* m_steered; // 0x08
 };
 
 // FUNCTION: KNIGHTRIDER 0x0042aa80
-void CUnkSteering::Unk0x0042aa80(int p_unk)
+void CUnkSteering::Unk0x0042aa80(const CUnkSteeringTick* p_tick)
 {
     float angle = m_steered->Angle();
-    Unk0x0042ab80(p_unk, &angle);
+    Unk0x0042ab80(p_tick, &angle);
     m_steered->Unk0x08(-angle);
 }
 
