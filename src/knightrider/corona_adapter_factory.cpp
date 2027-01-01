@@ -109,7 +109,7 @@ int Unk0x0050a850(const DaviString& p_name); // effect_names.cpp
 class CDaviGameObjectCoronaType {
 public:
     void* Unk0x004b8ac0(CDaviRCPtr<CDaviGameState> p_passed, int p_first, int p_second, int p_third,
-                        int p_fourth); // state_forwarders.cpp
+                        bool p_fourth); // corona_making.cpp
 };
 
 class CUnk0x004b5270 {
@@ -150,7 +150,7 @@ void CVehicleCoronaAdapter::Unk0x0050c290(
     CDaviGameObjectCoronaType* type = static_cast<CDaviGameObjectCoronaType*>(
         reinterpret_cast<CUnk0x004b5270*>(p_level)->Unk0x004b5270("Corona"));
     CDaviObjectWithRefProp* corona = static_cast<CDaviObjectWithRefProp*>(
-        type->Unk0x004b8ac0(p_state, p_first, reinterpret_cast<int>(p_level), p_third, 1));
+        type->Unk0x004b8ac0(p_state, p_first, reinterpret_cast<int>(p_level), p_third, true));
     CDaviRCPtr<CFixedProperty>& kept = m_corona;
     if (!corona) {
         kept = 0;

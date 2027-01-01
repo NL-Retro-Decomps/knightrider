@@ -30,16 +30,19 @@ bool Unk0x004c0d40(const DaviString& p_vehicle, int p_number, DaviString& p_temp
     return true;
 }
 
+class CDaviGameObjectCoronaType {
+public:
+    CDaviIniFile* Unk0x004b9510(CDaviIniFile* p_file);
+};
+
 // The file that the corona section of an ini file names, or the file itself.
-// Does not match yet: the return slot of the read string is computed before the other arguments are pushed.
 // FUNCTION: KNIGHTRIDER 0x004b9510
-CDaviIniFile* __stdcall Unk0x004b9510(CDaviIniFile* p_file)
+CDaviIniFile* CDaviGameObjectCoronaType::Unk0x004b9510(CDaviIniFile* p_file)
 {
     IniSection* corona = p_file->FindSection("CORONA");
     DaviString other = corona->ReadString("IniFile", "None");
     if (strcmp(other.Text(), "None") != 0) {
-        CDaviIniFileSystem* system = CDaviIniFileSystem::Default();
-        return system->Open(
+        return CDaviIniFileSystem::Default()->Open(
             reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(other, "Ini"));
     }
     return p_file;
