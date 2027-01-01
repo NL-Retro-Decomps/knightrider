@@ -5,7 +5,7 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
-// The control that has the focus.
+// A control (the game's CDaviMenuControl, menu_level_picking.cpp).
 class CUnkPageItem {
 public:
     virtual void V00(), V04(), V08(), V0c(), V10(), V14(), V18(), V1c(), V20(), V24(), V28(), V2c();
@@ -33,7 +33,7 @@ public:
 
 // The level as it handles its page.
 struct CUnkPageView {
-    CUnkPageItem* Unk0x0049f140(); // the control with the focus
+    CUnkPageItem* Unk0x0049f140(); // menu_level_picking.cpp: the object at 0xa0 or the control that the mouse points at
     bool Unk0x0049f530(int p_unk0, int p_unk1);
     void Unk0x0049fbc0();
 

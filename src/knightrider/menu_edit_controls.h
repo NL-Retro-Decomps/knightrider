@@ -123,7 +123,8 @@ public:
     }
 };
 
-// What a pointer to a control holds: an object that knows whether the control is still there.
+// What a pointer to a control holds: an object that knows whether the control is still there. CUnkPointedProxy and
+// CUnkMenuPtr of menu_object_pointers.h are the same two things, for a pointer whose release is a call.
 class CDaviRefProxy : public CDaviRC {
 public:
     CDaviMenuControl* m_object; // 0x08
