@@ -52,8 +52,8 @@ public:
 
     int m_unk0x08;
     CUnkPreset<int> m_unk0x0c;
-    int m_unk0x10;
-    bool m_unk0x14;
+    int m_step;  // 0x10: as in menu_window_state_building.cpp
+    bool m_done; // 0x14: the same
     bool m_unk0x15;
     CUnkPreset<int> m_unk0x18;
     int m_unk0x1c;
@@ -64,7 +64,7 @@ public:
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004be6f0
 CDaviGameState::CDaviGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held)
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x14(false), m_unk0x15(false), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+    : m_unk0x08(0), m_unk0x0c(0), m_done(false), m_unk0x15(false), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
       m_unk0x24(0)
 {
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(p_state, p_held);
@@ -243,7 +243,7 @@ void CAppGameStateLegalText::Unk0x0040e5b0(int p_unk)
 CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
     : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x34(0)
 {
-    m_unk0x14 = false;
+    m_done = false;
     Unk0x0040e5b0(p_unk);
     m_unk0x2c = 0;
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
@@ -281,7 +281,7 @@ CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)
     : CAppGameState(0, CDaviRCPtr<CUnkHeld>()), m_unk0x2c(p_next), m_unk0x3c(0), m_clock(0x3e4ccccd),
       m_unk0x74(0), m_unk0x78(0), m_unk0x7c(false), m_unk0xb0(0)
 {
-    m_unk0x14 = false;
+    m_done = false;
     Unk0x00415750(p_unk);
 }
 
@@ -481,7 +481,7 @@ CDaviGameLevelStateCreateObjects::CDaviGameLevelStateCreateObjects(CDaviRCPtr<CU
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
 
-// Something the state owns and deletes; its class is not known.
+// What the state owns and deletes: CDaviMenuControlTreeNode, for which see menu_window_state_building.cpp.
 class CUnkOwnedByState {
 public:
     virtual ~CUnkOwnedByState();
@@ -490,32 +490,37 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x004a2760
 // CDaviMenuStateCreateWindow::`scalar deleting destructor'
 
+struct CUnkTextInfo;
+
+// menu_window_state_building.cpp has the work of this state, and a declaration of its own with the same names of members;
+// it says why there are two. There m_level, m_lines, m_type and m_window have the types that the work shows.
 // VTABLE: KNIGHTRIDER 0x00612458
 class CDaviMenuStateCreateWindow : public CDaviGameState {
 public:
-    CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_window, int p_unk);
+    CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_level, int p_type);
     virtual ~CDaviMenuStateCreateWindow()
     {
-        for (int i = 0; i < m_unk0x2c.Count(); i++) {
-            delete m_unk0x2c[i];
+        for (int i = 0; i < m_tree.Count(); i++) {
+            delete m_tree[i];
         }
-        m_unk0x2c.Clear(false);
-        m_window = 0;
-        m_unk0x38 = 0;
+        m_tree.Clear(false);
+        m_level = 0;
+        m_lines = 0;
     }
+    virtual void Unk0x004a3080(const CUnkTextInfo* p_info); // vtable+0x04
 
-    CDaviRCPtr<CUnkHeld> m_window;           // 0x28
-    DaviArray<CUnkOwnedByState*> m_unk0x2c; // 0x2c
-    CDaviRCPtr<CUnkHeld> m_unk0x38;
-    int m_unk0x3c;
-    int m_unk0x40;
-    int m_unk0x44;
-    int m_unk0x48;
+    CDaviRCPtr<CUnkHeld> m_level;        // 0x28
+    DaviArray<CUnkOwnedByState*> m_tree; // 0x2c
+    CDaviRCPtr<CUnkHeld> m_lines;        // 0x38
+    int m_type;                          // 0x3c: a pointer
+    int m_window;                        // 0x40: a pointer
+    int m_count;                         // 0x44
+    int m_next;                          // 0x48
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a26e0
-CDaviMenuStateCreateWindow::CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_window, int p_unk)
-    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_window(p_window), m_unk0x3c(p_unk), m_unk0x40(0), m_unk0x44(0), m_unk0x48(0)
+CDaviMenuStateCreateWindow::CDaviMenuStateCreateWindow(CDaviRCPtr<CUnkHeld> p_level, int p_type)
+    : CDaviGameState(0, CDaviRCPtr<CUnkHeld>()), m_level(p_level), m_type(p_type), m_window(0), m_count(0), m_next(0)
 {
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(1, CDaviRCPtr<CUnkHeld>());
 }
