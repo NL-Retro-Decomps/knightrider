@@ -6857,7 +6857,7 @@ void CUnkTextLoader::Unk0x004d20b0(CUnkArchive* p_archive)
     p_archive->m_in->Read(&count, 4);
     for (int i = 0; i < count; i++) {
         CUnkLoadedText text;
-        reinterpret_cast<CUnkStoredText*>(&text.m_name)->Unk0x004d1d60(p_archive);
+        reinterpret_cast<CUnkStoredText*>(&text)->Unk0x004d1d60(p_archive);
         Unk0x004d1f40(&text);
     }
 }

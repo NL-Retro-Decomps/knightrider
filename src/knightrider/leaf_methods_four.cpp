@@ -632,10 +632,12 @@ public:
     CUnkVector3 m_direction; // 0x164
 };
 
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
+
 // FUNCTION: KNIGHTRIDER 0x00429050
 CUnkVector3 CUnkAim::Unk0x00429050(float p_x)
 {
-    m_direction = CUnkVector3(ReadValue(p_x), 0.0f, -(float)sqrt(1.0f - p_x * p_x));
+    m_direction = CUnkVector3(ReadValue(p_x), 0.0f, -(float)sqrt(g_unk0x0060e420 - p_x * p_x));
     return m_direction;
 }
 
