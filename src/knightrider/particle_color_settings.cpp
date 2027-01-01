@@ -16,17 +16,10 @@ class CUnkObject0x004ee6a0 : public CDaviRC {
 public:
     CUnkObject0x004ee6a0();
 
-    void Unk0x004ee900(IniSection* p_section);
+    void Unk0x004ee900(IniSection* p_section); // effect_color_jitter_settings.cpp
 
     char m_unk0x08[0x2c - 0x08];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ee900
-void CUnkObject0x004ee6a0::Unk0x004ee900(IniSection* p_section)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkParticleColors {
 public:
