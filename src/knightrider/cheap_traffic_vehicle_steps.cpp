@@ -2,7 +2,7 @@
 // CDaviGameObjectWaypoint are the game's names (from its RTTI); the other names are ours.
 
 #include "davi_rc.h"
-#include "cheap_traffic_vehicle.h"
+#include "cheap_traffic_waypoint.h"
 
 extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
@@ -21,37 +21,6 @@ inline CUnkTriple3 ForSound(const CUnkTriple3& a, float b)
 {
     return CUnkTriple3(a.m_x * b, a.m_z * b, a.m_y * b);
 }
-
-struct CUnkChoice;
-
-class CUnkChoices {
-public:
-    CUnkChoice* Unk0x004abc20(const int* p_order, void* p_key, int p_bit) const; // small_fills.cpp
-};
-
-class CDaviGameObjectWaypoint {
-public:
-    bool Unk0x004ab890(int p_unk); // scene_object_casts.cpp
-};
-
-// A waypoint.
-struct CUnkPlace {
-    // The waypoint after this one for this vehicle.
-    CUnkPlace* Next(const int* p_order, void* p_vehicle) const
-    {
-        return reinterpret_cast<CUnkPlace*>(
-            reinterpret_cast<const CUnkChoices*>(this)->Unk0x004abc20(p_order, p_vehicle, 1));
-    }
-    bool IsFree(void* p_vehicle)
-    {
-        return reinterpret_cast<CDaviGameObjectWaypoint*>(this)->Unk0x004ab890(reinterpret_cast<int>(p_vehicle));
-    }
-
-    char m_unk0x00[0x24];
-    CUnkTriple3 m_place; // 0x24
-    char m_unk0x30[0x40 - 0x30];
-    float m_speed; // 0x40
-};
 
 struct CUnkTrackPlace;
 
@@ -114,11 +83,6 @@ struct CUnkTrafficTick {
     char m_unk0x10[0x58 - 0x10];
     CUnkPlaces* m_places; // 0x58
 };
-
-inline CUnkVehicleLink& NextOf(CAICheapTrafficVehicle* p_vehicle)
-{
-    return reinterpret_cast<CUnkVehicleLink&>(p_vehicle->m_next);
-}
 
 // Takes the sound and the horn along with the vehicle.
 // FUNCTION: KNIGHTRIDER 0x00520b40
@@ -196,7 +160,7 @@ float CAICheapTrafficVehicle::Unk0x005216f0(const CUnkPlace* p_from, int p_count
         CUnkPlace* next = place->Next(m_order.m_order, this);
         float speed = 0.0f;
         if (next) {
-            speed = (float) sqrt(place->m_speed) * 0.2f;
+            speed = (float) sqrt(place->m_radius) * 0.2f;
         }
         float allowed = reinterpret_cast<CLeaf0x005216d0*>(this)->Unk0x005216d0(
             speed, -0.5f, (p_from->m_place - place->m_place).Length());

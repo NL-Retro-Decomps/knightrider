@@ -4,7 +4,6 @@
 #include "davi_rc.h"
 #include "cheap_traffic_parts.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern CUnkTriple3 g_unk0x0065ce60; // small_vectors.cpp: the zero vector
 
 struct CUnkTurnedBody;
@@ -61,11 +60,6 @@ public:
 
 struct CUnkPoint {
     bool Unk0x00521b10(const CUnkPoint& p_other) const; // leaf_methods_four.cpp: whether they are equal
-};
-
-class CLeaf0x004023f0 {
-public:
-    float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
 };
 
 struct CUnkTurn {
@@ -189,22 +183,6 @@ void CAICheapTrafficVehicle::Unk0x005214a0(CUnkTrafficTick* p_tick)
     if (m_sink) {
         m_sink->Unk0x004b6d90(reinterpret_cast<CUnkPiece*>(this));
         m_sink->Unk0x004b6d90(reinterpret_cast<CUnkPiece*>(m_shape));
-    }
-}
-
-static inline void Normalize(CUnkTriple3& p_vector)
-{
-    float length = reinterpret_cast<CLeaf0x004023f0*>(&p_vector)->Unk0x004023f0();
-    if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
-        p_vector.m_x *= scale;
-        p_vector.m_y *= scale;
-        p_vector.m_z *= scale;
-    }
-    else {
-        p_vector.m_x = 0.0f;
-        p_vector.m_y = 0.0f;
-        p_vector.m_z = 0.0f;
     }
 }
 

@@ -65,6 +65,13 @@ struct CUnkTrafficRoad {
     CUnkTrafficRing* m_ring; // 0x14
 };
 
+// The time of day of a level, named as in loading_state.h; in the game it is a CTimeOfDaySettings.
+class CUnkTimeOfDay {
+public:
+    char m_unk0x00[0x20];
+    bool m_night; // 0x20: "NightTime" in the settings (0x004e8ba0)
+};
+
 struct CUnkTrafficLevel {
     // Only serves the match: with m_time itself 0x005218a0 does not match.
     float Time() const { return m_time; }
@@ -74,6 +81,10 @@ struct CUnkTrafficLevel {
     char m_unk0x54[0x60 - 0x54];
     CUnkTrafficScale* m_scale; // 0x60
     CUnkTrafficRoad* m_road;   // 0x64
+    char m_unk0x68[0xac - 0x68];
+    // 0xac: the constructor of CRaceGameLevel (0x004e7ba0) puts a new CTimeOfDaySettings here. STRONGLY SUPPORTED: that
+    // the level of a vehicle is a CRaceGameLevel.
+    CUnkTimeOfDay* m_timeOfDay;
 };
 
 class CUnkPlaces;
@@ -156,5 +167,36 @@ struct CUnkThree {
     float m_b;
     float m_c;
 };
+
+inline CUnkThree Between(const CUnkTriple3& a, const CUnkTriple3& b)
+{
+    return CUnkThree(a.m_x - b.m_x, a.m_y - b.m_y, a.m_z - b.m_z);
+}
+
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
+
+class CLeaf0x004023f0 {
+public:
+    float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
+};
+
+// Makes the length one, or makes it zero. Found by searching, for 0x00520f60: that y and z are read first.
+inline void Normalize(CUnkTriple3& p_vector)
+{
+    float length = reinterpret_cast<CLeaf0x004023f0*>(&p_vector)->Unk0x004023f0();
+    if (length > 0.000001f) {
+        float scale = g_unk0x0060e420 / length;
+        p_vector.m_x *= scale;
+        float y = p_vector.m_y;
+        p_vector.m_y = y * scale;
+        float z = p_vector.m_z;
+        p_vector.m_z = z * scale;
+    }
+    else {
+        p_vector.m_x = 0.0f;
+        p_vector.m_y = 0.0f;
+        p_vector.m_z = 0.0f;
+    }
+}
 
 #endif

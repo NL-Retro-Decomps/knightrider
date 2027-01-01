@@ -26,8 +26,7 @@ public:
     CUnkChoice* Unk0x004abc20(const int* p_order, void* p_key, int p_bit) const; // small_fills.cpp
 };
 
-// A waypoint, in spite of its name (see ai_goal_driver.h). cheap_traffic_vehicle_steps.cpp has the same object as
-// CUnkPlace.
+// A waypoint, in spite of its name (see ai_goal_driver.h). cheap_traffic_waypoint.h has the same object as CUnkPlace.
 class CUnkRivalDriver {
 public:
     CUnkRivalDriver* Next(const int* p_order, void* p_vehicle) const
@@ -39,8 +38,8 @@ public:
     char m_unk0x00[0x24];
     CUnkVector m_place; // 0x24
     char m_unk0x30[0x40 - 0x30];
-    // 0x40: LIKELY the radius of the corner, as the speed for it goes with its square root (0x0051ad70, 0x005216f0).
-    // CUnkPlace calls it m_speed.
+    // 0x40: STRONGLY SUPPORTED: the radius of the corner. 0x004ab8c0 fills it with 0x004ab940 (see
+    // ai_driver_road_steps.cpp), and the speed for the corner goes with its square root (0x0051ad70, 0x005216f0).
     float m_radius;
 };
 

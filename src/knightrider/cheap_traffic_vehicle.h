@@ -33,6 +33,11 @@ struct CUnkTriple3 {
     float m_z;
 };
 
+// How the vehicle is turned: the columns are the directions to the side, ahead and up.
+struct CUnkVehicleTurn {
+    float m_entry[3][3];
+};
+
 struct CUnkLinkHandle;
 
 // A link from a vehicle to something else.
@@ -131,9 +136,10 @@ public:
     CUnkTrafficShape* m_shape; // 0xd0
     char m_unk0x0d4[0x1f8 - 0xd4];
     CUnkTriple3 m_place; // 0x1f8
-    char m_unk0x204[0x228 - 0x204];
+    CUnkVehicleTurn m_turn; // 0x204
     CUnkTriple3 m_velocity; // 0x228
-    char m_unk0x234[0x250 - 0x234];
+    CUnkTriple3 m_localMotion; // 0x234: m_velocity in the directions of m_turn, as in body_state_copying.cpp
+    char m_unk0x240[0x250 - 0x240];
     CUnkVehicleLink m_last; // 0x250: to the waypoint it is at
     char m_unk0x258[0x270 - 0x258];
 };
@@ -175,7 +181,7 @@ public:
     void Unk0x00520910(const CUnkTrafficDescription* p_description, CUnkVehicleSet* p_set);
     void Unk0x00520b40(CUnkTrafficTick* p_tick);
     void Unk0x00520cf0(CUnkTrafficTick* p_tick);
-    void Unk0x00520f60(CUnkTrafficTick* p_tick); // not written yet: where to drive to
+    void Unk0x00520f60(CUnkTrafficTick* p_tick); // cheap_traffic_vehicle_steering.cpp: where to drive to
     void Unk0x005214a0(CUnkTrafficTick* p_tick); // vtable+0x04
     float Unk0x005216f0(const CUnkPlace* p_from, int p_count, CUnkTriple3* p_middle);
     void Unk0x005218a0();
@@ -207,8 +213,8 @@ public:
     float m_unk0x2d4;
     float m_unk0x2d8;
     bool m_unk0x2dc;
-    bool m_unk0x2dd;
-    bool m_unk0x2de;
+    bool m_unk0x2dd; // it stops for a waypoint that another has taken (0x00520f60)
+    bool m_unk0x2de; // whether it then sounds the horn (0x00520e90): 0x00520f60 draws lots
     DaviString m_name; // 0x2e0
     int m_horns;       // 0x2e4: "MaximumNumberOfHorns" in the settings (0x0051fb80)
     int m_unk0x2e8;

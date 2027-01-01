@@ -120,11 +120,6 @@ static inline float SquaredLength(const CUnkTriple3& p_way)
     return p_way.m_x * p_way.m_x + p_way.m_y * p_way.m_y + p_way.m_z * p_way.m_z;
 }
 
-static inline CUnkThree Between(const CUnkTriple3& a, const CUnkTriple3& b)
-{
-    return CUnkThree(a.m_x - b.m_x, a.m_y - b.m_y, a.m_z - b.m_z);
-}
-
 static inline CCheapPhysicalVehicle* Physics(CAICheapTrafficVehicle* p_vehicle)
 {
     return dynamic_cast<CCheapPhysicalVehicle*>(p_vehicle->m_physics);
