@@ -79,7 +79,7 @@ class CUnkPoolSource;
 
 class CUnkPooledCopy {
 public:
-    CUnkPoolSource* Unk0x00602c00();
+    static CUnkPoolSource* Unk0x00602c00();
 };
 
 extern int g_unk0x00675748; // leaf_getters_50.cpp
