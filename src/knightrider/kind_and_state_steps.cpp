@@ -91,26 +91,13 @@ public:
     virtual void V00();
     CUnkTrail* Unk0x00427d30(void* p_unk);
     void Unk0x00427da0();
-    void Unk0x00427ea0(void* p_unk);
-    void Unk0x00428060();
+    void Unk0x00427ea0(void* p_unk); // vehicle_turned_wheel_forces.cpp
+    void Unk0x00428060();            // down_force_steering.cpp
     void Unk0x004281b0();
 
     CUnkDownForceCar* m_car; // 0x04
     CUnkTrail* m_forces;     // 0x08
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00427ea0
-void CKITTDownForceSystem::Unk0x00427ea0(void* p_unk)
-{
-}
-
-// STUB: KNIGHTRIDER 0x00428060
-void CKITTDownForceSystem::Unk0x00428060()
-{
-}
-
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00427d30
 CUnkTrail* CKITTDownForceSystem::Unk0x00427d30(void* p_unk)
