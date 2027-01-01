@@ -43,7 +43,7 @@ void CUnk0x004c6ce0::Unk0x004c6ce0()
 class CUnk0x004ee8e0 {
 public:
     void Unk0x004ee8e0();
-    int Unk0x004ee740();
+    void Unk0x004ee740(); // effect_color_jitter_reset.cpp
 
 private:
     char m_unk0x00[8];
@@ -262,12 +262,6 @@ void CUnk0x004c6ce0::Unk0x004c6c40()
 {
     m_first.Clear(true);
     m_second.Clear(true);
-}
-
-// STUB: KNIGHTRIDER 0x004ee740
-int CUnk0x004ee8e0::Unk0x004ee740()
-{
-    return 0x4ee740;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004bb4f0
