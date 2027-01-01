@@ -148,13 +148,6 @@ public:
     CUnkPartRows m_parts;                  // 0xac
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00553270
-Daemon::CCompiler::~CCompiler()
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x004374a0
 CAppMissionCompiler::~CAppMissionCompiler()
 {

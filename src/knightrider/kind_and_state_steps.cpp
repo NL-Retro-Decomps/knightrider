@@ -110,10 +110,6 @@ void CKITTDownForceSystem::Unk0x00428060()
 {
 }
 
-// STUB: KNIGHTRIDER 0x004281b0
-void CKITTDownForceSystem::Unk0x004281b0()
-{
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00427d30
