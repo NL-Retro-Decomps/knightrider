@@ -69,25 +69,11 @@ template class DaviSortedArray<CUnkFlaggedName, DaviString>;
 // TEMPLATE: KNIGHTRIDER 0x0043c410
 // DaviArray<CUnkNumberedPair>::operator[]
 
-struct CUnkNamedFlag { // name guessed
-    CUnkNamedFlag& Unk0x0053aa70(const CUnkNamedFlag& p_other);
-
-    DaviString m_name; // 0x00
-    char m_flag;       // 0x04
-};
-
-// FUNCTION: KNIGHTRIDER 0x0053aa70
-CUnkNamedFlag& CUnkNamedFlag::Unk0x0053aa70(const CUnkNamedFlag& p_other)
-{
-    m_name = p_other.m_name;
-    m_flag = p_other.m_flag;
-    return *this;
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x0043cab0
 // CUnkNumberedName::`scalar deleting destructor'
 
-class CUnkFlaggedNames {
+// Also in menu_option_adding.cpp and option_readers_and_curves.cpp.
+class CUnkNamedOptions {
 public:
     bool Unk0x0053a3c0(const DaviString& p_name);
 
@@ -96,7 +82,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0053a3c0
-bool CUnkFlaggedNames::Unk0x0053a3c0(const DaviString& p_name)
+bool CUnkNamedOptions::Unk0x0053a3c0(const DaviString& p_name)
 {
     return m_names.IndexOf(p_name) >= 0;
 }
