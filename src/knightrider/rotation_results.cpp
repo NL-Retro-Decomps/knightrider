@@ -220,6 +220,7 @@ struct CUnkPartPlace {
 };
 
 struct CUnkPartEntry {
+    // part_placing.cpp
     void Unk0x005074a0(void* p_unk, const CUnkTurn& p_rotation, const CUnkPartPlace* p_place, int p_unk2, int p_unk3);
 
     CUnkRotatedPart* m_part; // 0x00
@@ -257,11 +258,6 @@ CUnkTurn CUnkTurn::Unk0x005b3070() const
     return *this;
 }
 
-// STUB: KNIGHTRIDER 0x005074a0
-void CUnkPartEntry::Unk0x005074a0(
-    void* p_unk, const CUnkTurn& p_rotation, const CUnkPartPlace* p_place, int p_unk2, int p_unk3)
-{
-}
 #pragma auto_inline(on)
 
 class CUnkPartRow {

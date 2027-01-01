@@ -6587,15 +6587,8 @@ int CUnkDriveParser::Unk0x00519f60(const DaviString& p_word, int p_unk)
 
 class CUnkSinkState {
 public:
-    void Unk0x004afb60();
+    void Unk0x004afb60(); // batch_parts_leaving.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004afb60
-void CUnkSinkState::Unk0x004afb60()
-{
-}
-#pragma auto_inline(on)
 
 struct CUnkSinkOwner {
     char m_unk0x00[0x20];
@@ -7022,17 +7015,10 @@ public:
     CUnk0x0050e380();
     virtual ~CUnk0x0050e380();
 
-    void Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value);
+    void Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value); // vehicle_hull_effect.cpp
 
     char m_unk0x08[0x34 - 0x08];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050e4a0
-void CUnk0x0050e380::Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value)
-{
-}
-#pragma auto_inline(on)
 
 class CVehicleBase {
 public:
@@ -8500,6 +8486,7 @@ struct CUnkLoadContext {
 class CUnkLoadedObject {
 public:
     void Unk0x00504e10(CUnkLoadRequest* p_request, CUnkLoadContext* p_context);
+    // vehicle_detail_settings.cpp
     void Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value);
     void Unk0x00505030(CDaviIniDiskFile* p_file);
 
@@ -8510,11 +8497,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00504e90
-void CUnkLoadedObject::Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value)
-{
-}
-
 // STUB: KNIGHTRIDER 0x00505030
 void CUnkLoadedObject::Unk0x00505030(CDaviIniDiskFile* p_file)
 {

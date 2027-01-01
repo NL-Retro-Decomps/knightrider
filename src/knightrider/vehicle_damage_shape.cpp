@@ -36,6 +36,8 @@ struct CUnkPart {
         }
     }
 
+    CUnkOwnCounted* Get() const { return m_object; }
+
     CUnkOwnCounted* m_object;
 };
 
@@ -67,8 +69,27 @@ public:
         CDaviRCPtr<NiNode> p_from, CDaviRCPtr<NiNode> p_full, CDaviRCPtr<NiNode> p_shown); // vehicle_morph_shapes.cpp
 };
 typedef void (CUnkRepeated::*CUnkMorphStart)(CUnkPassedPart p_from, CDaviRCPtr<NiNode> p_full, CUnkPart p_shown);
+typedef void (CUnkRepeated::*CUnkMorphBoth)(CUnkPassedPart p_from, CUnkPassedPart p_full, CUnkPart p_shown);
 
 void Unk0x00506be0(int p_node, int p_found); // driver_and_wheel_methods.cpp
+
+int Unk0x00432ac0(int p_unk);  // leaf_methods_three.cpp: puts a number on a list
+void Unk0x00432b80();          // leaf_getters_100d.cpp: takes it off again
+void Unk0x005117c0(int p_unk); // driver_states_and_adapters.cpp
+
+class CDaviPropertyChanger {
+public:
+    CDaviPropertyChanger(int p_unk0, int p_unk1, bool p_unk2); // counted_pair_copies.cpp
+
+    char m_unk0x00[0x18];
+};
+
+class CUnkMarked;
+
+class CUnk0x00502870 {
+public:
+    void Unk0x00502870(CUnkMarked* p_value); // leaf_methods_assignments.cpp: takes a changer
+};
 
 class CUnkPaged {
 public:
@@ -95,6 +116,7 @@ struct CUnkVehicleSettings {
 class CUnkDamagedBody {
 public:
     void Unk0x005132d0();
+    void Unk0x005133c0();
 
     int Morphs() const { return m_morphs || m_settings->m_morphs; }
 
@@ -106,12 +128,16 @@ public:
     CUnkTripleRow* m_rows; // 0xcc
     char m_unk0xd0[0xd8 - 0xd0];
     int m_row; // 0xd8
-    char m_unk0xdc[0x118 - 0xdc];
+    char m_unk0xdc[0xf4 - 0xdc];
+    CUnk0x00502870 m_changer; // 0xf4
+    char m_unk0xf5[0x118 - 0xf5];
     unsigned char m_partsMorph; // 0x118: the first member of the part that morphs
     char m_unk0x119[0x154 - 0x119];
     CUnkPart m_shown;  // 0x154
     DaviString m_path; // 0x158
     DaviString m_name; // 0x15c
+    DaviString m_secondPath; // 0x160
+    DaviString m_secondName; // 0x164
 };
 
 // FUNCTION: KNIGHTRIDER 0x005132d0
@@ -127,4 +153,29 @@ void CUnkDamagedBody::Unk0x005132d0()
         reinterpret_cast<const CUnkPassedPart&>(damaged), CDaviRCPtr<NiNode>(0), m_shown);
     bool found = false;
     Unk0x00506be0(reinterpret_cast<int>(damaged.m_object), reinterpret_cast<int>(&found));
+}
+
+// The same with two shapes: the parts morph from the one to the other.
+// FUNCTION: KNIGHTRIDER 0x005133c0
+void CUnkDamagedBody::Unk0x005133c0()
+{
+    CUnkPart full;
+    CUnkPart damaged;
+    if ((unsigned char) reinterpret_cast<CUnkPaged*>(this)->Unk0x004ffab0()) {
+        reinterpret_cast<CUnkTripleHolder*>(&m_partsMorph)->Unk0x005130a0(m_rows[m_row]);
+    }
+    Unk0x00432ac0(2);
+    reinterpret_cast<CUnkPartLoad>(Unk0x0048e130)(m_path, CDaviRCPtr<NiNode>(0), m_name, damaged);
+    reinterpret_cast<CUnkPartLoad>(Unk0x0048e130)(m_secondPath, CDaviRCPtr<NiNode>(0), m_secondName, full);
+    Unk0x005117c0(reinterpret_cast<int>(full.m_object));
+    m_partsMorph = Morphs();
+    (reinterpret_cast<CUnkRepeated*>(&m_partsMorph)->*reinterpret_cast<CUnkMorphBoth>(&CUnkRepeated::Unk0x00512150))(
+        reinterpret_cast<const CUnkPassedPart&>(damaged), reinterpret_cast<const CUnkPassedPart&>(full), m_shown);
+    m_changer.Unk0x00502870(reinterpret_cast<CUnkMarked*>(new CDaviPropertyChanger(
+        reinterpret_cast<int>(m_shown.Get()), reinterpret_cast<int>(full.m_object), false)));
+    bool found = false;
+    Unk0x00506be0(reinterpret_cast<int>(damaged.m_object), reinterpret_cast<int>(&found));
+    found = true;
+    Unk0x00506be0(reinterpret_cast<int>(full.m_object), reinterpret_cast<int>(&found));
+    Unk0x00432b80();
 }
