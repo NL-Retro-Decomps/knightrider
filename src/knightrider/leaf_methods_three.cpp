@@ -11327,21 +11327,28 @@ public:
     void Unk0x00458810(CUnkPoint3* p_point); // declaration only
 };
 
+struct CUnkPointXyz {
+    float x;
+    float y;
+    float z;
+};
+
+// The physics of a level; game_level_constructor.cpp has its size.
 class CUnkPointSource {
 public:
-    void Unk0x004d0940(float p_x, float p_y, float p_z);
+    void Unk0x004d0940(CUnkPointXyz p_way);
 
     char m_unk0x00[0x14];
     CUnkPointSink* m_sink; // 0x14
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d0940
-void CUnkPointSource::Unk0x004d0940(float p_x, float p_y, float p_z)
+void CUnkPointSource::Unk0x004d0940(CUnkPointXyz p_way)
 {
     CUnkPoint3 point;
-    point.x = p_x;
-    point.y = p_y;
-    point.z = p_z;
+    point.x = p_way.x;
+    point.y = p_way.y;
+    point.z = p_way.z;
     m_sink->Unk0x00458810(&point);
 }
 
