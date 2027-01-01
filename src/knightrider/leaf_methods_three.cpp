@@ -7355,10 +7355,10 @@ public:
 class CUnkPartSetup {
 public:
     void Unk0x00517a40();
-    void Unk0x00517760(CDaviRCPtr<CDaviRC> p_part);
+    void Unk0x00517760(CDaviRCPtr<CUnkPlainCounted> p_part);
 
     char m_unk0x00[8];
-    CDaviRCPtr<CDaviRC> m_part; // 0x08
+    CDaviRCPtr<CUnkPlainCounted> m_part; // 0x08
 };
 
 #pragma auto_inline(off)
