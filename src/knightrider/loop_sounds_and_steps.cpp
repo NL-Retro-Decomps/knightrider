@@ -100,7 +100,6 @@ public:
     float m_angle;   // 0x54
 };
 
-// Does not match yet: the delay is counted down in another order.
 // FUNCTION: KNIGHTRIDER 0x00409a80
 void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
 {
@@ -118,9 +117,9 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
     if (m_animation) {
         if (m_turning) {
             m_animation->Unk0x0056af70(m_angle, true);
-            m_angle += p_time->m_seconds * 0.2f;
-            if (m_angle > 1.0f) {
-                m_angle -= 1.0f;
+            m_angle = m_angle + p_time->m_seconds * 0.2f;
+            if (m_angle > g_unk0x0060e420) {
+                m_angle -= g_unk0x0060e420;
             }
         }
         else {
