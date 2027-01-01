@@ -8,24 +8,6 @@
 
 #pragma auto_inline(off)
 
-// GLOBAL: KNIGHTRIDER 0x0065ab08
-int g_unk0x0065ab08;
-
-// GLOBAL: KNIGHTRIDER 0x0065ab0c
-int g_unk0x0065ab0c;
-
-// GLOBAL: KNIGHTRIDER 0x0065ab10
-int g_unk0x0065ab10;
-
-// FUNCTION: KNIGHTRIDER 0x004ab090
-void Unk0x004ab090()
-{
-    ::operator delete((void*)g_unk0x0065ab08);
-    g_unk0x0065ab10 = 0;
-    g_unk0x0065ab0c = 0;
-    g_unk0x0065ab08 = 0;
-}
-
 // GLOBAL: KNIGHTRIDER 0x0065bc18
 int g_unk0x0065bc18;
 

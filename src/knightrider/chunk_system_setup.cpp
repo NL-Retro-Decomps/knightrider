@@ -1,5 +1,5 @@
-// Setting up the chunks of a race from the scene and the ini file. All names are ours, except those of the
-// templates and the ini file.
+// Setting up the chunks of a race from the scene and the ini file. CDaviWaypointSystem is the game's name (from its
+// RTTI); the others are ours, except those of the templates and the ini file.
 
 #include "davi_array.h"
 #include "davi_rc.h"
@@ -120,25 +120,30 @@ static inline void CollectObjects(CUnkSystemNode* p_node, DaviArray<CDaviRCPtr<C
 
 struct CUnkWaypoint {
     int m_unk0x00;
-    int m_unk0x04;
+    int m_id;    // 0x04
     int m_chunk; // 0x08
 };
 
-class CUnkWaypoints {
+class CDaviWaypointSystem {
 public:
-    void Unk0x004b1590(void* p_level, CUnkPassedPtr p_file, CUnkPassedPtr p_track, bool p_unk);
+    void Unk0x004b1590( // waypoint_preparing.cpp
+        void* p_level, CDaviRCPtr<CDaviIniFile> p_file, CDaviRCPtr<CUnkSystemNode> p_track, bool p_detach
+    );
 
     char m_unk0x00[0x08];
     CUnkWaypoint** m_items; // 0x08
     int m_count;            // 0x0c
 };
+typedef void (CDaviWaypointSystem::*CUnkPrepare)(
+    void* p_level, CUnkPassedPtr p_file, CUnkPassedPtr p_track, bool p_detach
+);
 
 class CUnk0x004ae6f0 {
 public:
     int Unk0x004ae6f0(); // trivial_methods.cpp
 
     char m_unk0x00[0x58];
-    CUnkWaypoints* m_waypoints; // 0x58
+    CDaviWaypointSystem* m_waypoints; // 0x58
 };
 
 class CUnk0x004d18a0 {
@@ -201,7 +206,7 @@ struct CUnkTrackPtr {
 class CUnkChunkSystem {
 public:
     void Unk0x004ae530(CDaviRCPtr<CUnkSystemNode> p_track, CDaviRCPtr<CDaviIniFile> p_file, CUnk0x004d18a0* p_game);
-    void Unk0x004aac70();
+    void Unk0x004aac70(); // chunk_batch_making.cpp
 
     char m_unk0x00[0x08];
     DaviArray<CUnkSystemChunk*> m_chunks; // 0x08
@@ -214,7 +219,6 @@ public:
 };
 
 // Sets up the chunks, their objects and their waypoints from the track and its file.
-// Does not match yet: only because 0x004aac70 and 0x004b1590 are not written yet and get the same address in our build.
 // FUNCTION: KNIGHTRIDER 0x004ae530
 void CUnkChunkSystem::Unk0x004ae530(
     CDaviRCPtr<CUnkSystemNode> p_track,
@@ -240,15 +244,16 @@ void CUnkChunkSystem::Unk0x004ae530(
     reinterpret_cast<CUnkIdleSweeper*>(this)->Unk0x004aefb0();
     reinterpret_cast<CUnkChunkSet*>(this)->Unk0x004afdc0(p_file);
     reinterpret_cast<CUnkChunkSet*>(this)->Unk0x004aecf0();
-    reinterpret_cast<CUnkWaypoints*>(
+    // Through another type of the same function, so that the copies of the two pointers are calls.
+    (reinterpret_cast<CDaviWaypointSystem*>(
         reinterpret_cast<CUnk0x004ae6f0*>(p_game->Unk0x004d18a0())->Unk0x004ae6f0()
-    )->Unk0x004b1590(
+    )->*reinterpret_cast<CUnkPrepare>(&CDaviWaypointSystem::Unk0x004b1590))(
         p_game, reinterpret_cast<const CUnkPassedPtr&>(p_file), reinterpret_cast<const CUnkPassedPtr&>(m_track), true
     );
-    CUnkWaypoints* waypoints = p_game->m_level->m_waypoints;
+    CDaviWaypointSystem* waypoints = p_game->m_level->m_waypoints;
     for (int j = 0; j < waypoints->m_count; j++) {
         CUnkWaypoint* waypoint = waypoints->m_items[j];
-        if (waypoint->m_unk0x04 != -1) {
+        if (waypoint->m_id != -1) {
             m_chunks[waypoint->m_chunk]->m_waypoints.Add(reinterpret_cast<CDaviIniFile*>(waypoint));
         }
     }
