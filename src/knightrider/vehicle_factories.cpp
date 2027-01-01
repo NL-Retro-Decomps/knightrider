@@ -68,10 +68,16 @@ public:
     CBattleVehicle* Unk0x00439fc0(int p_first, int p_second, const CDaviRCPtr<CDaviGameState> p_state, int p_last);
 };
 
-class CRecordedVehicleType {
+class CKittVehicleType : public CVehicleType {
+public:
+    // vehicle_kitt_making.cpp
+    CVehicle* Unk0x0042c690(CVehicleType::CCreateArgs* p_args, CUnkRaceContext* p_context, CDaviRCPtr<CDaviGameState> p_state,
+        CDaviIniFile* p_settings);
+};
+
+class CRecordedVehicleType : public CKittVehicleType {
 public:
     CRecordedVehicle* Unk0x0043a1c0(int p_first, int p_second, const CDaviRCPtr<CDaviGameState> p_state, int p_last);
-    CVehicle* Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last);
 };
 
 class CDGOTriggerVehicleType {
@@ -87,14 +93,6 @@ public:
     CUnkPhantom* Unk0x004baf30(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0042c690
-CVehicle* CRecordedVehicleType::Unk0x0042c690(int p_first, int p_second, CDaviRCPtr<CDaviGameState> p_state, int p_last)
-{
-    return 0;
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x00439fc0
 CBattleVehicle* CBattleVehicleType::Unk0x00439fc0(int p_first, int p_second,
     const CDaviRCPtr<CDaviGameState> p_state, int p_last)
@@ -109,7 +107,10 @@ CBattleVehicle* CBattleVehicleType::Unk0x00439fc0(int p_first, int p_second,
 CRecordedVehicle* CRecordedVehicleType::Unk0x0043a1c0(int p_first, int p_second,
     const CDaviRCPtr<CDaviGameState> p_state, int p_last)
 {
-    return dynamic_cast<CRecordedVehicle*>(Unk0x0042c690(p_first, p_second, p_state, p_last));
+    return dynamic_cast<CRecordedVehicle*>(Unk0x0042c690(reinterpret_cast<CCreateArgs*>(p_first),
+        reinterpret_cast<CUnkRaceContext*>(p_second),
+        p_state,
+        reinterpret_cast<CDaviIniFile*>(p_last)));
 }
 
 // FUNCTION: KNIGHTRIDER 0x0052e210
