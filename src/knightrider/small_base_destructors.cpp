@@ -20,6 +20,7 @@ struct CUnkRayRow {
     float m_unk0x00[4];
 };
 
+// The CUnkEngineMatrix3 of physvehicle_rays.cpp.
 struct CUnkRayMatrix {
     CUnkRayMatrix() {}
 
@@ -42,20 +43,24 @@ struct CUnkRayPoint {
     float m_unk0x0c;
 };
 
+struct CUnkHitObject;
+class CUnkRayWheel;
+
+// physvehicle_rays.cpp has the methods that use the members.
 // VTABLE: KNIGHTRIDER 0x006136c8 CUnkBase0x005f7280
 // VTABLE: KNIGHTRIDER 0x006136a8 CUnkRayListener
 class CPhysicalRayController : public CUnkBase0x005f7280, public CUnkRayListener {
 public:
-    CPhysicalRayController(void* p_unk0, void* p_unk1, const float* p_lengths);
+    CPhysicalRayController(void* p_unk0, void* p_unk1, CUnkRayWheel** p_wheels);
     virtual ~CPhysicalRayController();
     virtual void V00(int p_unk);
 
     char m_unk0x08[0x720 - 0x08];
-    float m_unk0x720[4];
-    float m_unk0x730[4];
-    float m_lengths[4];         // 0x740
-    CUnkRayPoint m_unk0x750[4];
-    CUnkRayMatrix m_unk0x790[4];
+    void* m_unk0x720[4];
+    CUnkHitObject* m_objects[4]; // 0x730
+    CUnkRayWheel* m_wheels[4];   // 0x740
+    CUnkRayPoint m_ends[4];      // 0x750
+    CUnkRayMatrix m_places[4];   // 0x790
     int m_unk0x850;
 };
 
@@ -83,15 +88,15 @@ void CUnkRayMatrix::Unk0x00445360()
 }
 
 // FUNCTION: KNIGHTRIDER 0x004cd640
-CPhysicalRayController::CPhysicalRayController(void* p_unk0, void* p_unk1, const float* p_lengths)
+CPhysicalRayController::CPhysicalRayController(void* p_unk0, void* p_unk1, CUnkRayWheel** p_wheels)
     : CUnkBase0x005f7280(p_unk0, p_unk1), m_unk0x850(2)
 {
     for (int i = 0; i < 4; i++) {
-        m_unk0x720[i] = 0.0f;
-        m_unk0x730[i] = 0.0f;
-        m_lengths[i] = *p_lengths++;
-        m_unk0x750[i].Set(0.0f, 0.0f, 0.0f);
-        m_unk0x790[i].Unk0x00445360();
+        m_unk0x720[i] = 0;
+        m_objects[i] = 0;
+        m_wheels[i] = *p_wheels++;
+        m_ends[i].Set(0.0f, 0.0f, 0.0f);
+        m_places[i].Unk0x00445360();
     }
 }
 

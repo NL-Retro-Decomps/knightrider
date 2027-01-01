@@ -131,10 +131,24 @@ struct CUnkEngineAxis {
     float m_unk0x0c;
 };
 
-class CUnkEngineMatrix {
+// A turn in three rows. CONFIRMED that there are two sizes: 0x004cd770 makes one of 0x30 bytes, 0x004cc1d0 one of 0x40,
+// both with 0x004454e0.
+class CUnkEngineMatrix3 {
+public:
+    CUnkEngineMatrix3() {}
+    CUnkEngineMatrix3(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second);
+
+    float m_rows[3][4]; // 0x00
+};
+
+// The same with a place.
+class CUnkEngineMatrix : public CUnkEngineMatrix3 {
 public:
     CUnkEngineMatrix() {}
-    CUnkEngineMatrix(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second);
+    CUnkEngineMatrix(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second)
+        : CUnkEngineMatrix3(p_first, p_unk, p_second)
+    {
+    }
     void Unk0x00445e20(const CUnkEngineAxis& p_from, CUnkEngineAxis& p_to) const;
     float At(int p_row, int p_index) const { return m_rows[p_row][p_index]; }
     void Column(int p_index, CUnkEngineAxis& p_to) const
@@ -144,7 +158,7 @@ public:
         p_to.m_z = At(2, p_index);
     }
 
-    float m_rows[4][4];
+    float m_position[4]; // 0x30
 };
 
 class CUnkEngineTurn {
@@ -157,7 +171,7 @@ public:
 class CUnkEngineBody {
 public:
     void Unk0x0044a800(CUnkEngineMatrix& p_matrix) const;
-    void Unk0x0044b180(const CUnkEngineAxis& p_push, const CUnkEngineAxis& p_place);
+    void Unk0x0044b180(const CUnkEngineAxis& p_place, const CUnkEngineAxis& p_push);
 
     char m_unk0x00[0x110];
     CUnkEngineMatrix m_matrix; // 0x110
@@ -167,9 +181,9 @@ void Unk0x004d0980(CUnkVector3& p_vector); // tiny_methods2.cpp
 
 #pragma auto_inline(off)
 // LIBRARY: KNIGHTRIDER 0x004454e0
-// CUnkEngineMatrix::CUnkEngineMatrix
+// CUnkEngineMatrix3::CUnkEngineMatrix3
 
-CUnkEngineMatrix::CUnkEngineMatrix(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second)
+CUnkEngineMatrix3::CUnkEngineMatrix3(const CUnkEngineAxis& p_first, int p_unk, const CUnkEngineAxis& p_second)
 {
 }
 
@@ -197,43 +211,45 @@ void CUnkEngineBody::Unk0x0044a800(CUnkEngineMatrix& p_matrix) const
 // LIBRARY: KNIGHTRIDER 0x0044b180
 // CUnkEngineBody::Unk0x0044b180
 
-void CUnkEngineBody::Unk0x0044b180(const CUnkEngineAxis& p_push, const CUnkEngineAxis& p_place)
+void CUnkEngineBody::Unk0x0044b180(const CUnkEngineAxis& p_place, const CUnkEngineAxis& p_push)
 {
 }
 #pragma auto_inline(on)
 
 class CUnkPushedObject {
 public:
-    void Unk0x004cccb0(const CUnkVector3& p_push, const CUnkVector3& p_place);
+    void Unk0x004cccb0(const CUnkVector3& p_place, const CUnkVector3& p_push);
 
     char m_unk0x00[0x0c];
     CUnkEngineBody* m_body; // 0x0c
 };
 
+// Pushes the body at a place. Which argument is which is STRONGLY SUPPORTED: the first goes through the whole matrix of
+// the body (0x00445e20), as the place of an actuator does (physvehicle_actuator_push.cpp).
 // FUNCTION: KNIGHTRIDER 0x004cccb0
-void CUnkPushedObject::Unk0x004cccb0(const CUnkVector3& p_push, const CUnkVector3& p_place)
+void CUnkPushedObject::Unk0x004cccb0(const CUnkVector3& p_place, const CUnkVector3& p_push)
 {
     CUnkEngineMatrix matrix;
     m_body->Unk0x0044a800(matrix);
-    CUnkVector3 push = p_push;
     CUnkVector3 place = p_place;
-    Unk0x004d0980(push);
+    CUnkVector3 push = p_push;
     Unk0x004d0980(place);
-    CUnkEngineAxis enginePush(push.m_x, push.m_y, push.m_z);
+    Unk0x004d0980(push);
     CUnkEngineAxis enginePlace(place.m_x, place.m_y, place.m_z);
+    CUnkEngineAxis enginePush(push.m_x, push.m_y, push.m_z);
     CUnkEngineAxis turned;
-    matrix.Unk0x00445e20(enginePush, turned);
-    m_body->Unk0x0044b180(turned, enginePlace);
+    matrix.Unk0x00445e20(enginePlace, turned);
+    m_body->Unk0x0044b180(turned, enginePush);
 }
 
 class CPhysicalControllerMotion {
 public:
     virtual void Unk0x004cc1d0(int p_unk0, int p_unk1);
     void Unk0x00441780(const CUnkEngineTurn& p_turn);
-    void Unk0x004cc260(int p_unk0, int p_unk1);
+    void Unk0x004cc260(int p_unk0, int p_unk1); // physvehicle_turning.cpp
 
     char m_unk0x04[0x5c - 0x04];
-    CUnkEngineBody* m_body; // 0x5c
+    CUnkEngineBody* m_body; // 0x5c: the moving part itself (CUnkEngineCore in physvehicle_turning.cpp), not the body around it
     float m_angle;          // 0x60
 };
 
@@ -242,11 +258,6 @@ public:
 // CPhysicalControllerMotion::Unk0x00441780
 
 void CPhysicalControllerMotion::Unk0x00441780(const CUnkEngineTurn& p_turn)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004cc260
-void CPhysicalControllerMotion::Unk0x004cc260(int p_unk0, int p_unk1)
 {
 }
 #pragma auto_inline(on)
