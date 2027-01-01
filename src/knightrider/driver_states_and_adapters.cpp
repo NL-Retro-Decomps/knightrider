@@ -17,12 +17,12 @@ public:
 
 class CUnk0x0050b8f0 {
 public:
-    void Unk0x0050b8f0(int p_unk);
+    void Unk0x0050b8f0(float p_steering);
 };
 
 class CUnk0x0050b950 {
 public:
-    void Unk0x0050b950(int p_unk);
+    void Unk0x0050b950(float p_brake);
 };
 
 class CUnk0x0050b9d0 {
@@ -76,7 +76,7 @@ void CHumanVehicleDriver::Unk0x0050e070(int p_unk, float p_value)
         return;
     }
     reinterpret_cast<CUnkControls*>(m_controls)->Unk0x0050b850();
-    reinterpret_cast<CUnk0x0050b8f0*>(m_controls)->Unk0x0050b8f0(*reinterpret_cast<int*>(&p_value));
+    reinterpret_cast<CUnk0x0050b8f0*>(m_controls)->Unk0x0050b8f0(p_value);
     if (static_cast<float>(fabs(m_controls->m_body->m_speed)) > 0.1f) {
         reinterpret_cast<CUnk0x0050b9d0*>(m_controls)->Unk0x0050b9d0(1);
         return;
@@ -84,7 +84,7 @@ void CHumanVehicleDriver::Unk0x0050e070(int p_unk, float p_value)
     if (m_controls->m_brake && m_controls->m_brake->Unk0x30()) {
         return;
     }
-    reinterpret_cast<CUnk0x0050b950*>(m_controls)->Unk0x0050b950(0x3f800000);
+    reinterpret_cast<CUnk0x0050b950*>(m_controls)->Unk0x0050b950(1.0f);
 }
 
 struct CUnkRideKind {

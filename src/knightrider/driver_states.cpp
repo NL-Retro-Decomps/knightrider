@@ -89,7 +89,7 @@ void CUnk0x004155b0::Unk0x004155b0()
 
 class CUnk0x0050b930 {
 public:
-    void Unk0x0050b930(int p_unk);
+    void Unk0x0050b930(float p_gas);
 };
 
 class CUnk0x0050b9b0 {
@@ -201,7 +201,7 @@ void CUnk0x00426e50::Unk0x00426e50(CUnkDriverEvent* p_event)
             CHumanVehicleDriver* human = dynamic_cast<CHumanVehicleDriver*>(m_unk0x12c);
             human->m_unk0x198 = inverted;
             CVehicleDriver* vehicle = reinterpret_cast<CVehicleDriver*>(human);
-            reinterpret_cast<CUnk0x0050b930*>(vehicle->m_unk0xdc)->Unk0x0050b930(0);
+            reinterpret_cast<CUnk0x0050b930*>(vehicle->m_unk0xdc)->Unk0x0050b930(0.0f);
             reinterpret_cast<CUnk0x0050b9b0*>(vehicle->m_unk0xdc)->Unk0x0050b9b0(1);
         }
         else {

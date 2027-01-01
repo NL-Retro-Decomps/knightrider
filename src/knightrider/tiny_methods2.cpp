@@ -709,8 +709,14 @@ void CUnkWatched::Unk0x00506bb0(float p_value)
     }
 }
 
+// A method that does not use its object: 0x00508490 gives it the driver.
+class CUnk0x005087d0 {
+public:
+    float Unk0x005087d0(float p_value);
+};
+
 // FUNCTION: KNIGHTRIDER 0x005087d0
-float __stdcall Unk0x005087d0(float p_value)
+float CUnk0x005087d0::Unk0x005087d0(float p_value)
 {
     return p_value * p_value * 0.95f + 0.05f;
 }

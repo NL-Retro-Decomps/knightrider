@@ -137,14 +137,14 @@ public:
     virtual void V07();
     virtual void V08();
     virtual void V09();
-    virtual void Unk0x28(int p_unk);
+    virtual void Unk0x28(bool p_unk);
 };
 
 class CUnkTable0x08 {
 public:
     virtual void V00();
     virtual void V01();
-    virtual void Unk0x08(int p_unk);
+    virtual void Unk0x08(float p_steering);
 };
 
 class CUnkTable0x0c {
@@ -161,7 +161,7 @@ public:
     virtual void V01();
     virtual void V02();
     virtual void V03();
-    virtual void Unk0x10(int p_unk);
+    virtual void Unk0x10(float p_gas);
 };
 
 class CUnkTable0x14 {
@@ -171,7 +171,7 @@ public:
     virtual void V02();
     virtual void V03();
     virtual void V04();
-    virtual void Unk0x14(int p_unk);
+    virtual void Unk0x14(float p_brake);
 };
 
 class CUnkTable0x18 {
@@ -182,7 +182,7 @@ public:
     virtual void V03();
     virtual void V04();
     virtual void V05();
-    virtual void Unk0x18(int p_unk);
+    virtual void Unk0x18(bool p_boosted);
 };
 
 class CUnkTable0x1c {
@@ -702,24 +702,24 @@ void CUnk0x0050b8b0::Unk0x0050b8b0(int p_unk)
 
 class CUnk0x0050b8d0 : public CUnk0x00530cd0 {
 public:
-    void Unk0x0050b8d0(int p_unk);
+    void Unk0x0050b8d0(bool p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050b8d0
-void CUnk0x0050b8d0::Unk0x0050b8d0(int p_unk)
+void CUnk0x0050b8d0::Unk0x0050b8d0(bool p_unk)
 {
     reinterpret_cast<CUnkTable0x28*>(Unk0x00530cd0())->Unk0x28(p_unk);
 }
 
 class CUnk0x0050b8f0 : public CUnk0x00530cd0 {
 public:
-    void Unk0x0050b8f0(int p_unk);
+    void Unk0x0050b8f0(float p_steering);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050b8f0
-void CUnk0x0050b8f0::Unk0x0050b8f0(int p_unk)
+void CUnk0x0050b8f0::Unk0x0050b8f0(float p_steering)
 {
-    reinterpret_cast<CUnkTable0x08*>(Unk0x00530cd0())->Unk0x08(p_unk);
+    reinterpret_cast<CUnkTable0x08*>(Unk0x00530cd0())->Unk0x08(p_steering);
 }
 
 class CUnk0x0050b910 : public CUnk0x00530cd0 {
@@ -735,35 +735,35 @@ void CUnk0x0050b910::Unk0x0050b910(int p_unk)
 
 class CUnk0x0050b930 : public CUnk0x00530cd0 {
 public:
-    void Unk0x0050b930(int p_unk);
+    void Unk0x0050b930(float p_gas);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050b930
-void CUnk0x0050b930::Unk0x0050b930(int p_unk)
+void CUnk0x0050b930::Unk0x0050b930(float p_gas)
 {
-    reinterpret_cast<CUnkTable0x10*>(Unk0x00530cd0())->Unk0x10(p_unk);
+    reinterpret_cast<CUnkTable0x10*>(Unk0x00530cd0())->Unk0x10(p_gas);
 }
 
 class CUnk0x0050b950 : public CUnk0x00530cd0 {
 public:
-    void Unk0x0050b950(int p_unk);
+    void Unk0x0050b950(float p_brake);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050b950
-void CUnk0x0050b950::Unk0x0050b950(int p_unk)
+void CUnk0x0050b950::Unk0x0050b950(float p_brake)
 {
-    reinterpret_cast<CUnkTable0x14*>(Unk0x00530cd0())->Unk0x14(p_unk);
+    reinterpret_cast<CUnkTable0x14*>(Unk0x00530cd0())->Unk0x14(p_brake);
 }
 
 class CUnk0x0050b970 : public CUnk0x00530cd0 {
 public:
-    void Unk0x0050b970(int p_unk);
+    void Unk0x0050b970(bool p_boosted);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050b970
-void CUnk0x0050b970::Unk0x0050b970(int p_unk)
+void CUnk0x0050b970::Unk0x0050b970(bool p_boosted)
 {
-    reinterpret_cast<CUnkTable0x18*>(Unk0x00530cd0())->Unk0x18(p_unk);
+    reinterpret_cast<CUnkTable0x18*>(Unk0x00530cd0())->Unk0x18(p_boosted);
 }
 
 class CUnk0x0050b990 : public CUnk0x00530cd0 {
@@ -980,8 +980,8 @@ void CUnk0x0042f4e0::Unk0x0042f4e0(CUnkBoardSource* p_source, bool p_off)
     display->m_unk0x199 = !p_off && game.m_unk0x3ac->m_unk0x16c == 1;
     reinterpret_cast<CUnk0x0050b9d0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9d0(*reinterpret_cast<int*>(&p_off));
     float level = p_off ? 1.0f : 0.0f;
-    reinterpret_cast<CUnk0x0050b950*>(m_unk0x270->m_unk0xdc)->Unk0x0050b950(*reinterpret_cast<int*>(&level));
-    reinterpret_cast<CUnk0x0050b930*>(m_unk0x270->m_unk0xdc)->Unk0x0050b930(0);
+    reinterpret_cast<CUnk0x0050b950*>(m_unk0x270->m_unk0xdc)->Unk0x0050b950(level);
+    reinterpret_cast<CUnk0x0050b930*>(m_unk0x270->m_unk0xdc)->Unk0x0050b930(0.0f);
     reinterpret_cast<CUnk0x0050b9b0*>(m_unk0x270->m_unk0xdc)->Unk0x0050b9b0(1);
 }
 
