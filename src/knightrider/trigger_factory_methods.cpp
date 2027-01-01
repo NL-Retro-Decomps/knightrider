@@ -56,9 +56,14 @@ public:
     int m_unk0xe8; // 0xe8: the kind of reverb
 };
 
+class CUnkLevelObjects;
+class CUnk0x004844c0;
+
 class CAppGameObjectDedicatedType {
 public:
-    CDaviGameObject* Unk0x005282a0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
+    // dedicated_object_making.cpp
+    CDaviGameObject* Unk0x005282a0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, CUnkLevelObjects* p_level,
+                                   CUnk0x004844c0* p_application);
 };
 
 class CGOTogglePresenceType : public CAppGameObjectDedicatedType {
@@ -89,7 +94,8 @@ public:
 CDaviGameObject* CGOTogglePresenceType::Unk0x00436260(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a,
                                                      int p_b)
 {
-    CDaviGameObject* object = Unk0x005282a0(p_state, p_file, p_a, p_b);
+    CDaviGameObject* object = Unk0x005282a0(
+        p_state, p_file, reinterpret_cast<CUnkLevelObjects*>(p_a), reinterpret_cast<CUnk0x004844c0*>(p_b));
     CGOTogglePresence* toggle = dynamic_cast<CGOTogglePresence*>(object);
     toggle->m_unk0x138 = reinterpret_cast<CDaviSettingList*>(p_file)
                              ->Unk0x004dc210("TogglePresence")
@@ -126,13 +132,6 @@ CEnvironmentalSoundTrigger* CEnvironmentalSoundTriggerType::Unk0x0052e3e0(CDaviR
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005282a0
-CDaviGameObject* CAppGameObjectDedicatedType::Unk0x005282a0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file,
-                                                           int p_a, int p_b)
-{
-    return 0;
-}
-
 // STUB: KNIGHTRIDER 0x004b9740
 void CDaviGameObject::Unk0x004b9740(void* p_unk, bool p_value)
 {
