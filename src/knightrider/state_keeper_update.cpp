@@ -62,7 +62,7 @@ public:
 
 class CUnkStatePause {
 public:
-    void Unk0x00414ae0(void* p_state);
+    void Unk0x00414ae0(void* p_state); // main_state_videos.cpp
 };
 
 struct CUnkStateMode {
@@ -139,11 +139,4 @@ void CUnkStateKeeper::Unk0x00414da0(CUnkWatchedState* p_state)
             break;
         }
     }
-}
-
-// Not written yet; here so that the call above has its name.
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00414ae0
-void CUnkStatePause::Unk0x00414ae0(void* p_state)
-{
 }

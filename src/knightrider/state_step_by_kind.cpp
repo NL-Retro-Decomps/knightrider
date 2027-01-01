@@ -52,7 +52,7 @@ public:
 
 class CUnkStatePause {
 public:
-    void Unk0x00414ae0(void* p_state); // state_keeper_update.cpp
+    void Unk0x00414ae0(void* p_state); // main_state_videos.cpp
 };
 
 class CUnk0x00414ed0 {

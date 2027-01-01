@@ -262,7 +262,7 @@ public:
     CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk);
     virtual ~CAppGameStatePause();
 
-    void Unk0x00415750(int p_unk);
+    void Unk0x00415750(int p_unk); // pause_state_start.cpp
 
     CDaviRCPtr<CUnkHeld> m_unk0x2c;
     char m_unk0x30[8];
@@ -275,13 +275,6 @@ public:
     char m_unk0x7d[0xb0 - 0x7d];
     int m_unk0xb0;
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00415750
-void CAppGameStatePause::Unk0x00415750(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004152f0
 CAppGameStatePause::CAppGameStatePause(CDaviRCPtr<CUnkHeld> p_next, int p_unk)

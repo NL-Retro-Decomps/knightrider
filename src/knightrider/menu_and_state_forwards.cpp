@@ -125,7 +125,7 @@ public:
 
 private:
     CDaviRCPtr<CUnkStateTarget> Target() const { return m_unk0x0c; }
-    void Unk0x004148c0(void* p_unk);
+    void Unk0x004148c0(void* p_unk); // main_state_videos.cpp
 
     char m_unk0x00[0x0c];
     CDaviRCPtr<CUnkStateTarget> m_unk0x0c;
@@ -231,10 +231,5 @@ void CUnkStateOwner414180::Unk0x004140c0(void* p_unk)
     reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(3, new CAppGameStateLegalText(reinterpret_cast<int>(p_unk)));
 }
 
-
-// STUB: KNIGHTRIDER 0x004148c0
-void CUnkStateOwner414840::Unk0x004148c0(void* p_unk)
-{
-}
 
 #pragma auto_inline(on)
