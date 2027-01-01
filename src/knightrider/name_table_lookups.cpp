@@ -96,10 +96,10 @@ extern CUnk0x00502af0* g_unk0x0065bcc8;
 
 inline CUnk0x00502af0* Unk0x0065bcc8Settings()
 {
-    if (!g_unk0x0065bcc8) {
-        g_unk0x0065bcc8 = new CUnk0x00502af0;
+    if (g_unk0x0065bcc8) {
+        return g_unk0x0065bcc8;
     }
-    return g_unk0x0065bcc8;
+    return g_unk0x0065bcc8 = new CUnk0x00502af0;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00512b90

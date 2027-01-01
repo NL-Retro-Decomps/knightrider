@@ -8,6 +8,13 @@
 #include "zeroed.h"
 #include "read_value.h"
 
+struct CUnkSideStep {
+    CUnkSideStep(float p_x, float p_z) : x(p_x), z(p_z) {}
+
+    float x;
+    float z;
+};
+
 class CUnkSide {
 public:
     int Unk0x004ad610(const float* p_point) const;
@@ -25,7 +32,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ad610
 int CUnkSide::Unk0x004ad610(const float* p_point) const
 {
-    if ((p_point[0] - m_x) * m_alongZ - (p_point[2] - m_z) * m_alongX > 0.0f) {
+    CUnkSideStep step(p_point[0] - m_x, p_point[2] - m_z);
+    if (step.x * m_alongZ - step.z * m_alongX > 0.0f) {
         return 1;
     }
     return 0;

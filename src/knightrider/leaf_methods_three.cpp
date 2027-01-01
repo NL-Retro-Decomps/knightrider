@@ -7214,6 +7214,8 @@ public:
     int Unk0x0052a3f0(CUnkState* p_out, unsigned int* p_mask) const; // small_fills.cpp
 
     char m_unk0x00[8];
+    bool Fits(const DaviString& p_text) const { return m_condition.Unk0x004e0130(p_text); }
+
     CUnkWordCondition m_condition; // 0x08
 };
 
@@ -7233,7 +7235,7 @@ void CUnkLampReader::Unk0x0052a5e0(int p_unk, CUnkLampState* p_state, CUnk0x0052
 {
     reinterpret_cast<CUnkBase0x0052a040*>(p_extra)->Unk0x0052a040();
     for (int i = 0; i < m_unk0x38; i++) {
-        if (m_unk0x34[i]->m_condition.Unk0x004e0130(*reinterpret_cast<const DaviString*>(p_unk))) {
+        if (m_unk0x34[i]->Fits(*reinterpret_cast<const DaviString*>(p_unk))) {
             m_unk0x34[i]->Unk0x0052a3f0(reinterpret_cast<CUnkState*>(p_state), reinterpret_cast<unsigned int*>(p_extra));
         }
     }

@@ -1,6 +1,7 @@
 // Making the strategy of a vehicle's controller with the parts that the settings ask for. The class names are the game's
 // (from its RTTI), the others are ours.
 
+#define DAVI_RC_PUTS_BASE_CONSTRUCTOR_IN_PLACE
 #include "vehicle_controller_strategy.h"
 
 class DaviString;
@@ -56,8 +57,6 @@ public:
 
 // That the drives are emptied with a pointer object, not with 0, was found by searching: it decides which releases are put
 // in place.
-// Does not match yet: the constructor of CDaviObjectVirtual is called here, where the original has it in place, which also
-// moves the load of the first argument and one push.
 // FUNCTION: KNIGHTRIDER 0x0050bab0
 CVehicleControllerStrategy::CVehicleControllerStrategy(
     int p_holder, int p_steering, int p_gearbox, int p_braking, int p_drive)
