@@ -4208,15 +4208,8 @@ public:
 
 class CUnkSeat {
 public:
-    void Unk0x0050db10(void* p_driver);
+    void Unk0x0050db10(void* p_driver); // menu_pages_and_goal_steps.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050db10
-void CUnkSeat::Unk0x0050db10(void* p_driver)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkSeated {
 public:

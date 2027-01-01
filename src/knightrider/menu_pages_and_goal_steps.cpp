@@ -2,6 +2,7 @@
 // CRaceMenuState, CAIGoalRam, CAIGoalCruise, CAIGoalBash and CAICheapTrafficVehicle are the game's names (from its
 // RTTI); CUnk names and all members and functions are ours.
 
+#include "davi_array.h"
 #include <math.h>
 #include <stdlib.h>
 
@@ -184,7 +185,12 @@ float CAIGoalCruise::Unk0x00523f90(int p_unk)
     return result;
 }
 
+extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
+
 struct CUnkMotion {
+    CUnkMotion() {}
+    CUnkMotion(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
     float Length() const { return static_cast<float>(sqrt(m_x * m_x + m_y * m_y + m_z * m_z)); }
 
     CUnkMotion operator*(float p_scale) const
@@ -201,11 +207,35 @@ struct CUnkMotion {
     float m_z;
 };
 
+// Makes a direction one long, or nothing at all when it is too short.
+static inline CUnkMotion Unit(CUnkMotion p_motion)
+{
+    float length = p_motion.Length();
+    if (length > 0.000001f) {
+        float scale = g_unk0x0060e420 / length;
+        p_motion.m_x *= scale;
+        p_motion.m_y *= scale;
+        p_motion.m_z *= scale;
+    }
+    else {
+        p_motion.m_x = 0.0f;
+        p_motion.m_y = 0.0f;
+        p_motion.m_z = 0.0f;
+    }
+    return p_motion;
+}
+
 struct CUnkKeptTarget {
+    CUnkKeptTarget(void* p_driver)
+        : m_direction(Unit(CUnkMotion(0.0f, 0.0f, 0.0f))), m_speed(0.0f), m_driver(p_driver), m_taken(false)
+    {
+    }
+
     CUnkMotion m_direction; // 0x00
     float m_speed;          // 0x0c
     void* m_driver;         // 0x10
     bool m_taken;           // 0x14
+    int m_unk0x18;          // 0x18
 };
 
 static inline void Forget(CUnkKeptTarget** p_first, CUnkKeptTarget** p_last)
@@ -228,10 +258,46 @@ public:
         m_count--;
     }
 
+    void Add(CUnkKeptTarget* const& p_target)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x1fffffff) {
+                capacity = 0x1fffffff;
+            }
+            CUnkKeptTarget** targets = (CUnkKeptTarget**) operator new(capacity * sizeof(CUnkKeptTarget*));
+            CopyItems(m_targets, m_targets + m_count, targets);
+            operator delete(m_targets);
+            m_targets = targets;
+            m_capacity = capacity;
+        }
+        new (m_targets + m_count) CUnkKeptTarget*(p_target);
+        m_count++;
+    }
+
     char m_unk0x00[0xf8];
     CUnkKeptTarget** m_targets; // 0xf8
     int m_count;                // 0xfc
+    int m_capacity;             // 0x100
 };
+
+class CUnkSeat {
+public:
+    void Unk0x0050db10(void* p_driver); // the same object, as leaf_methods_three.cpp knows it
+};
+
+// Keeps a target for the driver, unless there is one already.
+// FUNCTION: KNIGHTRIDER 0x0050db10
+void CUnkSeat::Unk0x0050db10(void* p_driver)
+{
+    CUnkTargetKeeper* keeper = reinterpret_cast<CUnkTargetKeeper*>(this);
+    for (int i = 0; i < keeper->m_count; i++) {
+        if (keeper->m_targets[i] && keeper->m_targets[i]->m_driver == p_driver) {
+            return;
+        }
+    }
+    keeper->Add(new CUnkKeptTarget(p_driver));
+}
 
 // FUNCTION: KNIGHTRIDER 0x0050dcc0
 void CUnkTargetKeeper::Unk0x0050dcc0(void* p_driver)
