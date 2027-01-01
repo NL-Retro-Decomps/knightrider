@@ -20,10 +20,11 @@ public:
 // SYNTHETIC: KNIGHTRIDER 0x005166b0
 // CDaviObjectVirtual::`scalar deleting destructor'
 
+// VTABLE: KNIGHTRIDER 0x0060e650
 class CDaviObjectVirtualNoCopy : public CDaviObjectVirtual {
 #ifdef DAVI_RC_CALLS_BASE_CONSTRUCTOR
 public:
-    CDaviObjectVirtualNoCopy(); // some files of the original call it (member_constructors.cpp)
+    CDaviObjectVirtualNoCopy(); // some files of the original call it (camera_collecting.cpp, ni_application_start.cpp)
 #endif
 };
 
