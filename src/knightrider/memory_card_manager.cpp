@@ -5,7 +5,7 @@
 
 class CDaviObjectVirtualNoCopy {
 public:
-    CDaviObjectVirtualNoCopy(); // member_constructors.cpp
+    CDaviObjectVirtualNoCopy(); // vehicle_of_cheap_traffic_state.cpp
     virtual ~CDaviObjectVirtualNoCopy() {}
 };
 

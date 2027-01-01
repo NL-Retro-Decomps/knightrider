@@ -8,7 +8,7 @@ public:
 
 class CDaviObjectVirtualNoCopy : public CDaviObjectVirtual {
 public:
-    CDaviObjectVirtualNoCopy(); // member_constructors.cpp
+    CDaviObjectVirtualNoCopy(); // vehicle_of_cheap_traffic_state.cpp
 };
 
 class CDaviRC : public CDaviObjectVirtualNoCopy {

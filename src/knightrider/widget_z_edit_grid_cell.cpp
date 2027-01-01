@@ -7,7 +7,7 @@
 
 class CDaviObjectVirtualNoCopy {
 public:
-    CDaviObjectVirtualNoCopy(); // member_constructors.cpp
+    CDaviObjectVirtualNoCopy(); // vehicle_of_cheap_traffic_state.cpp
     // The same, put in place where the original does so; the argument is not used.
     CDaviObjectVirtualNoCopy(int) {}
     virtual ~CDaviObjectVirtualNoCopy() {}

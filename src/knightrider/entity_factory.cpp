@@ -36,7 +36,7 @@ bool Unk0x004c01a0(CDaviRCPtr<CDaviGameState> p_node, bool p_unk); // node_itera
 
 class CDaviObjectVirtualNoCopy {
 public:
-    CDaviObjectVirtualNoCopy(); // member_constructors.cpp
+    CDaviObjectVirtualNoCopy(); // vehicle_of_cheap_traffic_state.cpp
     virtual ~CDaviObjectVirtualNoCopy();
 };
 
