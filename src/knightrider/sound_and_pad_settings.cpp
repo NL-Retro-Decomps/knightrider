@@ -135,7 +135,7 @@ public:
 class CUnkLaunchPads {
 public:
     void Unk0x004f64e0(void* p_unk, CDaviIniFile* p_file);
-    void Unk0x004f6590(IniSection* p_section, void* p_unk);
+    void Unk0x004f6590(void* p_unk, IniSection* p_section); // launch_pad_reading.cpp
 
     char m_unk0x00[0x10];
     int m_unk0x10;
@@ -144,13 +144,6 @@ public:
     CUnkCopyHolder** m_pads; // 0xa4
     int m_count;            // 0xa8
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f6590
-void CUnkLaunchPads::Unk0x004f6590(IniSection* p_section, void* p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // Reads the launch pads until more than ten numbers in a row or in all are missing.
 // FUNCTION: KNIGHTRIDER 0x004f64e0
@@ -161,14 +154,14 @@ void CUnkLaunchPads::Unk0x004f64e0(void* p_unk, CDaviIniFile* p_file)
         DaviString name = DaviString::Format("LaunchPad%d", i);
         IniSection* section = p_file->FindSection(name.Text());
         if (section) {
-            Unk0x004f6590(section, p_unk);
+            Unk0x004f6590(p_unk, section);
         }
         else if (++missing > 10) {
             break;
         }
     }
     if (!m_count) {
-        Unk0x004f6590(0, p_unk);
+        Unk0x004f6590(p_unk, 0);
     }
     for (int j = 0; j < m_count; j++) {
         m_pads[j]->Unk0x004f1420(m_unk0x14, m_unk0x10);
@@ -236,4 +229,3 @@ bool CUnkVehicleSounds::Unk0x004fc430(CDaviSettingList* p_file, void** p_owner)
     m_water = water;
     return true;
 }
-
