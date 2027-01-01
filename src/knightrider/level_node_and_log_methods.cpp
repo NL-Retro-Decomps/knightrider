@@ -5,6 +5,7 @@
 
 #include "davi_array.h"
 #include "davi_string.h"
+#include "physics_data_sets.h"
 
 #pragma auto_inline(off)
 
@@ -226,17 +227,8 @@ CUnkReplaceSettings::CUnkReplaceSettings() : m_unk0x00(true), m_unk0x01(false), 
 {
 }
 
-class CUnkMarkedSetup {
-public:
-    void Unk0x004c48a0();
-    void Unk0x004c48b0();
-
-    char m_unk0x00[0x14];
-    bool m_done; // 0x14
-};
-
 // FUNCTION: KNIGHTRIDER 0x004c48a0
-void CUnkMarkedSetup::Unk0x004c48a0()
+void CUnkPhysicsSets::Unk0x004c48a0()
 {
     Unk0x004c48b0();
     m_done = true;
@@ -262,20 +254,6 @@ float CUnkValueTable::Unk0x004c4fa0(int p_unk0, int p_unk1)
     }
     return 0.0f;
 }
-
-extern const bool g_unk0x0065ad65;
-
-class CUnkLogFile {
-public:
-    void Unk0x004c5140();
-    void Unk0x004c5160();
-    void Unk0x004c51a0(const DaviString& p_line);
-
-    DaviString m_path; // 0x00
-    FILE* m_file;      // 0x04
-    int m_unk0x08;
-    bool m_enabled; // 0x0c
-};
 
 // FUNCTION: KNIGHTRIDER 0x004c5140
 void CUnkLogFile::Unk0x004c5140()
