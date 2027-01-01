@@ -97,8 +97,10 @@ public:
     CAppGameStateBriefing(CAppGameStateGame* p_game, int p_count);
     virtual ~CAppGameStateBriefing(); // game_state_row_destructor.cpp
 
+    void Unk0x0040c1d0(CUnkPlayStep* p_step);
     void Unk0x0040ce70(CUnkPlayStep* p_step);
     void Unk0x0040cff0(CUnkPlayStep* p_step);
+    void Unk0x0040d180(CUnkPlayStep* p_step);
     void Unk0x0040d6a0(CUnkDriverNumbers& p_numbers, CUnkPlayStep* p_step);
     void Unk0x0040d820(CUnkPlayStep* p_step, bool p_stop);
     void Unk0x0040d9e0(CUnkPlayStep* p_step);
@@ -111,6 +113,10 @@ public:
     CAppGameStateSubmission* SubmissionInPlace() const
     {
         return dynamic_cast<CAppGameStateSubmission*>(reinterpret_cast<CDaviGameState*>(ParentInPlace().Get()));
+    }
+    static CAppGameStatePlaying* PlayingOf(const CAppGameStateSubmission* p_submission)
+    {
+        return dynamic_cast<CAppGameStatePlaying*>(CUnkParentByCall(p_submission->m_parent).Get());
     }
     CUnkParentByDeleteThis ParentByDeleteThis() const { return CUnkParentByDeleteThis(Parent()); }
     CAppGameStateSubmission* SubmissionByDeleteThis() const
