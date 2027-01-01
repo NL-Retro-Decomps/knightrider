@@ -24,7 +24,7 @@ public:
             T* end = m_items + m_count;
             for (T* from = m_items; from != end; from++) {
                 new (to) T(*from);
-                from->~T();
+                DestroyItem(from);
                 to++;
             }
             operator delete(m_items);
@@ -48,6 +48,8 @@ public:
     CUnkRow<DaviString> m_names; // 0xe8
 };
 
+// The depth was found by trying: with it the strings that move are destroyed by a call of their deleting destructor.
+#pragma inline_depth(2)
 // FUNCTION: KNIGHTRIDER 0x00425510
 void CUnkActivator::Unk0x00425510(CDaviIniFile* p_file)
 {
