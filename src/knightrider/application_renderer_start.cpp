@@ -154,6 +154,16 @@ public:
     virtual ~CDaviObjectNoCopy(); // deleting_destructors.cpp
 };
 
+// How the picture is shown; display_mode_change.cpp has its members.
+struct CUnkDisplayMode {
+    char m_unk0x00[0x10];
+};
+
+class CUnkDisplay {
+public:
+    int Unk0x00484a90(const CUnkDisplayMode& p_mode); // display_mode_change.cpp
+};
+
 // The three applications, as far as used here; more of CDaviNiApplication is in ni_application.h, where the base is
 // called CUnkBase0x0047edd0. The three functions are one virtual function (slot 33 of the tables 0x00610c94, 0x00610dbc
 // and 0x0060eae4). It is not declared virtual here: the one of CApplication calls the two others directly.
@@ -164,16 +174,21 @@ public:
 
 class CDaviNiApplication : public NiApplication {
 public:
-    bool Unk0x00483e30(); // not written yet; it gives the renderer such a sorter too
+    bool Unk0x00483e30();
+
+    char m_unk0x00[0x0c];
+    CUnkPixelTexture* m_renderer; // 0x0c
+    char m_unk0x10[0x20 - 0x10];
+    int m_unk0x20;
+    char m_unk0x24[0x394 - 0x24];
+    CUnkDisplayMode m_mode; // 0x394
 };
 
 class CApplication : public CDaviNiApplication {
 public:
     bool Unk0x00419f20();
 
-    char m_unk0x00[0x0c];
-    CUnkPixelTexture* m_renderer; // 0x0c
-    char m_unk0x10[0x3fb - 0x10];
+    char m_unk0x3a4[0x3fb - 0x3a4];
     bool m_unk0x3fb;
     bool m_unk0x3fc;
 };
@@ -185,6 +200,29 @@ public:
 bool NiApplication::Unk0x0047d830()
 {
     return true;
+}
+#pragma auto_inline(on)
+
+#pragma auto_inline(off)
+// Starts the renderer, in the mode of the settings unless the application has m_unk0x20, and gives it such a sorter.
+// FUNCTION: KNIGHTRIDER 0x00483e30
+bool CDaviNiApplication::Unk0x00483e30()
+{
+    bool started;
+    if (!m_unk0x20) {
+        if (reinterpret_cast<CUnkDisplay*>(this)->Unk0x00484a90(m_mode) > 1) {
+            return false;
+        }
+        started = true;
+    }
+    else {
+        started = Unk0x0047d830();
+    }
+    if (!started) {
+        return false;
+    }
+    m_renderer->SetSorter(new NiAlphaAccumulator);
+    return started;
 }
 #pragma auto_inline(on)
 
