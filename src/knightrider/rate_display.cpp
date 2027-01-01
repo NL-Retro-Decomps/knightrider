@@ -428,6 +428,36 @@ void CUnkApplicationPart::Unk0x0047ffe0(bool p_on, int p_bucketCount)
     m_longest = -100000.0;
 }
 
+struct CUnkRateCorner : public CUnkRatePoint {
+    CUnkRateCorner(float p_x, float p_y)
+    {
+        m_x = p_x;
+        m_y = p_y;
+        m_z = 0.0f;
+    }
+};
+
+// Places the corners of the three quads next to each other. The last digit, quad 0, is on the right.
+// FUNCTION: KNIGHTRIDER 0x004803c0
+void CUnkApplicationPart::Unk0x004803c0()
+{
+    float left = m_left;
+    m_corners[2][0] = CUnkRateCorner(left, m_top);
+    m_corners[2][1] = CUnkRateCorner(left + m_width, m_top);
+    m_corners[2][2] = CUnkRateCorner(left + m_width, m_top + m_height);
+    m_corners[2][3] = CUnkRateCorner(left, m_top + m_height);
+    left += m_width + m_space;
+    m_corners[1][0] = CUnkRateCorner(left, m_top);
+    m_corners[1][1] = CUnkRateCorner(left + m_width, m_top);
+    m_corners[1][2] = CUnkRateCorner(left + m_width, m_top + m_height);
+    m_corners[1][3] = CUnkRateCorner(left, m_top + m_height);
+    left += m_width + m_space;
+    m_corners[0][0] = CUnkRateCorner(left, m_top);
+    m_corners[0][1] = CUnkRateCorner(left + m_width, m_top);
+    m_corners[0][2] = CUnkRateCorner(left + m_width, m_top + m_height);
+    m_corners[0][3] = CUnkRateCorner(left, m_top + m_height);
+}
+
 // Makes the pictures of the digits and the properties that the quads share.
 // FUNCTION: KNIGHTRIDER 0x00480610
 void CUnkApplicationPart::Unk0x00480610()
