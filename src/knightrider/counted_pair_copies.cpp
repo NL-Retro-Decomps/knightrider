@@ -82,16 +82,16 @@ public:
 // VTABLE: KNIGHTRIDER 0x00615328
 class CVehicleParticleSystemDirector : public CParticleSystemDirector {
 public:
-    CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_vehicle);
-    virtual void Unk0x00513cd0();
+    CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_adapter);
+    virtual void Unk0x00513cd0(int p_system, int p_step); // vehicle_particle_directing.cpp
 
-    CDaviRCPtr<CDaviRC> m_object; // 0x08
-    void* m_vehicle;              // 0x0c
+    CDaviRCPtr<CDaviRC> m_object; // 0x08: the proxy of the vehicle
+    void* m_adapter;              // 0x0c: the CVehicleParticleSystemAdapter that makes this (0x00513b60)
 };
 
 // FUNCTION: KNIGHTRIDER 0x00513bf0
-CVehicleParticleSystemDirector::CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_vehicle)
+CVehicleParticleSystemDirector::CVehicleParticleSystemDirector(CDaviObjectWithRefProp* p_object, void* p_adapter)
     : m_object(p_object == 0 ? 0 : p_object->Proxy())
 {
-    m_vehicle = p_vehicle;
+    m_adapter = p_adapter;
 }
