@@ -104,7 +104,7 @@ public:
     public:
         CCreateArgs();
 
-        int m_refs;    // 0x04
+        int m_unk0x04;                      // 0x04: no count of references (0x0040f740 sets it from a table)
         int m_unk0x08;                      // 0x08
         DaviString m_unk0x0c;               // 0x0c
         int m_unk0x10;                      // 0x10
@@ -123,7 +123,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x0050f4b0
 CVehicleType::CCreateArgs::CCreateArgs()
-    : m_refs(0), m_unk0x08(0), m_unk0x10(0), m_unk0x14(0), m_position(g_unk0x0065ce60), m_turn(g_unk0x0065cee0),
+    : m_unk0x04(0), m_unk0x08(0), m_unk0x10(0), m_unk0x14(0), m_position(g_unk0x0065ce60), m_turn(g_unk0x0065cee0),
       m_unk0x4c(-1), m_unk0x50(2), m_unk0x54(0), m_unk0x58(-1), m_unk0x5c(-1),
       m_unk0x60(CUnk0x004cbf90(0).m_unk0x00)
 {

@@ -5,10 +5,10 @@
 // CAppGameStateGame, CAppGameStatePlaying, CAppGameStateBriefing, CAppMissionCompiler, CVehicle and CKittVehicle are
 // the game's names (from its RTTI); the other names are ours.
 //
-// Only for the submission_*.cpp files and, through briefing_state.h, for the briefing_*.cpp files and
-// loading_mission_vehicles.cpp. The DAVI_RC_CALLS macros and SUBMISSION_ENDS_POINTERS give the same classes other
-// bodies in each of them, as the original needs. Not together with fixed_record.h or form_texts.h, which describe some
-// of the same classes in another way.
+// Only for the submission_*.cpp files and, through briefing_state.h, for the briefing_*.cpp files,
+// loading_mission_vehicles.cpp and the files of loading_state.h. The DAVI_RC_CALLS macros and SUBMISSION_ENDS_POINTERS
+// give the same classes other bodies in each of them, as the original needs. Not together with fixed_record.h or
+// form_texts.h, which describe some of the same classes in another way.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -22,11 +22,12 @@ class CFixedProperty;
 #ifdef SUBMISSION_ENDS_POINTERS
 class CFixedProperty : public CDaviRC {};
 #else
-// The counted pointer whose destructor the linker folded with others.
+// The counted pointer whose destructor and assignment the linker folded with others (ini_file_system.cpp).
 template <>
 class CDaviRCPtr<CFixedProperty> {
 public:
-    ~CDaviRCPtr(); // 0x0043b940
+    ~CDaviRCPtr();                                             // 0x0043b940
+    void operator=(const CDaviRCPtr<CFixedProperty>& p_other); // 0x0043b5a0
 
     CDaviRC* Get() const { return m_object; }
 
@@ -289,7 +290,7 @@ class CUnkPlayTriggers;
 class CAppGameStateGame : public CDaviGameState {
 public:
     char m_unk0x08[0x2c - 0x08];
-    CUnkPlayTriggers* m_triggers; // 0x2c
+    CUnkPlayTriggers* m_triggers; // 0x2c: the CAppGameLevel (0x0040e8b0 stores it)
     char m_unk0x30[0x34 - 0x30];
     CVehicle* m_vehicle; // 0x34
     class CUnkNamedStates* m_director; // 0x38: a CDaviGameObjectCinematicDirector, LIKELY as in movie_camera_trigger.cpp

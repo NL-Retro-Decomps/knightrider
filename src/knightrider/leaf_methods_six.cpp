@@ -140,8 +140,16 @@ void CUnkDrawn::Unk0x004e7440()
     m_waited = 0.0f;
 }
 
+// vehicle_making.h has the members.
+class CVehicleType {
+public:
+    DaviString Unk0x0050ee70(int p_kind);
+};
+
+// The name of a level of detail, without using its object. CONFIRMED a method: 0x0050eed0 puts its own object in ecx for the
+// call.
 // FUNCTION: KNIGHTRIDER 0x0050ee70
-DaviString __stdcall Unk0x0050ee70(int p_kind)
+DaviString CVehicleType::Unk0x0050ee70(int p_kind)
 {
     DaviString name;
     switch (p_kind) {
