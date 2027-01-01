@@ -1,8 +1,9 @@
-// Where a point of the world is on the screen. It is LIKELY the engine's, put in this program; the names are ours.
+// Where a point of the world is on the screen. CAppCameraPropertyStaticTargetView is the game's name (from its RTTI), the
+// other names are ours.
 
 #include <math.h>
 
-struct CUnkScreenPoint {
+struct CUnkTriple3 {
     float m_x; // 0x00
     float m_y; // 0x04
     float m_z; // 0x08
@@ -18,10 +19,18 @@ struct CUnkScreenCamera {
     float m_bottom; // 0x178
 };
 
+// Only what this file needs; hud_target_view_step.cpp has the class.
+class CAppCameraPropertyStaticTargetView {
+public:
+    bool Unk0x004077e0(const CUnkScreenCamera* p_camera, const CUnkTriple3& p_point, float& p_x, float& p_y);
+};
+
 // Gives the place on the screen, from 0 to 1 in both directions, and whether the point can be seen.
+// It is a method that does not use its object: the only caller, 0x00407970, puts its own in ecx (0x00408039) and reads al.
 // Does not match yet: the original keeps y and z of the point in other places of the stack.
 // FUNCTION: KNIGHTRIDER 0x004077e0
-int __stdcall Unk0x004077e0(const CUnkScreenCamera* p_camera, const CUnkScreenPoint& p_point, float& p_x, float& p_y)
+bool CAppCameraPropertyStaticTargetView::Unk0x004077e0(
+    const CUnkScreenCamera* p_camera, const CUnkTriple3& p_point, float& p_x, float& p_y)
 {
     float x = p_point.m_x;
     float y = p_point.m_y;
