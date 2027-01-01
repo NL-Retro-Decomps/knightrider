@@ -93,11 +93,11 @@ public:
 // VTABLE: KNIGHTRIDER 0x006162a0
 class CGOLantern : public CDaviRC {
 public:
-    CGOLantern(CDaviRC* p_owner, void* p_unk);
+    CGOLantern(CDaviRC* p_owner, float p_viewingDistance);
 
     DaviArray<int> m_unk0x08;
     DaviArray<CDaviObjectPtr<CDaviGameObject> > m_unk0x14;
-    void* m_unk0x20;
+    float m_viewingDistance;
     int m_unk0x24;
     CDaviRCPtr<CUnkLanternOwner> m_owner; // 0x28
 };
@@ -106,8 +106,8 @@ public:
 // CGOLantern::`scalar deleting destructor'
 
 // FUNCTION: KNIGHTRIDER 0x0052c7d0
-CGOLantern::CGOLantern(CDaviRC* p_owner, void* p_unk)
-    : m_unk0x20(p_unk), m_unk0x24(0), m_owner(reinterpret_cast<CUnkLanternOwner*>(p_owner))
+CGOLantern::CGOLantern(CDaviRC* p_owner, float p_viewingDistance)
+    : m_viewingDistance(p_viewingDistance), m_unk0x24(0), m_owner(reinterpret_cast<CUnkLanternOwner*>(p_owner))
 {
 }
 

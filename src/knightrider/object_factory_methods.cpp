@@ -115,6 +115,7 @@ public:
 
 class CDaviGameObjectTriggerType {
 public:
+    // object_trigger_making.cpp
     CDaviGameObject* Unk0x0052b5c0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 };
 
@@ -228,13 +229,6 @@ CDGOOverlayElementAnimableText* CDGOOverlayElementAnimableTextType::Unk0x005526b
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052b5c0
-CDaviGameObject* CDaviGameObjectTriggerType::Unk0x0052b5c0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file,
-                                                          int p_a, int p_b)
-{
-    return 0;
-}
-
 // STUB: KNIGHTRIDER 0x004a3f20
 void CUnkTextNode::Unk0x004a3f20(CDaviGameState* p_node)
 {

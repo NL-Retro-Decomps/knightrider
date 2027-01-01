@@ -1,4 +1,4 @@
-// Three functions that work with names. Names with Unk in them, the members and the functions are ours.
+// Functions that work with names. Names with Unk in them, the members and the functions are ours.
 
 #include "davi_string.h"
 #include "ini_file.h"
@@ -24,9 +24,19 @@ inline const char* AsText(const DaviString& p_name)
     return reinterpret_cast<const char*>(&p_name);
 }
 
-class CUnkKindTable {
+// As in object_fade_settings.cpp.
+// SIZE 0x18
+class CUnkLampState {
 public:
-    int Unk0x0052a080(IniSection* p_section, void* p_unk);
+    int Unk0x0052a080(IniSection* p_section, int* p_given); // object_fade_settings.cpp
+
+    bool m_removePhysics; // 0x00
+    bool m_ignoreNoFade;  // 0x01
+    float m_maxTime;      // 0x04
+    float m_maxSinceHit;  // 0x08
+    float m_delay;        // 0x0c
+    float m_fadeTime;     // 0x10
+    float m_mass;         // 0x14
 };
 
 class CUnkSectionReader {
@@ -34,20 +44,11 @@ public:
     bool Unk0x0052a390(IniSection* p_section);
 
     char m_unk0x00[0x08];
-    CUnkOpenedText m_names;  // 0x08
+    CUnkOpenedText m_names; // 0x08
     char m_unk0x09[0x14 - 0x09];
-    CUnkKindTable m_kinds; // 0x14
-    char m_unk0x15[0x2c - 0x15];
-    int m_unk0x2c; // 0x2c
+    CUnkLampState m_state; // 0x14
+    int m_given;           // 0x2c: a bit for each value of m_state that the section has
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0052a080
-int CUnkKindTable::Unk0x0052a080(IniSection* p_section, void* p_unk)
-{
-    return 0;
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0052a390
 bool CUnkSectionReader::Unk0x0052a390(IniSection* p_section)
@@ -55,7 +56,7 @@ bool CUnkSectionReader::Unk0x0052a390(IniSection* p_section)
     if (!m_names.Unk0x004dffe0(AsText(p_section->ReadString("WildCard", "")))) {
         return false;
     }
-    return m_kinds.Unk0x0052a080(p_section, &m_unk0x2c) ? true : false;
+    return m_state.Unk0x0052a080(p_section, &m_given) ? true : false;
 }
 
 DaviString Unk0x0048dda0(void* p_node);
