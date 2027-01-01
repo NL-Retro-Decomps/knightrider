@@ -610,22 +610,25 @@ bool CUnk0x00531650::Unk0x00531650(int p_unk1, int p_unk2)
     return open;
 }
 
+// As in script_compiler.h. LIKELY methods that do not use their object: 0x00553740 passes itself to all of them.
+class CUnkScriptWords {
+public:
+    bool Unk0x00553c30(char p_char);
+    bool Unk0x00553c50(char p_char);
+    bool Unk0x00553c80(char p_char);
+};
+
 // FUNCTION: KNIGHTRIDER 0x00553c30
-int __stdcall Unk0x00553c30(char p_char)
+bool CUnkScriptWords::Unk0x00553c30(char p_char)
 {
     return p_char >= '0' && p_char <= '9';
 }
 
 // FUNCTION: KNIGHTRIDER 0x00553c50
-int __stdcall Unk0x00553c50(char p_char)
+bool CUnkScriptWords::Unk0x00553c50(char p_char)
 {
     return (p_char >= 'a' && p_char <= 'z') || (p_char >= 'A' && p_char <= 'Z');
 }
-
-class CUnkScriptWords {
-public:
-    bool Unk0x00553c80(char p_char);
-};
 
 // LIKELY a method that does not use its object, like 0x00553cb0 that calls it.
 // FUNCTION: KNIGHTRIDER 0x00553c80
