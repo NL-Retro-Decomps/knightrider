@@ -120,7 +120,7 @@ CUnkTagged* CUnkTaggedList::Unk0x0051c6c0(int p_tag)
 }
 
 struct CUnkPoint {
-    int Unk0x00521b10(const CUnkPoint& p_other) const;
+    bool Unk0x00521b10(const CUnkPoint& p_other) const;
 
     float m_x;
     float m_y;
@@ -128,7 +128,7 @@ struct CUnkPoint {
 };
 
 // FUNCTION: KNIGHTRIDER 0x00521b10
-int CUnkPoint::Unk0x00521b10(const CUnkPoint& p_other) const
+bool CUnkPoint::Unk0x00521b10(const CUnkPoint& p_other) const
 {
     return m_x == p_other.m_x && m_y == p_other.m_y && m_z == p_other.m_z;
 }
