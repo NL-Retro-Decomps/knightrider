@@ -125,7 +125,8 @@ public:
 
 // What the comments above say of the members without a name is STRONGLY SUPPORTED by this function and by 0x004f2f70, which
 // starts a particle: it lets the launch pad fill in 0x38 and 0x2c as the place and the velocity (0x004f1dc0), and sets the
-// offset at 0x44 to zero (g_unk0x0065ce60). What changes the offset after that was not found.
+// offset at 0x44 to zero (g_unk0x0065ce60). After that 0x004f3440 changes the offset
+// (particle_circling.cpp).
 // FUNCTION: KNIGHTRIDER 0x004f3b70
 void CEffectParticle::Unk0x004f3b70(const CUnkFrameClock* p_step, const CEffectParticleSystemSettings* p_settings)
 {
