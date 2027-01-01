@@ -7,10 +7,33 @@ struct CUnkStepEvent {
     float m_time; // 0x04
 };
 
+struct CUnkPlayStep; // the same event, as briefing_state.h describes it
+
+// These two are in briefing_steps.cpp; the other steps are below.
+class CAppGameStateBriefing {
+public:
+    void Unk0x0040c1d0(CUnkPlayStep* p_step);
+    void Unk0x0040d180(CUnkPlayStep* p_step);
+
+    void Unk0x0040d5b0(const CUnkStepEvent* p_event);
+    void Unk0x0040ba10(const CUnkStepEvent* p_event);
+    void Unk0x0040bdb0(const CUnkStepEvent* p_event);
+    void Unk0x0040c300(const CUnkStepEvent* p_event);
+    void Unk0x0040c9d0(const CUnkStepEvent* p_event);
+    void Unk0x0040d380(const CUnkStepEvent* p_event);
+
+    char m_unk0x00[0x10];
+    int m_step; // 0x10
+};
+
+inline CUnkPlayStep* PlayStep(const CUnkStepEvent* p_event)
+{
+    return reinterpret_cast<CUnkPlayStep*>(const_cast<CUnkStepEvent*>(p_event));
+}
+
 class CUnkTimedStep40cfc0 {
 public:
     void Unk0x0040cfc0(const CUnkStepEvent* p_event);
-    void Unk0x0040d180(const CUnkStepEvent* p_event);
 
     char m_unk0x00[0x38];
     float m_time;  // 0x38
@@ -21,22 +44,16 @@ public:
 void CUnkTimedStep40cfc0::Unk0x0040cfc0(const CUnkStepEvent* p_event)
 {
     if (m_time >= m_limit) {
-        Unk0x0040d180(p_event);
+        reinterpret_cast<CAppGameStateBriefing*>(this)->Unk0x0040d180(PlayStep(p_event));
     }
     else {
         m_time += p_event->m_time;
     }
 }
 
-// STUB: KNIGHTRIDER 0x0040d180
-void CUnkTimedStep40cfc0::Unk0x0040d180(const CUnkStepEvent* p_event)
-{
-}
-
 class CUnkTimedStep40d150 {
 public:
     void Unk0x0040d150(const CUnkStepEvent* p_event);
-    void Unk0x0040c1d0(const CUnkStepEvent* p_event);
 
     char m_unk0x00[0x38];
     float m_time;  // 0x38
@@ -47,16 +64,11 @@ public:
 void CUnkTimedStep40d150::Unk0x0040d150(const CUnkStepEvent* p_event)
 {
     if (m_time >= m_limit) {
-        Unk0x0040c1d0(p_event);
+        reinterpret_cast<CAppGameStateBriefing*>(this)->Unk0x0040c1d0(PlayStep(p_event));
     }
     else {
         m_time += p_event->m_time;
     }
-}
-
-// STUB: KNIGHTRIDER 0x0040c1d0
-void CUnkTimedStep40d150::Unk0x0040c1d0(const CUnkStepEvent* p_event)
-{
 }
 
 class CUnk0x004d2870 {
@@ -152,19 +164,6 @@ void CUnkGauge::Unk0x004de390(float p_value)
         m_rate = p_value;
     }
 }
-
-class CAppGameStateBriefing {
-public:
-    void Unk0x0040d5b0(const CUnkStepEvent* p_event);
-    void Unk0x0040ba10(const CUnkStepEvent* p_event);
-    void Unk0x0040bdb0(const CUnkStepEvent* p_event);
-    void Unk0x0040c300(const CUnkStepEvent* p_event);
-    void Unk0x0040c9d0(const CUnkStepEvent* p_event);
-    void Unk0x0040d380(const CUnkStepEvent* p_event);
-
-    char m_unk0x00[0x10];
-    int m_step; // 0x10
-};
 
 // STUB: KNIGHTRIDER 0x0040ba10
 void CAppGameStateBriefing::Unk0x0040ba10(const CUnkStepEvent* p_event)
