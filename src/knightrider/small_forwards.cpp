@@ -1,4 +1,5 @@
-// Small methods that pass work on. All names are ours; the functions they call are stubs.
+// Small methods that pass work on. All names are ours, except that of CDaviGameObjectPhysics (from its
+// RTTI); the functions they call are stubs.
 
 #include "davi_array.h"
 #include "davi_rc.h"
@@ -102,24 +103,24 @@ int CUnk0x00510320::Unk0x00510320()
     return m_unk0xc4->Unk0x004bb4f0();
 }
 
-class CUnkTarget0x004bc0c0 {
+class CDaviGameObjectPhysics {
 public:
-    int Unk0x004bc0c0();
+    void Unk0x004bc0c0(); // game_object_physics_constraint.cpp
 };
 
 class CUnk0x005216c0 {
 public:
-    int Unk0x005216c0();
+    void Unk0x005216c0();
 
 private:
     char m_unk0x00[0xc4];
-    CUnkTarget0x004bc0c0* m_unk0xc4;
+    CDaviGameObjectPhysics* m_unk0xc4;
 };
 
 // FUNCTION: KNIGHTRIDER 0x005216c0
-int CUnk0x005216c0::Unk0x005216c0()
+void CUnk0x005216c0::Unk0x005216c0()
 {
-    return m_unk0xc4->Unk0x004bc0c0();
+    m_unk0xc4->Unk0x004bc0c0();
 }
 
 class CUnkWheelTarget {
@@ -271,12 +272,6 @@ int CUnkTarget0x004bb4f0::Unk0x004bb4f0()
     int value = g_unk0x0063b0b4;
     g_unk0x0063b0b4 <<= 1;
     return value;
-}
-
-// STUB: KNIGHTRIDER 0x004bc0c0
-int CUnkTarget0x004bc0c0::Unk0x004bc0c0()
-{
-    return 0x4bc0c0;
 }
 
 // STUB: KNIGHTRIDER 0x0044af80
