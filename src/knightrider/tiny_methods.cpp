@@ -541,8 +541,7 @@ struct CUnkTableSlot {
     int m_second; // 0x0c
 };
 
-// GLOBAL: KNIGHTRIDER 0x0065a530
-CUnkTableSlot g_unk0x0065a530[32];
+extern CUnkTableSlot g_unk0x0065a530[32]; // open_file_table.cpp
 
 // Does not match yet: the name of the end address.
 // FUNCTION: KNIGHTRIDER 0x00481220

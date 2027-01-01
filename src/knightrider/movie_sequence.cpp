@@ -20,7 +20,9 @@ public:
     char m_unk0x5c[0x64 - 0x5c];
     bool m_collected; // 0x64
     int m_unk0x68;
-    int m_runsLeft; // 0x6c
+    // 0x6c: goes down at the end of every effect, but up only at the start of one with a game speed below 1 (0x00431ee0), so
+    // in the original it can become -1.
+    int m_slowEffects;
 };
 
 class CPlayerVehicle {
@@ -73,6 +75,7 @@ extern const float g_unk0x0060e420;
 // GLOBAL: KNIGHTRIDER 0x006358d0
 // ??_R0?AVCMovieCameraTriggerType@@@8
 
+// CMovieCameraTrigger of movie_camera_trigger.cpp: 0x00432100 is slot 1 of its vtable (0x0060f794).
 class CUnkMovieSequence {
 public:
     void Unk0x00432100(CUnkFrame* p_frame);
@@ -153,11 +156,11 @@ void CUnkMovieSequence::Unk0x00432220(CUnkFrame* p_frame)
         Unk0x004321f0(p_frame, g_unk0x0060e420 / Rate(p_frame));
         m_running = false;
         m_elapsed = 0;
-        int runs = type->m_runsLeft - 1;
-        if (runs == 0) {
+        int effects = type->m_slowEffects - 1;
+        if (effects == 0) {
             // STRING: KNIGHTRIDER 0x006359ac
             g_unk0x0065b5f4->Unk0x004d29f0("MUSIC", type->m_unk0x68);
         }
-        type->m_runsLeft = runs;
+        type->m_slowEffects = effects;
     }
 }

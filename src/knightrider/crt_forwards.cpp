@@ -27,29 +27,6 @@ long Unk0x004820b0(FILE* p_file)
     return ftell(p_file);
 }
 
-// The table of open files; see save_file_sizes.cpp.
-struct CUnkTableSlot {
-    int m_kind;   // 0x00
-    int m_id;     // 0x04
-    int m_first;  // 0x08
-    int m_second; // 0x0c
-};
-
-extern CUnkTableSlot g_unk0x0065a530[32];
-
-// FUNCTION: KNIGHTRIDER 0x00480df0
-void Unk0x00480df0()
-{
-    CUnkTableSlot* slot = g_unk0x0065a530;
-    int left = 32;
-    do {
-        slot->m_id = -1;
-        slot->m_first = 0;
-        slot->m_second = 0;
-        slot++;
-    } while (--left);
-}
-
 class CUnkMessageHolder {
 public:
     void Unk0x00481e30(const char* p_text);

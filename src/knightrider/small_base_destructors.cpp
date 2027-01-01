@@ -12,6 +12,12 @@ public:
 class __declspec(novtable) CUnkRayListener {
 public:
     virtual void V00(int p_unk);
+    virtual void V04();
+    virtual void V08();
+    virtual void V0c();
+    virtual void V10();
+    virtual void V14();
+    virtual ~CUnkRayListener() {} // vtable+0x18
 };
 
 struct CUnkRayRow {
@@ -121,12 +127,36 @@ void CPhysicalRayController::V00(int p_unk)
 // SYNTHETIC: KNIGHTRIDER 0x004cd620
 // CPhysicalRayController::`scalar deleting destructor'
 
+// The same, called through the second base: the compiler writes it, and it moves the object back first.
+// SYNTHETIC: KNIGHTRIDER 0x004d2710
+// ??_ECPhysicalRayController@@W3AEPAXI@Z
+
 // Unclaimed stubs for the V00 declarations above.
 void CUnkBase0x005f7280::V00(int p_unk)
 {
 }
 
 void CUnkRayListener::V00(int p_unk)
+{
+}
+
+void CUnkRayListener::V04()
+{
+}
+
+void CUnkRayListener::V08()
+{
+}
+
+void CUnkRayListener::V0c()
+{
+}
+
+void CUnkRayListener::V10()
+{
+}
+
+void CUnkRayListener::V14()
 {
 }
 

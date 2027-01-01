@@ -1,29 +1,12 @@
 // Lookups in tables, and objects that only keep what they are given. All names are ours.
 
-// GLOBAL: KNIGHTRIDER 0x0065a848
 #include "global_lists.h"
-char** g_unk0x0065a848;
-
-// GLOBAL: KNIGHTRIDER 0x0065a888
-char** g_unk0x0065a888;
 
 // GLOBAL: KNIGHTRIDER 0x00618478
 int g_unk0x00618478[5] = {5, 7, 8, 10, 11};
 
 // GLOBAL: KNIGHTRIDER 0x0061848c
 int g_unk0x0061848c[4] = {0, 1, 2, 3};
-
-// FUNCTION: KNIGHTRIDER 0x0048fad0
-char* Unk0x0048fad0(int p_index)
-{
-    return g_unk0x0065a848[p_index] + 6;
-}
-
-// FUNCTION: KNIGHTRIDER 0x0048fb70
-char* Unk0x0048fb70(int p_index)
-{
-    return g_unk0x0065a888[p_index] + 6;
-}
 
 class CFormOptionsGraphics {
 public:
