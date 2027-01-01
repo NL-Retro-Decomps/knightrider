@@ -25,7 +25,7 @@ CUnkQuad* Unk0x004fb660(const CUnkQuad* p_first, const CUnkQuad* p_last, CUnkQua
 
 class CUnk0x004ee8e0 {
 public:
-    int Unk0x004ee740(); // small_forwards.cpp
+    void Unk0x004ee740(); // effect_color_jitter_reset.cpp
 };
 
 // Copies in place.

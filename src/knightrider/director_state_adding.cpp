@@ -1,4 +1,4 @@
-// Adds a game state to the row of the director, which is sorted by name. CDaviGameState is the game's name (from its RTTI);
+// The director adds a game state to its row, which is sorted by name, and looks one up. CDaviGameState is the game's name (from its RTTI);
 // the others are ours.
 
 #include "davi_rc.h"
@@ -90,6 +90,14 @@ public:
         return index;
     }
 
+    __forceinline int IndexOf(const DaviString& p_name)
+    {
+        bool found;
+        int index;
+        Search(p_name, index, found);
+        return found ? index : -1;
+    }
+
     CUnkStatePtr* m_items; // 0x00
     int m_count;           // 0x04
     int m_capacity;        // 0x08
@@ -104,8 +112,13 @@ public:
 
     char m_unk0x00[0xc4];
     CUnkStatesByName m_byName; // 0xc4
-    int m_unk0xdc;             // 0xdc
+    int m_first;               // 0xdc
     int m_current;             // 0xe0
+};
+
+class CUnk0x00420450 {
+public:
+    void Unk0x00420450(void* p_name); // the same object, as movie_sequence.cpp knows it
 };
 
 // The first one that is added becomes the current one.
@@ -117,5 +130,16 @@ void CUnkStateDirector::Unk0x004205b0(CDaviGameState* p_state)
     m_byName.Add(CUnkStatePtr(p_state), p_state->m_name);
     if (m_current < 0) {
         m_current = 0;
+    }
+}
+
+// Makes the state with this name the current one.
+// FUNCTION: KNIGHTRIDER 0x00420450
+void CUnk0x00420450::Unk0x00420450(void* p_name)
+{
+    CUnkStateDirector* director = reinterpret_cast<CUnkStateDirector*>(this);
+    director->m_current = director->m_byName.IndexOf(*static_cast<const DaviString*>(p_name));
+    if (director->m_current < 0) {
+        director->m_current = director->m_first;
     }
 }

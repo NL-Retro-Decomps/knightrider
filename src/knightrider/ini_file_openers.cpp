@@ -99,17 +99,12 @@ CDaviIniFile* Unk0x00519ee0()
 class CUnkShooter {
 public:
     void Unk0x0041a3d0();
-    void Unk0x00484230();
+    void Unk0x00484230(); // application_drawing.cpp
     void Unk0x00484600();
 
     char m_unk0x00[0x3f8];
     unsigned short m_frames; // 0x3f8
 };
-
-// STUB: KNIGHTRIDER 0x00484230
-void CUnkShooter::Unk0x00484230()
-{
-}
 
 // STUB: KNIGHTRIDER 0x00484600
 void CUnkShooter::Unk0x00484600()
@@ -236,7 +231,7 @@ struct CUnkChunkRow {
 class CUnkChunkSet {
 public:
     void Unk0x004aecf0(); // leaf_methods_three.cpp
-    void Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file);
+    void Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file); // chunk_delimiter.cpp
 
     char m_unk0x00[0x08];
     CUnkChunkRow** m_rows; // 0x08
@@ -244,13 +239,6 @@ public:
     char m_unk0x10[0xbc - 0x10];
     DaviString m_path; // 0xbc
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004afdc0
-void CUnkChunkSet::Unk0x004afdc0(const CDaviRCPtr<CDaviIniFile>& p_file)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkChunkManager {
 public:

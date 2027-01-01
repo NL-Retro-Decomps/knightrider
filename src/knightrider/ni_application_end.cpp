@@ -134,7 +134,7 @@ struct CUnkApplicationNumbers {
 
 class CUnkApplicationPart {
 public:
-    ~CUnkApplicationPart(); // at 0x0047fe90
+    ~CUnkApplicationPart(); // application_part_end.cpp
 
     char m_unk0x00[0x1f0];
 };
@@ -173,11 +173,6 @@ public:
 };
 
 #pragma auto_inline(off)
-
-// STUB: KNIGHTRIDER 0x0047fe90
-CUnkApplicationPart::~CUnkApplicationPart()
-{
-}
 
 // STUB: KNIGHTRIDER 0x0047edd0
 CUnkBase0x0047edd0::~CUnkBase0x0047edd0()

@@ -31,8 +31,22 @@ struct CUnkRoadThing {
 };
 
 struct CUnkRoadPoint {
+    int Take(void** p_found, bool p_both)
+    {
+        int count = 1;
+        p_found[0] = m_first;
+        if (p_both) {
+            p_found[1] = m_second;
+            count = 2;
+        }
+        return count;
+    }
+
     char m_unk0x00[0x28];
     DaviArray<CUnkRoadThing*> m_things; // 0x28
+    char m_unk0x34[0x5c - 0x34];
+    void* m_second; // 0x5c: what is shown of the point, of two parts
+    void* m_first;  // 0x60
 };
 
 struct CUnkFollowState {
@@ -53,8 +67,18 @@ public:
     void Unk0x004af010(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius, unsigned int p_most,
         void** p_found, unsigned int& p_count, const CUnkFollowState* p_state);
 
+    void Unk0x004af150(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius, unsigned int p_most,
+        void** p_found, unsigned int& p_count, const CUnkFollowState* p_state);
+
+    CUnkRoadPoint* Around(int p_index) { return m_points[(p_index + m_points.Count() * 10) % m_points.Count()]; }
+
     char m_unk0x00[0x08];
     DaviArray<CUnkRoadPoint*> m_points; // 0x08
+    char m_unk0x14[0x24 - 0x14];
+    int m_unk0x24; // 0x24
+    char m_unk0x28[0xb7 - 0x28];
+    bool m_inParts; // 0xb7
+    void* m_whole;  // 0xb8
 };
 
 // Looks at five points of the road before the nearest one and five after it. The road goes round.
@@ -75,5 +99,32 @@ void CUnkRoadFollower::Unk0x004af010(const CUnkTriple3& p_center, const CUnkTrip
                 p_count++;
             }
         }
+    }
+}
+
+// Collects what is shown of the road: all of it, or the nearest point with the one before it and the one after it.
+// Does not match yet: the original works out the place of the point before and that of the one after separately.
+// FUNCTION: KNIGHTRIDER 0x004af150
+void CUnkRoadFollower::Unk0x004af150(const CUnkTriple3& p_center, const CUnkTriple3& p_offset, float p_radius,
+    unsigned int p_most, void** p_found, unsigned int& p_count, const CUnkFollowState* p_state)
+{
+    if (!m_unk0x24) {
+        p_count = 0;
+        return;
+    }
+    if (!m_inParts) {
+        p_found[0] = m_whole;
+        p_count = 1;
+        return;
+    }
+    int index = p_state->m_index;
+    int nearest = Unk0x004ae240(p_center + p_offset, index);
+    CUnkRoadPoint* points[3];
+    points[0] = Around(nearest - 1);
+    points[1] = m_points[nearest];
+    points[2] = Around(nearest + 1);
+    p_count = 0;
+    for (int i = 0; i < 3; i++) {
+        p_count += points[i]->Take(p_found + p_count, i == 0);
     }
 }

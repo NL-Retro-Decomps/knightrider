@@ -77,23 +77,6 @@ CDaviGameLevelVizMgr::CDaviGameLevelVizMgr()
 {
 }
 
-// SYNTHETIC: KNIGHTRIDER 0x004b87b0
-// CDaviGameObjectAnimationPropertyFloatData::`scalar deleting destructor'
-
-class CDaviGameObjectAnimationPropertyFloatData : public CDaviObjectVirtual {
-public:
-    CDaviGameObjectAnimationPropertyFloatData();
-
-    int m_unk0x04;
-    DaviString m_unk0x08;
-    char m_unk0x0c[0x20 - 0xc];
-    DaviArray<float> m_unk0x20;
-};
-
-CDaviGameObjectAnimationPropertyFloatData::CDaviGameObjectAnimationPropertyFloatData()
-{
-}
-
 // SYNTHETIC: KNIGHTRIDER 0x004bfa50
 // CDaviMemoryCardPC::CSaveGamePC::`scalar deleting destructor'
 

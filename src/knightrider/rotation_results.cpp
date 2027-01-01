@@ -220,6 +220,7 @@ struct CUnkPartPlace {
 };
 
 struct CUnkPartEntry {
+    // part_placing.cpp
     void Unk0x005074a0(void* p_unk, const CUnkTurn& p_rotation, const CUnkPartPlace* p_place, int p_unk2, int p_unk3);
 
     CUnkRotatedPart* m_part; // 0x00
@@ -257,11 +258,6 @@ CUnkTurn CUnkTurn::Unk0x005b3070() const
     return *this;
 }
 
-// STUB: KNIGHTRIDER 0x005074a0
-void CUnkPartEntry::Unk0x005074a0(
-    void* p_unk, const CUnkTurn& p_rotation, const CUnkPartPlace* p_place, int p_unk2, int p_unk3)
-{
-}
 #pragma auto_inline(on)
 
 class CUnkPartRow {
@@ -299,19 +295,12 @@ void CUnkPartRow::Unk0x00506830(CUnkPartFrame* p_frame, int p_unk)
 
 class CUnkTurnedSystem {
 public:
-    void Unk0x004e60a0(CUnkVector* p_point);
+    void Unk0x004e60a0(CUnkVector* p_point); // particle_start_places.cpp
     void Unk0x004e6200(char* p_particle);
 
     char m_unk0x00[0x160];
     CUnkTurn m_rotation; // 0x160
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004e60a0
-void CUnkTurnedSystem::Unk0x004e60a0(CUnkVector* p_point)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004e6200
 void CUnkTurnedSystem::Unk0x004e6200(char* p_particle)

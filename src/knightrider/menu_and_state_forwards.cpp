@@ -203,12 +203,6 @@ struct CUnkSaveRequest {
 // Placeholders: these are not matched yet. They stay out of line, so that the calls above pair.
 #pragma auto_inline(off)
 
-// STUB: KNIGHTRIDER 0x004a5340
-CUnkMenuNode* CUnkMenuNode::Unk0x004a5340(void* p_unk, CUnkMenuObject* p_object)
-{
-    return 0;
-}
-
 // FUNCTION: KNIGHTRIDER 0x00414200
 void CUnkStateOwner414100::Unk0x00414200(void* p_unk)
 {

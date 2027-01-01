@@ -620,9 +620,10 @@ struct CUnkMarkLevel {
     CUnkLevelObjects* m_objects; // 0x0c
 };
 
-class CUnkSkidMark {
+// davi_game_object_skidmark.cpp has its constructor.
+class CDaviGameObjectSkidMark {
 public:
-    CUnkSkidMark(const DaviString& p_name, CTriStrip* p_strip, int p_place, CUnkKeyedStore* p_type);
+    CDaviGameObjectSkidMark(const DaviString& p_name, CTriStrip* p_strip, int p_place, CUnkKeyedStore* p_type);
 
     CUnkMarkNode* Node() const { return m_loaded ? m_node : 0; }
 
@@ -633,20 +634,15 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00500880
-CUnkSkidMark::CUnkSkidMark(const DaviString& p_name, CTriStrip* p_strip, int p_place, CUnkKeyedStore* p_type)
-{
-}
-
 // Makes one more skid mark, as long as there are fewer than twenty.
 // FUNCTION: KNIGHTRIDER 0x00500300
 void* CUnkKeyedStore::Unk0x00500300(int p_key, int p_value)
 {
-    CUnkSkidMark* mark = 0;
+    CDaviGameObjectSkidMark* mark = 0;
     if (m_number - m_gone < 20) {
         void* source = m_source;
         CTriStrip* strip = Unk0x005007e0(source);
-        mark = new CUnkSkidMark(DaviString::Format("Skid%d", Number()), strip, p_key, this);
+        mark = new CDaviGameObjectSkidMark(DaviString::Format("Skid%d", Number()), strip, p_key, this);
         CUnkMarkParent* parent = m_parent;
         parent->Attach(mark->Node(), true);
         reinterpret_cast<CUnkSceneNodeTimer*>(parent)->Unk0x0056b1f0();

@@ -2963,7 +2963,7 @@ struct CUnkSimObject {
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
     void Unk0x004be470(void* p_unk);
 };
 
@@ -3804,20 +3804,13 @@ struct CUnkRate {
 class CUnkRepeating {
 public:
     void Unk0x004f7ef0(int p_value, CUnkStep0x04* p_step);
-    void Unk0x004f7f50(int p_value);
+    void Unk0x004f7f50(int p_value); // particle_trail_points.cpp
 
     char m_unk0x00[0x0c];
     CUnkRate* m_rate; // 0x0c
     char m_unk0x10[0x20 - 0x10];
     float m_left; // 0x20
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f7f50
-void CUnkRepeating::Unk0x004f7f50(int p_value)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f7ef0
 void CUnkRepeating::Unk0x004f7ef0(int p_value, CUnkStep0x04* p_step)
@@ -4215,15 +4208,8 @@ public:
 
 class CUnkSeat {
 public:
-    void Unk0x0050db10(void* p_driver);
+    void Unk0x0050db10(void* p_driver); // menu_pages_and_goal_steps.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050db10
-void CUnkSeat::Unk0x0050db10(void* p_driver)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkSeated {
 public:
@@ -4324,18 +4310,11 @@ struct CUnkDrivenHolder {
 class CUnkGearShifter {
 public:
     void Unk0x00433080(int p_time);
-    void Unk0x00433180(int p_gear, float p_difference, int p_time);
+    void Unk0x00433180(int p_gear, float p_difference, int p_time); // reverse_shifting.cpp
 
     char m_unk0x00[0x28];
     CUnkDrivenHolder* m_holder; // 0x28
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00433180
-void CUnkGearShifter::Unk0x00433180(int p_gear, float p_difference, int p_time)
-{
-}
-#pragma auto_inline(on)
 
 // Does not match yet: the original keeps the difference in the argument's place on the stack.
 // FUNCTION: KNIGHTRIDER 0x00433080
@@ -4936,20 +4915,13 @@ class CUnkPlayedVoice : public CUnkFreedItem {};
 class CUnkVoiceTaker {
 public:
     void Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused);
-    void Unk0x004ab210(CUnkPlayedVoice* p_voice);
+    void Unk0x004ab210(CUnkPlayedVoice* p_voice); // chunk_system_showing.cpp, where it is a camera
 
     char m_unk0x00[0x2c];
     CUnkPlayFlags* m_flags; // 0x2c
     char m_unk0x30[8];
     int* m_velocity; // 0x38
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ab210
-void CUnkVoiceTaker::Unk0x004ab210(CUnkPlayedVoice* p_voice)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004af6a0
 void CUnkVoiceTaker::Unk0x004af6a0(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unused)
@@ -6126,18 +6098,11 @@ public:
     void Unk0x006079d0(CUnkPoolSource* p_source, int p_unk);
     void Unk0x00607a00(void* p_a, int p_count, int p_unk);
     CUnkPoolSource* Unk0x00602c00();
-    void Unk0x00607a40(int p_unk);
+    void Unk0x00607a40(int p_unk); // shadow_plane_making.cpp
 
     CUnkPoolSource* m_source;   // 0x00
     CUnkPoolEntry16* m_entries; // 0x04
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00607a40
-void CUnkPooledCopy::Unk0x00607a40(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x006079d0
 void CUnkPooledCopy::Unk0x006079d0(CUnkPoolSource* p_source, int p_unk)
@@ -6622,15 +6587,8 @@ int CUnkDriveParser::Unk0x00519f60(const DaviString& p_word, int p_unk)
 
 class CUnkSinkState {
 public:
-    void Unk0x004afb60();
+    void Unk0x004afb60(); // batch_parts_leaving.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004afb60
-void CUnkSinkState::Unk0x004afb60()
-{
-}
-#pragma auto_inline(on)
 
 struct CUnkSinkOwner {
     char m_unk0x00[0x20];
@@ -6804,19 +6762,11 @@ void CUnkSoundKeeper::Unk0x0048cb80()
 class CUnkTakenRing {
 public:
     int Unk0x00603c60(unsigned short p_index);
-    bool Unk0x00603aa0(int p_index);
+    bool Unk0x00603aa0(unsigned short p_index); // corner_sharpness.cpp
 
     char m_unk0x00[0x0c];
     unsigned short m_size; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00603aa0
-bool CUnkTakenRing::Unk0x00603aa0(int p_index)
-{
-    return false;
-}
-#pragma auto_inline(on)
 
 // Whether neither neighbour of a place in the ring is taken.
 // FUNCTION: KNIGHTRIDER 0x00603c60
@@ -7057,17 +7007,10 @@ public:
     CUnk0x0050e380();
     virtual ~CUnk0x0050e380();
 
-    void Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value);
+    void Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value); // vehicle_hull_effect.cpp
 
     char m_unk0x08[0x34 - 0x08];
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050e4a0
-void CUnk0x0050e380::Unk0x0050e4a0(CUnk0x004ffc80* p_unk, int p_value)
-{
-}
-#pragma auto_inline(on)
 
 class CVehicleBase {
 public:
@@ -8324,7 +8267,7 @@ void CUnkPager::Unk0x004fe590(int p_index)
 
 class CUnkCarriedSet {
 public:
-    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value);
+    void Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value); // carried_removal.cpp
     void Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value);
 
     CDaviRCPtr<CUnkPlainCounted> m_item; // 0x00
@@ -8332,11 +8275,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048fc80
-void CUnkCarriedSet::Unk0x0048fc80(CDaviRCPtr<CUnkPlainCounted> p_value)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x0043b270
 void CUnkCarriedSet::Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted> p_value)
 {
@@ -8420,20 +8358,13 @@ public:
 
     void Unk0x00527550();
     void Unk0x0051e4b0();
-    void Unk0x00527410();
+    void Unk0x00527410(); // opponent_phantom_settings.cpp
 
     char m_unk0x04[0xd4 - 0x04];
     int m_number; // 0xd4
     char m_unk0xd8[0x1ac - 0xd8];
     DaviString m_title; // 0x1ac
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00527410
-void CUnkCharacter::Unk0x00527410()
-{
-}
-#pragma auto_inline(on)
 
 // Reads the character's name from the settings.
 // FUNCTION: KNIGHTRIDER 0x00527550
@@ -8547,6 +8478,7 @@ struct CUnkLoadContext {
 class CUnkLoadedObject {
 public:
     void Unk0x00504e10(CUnkLoadRequest* p_request, CUnkLoadContext* p_context);
+    // vehicle_detail_settings.cpp
     void Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value);
     void Unk0x00505030(CDaviIniDiskFile* p_file);
 
@@ -8557,11 +8489,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00504e90
-void CUnkLoadedObject::Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value)
-{
-}
-
 // STUB: KNIGHTRIDER 0x00505030
 void CUnkLoadedObject::Unk0x00505030(CDaviIniDiskFile* p_file)
 {
@@ -10525,21 +10452,11 @@ public:
     void Unk0x0042f7f0(CUnkTuneEvent* p_event, int p_mission);
     void Unk0x0042f750(CUnkTuneEvent* p_event, int p_mission);
     void Unk0x0042f890(CUnkTuneEvent* p_event, int p_mission);
-    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind);
+    CUnkTune Unk0x0042f590(CUnkMissionData* p_mission, int p_kind); // mission_tune_lookup.cpp
 
     char m_unk0x00[0x41c];
     int m_previous; // 0x41c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0042f590
-CUnkTune CUnkTunePlayer::Unk0x0042f590(CUnkMissionData* p_mission, int p_kind)
-{
-    CUnkTune tune;
-    tune.m_sound = 0;
-    return tune;
-}
-#pragma auto_inline(on)
 
 // Starts the tune of the mission and stops the one before it.
 // FUNCTION: KNIGHTRIDER 0x0042f7f0
@@ -11340,7 +11257,7 @@ void CUnkToggledParts::Unk0x004e90d0(int p_from, const DaviString& p_name)
 
 class CUnkVoiceSender {
 public:
-    void Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1);
+    void Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1); // chunk_system_step.cpp
 };
 
 class CUnkVoiceRelayTwo {
@@ -11356,14 +11273,6 @@ void CUnkVoiceRelayTwo::Unk0x004b0830(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p
 {
     m_sender->Unk0x004aeb30(p_voice, p_unk0, p_unk1);
 }
-
-// Not written yet; here so that the call above has its name.
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004aeb30
-void CUnkVoiceSender::Unk0x004aeb30(CDaviRCPtr<CUnkPlayedVoice> p_voice, int p_unk0, int p_unk1)
-{
-}
-#pragma auto_inline(on)
 
 // The new particle system, as far as it is filled and placed here.
 class CUnkBuiltSystem {

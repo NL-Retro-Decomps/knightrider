@@ -36,7 +36,7 @@ public:
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
 };
 
 struct CUnkTunedVehicle;
@@ -54,7 +54,7 @@ public:
 
 class CUnk0x0050f850 {
 public:
-    void Unk0x0050f850(int p_first, int p_second);
+    void Unk0x0050f850(int p_first, int p_second); // vehicle_shape_making.cpp
 };
 
 class CUnkMade {
@@ -152,13 +152,6 @@ public:
     char m_unk0x00[0x0c];
     int m_number; // 0x0c
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050f850
-void CUnk0x0050f850::Unk0x0050f850(int p_first, int p_second)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0050f350
 CUnkMadeVehicle* CVehicleType::Unk0x0050f350(CUnkVehicleSettings* p_settings, CUnkRaceContext* p_context,

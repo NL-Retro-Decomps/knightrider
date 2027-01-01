@@ -24,9 +24,9 @@ public:
 };
 
 // The animation of a texture's glow; its constructor is in maker_factory_methods.cpp.
-class CUnkGlowAnimation : public CDaviRC {
+class CDaviGameObjectFloatAnimationProperty : public CDaviRC {
 public:
-    CUnkGlowAnimation();
+    CDaviGameObjectFloatAnimationProperty();
 
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
     void operator delete(void* p_block, unsigned int p_size) { DaviMemory::Get()->Free(p_block, p_size); }
@@ -50,7 +50,7 @@ public:
     char m_unk0x00[0x0c];
     int m_most;     // 0x0c
     float m_first;  // 0x10
-    CDaviRCPtr<CUnkGlowAnimation> m_animation; // 0x14
+    CDaviRCPtr<CDaviGameObjectFloatAnimationProperty> m_animation; // 0x14
     char m_unk0x18[0x74 - 0x18];
     int m_kind;             // 0x74
     float m_timeMin;        // 0x78
@@ -70,7 +70,7 @@ void CUnkParticleSettings::Unk0x004f6a00(CDaviIniFile* p_file, void* p_unk)
 {
     IniSection* rate = p_file->FindSection("ParticlesPerSecond");
     if (rate) {
-        CDaviRCPtr<CUnkGlowAnimation> animation(new CUnkGlowAnimation);
+        CDaviRCPtr<CDaviGameObjectFloatAnimationProperty> animation(new CDaviGameObjectFloatAnimationProperty);
         reinterpret_cast<CUnkReadThenDone*>(animation.Get())->Unk0x004b8340(rate, p_unk);
         if (animation->m_data->Count() > 1.0f) {
             m_animation = animation;

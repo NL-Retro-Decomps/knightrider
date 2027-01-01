@@ -246,13 +246,8 @@ public:
 
 class CUnkShownList {
 public:
-    void Unk0x0053a5a0(int p_unk);
+    void Unk0x0053a5a0(int p_unk); // score_keeping.cpp
 };
-
-// STUB: KNIGHTRIDER 0x0053a5a0
-void CUnkShownList::Unk0x0053a5a0(int p_unk)
-{
-}
 
 struct CUnkDifficultyControls {
     char m_unk0x00[0x1b0];

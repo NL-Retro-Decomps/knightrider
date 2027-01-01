@@ -28,9 +28,9 @@ public:
 void Unk0x004e9570(void* p_state, CDaviIniFile* p_file); // sound_settings.cpp
 
 // The values of one thing of a light over time.
-class CUnkGlowAnimation : public CDaviRC {
+class CDaviGameObjectFloatAnimationProperty : public CDaviRC {
 public:
-    CUnkGlowAnimation();
+    CDaviGameObjectFloatAnimationProperty();
 
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
 
@@ -79,8 +79,8 @@ public:
     char m_unk0x04[0xc4 - 0x04];
     bool m_running; // 0xc4
     char m_unk0xc5[0xd4 - 0xc5];
-    CDaviRCPtr<CUnkGlowAnimation> m_enable; // 0xd4
-    CDaviRCPtr<CUnkGlowAnimation> m_dimmer; // 0xd8
+    CDaviRCPtr<CDaviGameObjectFloatAnimationProperty> m_enable; // 0xd4
+    CDaviRCPtr<CDaviGameObjectFloatAnimationProperty> m_dimmer; // 0xd8
 };
 
 class CEffectAnimatedLightType {
@@ -108,12 +108,12 @@ CUnkAnimatedLight* CEffectAnimatedLightType::Unk0x004eb020(
     light->Read(p_state.Get(), p_file);
     IniSection* section = p_file->FindSection("LightEnableAnimation");
     if (section) {
-        light->m_enable = new CUnkGlowAnimation;
+        light->m_enable = new CDaviGameObjectFloatAnimationProperty;
         reinterpret_cast<CUnkReadThenDone*>(light->m_enable.Get())->Unk0x004b8340(section, p_state.Get());
     }
     section = p_file->FindSection("LightDimmerAnimation");
     if (section) {
-        light->m_dimmer = new CUnkGlowAnimation;
+        light->m_dimmer = new CDaviGameObjectFloatAnimationProperty;
         reinterpret_cast<CUnkReadThenDone*>(light->m_dimmer.Get())->Unk0x004b8340(section, p_state.Get());
     }
     reinterpret_cast<CUnkSceneCollector*>(light)->Unk0x004eb710(

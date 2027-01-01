@@ -144,7 +144,7 @@ class CDaviGameObjectSPOSimWait : public CDaviGameObject {
 public:
     CUnkWheelTarget* Target() const { return m_unk0xd8->m_unk0x0c; }
     void Unk0x004b7a00(int p_unk);
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk);
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
 
     char m_unk0x04[0x3c - 0x04];
     int m_unk0x3c; // 0x3c
@@ -317,11 +317,6 @@ void CDaviGameObjectSPOSimWait::Unk0x004b7a00(int p_unk)
             }
         }
     }
-}
-
-// STUB: KNIGHTRIDER 0x004b7820
-void CDaviGameObjectSPOSimWait::Unk0x004b7820(CDaviGameState* p_node, int p_unk)
-{
 }
 
 class CDaviSettingList;

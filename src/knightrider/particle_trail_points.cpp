@@ -1,6 +1,7 @@
 // Making the trail of a particle, and which of its points it can do without. CEffectParticleTrail,
 // CEffectParticleTrailSettings and CEffectTextureJitterState are the game's names (from its RTTI); the others are ours.
 
+#include "davi_array.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -32,8 +33,24 @@ struct CUnkBall {
 };
 
 struct CUnkTrailPoint {
+    CUnkTrailPoint(float p_life, const CUnkVector3& p_place) : m_life(p_life), m_place(p_place) {}
+    void operator=(const CUnkTrailPoint& p_other)
+    {
+        m_life = p_other.m_life;
+        m_place = p_other.m_place;
+    }
+
     float m_life;        // 0x00: 0x004f7e00 lowers it and drops the points that have none left
     CUnkVector3 m_place; // 0x04
+};
+
+// The linker kept the growing of a row under this type of item (leaf_methods_three.cpp).
+struct CUnkFourWords;
+
+template <>
+class DaviArray<CUnkFourWords> {
+public:
+    void Reserve(int p_capacity);
 };
 
 struct CUnkQuad;
@@ -56,6 +73,31 @@ struct CUnkPointRow {
         }
     }
 
+    void Add(const CUnkTrailPoint& p_point)
+    {
+        if (m_count + 1 > m_capacity) {
+            int capacity = m_count + (m_count > 1 ? m_count : 1);
+            if (capacity > 0x7ffffff) {
+                capacity = 0x7ffffff;
+            }
+            reinterpret_cast<DaviArray<CUnkFourWords>*>(this)->Reserve(capacity);
+        }
+        new (m_items + m_count) CUnkTrailPoint(p_point);
+        m_count++;
+    }
+
+    void RemoveAt(int p_index)
+    {
+        CUnkTrailPoint* to = m_items + p_index;
+        CUnkTrailPoint* end = m_items + m_count;
+        for (CUnkTrailPoint* from = m_items + p_index + 1; from != end; from++) {
+            *to = *from;
+            to++;
+        }
+        DestroyItems(m_items + m_count - 1, m_items + m_count);
+        m_count--;
+    }
+
     CUnkTrailPoint* m_items; // 0x00
     int m_count;             // 0x04
     int m_capacity;          // 0x08
@@ -73,7 +115,9 @@ public:
     float m_minDistanceSquare;  // 0x0c: CONFIRMED, 0x004f79b0 works it out from 0x08
     float m_maxAngle;           // 0x10
     float m_minCosineSquare;    // 0x14: CONFIRMED, the same function works it out from 0x10
-    char m_unk0x18[0x48 - 0x18];
+    char m_unk0x18[0x34 - 0x18];
+    bool m_simplify; // 0x34: drop the points that the trail can do without
+    char m_unk0x35[0x48 - 0x35];
     CDaviRC* m_jitter; // 0x48
 };
 
@@ -149,4 +193,29 @@ bool CEffectParticleTrail::Unk0x004f81d0(int p_index) const
         }
     }
     return false;
+}
+
+// What the trail follows, as far as it is known.
+struct CUnkTrailed {
+    char m_unk0x00[0x20];
+    CUnkVector3 m_place; // 0x20
+};
+
+class CUnkRepeating {
+public:
+    void Unk0x004f7f50(int p_followed); // the trail, as leaf_methods_three.cpp knows it
+};
+
+// Adds a point where the trail is now, and drops one that it can do without.
+// FUNCTION: KNIGHTRIDER 0x004f7f50
+void CUnkRepeating::Unk0x004f7f50(int p_followed)
+{
+    CEffectParticleTrail* trail = reinterpret_cast<CEffectParticleTrail*>(this);
+    trail->m_points.Add(CUnkTrailPoint(1.0f, reinterpret_cast<CUnkTrailed*>(p_followed)->m_place));
+    if (trail->m_settings->m_simplify && trail->m_points.m_count >= 4) {
+        int index = trail->m_points.m_count - 3;
+        if (trail->Unk0x004f81d0(index)) {
+            trail->m_points.RemoveAt(index);
+        }
+    }
 }

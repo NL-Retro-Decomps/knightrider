@@ -58,7 +58,7 @@ public:
 
 class CUnkShownList {
 public:
-    void Unk0x0053a5a0(int p_unk); // form_and_card_steps.cpp
+    void Unk0x0053a5a0(int p_unk); // score_keeping.cpp
 };
 
 struct CUnkMenuGame {

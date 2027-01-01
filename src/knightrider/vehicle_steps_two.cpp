@@ -89,24 +89,12 @@ inline CUnk0x00502af0* Options()
 class CUnkDamagedBody {
 public:
     void Unk0x00513220();
-    void Unk0x005132d0();
-    void Unk0x005133c0();
+    void Unk0x005132d0(); // vehicle_damage_shape.cpp
+    void Unk0x005133c0(); // vehicle_damage_shape.cpp
 
     char m_unk0x00[0x110];
     int m_state; // 0x110
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x005132d0
-void CUnkDamagedBody::Unk0x005132d0()
-{
-}
-
-// STUB: KNIGHTRIDER 0x005133c0
-void CUnkDamagedBody::Unk0x005133c0()
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00513220
 void CUnkDamagedBody::Unk0x00513220()

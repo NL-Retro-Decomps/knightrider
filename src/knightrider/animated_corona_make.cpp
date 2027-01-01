@@ -30,9 +30,9 @@ public:
     void Unk0x004b7b40(bool p_value); // small_defaults.cpp
 };
 
-class CUnkGlowAnimation : public CDaviRC {
+class CDaviGameObjectFloatAnimationProperty : public CDaviRC {
 public:
-    CUnkGlowAnimation();
+    CDaviGameObjectFloatAnimationProperty();
 
     void* operator new(unsigned int p_size) { return DaviMemory::Get()->Allocate(p_size); }
 
@@ -115,7 +115,7 @@ public:
 
 class CDaviGameObjectSPOSimWait {
 public:
-    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // effect_factory_methods.cpp
+    void Unk0x004b7820(CDaviGameState* p_node, int p_unk); // object_node_setting.cpp
 };
 
 class CUnkAnimatedCorona {
@@ -142,7 +142,7 @@ public:
     char m_unk0x04[0xcc - 0x04];
     int m_unk0xcc;
     char m_unk0xd0[0xd4 - 0xd0];
-    CDaviRCPtr<CUnkGlowAnimation> m_enable; // 0xd4
+    CDaviRCPtr<CDaviGameObjectFloatAnimationProperty> m_enable; // 0xd4
     CFixedProperty* m_target;               // 0xd8
 };
 
@@ -171,7 +171,7 @@ CUnkAnimatedCorona* CEffectAnimatedCoronaType::Unk0x004eab60(
     corona->Read(p_state.Get(), p_file);
     IniSection* section = p_file->FindSection("CoronaEnableAnimation");
     if (section) {
-        corona->m_enable = new CUnkGlowAnimation;
+        corona->m_enable = new CDaviGameObjectFloatAnimationProperty;
         reinterpret_cast<CUnkReadThenDone*>(corona->m_enable.Get())->Unk0x004b8340(section, p_state.Get());
     }
     CUnkStateMaker* maker =
