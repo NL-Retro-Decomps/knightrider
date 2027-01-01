@@ -280,10 +280,14 @@ public:
     virtual void Unk0x00(float* p_time, void* p_body, void* p_place);
 };
 
-class CPlayerVehicle {
+class CVehicle {
+public:
+    void Unk0x0050a400(float* p_time); // vehicle_step.cpp
+};
+
+class CPlayerVehicle : public CVehicle {
 public:
     void Unk0x005098c0(float* p_time);
-    void Unk0x0050a400(float* p_time);
 
     char m_unk0x00[0xf8];
     char m_place[0x254 - 0xf8]; // 0xf8
@@ -294,13 +298,6 @@ public:
     DaviString m_line;  // 0x320
     CUnkCarPart m_part; // 0x324
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0050a400
-void CPlayerVehicle::Unk0x0050a400(float* p_time)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x005098c0
 void CPlayerVehicle::Unk0x005098c0(float* p_time)
