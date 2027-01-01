@@ -193,6 +193,8 @@ public:
     char m_unk0x1b4[0x250 - 0x1b4];
 };
 
+// As hud_parts.h has them: CUnkViewMission is CUnkStepInfo, CUnkViewGoal the application with its renderer as m_object, and
+// m_target of the camera is that renderer.
 struct CUnkViewGoal {
     char m_unk0x00[0x0c];
     CDaviRCPtr<CUnkViewCounted> m_object; // 0x0c
@@ -203,12 +205,21 @@ struct CUnkViewMission {
     CUnkViewGoal* m_goal; // 0x08
 };
 
+struct CUnkStepInfo;
+
+// The part of the screen with the subtitles; hud_subtitles_start.cpp has its members.
+class CAppCameraPropertyStaticSubtitles {
+public:
+    void Unk0x00409b20(const CUnkStepInfo* p_info); // hud_subtitles_start.cpp
+    void Unk0x0040a280(const CUnkStepInfo* p_info);
+    void Unk0x0040a7a0(const CUnkStepInfo* p_info);
+};
+
+// The same object as CAppCameraPropertyStaticSubtitles: 0x004099e0 calls the three functions above with its own this. What
+// it gets is a CUnkStepInfo of hud_parts.h.
 class CUnkCameraStart {
 public:
     void Unk0x004099e0(const CUnkViewMission* p_mission);
-    void Unk0x00409b20(const CUnkViewMission* p_mission);
-    void Unk0x0040a280(const CUnkViewMission* p_mission);
-    void Unk0x0040a7a0(const CUnkViewMission* p_mission);
 
     char m_unk0x00[0x0c];
     bool m_started; // 0x0c
@@ -216,31 +227,17 @@ public:
     CDaviRCPtr<CUnkViewCamera> m_camera; // 0x2c
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00409b20
-void CUnkCameraStart::Unk0x00409b20(const CUnkViewMission* p_mission)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0040a280
-void CUnkCameraStart::Unk0x0040a280(const CUnkViewMission* p_mission)
-{
-}
-
-// STUB: KNIGHTRIDER 0x0040a7a0
-void CUnkCameraStart::Unk0x0040a7a0(const CUnkViewMission* p_mission)
-{
-}
-#pragma auto_inline(on)
-
+// Makes the camera, the strips, the two lines of text and the pictures of who speaks.
 // FUNCTION: KNIGHTRIDER 0x004099e0
 void CUnkCameraStart::Unk0x004099e0(const CUnkViewMission* p_mission)
 {
     m_camera = new CUnkViewCamera;
     m_camera->m_target = p_mission->m_goal->m_object.Get();
-    Unk0x00409b20(p_mission);
-    Unk0x0040a280(p_mission);
-    Unk0x0040a7a0(p_mission);
+    CAppCameraPropertyStaticSubtitles* subtitles = reinterpret_cast<CAppCameraPropertyStaticSubtitles*>(this);
+    const CUnkStepInfo* info = reinterpret_cast<const CUnkStepInfo*>(p_mission);
+    subtitles->Unk0x00409b20(info);
+    subtitles->Unk0x0040a280(info);
+    subtitles->Unk0x0040a7a0(info);
     m_started = true;
 }
 
