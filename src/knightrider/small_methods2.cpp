@@ -1078,17 +1078,31 @@ public:
     CUnkPointHolder* m_unk0x98;
 };
 
-// Puts one of the sounds where the holder is, at a tenth of the scale. Does not match yet: the scheduling of
-// the multiplications differs.
+inline void SwapAxes(float& p_a, float& p_b)
+{
+    float a = p_a;
+    p_a = p_b;
+    p_b = a;
+}
+
+// The sounds count in units ten times as large, and have the second and the third axis the other way round
+// (effect_sound_placing.cpp has the same).
+inline void PlaceSound(CUnkFormSound* p_sound, const CUnkScaledPoint& p_place)
+{
+    CUnkScaledPoint place = p_place;
+    SwapAxes(place.m_z, place.m_y);
+    place = place.Scaled(0.1f);
+    p_sound->SetPosition(&place);
+}
+
+// Plays one of the sounds where the holder is.
 // FUNCTION: KNIGHTRIDER 0x0052ac20
 void CUnk0x0052ac20::Unk0x0052ac20(int p_index)
 {
     if (p_index != -1) {
         CUnkFormSound* object = reinterpret_cast<CUnkPlacedList*>(g_unk0x0065b5f4)->m_objects[p_index];
         CUnkPointHolder* holder = m_unk0x94 ? m_unk0x98 : 0;
-        CUnkScaledPoint point = holder->m_point;
-        point = point.Scaled(0.1f);
-        object->SetPosition(&point);
+        PlaceSound(object, holder->m_point);
         object->Unk0x004d3680(0);
     }
 }
