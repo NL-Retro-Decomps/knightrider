@@ -336,9 +336,11 @@ struct CUnkVehicleDescription {
     int m_place; // 0x60
 };
 
-class CUnkVehiclePart0x004fb970 {
+class CDaviObjectWithRefProp;
+
+class CAudibleVehicle {
 public:
-    CUnkVehiclePart0x004fb970(void* p_vehicle);
+    CAudibleVehicle(CDaviObjectWithRefProp* p_vehicle); // audible_vehicle_start.cpp
     virtual void Unk0x00(int p_model, int* p_place);
 
     char m_unk0x04[0x1c0];
@@ -359,7 +361,7 @@ public:
 class CGeneralVehicle {
 public:
     CGOPhysicalVehicle* Unk0x0050fc20(CUnkVehicleDescription* p_description, int p_unk);
-    CUnkVehiclePart0x004fb970* Unk0x0050fc60(CUnkVehicleDescription* p_description, int p_unk);
+    CAudibleVehicle* Unk0x0050fc60(CUnkVehicleDescription* p_description, int p_unk);
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050fc20
@@ -371,9 +373,9 @@ CGOPhysicalVehicle* CGeneralVehicle::Unk0x0050fc20(CUnkVehicleDescription* p_des
 }
 
 // FUNCTION: KNIGHTRIDER 0x0050fc60
-CUnkVehiclePart0x004fb970* CGeneralVehicle::Unk0x0050fc60(CUnkVehicleDescription* p_description, int p_unk)
+CAudibleVehicle* CGeneralVehicle::Unk0x0050fc60(CUnkVehicleDescription* p_description, int p_unk)
 {
-    CUnkVehiclePart0x004fb970* part = new CUnkVehiclePart0x004fb970(this);
+    CAudibleVehicle* part = new CAudibleVehicle(reinterpret_cast<CDaviObjectWithRefProp*>(this));
     if (p_description->m_model) {
         part->Unk0x00(p_description->m_model, &p_description->m_place);
     }

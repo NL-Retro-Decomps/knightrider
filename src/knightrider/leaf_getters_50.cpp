@@ -789,16 +789,16 @@ void CLeaf0x004f5e80::Unk0x004f5e80()
 
 class CLeaf0x004fe600 { // name guessed
 public:
-    void Unk0x004fe600(int p_unk); // name guessed
+    void Unk0x004fe600(float p_unk); // name guessed
 
     char m_unk0x00[0x38];
     unsigned char m_unk0x38; // name guessed
     char m_unk0x39[0xb];
-    int m_unk0x44; // name guessed
+    float m_unk0x44; // name guessed
 };
 
 // FUNCTION: KNIGHTRIDER 0x004fe600
-void CLeaf0x004fe600::Unk0x004fe600(int p_unk)
+void CLeaf0x004fe600::Unk0x004fe600(float p_unk)
 {
     if (m_unk0x38) m_unk0x44 = p_unk;
 }
