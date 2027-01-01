@@ -116,15 +116,7 @@ public:
     int m_capacity;                     // 0x08
 };
 
-CUnkRowObject* Unk0x004aa2e0(CUnkWalkedNode* p_node);
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004aa2e0
-CUnkRowObject* Unk0x004aa2e0(CUnkWalkedNode* p_node)
-{
-    return 0;
-}
-#pragma auto_inline(on)
+CUnkRowObject* Unk0x004aa2e0(CUnkWalkedNode* p_node); // scene_node_chunk_bridge.cpp
 
 // Collects what is made from each node.
 // FUNCTION: KNIGHTRIDER 0x004aa570

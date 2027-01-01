@@ -88,16 +88,8 @@ struct CUnkFollowState;
 class CUnkRoadFollower {
 public:
     void Unk0x004afcf0(const CUnkFollowedVehicle* p_vehicle, CUnkFollowState* p_state); // race_position_start.cpp
-    void Unk0x004ae700(const CUnkFollowedVehicle* p_vehicle, CUnkFollowState* p_state);
+    void Unk0x004ae700(const CUnkFollowedVehicle* p_vehicle, CUnkFollowState* p_state); // road_chunks_near_place.cpp
 };
-
-// Not written yet; here so that the call below has its name.
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ae700
-void CUnkRoadFollower::Unk0x004ae700(const CUnkFollowedVehicle* p_vehicle, CUnkFollowState* p_state)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkInstances {
 public:
