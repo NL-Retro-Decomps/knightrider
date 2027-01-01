@@ -39,17 +39,26 @@ struct CUnkDirectedEdge {
     float m_length; // 0x50
 };
 
+// The geometry of a particle system, see particle_geometry.h.
+class CNiDirectedTriangles {
+public:
+    void Unk0x004e2a70(
+        const CUnkDirectedEdge* p_edge, CUnkVector3* p_top, CUnkVector3* p_bottom, CUnkVector3* p_way);
+};
+
+// It does not use its object, but 0x004e2ba0 passes one (CONFIRMED: 0x004e2df8). The edge is a particle. Only the end
+// that is the second place is written: the caller has put the first place in both.
 // FUNCTION: KNIGHTRIDER 0x004e2a70
-void __stdcall Unk0x004e2a70(const CUnkDirectedEdge* p_edge, CUnkVector3* p_low, CUnkVector3* p_high,
-    CUnkVector3* p_way)
+void CNiDirectedTriangles::Unk0x004e2a70(
+    const CUnkDirectedEdge* p_edge, CUnkVector3* p_top, CUnkVector3* p_bottom, CUnkVector3* p_way)
 {
     if (p_edge->m_first.z < p_edge->m_second.z) {
         *p_way = p_edge->m_second - p_edge->m_first;
-        *p_low = p_edge->m_second;
+        *p_top = p_edge->m_second;
     }
     else {
         *p_way = p_edge->m_first - p_edge->m_second;
-        *p_high = p_edge->m_second;
+        *p_bottom = p_edge->m_second;
     }
     p_way->Normalize();
     *p_way = *p_way * p_edge->m_length;
