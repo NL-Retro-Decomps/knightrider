@@ -44,10 +44,20 @@ void* __cdecl Unk0x00419400()
     return &g_unk0x0065a908;
 }
 
+// Set to 0 by the physics library (0x00441840). LIKELY its empty list: two numbers and a pointer.
+struct CUnkEmptyList {
+    short m_unk0x00;
+    short m_unk0x02;
+    void* m_unk0x04;
+};
+
+// GLOBAL: KNIGHTRIDER 0x00659658
+CUnkEmptyList g_unk0x00659658;
+
 // FUNCTION: KNIGHTRIDER 0x00428890
 void* __cdecl Unk0x00428890()
 {
-    return (void*)0x659658;
+    return &g_unk0x00659658;
 }
 
 extern int g_unk0x0065caa8; // kind_and_state_steps.cpp

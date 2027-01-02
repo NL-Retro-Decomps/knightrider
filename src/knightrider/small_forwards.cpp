@@ -274,16 +274,17 @@ int CUnkTarget0x004bb4f0::Unk0x004bb4f0()
     return value;
 }
 
+// This one and the next two return different numbers, so that each stays a function of its own.
 // STUB: KNIGHTRIDER 0x0044af80
 int CUnkWheelTarget::Unk0x0044af80()
 {
-    return 0x44af80;
+    return 1;
 }
 
 // STUB: KNIGHTRIDER 0x00449c90
 int CUnkWheelTarget::Unk0x00449c90()
 {
-    return 0x449c90;
+    return 2;
 }
 
 struct CUnkPiece;
@@ -305,7 +306,7 @@ void CUnk0x004e99b0::Unk0x004e99a0()
 // STUB: KNIGHTRIDER 0x0045b120
 int CUnk0x004cbcd0::Unk0x0045b120()
 {
-    return 0x45b120;
+    return 3;
 }
 
 // The run-time type of the scene graph's objects, a chain up to the root.

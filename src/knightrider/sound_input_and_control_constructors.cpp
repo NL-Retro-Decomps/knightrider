@@ -51,11 +51,6 @@ CSndSource3d::CSndSource3d(bool p_unk)
 {
 }
 
-class CLeaf0x004c7860 {
-public:
-    CLeaf0x004c7860* Unk0x004c7860(int p_unk1, int p_unk2);
-};
-
 struct CUnkAxisRange {
     float m_low;
     float m_high;
@@ -66,19 +61,16 @@ CUnkAxisRange g_unk0x00613404 = {1.0f, 1.0f};
 // GLOBAL: KNIGHTRIDER 0x00613410
 CUnkAxisRange g_unk0x00613410 = {0.6f, 0.2f};
 
-class __declspec(novtable) CDaviInputPropertyBase {
+class CDaviIOProperty {
 public:
-    CDaviInputPropertyBase(int p_unk1, int p_unk2)
-    {
-        reinterpret_cast<CLeaf0x004c7860*>(this)->Unk0x004c7860(p_unk1, p_unk2);
-    }
-    virtual ~CDaviInputPropertyBase();
+    CDaviIOProperty(int p_unk1, int p_unk2); // table_constructors.cpp
+    virtual ~CDaviIOProperty();
 
     char m_unk0x04[0xc];
 };
 
 // VTABLE: KNIGHTRIDER 0x00613498
-class CDaviInputProperty : public CDaviInputPropertyBase {
+class CDaviInputProperty : public CDaviIOProperty {
 public:
     CDaviInputProperty(int p_unk1, int p_unk2);
     virtual ~CDaviInputProperty();
@@ -95,7 +87,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004c75b0
 CDaviInputProperty::CDaviInputProperty(int p_unk1, int p_unk2)
-    : CDaviInputPropertyBase(p_unk1, p_unk2), m_unk0x10(0), m_unk0x14(0), m_unk0x18(g_unk0x00613404),
+    : CDaviIOProperty(p_unk1, p_unk2), m_unk0x10(0), m_unk0x14(0), m_unk0x18(g_unk0x00613404),
       m_unk0x20(false), m_unk0x24(g_unk0x00613410), m_unk0x2c(false), m_unk0x38(false)
 {
 }

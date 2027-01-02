@@ -131,9 +131,11 @@ struct CUnkMadeShape {
     CUnkMadeSurface* m_surface; // 0x0c
 };
 
-class CLeaf0x004cd3d0 {
+class CPhysicalObjectCollisionCallback {
 public:
-    CLeaf0x004cd3d0* Unk0x004cd3d0(int p_unk); // leaf_getters_100c.cpp: the constructor of CPhysicalObjectCollisionCallback
+    CPhysicalObjectCollisionCallback(int p_body); // table_constructors.cpp
+
+    char m_unk0x00[0x0c];
 };
 
 struct CUnkBodyTemplateStart {
@@ -177,8 +179,8 @@ public:
     CUnkMadeShape* m_shape; // 0x08
     CUnkMadeBody* m_body;   // 0x0c
     char m_unk0x10[0x20 - 0x10];
-    CLeaf0x004cd3d0* m_callback; // 0x20
-    int m_handler;               // 0x24
+    CPhysicalObjectCollisionCallback* m_callback; // 0x20
+    int m_handler;                                // 0x24
     int m_unk0x28;
     char m_unk0x2c[4];
     int m_unk0x30;
@@ -279,8 +281,7 @@ void CPhysicalObject::Unk0x004cc7e0(int p_unk0, int p_unk1)
     m_body->m_owner = this;
     if (from->m_handler) {
         m_handler = from->m_handler;
-        CLeaf0x004cd3d0* callback = static_cast<CLeaf0x004cd3d0*>(operator new(0x0c));
-        m_callback = callback ? callback->Unk0x004cd3d0(reinterpret_cast<int>(m_body)) : 0;
+        m_callback = new CPhysicalObjectCollisionCallback(reinterpret_cast<int>(m_body));
         m_body->Unk0x00449ea0(m_callback);
     }
     if (from->m_unk0xa8) {

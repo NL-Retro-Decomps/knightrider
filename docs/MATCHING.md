@@ -62,6 +62,14 @@ It groups the functions that are written and do not match yet, to find the ones 
 - **Only the stack or a jump differs:** that is a real difference, such as another variable. With other registers it mostly follows from them.
 - **Many with the same score:** look at the compiler options and at `reccmp` itself. In Vakantie Racer, 72 functions stood at 85.7% because `reccmp` did not pair a small function they all used. One fix there gave 144 matches.
 
+## Addresses are not numbers
+
+`return (void*)0x659658;` scores 100%, but it only works in the original program: in ours, and in a port, something else is at that address. `tools/lint.sh` refuses it. Write what is there:
+
+- **A variable:** `extern` it, or define it with `// GLOBAL: KNIGHTRIDER 0x...`, and take its address.
+- **The table of a class** (`*(int*)this = 0x6134ac;`): this is a constructor. Look the table up in `data/classes.tsv`, and write the class with virtual functions. `table_constructors.cpp` has three examples.
+- **A function:** declare it and use its name.
+
 ## Fragile functions
 
 ```sh
