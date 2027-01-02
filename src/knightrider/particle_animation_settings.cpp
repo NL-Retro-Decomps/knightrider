@@ -45,7 +45,7 @@ public:
 
 class CUnkParticleSettings {
 public:
-    void Unk0x004f6a00(CDaviIniFile* p_file, void* p_unk);
+    void Unk0x004f6a00(void* p_unk, CDaviIniFile* p_file);
 
     char m_unk0x00[0x0c];
     int m_most;     // 0x0c
@@ -66,7 +66,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004f6a00
-void CUnkParticleSettings::Unk0x004f6a00(CDaviIniFile* p_file, void* p_unk)
+void CUnkParticleSettings::Unk0x004f6a00(void* p_unk, CDaviIniFile* p_file)
 {
     IniSection* rate = p_file->FindSection("ParticlesPerSecond");
     if (rate) {

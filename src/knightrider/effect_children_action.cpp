@@ -34,6 +34,20 @@ public:
     unsigned char m_flags; // 0x14
 };
 
+// A counted pointer to a child, as node_children_compacting.cpp has it.
+struct CUnkChildPtr {
+    CUnkChildPtr(CUnkSceneThing* p_object) : m_object(p_object) {}
+    ~CUnkChildPtr()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
+    bool operator!=(const CUnkChildPtr& p_other) const { return m_object != p_other.m_object; }
+
+    CUnkSceneThing* m_object; // 0x00
+};
+
 class CUnkChildRow {
 public:
     void Unk0x004b36e0(); // node_children_compacting.cpp
@@ -41,8 +55,7 @@ public:
     void DropEmptyEnd()
     {
         while (m_size > 0) {
-            bool used = m_items[m_size - 1] != 0;
-            if (used) {
+            if (reinterpret_cast<CUnkChildPtr*>(m_items)[m_size - 1] != CUnkChildPtr(0)) {
                 break;
             }
             m_size--;
@@ -90,7 +103,6 @@ static inline CUnkSceneThing* AsSceneType(const void* p_type, CUnkSceneThing* p_
     return p_object ? (IsSceneType(p_object, p_type) ? p_object : 0) : 0;
 }
 
-// Does not match yet: the original keeps the test of the last child as a truth value (as in 0x00503e70).
 // FUNCTION: KNIGHTRIDER 0x004e9200
 void Unk0x004e9200(CDaviGameState* p_node, bool p_children)
 {

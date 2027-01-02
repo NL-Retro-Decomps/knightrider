@@ -7,6 +7,22 @@
 #include <string.h>
 
 struct CUnkTextVector {
+    void Normalize()
+    {
+        float length = static_cast<float>(sqrt(x * x + y * y + z * z));
+        if (length > 0.000001f) {
+            float scale = 1.0f / length;
+            x *= scale;
+            y *= scale;
+            z *= scale;
+        }
+        else {
+            x = 0;
+            y = 0;
+            z = 0;
+        }
+    }
+
     float x;
     float y;
     float z;
@@ -20,6 +36,8 @@ float __cdecl Unk0x004dea20(const char* p_text, char p_separator, int p_unk); //
 class CUnkSeparatedText {
 public:
     CUnkSeparatedText(const DaviString& p_text);
+
+    float Part(int p_index) { return Unk0x004dea20(m_text.Text(), m_separator, p_index); }
 
     DaviString m_text; // 0x00
     char m_separator;  // 0x04
@@ -70,23 +88,11 @@ void CUnkBeamShape::Unk0x004ec1d0(IniSection* p_section)
         DaviString text = p_section->ReadString("AmplitudeVector", Unk0x0048de70(m_vector));
         CUnkSeparatedText parts(text);
         if (Unk0x004dec40(parts.m_text.Text(), parts.m_separator) == 3) {
-            m_vector.x = Unk0x004dea20(parts.m_text.Text(), parts.m_separator, 0);
-            m_vector.y = Unk0x004dea20(parts.m_text.Text(), parts.m_separator, 1);
-            m_vector.z = Unk0x004dea20(parts.m_text.Text(), parts.m_separator, 2);
+            m_vector.x = parts.Part(0);
+            m_vector.y = parts.Part(1);
+            m_vector.z = parts.Part(2);
         }
-        float length = static_cast<float>(
-            sqrt(m_vector.x * m_vector.x + m_vector.y * m_vector.y + m_vector.z * m_vector.z));
-        if (length > 0.000001f) {
-            float scale = 1.0f / length;
-            m_vector.x *= scale;
-            m_vector.y *= scale;
-            m_vector.z *= scale;
-        }
-        else {
-            m_vector.x = 0;
-            m_vector.y = 0;
-            m_vector.z = 0;
-        }
+        m_vector.Normalize();
     }
     m_frequency = p_section->GetFloat("Frequency", m_frequency);
     m_points = p_section->GetInt("NrPoints", m_points);
