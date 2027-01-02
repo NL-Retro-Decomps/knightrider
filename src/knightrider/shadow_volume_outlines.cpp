@@ -62,10 +62,10 @@ CUnkPooledCopy* g_unk0x00674b30[256];
 // GLOBAL: KNIGHTRIDER 0x0067575c
 int g_unk0x0067575c;
 
-class CUnkOutlineMaker {
+class CUnkEdgeMaker {
 public:
     // The points of the outlines: each outline ends with a null, and the row of outlines too.
-    CUnkOutlinePoint** Unk0x00605f90(void* p_light);
+    CUnkOutlinePoint** Unk0x00605f90(const CUnkOutlinePoint& p_light); // shadow_edge_maker.cpp
 };
 
 class CDaviNiDynamicShadowVolume {
@@ -73,8 +73,9 @@ public:
     void Unk0x00608430();
 
     char m_unk0x00[0x74];
-    char m_light[0xa0 - 0x74];  // 0x74
-    CUnkOutlineMaker* m_maker; // 0xa0
+    CUnkOutlinePoint m_light;   // 0x74
+    char m_unk0x80[0xa0 - 0x80];
+    CUnkEdgeMaker* m_maker;     // 0xa0
 };
 
 // FUNCTION: KNIGHTRIDER 0x00608430
@@ -98,7 +99,7 @@ void CDaviNiDynamicShadowVolume::Unk0x00608430()
         outline++;
 
         CUnkPooledCopy* piece = Unk0x00607170();
-        piece->Unk0x00607a00(points, count - 1, reinterpret_cast<int>(m_light));
+        piece->Unk0x00607a00(points, count - 1, reinterpret_cast<int>(&m_light));
         if (g_unk0x0067575c == 0) {
             g_unk0x00674b30[0] = piece;
             g_unk0x0067575c = 1;
@@ -113,7 +114,7 @@ void CDaviNiDynamicShadowVolume::Unk0x00608430()
                 for (int k = 0; k < pieceCount; k++) {
                     reinterpret_cast<CUnkPooledCopySet*>(pieces[k])->Unk0x00607b00(
                         reinterpret_cast<CUnkMeshList*>(g_unk0x00674b30[j]), added, &addedCount,
-                        reinterpret_cast<int>(m_light));
+                        reinterpret_cast<int>(&m_light));
                     Unk0x00607190(pieces[k]);
                     pieces[k] = 0;
                 }
