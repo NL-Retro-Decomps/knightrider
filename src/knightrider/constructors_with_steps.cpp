@@ -492,14 +492,27 @@ inline CUnkNiObject* Cast(const CUnkRtti* p_rtti, CUnkNiObject* p_object)
     return p_object ? (p_object->IsKindOf(p_rtti) ? p_object : 0) : 0;
 }
 
+// A counted pointer to a child, as in node_children_compacting.cpp.
+struct CUnkChildPtr {
+    CUnkChildPtr(CUnkNiObject* p_object) : m_object(p_object) {}
+    ~CUnkChildPtr()
+    {
+        if (m_object) {
+            m_object->Unk0x00();
+        }
+    }
+    bool operator!=(const CUnkChildPtr& p_other) const { return m_object != p_other.m_object; }
+
+    CUnkNiObject* m_object; // 0x00
+};
+
 class CUnkChildRow {
 public:
     void Unk0x004b36e0(); // node_children_compacting.cpp
     void DropEmptyEnd()
     {
         while (m_size > 0) {
-            bool filled = m_items[m_size - 1] != 0;
-            if (filled) {
+            if (reinterpret_cast<CUnkChildPtr*>(m_items)[m_size - 1] != CUnkChildPtr(0)) {
                 break;
             }
             m_size--;
@@ -519,7 +532,6 @@ public:
 };
 
 // Closes the gaps in the children of a group and of every group below it.
-// Does not match yet: the original keeps the test of the last child as a truth value.
 // FUNCTION: KNIGHTRIDER 0x00503e70
 void Unk0x00503e70(CUnkGroup* p_group)
 {

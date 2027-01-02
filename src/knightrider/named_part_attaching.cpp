@@ -96,6 +96,12 @@ static inline CUnkKindObject* CastNamed(CUnkKindObject* p_object)
                     : 0;
 }
 
+static inline CUnkKindObject* FindNamed(CUnkKindObject* p_object, const DaviString& p_name)
+{
+    const char* name = p_name.Text();
+    return Unk0x0048e5a0(CastNamed(p_object), name, 0);
+}
+
 // FUNCTION: KNIGHTRIDER 0x0048e130
 bool Unk0x0048e130(const DaviString& p_path, CDaviRCPtr<CUnkKindObject> p_parent, const DaviString& p_name,
                    CDaviRCPtr<CUnkKindObject>& p_part)
@@ -103,21 +109,21 @@ bool Unk0x0048e130(const DaviString& p_path, CDaviRCPtr<CUnkKindObject> p_parent
     CUnkStream stream;
     g_unk0x0065d05c = 0;
     g_unk0x0065d0c8 = false;
-    if (stream.Unk0x0059a450(p_path.Text())) {
-        const char* name = p_name.Text();
-        CUnkKindObject* found = Unk0x0048e5a0(CastNamed(stream.m_objects[0]), name, 0);
-        if (found) {
-            p_part = CastKind(&g_unk0x0065cdb0, found);
-            if (p_parent.Get()) {
-                p_parent->Attach(p_part.Get(), 0);
-            }
-            reinterpret_cast<CUnkSceneNodeTimer*>(p_part.Get())->Unk0x0056b5b0();
-            reinterpret_cast<CUnkSceneNodeTimer*>(p_part.Get())->Unk0x0056b1f0();
-            reinterpret_cast<CUnkSceneNode*>(p_part.Get())->Unk0x0056af70(0.0f, true);
-            return true;
-        }
+    if (!stream.Unk0x0059a450(p_path.Text())) {
+        return false;
     }
-    return false;
+    CUnkKindObject* found = FindNamed(stream.m_objects[0], p_name);
+    if (!found) {
+        return false;
+    }
+    p_part = CastKind(&g_unk0x0065cdb0, found);
+    if (p_parent.Get()) {
+        p_parent->Attach(p_part.Get(), 0);
+    }
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_part.Get())->Unk0x0056b5b0();
+    reinterpret_cast<CUnkSceneNodeTimer*>(p_part.Get())->Unk0x0056b1f0();
+    reinterpret_cast<CUnkSceneNode*>(p_part.Get())->Unk0x0056af70(0.0f, true);
+    return true;
 }
 
 // The row of loaded files grows through the calls that the linker kept under other item types
