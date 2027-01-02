@@ -159,7 +159,7 @@ public:
     bool Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk);
     bool Unk0x00482c10(CDaviIniFile* p_file); // shape_planes_reading.cpp
     void Unk0x00482b10(bool p_free);
-    void Unk0x00482640();
+    void Unk0x00482640(); // shape_edges_from_points.cpp
 
     char m_unk0x04[0x24 - 0x04];
     DaviArray<CUnkShapePoint> m_points; // 0x24
@@ -168,11 +168,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00482640
-void C2DShape::Unk0x00482640()
-{
-}
-
 // Takes the measures that are still to be taken, after which the points can go.
 // FUNCTION: KNIGHTRIDER 0x00482b10
 void C2DShape::Unk0x00482b10(bool p_free)
@@ -247,15 +242,8 @@ CUnkReadColour Unk0x0048b8a0(const DaviString& p_text, int p_mode); // leaf_meth
 
 class CUnkColourChange {
 public:
-    void Unk0x004abfd0(const CUnkReadColour* p_from, CUnkReadColour* p_to);
+    void Unk0x004abfd0(const CUnkReadColour* p_from, CUnkReadColour* p_to); // colour_changing.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004abfd0
-void CUnkColourChange::Unk0x004abfd0(const CUnkReadColour* p_from, CUnkReadColour* p_to)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004fae20
 CUnkReadColour Unk0x004fae20(const DaviString& p_text, CUnkColourChange* p_change)
