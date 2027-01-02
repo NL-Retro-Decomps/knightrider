@@ -37,6 +37,10 @@ struct CUnkTriple3 {
 
 extern CUnkTriple3 g_unk0x0065ce60; // the zero vector, defined in small_vectors.cpp
 
+struct CUnkTurn {
+    float m_entry[3][3]; // 0x00
+};
+
 class CDaviCameraPropertyDynamic : public CDaviCameraProperty {
 public:
     CDaviCameraPropertyDynamic();
@@ -55,6 +59,7 @@ class CDaviCameraPropertyDynamicFollowOutside : public CDaviCameraPropertyDynami
 public:
     CDaviCameraPropertyDynamicFollowOutside(); // camera_dynamic_constructors.cpp
     virtual ~CDaviCameraPropertyDynamicFollowOutside();
+    CUnkTurn Unk0x0041eb80(const CUnkTriple3& p_direction); // camera_turn_along.cpp
 
     CUnkTriple3 m_unk0x10;
     CUnkTriple3 m_unk0x1c;
@@ -117,9 +122,6 @@ struct CUnkFollowedRef {
     CUnkFollowed* m_object; // 0x08
 };
 
-struct CUnkTurn {
-    float m_entry[3][3]; // 0x00
-};
 
 class CAppCameraPropertyFollowVehicle : public CDaviCameraPropertyDynamicFollowOutside {
 public:
@@ -127,7 +129,6 @@ public:
     virtual ~CAppCameraPropertyFollowVehicle();
     void Unk0x00402440(const CUnkCameraStep* p_step);
     void Unk0x00402fb0(const CUnkCameraStep* p_step);
-    CUnkTurn Unk0x0041eb80(const CUnkTriple3& p_direction);
 
     int m_first;           // 0x28
     int m_second;          // 0x2c
@@ -181,15 +182,6 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402440(const CUnkCameraStep* p_step
         m_unk0x48.m_z -= m_lift;
     }
 }
-
-#pragma auto_inline(off)
-// LIKELY a method of a base class: other cameras call it with their own this pointer.
-// STUB: KNIGHTRIDER 0x0041eb80
-CUnkTurn CAppCameraPropertyFollowVehicle::Unk0x0041eb80(const CUnkTriple3& p_direction)
-{
-    return CUnkTurn();
-}
-#pragma auto_inline(on)
 
 class CUnkSceneNode {
 public:

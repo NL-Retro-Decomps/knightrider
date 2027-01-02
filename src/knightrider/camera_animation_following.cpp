@@ -103,12 +103,6 @@ struct CUnkFollowedPtr {
 
 struct CUnkCameraStep;
 
-// The functions are declared where they are written (camera_follow_vehicle_constructor.cpp).
-class CAppCameraPropertyFollowVehicle {
-public:
-    CUnkTurn Unk0x0041eb80(const CUnkTriple3& p_direction);
-};
-
 class CDaviCameraPropertyDynamic : public CDaviCameraProperty {
 public:
     CDaviCameraPropertyDynamic();
@@ -129,10 +123,11 @@ class CDaviCameraPropertyDynamicFollowOutside : public CDaviCameraPropertyDynami
 public:
     CDaviCameraPropertyDynamicFollowOutside();
     virtual ~CDaviCameraPropertyDynamicFollowOutside();
+    CUnkTurn Unk0x0041eb80(const CUnkTriple3& p_direction); // camera_turn_along.cpp
 
     CUnkTurn TurnTo(const CUnkTriple3& p_direction)
     {
-        return reinterpret_cast<CAppCameraPropertyFollowVehicle*>(this)->Unk0x0041eb80(p_direction);
+        return Unk0x0041eb80(p_direction);
     }
 
     CUnkTriple3 m_target; // 0x10
