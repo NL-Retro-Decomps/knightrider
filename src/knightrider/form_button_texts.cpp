@@ -523,13 +523,6 @@ public:
     void Unk0x00499340(char p_character); // makes the cell of a character the current one
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00499340
-void CDaviMenuControlEditGrid::Unk0x00499340(char p_character)
-{
-}
-#pragma auto_inline(on)
-
 bool Unk0x0054d990(); // trivial_methods.cpp
 
 // Does not match yet: the original gives the form to the last call as well.

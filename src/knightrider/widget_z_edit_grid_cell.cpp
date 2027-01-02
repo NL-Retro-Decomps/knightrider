@@ -5,6 +5,8 @@
 #include "davi_array.h"
 #include "davi_string.h"
 
+#include <ctype.h>
+
 class CDaviObjectVirtualNoCopy {
 public:
     CDaviObjectVirtualNoCopy(); // vehicle_of_cheap_traffic_state.cpp
@@ -60,7 +62,11 @@ public:
 class CDaviMenuAnimationNameRef : public CDaviMenuAnimationRef {
 public:
     CDaviMenuAnimationNameRef(const DaviString& p_name) : m_name(p_name) {}
-    CDaviMenuAnimationNameRef(const DaviString& p_name, bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
+    // The one at 0x00491160, which the original calls in 0x00499340.
+    CDaviMenuAnimationNameRef(const DaviString& p_name, bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e);
+    // The same, put in place; the last argument is not used.
+    CDaviMenuAnimationNameRef(
+        const DaviString& p_name, bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e, char p_here)
         : CDaviMenuAnimationRef(p_unk0x0c, p_unk0x0d, p_unk0x0e), m_name(p_name)
     {
     }
@@ -89,6 +95,12 @@ public:
 
     CDaviMenuAnimationEditGridRef(
         const DaviString& p_name, int p_unk0x14, bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e)
+        : CDaviMenuAnimationNameRef(p_name, p_unk0x0c, p_unk0x0d, p_unk0x0e, 'h'), m_unk0x14(p_unk0x14)
+    {
+    }
+    // The same with the constructor of the name called; the last argument is not used.
+    CDaviMenuAnimationEditGridRef(
+        const DaviString& p_name, int p_unk0x14, bool p_unk0x0c, bool p_unk0x0d, bool p_unk0x0e, char p_called)
         : CDaviMenuAnimationNameRef(p_name, p_unk0x0c, p_unk0x0d, p_unk0x0e), m_unk0x14(p_unk0x14)
     {
     }
@@ -326,5 +338,148 @@ void CDaviMenuControlEditGridCell::Unk0x00497cd0(int p_unk)
     if (m_unk0x19) {
         m_unk0x19 = false;
         m_manager.m_object->AddCopyingHere(new CDaviMenuAnimationEditGridRef(p_unk));
+    }
+}
+
+class CUnkNames2c {
+public:
+    DaviString Unk0x004a7c90(int p_index) const; // tiny_calls2.cpp
+};
+
+// The adding that 0x00499340 calls (row_appends.cpp).
+struct CUnkOwnedEntry;
+class CUnkRowOwner {
+public:
+    void Unk0x00490d00(CUnkOwnedEntry* p_entry);
+};
+
+class CDaviIniFile;
+template <>
+class DaviArray<CDaviIniFile*> {
+public:
+    void Add(CDaviIniFile* const& p_item); // 0x00517fb0, row_appends.cpp
+};
+
+static __forceinline void AddByCall(CDaviMenuAnimationManager* p_manager, CDaviMenuAnimationRef* p_ref)
+{
+    reinterpret_cast<CUnkRowOwner*>(p_manager)->Unk0x00490d00(reinterpret_cast<CUnkOwnedEntry*>(p_ref));
+}
+
+static __forceinline void AddThroughCall(CDaviMenuAnimationManager* p_manager, CDaviMenuAnimationRef* p_ref)
+{
+    if (p_ref) {
+        p_ref->m_animation = p_manager;
+        reinterpret_cast<DaviArray<CDaviIniFile*>*>(&p_manager->m_refsRow)
+            ->Add(reinterpret_cast<CDaviIniFile* const&>(p_ref));
+    }
+}
+
+class CUnkListener {
+public:
+    int m_unk0x00;
+    int m_refs;                              // 0x04
+    void (CUnkListener::*m_method)(int);     // 0x08
+    int m_offset;                            // 0x0c
+    char* m_target;                          // 0x10
+};
+
+class CFixedProperty;
+template <class T>
+class CDaviRCPtr;
+
+// The linker kept the release of this one for all counting pointers (ini_file_system.cpp).
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    CDaviRCPtr() {}
+    ~CDaviRCPtr();
+
+    CUnkListener* m_object; // 0x00
+};
+
+// A listener that is held while it is called.
+class CUnkHeldListener : public CDaviRCPtr<CFixedProperty> {
+public:
+    __forceinline CUnkHeldListener(CUnkListener* p_listener)
+    {
+        m_object = p_listener;
+        if (p_listener) {
+            p_listener->m_refs++;
+        }
+    }
+    CUnkListener* Get() const { return m_object; }
+};
+
+// A property that is a number.
+class CUnkNumberValue {
+public:
+    int Value() const { return m_value; }
+
+    char m_unk0x00[0x34];
+    int m_value; // 0x34
+};
+
+class CDaviMenuControlEditGrid {
+public:
+    void Unk0x00499340(char p_character); // makes the cell of a character the current one
+
+    __forceinline int IndexOfItem(char p_character) const
+    {
+        DaviString items(m_items.Unk0x004a7c90(2));
+        for (unsigned int i = 0; i < items.Length(); i++) {
+            if (toupper(p_character) == toupper(items.At(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    __forceinline CDaviMenuControlEditGridCell* Cell() const { return m_cells[m_row * m_columns.Value() + m_column]; }
+
+    char m_unk0x00[0x3fc];
+    CUnkNames2c m_items; // 0x3fc: "Characters"
+    char m_unk0x3fd[0x434 - 0x3fd];
+    CUnkNumberValue m_columns; // 0x434: "ColCount"
+    char m_unk0x46c[0x4a4 - 0x46c];
+    int m_column; // 0x4a4
+    int m_row;    // 0x4a8
+    CDaviMenuControlEditGridCell** m_cells; // 0x4ac
+    char m_unk0x4b0[0x504 - 0x4b0];
+    CUnkListener** m_listeners; // 0x504
+    int m_listenerCount;          // 0x508
+};
+
+// FUNCTION: KNIGHTRIDER 0x00499340
+void CDaviMenuControlEditGrid::Unk0x00499340(char p_character)
+{
+    int index = IndexOfItem(p_character);
+    if (index == -1) {
+        return;
+    }
+    int grid = reinterpret_cast<int>(this);
+    CDaviMenuControlEditGridCell* cell = Cell();
+    if (cell->m_unk0x19) {
+        cell->m_unk0x19 = false;
+        AddByCall(cell->m_manager.m_object, new CDaviMenuAnimationEditGridRef(
+            CUnkStatics0x00497820::s_unk0x0065aaa8, grid, false, false, false, 'c'));
+    }
+    m_column = index % m_columns.Value();
+    m_row = index / m_columns.Value();
+    cell = Cell();
+    if (!cell->m_unk0x19) {
+        cell->m_unk0x19 = true;
+        AddThroughCall(cell->m_manager.m_object, new CDaviMenuAnimationEditGridRef(
+            CUnkStatics0x00497820::s_unk0x0065aa48, grid, false, false, false, 'c'));
+        AddByCall(cell->m_manager.m_object, new CDaviMenuAnimationEditGridRef(
+            CUnkStatics0x00497820::s_unk0x0065aa0c, grid, true, true, false, 'c'));
+    }
+    for (int i = 0; i < m_listenerCount; i++) {
+        CUnkHeldListener held(m_listeners[i]);
+        CUnkListener* listener = held.Get();
+        if (listener) {
+            if (listener->m_target && listener->m_method) {
+                (reinterpret_cast<CUnkListener*>(listener->m_target + listener->m_offset)->*listener->m_method)(
+                    reinterpret_cast<int>(this));
+            }
+        }
     }
 }
