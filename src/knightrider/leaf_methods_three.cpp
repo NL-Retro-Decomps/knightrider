@@ -6100,40 +6100,32 @@ void CUnkPooledCopy::Unk0x00607a00(void* p_a, int p_count, int p_unk)
 
 class CUnkSoundList {
 public:
-    bool Unk0x004d6030(void* p_a, int p_unk, void* p_b);
+    bool Unk0x004d6030(const DaviString& p_name, bool p_flat, void** p_owner); // sound_engine_reading.cpp
     void Unk0x004d62d0(); // voice_controls.cpp
 
     char m_unk0x00[0x40];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004d6030
-bool CUnkSoundList::Unk0x004d6030(void* p_a, int p_unk, void* p_b)
-{
-    return false;
-}
-#pragma auto_inline(on)
-
 class CUnkPlayedList {
 public:
-    bool Unk0x004fc2d0(int p_unk);
+    bool Unk0x004fc2d0(bool p_flat);
 
     char m_unk0x00[0x38];
     bool m_ready; // 0x38
     char m_unk0x39[0xbc - 0x39];
     CUnkSoundList m_sounds; // 0xbc
-    int m_first;            // 0xfc
-    int m_second;           // 0x100
+    DaviString m_file;      // 0xfc: the ini file with the sounds
+    void* m_owner;          // 0x100
     char m_unk0x104[0x19e - 0x104];
     bool m_on; // 0x19e
 };
 
 // FUNCTION: KNIGHTRIDER 0x004fc2d0
-bool CUnkPlayedList::Unk0x004fc2d0(int p_unk)
+bool CUnkPlayedList::Unk0x004fc2d0(bool p_flat)
 {
     if (m_ready && m_on) {
         CUnkSoundList* sounds = &m_sounds;
-        if (!sounds->Unk0x004d6030(&m_first, p_unk, &m_second)) {
+        if (!sounds->Unk0x004d6030(m_file, p_flat, &m_owner)) {
             return false;
         }
         sounds->Unk0x004d62d0();

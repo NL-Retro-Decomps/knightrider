@@ -117,7 +117,7 @@ public:
 
 class CUnkPlayedList {
 public:
-    bool Unk0x004fc2d0(int p_unk); // leaf_methods_three.cpp
+    bool Unk0x004fc2d0(bool p_flat); // leaf_methods_three.cpp
 };
 
 class CUnk0x0050a790 {
@@ -382,7 +382,7 @@ void CAppGameStateLoading::Unk0x0040f920(CUnkPlayStep* p_step)
                 *static_cast<CUnkNamedRecord*>(starts->m_places.Unk0x0043b0f0(i)), name, static_cast<CVehicleType*>(type));
             Unk0x00410280(p_step, vehicle);
             if (SoundIsOn()) {
-                vehicle->m_sounds->Unk0x004fc2d0(1);
+                vehicle->m_sounds->Unk0x004fc2d0(true);
             }
         }
         else {
@@ -393,7 +393,7 @@ void CAppGameStateLoading::Unk0x0040f920(CUnkPlayStep* p_step)
             DaviString driver = DaviString::Format("Driver%d", i);
             Unk0x00410900(p_step, vehicle, &driver, VehicleRow(tables, number)->m_driver->Unk0x00530cd0());
             if (SoundIsOn()) {
-                vehicle->m_sounds->Unk0x004fc2d0(0);
+                vehicle->m_sounds->Unk0x004fc2d0(false);
             }
         }
         reinterpret_cast<CUnk0x0050a790*>(vehicle)->Unk0x0050a790(true);
