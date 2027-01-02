@@ -5,6 +5,28 @@
 #define NODE_POINTER_IS_PASSED_ON
 #include "node_pointer.h"
 #include "davi_array.h"
+
+struct IniUse;
+
+// The row of pointers of which the linker kept the constructor. 0x004affb0 calls it, so the class is specialized as a whole, and
+// before ini_file.h uses it.
+template <>
+class DaviArray<IniUse*> {
+public:
+    DaviArray(); // 0x004a8570, ini_statistics.cpp
+    ~DaviArray()
+    {
+        operator delete(m_items);
+        m_capacity = 0;
+        m_count = 0;
+        m_items = 0;
+    }
+
+    IniUse** m_items; // 0x00
+    int m_count;      // 0x04
+    int m_capacity;   // 0x08
+};
+
 #include "davi_string.h"
 #include "davi_setting.h"
 #include "ini_file.h"
@@ -79,6 +101,7 @@ class CUnkCountedNode {
 public:
     virtual ~CUnkCountedNode();
 
+    void AddRef() { m_refs++; }
     void Release()
     {
         if (--m_refs == 0) {
@@ -124,6 +147,24 @@ void Unk0x004b3000(CDaviRCPtr<NiNode> p_node, CShadowSkin* p_target, int p_unk0,
 
 class CUnkChunkSystem;
 
+class CUnk0x004b5270 {
+public:
+    void* Unk0x004b5270(const DaviString& p_name); // name_lookups.cpp: the type of that name
+};
+
+// The application, as far as it is used here.
+struct CUnkChunkApplication {
+    char m_unk0x00[0x0c];
+    void* m_unk0x0c; // 0x0c: LIKELY the renderer, as in hud_parts.h
+};
+
+// What the iterator has at 0x18: the p_game that chunk_system_setup.cpp passes on.
+struct CUnkChunkContext {
+    char m_unk0x00[0x08];
+    CUnkChunkApplication* m_application; // 0x08: LIKELY, as in race_chunk_viz_loading.cpp
+    CUnk0x004b5270* m_level;             // 0x0c
+};
+
 // VTABLE: KNIGHTRIDER 0x00612a88
 class CDaviRaceChunkSystemIteratorStaticGeom : public CDaviNiObjectIterator {
 public:
@@ -132,11 +173,14 @@ public:
     {
     }
     virtual void Unk0x00(CUnkOwnCounted* p_node, int p_unk);
-    void Unk0x004affb0(class CUnkIteratedNode* p_node, int p_unk);
+    void Unk0x004affb0(class CUnkIteratedNode* p_node, bool* p_further);
 
     bool m_unk0x10;    // 0x10
     CUnkChunkSystem* m_target; // 0x14
     int m_unk0x18;     // 0x18
+
+    CUnkChunkContext* Context() const { return reinterpret_cast<CUnkChunkContext*>(m_unk0x18); }
+    CUnk0x004b5270* Level() const { return Context()->m_level; }
 };
 
 // The same for the pieces of a track.
@@ -215,12 +259,208 @@ inline bool IgnoreUnknownChunks()
     return g_unk0x0063a7c8;
 }
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004affb0
-void CDaviRaceChunkSystemIteratorStaticGeom::Unk0x004affb0(CUnkIteratedNode* p_node, int p_unk)
+struct CUnkPlace3 {
+    int m_x;
+    int m_y;
+    int m_z;
+};
+
+// What the name of a node says about a piece of the track. The class is in the game's RTTI, its members are ours and have the
+// names of CUnkNamedPlace in numbered_name_parsing.cpp.
+class CDaviRaceChunk {
+public:
+    // VTABLE: KNIGHTRIDER 0x00612a98
+    class Info {
+    public:
+        Info() : m_found(false) {}
+        virtual bool Unk0x004ad4e0(CUnkIteratedNode* p_node, int p_texture);
+
+        bool m_found;       // 0x04
+        int m_number;       // 0x08
+        bool m_placed;      // 0x0c
+        CUnkPlace3 m_place; // 0x10
+        int m_count;        // 0x1c
+        bool m_taken;       // 0x20
+    };
+};
+
+// Whether the texture is one of the first, up to number 3. The node is not used.
+// FUNCTION: KNIGHTRIDER 0x004ad4e0
+bool CDaviRaceChunk::Info::Unk0x004ad4e0(CUnkIteratedNode* p_node, int p_texture)
 {
+    return p_texture <= 3;
 }
-#pragma auto_inline(on)
+
+struct CUnkNodeAt;
+struct CUnkNamedPlace;
+struct CUnkKindList;
+class CUnkNode;
+class CUnkNiObject;
+class CUnkTrackNode;
+
+bool Unk0x004ad4f0(CUnkNodeAt* p_node, CUnkNamedPlace* p_place); // numbered_name_parsing.cpp
+bool Unk0x004ad3c0(const DaviString& p_name, int* p_channel, int* p_texture, int p_unk); // numbered_name_parsing.cpp
+DaviString Unk0x004bdf70(void* p_node);        // small_forwards.cpp: the name of a node
+void* Unk0x004bac50(CUnkNode* p_node);         // leaf_methods_three.cpp: the object that belongs to a node
+bool Unk0x004b5ec0(CUnkKindList* p_list);      // leaf_methods_three.cpp: whether there is a shape below it
+int Unk0x004ad240(const DaviString& p_name);   // leaf_methods_three.cpp: the number in the name of a chunk
+int Unk0x0048e970(CUnkNiObject* p_node, void* p_unk); // triangle_shape_walk.cpp
+DaviString Unk0x0048df10(void* p_from);        // hundred_byte_methods.cpp: the text a node carries
+DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default); // scene_node_texts.cpp
+
+extern const char g_unk0x00610d8c[]; // the empty text, of sound_and_pad_settings.cpp
+
+class CUnk0x004820c0 {
+public:
+    int Unk0x004820c0(); // trivial_methods.cpp: the name
+};
+
+class CUnkDelimitedChunks {
+public:
+    void Unk0x004ae000(CUnkTrackNode* p_node); // chunk_delimiter_reading.cpp
+};
+
+// The type of an object, and the object, as far as they are used here.
+struct CUnkTypeNamed {
+    char m_unk0x00[0x08];
+    DaviString m_name; // 0x08
+};
+
+struct CUnkTyped {
+    char m_unk0x00[0x6c];
+    CUnkTypeNamed* m_type; // 0x6c
+};
+
+class CUnkChunkRanges {
+public:
+    void Unk0x004abcd0(IniSection* p_section); // chunk_ranges.cpp
+};
+
+class CUnkHeldRow;
+class CUnkHeldRows {
+public:
+    void Unk0x004b3c50(const CUnkHeldRow& p_item); // held_row_adding.cpp
+};
+
+// A landmark with its ranges of chunks.
+struct CUnkLandmark {
+    CUnkLandmark(CUnkCountedNode* p_node) : m_node(p_node) {}
+
+    CDaviRCPtr<CUnkCountedNode> m_node; // 0x00
+    DaviArray<IniUse*> m_ranges;        // 0x04: by the name of the kept constructor; the items are pairs, from and to (0x004abcd0)
+};
+
+inline DaviString TextOf(CUnkIteratedNode* p_node)
+{
+    return Unk0x0048df10(p_node);
+}
+
+// Found by searching: with these two as functions, and the text in a local of each, the code is that of the original. So is the
+// member Level() of the iterator.
+inline int CompareNames(const DaviString& p_name, const char* p_text)
+{
+    DaviString other(p_text);
+    return _strcmpi(p_name.Text(), other.Text());
+}
+
+inline bool IsLandmark(CUnkIteratedNode* p_node)
+{
+    DaviString text = Unk0x0048e3d0(p_node, "General", "IsLandmark", "0");
+    return text.ToBool();
+}
+
+struct CUnkNodePlace {
+    char m_unk0x00[0x1c];
+    CUnkPlace3 m_place; // 0x1c
+};
+
+// Reads the texture and the channel out of the name of a node.
+inline bool ReadTextureName(CUnkIteratedNode* p_node, CDaviRaceChunk::Info& p_info)
+{
+    DaviString name = Unk0x004bdf70(p_node);
+    int channel;
+    int texture;
+    if (Unk0x004ad3c0(name, &channel, &texture, 0)) {
+        p_info.m_found = true;
+        p_info.m_count = 0;
+        p_info.m_placed = false;
+        p_info.m_place = reinterpret_cast<CUnkNodePlace*>(p_node)->m_place;
+        p_info.m_number = channel;
+        p_info.m_taken = p_info.Unk0x004ad4e0(p_node, texture);
+        return true;
+    }
+    p_info.m_found = false;
+    return false;
+}
+
+// Looks what a group of the track is. A delimiter of chunks goes to the track, and so does a landmark, with the ranges of chunks in
+// its text: "LandmarkRange0" and on, until ten in a row are missing. For these, and for a group of any other type, it also clears
+// the flag of its caller.
+// Quirk of the original: what it reads from the names "CHC" and "Tex" goes into a local that nothing reads.
+// FUNCTION: KNIGHTRIDER 0x004affb0
+void CDaviRaceChunkSystemIteratorStaticGeom::Unk0x004affb0(CUnkIteratedNode* p_node, bool* p_further)
+{
+    DaviString typeName;
+    CDaviRaceChunk::Info info;
+    CUnkTypeNamed* type = 0;
+    CUnkTyped* object = static_cast<CUnkTyped*>(Unk0x004bac50(reinterpret_cast<CUnkNode*>(p_node)));
+    if (object) {
+        type = object->m_type;
+        typeName = type->m_name;
+    }
+    if (!type) {
+        typeName = Unk0x0048e3d0(p_node, "General", "Type", g_unk0x00610d8c);
+        if (strcmp(typeName.Text(), g_unk0x00610d8c) != 0) {
+            type = static_cast<CUnkTypeNamed*>(Level()->Unk0x004b5270(typeName));
+        }
+    }
+    if (type) {
+        if (CompareNames(type->m_name, "DaviChunkDelimiter") == 0) {
+            reinterpret_cast<CUnkDelimitedChunks*>(m_target)->Unk0x004ae000(reinterpret_cast<CUnkTrackNode*>(p_node));
+            *p_further = false;
+            return;
+        }
+        *p_further = false;
+        return;
+    }
+    if (IsLandmark(p_node)) {
+        CDaviIniFakeFile file("", TextOf(p_node));
+        CUnkLandmark landmark(reinterpret_cast<CUnkCountedNode*>(p_node));
+        unsigned int missing = 0;
+        int i = 0;
+        do {
+            IniSection* section = file.FindSection(DaviString::Format("LandmarkRange%d", i).Text());
+            if (section) {
+                reinterpret_cast<CUnkChunkRanges*>(&landmark)->Unk0x004abcd0(section);
+                if (missing > 0) {
+                    missing = 0;
+                }
+            }
+            else {
+                missing++;
+            }
+            i++;
+        } while (missing < 10);
+        reinterpret_cast<CUnkHeldRows*>(reinterpret_cast<char*>(m_target) + 0x14)
+            ->Unk0x004b3c50(reinterpret_cast<const CUnkHeldRow&>(landmark));
+        Unk0x0048e970(reinterpret_cast<CUnkNiObject*>(p_node), Context()->m_application->m_unk0x0c);
+        *p_further = false;
+        return;
+    }
+    if (!Unk0x004ad4f0(reinterpret_cast<CUnkNodeAt*>(p_node), reinterpret_cast<CUnkNamedPlace*>(&info))) {
+        if (!ReadTextureName(p_node, info)) {
+            info.m_found = false;
+            if (Unk0x004b5ec0(reinterpret_cast<CUnkKindList*>(p_node))) {
+                int number = Unk0x004ad240(
+                    reinterpret_cast<const char*>(reinterpret_cast<CUnk0x004820c0*>(p_node)->Unk0x004820c0()));
+                if (number < 0) {
+                    // The original drops the answer too: this only reads the setting, the first time.
+                    IgnoreUnknownChunks();
+                }
+            }
+        }
+    }
+}
 
 // FUNCTION: KNIGHTRIDER 0x004b03d0
 void CDaviRaceChunkSystemIteratorStaticGeom::Unk0x00(CUnkOwnCounted* p_node, int p_unk)
@@ -228,7 +468,7 @@ void CDaviRaceChunkSystemIteratorStaticGeom::Unk0x00(CUnkOwnCounted* p_node, int
     CUnkIteratedNode* node = reinterpret_cast<CUnkIteratedNode*>(p_node);
     if (node && node->IsType(&g_unk0x0065cdb0)) {
         CUnkNodeHolder group(node);
-        Unk0x004affb0(node, p_unk);
+        Unk0x004affb0(node, reinterpret_cast<bool*>(p_unk));
     }
     else if (node && node->IsType(&g_unk0x0065cd78)) {
         if (IgnoreUnknownChunks()) {
