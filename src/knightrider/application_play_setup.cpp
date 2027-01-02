@@ -13,10 +13,10 @@ public:
     void Unk0x0043eeb0(); // leaf_methods_three.cpp: reads the tables
 };
 
-// The tables; many_pointers_destructor.cpp has the members.
+// The tables; application_tables_making.cpp has the members.
 class CUnkManyPointers {
 public:
-    CUnkManyPointers(); // 0x00534290, which is not written yet
+    CUnkManyPointers(); // 0x00534290, application_tables_making.cpp
     ~CUnkManyPointers();
 
     char m_unk0x00[0x74];

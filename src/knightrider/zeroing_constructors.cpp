@@ -61,19 +61,6 @@ CMissionSettings::CMissionSettings()
 {
 }
 
-class CUnk0x0053a290 : public CDaviRC {};
-
-// VTABLE: KNIGHTRIDER 0x00616a18
-class CFixedRecordType : public CUnk0x0053a290 {
-public:
-    CFixedRecordType();
-};
-
-// FUNCTION: KNIGHTRIDER 0x0053a290
-CFixedRecordType::CFixedRecordType()
-{
-}
-
 class CUnk0x0053a590 : public CDaviRC {};
 
 // VTABLE: KNIGHTRIDER 0x00616a24
