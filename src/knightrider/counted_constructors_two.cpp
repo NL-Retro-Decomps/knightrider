@@ -72,14 +72,26 @@ CScore::CScore(const DaviString& p_name, int p_value) : m_name(p_name), m_value(
 {
 }
 
+// A counted pointer that lets go through a call of Release (0x00401c40). The pointer to the member LIKELY only serves the
+// match: it keeps the compiler from putting the function in place.
+struct CUnkCalledRef {
+    ~CUnkCalledRef()
+    {
+        if (m_object) {
+            (m_object->*(&CDaviRC::Release))();
+        }
+    }
+
+    CDaviRC* m_object;
+};
+
 // VTABLE: KNIGHTRIDER 0x00610028
 class CFixedTable : public CDaviRC {
 public:
     CFixedTable(const DaviString& p_name);
-    // Does not match yet: the rows' release is put in place here.
 
     DaviString m_name; // 0x08
-    DaviArray<CDaviRCPtr<CDaviRC> > m_unk0x0c;
+    DaviArray<CUnkCalledRef> m_unk0x0c;
     CDaviRCPtr<CDaviRC> m_unk0x18;
     DaviString m_unk0x1c;
 };

@@ -7,6 +7,7 @@
 template <class T>
 class CDaviRCPtr {
 public:
+    CDaviRCPtr(const CDaviRCPtr<T>& p_other);
     ~CDaviRCPtr();
 
     T* m_object;
@@ -17,14 +18,12 @@ public:
     void Unk0x00403d90(); // node_iterators.cpp
 };
 
-struct CUnkEngineObject;
+class CDaviGameState;
 
 // The counted picture of cast_getters.cpp.
-class CUnkEnginePointer {
+class CUnkEnginePointer : public CDaviRCPtr<CDaviGameState> {
 public:
-    CUnkEnginePointer(const CUnkEnginePointer& p_other);
-
-    CUnkEngineObject* m_object; // 0x00
+    CUnkEnginePointer(const CUnkEnginePointer& p_other) : CDaviRCPtr<CDaviGameState>(p_other) {}
 };
 
 class CUnkPictureHolder {
@@ -80,6 +79,18 @@ struct CUnkShownPointer {
     CUnkShown* m_object; // 0x00
 };
 
+struct CUnkOwnPointer {
+    void Empty()
+    {
+        if (m_object) {
+            m_object->Unk0x00403d90();
+        }
+        m_object = 0;
+    }
+
+    CUnkOwnCounted* m_object; // 0x00
+};
+
 struct CUnkMouseItemBody {
     char m_unk0x00[0x17c];
     CUnkShownPointer m_shown; // 0x17c
@@ -103,34 +114,24 @@ public:
     CDaviRC* m_unk0xc4;        // 0xc4
     CUnkRows0x00485bf0 m_rows; // 0xc8
     char m_unk0xdc[4];
-    CUnkOwnCounted* m_unk0xe0; // 0xe0
+    CUnkOwnPointer m_unk0xe0; // 0xe0
     char m_unk0xe4[0x0c];
-    CUnkOwnCounted* m_unk0xf0; // 0xf0
-    CUnkOwnCounted* m_unk0xf4; // 0xf4
+    CUnkOwnPointer m_unk0xf0; // 0xf0
+    CUnkOwnPointer m_unk0xf4; // 0xf4
 };
 
-// Does not match yet: the original builds the picture argument with a copy it shares with another class.
 // FUNCTION: KNIGHTRIDER 0x004a0530
 void CDaviMenuMouse::Unk0x004a0530()
 {
-    if (m_unk0xe0) {
-        m_unk0xe0->Unk0x00403d90();
-        m_unk0xe0 = 0;
-    }
-    if (m_unk0xe0) {
+    m_unk0xe0.Empty();
+    if (m_unk0xe0.m_object) {
         reinterpret_cast<CUnkPictureHolder*>(
             reinterpret_cast<CUnk0x004a6b10*>(&reinterpret_cast<CLeaf0x004a0650*>(this)->Unk0x004a0650())
                 ->Unk0x004a6b10())
             ->Unk0x00493920(*reinterpret_cast<CUnkEnginePointer*>(&m_unk0xe0));
     }
-    if (m_unk0xf0) {
-        m_unk0xf0->Unk0x00403d90();
-    }
-    m_unk0xf0 = 0;
-    if (m_unk0xf4) {
-        m_unk0xf4->Unk0x00403d90();
-    }
-    m_unk0xf4 = 0;
+    m_unk0xf0.Empty();
+    m_unk0xf4.Empty();
     for (int i = 0; i < m_rows.m_count; i++) {
         m_rows.m_items[i]->m_body->m_shown.Empty();
     }

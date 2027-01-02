@@ -100,7 +100,7 @@ void CUnkPartOwner::Unk0x004cdb00(bool p_on)
 
 class CDaviGameState;
 
-class CUnkStateOwner {
+class CUnkStateWindow {
 public:
     CDaviGameState* Unk0x00419eb0(); // game_state_forwards.cpp
 };
@@ -128,14 +128,13 @@ public:
     int m_pending; // 0x3dc
 };
 
-// Does not match yet: the values are copied in another way.
 // FUNCTION: KNIGHTRIDER 0x0041a210
 void CUnkWarper::Unk0x0041a210(const DaviString& p_name)
 {
     if (m_pending) {
         CUnkWarp warp(m_x, m_y, this);
-        reinterpret_cast<CMemoryCardTarget*>(reinterpret_cast<CUnkStateOwner*>(this)->Unk0x00419eb0())
+        reinterpret_cast<CMemoryCardTarget*>(reinterpret_cast<CUnkStateWindow*>(this)->Unk0x00419eb0())
             ->Unk0x004be9a0(reinterpret_cast<int>(&warp), reinterpret_cast<int>(&p_name));
+        reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(p_name);
     }
-    reinterpret_cast<CDaviSettingInfo*>(this)->Unk0x004b9a60(p_name);
 }

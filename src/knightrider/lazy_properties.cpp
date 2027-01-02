@@ -1,5 +1,5 @@
 // Properties of the scene graph that are made when they are first asked for. What is declared here of the
-// engine's objects is how the program uses them; the names are ours.
+// engine's objects is how the program uses them; the names are ours, except NiProperty.
 
 #include "davi_memory.h"
 
@@ -30,15 +30,16 @@ CUnkNiBase::CUnkNiBase()
 }
 #pragma auto_inline(on)
 
-class CUnkNiProperty : public CUnkNiBase {
+class NiProperty : public CUnkNiBase {
 public:
-    CUnkNiProperty() : m_flags(0) {}
+    NiProperty() : m_flags(0) {}
+    virtual ~NiProperty(); // 0x0058c200, deleting_destructors2.cpp
 
     unsigned short m_flags; // 0x14
 };
 
 // VTABLE: KNIGHTRIDER 0x0060e4d8
-class CUnkPropertyB : public CUnkNiProperty {
+class CUnkPropertyB : public NiProperty {
 public:
     CUnkPropertyB()
     {
@@ -54,7 +55,7 @@ public:
 };
 
 // VTABLE: KNIGHTRIDER 0x0060e468
-class CUnkPropertyA : public CUnkNiProperty {
+class CUnkPropertyA : public NiProperty {
 public:
     CUnkPropertyA()
     {
@@ -87,7 +88,7 @@ void CUnkPropertyA::Unk0x004bf8f0(bool p_set, unsigned char p_bit)
 // CUnkPropertyC::`scalar deleting destructor'
 
 // VTABLE: KNIGHTRIDER 0x006145c4
-class CUnkPropertyC : public CUnkNiProperty {
+class CUnkPropertyC : public NiProperty {
 public:
     CUnkPropertyC()
     {
@@ -100,7 +101,7 @@ public:
         m_unk0x30 = 3;
         m_unk0x34 = 0;
     }
-    virtual ~CUnkPropertyC();
+    virtual ~CUnkPropertyC() {}
 
     char m_unk0x18; // 0x18
     int m_unk0x1c;  // 0x1c
@@ -218,7 +219,7 @@ CUnkPropertyC* CEffectParticleNiCache::Unk0x004f2970()
     return m_unk0x54;
 }
 
-// The same members as CUnkNiProperty. Here the flags are written after the table.
+// The same members as NiProperty. Here the flags are written after the table.
 class CUnkFlagsAtEnd : public CUnkNiBase {
 public:
     unsigned short m_flags; // 0x14

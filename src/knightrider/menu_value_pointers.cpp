@@ -18,11 +18,7 @@ public:
             DeleteThis();
         }
     }
-    void DeleteThis()
-    {
-        m_refs = -1;
-        delete this;
-    }
+    void DeleteThis();
 
     int m_refs; // 0x04
 };
@@ -48,7 +44,27 @@ public:
 };
 
 class CUnkHeldFont : public CDaviRC {
+public:
+    void ReleaseInPlace()
+    {
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
+        }
+    }
 };
+
+// The original lets the first value go in place and calls DeleteThis (0x00401c20) for the others.
+static inline void SetInPlace(CDaviRCPtr<CUnkHeldFont>& p_to, const CDaviRCPtr<CUnkHeldFont>& p_value)
+{
+    if (p_value.Get()) {
+        p_value.Get()->AddRef();
+    }
+    if (p_to.Get()) {
+        p_to.Get()->ReleaseInPlace();
+    }
+    reinterpret_cast<CUnkHeldFont*&>(p_to) = p_value.Get();
+}
 
 // VTABLE: KNIGHTRIDER 0x00612770
 // class CUnkValue0x004a7fb0
@@ -64,7 +80,7 @@ public:
 CUnkValue0x004a7fb0::CUnkValue0x004a7fb0(const DaviString& p_name, CDaviRCPtr<CUnkHeldFont> p_value, bool p_flag)
     : CDaviMenuPropertyBase(p_name, p_flag)
 {
-    m_values[0] = p_value;
+    SetInPlace(m_values[0], p_value);
     m_values[1] = p_value;
     m_values[2] = p_value;
 }

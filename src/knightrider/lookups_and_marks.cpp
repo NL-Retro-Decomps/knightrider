@@ -206,7 +206,49 @@ public:
     int Unk0x004820c0(); // trivial_methods.cpp: the name
 };
 
-class CUnkFreedItem : public CDaviRC {};
+class CUnkFreedItem {
+public:
+    virtual ~CUnkFreedItem();
+
+    void AddRef() { m_refs++; }
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
+
+// The row of davi_array.h, but its room is worked out in place here and Reserve is called.
+template <>
+class DaviArray<CDaviRCPtr<CUnkFreedItem> > {
+public:
+    void Reserve(int p_capacity); // 0x00490420, leaf_methods_three.cpp
+
+    __forceinline int NextCapacity(int p_needed) const
+    {
+        int extra = m_count > 1 ? m_count : 1;
+        int capacity = m_count + extra;
+        if (capacity > 0x1fffffff) {
+            capacity = 0x1fffffff;
+        }
+        return capacity;
+    }
+    void Add(const CDaviRCPtr<CUnkFreedItem>& p_item)
+    {
+        if (m_count + 1 > m_capacity) {
+            Reserve(NextCapacity(m_count + 1));
+        }
+        new (m_items + m_count) CDaviRCPtr<CUnkFreedItem>(p_item);
+        m_count++;
+    }
+
+    CDaviRCPtr<CUnkFreedItem>* m_items; // 0x00
+    int m_count;                        // 0x04
+    int m_capacity;                     // 0x08
+};
 
 // An entry of the keeper: a row of the objects with its name.
 struct CUnkEntryRow {

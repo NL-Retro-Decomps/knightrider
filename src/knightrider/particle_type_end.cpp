@@ -6,7 +6,7 @@
 #include "davi_rc_ptr.h"
 
 struct IniEntry;
-class CUnkSelfDeleting;
+struct CUnkSelfDeleting;
 
 // The two kinds of list that are emptied through their own function, declared as a whole.
 template <>
@@ -17,6 +17,7 @@ public:
 
     void Free()
     {
+        DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
@@ -41,23 +42,52 @@ public:
     int m_capacity; // 0x08
 };
 
-// The destructor of the elements of the last list stays a call.
-class CUnkAddItemC;
+// The destructor of the elements of the last list stays a call (0x004e353f).
+class CUnkAddItemC {
+public:
+    virtual ~CUnkAddItemC();
+
+    void Release()
+    {
+        if (--m_refs == 0) {
+            delete this;
+        }
+    }
+
+    int m_refs; // 0x04
+};
 template <>
 class CDaviRCPtr<CUnkAddItemC> {
 public:
-    ~CDaviRCPtr();
+    ~CDaviRCPtr()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+    }
 
-    void* m_object;
+    CUnkAddItemC* m_object;
 };
+
+// The number of steps was found by trying, as in race_chunk_construction.cpp: with these the compiler calls the deleting
+// destructor (0x0043c360) as the original does.
+static inline void EndShape(CDaviRCPtr<CUnkAddItemC>* p_item) { p_item->~CDaviRCPtr<CUnkAddItemC>(); }
+static inline void EndShape2(CDaviRCPtr<CUnkAddItemC>* p_item) { EndShape(p_item); }
+static inline void EndShape3(CDaviRCPtr<CUnkAddItemC>* p_item) { EndShape2(p_item); }
+static inline void EndShape4(CDaviRCPtr<CUnkAddItemC>* p_item) { EndShape3(p_item); }
+static inline void EndShape5(CDaviRCPtr<CUnkAddItemC>* p_item) { EndShape4(p_item); }
+static inline void EndShape6(CDaviRCPtr<CUnkAddItemC>* p_item) { EndShape5(p_item); }
+
+static inline void EndShapes(CDaviRCPtr<CUnkAddItemC>* p_from, CDaviRCPtr<CUnkAddItemC>* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        EndShape6(p_from);
+    }
+}
 
 inline void DaviArray<CDaviRCPtr<CUnkSelfDeleting> >::Free()
 {
-    CDaviRCPtr<CUnkAddItemC>* item = static_cast<CDaviRCPtr<CUnkAddItemC>*>(m_items);
-    CDaviRCPtr<CUnkAddItemC>* end = item + m_count;
-    for (; item != end; item++) {
-        item->~CDaviRCPtr<CUnkAddItemC>();
-    }
+    EndShapes(static_cast<CDaviRCPtr<CUnkAddItemC>*>(m_items), static_cast<CDaviRCPtr<CUnkAddItemC>*>(m_items) + m_count);
     operator delete(m_items);
     m_capacity = 0;
     m_count = 0;
@@ -140,8 +170,6 @@ public:
     DaviArray<CDaviRCPtr<CUnkSelfDeleting> > m_all; // 0xa0: all geometries
 };
 
-// Does not match yet: the original destroys the items of the last list through their deleting destructor, with the
-// argument 0 (0x004e353f).
 // FUNCTION: KNIGHTRIDER 0x004e34d0
 CParticleSystemType::~CParticleSystemType()
 {

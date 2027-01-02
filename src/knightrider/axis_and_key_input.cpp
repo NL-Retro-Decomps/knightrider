@@ -61,7 +61,7 @@ public:
     bool m_shift; // 0x184
 };
 
-// Does not match yet: the static layout does not pair and the end uses other registers.
+// Does not match yet, only because the static layout (0x0065b50c) does not pair.
 // FUNCTION: KNIGHTRIDER 0x004c8bc0
 char CUnkKeyboard::Unk0x004c8bc0(int p_key)
 {
@@ -79,5 +79,5 @@ char CUnkKeyboard::Unk0x004c8bc0(int p_key)
     int character;
     int count = IMPORT_CALL(int(__stdcall*)(UINT, UINT, const BYTE*, LPWORD, UINT, HKL))(
         key, code, g_unk0x0065b408, reinterpret_cast<LPWORD>(&character), 0, s_layout);
-    return count > 0 ? character : 0;
+    return count > 0 ? static_cast<char>(character) : static_cast<char>(0);
 }
