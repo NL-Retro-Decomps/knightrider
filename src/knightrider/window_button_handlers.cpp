@@ -328,41 +328,6 @@ struct CUnkTextHolder {
     CUnkStringValue m_text; // 0x628
 };
 
-// Does not match yet: the original inlines the control casts and calls IsKindOf in the first six.
-// FUNCTION: KNIGHTRIDER 0x0041b9c0
-void CUnkButtonForm::On0x0041b9c0(void* p_sender)
-{
-    CUnkShownSetup* setup = reinterpret_cast<CUnkShownSetup*>(Pointer(0x360));
-    CUnkShownMissionRow* row =
-        static_cast<CUnkShownMissionRow*>(setup->m_missions->Row(setup->m_mission));
-    DaviString heading("Zwei bier");
-    CUnk0x00530cd0* nameNumber = row->m_unk0x48;
-    DaviString name(LanguageTexts()->Unk0x004de250(nameNumber->Unk0x00530cd0()));
-    CUnk0x00530cd0* thirdNumber = row->m_unk0x54;
-    DaviString third(LanguageTexts()->Unk0x004de250(thirdNumber->Unk0x00530cd0()));
-    CUnk0x00530cd0* secondNumber = row->m_unk0x4c;
-    DaviString second(LanguageTexts()->Unk0x004de250(secondNumber->Unk0x00530cd0()));
-    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2b4)))->m_text.Unk0x0043b5f0(name);
-    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8)))->m_text.Unk0x0043b5f0(third);
-    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2dc)))->m_text.Unk0x0043b5f0(second);
-    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2b4))->Unk0x0049b0e0();
-    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8))->Unk0x0049b0e0();
-    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2dc))->Unk0x0049b0e0();
-    switch (reinterpret_cast<CUnkShownSetup*>(Pointer(0x360))->m_language) {
-    case 0:
-    case 1:
-    case 3:
-        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)), DaviString(g_unk0x00631d74));
-        break;
-    case 2:
-        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)), DaviString(g_unk0x00631d78));
-        break;
-    }
-    if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c))) {
-        reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)))->Unk0x8c(true);
-    }
-}
-
 // FUNCTION: KNIGHTRIDER 0x0041bdd0
 void CUnkButtonForm::On0x0041bdd0(void* p_sender)
 {
