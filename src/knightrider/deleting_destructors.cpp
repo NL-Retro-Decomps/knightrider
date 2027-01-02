@@ -1097,7 +1097,7 @@ class CEffectParticle : public CDaviObjectVirtual {
 public:
     CEffectParticle(int p_first, int p_second);
     virtual ~CEffectParticle();
-    void Unk0x004f2f70(int p_first, int p_second);
+    void Unk0x004f2f70(int p_first, int p_second); // particle_starting.cpp
 
     int m_unk0x04;
     char m_unk0x08[0x7c];
@@ -1105,11 +1105,6 @@ public:
     CDaviRCPtr<CDaviRC> m_unk0x88;
     CDaviRCPtr<CDaviRC> m_unk0x8c;
 };
-
-// STUB: KNIGHTRIDER 0x004f2f70
-void CEffectParticle::Unk0x004f2f70(int p_first, int p_second)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x004f2e70
 CEffectParticle::CEffectParticle(int p_first, int p_second) : m_unk0x04(0)

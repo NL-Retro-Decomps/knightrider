@@ -5516,13 +5516,6 @@ public:
     int m_tag; // 0x10
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f5e90
-void CUnkTaggedWorker::Unk0x004f5e90(int p_a, int p_b, int p_c, int p_d)
-{
-}
-#pragma auto_inline(on)
-
 class CUnkWorkers {
 public:
     void Unk0x004f7810(int p_tag, int p_a, int p_b, int p_c, int p_d);
@@ -6475,13 +6468,6 @@ class CUnkTreeNode {
 public:
     void Unk0x004b7a60(); // leaf_methods_ten.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f48f0
-void CUnkSteppedEffect::Unk0x004f48f0(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004f4d10
 void CUnkSteppedEffect::Unk0x004f4d10(int p_unk)
