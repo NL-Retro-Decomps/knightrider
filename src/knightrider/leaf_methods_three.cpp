@@ -1726,7 +1726,7 @@ void Unk0x004f0340(void* p_target, float p_value); // effect_updates.cpp
 class CUnkPitched {
 public:
     void Unk0x00529e10(float p_pitch);
-    void Unk0x00529a30();
+    void Unk0x00529a30(); // dedicated_fade_properties.cpp
     void* Sound() const { return m_hasSound ? m_sound : 0; }
 
     char m_unk0x00[0x94];
@@ -1736,13 +1736,6 @@ public:
     char m_unk0x9c[0x120 - 0x9c];
     float m_pitch; // 0x120
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00529a30
-void CUnkPitched::Unk0x00529a30()
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00529e10
 void CUnkPitched::Unk0x00529e10(float p_pitch)
