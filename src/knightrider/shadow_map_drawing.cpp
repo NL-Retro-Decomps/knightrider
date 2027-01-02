@@ -43,24 +43,35 @@ struct CUnkPoint3 {
 
     float m_x; // 0x00
     float m_y; // 0x04
+    float Dot(const CUnkPoint3& p_other) const
+    {
+        return m_x * p_other.m_x + m_y * p_other.m_y + m_z * p_other.m_z;
+    }
+
     float m_z; // 0x08
 };
 
 // A point that the original makes with a call of the constructor.
 #define MADE_POINT(p_x, p_y, p_z) reinterpret_cast<const CUnkPoint3&>(CUnkThree(p_x, p_y, p_z))
 
-inline CUnkPoint3 Difference(const CUnkPoint3& p_first, const CUnkPoint3& p_second)
+__forceinline CUnkPoint3 Difference(const CUnkPoint3& p_first, const CUnkPoint3& p_second)
 {
     return MADE_POINT(p_first.m_x - p_second.m_x, p_first.m_y - p_second.m_y, p_first.m_z - p_second.m_z);
 }
 
 // The order of the terms was found by searching.
-inline CUnkPoint3 Sum(const CUnkPoint3& p_first, const CUnkPoint3& p_second)
+__forceinline CUnkPoint3 Sum(const CUnkPoint3& p_first, const CUnkPoint3& p_second)
 {
     return MADE_POINT(p_first.m_x + p_second.m_x, p_second.m_y + p_first.m_y, p_second.m_z + p_first.m_z);
 }
 
-inline CUnkPoint3 Scaled(const CUnkPoint3& p_point, float p_scale)
+// The same with its terms in the plain order, which 0x006046b0 needs.
+__forceinline CUnkPoint3 Total(const CUnkPoint3& p_first, const CUnkPoint3& p_second)
+{
+    return MADE_POINT(p_first.m_x + p_second.m_x, p_first.m_y + p_second.m_y, p_first.m_z + p_second.m_z);
+}
+
+__forceinline CUnkPoint3 Scaled(const CUnkPoint3& p_point, float p_scale)
 {
     return MADE_POINT(p_point.m_x * p_scale, p_point.m_y * p_scale, p_point.m_z * p_scale);
 }
@@ -167,6 +178,38 @@ public:
     void Unk0x004bf8f0(bool p_set, unsigned char p_bit); // lazy_properties.cpp: sets or clears a flag
 };
 
+class CUnkShadowGeometry;
+
+// A node that others can hang below.
+class CUnkShadowGroup {
+public:
+    virtual void v00(), v04(), v08(), v0c(), v10(), v14(), v18(), v1c(), v20(), v24(), v28(), v2c(), v30(), v34(), v38();
+    virtual void v3c(), v40(), v44(), v48(), v4c(), v50(), v54(), v58(), v5c(), v60(), v64(), v68(), v6c(), v70(), v74();
+    virtual void v78(), v7c(), v80(), v84(), v88(), v8c(), v90(), v94(), v98();
+    virtual void Attach(CUnkShadowGroup* p_child, bool p_first); // vtable+0x9c
+
+    void Update() { reinterpret_cast<CUnkSceneNode*>(this)->Unk0x0056af70(0.0f, true); }
+
+    char m_unk0x04[0x18 - 0x04];
+    CUnkShadowGroup* m_parent; // 0x18
+};
+
+// LIKELY the engine's data of a shape: the points and what changed in them.
+struct CUnkShapeData {
+    char m_unk0x00[0x1c];
+    CUnkPoint3* m_points; // 0x1c
+    char m_unk0x20[0x2e - 0x20];
+    unsigned short m_changes; // 0x2e
+};
+
+// The square that the picture of the shadow is on.
+struct CUnkShadowSquare {
+    void Update() { reinterpret_cast<CUnkSceneNode*>(this)->Unk0x0056af70(0.0f, true); }
+
+    char m_unk0x00[0xe8];
+    CUnkShapeData* m_data; // 0xe8
+};
+
 // The object that throws the shadow.
 struct CUnkShadowThrower {
     void SetHidden(bool p_hidden)
@@ -183,7 +226,8 @@ struct CUnkShadowThrower {
 
     char m_unk0x00[0x14];
     unsigned short m_flags; // 0x14
-    char m_unk0x16[0x1c - 0x16];
+    char m_unk0x16[0x18 - 0x16];
+    CUnkShadowGroup* m_parent; // 0x18
     CUnkPoint3 m_centre; // 0x1c: of the ball around it
     float m_radius;      // 0x28
     char m_unk0x2c[0x84 - 0x2c];
@@ -437,9 +481,12 @@ public:
     CUnkPoint3 m_light;         // 0x20: where the light is
     CUnkShadowThrower* m_target; // 0x2c
     CUnkShadowCasterHolder* m_holder; // 0x30
-    char m_unk0x34[0x4c - 0x34];
+    char m_unk0x34[0x38 - 0x34];
+    CUnkPlane m_ground; // 0x38: LIKELY what the shadow falls on
+    char m_unk0x48[0x4c - 0x48];
     CUnkShadowEffect* m_effect; // 0x4c
-    char m_unk0x50[0x58 - 0x50];
+    CUnkShadowSquare* m_square; // 0x50
+    CUnkShadowGroup* m_group;   // 0x54: LIKELY holds the square
     CUnkShadowPicture* m_picture; // 0x58
     char m_unk0x5c[0x9c - 0x5c];
     bool m_drawn;             // 0x9c: the picture is drawn with a camera
@@ -540,6 +587,46 @@ void CDaviNiRealDynamicShadowMap::Unk0x006043d0()
     }
     // The bits of 100.0f: trivial_methods.cpp describes the value as an int.
     reinterpret_cast<CUnk0x004b6ed0*>(m_points)->Unk0x004b6ed0(0x42c80000);
+}
+
+// Draws the picture, and lays the four corners of the square for it on the ground, where the light throws them.
+// Does not match yet: an effective match only.
+// FUNCTION: KNIGHTRIDER 0x006046b0
+void CDaviNiRealDynamicShadowMap::Unk0x006046b0()
+{
+    Unk0x00604000();
+    if (m_drawn) {
+        Unk0x00604d80();
+    }
+    else {
+        reinterpret_cast<CUnkPaintedSurface*>(this)->Unk0x00605140();
+    }
+    const CUnkPoint3& middle = Difference(m_target->m_centre, Scaled(m_away.m_normal, m_target->Radius()));
+    if (!m_spreads) {
+        CUnkPoint3 corners[4];
+        corners[0] = Total(Difference(middle, Scaled(m_across.m_normal, m_size)), Scaled(m_along.m_normal, m_size));
+        corners[1] = Difference(Difference(middle, Scaled(m_across.m_normal, m_size)), Scaled(m_along.m_normal, m_size));
+        corners[2] = Total(Total(Scaled(m_across.m_normal, m_size), middle), Scaled(m_along.m_normal, m_size));
+        corners[3] = Difference(Total(Scaled(m_across.m_normal, m_size), middle), Scaled(m_along.m_normal, m_size));
+        CUnkPoint3* points = m_square->m_data->m_points;
+        float scale = 1.0f / m_ground.m_normal.Dot(m_away.m_normal);
+        for (int i = 0; i < 4; i++) {
+            float way = m_ground.m_along;
+            way -= corners[i].Dot(m_ground.m_normal);
+            way *= scale;
+            points[i] = Total(Total(corners[i], Scaled(m_away.m_normal, way)), Scaled(m_ground.m_normal, 0.1f));
+        }
+    }
+    CUnkShadowGroup* top = m_target->m_parent;
+    while (top->m_parent) {
+        top = top->m_parent;
+    }
+    if (m_group->m_parent != top) {
+        top->Attach(m_group, false);
+        top->Update();
+    }
+    m_square->m_data->m_changes = 0xffff;
+    m_square->Update();
 }
 
 // Draws the object in the picture with a camera. The camera stands 65535 from the middle of the object, on the side that
