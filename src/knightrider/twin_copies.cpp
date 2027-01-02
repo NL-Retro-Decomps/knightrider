@@ -167,12 +167,12 @@ public:
     void Unk0x0054a4d0(int p_value);
     void Unk0x0054a4f0(int p_value);
 
-    void Start(int p_state, const float& p_target)
+    void Start(int p_state, float p_target)
     {
         m_unk0x308 = p_state;
         m_unk0x2f4 = p_target;
-        m_unk0x2fc = 1.0f;
         m_unk0x2f8 = g_unk0x00613b5c;
+        m_unk0x2fc = 1.0f;
         m_unk0x300 = true;
     }
 
