@@ -36,9 +36,8 @@ public:
     void Slide(int p_value)
     {
         if (Ask(p_value)) {
-            int old = m_wanted;
+            m_old = m_wanted;
             m_wanted = p_value;
-            m_old = old;
         }
         Show(p_value);
     }
