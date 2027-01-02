@@ -2126,15 +2126,7 @@ CUnkTaggedPlace* Unk0x004b4230(CUnkTaggedPlace* p_from, CUnkTaggedPlace* p_end, 
 // DaviArray<CDaviRCPtr<CUnkFreedItem> >::Reserve
 template class DaviArray<CDaviRCPtr<CUnkFreedItem> >;
 
-float Unk0x004ab940(int* p_first, int* p_second, int* p_third);
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ab940
-float Unk0x004ab940(int* p_first, int* p_second, int* p_third)
-{
-    return 0.0f;
-}
-#pragma auto_inline(on)
+float Unk0x004ab940(int* p_first, int* p_second, int* p_third); // corner_radius.cpp
 
 struct CUnkPlaced {
     char m_unk0x00[0x24];
@@ -3666,11 +3658,6 @@ void* CUnkEngineUser::Unk0x0050e040(void* p_owner)
         !(*reinterpret_cast<CUnk0x005323b0**>(static_cast<CUnkEngineOwner*>(p_owner)->m_unk0x0c + 0x58))->Unk0x005323b0());
 }
 
-// STUB: KNIGHTRIDER 0x0051adf0
-void CUnkEngineUser::Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, bool p_a, float p_volume, float p_pitch,
-                                   float p_range, int p_b)
-{
-}
 #pragma auto_inline(on)
 
 class CUnkHornSounds {
