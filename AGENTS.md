@@ -62,6 +62,7 @@ Others, and their assistants, work on this at the same time. [docs/CLAIMS.md](do
 python3 -I tools/claim.py list           # who is working on what
 tools/setup.sh                           # what is missing on this computer
 tools/check.sh                           # build, compare, progress
+python3 -I tools/near_misses.py          # almost matching functions, grouped by what differs
 tools/lint.sh                            # what CI checks
 tools/reccmp.sh --verbose 0x4821e0       # how one function differs
 .venv/bin/python -I tools/analysis/disasm.py "orig/Knight Rider.exe" 0x4821e0

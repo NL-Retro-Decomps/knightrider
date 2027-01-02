@@ -48,6 +48,20 @@ A line with `-` is the original, a line with `+` is ours. Our build links with `
 - When the instructions are right but the shape is not, try another form of the same source. [COMPILER.md](COMPILER.md) lists what helped.
 - A function that calls Windows cannot reach 100% yet ([open questions](research/open-questions.md)).
 
+## Almost a match
+
+```sh
+python3 -I tools/near_misses.py             # after tools/check.sh
+python3 -I tools/near_misses.py Search      # only the groups with this name or address
+```
+
+It groups the functions that are written and do not match yet, to find the ones with one cause. Look here before you try spellings on a single function:
+
+- **The same difference:** solve one, and try the same on the others.
+- **The same variable in the difference:** its type, or an inline function around it, can be wrong.
+- **Only the stack or a jump differs:** that is a real difference, such as another variable. With other registers it mostly follows from them.
+- **Many with the same score:** look at the compiler options and at `reccmp` itself. In Vakantie Racer, 72 functions stood at 85.7% because `reccmp` did not pair a small function they all used. One fix there gave 144 matches.
+
 ## What the build and the other checks report
 
 - **`N unresolved externals`.** The linker found calls to functions that nobody has written yet, such as `WinMain` and the constructors of `NiFile` and `PackedText`. The number goes up and down as the work goes on. It is not an error.
