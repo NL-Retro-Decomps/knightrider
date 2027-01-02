@@ -200,7 +200,6 @@ public:
     CUnkPosition Unk0x004cc050() const;
 };
 
-extern const float g_unk0x0060e420; // 1.0
 extern const float g_unk0x0060f548; // 10.0
 
 class CUnkShading {
@@ -226,7 +225,7 @@ void CUnkShading::Unk0x00508850(void* p_object)
         brightness = 0.1f;
     }
     else if (facing > 250.0f) {
-        brightness = g_unk0x0060e420;
+        brightness = 1.0f;
     }
     else {
         brightness = (facing - g_unk0x0060f548) * 0.0037499999f + 0.1f;

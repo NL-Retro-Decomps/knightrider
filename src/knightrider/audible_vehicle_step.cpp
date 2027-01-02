@@ -2,8 +2,6 @@
 
 #include "audible_vehicle.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // GLOBAL: KNIGHTRIDER 0x0065bce0
 int g_unk0x0065bce0; // how many sounds of collisions there are now, of all vehicles
 
@@ -61,7 +59,7 @@ inline void CAudibleVehicleSkid::SetLevel(float p_level)
     if (m_level < 0.0f) {
         m_level = 0.0f;
     }
-    if (m_level > g_unk0x0060e420) {
+    if (m_level > 1.0f) {
         m_level = 1.0f;
     }
 }

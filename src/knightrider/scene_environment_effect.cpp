@@ -8,8 +8,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CLeaf0x004023f0 {
 public:
     float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
@@ -72,7 +70,7 @@ CUnkPoint3 CUnkPoint3::Unk0x0048f7c0(const CUnkPoint3& p_other) const
         m_x * p_other.m_y - m_y * p_other.m_x);
     float length = (float) sqrt(cross.Dot(cross));
     if (length > 0.000001f) {
-        return cross * (g_unk0x0060e420 / length);
+        return cross * (1.0f / length);
     }
     return CUnkPoint3(0.0f, 0.0f, 0.0f);
 }
@@ -135,7 +133,7 @@ inline void Normalize(CUnkPoint3& p_way)
 {
     float length = p_way.Length();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_way.m_x *= scale;
         float y = p_way.m_y;
         p_way.m_y = y * scale;

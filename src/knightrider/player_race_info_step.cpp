@@ -3,8 +3,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVector {
     CUnkVector() {}
     CUnkVector(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -14,7 +12,7 @@ struct CUnkVector {
     {
         float length = (float) sqrt(m_x * m_x + m_y * m_y + m_z * m_z);
         if (length > 1e-06f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;

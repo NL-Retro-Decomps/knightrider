@@ -6,9 +6,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
-
 struct CUnkVector3 {
     CUnkVector3() {}
     CUnkVector3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -58,7 +55,7 @@ CUnkBall Unk0x004ed650(const CUnkVector3& p_from, const CUnkVector3& p_to)
     CUnkVector3 centre = (p_from + p_to) * 0.5f;
     float radius = (p_from - p_to).Length() * 0.5f;
     float tenth = radius;
-    tenth *= g_unk0x0060f730;
+    tenth /= 10.0f;
     float room = Larger(tenth, 50.0f);
     return CUnkBall(centre, radius + room);
 }
@@ -104,7 +101,7 @@ CUnkVector3 CEffectParticleLaunchPad::Unk0x004f1730()
     if (m_time > 0.0f) {
         CUnkVector3 now = m_now.m_place;
         CUnkVector3 before = m_before.m_place;
-        return (now - before) * (g_unk0x0060e420 / m_time);
+        return (now - before) * (1.0f / m_time);
     }
     return reinterpret_cast<const CUnkVector3&>(g_unk0x0065ce60);
 }

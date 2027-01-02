@@ -67,7 +67,6 @@ public:
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
-extern const float g_unk0x0060e420;
 
 // GLOBAL: KNIGHTRIDER 0x00633238
 // ??_R0?AVCDaviGameObjectType@@@8
@@ -148,7 +147,7 @@ void CUnkMovieSequence::Unk0x00432220(CUnkFrame* p_frame)
         CMovieCameraTriggerType* type = dynamic_cast<CMovieCameraTriggerType*>(ownType);
         CUnk0x00420450* director = type->m_director;
         director->Unk0x00420450(reinterpret_cast<CUnk0x00431ab0*>(type)->Unk0x00431ab0());
-        Unk0x004321f0(p_frame, g_unk0x0060e420 / Rate(p_frame));
+        Unk0x004321f0(p_frame, 1.0f / Rate(p_frame));
         m_running = false;
         m_elapsed = 0;
         int effects = type->m_slowEffects - 1;

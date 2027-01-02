@@ -1,10 +1,8 @@
 // How a controller picks the gear, and brakes before it goes the other way. SetBrake and
 // the like are named after vehicle_controller_strategy.h; all names are ours.
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x0060f548; // float_constants.cpp: 10.0
 extern const float g_unk0x0060f610; // leaf_getters_50.cpp: 0.2777778, from km/h to m/s
-extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
 
 int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
 
@@ -71,8 +69,8 @@ void CUnkGearShifter::Unk0x00433180(int p_gear, float p_difference, int p_time)
     float difference = 0.0f;
     if (Unk0x004c5070(speed, wanted - g_unk0x0060f548, 0.0f, &difference) >= 0) {
         float less = difference;
-        less *= g_unk0x0060f730;
-        float gas = (g_unk0x0060e420 - less) * m_gas;
+        less /= 10.0f;
+        float gas = (1.0f - less) * m_gas;
         if (gas < 0.0f) {
             gas = 0.0f;
         }

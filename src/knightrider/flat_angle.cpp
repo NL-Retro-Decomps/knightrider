@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 static inline float Square(float p_value)
 {
     return p_value * p_value;
@@ -18,7 +16,7 @@ struct CUnkFlatDirection {
     {
         float length = (float) sqrt(Square(m_x) + Square(m_y));
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x = m_x * scale;
             m_y = m_y * scale;
         }

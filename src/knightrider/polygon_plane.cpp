@@ -4,8 +4,6 @@
 #include <math.h>
 #include <string.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // The locals for the third values are LIKELY not the original's: with them the floating-point stack is used as there.
 struct CUnkTriple3 {
     float m_x;
@@ -45,7 +43,7 @@ struct CUnkTriple3 {
     {
         float length = Length();
         if (length > 0.000001f) {
-            *this = *this * (g_unk0x0060e420 / length);
+            *this = *this * (1.0f / length);
         }
         else {
             *this = CUnkTriple3(0.0f, 0.0f, 0.0f);

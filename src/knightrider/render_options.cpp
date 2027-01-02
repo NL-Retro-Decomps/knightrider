@@ -5,8 +5,6 @@
 
 int Unk0x00484500();
 
-extern const float g_unk0x0060e420;
-
 class CUnk0x004dd880 {
 public:
     float Unk0x004dd880(int p_unk);
@@ -115,7 +113,7 @@ void CUnk0x0041fd10::Unk0x0041fd10(CDaviSettingList* p_list)
     if (m_intensity < 0.0f) {
         m_intensity = 0.0f;
     }
-    if (m_intensity > g_unk0x0060e420) {
+    if (m_intensity > 1.0f) {
         m_intensity = 1.0f;
     }
 }

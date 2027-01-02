@@ -42,7 +42,8 @@ static inline CUnkThree Sum(const CUnkTriple3& a, const CUnkTriple3& b)
 // waypoint that is taken, 0x00520e90 then overwrites two of the lamps: the headlight gets m_unk0x2dc, which makes it
 // flash, and the brake light gets 1. Otherwise m_unk0x2de (horn or headlight) is drawn again at each step.
 // Found by searching: the order of the terms of side and ahead, the two steps of more, the casts of the results of Sum and
-// Between (not their conversion), and that link is a variable.
+// Between (not their conversion), that link is a variable, and that drive is a reference: the original stores m_unk0x2c4
+// and reads it again for the brake light; without the reference the compiler keeps the number on the floating-point stack.
 // FUNCTION: KNIGHTRIDER 0x00520f60
 void CAICheapTrafficVehicle::Unk0x00520f60(CUnkTrafficTick* p_tick)
 {
@@ -71,7 +72,7 @@ void CAICheapTrafficVehicle::Unk0x00520f60(CUnkTrafficTick* p_tick)
             CUnkTriple3 end = after->m_place;
             CUnkTriple3 back = to - end;
             float part = (to - m_place).Length() / (from - to).Length();
-            part = Clamp(part, 0.0f, g_unk0x0060e420);
+            part = Clamp(part, 0.0f, 1.0f);
             to = reinterpret_cast<const CUnkTriple3&>(Sum(back * part, end));
         }
         CUnkTriple3 way = reinterpret_cast<const CUnkTriple3&>(Between(to, m_place));
@@ -84,7 +85,7 @@ void CAICheapTrafficVehicle::Unk0x00520f60(CUnkTrafficTick* p_tick)
         float ahead = turn.m_entry[1][1] * way.m_y + turn.m_entry[2][1] * way.m_z + turn.m_entry[0][1] * way.m_x;
         if (ahead < 0.0f) {
             // The way is behind the vehicle: full steering.
-            m_unk0x2c8 = m_unk0x2c8 < 0.0f ? -1.0f : g_unk0x0060e420;
+            m_unk0x2c8 = m_unk0x2c8 < 0.0f ? -1.0f : 1.0f;
         }
     }
     if (speed > m_unk0x2c0) {
@@ -112,12 +113,13 @@ void CAICheapTrafficVehicle::Unk0x00520f60(CUnkTrafficTick* p_tick)
     }
     float more = speed;
     more -= m_localMotion.m_y;
-    m_unk0x2c4 = more / (static_cast<float>(fabs(speed)) + g_unk0x0060e420);
-    m_unk0x2c4 = Clamp(m_unk0x2c4, -1.0f, g_unk0x0060e420);
-    m_unk0x2c8 = Clamp(m_unk0x2c8, -1.0f, g_unk0x0060e420);
+    m_unk0x2c4 = more / (static_cast<float>(fabs(speed)) + 1.0f);
+    m_unk0x2c4 = Clamp(m_unk0x2c4, -1.0f, 1.0f);
+    m_unk0x2c8 = Clamp(m_unk0x2c8, -1.0f, 1.0f);
     // A quirk of the original: the brake light was put out above, so it is never 1 here.
     if (lamps->m_brakelight != 1) {
-        lamps->m_brakelight = Lamp(m_unk0x2c4 < 0.01f);
+        const float& drive = m_unk0x2c4;
+        lamps->m_brakelight = Lamp(drive < 0.01f);
     }
     if (m_unk0x2dd) {
         reinterpret_cast<CUnkBlinker*>(this)->Unk0x00520e90(*reinterpret_cast<CUnkBlinkStep*>(p_tick));

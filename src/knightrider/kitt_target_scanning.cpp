@@ -7,8 +7,6 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
 
 struct CUnkTriple3 {
@@ -275,7 +273,7 @@ void CKittVehicle::Unk0x0042f930(CUnkTuneEvent* p_event)
             if (current < targets->m_count) {
                 targets->m_items[current]->m_progress = m_progress;
             }
-            if (m_progress >= g_unk0x0060e420) {
+            if (m_progress >= 1.0f) {
                 Tunes()->Unk0x0042f890(p_event, mission);
                 m_scanTarget = current;
                 m_scanState = ScanState_Done;

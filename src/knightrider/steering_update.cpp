@@ -3,7 +3,6 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420; // 1.0
 extern unsigned short g_unk0x006133fe;
 
 int Unk0x00484500(); // the application
@@ -67,10 +66,10 @@ void CUnkSteeredObject::Unk0x004a0690(void* p_unk)
             ->Unk0x004c9320(&first, &second);
     }
     if (m_left) {
-        m_left->Unk0x0056af70((first + g_unk0x0060e420) * (1.0f / 60.0f), true);
+        m_left->Unk0x0056af70((first + 1.0f) * (1.0f / 60.0f), true);
     }
     if (m_right) {
-        m_right->Unk0x0056af70((g_unk0x0060e420 - second) * (1.0f / 60.0f), true);
+        m_right->Unk0x0056af70((1.0f - second) * (1.0f / 60.0f), true);
     }
     Body()->Unk0x00490e50(p_unk);
     reinterpret_cast<CDaviGameObjectGraphicalVehicle*>(this)->Unk0x004b74a0(p_unk);

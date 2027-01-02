@@ -2,7 +2,6 @@
 // names are ours.
 
 extern const float g_unk0x00613b5c; // -1.0f
-extern const float g_unk0x0060e420; // 1.0f
 
 class CUnkMarker {
 public:
@@ -108,7 +107,7 @@ void CDaviGameObjectSkidMark::Unk0x00501340(const float* p_time)
                 scale = left * 1.4285715f;
             }
             else {
-                scale = g_unk0x0060e420 / (before * 1.4285715f) * (left * 1.4285715f);
+                scale = 1.0f / (before * 1.4285715f) * (left * 1.4285715f);
             }
             for (int i = 0; i < m_colorCount; i++) {
                 colors[i].m_alpha *= scale;

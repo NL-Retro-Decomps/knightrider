@@ -14,8 +14,6 @@ struct CUnkVector3 {
     float z;
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CUnkSeparatedText {
 public:
     CUnkSeparatedText(const DaviString& p_text); // sibling_shapes.cpp
@@ -146,8 +144,8 @@ void CUnkBrakedCar::Unk0x004ce370()
                 force = m_rear;
             }
             force /= g_unk0x00613528;
-            if (force > g_unk0x0060e420) {
-                force = g_unk0x0060e420;
+            if (force > 1.0f) {
+                force = 1.0f;
             }
             float slip = static_cast<float>(fabs(m_slip[i])) * 0.5f;
             m_noise[i] = slip + force * 0.5f;
@@ -348,7 +346,7 @@ void CUnkSuspension::Unk0x00507680(CUnkSuspensionPart* p_part, const CUnkSuspens
     m_unk0x40.y = m_unk0x40.x + m_unk0x40.y + place.z;
     m_unk0x40.z = place.z + m_unk0x40.x - m_unk0x40.z;
     p_part->m_unk0x5c = static_cast<float>(fabs(p_state->m_unk0x18));
-    m_unk0x4c = g_unk0x0060e420 / p_state->m_unk0x1c;
+    m_unk0x4c = 1.0f / p_state->m_unk0x1c;
 }
 
 class CUnkEngineVector {

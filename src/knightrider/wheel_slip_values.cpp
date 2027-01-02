@@ -2,8 +2,6 @@
 
 int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
 
-extern const float g_unk0x0060e420; // 1
-
 class CUnkSpinningWheel {
 public:
     virtual void V00();
@@ -47,7 +45,7 @@ void CUnkWheelMonitor::Unk0x004ce290()
                 m_slip[i] = 0;
             }
             else {
-                difference = difference > 5.0f ? g_unk0x0060e420 : difference * 0.2f;
+                difference = difference > 5.0f ? 1.0f : difference * 0.2f;
                 m_slip[i] = side > 0 ? -difference : difference;
             }
         }

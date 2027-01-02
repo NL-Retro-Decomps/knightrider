@@ -4,8 +4,6 @@
 #include "effect_animation_controller.h"
 #include "effect_node_controller.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // Moves the time of the animation on, as its type says. It stops at an end, or starts again when it is looped. Gives
 // whether the time is to be shown, which it always is, also for an animation that stands still.
 static inline int StepTime(CEffectAnimationController* p_effect, float p_passed, float p_frequency)
@@ -56,7 +54,7 @@ static inline int MoveTime(CEffectAnimationController* p_effect, float p_passed,
             return 0;
         }
         float left = p_effect->m_countdown.m_left;
-        left = g_unk0x0060e420 - left;
+        left = 1.0f - left;
         p_passed *= left;
     }
     if (p_passed > 0.0f) {

@@ -4,8 +4,6 @@
 
 #include "davi_array.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
 
 struct CUnkTriple3 {
@@ -180,7 +178,7 @@ void CKittVehicle::Unk0x00430e40()
     if (!vizMgr) {
         return;
     }
-    float scale = g_unk0x0060e420 / m_level->m_scale->m_unitsPerMeter;
+    float scale = 1.0f / m_level->m_scale->m_unitsPerMeter;
     CUnkShownWheels* wheels = &m_graphics->m_wheels;
     const CUnkFollowState* state = m_groundState;
     int count = wheels->m_count;

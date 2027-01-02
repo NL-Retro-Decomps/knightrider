@@ -11,8 +11,6 @@ CDaviRCPtr<CDaviRC>* Unk0x004c9460(
     CDaviRCPtr<CDaviRC>* p_last,
     CDaviRCPtr<CDaviRC>* p_to); // leaf_methods_twelve.cpp
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkNumberedA : public CDaviRC {
 public:
     float Unk0x004c7780(float p_value);
@@ -196,12 +194,12 @@ void CDaviJoystickDevice::Unk0x004c7b20()
 {
     CUnkStickAxes* stick = reinterpret_cast<CUnkStickAxes*>(this);
     float halfX = static_cast<float>((stick->m_maxX - stick->m_minX) / 2);
-    float x = stick->m_rawX / halfX - g_unk0x0060e420;
+    float x = stick->m_rawX / halfX - 1.0f;
     stick->m_x = x;
     float halfY = static_cast<float>((stick->m_maxY - stick->m_minY) / 2);
-    stick->m_y = g_unk0x0060e420 - stick->m_rawY / halfY;
+    stick->m_y = 1.0f - stick->m_rawY / halfY;
     float halfZ = static_cast<float>((stick->m_maxZ - stick->m_minZ) / 2);
-    stick->m_z = stick->m_rawZ / halfZ - g_unk0x0060e420;
+    stick->m_z = stick->m_rawZ / halfZ - 1.0f;
     CUnk0x004c7ad0* curve = reinterpret_cast<CUnk0x004c7ad0*>(this);
     stick->m_x = curve->Unk0x004c7ad0(x);
     stick->m_y = curve->Unk0x004c7ad0(stick->m_y);

@@ -33,7 +33,6 @@ inline CDaviRCPtr<CDaviIniFile>::~CDaviRCPtr()
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x0060e3cc; // float_constants.cpp: 0.0
 extern float g_unk0x0065cca0;       // corona_quad_sizing.cpp: LIKELY pi
 
@@ -146,7 +145,7 @@ inline void Normalize(CUnkPoint3& p_way)
 {
     float length = p_way.Length();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_way.m_x *= scale;
         float y = p_way.m_y;
         p_way.m_y = y * scale;
@@ -332,11 +331,11 @@ void CUnkChunkSystem::Unk0x004ab0b0(CUnkCamera* p_camera)
     way.m_y = p_camera->m_turn.m_entry[1][0];
     way.m_z = 0.0f;
     if (way.m_x < 0.0001f && way.m_x > -0.0001f && way.m_y < 0.0001f && way.m_y > -0.0001f) {
-        way.m_x = g_unk0x0060e420;
+        way.m_x = 1.0f;
     }
     float length = (float) sqrt(way.Squares());
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         way.m_x *= scale;
         way.m_y *= scale;
         way.m_z *= scale;
@@ -348,7 +347,7 @@ void CUnkChunkSystem::Unk0x004ab0b0(CUnkCamera* p_camera)
     }
     CUnkPoint3 upright;
     m_turn.GetColumn(0, upright);
-    float along = upright.Dot(way) + g_unk0x0060e420;
+    float along = upright.Dot(way) + 1.0f;
     if (along < 0.0f) {
         along = 0.0f;
     }

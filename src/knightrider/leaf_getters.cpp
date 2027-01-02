@@ -5,8 +5,6 @@
 // GLOBAL: KNIGHTRIDER 0x0065cc70
 int g_unk0x0065cc70;
 
-extern const float g_unk0x0060e420;
-
 class NiProperty {
 public:
     void* Unk0x00403e00();
@@ -128,7 +126,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00428880
 float CSkiModeController::Unk0x00428880()
 {
-    return g_unk0x0060e420;
+    return 1.0f;
 }
 
 class CUnk0x004ca620 { // name guessed

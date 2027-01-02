@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVector3 {
     CUnkVector3() {}
     CUnkVector3(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
@@ -14,7 +12,7 @@ struct CUnkVector3 {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float by = g_unk0x0060e420 / length;
+            float by = 1.0f / length;
             x *= by;
             y *= by;
             z *= by;

@@ -8,8 +8,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CLeaf0x0051a6b0 {
 public:
     // leaf_getters_100b.cpp: the acceleration that changes the first speed to the second over a distance
@@ -88,7 +86,7 @@ inline void Level(CUnkVector& p_vector)
 {
     float length = static_cast<float>(sqrt(Y(p_vector) * Y(p_vector) + X(p_vector) * X(p_vector)));
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_vector.m_x *= scale;
         p_vector.m_y *= scale;
     }

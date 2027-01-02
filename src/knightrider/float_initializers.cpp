@@ -8,9 +8,7 @@ extern const float g_unk0x0060e2e0;
 extern const float g_unk0x0060e2e4;
 extern const float g_unk0x0060e2e8;
 extern const float g_unk0x0060e2ec;
-extern const float g_unk0x0060e420;
 extern const float g_unk0x0060f548;
-extern const float g_unk0x0060f730;
 extern const float g_unk0x0060fe74;
 extern const float g_unk0x0060feb0;
 extern const float g_unk0x0060feb4;
@@ -254,19 +252,19 @@ float g_unk0x0065bca4 = g_unk0x0061492c + g_unk0x00614930;
 float g_unk0x0065bc64 = g_unk0x00614948 * g_unk0x00614948;
 
 // GLOBAL: KNIGHTRIDER 0x0065bc9c
-float g_unk0x0065bc9c = g_unk0x0060f730 * g_unk0x00614968;
+float g_unk0x0065bc9c = g_unk0x00614968 / 10.0f;
 
 // GLOBAL: KNIGHTRIDER 0x0065bcb4
 float g_unk0x0065bcb4 = g_unk0x0060f548 * g_unk0x00614968;
 
 // GLOBAL: KNIGHTRIDER 0x0065bc88
-float g_unk0x0065bc88 = g_unk0x0060f730 * g_unk0x0061496c;
+float g_unk0x0065bc88 = g_unk0x0061496c / 10.0f;
 
 // GLOBAL: KNIGHTRIDER 0x0065bc54
 float g_unk0x0065bc54 = g_unk0x0060f548 * g_unk0x0061496c;
 
 // GLOBAL: KNIGHTRIDER 0x0065bc94
-float g_unk0x0065bc94 = g_unk0x0060e420 / g_unk0x0061497c;
+float g_unk0x0065bc94 = 1.0f / g_unk0x0061497c;
 
 // GLOBAL: KNIGHTRIDER 0x0065bcf4
 float g_unk0x0065bcf4 = g_unk0x006153b4 * g_unk0x006153b4;

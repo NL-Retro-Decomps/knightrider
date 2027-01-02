@@ -3,8 +3,6 @@
 
 #include "ai_goal_driver.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // The goal itself: 0x005264f0 is of CAIGoalWithTarget (LIKELY: it calls slot 0x38 of its vtable).
 class CUnkSeatWish {
 public:
@@ -153,7 +151,7 @@ float CAIGoalBashByOpponent::Unk0x00523000(CUnkGoalTick* p_tick, float p_distanc
     float side = (other->m_place - body->m_place).Dot(body->m_turn.Side());
     float ahead = (other->m_place - body->m_place).Dot(body->m_turn.Ahead());
     if (ahead < m_bashRange && ahead > -m_bashRange && side > -m_sideRange && side < m_sideRange) {
-        float nearness = Unk0x004cbad0(g_unk0x0060e420 - p_distance / m_bashRange, 0.0f, 1.0f);
+        float nearness = Unk0x004cbad0(1.0f - p_distance / m_bashRange, 0.0f, 1.0f);
         int count = CountIrritation(m_driver, p_other->m_holder->m_body);
         if (count >= m_minIrritation) {
             float irritated = Unk0x004cbad0((float) ((count - m_minIrritation) / m_irritationRange), 0.0f, 1.0f);

@@ -4,8 +4,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 float Unk0x00508920(float p_value, float p_root);              // driver_and_wheel_methods.cpp: a root that keeps the sign
 float Unk0x00508960(float p_value, float p_power);             // the same file: a power that keeps the sign
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value within limits
@@ -104,7 +102,7 @@ float CHumanVehicleDriver::Unk0x00508490(const CUnkHumanStep* p_step, bool p_lef
         m_backTime = 0.0f;
         float part;
         if (m_turnsBack) {
-            part = g_unk0x0060e420;
+            part = 1.0f;
         }
         else {
             part = reinterpret_cast<CUnk0x005087f0*>(this)->Unk0x005087f0(m_turnTime);
@@ -182,7 +180,7 @@ void CHumanVehicleDriver::Unk0x005089a0(const CUnkHumanStep* p_step)
     float delta = p_step->Delta();
     // Of what the wheels still have to turn, the same part is left after the same time, in few steps or in many.
     float turned = Unk0x00508960(
-        (stick - now) * (g_unk0x0060e420 - (float) pow(g_unk0x0060e420 - part, delta * 54.245285f)) + now, power);
+        (stick - now) * (1.0f - (float) pow(1.0f - part, delta * 54.245285f)) + now, power);
     float steering = Unk0x004cbad0(turned, -1.0f, 1.0f);
     m_steering = steering;
     CVehicle* body = m_car->m_body;

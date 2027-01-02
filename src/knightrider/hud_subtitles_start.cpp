@@ -639,9 +639,6 @@ public:
 // Reads "StripSize" and makes three polygons, those that are not there yet: a strip at the top, one at the bottom, and what
 // is between them. All get the same four properties: black (LIKELY, as the colour at 0x0065c9e0), and without the two bits
 // of the blending and of the depth buffer. The camera gets all three.
-// Does not match yet: only the address of the 1.0 from which the size is taken differs, 0x0060e420 in the original. LIKELY
-// the original has a literal here too: with the constant by name the compiler loads it later. movie_camera_trigger.cpp and
-// 0x00428060 in down_force_steering.cpp have the same difference.
 // Found by trying: the category in a variable of its own, here and in the two functions below, and Get() for the strips.
 // FUNCTION: KNIGHTRIDER 0x00409b20
 void CAppCameraPropertyStaticSubtitles::Unk0x00409b20(const CUnkStepInfo* p_info)

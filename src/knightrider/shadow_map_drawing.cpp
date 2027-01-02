@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 // leaf_methods_three.cpp: 0.1 and 10000.0. The near distance of a camera is at least the first, and at least its far
 // distance divided by the second.
 extern float g_unk0x00648e3c;
@@ -112,7 +111,7 @@ inline float Normalize(CUnkPoint3& p_way)
 {
     float length = p_way.Length();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_way.m_x *= scale;
         float y = p_way.m_y;
         p_way.m_y = y * scale;
@@ -507,7 +506,7 @@ void CDaviNiRealDynamicShadowMap::Unk0x006043d0()
         texture.m_entry[1][2] = 0.0f;
         texture.m_entry[2][0] = 0.0f;
         texture.m_entry[2][1] = 0.0f;
-        texture.m_entry[2][2] = g_unk0x0060e420 / (m_distance * m_size);
+        texture.m_entry[2][2] = 1.0f / (m_distance * m_size);
         m_effect->m_textureTurn = texture;
         m_effect->m_textureMiddle = CUnkPoint3(0.5f, 0.5f, 0.0f);
     }

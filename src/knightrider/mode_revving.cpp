@@ -7,8 +7,6 @@ inline float AbsF(float p_value)
     return fabsf(p_value);
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CUnkRevvingCar {
 public:
     void Unk0x00429220(float p_first, int p_second, int p_third);
@@ -80,7 +78,7 @@ void CUnkModes::Unk0x00429290(int p_first, int p_second)
             power *= m_part;
         }
         else if (m_turning > 0.0f) {
-            power *= g_unk0x0060e420 - m_turning / m_turnTime * (g_unk0x0060e420 - m_part);
+            power *= 1.0f - m_turning / m_turnTime * (1.0f - m_part);
         }
     }
     else {

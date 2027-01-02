@@ -3,8 +3,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkTriple3 {
     CUnkTriple3() {}
     CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -41,7 +39,7 @@ struct CUnkTriple3 {
     {
         float length = static_cast<float>(sqrt(m_x * m_x + m_y * m_y + m_z * m_z));
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -58,7 +56,7 @@ struct CUnkTriple3 {
     {
         float length = LengthByDoubles();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -230,10 +228,7 @@ public:
 // Each strip goes from the newest ring back. The strips are shown from three rings on.
 // Found by trying: m_path[..] as a reference, SetScale() in two steps, the two forms of the length, and the way in which
 // the two indices are numbered.
-// Does not match yet, by two places. For up.m_x times the scaled cosine the original loads the cosine first (0x004fabe1).
-// And the 1.0 that is divided by the number of corners, before the loop over them, is g_unk0x0060e420 there (0x004fab62).
-// With that name instead of 1.0f the compiler does the division in the loop, and with the quotient in a variable of its own
-// before the loop more of the code differs.
+// Does not match yet: for up.m_x times the scaled cosine the original loads the cosine first (0x004fabe1).
 // FUNCTION: KNIGHTRIDER 0x004fa730
 void CEffectTrail::Unk0x004fa730(const CUnkStep* p_step)
 {

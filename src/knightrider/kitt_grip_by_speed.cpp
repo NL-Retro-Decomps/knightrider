@@ -1,7 +1,5 @@
 // KITT's body gets two values that follow its speed. The names are ours, except CKittVehicle (from the RTTI).
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkKittPart {
     char m_unk0x00[0x10];
     float m_unk0x10; // 0x10
@@ -72,8 +70,8 @@ void CKittVehicle::Unk0x00430040()
 {
     if (!m_unk0x3b4) {
         if (m_speed > 0.0f) {
-            float low = (g_unk0x0060e420 - m_unk0x4d0) * m_unk0xdc;
-            low = g_unk0x0060e420 - low;
+            float low = (1.0f - m_unk0x4d0) * m_unk0xdc;
+            low = 1.0f - low;
             const CUnkSpeedCurve* curve = reinterpret_cast<const CUnkSpeedCurve*>(this);
             float first = curve->Unk0x00430150(m_from, m_to, m_low, m_high);
             float second = curve->Unk0x00430150(m_from, m_to, low, 1.0f);

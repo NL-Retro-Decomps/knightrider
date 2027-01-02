@@ -7,7 +7,6 @@
 #include <math.h>
 
 extern const float g_unk0x0060e3c4; // float_constants.cpp: 10.0
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
 struct CameraTargetState;
 
@@ -191,7 +190,7 @@ void CAppCameraPropertyStaticMiniMap::Unk0x00433fb0(CUnkMapStep* p_step)
         SetHeight(targetPlace, g_unk0x0060e3c4);
         CUnkRotation targetTurn = targets->m_items[i]->m_object->Node()->m_worldRotation;
         TakeTurn(targetTurn);
-        float shown = targets->m_items[i]->m_active ? g_unk0x0060e420 : 0.0f;
+        float shown = targets->m_items[i]->m_active ? 1.0f : 0.0f;
         reinterpret_cast<CUnkEffectHolder*>(m_visuals.m_items[i].Get())
             ->Unk0x004348a0(targetPlace, targetTurn, (chosen ? m_chosen : m_colour) * shown);
     }
