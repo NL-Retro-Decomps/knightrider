@@ -8,8 +8,8 @@
 // below are methods of CCompiler: they pass on their own `this`, and its members are where 0x00553270 has them.
 //
 // Older files describe some of these classes for themselves, as far as they need them: member_destructors_three.cpp
-// (CSymbol), array_member_destructors.cpp (CFunctionCall), member_deleting_destructors.cpp and mission_compiler_end.cpp
-// (CCompiler), mission_compiler.cpp, mission_difficulty.cpp, static_pointers_552ea0.cpp, played_back_vehicle_step.cpp and
+// (CSymbol), array_member_destructors.cpp (CFunctionCall), member_deleting_destructors.cpp, mission_compiler_end.cpp and
+// script_compiler_start.cpp (CCompiler), mission_compiler.cpp, mission_difficulty.cpp, static_pointers_552ea0.cpp, played_back_vehicle_step.cpp and
 // scripted_chopper.cpp (CArgument). CUnkScriptCompiler in mission_compiler.h is CCompiler without its members.
 // CUnkStepLoader in loop_sounds_and_steps.cpp is CCompiler too, STRONGLY SUPPORTED: 0x005535d0 calls 0x00553740, and
 // 0x00555260 calls 0x00555740 and 0x00555450, with their own `this`.
