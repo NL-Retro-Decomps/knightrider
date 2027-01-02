@@ -18,8 +18,6 @@ typedef void(__stdcall* CUnkSoundCallPlace)(int, float, float, float);
 typedef int(__stdcall* CUnkSoundLoad1)(const char*);
 typedef int(__stdcall* CUnkSoundLoad2)(const char*, int);
 
-extern const float g_unk0x0060e420; // 1.0
-
 #define SOUND_CALL(type) (reinterpret_cast<type>(g_unk0x006adec0))
 
 struct CUnkTriple {
@@ -218,7 +216,7 @@ void CVoice2d::Unk0x004d8090(int p_volume)
 {
     int handle = m_handle;
     if (handle) {
-        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + g_unk0x0060e420) * m_owner->m_rate));
+        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + 1.0f) * m_owner->m_rate));
     }
 }
 
@@ -301,7 +299,7 @@ void CVoice3d::Unk0x004d83d0(int p_volume)
 {
     int handle = m_handle;
     if (handle) {
-        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + g_unk0x0060e420) * m_owner->m_rate));
+        SOUND_CALL(CUnkSoundCall2)(handle, static_cast<int>((p_volume * (1.0f / 127.0f) + 1.0f) * m_owner->m_rate));
     }
 }
 

@@ -158,8 +158,6 @@ bool CUnkThreeFlags::Unk0x004306e0(int p_index) const
     return false;
 }
 
-extern const float g_unk0x0060e420;
-
 class CUnkPeriod {
 public:
     void Unk0x00436d30();
@@ -168,7 +166,7 @@ public:
     void SetLength(float p_length)
     {
         m_length = p_length;
-        m_rate = g_unk0x0060e420 / p_length;
+        m_rate = 1.0f / p_length;
     }
 
     char m_unk0x00[0xd0];

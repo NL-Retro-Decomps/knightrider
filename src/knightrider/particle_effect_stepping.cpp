@@ -4,8 +4,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkFrameClock {
     float Elapsed() const { return m_elapsed; }
 
@@ -56,7 +54,7 @@ struct CUnkVector3 {
     }
     void operator/=(float p_by)
     {
-        float scale = g_unk0x0060e420 / p_by;
+        float scale = 1.0f / p_by;
         m_x *= scale;
         m_y *= scale;
         m_z *= scale;
@@ -152,7 +150,7 @@ void CEffectParticle::Unk0x004f3b70(const CUnkFrameClock* p_step, const CEffectP
     m_unk0x88->Unk0x004f9dd0(*p_step);
     if (m_trail) {
         float part = m_unk0x70 / m_unk0x74;
-        float size = (g_unk0x0060e420 - part) * m_unk0x7c + part * m_unk0x80;
+        float size = (1.0f - part) * m_unk0x7c + part * m_unk0x80;
         m_unk0x20 = m_place - m_unk0x08 * (size * p_settings->m_trail->m_distance * 0.5f);
         reinterpret_cast<CUnkTrailStep*>(m_trail)->Unk0x004f7dd0(
             reinterpret_cast<int>(this), reinterpret_cast<int>(p_step));

@@ -8,8 +8,6 @@
 
 #pragma auto_inline(off)
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkNamedValues {
 public:
     void Unk0x004d3400(const char* p_name, int p_value); // sound_sources_and_lookups.cpp
@@ -106,7 +104,7 @@ void CUnkFraction::Unk0x004e7b30(float p_value)
     if (p_value < 0.0f) {
         m_value = 0.0f;
     }
-    else if (p_value > g_unk0x0060e420) {
+    else if (p_value > 1.0f) {
         m_value = 1.0f;
     }
     else {

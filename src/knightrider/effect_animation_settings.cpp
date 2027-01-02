@@ -32,7 +32,6 @@ const char* g_unk0x0063e9f0 = "Duration";
 // GLOBAL: KNIGHTRIDER 0x0063e9f4
 const char* g_unk0x0063e9f4 = "UseGameTime";
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x00613d60; // float_constants.cpp: 30.0, the frames in a second
 extern const float g_unk0x006199f4; // float_constants.cpp: the largest float
 
@@ -121,12 +120,12 @@ void CEffectAnimationController::Unk0x004e9fc0(CDaviIniFile* p_file, void* p_sta
         if (start < 0) {
             start = 0;
         }
-        m_start = start * (g_unk0x0060e420 / g_unk0x00613d60);
+        m_start = start * (1.0f / g_unk0x00613d60);
         int duration = section->GetInt(g_unk0x0063e9f0, 2);
         if (duration < 2) {
             duration = 2;
         }
-        m_end = (duration - 1) * (g_unk0x0060e420 / g_unk0x00613d60) + m_start;
+        m_end = (duration - 1) * (1.0f / g_unk0x00613d60) + m_start;
         m_time = m_start / frequency;
         if (m_type == c_animationBackwards) {
             m_time = m_end / frequency;

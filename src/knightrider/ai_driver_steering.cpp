@@ -87,7 +87,7 @@ void CAppAIVehicleDriver::Unk0x0051e6d0(CUnkGoalTick* p_tick, const CUnkVector& 
     else {
         brake = g_unk0x00615a60 - (g_unk0x00615a64 - g_unk0x00615a60) * push;
     }
-    bool boosted = p_a && gas >= g_unk0x0060e420;
+    bool boosted = p_a && gas >= 1.0f;
     reinterpret_cast<CUnkControls*>(m_holder)->Unk0x0050b850();
     // LIKELY whether it is night, see m_owner in ai_vehicle_driver.h.
     reinterpret_cast<CUnk0x0050b8d0*>(m_holder)->Unk0x0050b8d0(m_owner->m_options->m_unk0x20);

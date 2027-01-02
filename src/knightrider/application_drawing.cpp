@@ -1,7 +1,5 @@
 // The application draws everything: the cameras, then the screens in front of them. All names are ours.
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkMenuValue;
 
 template <class T>
@@ -138,7 +136,7 @@ public:
     float Rate() const
     {
         float time = m_frameTime;
-        return g_unk0x0060e420 / time;
+        return 1.0f / time;
     }
 
     int Mode() const { return m_mode; }

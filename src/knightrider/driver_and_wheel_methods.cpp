@@ -12,8 +12,6 @@
 
 #pragma auto_inline(off)
 
-extern const float g_unk0x0060e420; // 1.0
-
 // FUNCTION: KNIGHTRIDER 0x00507230
 DaviString Unk0x00507230(int p_wheel)
 {
@@ -38,9 +36,9 @@ DaviString Unk0x00507230(int p_wheel)
 float Unk0x00508920(float p_value, float p_root)
 {
     if (p_value > 0.0f) {
-        return powf(p_value, g_unk0x0060e420 / p_root);
+        return powf(p_value, 1.0f / p_root);
     }
-    return -powf(-p_value, g_unk0x0060e420 / p_root);
+    return -powf(-p_value, 1.0f / p_root);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00508960

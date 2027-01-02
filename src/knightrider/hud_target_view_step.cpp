@@ -5,9 +5,8 @@
 #include "davi_array.h"
 #include "hud_parts.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-extern int* g_unk0x00659444;        // leaf_methods_elements.cpp: the engine's camera
-extern bool g_unk0x00659394;        // leaf_methods_seven.cpp: whether the settings were read
+extern int* g_unk0x00659444; // leaf_methods_elements.cpp: the engine's camera
+extern bool g_unk0x00659394; // leaf_methods_seven.cpp: whether the settings were read
 
 // The same bytes as the structures of these names in float_structs.cpp and zeroed_globals_split.cpp.
 struct CUnkFloatPair {
@@ -326,7 +325,7 @@ void CAppCameraPropertyStaticTargetView::Unk0x00407970(const CUnkStepInfo* p_inf
             m_shown = 0.0f;
         }
     }
-    if (m_shown > g_unk0x0060e420) {
+    if (m_shown > 1.0f) {
         m_shown = 1.0f;
     }
     for (i = 0; i < m_locators.m_count; i++) {
@@ -339,12 +338,12 @@ void CAppCameraPropertyStaticTargetView::Unk0x00407970(const CUnkStepInfo* p_inf
         CUnkPanelPoint place;
         bool visible = Unk0x004077e0(reinterpret_cast<const CUnkScreenCamera*>(camera), world, place.m_x, place.m_y);
         CUnkPanelPoint size = reinterpret_cast<const CUnkPanelPoint&>(g_unk0x006593c8);
-        float shown = i == m_current ? m_shown : g_unk0x0060e420;
+        float shown = i == m_current ? m_shown : 1.0f;
         if (visible) {
             place.m_x = Part(0.5f, place.m_x, shown);
             place.m_y = Part(0.5f, place.m_y, shown);
-            size.m_x = Part(g_unk0x0060e420, size.m_x, shown);
-            size.m_y = Part(g_unk0x0060e420, size.m_y, shown);
+            size.m_x = Part(1.0f, size.m_x, shown);
+            size.m_y = Part(1.0f, size.m_y, shown);
         }
         place.m_x = static_cast<float>(static_cast<int>(renderer->Width() * place.m_x)) / renderer->Width();
         place.m_y = static_cast<float>(static_cast<int>(renderer->Height() * place.m_y)) / renderer->Height();

@@ -13,8 +13,6 @@ public:
     char m_unk0x08[0x9c - 0x08];
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1
-
 // Makes the state of the briefing, always, and hands it the number of briefings that the part has.
 // FUNCTION: KNIGHTRIDER 0x004181c0
 void CAppGameStateSubmission::Unk0x004181c0(void* p_unk)
@@ -141,9 +139,9 @@ void CAppGameStateSubmission::Unk0x004188b0(void* p_unk)
     unsigned int score = row->m_score->Unk0x00530cd0();
     score += (int) (bonus->m_perTime->Unk0x00530cd0() * left);
     CUnk0x00530cd0* perHealth = bonus->m_perHealth;
-    float health = g_unk0x0060e420 - reinterpret_cast<CUnk0x0050a740*>(kitt)->Unk0x0050a760();
+    float health = 1.0f - reinterpret_cast<CUnk0x0050a740*>(kitt)->Unk0x0050a760();
     score += (int) (perHealth->Unk0x00530cd0() * health * 100.0f);
-    float factor = g_unk0x0060e420;
+    float factor = 1.0f;
     switch (app->m_setup->m_difficulty) {
     case 0:
         factor = static_cast<CUnkLevelRow*>(CUnkRowOf<CUnkMissionRef>::Get(tables->m_levels, 1))

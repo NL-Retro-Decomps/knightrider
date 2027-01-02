@@ -3,15 +3,13 @@
 
 #include "vehicle_lighting.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 static inline float Clamp(float p_value)
 {
     if (p_value < 0.0f) {
         return 0.0f;
     }
-    if (p_value > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (p_value > 1.0f) {
+        return 1.0f;
     }
     return p_value;
 }
@@ -31,13 +29,13 @@ void CVehicleLighting::Unk0x00510cd0(
             vizMgr->Unk0x4c(p_place, &found, &flag, &place, p_state);
             if (m_vertexColor != 1.0f) {
                 found *= m_vertexColor;
-                if (found.m_r > g_unk0x0060e420) {
+                if (found.m_r > 1.0f) {
                     found /= found.m_r;
                 }
-                if (found.m_g > g_unk0x0060e420) {
+                if (found.m_g > 1.0f) {
                     found /= found.m_g;
                 }
-                if (found.m_b > g_unk0x0060e420) {
+                if (found.m_b > 1.0f) {
                     found /= found.m_b;
                 }
             }
@@ -60,7 +58,7 @@ void CVehicleLighting::Unk0x00510f10(CUnkDrawContext* p_context)
     if (m_fade.m_length != g_unk0x00613b5c) {
         if (m_fade.Step(p_context->m_time)) {
             float start = Clamp(m_fade.m_part);
-            float wanted = g_unk0x0060e420 - start;
+            float wanted = 1.0f - start;
             Unk0x00510880(
                 CUnkTriple3(
                     m_wanted.m_x * wanted + m_start.m_x * start,

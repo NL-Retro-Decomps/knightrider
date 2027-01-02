@@ -10,9 +10,9 @@
 #include "davi_string.h"
 
 // The level. It has several names, one for each file that has some of its functions.
-class CUnkFreshNode : public CDaviRC {
+class CDaviMenuLevel : public CDaviRC {
 public:
-    CUnkFreshNode(); // leaf_methods_three.cpp
+    CDaviMenuLevel(); // menu_level_end.cpp
 
     char m_unk0x08[0xbc - 0x08];
 };
@@ -117,13 +117,13 @@ class CAppGameStateLoading;
 
 // As CUnkMenuStart in menu_state_start.cpp.
 struct CUnkLoadingStart {
-    CUnkLoadingStart(const CUnkLoadingMoment& p_moment, CUnkFreshNode* p_level, CAppGameStateLoading* p_state)
+    CUnkLoadingStart(const CUnkLoadingMoment& p_moment, CDaviMenuLevel* p_level, CAppGameStateLoading* p_state)
         : m_moment(p_moment), m_level(p_level), m_state(p_state)
     {
     }
 
     CUnkLoadingMoment m_moment;    // 0x00
-    CUnkFreshNode* m_level;        // 0x0c
+    CDaviMenuLevel* m_level;       // 0x0c
     CAppGameStateLoading* m_state; // 0x10
 };
 
@@ -136,7 +136,7 @@ struct CUnkLoadingWindow {
 // through Get only where the file is loaded, and directly elsewhere, was found by trying; CDaviRCPtr has no such
 // direct way, and with Get everywhere the function does not match.
 struct CUnkLevelRef {
-    void operator=(CUnkFreshNode* p_level)
+    void operator=(CDaviMenuLevel* p_level)
     {
         if (p_level) {
             p_level->AddRef();
@@ -147,9 +147,9 @@ struct CUnkLevelRef {
         m_object = p_level;
     }
 
-    CUnkFreshNode* Get() const { return m_object; }
+    CDaviMenuLevel* Get() const { return m_object; }
 
-    CUnkFreshNode* m_object; // 0x00
+    CDaviMenuLevel* m_object; // 0x00
 };
 
 class CAppGameStateLoading {
@@ -172,7 +172,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00410d80
 void CAppGameStateLoading::Unk0x00410d80(const CUnkLoadingMoment& p_moment)
 {
-    m_level = new CUnkFreshNode;
+    m_level = new CDaviMenuLevel;
     reinterpret_cast<CUnkMenuRoot*>(m_level.m_object)->Unk0x0049eb80();
     reinterpret_cast<CUnkItemSink*>(m_level.m_object)
         ->Unk0x004b5470(reinterpret_cast<int>(new CAppMenuWindowLoadingScreenType));

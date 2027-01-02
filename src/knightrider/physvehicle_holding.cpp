@@ -20,7 +20,6 @@ struct CUnkTurn {
     float m_entry[3][3]; // 0x00
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x0061356c; // float_constants.cpp: 0.9
 
 class CUnkSlotTable {
@@ -96,11 +95,11 @@ public:
     }
     float Share(float p_topSpeed, float p_factor)
     {
-        float over = static_cast<float>(fabs(m_speed / reinterpret_cast<CLeaf0x004cec70*>(this)->Unk0x004cec70(p_topSpeed))) * p_factor - g_unk0x0060e420;
+        float over = static_cast<float>(fabs(m_speed / reinterpret_cast<CLeaf0x004cec70*>(this)->Unk0x004cec70(p_topSpeed))) * p_factor - 1.0f;
         // In steps: in one expression the compiler makes one subtraction of it.
         over = over * over;
         over = -over;
-        over += g_unk0x0060e420;
+        over += 1.0f;
         return over;
     }
 

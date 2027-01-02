@@ -5,7 +5,6 @@
 #include "davi_setting.h"
 #include "ini_file.h"
 
-extern const float g_unk0x0060e420;
 extern const float g_unk0x00614968;
 extern const float g_unk0x0061496c;
 extern float g_unk0x0065bc9c;
@@ -295,10 +294,10 @@ void CUnk0x0050b5c0::Unk0x0050b5c0(CDaviIniFile* p_file, int p_kind)
         aiDamage = damage;
     }
     if (p_kind == 3) {
-        m_damageScale = g_unk0x0060e420 / aiDamage;
+        m_damageScale = 1.0f / aiDamage;
     }
     else {
-        m_damageScale = g_unk0x0060e420 / damage;
+        m_damageScale = 1.0f / damage;
     }
     float minImpulse = section->GetFloatOrAdd("MinImpulse", 0.0f);
     float maxImpulse = section->GetFloatOrAdd("MaxImpulse", 0.0f);

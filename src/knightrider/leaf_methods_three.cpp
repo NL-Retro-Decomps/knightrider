@@ -29,7 +29,6 @@ inline int DaviArray<int>::NextCapacity(int p_needed) const
 }
 
 extern const float g_unk0x00613b5c;
-extern const float g_unk0x0060e420;
 
 // The game calls it CVoiceManager (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00613a6c
@@ -465,7 +464,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f69c0
 int CUnk0x004f69c0::Unk0x004f69c0()
 {
-    if (m_ref && m_ref->Get()->Unk0x08() > g_unk0x0060e420) {
+    if (m_ref && m_ref->Get()->Unk0x08() > 1.0f) {
         return 1;
     }
     return 0;
@@ -2208,7 +2207,7 @@ class CDaviGameState;
 
 class CUnkTextNode {
 public:
-    void Unk0x004a3f20(CDaviGameState* p_node); // object_factory_methods.cpp
+    void Unk0x004a3f20(CDaviGameState* p_node); // text_node_shape.cpp
 };
 
 class CUnkShownThing {
@@ -2531,7 +2530,7 @@ struct CUnkAxis {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -2592,7 +2591,7 @@ void CUnkShownRows::Unk0x004e5f10()
     if (Unk0x004e72e0(&top.m_x, &axes->m_forward.m_x, 0.1f)) {
         top.m_x = 0.0f;
         top.m_y = 0.0f;
-        top.m_z = axes->m_forward.m_z < 0.0f ? -1.0f : g_unk0x0060e420;
+        top.m_z = axes->m_forward.m_z < 0.0f ? -1.0f : 1.0f;
     }
     axes->m_side = top.Cross(axes->m_forward);
     axes->m_up = axes->m_side.Cross(axes->m_forward);
@@ -4427,16 +4426,8 @@ void CDaviGameObjectGraphicalVehicle::Unk0x00494820(void* p_unk)
 
 class CUnkCallee0x00488630 {
 public:
-    bool Unk0x00488630(const DaviString* p_unk);
+    bool Unk0x00488630(const DaviString* p_unk); // font_text_showing.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00488630
-bool CUnkCallee0x00488630::Unk0x00488630(const DaviString* p_unk)
-{
-    return false;
-}
-#pragma auto_inline(on)
 
 class CUnkColoured {
 public:
@@ -6238,8 +6229,6 @@ void CUnkJitterOwner::Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file)
     }
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp
-
 class CUnkFader {
 public:
     virtual void Unused00();
@@ -6266,7 +6255,7 @@ void CUnkFader::Unk0x00602110(float p_passed)
         m_level -= p_passed * m_fall;
     }
     if (m_level > 0.0f) {
-        if (m_level >= g_unk0x0060e420) {
+        if (m_level >= 1.0f) {
             m_state = 2;
             m_level = 1.0f;
         }
@@ -7486,9 +7475,9 @@ void CUnkViewLens::Unk0x004858c0(CUnkViewCamera* p_camera) const
     CUnkViewFrustum frustum;
     frustum.m_bottom = -upward;
     frustum.m_left = -across;
-    float nearest = g_unk0x0060e420;
+    float nearest = 1.0f;
     float limit = farthest / g_unk0x00648e40;
-    if (g_unk0x0060e420 < limit) {
+    if (1.0f < limit) {
         nearest = limit;
     }
     if (nearest < g_unk0x00648e3c) {
@@ -8593,24 +8582,17 @@ public:
     CDaviRCPtr<CDaviRC> m_node; // 0x04
 };
 
-class CUnkFreshNode : public CDaviRC {
+class CDaviMenuLevel : public CDaviRC {
 public:
-    CUnkFreshNode();
+    CDaviMenuLevel(); // menu_level_end.cpp
 
     char m_unk0x08[0xbc - 0x08];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0049e5a0
-CUnkFreshNode::CUnkFreshNode()
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x0051c620
 void CUnkNodeSlot::Unk0x0051c620()
 {
-    m_node = new CUnkFreshNode;
+    m_node = new CDaviMenuLevel;
 }
 
 class CUnkDedicated {
@@ -9423,20 +9405,20 @@ void CUnkCurve::Unk0x004dee20()
 #pragma auto_inline(on)
 
 // Fills the curve with the keys given, or with two of its own.
-// Does not match yet: the original sets the two keys in another order.
 // FUNCTION: KNIGHTRIDER 0x004ca4c0
 void CUnkCurveOwner::Unk0x004ca4c0(int p_count, CUnkCurveKey* p_keys)
 {
     reinterpret_cast<CUnkPooled*>(m_curve)->Unk0x004df070();
     CUnkCurveKey keys[2];
+    CUnkCurveKey* from = p_keys; // found by trying: without the copy p_keys is read later
     keys[0].m_time = 1.0f;
     keys[0].m_value = 1.0f;
-    if (p_count < 2 || !p_keys) {
+    if (p_count < 2 || !from) {
         p_count = 2;
-        p_keys = keys;
+        from = keys;
     }
     for (int i = 0; i < p_count; i++) {
-        reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004df0c0(p_keys[i].m_time, p_keys[i].m_value);
+        reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004df0c0(from[i].m_time, from[i].m_value);
     }
     reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004dee20();
     reinterpret_cast<CUnkSixSet*>(m_curve)->Unk0x004dece0(0, 0x3f800000, 0, 0x3f800000, 1, 1);
@@ -10216,7 +10198,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ce140
 void CUnkImpactReceiver::Unk0x004ce140(bool p_kind, int p_part, float p_amount)
 {
-    if (p_kind && m_topSpeed * 0.2777777910232544f > m_speed && m_touching >= m_wheelCount - 1) {
+    if (p_kind && m_topSpeed / 3.6f > m_speed && m_touching >= m_wheelCount - 1) {
         float speed = m_speed;
         if (speed < 0.0f) {
             speed = 0.0f;
@@ -10282,7 +10264,7 @@ int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_dif
 
 static inline float LimitedTurn(float p_value)
 {
-    return p_value > g_unk0x0060e420 ? g_unk0x0060e420 : (p_value < 0.0001f ? 0.0001f : p_value);
+    return p_value > 1.0f ? 1.0f : (p_value < 0.0001f ? 0.0001f : p_value);
 }
 
 // Turns towards the angle whose cosine is given, and says when it is reached.

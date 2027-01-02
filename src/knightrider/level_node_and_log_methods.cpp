@@ -239,22 +239,6 @@ struct CUnkFoundValue {
     float m_value; // 0x14
 };
 
-class CUnkValueTable {
-public:
-    float Unk0x004c4fa0(int p_unk0, int p_unk1);
-    CUnkFoundValue* Unk0x004c4fd0(int p_unk0, int p_unk1);
-};
-
-// FUNCTION: KNIGHTRIDER 0x004c4fa0
-float CUnkValueTable::Unk0x004c4fa0(int p_unk0, int p_unk1)
-{
-    CUnkFoundValue* found = Unk0x004c4fd0(p_unk0, p_unk1);
-    if (found) {
-        return found->m_value;
-    }
-    return 0.0f;
-}
-
 // FUNCTION: KNIGHTRIDER 0x004c5140
 void CUnkLogFile::Unk0x004c5140()
 {

@@ -6,8 +6,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkTriple3 {
     CUnkTriple3() {}
     CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -20,7 +18,7 @@ struct CUnkTriple3 {
     {
         float length = static_cast<float>(sqrt(m_y * m_y + (m_x * m_x + m_z * m_z)));
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -176,10 +174,10 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402440(const CUnkCameraStep* p_step
         }
         float time = p_step->m_time;
         float part = time * m_unk0x6c;
-        if (part > g_unk0x0060e420) {
-            part = g_unk0x0060e420;
+        if (part > 1.0f) {
+            part = 1.0f;
         }
-        m_lift = (g_unk0x0060e420 - part) * m_lift + part * m_wantedLift;
+        m_lift = (1.0f - part) * m_lift + part * m_wantedLift;
         m_unk0x48.m_z -= m_lift;
     }
 }

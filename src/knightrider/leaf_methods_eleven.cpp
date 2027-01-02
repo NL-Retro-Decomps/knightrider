@@ -7,7 +7,6 @@
 
 extern const float g_unk0x00614968; // 3.0
 extern const float g_unk0x0061007c; // 0.25
-extern const float g_unk0x0060e420; // 1.0
 
 // The type records of the engine: each one points at the record of its base class.
 class CUnkRtti {

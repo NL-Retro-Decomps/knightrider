@@ -20,7 +20,6 @@ struct CUnkTriple3 {
     float m_z;
 };
 
-extern const float g_unk0x0060e420; // 1.0
 extern CUnkTriple3 g_unk0x0065ce60; // small_vectors.cpp: zero
 
 struct CUnkTurn {
@@ -60,7 +59,7 @@ CUnkTriple3 CEffectParticleLaunchPad::Unk0x004f15a0(const CUnkTriple3& p_point) 
     if (m_time > 0.0f) {
         CUnkTriple3 now = m_now.PlaceByThree(p_point);
         CUnkTriple3 before = m_before.Place(p_point);
-        return (now - before) * (g_unk0x0060e420 / m_time);
+        return (now - before) * (1.0f / m_time);
     }
     return g_unk0x0065ce60;
 }

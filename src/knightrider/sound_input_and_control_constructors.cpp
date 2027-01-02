@@ -102,19 +102,21 @@ CDaviInputProperty::CDaviInputProperty(int p_unk1, int p_unk2)
 
 class CDaviMenuObject {
 public:
-    CDaviMenuObject() : m_unk0x04(0), m_unk0x08(0) {}
+    CDaviMenuObject() : m_refs(0) {}
     virtual ~CDaviMenuObject();
 
-    int m_unk0x04;
-    int m_unk0x08;
+    int m_refs; // 0x04
 };
 
+// The two classes of the game between these (CDaviMenuProperty<T> and CDaviMenuPropertyBase, from its RTTI) are left out. 0x14 to
+// 0x2b are two rows, as in menu_value_objects.cpp.
 // VTABLE: KNIGHTRIDER 0x00611bcc
 class CDaviMenuPropertyControl : public CDaviMenuObject {
 public:
     CDaviMenuPropertyControl(const DaviString& p_name, bool p_unk);
     virtual ~CDaviMenuPropertyControl();
 
+    int m_unk0x08;
     DaviString m_name; // 0x0c
     bool m_unk0x10;
     bool m_unk0x11;
@@ -131,7 +133,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00499c90
 CDaviMenuPropertyControl::CDaviMenuPropertyControl(const DaviString& p_name, bool p_unk)
-    : m_name(p_name), m_unk0x10(p_unk), m_unk0x11(false), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+    : m_unk0x08(0), m_name(p_name), m_unk0x10(p_unk), m_unk0x11(false), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
       m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0)
 {
 }

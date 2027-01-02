@@ -4,6 +4,7 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_array.h"
+#include "davi_language.h"
 #include "int_property.h"
 #include "davi_string.h"
 
@@ -53,6 +54,11 @@ inline void Select(CUnkListControl* p_list, int p_row)
 int Unk0x00484500();
 
 extern const float g_unk0x00613b5c;
+
+class CUnkStringValue {
+public:
+    void Unk0x0043b5f0(DaviString p_value); // form_controls_texts.cpp
+};
 
 // A value on its way, with its start.
 struct CUnkFade {
@@ -248,9 +254,113 @@ void CUnkButtonForm::On0x0041b560(void* p_sender)
     Int(0x2fc) = Int(0x300);
 }
 
-// STUB: KNIGHTRIDER 0x0041b9c0
-void CUnkButtonForm::On0x0041b9c0()
+extern CUnk0x004ddfc0* g_unk0x0065b624; // small_calls.cpp: the text table
+
+static inline CUnk0x004ddfc0* LanguageTexts()
 {
+    if (!g_unk0x0065b624) {
+        g_unk0x0065b624 = new CUnk0x004ddfc0;
+    }
+    return g_unk0x0065b624;
+}
+
+extern const char* g_unk0x00631d74; // "Logo.nif"
+extern const char* g_unk0x00631d78; // "FRLogo.nif"
+
+// The counted pointer whose destructor the linker folded with others (0x0043b940, ini_file_system.cpp).
+class CFixedProperty;
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr(); // 0x0043b940
+
+    CDaviRC* Get() const { return m_object; }
+
+    CDaviRC* m_object; // 0x00
+};
+
+class CUnkMissionData : public CDaviRC {};
+class CUnkMissionRef : public CDaviRCPtr<CUnkMissionData> {};
+
+class CUnk0x0043fc80 {
+public:
+    CUnkMissionRef Unk0x0043fc80(int p_id); // form_button_texts.cpp: the row of that number
+
+    // The row, with the pointer to it released through 0x0043b940.
+    void* Row(int p_id)
+    {
+        typedef CDaviRCPtr<CFixedProperty> (CUnk0x0043fc80::*Finder)(int);
+        Finder find = reinterpret_cast<Finder>(&CUnk0x0043fc80::Unk0x0043fc80);
+        return (this->*find)(p_id).Get();
+    }
+};
+
+class CUnk0x00530cd0 {
+public:
+    int Unk0x00530cd0(); // trivial_methods.cpp: the number of a property
+};
+
+static inline const DaviString& TextOf(CUnk0x00530cd0* p_number)
+{
+    return LanguageTexts()->Unk0x004de250(p_number->Unk0x00530cd0());
+}
+
+// What the briefing form shows of one mission.
+struct CUnkShownMissionRow {
+    char m_unk0x00[0x48];
+    CUnk0x00530cd0* m_unk0x48; // 0x48
+    CUnk0x00530cd0* m_unk0x4c; // 0x4c
+    char m_unk0x50[0x54 - 0x50];
+    CUnk0x00530cd0* m_unk0x54; // 0x54
+};
+
+struct CUnkShownSetup {
+    char m_unk0x00[0x20];
+    CUnk0x0043fc80* m_missions; // 0x20
+    char m_unk0x24[0x8c - 0x24];
+    int m_mission; // 0x8c
+    char m_unk0x90[0xc8 - 0x90];
+    int m_language; // 0xc8: LIKELY, case 2 takes the French logo
+};
+
+struct CUnkTextHolder {
+    char m_unk0x00[0x628];
+    CUnkStringValue m_text; // 0x628
+};
+
+// Does not match yet: the original inlines the control casts and calls IsKindOf in the first six.
+// FUNCTION: KNIGHTRIDER 0x0041b9c0
+void CUnkButtonForm::On0x0041b9c0(void* p_sender)
+{
+    CUnkShownSetup* setup = reinterpret_cast<CUnkShownSetup*>(Pointer(0x360));
+    CUnkShownMissionRow* row =
+        static_cast<CUnkShownMissionRow*>(setup->m_missions->Row(setup->m_mission));
+    DaviString heading("Zwei bier");
+    CUnk0x00530cd0* nameNumber = row->m_unk0x48;
+    DaviString name(LanguageTexts()->Unk0x004de250(nameNumber->Unk0x00530cd0()));
+    CUnk0x00530cd0* thirdNumber = row->m_unk0x54;
+    DaviString third(LanguageTexts()->Unk0x004de250(thirdNumber->Unk0x00530cd0()));
+    CUnk0x00530cd0* secondNumber = row->m_unk0x4c;
+    DaviString second(LanguageTexts()->Unk0x004de250(secondNumber->Unk0x00530cd0()));
+    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2b4)))->m_text.Unk0x0043b5f0(name);
+    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8)))->m_text.Unk0x0043b5f0(third);
+    reinterpret_cast<CUnkTextHolder*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2dc)))->m_text.Unk0x0043b5f0(second);
+    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2b4))->Unk0x0049b0e0();
+    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2c8))->Unk0x0049b0e0();
+    CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9e0), Control(0x2dc))->Unk0x0049b0e0();
+    switch (reinterpret_cast<CUnkShownSetup*>(Pointer(0x360))->m_language) {
+    case 0:
+    case 1:
+    case 3:
+        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)), DaviString(g_unk0x00631d74));
+        break;
+    case 2:
+        Unk0x00540610(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)), DaviString(g_unk0x00631d78));
+        break;
+    }
+    if (CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c))) {
+        reinterpret_cast<CUnkToggled*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065a9a0), Control(0x28c)))->Unk0x8c(true);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041bdd0
@@ -305,9 +415,97 @@ void CUnkButtonForm::On0x00540770(void* p_sender)
     }
 }
 
-// STUB: KNIGHTRIDER 0x00541570
-void CUnkButtonForm::On0x00541570()
+// A counted pointer to one row of a list of properties.
+class CUnkRowProperty : public CDaviRC {
+public:
+    CUnk0x00530cd0* m_number; // 0x08
+};
+
+class CUnkPropertyRef1 : public CDaviRCPtr<CUnkRowProperty> {
+public:
+    CUnkRowProperty* Property() const { return Get(); }
+};
+
+class CUnk0x0043fc60 {
+public:
+    CUnkPropertyRef1 Unk0x0043fc60(int p_index); // form_player_list.cpp
+};
+
+class CUnk0x0043fcc0 {
+public:
+    void* Unk0x0043fcc0(); // trivial_methods.cpp
+};
+
+class CUnkPlayerSlot {
+public:
+    int Unk0x00530a30(); // form_button_texts.cpp
+};
+
+class CUnk0x00530ce0 {
+public:
+    CUnkPlayerSlot* Unk0x00530ce0(); // form_button_texts.cpp
+};
+
+class CDaviGameObject;
+
+class CFormDebriefMission {
+public:
+    CDaviGameObject* Unk0x005410b0(int p_row); // form_row_controls.cpp
+    bool Unk0x0053e340();                  // form_windows.cpp
+};
+
+#define MISSION_LIST \
+    reinterpret_cast<CUnkListControl*>(CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a0)))
+
+// Select, with the position set by a call.
+static inline void SelectDirect(CUnkListControl* p_list, int p_row)
 {
+    if (p_row >= 0 && p_row < p_list->m_count.m_shown) {
+        p_list->m_position.Unk0x004a6ff0(p_row);
+    }
+}
+
+// FUNCTION: KNIGHTRIDER 0x00541570
+void CUnkButtonForm::On0x00541570(void* p_sender)
+{
+    Pointer(0x34)[0x8c] = 1;
+    int selected;
+    switch (*reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x28c)) {
+    case 0: {
+        int wanted = reinterpret_cast<CUnk0x00530ce0*>(Pointer(0x2c4) + 0x1b0)->Unk0x00530ce0()->Unk0x00530a30();
+        selected = -1;
+        for (unsigned int i = 0;
+             i < static_cast<unsigned int*>(
+                     (*reinterpret_cast<CUnk0x0043fcc0**>(Pointer(0x2c4) + 0x20))->Unk0x0043fcc0())[1];
+             i++) {
+            CUnkRowProperty* row =
+                (*reinterpret_cast<CUnk0x0043fc60**>(Pointer(0x2c4) + 0x20))->Unk0x0043fc60(i).Property();
+            if (wanted == row->m_number->Unk0x00530cd0()) {
+                selected = i;
+            }
+        }
+        break;
+    }
+    case 1:
+        selected = *reinterpret_cast<int*>(Pointer(0x2c4) + 0xb8);
+        break;
+    }
+    for (int row = 0; row < MISSION_LIST->m_count.m_shown; row++) {
+        reinterpret_cast<CUnkToggled*>(reinterpret_cast<CFormDebriefMission*>(this)->Unk0x005410b0(row))
+            ->Unk0x8c(row <= selected);
+    }
+    SelectDirect(MISSION_LIST, selected);
+    reinterpret_cast<CUnkToggled*>(MISSION_LIST)->Unk0x94(true);
+    Unk0xfc();
+    Pointer(0x34)[0x8c] = 0;
+    if (!reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053ba40(13)) {
+        reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053b9e0();
+        reinterpret_cast<CUnkFormSlider*>(Pointer(0x2c8))->Unk0x0053ba00(13);
+    }
+    if (Unk0x0053e660()) {
+        CUnkButtonForm* page = Unk0x0053e660();
+        page->Unk0x00540820(2);
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00541780
@@ -586,9 +784,111 @@ void CUnkButtonForm::On0x00548280(void* p_sender)
     }
 }
 
-// STUB: KNIGHTRIDER 0x005483b0
-void CUnkButtonForm::On0x005483b0()
+class CUnk0x0053bba0 {
+public:
+    void Unk0x0053bba0();
+};
+
+// What a float property of a control asks before it takes a value.
+struct CUnkPropertyData {
+    char m_unk0x00[0x8c];
+    bool m_unk0x8c; // 0x8c
+};
+
+struct CUnkPropertyOwner {
+    char m_unk0x00[0x34];
+    CUnkPropertyData* m_data; // 0x34
+};
+
+class CUnkHistory {
+public:
+    void Unk0x00549a80(float p_value); // leaf_methods_two.cpp
+};
+
+// As in form_player_buttons.cpp: CUnkIntProperty with a float.
+class CUnkFloatProperty {
+public:
+    virtual void V00(), V04(), V08(), V0c(), V10();
+    virtual bool Accepts(float p_value);
+    virtual void Changed(float p_value);
+    virtual void Refused(float p_value);
+
+    void Set(float p_value)
+    {
+        if (p_value != m_shown) {
+            if (m_locked && !m_owner->m_data->m_unk0x8c) {
+                Refused(p_value);
+                Changed(p_value);
+            }
+            else {
+                reinterpret_cast<CUnkHistory*>(this)->Unk0x00549a80(p_value);
+                Changed(p_value);
+            }
+            m_shown = p_value;
+        }
+    }
+
+    char m_unk0x04[0x08 - 0x04];
+    CUnkPropertyOwner* m_owner; // 0x08
+    char m_unk0x0c[0x10 - 0x0c];
+    bool m_locked; // 0x10
+    char m_unk0x11[0x34 - 0x11];
+    float m_shown; // 0x34
+};
+
+struct CUnkScrolledList {
+    char m_unk0x00[0x434];
+    int m_unk0x434; // 0x434
+    char m_unk0x438[0x43c - 0x438];
+    int m_unk0x43c; // 0x43c
+    char m_unk0x440[0x510 - 0x440];
+    CUnkFloatProperty m_scroll; // 0x510
+};
+
+struct CUnkLockedRow {
+    char m_unk0x00[4];
+    bool m_unk0x04; // 0x04
+    bool m_unk0x05; // 0x05
+};
+
+class CUnk0x00439c70 {
+public:
+    void* Unk0x00439c70(int p_index); // davi_list.h
+};
+
+class CUnk0x00532000 {
+public:
+    void Unk0x00532000(const int& p_value); // small_methods.cpp
+};
+
+#define SCROLLED_LIST \
+    static_cast<CUnkScrolledList*>(static_cast<void*>( \
+        CastControl(reinterpret_cast<const CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4))))
+#define ROW_AT(index) \
+    static_cast<CUnkLockedRow*>( \
+        reinterpret_cast<CUnk0x00439c70*>(Pointer(0x2c4) + 0x198)->Unk0x00439c70(index))
+
+// Does not match yet: the original calls IsKindOf in the first cast.
+// FUNCTION: KNIGHTRIDER 0x005483b0
+void CUnkButtonForm::On0x005483b0(void* p_sender)
 {
+    if (reinterpret_cast<bool*>(this)[0x176]) {
+        int value = SCROLLED_LIST->m_unk0x43c;
+        int second = SCROLLED_LIST->m_unk0x434;
+        CUnkLockedRow* row = ROW_AT(value);
+        CUnkLockedRow* other;
+        if (!row->m_unk0x04 && row->m_unk0x05 && (other = ROW_AT(second), !other->m_unk0x04)
+            && other->m_unk0x05) {
+            SCROLLED_LIST->m_scroll.Set(0.0f);
+        }
+        else {
+            CUnkScrolledList* list = SCROLLED_LIST;
+            list->m_scroll.Set(*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x2cc));
+        }
+        reinterpret_cast<CUnk0x00532000*>(Pointer(0x2c4) + 0xa8)->Unk0x00532000(value);
+        Unk0xfc();
+        reinterpret_cast<CUnk0x0053bba0*>(Pointer(0x2c8))->Unk0x0053bba0();
+    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x00549ab0
@@ -928,11 +1228,6 @@ void CUnkButtonForm::On0x00543b70(void* p_sender)
     Pointer(0x34)[0x8c] = 0;
 }
 
-class CUnk0x0053bba0 {
-public:
-    void Unk0x0053bba0();
-};
-
 // FUNCTION: KNIGHTRIDER 0x00543c80
 void CUnkButtonForm::On0x00543c80(void* p_unk)
 {
@@ -1015,11 +1310,6 @@ void CUnkFormItem::Unk0x0049bdf0()
     reinterpret_cast<CUnkSceneNodeTimer*>(item->Shape())->Unk0x0056b1f0();
     reinterpret_cast<CUnkSceneNodeTimer*>(item->Shape())->Unk0x0056b5b0();
 }
-
-class CUnkStringValue {
-public:
-    void Unk0x0043b5f0(DaviString p_value); // form_controls_texts.cpp
-};
 
 class CUnkSwitchedItem {
 public:
@@ -1126,11 +1416,6 @@ void CUnkButtonForm::Unk0x00540610(CUnkControl* p_control, const DaviString& p_n
 }
 
 #pragma auto_inline(on)
-
-class CFormDebriefMission {
-public:
-    bool Unk0x0053e340(); // form_windows.cpp
-};
 
 // Goes to the next row of the list, or on when there is none.
 // FUNCTION: KNIGHTRIDER 0x005464a0

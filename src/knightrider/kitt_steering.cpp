@@ -5,8 +5,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference); // leaf_methods_eleven.cpp
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
 
@@ -17,7 +15,7 @@ public:
 
 class CUnkRevCurve {
 public:
-    float Unk0x0042ab00() const; // sibling_shapes.cpp: a factor that depends on the speed of the engine
+    float Unk0x0042ab00() const; // sibling_shapes.cpp: a factor that depends on the speed of the car, as a part of its top speed
 };
 
 struct CUnkSteeringTick {
@@ -94,7 +92,7 @@ void CUnkSteering::Unk0x0042ab80(const CUnkSteeringTick* p_tick, float* p_angle)
     }
 
     float angle = p_tick->Step() * speed * way + m_angle;
-    if ((way == g_unk0x0060e420 && angle > wish) || (way == -1.0f && angle < wish)) {
+    if ((way == 1.0f && angle > wish) || (way == -1.0f && angle < wish)) {
         angle = wish;
     }
     angle = Unk0x004cbad0(angle, -1.0f, 1.0f);

@@ -4,8 +4,7 @@
 #include "camera_property_static_base.h"
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-extern float g_unk0x0063d6f4;       // the scale of the engine: 0.1
+extern float g_unk0x0063d6f4; // the scale of the engine: 0.1
 
 class CLeaf0x004023f0 {
 public:
@@ -34,7 +33,7 @@ struct CUnkTriple3 {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -163,9 +162,9 @@ public:
         float yz = m_y * z2;
         float zz = m_z * z2;
         CUnkColumnMatrix& matrix = reinterpret_cast<CUnkColumnMatrix&>(p_turn);
-        matrix.Unk0x00402f70(0, g_unk0x0060e420 - (yy + zz), xy + wz, xz - wy);
-        matrix.Unk0x00402f70(1, xy - wz, g_unk0x0060e420 - (xx + zz), yz + wx);
-        matrix.Unk0x00402f70(2, xz + wy, yz - wx, g_unk0x0060e420 - (xx + yy));
+        matrix.Unk0x00402f70(0, 1.0f - (yy + zz), xy + wz, xz - wy);
+        matrix.Unk0x00402f70(1, xy - wz, 1.0f - (xx + zz), yz + wx);
+        matrix.Unk0x00402f70(2, xz + wy, yz - wx, 1.0f - (xx + yy));
     }
 
     float m_w; // 0x00
@@ -294,8 +293,6 @@ public:
 // What stands for an object; all who point to the object share it.
 class CDaviObjectRefProp : public CDaviRC {
 public:
-    CVehicle* Object() const { return m_object; }
-
     CVehicle* m_object; // 0x08
 };
 
@@ -367,10 +364,8 @@ void IVP_Ray_Solver::Unk0x00441090(void* p_world)
 // the camera looks at when the first hits nothing.
 // At the end the second solver has its destructor in place, which sets its table and calls that of IVP_Ray_Solver; for the
 // first one the compiler makes a call of the whole destructor. Both calls go to 0x00402970 in the original, folded. Which
-// of the two gets a call depends on how many small functions are put in place before it: Node() and Object() were found
-// by trying, and so was the variable for the distance.
-// Does not match yet: 0x0043fec0 and g_unk0x0063d6f4 are defined nowhere, so both get the same address in our program,
-// and the three uses of the second count as different. The rest is the same.
+// of the two gets a call depends on how many small functions are put in place before it: Node() was found by trying, and so
+// were m_object without a function of its own and the variable for the distance.
 // FUNCTION: KNIGHTRIDER 0x00402530
 void CAppCameraPropertyFollowVehicle::Unk0x00402530(const CUnkCameraStep* p_step)
 {
@@ -386,7 +381,7 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402530(const CUnkCameraStep* p_step
     ray.m_direction.Set(direction.m_x, direction.m_y, direction.m_z);
     ray.m_flags = 1;
     IVP_Ray_Solver_Min first(&ray);
-    first.Unk0x00440cd0(m_second->Object()->Node());
+    first.Unk0x00440cd0(m_second->m_object->Node());
     CUnkTriple3 from;
     CUnkRayHit* hit = first.Hit();
     if (hit) {
@@ -427,10 +422,10 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402980(const CUnkCameraStep* p_step
         CUnkTriple3 level = now;
         level.m_z = wanted.m_z;
         level.Normalise();
-        speed += (g_unk0x0060e420 - now.Dot(level)) * m_unk0x5c;
+        speed += (1.0f - now.Dot(level)) * m_unk0x5c;
     }
     speed *= p_step->Time();
-    if (speed > g_unk0x0060e420) {
+    if (speed > 1.0f) {
         speed = 1.0f;
     }
     if (to.Dot(from) < 0.0f) {
@@ -442,9 +437,9 @@ void CAppCameraPropertyFollowVehicle::Unk0x00402980(const CUnkCameraStep* p_step
     turn.GetColumn(1, now);
     reinterpret_cast<CUnkDirection&>(now).Unk0x00402ed0();
     float share = p_step->Time() * m_unk0x54;
-    if (share > g_unk0x0060e420) {
-        share = g_unk0x0060e420;
+    if (share > 1.0f) {
+        share = 1.0f;
     }
-    distance = (g_unk0x0060e420 - share) * distance + wantedDistance * share;
+    distance = (1.0f - share) * distance + wantedDistance * share;
     m_unk0x3c = DifferenceByCall(m_unk0x30, Times(now, distance));
 }

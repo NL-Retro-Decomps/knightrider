@@ -9,8 +9,6 @@
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
 
-extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
-
 class CUnkNumberedB : public CDaviRC {};
 
 class CUnkRoundRobinOwnerB {
@@ -296,7 +294,7 @@ void CKittVehicle::Unk0x0042ec30(const CUnkPursuitStep* p_step)
     case c_on:
         reinterpret_cast<CUnkGearAudio*>(this)->Unk0x0042eb40();
         if (!stop && m_pursuitLeft > 0.0f) {
-            m_pursuitLeft -= p_step->Step() * g_unk0x0060f730;
+            m_pursuitLeft -= p_step->Step() / 10.0f;
         }
         else {
             m_computer->Say("SUPER PURSUIT MODE DEACTIVATED");

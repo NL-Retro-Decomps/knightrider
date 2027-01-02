@@ -686,8 +686,6 @@ public:
 
 float Unk0x004de9a0(float p_from, float p_to); // driver_settings.cpp
 
-extern const float g_unk0x0060e420;
-
 class CAIGoalBackup {
 public:
     float Unk0x005224d0(int p_unk);
@@ -710,7 +708,7 @@ float CAIGoalBackup::Unk0x005224d0(int p_unk)
             return 0.0f;
         }
         m_phase = 1;
-        return g_unk0x0060e420;
+        return 1.0f;
     }
     if (m_driver->Unk0x0051e680()) {
         return Unk0x004de9a0(0.4f, 0.52f);
@@ -1351,18 +1349,22 @@ CUnkThreeTexts::~CUnkThreeTexts()
 {
 }
 
-class CUnkKeptObject {
+class CFixedRecordType : public CDaviRC {};
+
+// A table of the game, which application_tables_making.cpp gives its type. CFixedTable and CFixedRecordType are the
+// game's names (from its RTTI).
+class CFixedTable {
 public:
-    void Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object);
+    void Unk0x0043fcd0(const CDaviRCPtr<CFixedRecordType>& p_type);
 
     char m_unk0x00[0x18];
-    CDaviRCPtr<CDaviRC> m_object; // 0x18
+    CDaviRCPtr<CFixedRecordType> m_type; // 0x18
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043fcd0
-void CUnkKeptObject::Unk0x0043fcd0(const CDaviRCPtr<CDaviRC>& p_object)
+void CFixedTable::Unk0x0043fcd0(const CDaviRCPtr<CFixedRecordType>& p_type)
 {
-    m_object = p_object;
+    m_type = p_type;
 }
 
 struct CUnkDirection {
@@ -1456,8 +1458,6 @@ void CUnkSwitchOwner::Unk0x004ba820()
     }
 }
 
-extern const float g_unk0x0060f610;
-
 // A value that follows the speed, between two points of the line through them.
 class CUnkSpeedCurve {
 public:
@@ -1473,7 +1473,7 @@ float CUnkSpeedCurve::Unk0x00430150(float p_from, float p_to, float p_low, float
 {
     float speed = m_speed;
     float top = m_top;
-    top *= g_unk0x0060f610;
+    top /= 3.6f;
     float value = speed / top;
     if (value < p_from) {
         return p_low;
@@ -1930,8 +1930,6 @@ void CUnkBlinking::Unk0x00529f10()
     }
 }
 
-extern const float g_unk0x0060e420;
-
 // Goes through the phases of the effect: in, full, out and gone. It gives the time to the node at 0x98 when asked to.
 // FUNCTION: KNIGHTRIDER 0x004ea5d0
 void CEffectAnimationController::Unk0x004ea5d0(float p_time, float p_now, unsigned char p_show)
@@ -1965,7 +1963,7 @@ void CEffectAnimationController::Unk0x004ea450()
     if (time > 0.0f) {
         if (m_phase == c_phaseIn) {
             float left = m_countdown.m_left;
-            left = g_unk0x0060e420 - left;
+            left = 1.0f - left;
             time *= left;
         }
         if (time > 0.0f) {
@@ -2306,31 +2304,34 @@ void CUnkDeviceSetup::Unk0x004c7d70()
     m_deviceType = caps.m_type;
 }
 
-struct CUnkEngineData {
-    float Ratio() const { return m_revs / (m_maxRevs * g_unk0x0060f610); }
+struct CUnkSpeedCar {
+    float Speed() const { return m_speed; }
+    float TopSpeed() const { return m_top / 3.6f; } // from km/h to m/s
+    float Ratio() const { return Speed() / TopSpeed(); }
 
     char m_unk0x00[0x240];
-    float m_revs;    // 0x240
-    float m_maxRevs; // 0x244
+    float m_speed; // 0x240: in m/s, as in human_vehicle_driver.h
+    float m_top;   // 0x244: in km/h
 };
 
-struct CUnkEngineLink {
+struct CUnkSpeedTrain {
     char m_unk0x00[8];
-    CUnkEngineData* m_data; // 0x08
+    CUnkSpeedCar* m_car; // 0x08
 };
 
-struct CUnkEngineOwner {
+struct CUnkSpeedBox {
     char m_unk0x00[0x28];
-    CUnkEngineLink* m_link; // 0x28
+    CUnkSpeedTrain* m_train; // 0x28
 };
 
-// A value that falls off between two parts of the engine's range. Does not match yet.
+// The path to the car is that of automatic_gearbox.cpp. The name of the class is older than what is known of it here.
+// A value that falls off between two parts of the range of the speed.
 class CUnkRevCurve {
 public:
     float Unk0x0042ab00() const;
 
     char m_unk0x00[8];
-    CUnkEngineOwner* m_owner; // 0x08
+    CUnkSpeedBox* m_box; // 0x08
     char m_unk0x0c[0x20 - 0x0c];
     float m_low;   // 0x20
     float m_high;  // 0x24
@@ -2341,8 +2342,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0042ab00
 float CUnkRevCurve::Unk0x0042ab00() const
 {
-    CUnkEngineData* data = m_owner->m_link->m_data;
-    float ratio = data->Ratio();
+    CUnkSpeedCar* car = m_box->m_train->m_car;
+    float ratio = car->Ratio();
     if (ratio < m_from) {
         return m_low;
     }

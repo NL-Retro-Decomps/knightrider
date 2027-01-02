@@ -85,8 +85,6 @@ struct CUnkCachedTexture {
 
 class CDaviNiTextureCache : public CDaviRC {
 public:
-    CDaviNiTextureCache() { m_refs = 0; }
-
     DaviArray<CUnkCachedTexture> m_textures; // 0x08
 };
 

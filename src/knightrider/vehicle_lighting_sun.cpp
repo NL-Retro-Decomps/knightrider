@@ -10,8 +10,6 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkBackColour;
 extern CUnkBackColour g_unk0x0065c9e0; // ni_application_start.cpp: LIKELY black
 
@@ -72,7 +70,7 @@ static inline void Normalize(CUnkTriple3& p_way)
 {
     float length = reinterpret_cast<CLeaf0x004023f0*>(&p_way)->Unk0x004023f0();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_way.m_x *= scale;
         float y = p_way.m_y;
         p_way.m_y = y * scale;

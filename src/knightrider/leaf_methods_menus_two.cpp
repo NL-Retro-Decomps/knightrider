@@ -41,7 +41,6 @@ void CDebugMenuItemToggleList::Unk0x00421130(int p_unk)
 }
 
 extern const float g_unk0x0063ca6c;
-extern const float g_unk0x0060e420;
 
 class CUnk0x004c7ad0 {
 public:
@@ -54,12 +53,12 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004c7ad0
 float CUnk0x004c7ad0::Unk0x004c7ad0(float p_value)
 {
-    float value = (g_unk0x0063ca6c * m_unk0x10c + g_unk0x0060e420) * p_value;
+    float value = (g_unk0x0063ca6c * m_unk0x10c + 1.0f) * p_value;
     if (value < -1.0f) {
         return -1.0f;
     }
-    if (value > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (value > 1.0f) {
+        return 1.0f;
     }
     return value;
 }

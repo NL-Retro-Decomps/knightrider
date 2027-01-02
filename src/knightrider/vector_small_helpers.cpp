@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // 1.0
-
 struct CUnkVec3 {
     CUnkVec3() {}
     CUnkVec3(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
@@ -69,7 +67,7 @@ CUnkDirected::CUnkDirected(CUnkVec3 p_direction, int p_unk0x0c, int p_unk0x10)
     float length
         = static_cast<float>(sqrt(direction.x * direction.x + direction.z * direction.z + direction.y * direction.y));
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         direction.x = scale * direction.x;
         direction.y = scale * direction.y;
         direction.z = scale * direction.z;

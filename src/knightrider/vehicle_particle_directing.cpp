@@ -4,8 +4,6 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkTriple3 {
     CUnkTriple3() {}
     CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -211,7 +209,7 @@ void CVehicleParticleSystemDirector::Unk0x00513cd0(int p_system, int p_step)
                 strength += 0.25f;
             }
             // Found by trying: with the product in a statement of its own it stays in the floating-point unit.
-            if ((strength *= strength) > g_unk0x0060e420) {
+            if ((strength *= strength) > 1.0f) {
                 strength = 1.0f;
             }
             reinterpret_cast<CUnkFraction*>(m_adapter->m_system.Get()->m_strength)->Unk0x004e7b30(strength);
@@ -235,7 +233,7 @@ void CVehicleParticleSystemDirector::Unk0x00513cd0(int p_system, int p_step)
             float part = (reinterpret_cast<CUnk0x0050a740*>(vehicle)->Unk0x0050a760() - 0.5f) * 2.0f;
             m_adapter->m_system.m_proxy->m_object->m_unk0x1d8 = part * 1.25f + 0.75f;
             if (m_adapter->m_kind == 9) {
-                float rest = g_unk0x0060e420 - part;
+                float rest = 1.0f - part;
                 reinterpret_cast<CUnkTwiceUser*>(m_adapter->m_system.m_proxy->m_object)
                     ->Unk0x004e73d0(CUnkTriple3(rest, rest, rest));
             }

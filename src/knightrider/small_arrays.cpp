@@ -184,8 +184,6 @@ void CUnkMeshes::Unk0x004f82d0(int* p_points, int* p_triangles, int* p_meshes)
     *p_meshes = meshes;
 }
 
-extern const float g_unk0x0060e420;
-
 struct CUnkPoint3 {
     float m_x;
     float m_y;
@@ -214,7 +212,7 @@ CUnkPoint3 CUnkPoint3::Unk0x00402e80(const CUnkPoint3& p_other) const
 // FUNCTION: KNIGHTRIDER 0x004034c0
 CUnkPoint3 CUnkPoint3::Unk0x004034c0(float p_divisor) const
 {
-    return *this * (g_unk0x0060e420 / p_divisor);
+    return *this * (1.0f / p_divisor);
 }
 
 struct CUnkWeights {

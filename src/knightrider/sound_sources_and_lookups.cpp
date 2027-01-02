@@ -71,10 +71,8 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004d3740
 CSndSource2d::CSndSource2d(bool p_unk0, bool p_unk1)
+    : m_playing(0), m_unk0x50(p_unk0), m_unk0x51(p_unk1)
 {
-    m_unk0x50 = p_unk0;
-    m_playing = 0;
-    m_unk0x51 = p_unk1;
 }
 
 class CSndSourceMusic : public CSndSource2d {

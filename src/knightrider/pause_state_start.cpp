@@ -126,9 +126,9 @@ public:
 };
 
 // The level of the menu.
-class CUnkFreshNode : public CDaviRC {
+class CDaviMenuLevel : public CDaviRC {
 public:
-    CUnkFreshNode(); // leaf_methods_three.cpp
+    CDaviMenuLevel(); // menu_level_end.cpp
 
     char m_unk0x08[0x60 - 0x08];
     CUnkPauseScene* m_scene; // 0x60
@@ -196,13 +196,13 @@ struct CUnkPausePoint {
 class CAppGameStatePause;
 
 struct CUnkPauseMoment {
-    CUnkPauseMoment(const CUnkPausePoint& p_point, CUnkFreshNode* p_level, CAppGameStatePause* p_state) :
+    CUnkPauseMoment(const CUnkPausePoint& p_point, CDaviMenuLevel* p_level, CAppGameStatePause* p_state) :
         m_point(p_point), m_level(p_level), m_state(p_state)
     {
     }
 
     CUnkPausePoint m_point;      // 0x00
-    CUnkFreshNode* m_level;      // 0x0c
+    CDaviMenuLevel* m_level;     // 0x0c
     CAppGameStatePause* m_state; // 0x10
 };
 
@@ -217,8 +217,8 @@ public:
     }
 
     char m_unk0x00[0x38];
-    CDaviRCPtr<CUnkFreshNode> m_level; // 0x38
-    CUnk0x0041b5a0* m_window;          // 0x3c
+    CDaviRCPtr<CDaviMenuLevel> m_level; // 0x38
+    CUnk0x0041b5a0* m_window;           // 0x3c
     char m_unk0x40[0x74 - 0x40];
     int m_click; // 0x74
     int m_focus; // 0x78
@@ -230,7 +230,7 @@ public:
 void CAppGameStatePause::Unk0x00415750(int p_unk)
 {
     const CUnkPausePoint* point = reinterpret_cast<const CUnkPausePoint*>(p_unk);
-    m_level = new CUnkFreshNode;
+    m_level = new CDaviMenuLevel;
     reinterpret_cast<CUnkPageView*>(m_level.Get())->Unk0x0049fbc0();
     reinterpret_cast<CUnkMenuRoot*>(m_level.Get())->Unk0x0049eb80();
     reinterpret_cast<CUnkItemSink*>(m_level.Get())->Unk0x004b5470(reinterpret_cast<int>(new CAppMenuWindowInGameType));

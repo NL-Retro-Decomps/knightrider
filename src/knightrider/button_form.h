@@ -206,12 +206,12 @@ public:
     void On0x0041b500(void* p_sender);
     void On0x0041b530(void* p_sender);
     void On0x0041b560(void* p_sender);
-    void On0x0041b9c0();
+    void On0x0041b9c0(void* p_sender);
     void On0x0041bdd0(void* p_sender);
     void On0x0041bf00(void* p_sender);
     void On0x00540660(void* p_sender);
     void On0x00540770(void* p_sender);
-    void On0x00541570();
+    void On0x00541570(void* p_sender);
     void On0x00541780(void* p_sender);
     void On0x00542360(void* p_sender);
     void On0x005423a0(void* p_sender);
@@ -239,7 +239,7 @@ public:
     void On0x00547090(void* p_sender);
     void On0x005470b0(void* p_sender);
     void On0x00548280(void* p_sender);
-    void On0x005483b0();
+    void On0x005483b0(void* p_sender);
     void On0x00548e90(void* p_sender);
     void On0x00549ab0();
     void On0x00549ac0();

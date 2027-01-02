@@ -7,8 +7,6 @@
 
 DaviString Unk0x0040c190(); // fixed_texts.cpp
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1
-
 class CUnk0x004b5270 {
 public:
     void* Unk0x004b5270(const DaviString& p_name); // name_lookups.cpp: the object of that name
@@ -43,7 +41,7 @@ public:
 void CAppGameStateSubmission::Unk0x00418c20(void* p_unk)
 {
     CUnkPlayStep* step = static_cast<CUnkPlayStep*>(p_unk);
-    if (m_faded >= g_unk0x0060e420) {
+    if (m_faded >= 1.0f) {
         m_fade->m_part = -1.0f;
         m_fade = 0;
         CUnk0x004b5270* triggers = reinterpret_cast<CUnk0x004b5270*>(m_game->m_triggers);
@@ -53,7 +51,7 @@ void CAppGameStateSubmission::Unk0x00418c20(void* p_unk)
         m_finished = true;
     }
     else {
-        g_unk0x0065b5f4->Unk0x004d29f0("DIM_ON_SPEECH", (int) ((g_unk0x0060e420 - m_faded) * 100.0f));
+        g_unk0x0065b5f4->Unk0x004d29f0("DIM_ON_SPEECH", (int) ((1.0f - m_faded) * 100.0f));
         m_fade->SetPart(m_faded);
         CUnkTables* tables = &step->m_app->m_setup->m_tables;
         CUnkMissionRow* mission = static_cast<CUnkMissionRow*>(

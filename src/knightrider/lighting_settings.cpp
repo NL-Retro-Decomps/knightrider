@@ -36,7 +36,7 @@ public:
 
 class CUnkBitmaps {
 public:
-    void* Unk0x0048cbf0(const DaviString& p_path);
+    void* Unk0x0048cbf0(const DaviString& p_path); // texture_cache_finding.cpp
 };
 
 // The owner makes one of these when it is first asked for the bitmaps.
@@ -194,12 +194,6 @@ void CDaviGameObjectLightingProperty::Unk0x004ba160(CDaviIniFile* p_file)
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048cbf0
-void* CUnkBitmaps::Unk0x0048cbf0(const DaviString& p_path)
-{
-    return reinterpret_cast<void*>(0x48cbf0);
-}
-
 // FUNCTION: KNIGHTRIDER 0x00605990
 CUnkBitmaps* CUnkShadowOwner::Unk0x00605990()
 {

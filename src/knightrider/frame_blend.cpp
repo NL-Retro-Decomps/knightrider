@@ -1,7 +1,5 @@
 // Which two frames of an animation a time lies between, and the step of what plays it. The names are ours.
 
-extern const float g_unk0x0060e420; // 1.0
-
 struct CUnkFrameBlend {
     void Set(int p_from, int p_to, float p_blend)
     {
@@ -76,7 +74,7 @@ CUnkFrameBlend CUnkFrames::Unk0x004b8290(float p_time, bool p_forward)
         else {
             from = next;
             to = frame;
-            amount = (frame + g_unk0x0060e420) * step - p_time;
+            amount = (frame + 1.0f) * step - p_time;
         }
         blend.Set(from, to, amount / step);
     }

@@ -28,8 +28,9 @@ struct CUnkNodeAt {
     CUnkVector m_place; // 0x50
 };
 
+// The last argument is not used: 0x004affb0, which calls this, gives a 0 for it.
 // FUNCTION: KNIGHTRIDER 0x004ad3c0
-bool Unk0x004ad3c0(const DaviString& p_name, int* p_channel, int* p_texture)
+bool Unk0x004ad3c0(const DaviString& p_name, int* p_channel, int* p_texture, int p_unk)
 {
     char textureMark[] = "Tex";
     char channelMark[] = "Ch";

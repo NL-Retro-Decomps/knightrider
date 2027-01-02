@@ -210,6 +210,20 @@ public:
     virtual CUnkEngineObject* Unk0x10(void* p_source, CUnkPictureFormat* p_format, int p_unk0, int p_unk1);
 };
 
+struct CUnkRgba;
+
+// As in frame_graph.h: the picture, of NetImmerse.
+class CUnkPixelData {
+public:
+    CUnkRgba* At(unsigned int p_x, unsigned int p_y, unsigned int p_level); // 0x0058dcc0
+
+    char m_unk0x00[0x08];
+    int m_kind; // 0x08: what is in a pixel. 1 has an alpha channel, 0 has not
+    char m_unk0x0c[0x30 - 0x0c];
+    unsigned int* m_widths;  // 0x30: of each level
+    unsigned int* m_heights; // 0x34
+};
+
 CUnkPictureMaker* Unk0x0057d800();
 
 #pragma auto_inline(off)
@@ -228,12 +242,110 @@ CUnkPictureMaker* Unk0x0057d800()
     return 0;
 }
 
-// STUB: KNIGHTRIDER 0x0048ce40
-bool Unk0x0048ce40(void* p_to, CUnkEngineObject* p_picture)
+// LIBRARY: KNIGHTRIDER 0x0058dcc0
+// CUnkPixelData::At
+
+CUnkRgba* CUnkPixelData::At(unsigned int p_x, unsigned int p_y, unsigned int p_level)
 {
-    return false;
+    return 0;
 }
 #pragma auto_inline(on)
+
+// What a picture is written to. SPECULATIVE: a stream of the engine.
+class CUnkByteSink {
+public:
+    virtual void Unk0x00();
+    virtual void Unk0x04();
+    virtual void Unk0x08();
+    virtual unsigned int Write(const void* p_data, unsigned int p_size); // vtable+0x0c
+
+    void WriteByte(unsigned char p_byte) { Write(&p_byte, 1); }
+};
+
+// The start of a TGA file. The last byte is kept as its four parts here.
+struct CUnkTgaHeader {
+    unsigned char m_idLength;      // 0x00
+    unsigned char m_hasPalette;    // 0x01
+    unsigned char m_type;          // 0x02: 2 is a picture without a palette and without compression
+    unsigned char m_palette[5];    // 0x03
+    unsigned char m_left[2];       // 0x08
+    unsigned char m_top[2];        // 0x0a
+    unsigned char m_width[2];      // 0x0c
+    unsigned char m_height[2];     // 0x0e
+    unsigned char m_bits;          // 0x10: for each pixel
+    unsigned char m_attributeBits; // 0x11
+    unsigned char m_reserved;      // 0x12
+    unsigned char m_fromTop;       // 0x13
+    unsigned char m_interleaving;  // 0x14
+};
+
+// Writes a picture as a TGA file. The original leaves two things without a value: whether there is an alpha channel in a
+// picture of kind 2, and the reserved bit of the header.
+// FUNCTION: KNIGHTRIDER 0x0048ce40
+bool Unk0x0048ce40(void* p_to, CUnkEngineObject* p_picture)
+{
+    CUnkPixelData* picture = reinterpret_cast<CUnkPixelData*>(p_picture);
+    CUnkByteSink* to = static_cast<CUnkByteSink*>(p_to);
+    bool alpha;
+    switch (picture->m_kind) {
+    default:
+        return false;
+    case 1:
+        alpha = true;
+        break;
+    case 0:
+        alpha = false;
+        break;
+    case 2:
+        break;
+    }
+    int width = picture->m_widths[0];
+    int height = picture->m_heights[0];
+    CUnkTgaHeader header;
+    header.m_idLength = 0;
+    header.m_hasPalette = 0;
+    header.m_type = 2;
+    header.m_palette[0] = 0;
+    header.m_palette[1] = 0;
+    header.m_palette[2] = 0;
+    header.m_palette[3] = 0;
+    header.m_palette[4] = 0;
+    header.m_left[0] = 0;
+    header.m_left[1] = 0;
+    header.m_top[0] = 0;
+    header.m_top[1] = 0;
+    header.m_width[0] = width;
+    header.m_width[1] = width >> 8;
+    header.m_height[0] = height;
+    header.m_height[1] = height >> 8;
+    header.m_bits = alpha ? 32 : 24;
+    header.m_attributeBits = 0;
+    header.m_fromTop = 1;
+    header.m_interleaving = 0;
+    to->Write(&header, 0x11);
+    to->WriteByte(((((((header.m_interleaving & 3) << 1) + (header.m_fromTop & 1)) << 1) + (header.m_reserved & 1)) << 4)
+                  + (header.m_attributeBits & 0xf));
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int bits = header.m_bits;
+            unsigned char* pixel = reinterpret_cast<unsigned char*>(picture->At(x, y, 0));
+            switch (bits) {
+            case 32:
+                to->WriteByte(pixel[2]);
+                to->WriteByte(pixel[1]);
+                to->WriteByte(pixel[0]);
+                to->WriteByte(pixel[3]);
+                break;
+            case 24:
+                to->WriteByte(pixel[2]);
+                to->WriteByte(pixel[1]);
+                to->WriteByte(pixel[0]);
+                break;
+            }
+        }
+    }
+    return true;
+}
 
 // Converts a picture and passes the result on.
 // FUNCTION: KNIGHTRIDER 0x0048d040

@@ -5,8 +5,6 @@
 #include "davi_rc_ptr.h"
 #include "human_vehicle_driver.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CUnkNumberedB : public CDaviRC {};
 
 class CUnkRoundRobinOwnerB {
@@ -134,7 +132,7 @@ void CHumanVehicleDriver::Unk0x00507a60(CUnkHumanStep* p_step)
         }
         else {
             gas = gas / GasRange();
-            if (gas > g_unk0x0060e420) {
+            if (gas > 1.0f) {
                 gas = 1.0f;
             }
         }

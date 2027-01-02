@@ -1,5 +1,6 @@
 // The director adds a game state to its row, which is sorted by name, and looks one up. CDaviGameState is the game's name (from its RTTI);
-// the others are ours.
+// the others are ours. CONFIRMED that 0x00411170 (loading_cameras_making.cpp) gives it a CDaviCameraController, which has its name at
+// 0x08 too (made by 0x0041dce0): CDaviGameState is LIKELY the wrong type here.
 
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"

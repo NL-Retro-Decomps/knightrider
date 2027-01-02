@@ -151,8 +151,6 @@ public:
     CUnkMineScale* m_scale; // 0x60
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 static inline void Swap(float& p_a, float& p_b)
 {
     float a = p_a;
@@ -349,7 +347,7 @@ CGOMine* CGOMineType::Unk0x00423490(CDaviRCPtr<CDaviGameState> p_state, CDaviIni
         mine->m_sound->Unk0x04(settings);
         // Without a node this reads from address 0x84, as the original does.
         CUnkMinePoint place = reinterpret_cast<CUnkMineParts*>(mine)->Node()->m_place;
-        place *= g_unk0x0060e420 / p_level->m_scale->m_unitsPerMeter;
+        place *= 1.0f / p_level->m_scale->m_unitsPerMeter;
         // The sounds have the second and the third axis the other way round.
         Swap(place.m_z, place.m_y);
         mine->m_sound->Unk0x0c(place);

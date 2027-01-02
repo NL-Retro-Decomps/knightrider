@@ -5,9 +5,8 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-extern float g_unk0x0065cca0;       // corona_quad_sizing.cpp: LIKELY pi
-extern int* g_unk0x00659444;        // leaf_methods_elements.cpp: the engine's camera
+extern float g_unk0x0065cca0; // corona_quad_sizing.cpp: LIKELY pi
+extern int* g_unk0x00659444;  // leaf_methods_elements.cpp: the engine's camera
 
 struct CUnkTriple3 {
     CUnkTriple3() {}
@@ -27,7 +26,7 @@ struct CUnkTriple3 {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             float x = m_x;
             m_x = x * scale;
             float y = m_y;

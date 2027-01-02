@@ -7,7 +7,6 @@
 
 #include <string.h>
 
-extern const float g_unk0x0060e420; // 1.0
 extern const float g_unk0x0060f514;
 extern const float g_unk0x00614928;
 extern const float g_unk0x0061492c;
@@ -82,8 +81,8 @@ void CDefaultBrakingStrategy::Unk0x005028d0(float p_unk)
     if (value < 0.0f) {
         value = 0.0f;
     }
-    else if (value > g_unk0x0060e420) {
-        value = g_unk0x0060e420;
+    else if (value > 1.0f) {
+        value = 1.0f;
     }
     char* out = (char*)m_data + 0x48;
     for (int i = 0; i < 4; i++, out += 4) {

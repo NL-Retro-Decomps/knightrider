@@ -1,11 +1,9 @@
 // The director of a cinematic puts the ears where the camera is. CDaviGameObjectCinematicDirector is the game's name (from
 // its RTTI), the others are ours.
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 static inline float Inverse(float p_value)
 {
-    return g_unk0x0060e420 / p_value;
+    return 1.0f / p_value;
 }
 
 struct CUnkHeardVector {
@@ -110,7 +108,7 @@ void CDaviGameObjectCinematicDirector::Unk0x004206e0(CUnkOwner* p_owner)
 {
     if (m_listener >= 0) {
         CUnkEarNode* node = p_owner->m_holder->m_level->Node();
-        float scale = g_unk0x0060e420 / p_owner->m_holder->m_level->m_unitsPerMeter;
+        float scale = 1.0f / p_owner->m_holder->m_level->m_unitsPerMeter;
         CUnkHeardVector place = node->m_place;
         place = ForSound(place) * scale;
         CUnkHeardVector velocity = (place - m_last) / p_owner->m_time;

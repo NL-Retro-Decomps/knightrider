@@ -25,9 +25,6 @@ int g_unk0x00675748;
 // GLOBAL: KNIGHTRIDER 0x00675744
 int g_unk0x00675744;
 
-// GLOBAL: KNIGHTRIDER 0x0060f610
-extern const float g_unk0x0060f610 = 0.2777778f;
-
 extern const float g_unk0x00614968;
 extern const float g_unk0x0061496c;
 extern const float g_unk0x0061497c;

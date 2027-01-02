@@ -37,8 +37,6 @@ struct CUnkPlane {
     float m_along;        // 0x0c
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x0058ef20
 CUnkPlane::CUnkPlane(const CUnkTriple3& p_normal, const CUnkTriple3& p_point)
@@ -130,8 +128,8 @@ void CDaviNiDynamicProjectedShadowQuad::Unk0x00601df0()
     across = CUnkPlane(m_across, middle);
     CUnkPlane along;
     along = CUnkPlane(m_along, middle);
-    float acrossScale = g_unk0x0060e420 / m_width;
-    float alongScale = g_unk0x0060e420 / m_height;
+    float acrossScale = 1.0f / m_width;
+    float alongScale = 1.0f / m_height;
 
     CUnkRoadOwner* owner = m_road->m_owner;
     float scale;
@@ -154,6 +152,6 @@ void CDaviNiDynamicProjectedShadowQuad::Unk0x00601df0()
         CUnkTriple3& corner = m_corners[i];
         corner.m_x += x;
         corner.m_y += y;
-        corner.m_z = corner.Z() + g_unk0x0060e420;
+        corner.m_z = corner.Z() + 1.0f;
     }
 }

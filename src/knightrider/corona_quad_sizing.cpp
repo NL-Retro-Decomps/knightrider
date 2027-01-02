@@ -79,8 +79,6 @@ public:
     float m_angle;              // 0x14
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 // LIKELY pi, which the engine works out at the start.
 // GLOBAL: KNIGHTRIDER 0x0065cca0
 float g_unk0x0065cca0;
@@ -88,7 +86,7 @@ float g_unk0x0065cca0;
 static inline float SafeAcos(float p_value)
 {
     if (-1.0f < p_value) {
-        if (p_value < g_unk0x0060e420) {
+        if (p_value < 1.0f) {
             return (float) acos(p_value);
         }
         return 0.0f;

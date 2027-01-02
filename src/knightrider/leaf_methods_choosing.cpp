@@ -74,8 +74,6 @@ struct CUnkSteeringControls {
     CUnkSteeringBody* m_body; // 0x08
 };
 
-extern const float g_unk0x0060e420;
-
 class CUnk0x005087f0 {
 public:
     float Unk0x005087f0(float p_value);
@@ -90,11 +88,11 @@ public:
 float CUnk0x005087f0::Unk0x005087f0(float p_value)
 {
     float value = m_unk0x134;
-    float limit = (g_unk0x0060e420 - static_cast<float>(fabs(value)))
+    float limit = (1.0f - static_cast<float>(fabs(value)))
                       * (m_controls->m_body->m_settings->m_values->m_unk0x134 - 0.15f)
                   + 0.15f;
     if (p_value > limit) {
-        return g_unk0x0060e420;
+        return 1.0f;
     }
     return p_value / limit;
 }
@@ -191,7 +189,7 @@ public:
 int CEffectGlowableTexture::Unk0x004f0fb0()
 {
     if (!reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()) {
-        if (!m_holder || !(static_cast<float>(m_holder->m_image->Unk0x08()) > g_unk0x0060e420) || m_glowingCount <= 0) {
+        if (!m_holder || !(static_cast<float>(m_holder->m_image->Unk0x08()) > 1.0f) || m_glowingCount <= 0) {
             return 0;
         }
     }

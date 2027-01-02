@@ -290,9 +290,6 @@ static inline void Show(CMovieCameraTriggerType* p_type, CDaviCameraProperty* p_
 }
 
 // Starts the effect when what touches the trigger is KITT.
-// Does not match yet: only the address of the 1.0 differs, 0x0060e420 in the original. STRONGLY SUPPORTED: the original has
-// a literal here too. With the constant by name the compiler puts the store to m_speedChanges before the comparison, also
-// when m_gameSpeed is read into a variable first; with a literal the order is that of the original.
 // FUNCTION: KNIGHTRIDER 0x00431ee0
 void CMovieCameraTrigger::Unk0x00431ee0(CUnkTriggerContact* p_contact, int p_unk)
 {

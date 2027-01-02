@@ -7,7 +7,6 @@
 #include <math.h>
 
 extern const float g_unk0x00613b5c;
-extern const float g_unk0x0060e420; // 1.0
 
 struct CUnkPoint3 {
     float x;
@@ -39,7 +38,7 @@ void CUnkBend::Unk0x004ef240(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float cosine = static_cast<float>(cos(angle));
     float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.y = (up + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.y = (up + 1.0f) * m_radius - cosine * height;
     p_out.z = sine * m_radius - sine * height;
 }
 
@@ -55,7 +54,7 @@ void CUnkBend::Unk0x004ef2d0(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float cosine = static_cast<float>(cos(angle));
     float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.x = (up + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.x = (up + 1.0f) * m_radius - cosine * height;
     p_out.y = p_point.y;
     p_out.z = sine * m_radius - sine * height;
 }
@@ -72,7 +71,7 @@ void CUnkBend::Unk0x004ef360(CUnkPoint3& p_out, const CUnkPoint3& p_point) const
     float cosine = static_cast<float>(cos(angle));
     float up = cosine;
     float sine = static_cast<float>(sin(angle));
-    p_out.x = (up + g_unk0x0060e420) * m_radius - cosine * height;
+    p_out.x = (up + 1.0f) * m_radius - cosine * height;
     p_out.y = sine * m_radius - sine * height;
     p_out.z = p_point.z;
 }
@@ -204,7 +203,7 @@ void CUnkDialOwner::Unk0x00552ad0(float p_value)
     if (p_value < 0.0f) {
         p_value = 0.0f;
     }
-    else if (p_value > g_unk0x0060e420) {
+    else if (p_value > 1.0f) {
         p_value = 1.0f;
     }
     if (m_shown) {
@@ -457,7 +456,7 @@ float CUnkGauge::Unk0x0042f260() const
     case 3: {
         float low = m_low;
         float value = (m_owner->m_body->m_speed * 3.6f - low) / (m_high - low);
-        return Within(value, 0.0f, g_unk0x0060e420);
+        return Within(value, 0.0f, 1.0f);
     }
     case 0:
     case 4:

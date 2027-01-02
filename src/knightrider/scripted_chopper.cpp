@@ -14,8 +14,6 @@
 #include "davi_string.h"
 #include "mission_compiler.h"
 
-extern const float g_unk0x0060e420; // 1.0f
-
 // Found by trying, with AddNew below: with this depth the constructor of CDaviRC is a call for the candidate (0x00435d14) and
 // in place for the argument of the script, as in the original.
 #pragma inline_depth(3)
@@ -41,7 +39,7 @@ inline CUnkVector operator*(float p_scale, const CUnkVector& p_vector)
 
 inline CUnkVector operator/(const CUnkVector& p_vector, float p_by)
 {
-    return (g_unk0x0060e420 / p_by) * p_vector;
+    return (1.0f / p_by) * p_vector;
 }
 
 // What a script is called with: here a place. The others are in mission_compiler.cpp and static_pointers_552ea0.cpp.
@@ -297,7 +295,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00435e50
 void CGOControllerChopper::Unk0x00435e50(CUnkGoalTick* p_tick)
 {
-    CUnkVector place = (g_unk0x0060e420 / p_tick->m_level->m_scale->m_unk0x28) * Node()->m_place;
+    CUnkVector place = (1.0f / p_tick->m_level->m_scale->m_unk0x28) * Node()->m_place;
     m_unk0xd4->m_location.Unk0x00556910(Daemon::CArgument(place));
     float height = place.m_y;
     place.m_y = place.m_z;

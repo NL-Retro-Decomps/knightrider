@@ -4,8 +4,6 @@
 
 #include "ai_goal_driver.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 int Unk0x0051ac70(float p_value, int p_count); // timed_places.cpp
 
 class CUnkCornerSpeeds {
@@ -124,7 +122,7 @@ float CAIGoalDriveWithCatchup::Unk0x00525840(CUnkGoalTick* p_tick)
         off = 0.0f;
     }
     float allowed = AllowedSpeed(m_driver, m_driver->m_holder->m_body->m_waypoint);
-    float slow = g_unk0x0060e420
+    float slow = 1.0f
         - (Unk0x004cbad0(allowed, m_minCornerSpeed, m_maxCornerSpeed) - m_minCornerSpeed)
             / (m_maxCornerSpeed - m_minCornerSpeed);
     if (m_useCatchup) {
@@ -140,7 +138,7 @@ float CAIGoalDriveWithCatchup::Unk0x00525840(CUnkGoalTick* p_tick)
             wish = Unk0x004cbad0(wish, 0.0f, 1.0f);
         }
         else if (lead > m_driver->m_unk0x178) {
-            wish = g_unk0x0060e420;
+            wish = 1.0f;
         }
         else {
             wish = 0.0f;
@@ -185,7 +183,7 @@ float CAIGoalDrive::Unk0x005198c0(CUnkGoalTick* p_tick)
         off = 0.0f;
     }
     float allowed = AllowedSpeed(m_driver, m_driver->m_holder->m_body->m_waypoint);
-    float slow = g_unk0x0060e420
+    float slow = 1.0f
         - (Unk0x004cbad0(allowed, m_minCornerSpeed, m_maxCornerSpeed) - m_minCornerSpeed)
             / (m_maxCornerSpeed - m_minCornerSpeed);
     float wish;

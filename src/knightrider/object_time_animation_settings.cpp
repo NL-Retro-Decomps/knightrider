@@ -31,7 +31,6 @@ const char* g_unk0x00643494 = "Duration";
 // GLOBAL: KNIGHTRIDER 0x00643498
 const char* g_unk0x00643498 = "UseGameTime";
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern const float g_unk0x00615fa8; // float_constants.cpp: 30.0, the frames in a second
 extern const float g_unk0x006199f4; // float_constants.cpp: the largest float
 
@@ -117,9 +116,9 @@ void CUnkTimeAnimation::Unk0x0052d510(CDaviIniFile* p_file)
             m_mode = c_stopped;
         }
         int start = section->GetInt(g_unk0x00643490, 0);
-        m_first = start * (g_unk0x0060e420 / g_unk0x00615fa8);
+        m_first = start * (1.0f / g_unk0x00615fa8);
         int duration = section->GetInt(g_unk0x00643494, 0);
-        m_last = (duration - 1) * (g_unk0x0060e420 / g_unk0x00615fa8) + m_first;
+        m_last = (duration - 1) * (1.0f / g_unk0x00615fa8) + m_first;
         m_time = m_first / frequency;
         if (m_mode == c_backwards) {
             m_time = m_last / frequency;

@@ -73,6 +73,8 @@ Without `COMMON` the program still builds and the functions that match still mat
 - **`fld` and `fstp` for a `float` that is only copied** came from passing it through an inline function with a `float` parameter (0x510a20).
 - **`mov eax, 1` before the test** is a result that is set first and cleared in the `if` (0x4bbee0).
 - **A value, a default and the previous value stored in that order** came from a small template that holds a value, used as a member (0x4a6ce0).
+- **A number that is only read by floating-point instructions is LIKELY a literal.** Write `1.0f`, not a named constant at its address: the linker keeps one copy of a literal for the whole program (0x60e420 has 761 readers, also in the libraries). A named constant counts as memory, so the compiler leaves its load behind a store that it would move a literal across (0x428060, 0x431ee0). An address that is also read with `mov` or `push` is a variable.
+- **`x / 10.0f` is not `x * 0.1f`.** Both become a multiplication, but each by a constant of its own: 0x60f730 and 0x60f700 (0x4357a0).
 
 What did not match with any of these is in [compiler problems](research/compiler-problems.md).
 - **A `static` in an inline function has symbols too.** Where the function of the original is not virtual, put the `static` in an `inline` function next to it: it gets `?name@?1??Function@@...`, its guard `??_B...@51` and its `atexit` function `...$AV1@A`. Inlined, the code is the same, and a `// GLOBAL:` or `// SYNTHETIC:` with the symbol under it pairs them (0x4de250, `davi_language.cpp`).

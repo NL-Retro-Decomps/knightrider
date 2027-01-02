@@ -205,11 +205,13 @@ void CUnkKeyedState::Unk0x0053c2d0()
 {
     CDaviInputManager* input = &reinterpret_cast<CUnkApplicationInput*>(Unk0x00484500())->m_input;
     if (input->Unk0x004c71a0(g_unk0x006133fc, 0)) {
-        reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x006133fc, 0))->Unk0x004c6950(false);
+        CUnkShownList* list = reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x006133fc, 0));
+        list->Unk0x004c6950(false);
     }
     for (int i = 0; i < 2; i++) {
         if (input->Unk0x004c71a0(g_unk0x00613400, i)) {
-            reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x00613400, i))->Unk0x004c6950(false);
+            CUnkShownList* list = reinterpret_cast<CUnkShownList*>(input->Unk0x004c71f0(g_unk0x00613400, i));
+            list->Unk0x004c6950(false);
         }
     }
     m_unk0x50 = 0;

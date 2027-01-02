@@ -41,8 +41,8 @@ public:
 
 class CUnkCallee0x00488630 {
 public:
-    bool Unk0x00488630(const DaviString* p_unk); // camera_property_static.cpp
-    void Unk0x00488230();
+    bool Unk0x00488630(const DaviString* p_unk); // font_text_showing.cpp
+    void Unk0x00488230();                         // font_text_showing.cpp
     void Unk0x004875f0(const DaviString* p_text, const CDaviRCPtr<CUnkPanelFont>& p_font, const CUnkPanelPoint& p_place,
         int p_align, float p_size, CUnkPanelColor p_color, int p_unk0x28, const CUnkPanelPoint& p_offset,
         const CUnkPanelColor& p_second, int p_unk0x44);
@@ -163,11 +163,6 @@ public:
 DaviString Unk0x0048e3d0(void* p_unk, const char* p_section, const char* p_key, const char* p_default);
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00488230
-void CUnkCallee0x00488630::Unk0x00488230()
-{
-}
-
 // Gives a text on the screen all that it is drawn with.
 // FUNCTION: KNIGHTRIDER 0x004875f0
 void CUnkCallee0x00488630::Unk0x004875f0(const DaviString* p_text, const CDaviRCPtr<CUnkPanelFont>& p_font,

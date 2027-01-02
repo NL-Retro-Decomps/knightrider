@@ -2,6 +2,7 @@
 // others are ours.
 
 #include "davi_array.h"
+#include "physics_data_sets.h"
 
 class CPhysicalVehicleTemplate {
 public:
@@ -49,7 +50,6 @@ public:
 class CUnkVehicleTemplates {
 public:
     bool Unk0x004c4730();
-    void Unk0x004c38e0(int p_index, CPhysicalVehicleTemplate* p_template); // not written yet: LIKELY fills it
 
     char m_unk0x00[0x08];
     int m_count; // 0x08
@@ -66,7 +66,8 @@ bool CUnkVehicleTemplates::Unk0x004c4730()
     m_templates.Clear();
     for (int j = 0; j < m_count; j++) {
         CPhysicalVehicleTemplate* made = new CPhysicalVehicleTemplate;
-        Unk0x004c38e0(j, made);
+        // The same class as CUnkPhysicsSet, which fills the template.
+        reinterpret_cast<CUnkPhysicsSet*>(this)->Unk0x004c38e0(j, made);
         m_templates.Add(made);
     }
     return true;

@@ -129,8 +129,6 @@ CDaviGameState* CUnkStateWindow::Unk0x00419eb0()
     return m_state.Get();
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // Set until the first step: the sum of the steps starts from the clock.
 // GLOBAL: KNIGHTRIDER 0x00631d71
 bool g_unk0x00631d71 = true;
@@ -182,7 +180,7 @@ int CUnkStateWindow::Unk0x0041a5b0(bool p_unk)
         reinterpret_cast<CUnkClock*>(window->m_clock)->Unk0x004b44f0();
         CUnk0x00483ec0* settings = reinterpret_cast<CUnk0x00483ec0*>(this);
         if (settings->Unk0x0041a520() > 0.0f) {
-            float delta = g_unk0x0060e420 / settings->Unk0x0041a520();
+            float delta = 1.0f / settings->Unk0x0041a520();
             float elapsed = window->m_elapsed;
             if (elapsed < delta) {
                 delta = elapsed;
@@ -245,7 +243,7 @@ public:
 
 class CUnkShooter {
 public:
-    void Unk0x00484600(); // ini_file_openers.cpp
+    bool Unk0x00484600(); // screenshot_saving.cpp
 };
 
 class CUnkWindowCloser {

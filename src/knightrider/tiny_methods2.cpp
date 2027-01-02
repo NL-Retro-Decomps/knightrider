@@ -5,7 +5,6 @@
 
 #include <stddef.h>
 
-extern const float g_unk0x0060e420;
 extern const float g_unk0x0063d6f4;
 extern int g_unk0x00659468;
 
@@ -25,7 +24,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004c9ad0
 void CUnkCapped::Unk0x004c9ad0(float p_value)
 {
-    if (p_value > g_unk0x0060e420) {
+    if (p_value > 1.0f) {
         m_value = 1.0f;
     }
     else {
@@ -138,7 +137,7 @@ void Unk0x004d0980(CUnkVector3& p_vector)
 // FUNCTION: KNIGHTRIDER 0x004d09a0
 void Unk0x004d09a0(CUnkVector3& p_vector)
 {
-    float scale = g_unk0x0060e420 / g_unk0x0063d6f4;
+    float scale = 1.0f / g_unk0x0063d6f4;
     p_vector.m_x *= scale;
     p_vector.m_y *= scale;
     p_vector.m_z *= scale;
