@@ -26,15 +26,7 @@ public:
 
 int Unk0x004dec40(const char* p_text, char p_separator);                       // tiny_methods2.cpp
 DaviString Unk0x004dec70(const char* p_text, char p_separator, int p_index); // text_field.cpp
-int Unk0x00506f00(const DaviString& p_name);
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00506f00
-int Unk0x00506f00(const DaviString& p_name)
-{
-    return -1;
-}
-#pragma auto_inline(on)
+int Unk0x00506f00(const DaviString& p_name);                                   // vehicle_wheel_names.cpp
 
 class CUnkFlagged {
 public:
@@ -42,7 +34,7 @@ public:
     int Unk0x00505540(const DaviString& p_names, bool p_flag);
 };
 
-// Adds the kinds that a text names, and gives their number.
+// Adds the wheels that a text names, and gives their number.
 // FUNCTION: KNIGHTRIDER 0x00505540
 int CUnkFlagged::Unk0x00505540(const DaviString& p_names, bool p_flag)
 {

@@ -323,24 +323,6 @@ CUnkNamed0x004efae0::CUnkNamed0x004efae0(const DaviString& p_first, const DaviSt
 {
 }
 
-// VTABLE: KNIGHTRIDER 0x0061535c
-class CUnkNamed0x00515370 : public CDaviRC {
-public:
-    CUnkNamed0x00515370(int p_value, const DaviString& p_name);
-
-    CUnkZeroed<int> m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
-    int m_unk0x14;
-    DaviString m_name; // 0x18
-};
-
-// FUNCTION: KNIGHTRIDER 0x00515370
-CUnkNamed0x00515370::CUnkNamed0x00515370(int p_value, const DaviString& p_name)
-    : m_unk0x0c(0), m_unk0x10(0), m_unk0x14(p_value), m_name(p_name)
-{
-}
-
 struct CUnkNumberedEntry {
     char m_unk0x00[0x08];
     int m_number; // 0x08
