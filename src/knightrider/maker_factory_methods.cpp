@@ -630,11 +630,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f43f0
-void CUnkEffectObject::Unk0x004f43f0(void* p_state, CDaviIniFile* p_file, int p_a, int p_unk)
-{
-}
-
 // FUNCTION: KNIGHTRIDER 0x004fa1d0
 void CUnkEffectObject::Unk0x004fa1d0(void* p_state, CDaviIniFile* p_file)
 {
