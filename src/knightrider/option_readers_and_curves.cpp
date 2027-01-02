@@ -145,7 +145,7 @@ public:
 
 class CUnkCurve {
 public:
-    void Unk0x004df0c0(float p_time, float p_value);
+    bool Unk0x004df0c0(float p_time, float p_value);
     void Unk0x004dee20();
 
     char m_unk0x00[0x3c];
