@@ -20,18 +20,6 @@ int CLeaf0x00422820::Unk0x00422820(void* p_unk) {
 }
 
 
-class CLeaf0x004ad4e0 { // name guessed
-public:
-    bool Unk0x004ad4e0(int p_unk1, int p_unk2); // name guessed
-
-};
-
-// FUNCTION: KNIGHTRIDER 0x004ad4e0
-bool CLeaf0x004ad4e0::Unk0x004ad4e0(int p_unk1, int p_unk2) {
-    return p_unk2 <= 3;
-}
-
-
 class CLeaf0x004cd340 { // name guessed
 public:
     int Unk0x004cd340(); // name guessed
