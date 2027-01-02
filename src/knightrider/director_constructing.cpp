@@ -34,13 +34,21 @@ void Unk0x005564d0()
 }
 #pragma auto_inline(on)
 
-struct CUnkDirectorState {
-    CUnkDirectorState() : m_call(Unk0x005564d0), m_on(true), m_first(-1), m_last(-1) {}
+struct CUnkPlainRow {
+    CUnkPlainRow() : m_items(0), m_count(0), m_capacity(0) {}
 
-    void (*m_call)(); // 0xd4
-    bool m_on;        // 0xd8
-    int m_first;      // 0xdc
-    int m_last;       // 0xe0
+    void* m_items;  // 0x00
+    int m_count;    // 0x04
+    int m_capacity; // 0x08
+};
+
+// The states, sorted by name: CUnkStatesByName of director_state_adding.cpp, which searches it (0x00420450).
+struct CUnkSortedRow : public CUnkPlainRow {
+    CUnkSortedRow(void (*p_compare)()) : m_descending(0), m_compare(p_compare), m_unique(true) {}
+
+    int m_descending;    // 0x0c
+    void (*m_compare)(); // 0x10
+    bool m_unique;       // 0x14
 };
 
 class CDaviGameObjectCinematicDirector : public CDaviGameObject {
@@ -48,18 +56,16 @@ public:
     CDaviGameObjectCinematicDirector(const DaviString& p_name, void* p_maker);
     virtual ~CDaviGameObjectCinematicDirector();
 
-    int m_unk0xc4;
-    int m_unk0xc8;
-    int m_unk0xcc;
-    int m_unk0xd0;
-    CUnkDirectorState m_unk0xd4;
+    CUnkSortedRow m_byName; // 0xc4
+    int m_first;            // 0xdc
+    int m_current;          // 0xe0
     CUnk0x004cbf90 m_unk0xe4;
     CUnkDirectorPoint m_unk0xe8;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004200d0
 CDaviGameObjectCinematicDirector::CDaviGameObjectCinematicDirector(const DaviString& p_name, void* p_maker)
-    : CDaviGameObject((void*) &p_name, p_maker), m_unk0xc4(0), m_unk0xc8(0), m_unk0xcc(0), m_unk0xd0(0),
+    : CDaviGameObject((void*) &p_name, p_maker), m_byName(Unk0x005564d0), m_first(-1), m_current(-1),
       m_unk0xe4(0)
 {
     m_unk0xe8 = CUnkDirectorPoint(0.0f, 0.0f, 0.0f);

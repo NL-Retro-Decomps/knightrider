@@ -53,15 +53,12 @@ struct CUnkProxyPointer {
     CDaviRCPtr<CDaviObjectRefProp> m_proxy;
 };
 
+// STRONGLY SUPPORTED: this class has only the two flags. 0x004ba040 stores this table right after them, and its own table after
+// all the other members. The three functions are not pure in the game: its table has small empty ones (0x004b9a60 twice, 0x004cbac0).
 // VTABLE: KNIGHTRIDER 0x006130e8
 class CDaviGameObjectProperty : public CDaviRC {
 public:
-    CDaviGameObjectProperty(void* p_first, void* p_second, CDaviObjectWithRefProp* p_object)
-        : m_unk0x08(false), m_unk0x09(true), m_unk0x0c(p_second), m_unk0x10(p_first), m_unk0x14(0), m_unk0x18(0),
-          m_unk0x1c(0), m_unk0x20(0), m_unk0x24(CUnkDirection(0.0f, 0.0f, 1.0f), 0.1f), m_unk0x34(false),
-          m_unk0x35(false), m_unk0x36(false), m_unk0x38(1.0f), m_unk0x58(0), m_target(p_object), m_unk0x60(0)
-    {
-    }
+    CDaviGameObjectProperty() : m_unk0x08(false), m_unk0x09(true) {}
 
     virtual void VUnk0x04() = 0;
     virtual void VUnk0x08() = 0;
@@ -69,6 +66,16 @@ public:
 
     bool m_unk0x08;
     bool m_unk0x09;
+};
+
+class CDaviGameObjectLightingProperty : public CDaviGameObjectProperty {
+public:
+    CDaviGameObjectLightingProperty(void* p_first, void* p_second, CDaviObjectWithRefProp* p_object);
+    virtual ~CDaviGameObjectLightingProperty();
+    virtual void VUnk0x04();
+    virtual void VUnk0x08();
+    virtual void VUnk0x0c();
+
     void* m_unk0x0c;
     void* m_unk0x10;
     int m_unk0x14;
@@ -86,19 +93,12 @@ public:
     int m_unk0x60;
 };
 
-class CDaviGameObjectLightingProperty : public CDaviGameObjectProperty {
-public:
-    CDaviGameObjectLightingProperty(void* p_first, void* p_second, CDaviObjectWithRefProp* p_object);
-    virtual ~CDaviGameObjectLightingProperty();
-    virtual void VUnk0x04();
-    virtual void VUnk0x08();
-    virtual void VUnk0x0c();
-};
-
 // FUNCTION: KNIGHTRIDER 0x004ba040
 CDaviGameObjectLightingProperty::CDaviGameObjectLightingProperty(void* p_first, void* p_second,
                                                                  CDaviObjectWithRefProp* p_object)
-    : CDaviGameObjectProperty(p_first, p_second, p_object)
+    : m_unk0x0c(p_second), m_unk0x10(p_first), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0), m_unk0x20(0),
+      m_unk0x24(CUnkDirection(0.0f, 0.0f, 1.0f), 0.1f), m_unk0x34(false), m_unk0x35(false), m_unk0x36(false),
+      m_unk0x38(1.0f), m_unk0x58(0), m_target(p_object), m_unk0x60(0)
 {
 }
 

@@ -15,6 +15,20 @@ public:
     char m_unk0x00[0x40];
 };
 
+// SPECULATIVE: a class of its own. Found by trying: with the same four stores in the body of the constructor 0x0050ea30 does not
+// match.
+struct CUnkFourAmounts {
+    CUnkFourAmounts()
+    {
+        m_all[0] = 0;
+        m_all[1] = 0;
+        m_all[2] = 0;
+        m_all[3] = 0;
+    }
+
+    int m_all[4];
+};
+
 class CUnkBodyState {
 public:
     CUnkBodyState();
@@ -26,16 +40,12 @@ public:
     float m_third[3];       // 0x124
     CUnkTriple3 m_velocity; // 0x130
     CUnkTriple3 m_spin;     // 0x13c
-    int m_amounts[4];       // 0x148
+    CUnkFourAmounts m_amounts; // 0x148
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050ea30
 CUnkBodyState::CUnkBodyState() : m_position(g_unk0x0065ce60), m_velocity(g_unk0x0065ce60), m_spin(g_unk0x0065ce60)
 {
-    m_amounts[0] = 0;
-    m_amounts[1] = 0;
-    m_amounts[2] = 0;
-    m_amounts[3] = 0;
     m_first[0] = 0;
     m_second[0] = 0;
     m_third[0] = 0;

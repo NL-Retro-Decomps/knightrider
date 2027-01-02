@@ -246,16 +246,14 @@ public:
     int m_unk0x34;
     DaviString m_unk0x38;
     bool m_unk0x3c;
-    int m_unk0x40;
-    int m_unk0x44;
-    int m_unk0x48;
+    DaviArray<int> m_unk0x40; // 0x40: the objects, pointers (0x0050d110 adds to it)
     DaviString m_unk0x4c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050d000
 CVehicleDetectionPhantomObjectType::CVehicleDetectionPhantomObjectType()
-    : CDaviGameObjectPhantomType("VehicleDetectionPhantomObject"), m_unk0x34(0), m_unk0x38(""), m_unk0x3c(false),
-      m_unk0x40(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c("TimeTrial")
+    : CDaviGameObjectPhantomType("VehicleDetectionPhantomObject"), m_unk0x34(0), m_unk0x38(""),
+      m_unk0x3c(false), m_unk0x4c("TimeTrial")
 {
 }
 
