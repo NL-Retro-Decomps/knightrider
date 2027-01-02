@@ -146,7 +146,7 @@ public:
 
 class CDaviGameObjectStartPositionType {
 public:
-    void Unk0x005018c0(CUnk0x00501b00* p_start);
+    void Unk0x005018c0(CUnk0x00501b00* p_start); // start_position_adding.cpp: keeps it
     void* Unk0x005017d0(CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b);
 
 private:
@@ -171,11 +171,6 @@ void* CDaviGameObjectStartPositionType::Unk0x005017d0(
 // FUNCTION: KNIGHTRIDER 0x00501ad0
 CUnk0x00501b00::CUnk0x00501b00()
     : m_order(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0)
-{
-}
-
-// STUB: KNIGHTRIDER 0x005018c0
-void CDaviGameObjectStartPositionType::Unk0x005018c0(CUnk0x00501b00* p_start)
 {
 }
 #pragma auto_inline(on)
