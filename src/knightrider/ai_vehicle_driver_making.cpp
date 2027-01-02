@@ -6,10 +6,10 @@
 
 extern const float g_unk0x00613b5c; // -1.0
 
-class CUnkSettingsRoot {
+class CVehicleDriver {
 public:
-    CUnkSettingsRoot(int p_unk0, int p_unk1, int p_unk2); // 0x0050d5c0, not written yet
-    virtual ~CUnkSettingsRoot();
+    CVehicleDriver(int p_unk0, int p_unk1, int p_unk2); // vehicle_driver_construction.cpp
+    virtual ~CVehicleDriver();
 
     char m_unk0x04[0x108 - 0x04];
 };
@@ -50,7 +50,7 @@ struct CUnkDriverOrder {
     int m_number; // 0x0c
 };
 
-class CAIVehicleDriver : public CUnkSettingsRoot {
+class CAIVehicleDriver : public CVehicleDriver {
 public:
     CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2);
     virtual ~CAIVehicleDriver(); // array_destructors.cpp
@@ -77,7 +77,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x00519cc0
 CAIVehicleDriver::CAIVehicleDriver(void* p_unk0, void* p_unk1, void* p_unk2)
-    : CUnkSettingsRoot(reinterpret_cast<int>(p_unk0), reinterpret_cast<int>(p_unk1), reinterpret_cast<int>(p_unk2)),
+    : CVehicleDriver(reinterpret_cast<int>(p_unk0), reinterpret_cast<int>(p_unk1), reinterpret_cast<int>(p_unk2)),
       m_unk0x108(false), m_unk0x124(0), m_unk0x128(0), m_unk0x12c(2.5f),
       m_unk0x130(20.0f), m_unk0x134(0), m_unk0x138(0), m_unk0x154(0),
       m_unk0x158(g_unk0x00613b5c), m_unk0x15c(1.0f), m_unk0x160(true),
