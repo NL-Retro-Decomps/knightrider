@@ -6,7 +6,7 @@
 // the game's names (from its RTTI); the other names are ours.
 //
 // Only for the submission_*.cpp files and, through briefing_state.h, for the briefing_*.cpp files,
-// loading_mission_vehicles.cpp, mission_vehicles_making.cpp and the files of loading_state.h. The DAVI_RC_CALLS macros
+// loading_mission_vehicles.cpp, mission_vehicles_making.cpp, loading_cameras_making.cpp and the files of loading_state.h. The DAVI_RC_CALLS macros
 // and SUBMISSION_ENDS_POINTERS give the same classes other bodies in each of them, as the original needs. Not together
 // with fixed_record.h or form_texts.h, which describe some of the same classes in another way.
 
@@ -187,7 +187,8 @@ struct CUnkTables {
     CUnk0x0043fc80* m_parts;    // 0x1c
     CUnk0x0043fc80* m_targets;  // 0x20: as m_targets of CUnkPartRow
     char m_unk0x24[0x2c - 0x24];
-    class CUnk0x0043fc60* m_cameras; // 0x2c: the cameras that films use (0x0040d380)
+    class CUnk0x0043fc60* m_cameras; // 0x2c: the table "ExteriorCamera" (0x0053493d): films use them (0x0040d380), and 0x00411170
+                                     // makes a controller for each row
     CUnk0x0043fc80* m_speeches; // 0x30
     char m_unk0x34[0x38 - 0x34];
     CUnk0x0043fc80* m_vehicles; // 0x38: as m_vehicles of CUnkPartRow
@@ -293,7 +294,7 @@ public:
     CUnkPlayTriggers* m_triggers; // 0x2c: the CAppGameLevel (0x0040e8b0 stores it)
     char m_unk0x30[0x34 - 0x30];
     CVehicle* m_vehicle; // 0x34
-    class CUnkNamedStates* m_director; // 0x38: a CDaviGameObjectCinematicDirector, LIKELY as in movie_camera_trigger.cpp
+    class CUnkNamedStates* m_director; // 0x38: a CDaviGameObjectCinematicDirector (0x004112a9 stores it)
     char m_unk0x3c[0x44 - 0x3c];
     int m_vehicles[3]; // 0x44: a DaviArray of the vehicles of the mission (0x0040c9d0)
     char m_unk0x50[0x54 - 0x50];
