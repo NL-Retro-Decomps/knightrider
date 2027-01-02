@@ -382,7 +382,8 @@ bool CUnkWheels::Unk0x004c5d80()
     int above = 0;
     int count = m_count;
     for (int i = 0; i < count; i++) {
-        if (m_items[i]->Unk0x004c77b0() > 0.0010000000474974513f) {
+        CLeaf0x004c77b0* item = m_items[i];
+        if (item->Unk0x004c77b0() > 0.0010000000474974513f) {
             above++;
         }
     }

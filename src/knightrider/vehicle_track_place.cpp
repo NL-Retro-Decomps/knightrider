@@ -77,10 +77,12 @@ void CGeneralVehicle::Unk0x0050b090(CUnkTrackLevel* p_level)
     const float* position = m_position;
     CUnkPlace* place;
     if (!last) {
-        place = p_level->m_track->Unk0x004b1690(position, -1);
+        CUnkPlaces* places = p_level->m_track;
+        place = places->Unk0x004b1690(position, -1);
     }
     else {
-        place = p_level->m_track->Unk0x004b1710(position, last, -1);
+        CUnkPlaces* places = p_level->m_track;
+        place = places->Unk0x004b1710(position, last, -1);
     }
     Unk0x54();
     m_link.Unk0x00516870(place);

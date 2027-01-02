@@ -9,6 +9,9 @@
 
 class CUnkText {
 public:
+    CUnkText() {}
+    CUnkText(int p_id, const DaviString& p_text) : m_id(p_id), m_text(p_text) {}
+
     int m_id;          // 0x00
     DaviString m_text; // 0x04
 };

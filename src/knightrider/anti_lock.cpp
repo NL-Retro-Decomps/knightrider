@@ -21,10 +21,18 @@ struct CUnkDrivenHolder {
     CUnkDrivenCar* m_car; // 0x08
 };
 
+// A brake value that is read through a function: the original copies it through the floating-point unit.
+struct CUnkBrakeValue {
+    CUnkBrakeValue(float p_value) : m_value(p_value) {}
+    operator float() const { return m_value; }
+
+    float m_value;
+};
+
 // The controller: CVehicleControllerStrategy of vehicle_controller_strategy.h.
 struct CUnkBrakingController {
     char m_unk0x00[0x14];
-    float m_brake; // 0x14
+    CUnkBrakeValue m_brake; // 0x14
     char m_unk0x18[0x10];
     CUnkDrivenHolder* m_holder; // 0x28
     char m_unk0x2c[0x1c];
@@ -60,13 +68,14 @@ void CUnkAntiLock::Unk0x004fb7e0(int p_unk)
                 if (brake > 1.0f) {
                     brake = 1.0f;
                 }
-                controller->m_brakes[i] = Unk0x004cbad0(brake, g_unk0x00614928, g_unk0x0061492c);
+                controller->m_brakes[i] = Unk0x004cbad0(CUnkBrakeValue(brake), g_unk0x00614928, g_unk0x0061492c);
             }
         }
     }
     else {
         for (int i = 0; i < 4; i++) {
-            m_controller->m_brakes[i] = Unk0x004cbad0(brake, g_unk0x00614928, g_unk0x0061492c);
+            CUnkBrakingController* controller = m_controller;
+            controller->m_brakes[i] = Unk0x004cbad0(CUnkBrakeValue(brake), g_unk0x00614928, g_unk0x0061492c);
         }
     }
 }

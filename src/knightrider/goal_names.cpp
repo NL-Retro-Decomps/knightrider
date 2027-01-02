@@ -207,7 +207,7 @@ public:
 
 class CUnkEngineUser {
 public:
-    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, int p_a, float p_volume, float p_pitch,
+    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, bool p_a, float p_volume, float p_pitch,
                        float p_range, int p_b); // leaf_methods_three.cpp
 };
 
@@ -275,8 +275,8 @@ void CAIGoalDriveWithCatchup::Unk0x005259c0(CUnkCatchupCar* p_car)
     float volume = 1.0f;
     float pitch = 1.0f;
     if (m_catches) {
-        void* other = p_car->m_race->m_others[0]->m_driver->m_info->m_unk0x08;
         void* own = m_user->m_info->m_unk0x08;
+        void* other = p_car->m_race->m_others[0]->m_driver->m_info->m_unk0x08;
         ahead = m_user->m_lead.Unk0x0051ee80(own, other, &volume, &pitch, 0);
     }
     int id = 0x250;

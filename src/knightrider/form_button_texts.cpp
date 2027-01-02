@@ -329,10 +329,12 @@ struct CUnkSlotStore {
 #pragma auto_inline(off)
 int CUnkPlayerSlot::Unk0x00530a30()
 {
-    CUnkSlotProperty* root =
-        (*reinterpret_cast<CUnkSlotStore**>(m_unk0x00 + 8))->m_tree->Unk0x0043fc60(0).Property();
-    CUnkSlotProperty* slot = root->Child(*reinterpret_cast<int*>(m_unk0x18 + 8))
-                                 ->Child(*reinterpret_cast<int*>(m_unk0x18 + 12));
+    CUnk0x0043fc60* tree = (*reinterpret_cast<CUnkSlotStore**>(m_unk0x00 + 8))->m_tree;
+    CUnkSlotProperty* root = tree->Unk0x0043fc60(0).Property();
+    CUnkSlotProperty* row = root->Child(*reinterpret_cast<int*>(m_unk0x18 + 8));
+    int second = *reinterpret_cast<int*>(m_unk0x18 + 12);
+    CFixedPropFKList* rows = row->m_list;
+    CUnkSlotProperty* slot = reinterpret_cast<CUnkSlotProperty*>(rows->Unk0x0043f7e0(second));
     return reinterpret_cast<CUnk0x00530cd0*>(*reinterpret_cast<void**>(slot->m_unk0x08))->Unk0x00530cd0();
 }
 

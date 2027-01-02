@@ -9,24 +9,21 @@
 #include "davi_string.h"
 #include "menu_control_field.h"
 
+class CUnkPropertyEvents {
+public:
+    CUnkPropertyEvents() : m_unk0x00(0), m_unk0x04(0), m_unk0x08(0) {}
+
+    int m_unk0x00;
+    int m_unk0x04;
+    int m_unk0x08;
+};
+
 class CUnkPropertyBase : public CDaviMenuObject {
 public:
-    CUnkPropertyBase(const DaviString& p_name, bool p_flag)
-        : m_unk0x08(0), m_name(p_name), m_flag(p_flag), m_unk0x11(false), m_unk0x14(0), m_unk0x18(0),
-          m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0)
-    {
-    }
+    CUnkPropertyBase(const DaviString& p_name) : m_unk0x08(0), m_name(p_name) {}
 
     int m_unk0x08;     // 0x08
     DaviString m_name; // 0x0c
-    bool m_flag;       // 0x10
-    bool m_unk0x11;    // 0x11
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28;
 };
 
 struct CUnkPoint2 {
@@ -39,6 +36,10 @@ class CUnkMenuProperty : public CUnkPropertyBase {
 public:
     CUnkMenuProperty(const DaviString& p_name, T p_value, bool p_flag);
 
+    bool m_flag;       // 0x10
+    bool m_unk0x11;    // 0x11
+    CUnkPropertyEvents m_unk0x14;
+    CUnkPropertyEvents m_unk0x20;
     T m_value;    // 0x2c
     T m_initial;
     T m_previous;
@@ -58,8 +59,11 @@ public:
 
 template <class T>
 CUnkMenuProperty<T>::CUnkMenuProperty(const DaviString& p_name, T p_value, bool p_flag)
-    : CUnkPropertyBase(p_name, p_flag), m_value(p_value), m_initial(p_value), m_previous(p_value)
+    : CUnkPropertyBase(p_name), m_flag(p_flag), m_unk0x11(false)
 {
+    m_value = p_value;
+    m_initial = p_value;
+    m_previous = p_value;
 }
 
 template class CUnkMenuProperty<float>;

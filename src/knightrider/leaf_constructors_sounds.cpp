@@ -90,7 +90,8 @@ bool CUnk0x004c5dc0::Unk0x004c5dc0()
     int above = 0;
     int count = m_count;
     for (int i = 0; i < count; i++) {
-        if (m_items[i]->Unk0x004c77d0() > 0.001f) {
+        CLeaf0x004c77d0* item = m_items[i];
+        if (item->Unk0x004c77d0() > 0.001f) {
             above++;
         }
     }

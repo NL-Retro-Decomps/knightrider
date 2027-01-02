@@ -552,6 +552,11 @@ public:
     void Unk0x00501580(const CUnkRevivalWords& p_place); // object_revival.cpp
 };
 
+struct CUnkWaitingRow : public DaviArray<CUnkRevived*> {
+    CUnkRevived*& Last() { return m_items[m_count - 1]; }
+    void RemoveLast() { Remove(m_count - 1, 1); }
+};
+
 class CUnkMarkParent;
 
 class CUnkKeyedStore {
@@ -568,15 +573,15 @@ public:
     char m_unk0x14[0x3c - 0x14];
     CUnkMarkParent* m_parent;          // 0x3c
     void* m_source;                    // 0x40
-    DaviArray<CUnkRevived*> m_waiting; // 0x44
+    CUnkWaitingRow m_waiting; // 0x44
 };
 
 // FUNCTION: KNIGHTRIDER 0x00500410
 void* CUnkKeyedStore::Unk0x00500410(int p_key)
 {
     if (m_waiting.Count() > 0) {
-        CUnkRevived* revived = m_waiting[m_waiting.Count() - 1];
-        m_waiting.Remove(m_waiting.Count() - 1, 1);
+        CUnkRevived* revived = m_waiting.Last();
+        m_waiting.RemoveLast();
         revived->Unk0x00501580(*reinterpret_cast<const CUnkRevivalWords*>(p_key));
         return revived;
     }

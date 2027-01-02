@@ -3650,7 +3650,7 @@ void CUnkPlayStarter::Unk0x0040dd10(CUnkStartEvent* p_event)
 class CUnkEngineUser {
 public:
     void* Unk0x0050e040(void* p_owner);
-    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, int p_a, float p_volume, float p_pitch,
+    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, bool p_a, float p_volume, float p_pitch,
                        float p_range, int p_b);
 };
 
@@ -3673,7 +3673,7 @@ void* CUnkEngineUser::Unk0x0050e040(void* p_owner)
 }
 
 // STUB: KNIGHTRIDER 0x0051adf0
-void CUnkEngineUser::Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, int p_a, float p_volume, float p_pitch,
+void CUnkEngineUser::Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, bool p_a, float p_volume, float p_pitch,
                                    float p_range, int p_b)
 {
 }
@@ -5047,21 +5047,20 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0048b830
 CUnkPurgeResult CUnkPurgeList::Unk0x0048b830()
 {
-    int freed = 0;
-    int kept = 0;
+    CUnkPurgeResult result(0, 0);
     for (int i = 0; i < m_items.Count(); i++) {
         CUnkPurged* item = m_items[i];
         item->m_next = 0;
         if (item->m_refCount == 0) {
-            freed++;
+            result.m_freed++;
             delete item;
         }
         else {
-            kept++;
+            result.m_kept++;
         }
     }
     m_items.Clear(true);
-    return CUnkPurgeResult(freed, kept);
+    return result;
 }
 
 struct CUnkSixInts {
@@ -5722,15 +5721,8 @@ public:
 
     int m_unk0x00;
     DaviArray<CUnkLabelled*> m_labels; // 0x04
-    void Unk0x004ddfe0(CDaviIniFile* p_file);
+    void Unk0x004ddfe0(CDaviIniFile* p_file); // label_set_load.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004ddfe0
-void CUnkLabelSet::Unk0x004ddfe0(CDaviIniFile* p_file)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004de1f0
 void CUnkLabelSet::Unk0x004de1f0()
@@ -7640,11 +7632,11 @@ public:
     int m_root; // 0xd8
 };
 
-// Does not match yet: the original uses one string less.
 // FUNCTION: KNIGHTRIDER 0x00484060
 DaviString CUnkNamedRoot::Unk0x00484060()
 {
-    DaviString name = Unk0xd0(&m_root, "root");
+    DaviString root("root");
+    DaviString name = Unk0xd0(&m_root, root);
     return name;
 }
 
@@ -8613,6 +8605,8 @@ public:
 };
 
 struct CUnkLevelHolder {
+    CUnk0x004b5270* Level() const { return m_level; }
+
     char m_unk0x00[0x0c];
     CUnk0x004b5270* m_level; // 0x0c
 };
@@ -8627,13 +8621,13 @@ public:
 };
 
 // Hands every user the level's dedicated object.
-// Does not match yet: the original uses other registers.
 // FUNCTION: KNIGHTRIDER 0x0052cfa0
 void CUnkDedicatedUsers::Unk0x0052cfa0(CUnkLevelHolder* p_holder)
 {
-    char* object = static_cast<char*>(p_holder->m_level->Unk0x004b5270("DedicatedObject"));
+    char* object = static_cast<char*>(p_holder->Level()->Unk0x004b5270("DedicatedObject"));
+    void* target = object + 0x48;
     for (int i = 0; i < m_count; i++) {
-        m_items[i]->Unk0x0052c8a0(object + 0x48);
+        m_items[i]->Unk0x0052c8a0(target);
     }
 }
 
@@ -9196,6 +9190,7 @@ struct CUnkDragCar {
     float m_topSpeed; // 0x244
 
     float HalfTopSpeed() const { return m_topSpeed * 0.5f; }
+    float Speed() const { return m_speed; }
 };
 
 struct CUnkDragOwner {
@@ -9212,7 +9207,6 @@ public:
 };
 
 // The difference of two inputs, faded out at low speed when it is negative.
-// Does not match yet: the original multiplies by the two constants one at a time.
 // FUNCTION: KNIGHTRIDER 0x00429ff0
 void CUnkBrakeForce::Unk0x00429ff0(float p_floor, float* p_value, bool* p_reversed)
 {
@@ -9227,10 +9221,14 @@ void CUnkBrakeForce::Unk0x00429ff0(float p_floor, float* p_value, bool* p_revers
         *p_reversed = true;
         difference = -difference;
         CUnkDragCar* car = m_owner->m_car;
-        float limit = car->HalfTopSpeed() * -0.27777779f;
-        float speed = car->m_speed;
+        float limit = car->HalfTopSpeed();
+        limit *= -0.27777779f;
+        float speed = car->Speed();
         if (speed < limit + 3.0f) {
-            difference *= -(limit - car->m_speed) * 0.33333334f;
+            float over = limit - car->Speed();
+            over = -over;
+            over *= 0.33333334f;
+            difference *= over;
             if (difference < 0.0f) {
                 *p_value = 0.0f;
                 return;
@@ -9541,7 +9539,6 @@ public:
 
 // The width of a text: a fixed width per character, or measured with the font. The parameter is a const DaviString&:
 // it goes to 0x00486e00 as it is. text_line_break.cpp calls this function with the type that it has here.
-// Does not match yet: the original orders the floating-point work differently.
 // FUNCTION: KNIGHTRIDER 0x00401450
 float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
 {
@@ -9550,7 +9547,8 @@ float CUnkTextMeasurer::Unk0x00401450(CUnkTextData** p_text)
         return length * m_fixed;
     }
     CUnkPair2 size;
-    size = m_font->Unk0x00486e00(reinterpret_cast<const DaviString&>(*p_text), m_scale);
+    const CUnkFontMetrics* font = m_font;
+    size = font->Unk0x00486e00(reinterpret_cast<const DaviString&>(*p_text), m_scale);
     return (m_font->m_spacing + m_tracking) * length + size.m_x;
 }
 
@@ -10702,14 +10700,19 @@ public:
     void Unk0x00517470(float p_delta);
 };
 
+struct CUnkTimeValue {
+    float Get() const { return m_time; }
+
+    float m_time; // 0x00
+};
+
 class CUnkTimedList {
 public:
     void Unk0x00517720(const float* p_time, int p_unused);
 
     char m_unk0x00[0x0c];
-    CUnkTimedItem** m_items; // 0x0c
-    int m_count;             // 0x10
-    char m_unk0x14[0x24 - 0x14];
+    DaviArray<CUnkTimedItem*> m_items; // 0x0c
+    char m_unk0x18[0x24 - 0x18];
     float m_last; // 0x24
 };
 
@@ -10781,13 +10784,12 @@ void CUnkTimedItem::Unk0x00517470(float p_delta)
 }
 
 // Passes the time since the last call to every item.
-// Does not match yet: the original copies the time through the floating-point unit.
 // FUNCTION: KNIGHTRIDER 0x00517720
 void CUnkTimedList::Unk0x00517720(const float* p_time, int p_unused)
 {
     float delta = *p_time - m_last;
-    m_last = *p_time;
-    for (int i = 0; i < m_count; i++) {
+    m_last = reinterpret_cast<const CUnkTimeValue*>(p_time)->Get();
+    for (int i = 0; i < m_items.Count(); i++) {
         m_items[i]->Unk0x00517470(delta);
     }
 }
