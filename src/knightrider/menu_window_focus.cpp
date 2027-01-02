@@ -139,10 +139,6 @@ public:
 // One link to the control that gets the focus on a key.
 class CUnkFocusLink {
 public:
-    CDaviMenuControl* Target() const
-    {
-        return m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_control.m_proxy->GetObject()) : 0;
-    }
     CDaviObjectPtr<CDaviMenuControl> m_control; // 0x00
     char m_unk0x04[0x38 - 0x04];
 };
@@ -155,29 +151,13 @@ public:
     bool m_unk0x248[0x60]; // 0x248 // name guessed
     char m_unk0x2a8[0x2b0 - 0x2a8];
     CUnkFocusLink m_unk0x2b0[6]; // 0x2b0
-    CDaviMenuControl* Link0() const
+
+    // The pointer as a variable of its own was found by trying: without it two registers are swapped in the six functions
+    // that use this.
+    CDaviMenuControl* Link(int p_index) const
     {
-        return m_unk0x2b0[0].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[0].m_control.m_proxy->GetObject()) : 0;
-    }
-    CDaviMenuControl* Link1() const
-    {
-        return m_unk0x2b0[1].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[1].m_control.m_proxy->GetObject()) : 0;
-    }
-    CDaviMenuControl* Link2() const
-    {
-        return m_unk0x2b0[2].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[2].m_control.m_proxy->GetObject()) : 0;
-    }
-    CDaviMenuControl* Link3() const
-    {
-        return m_unk0x2b0[3].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[3].m_control.m_proxy->GetObject()) : 0;
-    }
-    CDaviMenuControl* Link4() const
-    {
-        return m_unk0x2b0[4].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[4].m_control.m_proxy->GetObject()) : 0;
-    }
-    CDaviMenuControl* Link5() const
-    {
-        return m_unk0x2b0[5].m_control.m_proxy.Get() ? static_cast<CDaviMenuControl*>(m_unk0x2b0[5].m_control.m_proxy->GetObject()) : 0;
+        CDaviRefProxy* proxy = m_unk0x2b0[p_index].m_control.m_proxy.Get();
+        return proxy ? static_cast<CDaviMenuControl*>(proxy->GetObject()) : 0;
     }
 };
 
@@ -225,7 +205,7 @@ public:
     void Unk0x004a63b0();
     void Unk0x004a6550();
     void Unk0x004a66f0();
-    void First(); // gives the first control that can take it the focus
+    void First(); // gives the focus to control 2 of 0x228 when there is one, otherwise to the first available control
     void Walk(int p_link);
 
     char m_unk0x218[0x21c - 0x218];
@@ -277,8 +257,7 @@ inline void CDaviMenuWindow::First()
     return;
 }
 
-// The same walk for each of the six links. All six do not match yet: two registers are swapped (an effective
-// match). That the game had six of these is what the program shows; the names are ours.
+// The same walk for each of the six links. That the game had six of these is what the program shows; the names are ours.
 // FUNCTION: KNIGHTRIDER 0x004a5ed0
 void CDaviMenuWindow::Unk0x004a5ed0()
 {
@@ -287,7 +266,7 @@ void CDaviMenuWindow::Unk0x004a5ed0()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link0());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(0));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -296,7 +275,7 @@ void CDaviMenuWindow::Unk0x004a5ed0()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[0].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(0));
         if (++count > 100) {
             return;
         }
@@ -314,7 +293,7 @@ void CDaviMenuWindow::Unk0x004a6070()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link1());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(1));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -323,7 +302,7 @@ void CDaviMenuWindow::Unk0x004a6070()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[1].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(1));
         if (++count > 100) {
             return;
         }
@@ -341,7 +320,7 @@ void CDaviMenuWindow::Unk0x004a6210()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link2());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(2));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -350,7 +329,7 @@ void CDaviMenuWindow::Unk0x004a6210()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[2].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(2));
         if (++count > 100) {
             return;
         }
@@ -368,7 +347,7 @@ void CDaviMenuWindow::Unk0x004a63b0()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link3());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(3));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -377,7 +356,7 @@ void CDaviMenuWindow::Unk0x004a63b0()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[3].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(3));
         if (++count > 100) {
             return;
         }
@@ -395,7 +374,7 @@ void CDaviMenuWindow::Unk0x004a6550()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link4());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(4));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -404,7 +383,7 @@ void CDaviMenuWindow::Unk0x004a6550()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[4].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(4));
         if (++count > 100) {
             return;
         }
@@ -422,7 +401,7 @@ void CDaviMenuWindow::Unk0x004a66f0()
         return;
     }
     CDaviMenuControlInteractive* next = dynamic_cast<CDaviMenuControlInteractive*>(
-        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link5());
+        static_cast<CDaviMenuControlInteractive*>(m_focus.operator->())->Link(5));
     int count = 0;
     while (next) {
         if (m_focus == next) {
@@ -431,7 +410,7 @@ void CDaviMenuWindow::Unk0x004a66f0()
         if (next->IsAvailable()) {
             break;
         }
-        next = dynamic_cast<CDaviMenuControlInteractive*>(next->m_unk0x2b0[5].Target());
+        next = dynamic_cast<CDaviMenuControlInteractive*>(next->Link(5));
         if (++count > 100) {
             return;
         }
