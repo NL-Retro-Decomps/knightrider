@@ -659,12 +659,13 @@ void CUnkMissionForm::Unk0x00548e10(int p_unused)
     reinterpret_cast<CUnkButtonForm*>(this)->Unk0x0053e730(2, 0);
 }
 
-// Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x00548600
 bool CUnkMissionForm::Unk0x00548600()
 {
-    const char* record = static_cast<const char*>(m_lists->m_records.Unk0x00439c70(CastMissionControl(m_choice)->m_index));
-    if (record[4] || !record[5]) {
+    int index = CastMissionControl(m_choice)->m_index;
+    const char* record = static_cast<const char*>(m_lists->m_records.Unk0x00439c70(index));
+    bool free = !record[4] && record[5];
+    if (!free) {
         Vcc(0);
         return reinterpret_cast<CFormDebriefMission*>(this)->Unk0x0053e340();
     }

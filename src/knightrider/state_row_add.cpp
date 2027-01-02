@@ -20,6 +20,22 @@ public:
 
 typedef CDaviRCPtr<CDaviGameState> CUnkStatePtr;
 
+static inline void CopyItem(CUnkStatePtr* p_to, const CUnkStatePtr& p_from)
+{
+    new (p_to) CUnkStatePtr(p_from);
+}
+
+static inline void MakeItem(CUnkStatePtr* p_to, const CUnkStatePtr& p_from)
+{
+    CopyItem(p_to, p_from);
+}
+
+static inline void MoveItem(CUnkStatePtr* p_to, CUnkStatePtr* p_from)
+{
+    MakeItem(p_to, *p_from);
+    DestroyItem(p_from);
+}
+
 // A growing row of game states, grown to at least twice its count.
 class CUnkStateRow {
 public:
@@ -37,8 +53,7 @@ public:
             CUnkStatePtr* to = items;
             CUnkStatePtr* end = m_items + m_count;
             for (CUnkStatePtr* from = m_items; from != end; from++) {
-                new (to) CUnkStatePtr(*from);
-                DestroyItem(from);
+                MoveItem(to, from);
                 to++;
             }
             operator delete(m_items);
