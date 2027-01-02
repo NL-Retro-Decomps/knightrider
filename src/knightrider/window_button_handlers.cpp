@@ -868,12 +868,22 @@ public:
     static_cast<CUnkLockedRow*>( \
         reinterpret_cast<CUnk0x00439c70*>(Pointer(0x2c4) + 0x198)->Unk0x00439c70(index))
 
-// Does not match yet: the original calls IsKindOf in the first cast.
+// The test of form_controls_texts.cpp, for a cast where the original keeps it as a call.
+class CDaviGameObject {
+public:
+    bool IsKindOf(const CUnk0x0051e0a0* p_type) const;
+};
+
+inline CUnkControl* CastByCall(const CUnk0x0051e0a0* p_type, CUnkControl* p_control)
+{
+    return p_control ? (reinterpret_cast<CDaviGameObject*>(p_control)->IsKindOf(p_type) ? p_control : 0) : 0;
+}
+
 // FUNCTION: KNIGHTRIDER 0x005483b0
 void CUnkButtonForm::On0x005483b0(void* p_sender)
 {
     if (reinterpret_cast<bool*>(this)[0x176]) {
-        int value = SCROLLED_LIST->m_unk0x43c;
+        int value = reinterpret_cast<CUnkScrolledList*>(CastByCall(&g_unk0x0065aa20, Control(0x4a4)))->m_unk0x43c;
         int second = SCROLLED_LIST->m_unk0x434;
         CUnkLockedRow* row = ROW_AT(value);
         CUnkLockedRow* other;

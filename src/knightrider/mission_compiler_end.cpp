@@ -55,15 +55,20 @@ public:
     int m_capacity;           // 0x08
 };
 
+// As in davi_array.h: in a template the end of an item can stay a call of its deleting destructor.
+template <class T>
+inline void DestroyItems(T* p_from, T* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~T();
+    }
+}
+
 // A list that destroys its elements itself.
 struct CUnkAttachedRows {
     ~CUnkAttachedRows()
     {
-        CUnkAttachedPtr* row = m_items;
-        CUnkAttachedPtr* end = row + m_count;
-        for (; row != end; row++) {
-            row->~CUnkAttachedPtr();
-        }
+        DestroyItems(m_items, m_items + m_count);
         operator delete(m_items);
         m_capacity = 0;
         m_count = 0;
@@ -148,6 +153,8 @@ public:
     CUnkPartRows m_parts;                  // 0xac
 };
 
+// The depth was found by trying: with it the rows call the deleting destructor of their elements.
+#pragma inline_depth(1)
 // FUNCTION: KNIGHTRIDER 0x004374a0
 CAppMissionCompiler::~CAppMissionCompiler()
 {
