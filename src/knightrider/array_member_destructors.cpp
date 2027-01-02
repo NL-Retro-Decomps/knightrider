@@ -114,7 +114,7 @@ public:
     CBatchMgr(int p_unk, void* p_source, CUnkCounted* p_unk0x3c);
     virtual ~CBatchMgr() {}
 
-    void Unk0x004a9dc0(void* p_source);
+    int Unk0x004a9dc0(void* p_source); // batch_shape_gathering.cpp
 
     CUnkSortedEntries m_entries; // 0x08
     int m_unk0x20;
@@ -123,13 +123,6 @@ public:
     CUnkReach m_reach; // 0x2c
     CDaviRCPtr<CUnkCounted> m_unk0x3c;
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004a9dc0
-void CBatchMgr::Unk0x004a9dc0(void* p_source)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004a9c70
 CBatchMgr::CBatchMgr(int p_unk, void* p_source, CUnkCounted* p_unk0x3c)
