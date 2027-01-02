@@ -11,7 +11,7 @@ class CRecordedVehicleType;
 
 class CKittVehicle {
 public:
-    CKittVehicle(void* p_unk, CKittVehicleType* p_type);
+    CKittVehicle(void* p_unk, CKittVehicleType* p_type); // kitt_vehicle_end.cpp
     virtual ~CKittVehicle();
     void Unk0x0042d7f0(int p_unk);
 };
@@ -248,11 +248,6 @@ void CPlayedBackVehicle::Unk0x0043a670()
 // FUNCTION: KNIGHTRIDER 0x0043a230
 CRecordedVehicle::CRecordedVehicle(void* p_unk, CRecordedVehicleType* p_type)
     : CKittVehicle(p_unk, reinterpret_cast<CKittVehicleType*>(p_type))
-{
-}
-
-// STUB: KNIGHTRIDER 0x0042d250
-CKittVehicle::CKittVehicle(void* p_unk, CKittVehicleType* p_type)
 {
 }
 
