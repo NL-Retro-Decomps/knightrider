@@ -9,8 +9,6 @@
 // GLOBAL: KNIGHTRIDER 0x0065bd3a
 bool g_unk0x0065bd3a; // only 0x0051a140 has this address in its code, and it only sets it
 
-extern const float g_unk0x0060f610; // leaf_getters_50.cpp: 0.2777778, from km/h to m/s
-
 // static_members_519b50.cpp
 struct CUnkStatics0x00519b50 {
     static DaviString s_unk0x0065bd14; // "CurveData.INI"
@@ -113,9 +111,7 @@ void CAIVehicleDriver::Unk0x0051a140(const DaviString& p_name)
             static_cast<CUnkSpeedRow&>(m_speeds).AddInPlace(speed);
         }
         else {
-            // Found by searching: in this order the two multiplications match.
-            speed = g_unk0x0060f610
-                * (reinterpret_cast<CDaviSettingInfo*>(entry)->Unk0x004dd850().ToFloat() * factor);
+            speed = reinterpret_cast<CDaviSettingInfo*>(entry)->Unk0x004dd850().ToFloat() * factor / 3.6f;
             static_cast<CUnkSpeedRow&>(m_speeds).AddWithCopy(speed);
         }
     }

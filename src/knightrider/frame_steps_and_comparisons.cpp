@@ -317,8 +317,6 @@ public:
 
 struct CUnkDrivenCar {
     float Ratio() const { return m_gearRatios[m_gear]; }
-    int Torque() const { return m_torque; }
-    int WheelTorque() const { return m_wheelTorque; }
 
     char m_unk0x00[0x0c];
     float m_ratio; // 0x0c
@@ -339,7 +337,8 @@ struct CUnkAmount {
     float m_value;
 };
 
-// One step of the drive train, from the engine down to the wheels.
+// One step of the drive train, from the engine down to the wheels. Found by trying: the force is set once by a method and once
+// directly.
 // FUNCTION: KNIGHTRIDER 0x004ca160
 void CUnkFrameCar::Unk0x004ca160(int p_value)
 {
@@ -348,7 +347,7 @@ void CUnkFrameCar::Unk0x004ca160(int p_value)
                                                            *reinterpret_cast<float*>(&p_value));
     CUnkAmount force;
     force.Set(car->m_speed);
-    force.Set(reinterpret_cast<CUnkDrivenValue*>(this)->Unk0x004ca300(force.m_value));
+    force.m_value = reinterpret_cast<CUnkDrivenValue*>(this)->Unk0x004ca300(force.m_value);
     reinterpret_cast<CUnk0x004c9d50*>(&m_second)->Unk0x004c9d50(reinterpret_cast<int&>(force.m_value));
     reinterpret_cast<CLeaf0x004c9a90*>(&m_second)->Unk0x004c9a90();
     int torque = car->m_torque;

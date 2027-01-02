@@ -9,13 +9,11 @@
 
 extern CUnkGlobalList g_unk0x006593a0;
 
-
 // GLOBAL: KNIGHTRIDER 0x00659468
 int g_unk0x00659468;
 
 extern const float g_unk0x0060f514;
 
-extern const float g_unk0x0060f610;
 
 extern const float g_unk0x0061497c;
 
@@ -299,7 +297,7 @@ public:
 float CLeaf0x004cec70::Unk0x004cec70(float p_unk)
 {
     float value = p_unk;
-    return value * g_unk0x0060f610;
+    return value / 3.6f;
 }
 
 class CLeaf0x004d1700 { // name guessed
