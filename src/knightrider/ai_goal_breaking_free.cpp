@@ -12,7 +12,7 @@
 // the highest speed. p_a goes on to slot 0x64 and p_b to 0x0051b5e0.
 class CUnkEngineUser {
 public:
-    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, int p_a, float p_volume, float p_pitch, float p_range,
+    void Unk0x0051adf0(void* p_owner, void* p_sound, int p_id, bool p_a, float p_volume, float p_pitch, float p_range,
         int p_b); // leaf_methods_three.cpp
 };
 

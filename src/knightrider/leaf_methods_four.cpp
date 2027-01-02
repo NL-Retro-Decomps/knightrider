@@ -179,6 +179,8 @@ struct CUnkWheel {
 };
 
 struct CUnkWheelSet {
+    CUnkWheel* Wheel(int p_index) const { return m_wheels[p_index]; }
+
     char m_unk0x00[0xd8];
     CUnkWheel* m_wheels[1]; // 0xd8
 };
@@ -194,13 +196,16 @@ public:
     float* m_speeds; // 0x2c
 };
 
+// Does not match yet, by a name only: the code is the same, but the 60 is the constant 0x00613538 that two functions nearby
+// use by name, and with that name the compiler loads it in another way here.
 // FUNCTION: KNIGHTRIDER 0x004ca080
 void CUnkWheelSpeeds::Unk0x004ca080()
 {
     for (int i = 0; i < m_count; i++) {
-        float speed = m_set->m_wheels[i]->Unk0x10();
         // Radians per second to turns per minute.
-        m_speeds[i] = -speed * 0.15915494f * 60.0f;
+        float turns = (-m_set->Wheel(i)->Unk0x10()) * 0.15915494f;
+        turns *= 60.0f;
+        m_speeds[i] = turns;
     }
 }
 
@@ -372,12 +377,11 @@ public:
     virtual ~CAppSaveGame();
 };
 
-// The file is savegame.usr in the common folder. Does not match yet: the strings get other places on the stack.
+// The file is savegame.usr in the common folder.
 // FUNCTION: KNIGHTRIDER 0x0052f1a0
 CAppSaveGame::CAppSaveGame(int p_owner) : CUnkSaveBase(p_owner)
 {
-    m_name = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())
-                 ->Unk0x004844c0(DaviString("savegame.usr"), DaviString("Common"));
+    m_name = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0("savegame.usr", "Common");
 }
 
 class CUnkZeroed0x005118f0 {

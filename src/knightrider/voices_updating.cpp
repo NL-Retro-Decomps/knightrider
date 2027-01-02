@@ -107,17 +107,18 @@ void CUnkTwoVoices::Unk0x004ba8c0(void* p_sound, float p_passed)
             CUnkHeardNode* node = &m_maker->m_heard;
             if (node->m_next || node->m_item.m_shape) {
                 for (; node; node = node->m_next) {
-                    if (node->m_item.m_shape->Unk0x00602aa0(m_listener) && node->m_item.m_point->m_on) {
+                    CUnkHeardShape* shape = node->m_item.m_shape;
+                    if (shape->Unk0x00602aa0(m_listener) && node->m_item.m_point->m_on) {
                         Unk0x004ba9d0(p_sound, node->m_item.m_point->m_number);
                     }
                 }
             }
             break;
         }
-        case 2:
+        case 3:
             reinterpret_cast<CUnkTwoChannels*>(this)->Unk0x004baab0();
             break;
-        case 3:
+        case 2:
             reinterpret_cast<CUnkTwoChannels*>(this)->Unk0x004baab0();
             break;
         }

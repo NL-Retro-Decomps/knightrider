@@ -78,7 +78,8 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005321e0
 void CSecrets::Unk0x005321e0(CUnkSecretSource* p_source)
 {
-    CFixedProperty* table = p_source->Table();
+    CUnk0x0043fc60* tree = p_source->m_tree;
+    CFixedProperty* table = tree->Unk0x0043fc60(0).Get();
     for (int i = 0, count = reinterpret_cast<CFixedPropIntList*>(table->m_list)->Unk0x00556ea0(); i < count; i++) {
         CUnkSecretRow* row = reinterpret_cast<CUnkSecretRow*>(table->m_list->Unk0x0043f7e0(i));
         CUnkSecret* secret = new CUnkSecret;

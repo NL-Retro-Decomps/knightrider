@@ -259,7 +259,7 @@ class CDaviIniFile;
 // deleting_destructors2.cpp.
 class CVehicleLighting : public CDaviRC {
 public:
-    CVehicleLighting(CUnkEngineNode* p_node, const CUnkLevelEvent* p_event, CDaviIniFile* p_file);
+    CVehicleLighting(CUnkEngineNode* p_node, CDaviIniFile* p_file, const CUnkLevelEvent* p_event);
     virtual ~CVehicleLighting(); // deleting_destructors2.cpp
 
     void Unk0x005107e0(const CUnkTriple3& p_colour);                 // tiny_methods3.cpp: sets the darkest colour
@@ -275,7 +275,7 @@ public:
     void Unk0x005110d0(const CUnkFollowState* p_state, const CUnkTriple3* p_place, CUnkDrawContext* p_context);
     static void CreateSun(CUnkDrawContext* p_context, CDaviIniFile* p_file); // at 0x00511120
     void Unk0x005114f0();                                                    // small_fills.cpp: the values for the night
-    void Unk0x00511580(const CUnkLevelEvent* p_event, CDaviIniFile* p_file); // level_light_settings.cpp
+    void Unk0x00511580(CDaviIniFile* p_file, const CUnkLevelEvent* p_event); // level_light_settings.cpp
 
     float DarkestSum() const { return m_darkestSum; }
     void SetPlace(const CUnkTriple3& p_place)

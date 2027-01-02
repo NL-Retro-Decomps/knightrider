@@ -126,6 +126,9 @@ struct CUnkNamedState {
 };
 
 struct CUnkOpenPlace {
+    float X() const { return x; }
+    float Y() const { return y; }
+
     float x;
     float y;
     int z;
@@ -150,8 +153,9 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0051d310
 void CRaceMenuStateRequester::Unk0x0051d310(const CUnkOpenPlace& p_place)
 {
+    CUnk0x0051c700* row = m_top->m_middle->m_named;
     CUnkNamedState* named =
-        reinterpret_cast<CUnkNamedState*>(m_top->m_middle->m_named->Unk0x0051c700(m_key));
+        reinterpret_cast<CUnkNamedState*>(row->Unk0x0051c700(m_key));
     m_window = named->m_window;
     if (!m_window) {
         reinterpret_cast<CUnkCarPick*>(named)->Unk0x0051de70();
@@ -160,13 +164,13 @@ void CRaceMenuStateRequester::Unk0x0051d310(const CUnkOpenPlace& p_place)
             CDaviRCPtr<CDaviGameState> state(
                 reinterpret_cast<CUnkStateLink*>(m_top->m_middle->m_named)->m_state);
             info.m_from = this;
-            info.m_place.x = p_place.x;
-            info.m_place.y = p_place.y;
+            info.m_place.x = p_place.X();
+            info.m_place.y = p_place.Y();
             info.m_place.z = p_place.z;
             info.m_state = state.Get();
         }
         m_window = reinterpret_cast<CUnkOpenedWindow*>(
             reinterpret_cast<CUnkRequesterOpener*>(named)->Unk0x0051c8c0(&info));
-        m_window->Attach(m_top->m_parent);
     }
+    m_window->Attach(m_top->m_parent);
 }

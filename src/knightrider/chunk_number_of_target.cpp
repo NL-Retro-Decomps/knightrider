@@ -74,20 +74,19 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004b0e90
 int CUnkChunkFinder::Unk0x004b0e90(CUnkChunkTarget* p_target)
 {
-    int none = -1;
+    int number = -1;
     if (!m_off && (p_target->m_type == 2 || p_target->m_type == 3)) {
         CUnkChunkNode* node = p_target->m_node;
         int unk = p_target->m_unk0x34;
         CUnkChunkNode* group = CastChunkGroup(node);
         if (group) {
             CDaviGameLevelNodeInfo info(reinterpret_cast<int>(group), unk, 1);
-            int number = reinterpret_cast<CDaviIniFile*>(reinterpret_cast<CLeaf0x004b5ea0*>(&info)->Unk0x004b5ea0(0))
-                             ->GetInt("Viz", "ChunkNumber", -1);
+            number = reinterpret_cast<CDaviIniFile*>(reinterpret_cast<CLeaf0x004b5ea0*>(&info)->Unk0x004b5ea0(0))
+                         ->GetInt("Viz", "ChunkNumber", -1);
             if (number != -1 && (number < 0 || number >= m_chunks->m_count)) {
                 number = -1;
             }
-            return number;
         }
     }
-    return none;
+    return number;
 }

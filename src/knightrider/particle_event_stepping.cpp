@@ -5,6 +5,8 @@
 #include "davi_rc_ptr.h"
 
 struct CUnkStepOfTime {
+    float Seconds() const { return m_seconds; }
+
     int m_unk0x00;
     float m_seconds; // 0x04
 };
@@ -52,11 +54,12 @@ public:
 void CUnkEventRunner::Unk0x004f7520(const CUnkStepOfTime* p_step)
 {
     if (m_source) {
-        m_source->Unk0x004b83d0(p_step->m_seconds);
-        m_rate = m_source->m_curve->Unk0x004fae90(reinterpret_cast<CUnkCurveKey*>(m_source->m_at));
+        m_source->Unk0x004b83d0(p_step->Seconds());
+        CUnkCurve* curve = m_source->m_curve;
+        m_rate = curve->Unk0x004fae90(reinterpret_cast<CUnkCurveKey*>(m_source->m_at));
     }
     int i = 0;
-    m_gathered += p_step->m_seconds * m_rate;
+    m_gathered += p_step->Seconds() * m_rate;
     while (i < m_events.Count()) {
         m_events[i]->Step(p_step);
         if (m_events[i]->m_mayEnd && m_events[i]->IsOver()) {

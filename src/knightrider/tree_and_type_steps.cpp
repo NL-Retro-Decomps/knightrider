@@ -11,7 +11,7 @@ class CDaviIniFile;
 // The lighting of a vehicle, as far as it is needed here; vehicle_lighting.h has all of it.
 class CVehicleLighting : public CDaviRC {
 public:
-    CVehicleLighting(CUnkEngineNode* p_node, const CUnkLevelEvent* p_event, CDaviIniFile* p_file);
+    CVehicleLighting(CUnkEngineNode* p_node, CDaviIniFile* p_file, const CUnkLevelEvent* p_event);
     virtual ~CVehicleLighting();
 
     char m_unk0x08[0x0e - 0x08];
@@ -26,7 +26,7 @@ struct CUnkDrivenType {
 
 class CUnkPartOwner {
 public:
-    void Unk0x00504730(const CUnkLevelEvent* p_event, CDaviIniFile* p_file);
+    void Unk0x00504730(CDaviIniFile* p_file, const CUnkLevelEvent* p_event);
     bool IsOn() const { return m_unk0x08 || m_type->m_unk0x14; }
 
     char m_unk0x00[8];
@@ -40,9 +40,9 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00504730
-void CUnkPartOwner::Unk0x00504730(const CUnkLevelEvent* p_event, CDaviIniFile* p_file)
+void CUnkPartOwner::Unk0x00504730(CDaviIniFile* p_file, const CUnkLevelEvent* p_event)
 {
-    m_lighting = new CVehicleLighting(reinterpret_cast<CUnkEngineNode*>(m_unk0x174.Get()), p_event, p_file);
+    m_lighting = new CVehicleLighting(reinterpret_cast<CUnkEngineNode*>(m_unk0x174.Get()), p_file, p_event);
     m_lighting->m_unk0x0e = IsOn();
 }
 

@@ -478,9 +478,6 @@ void CDaviNiRealDynamicShadowMap::Unk0x00604000()
 }
 
 // Turns the effect to the object, and has the picture drawn with a camera or without.
-// Does not match yet: only the registers with which the last difference is copied and passed on (0x0060466c). The
-// original uses eax, ecx and edx for it, this uses ecx, edx and eax. Inline functions for the difference (with either end
-// first) and for the calls, no name for it, and a name for the object, the place or the light do not change that.
 // FUNCTION: KNIGHTRIDER 0x006043d0
 void CDaviNiRealDynamicShadowMap::Unk0x006043d0()
 {
@@ -533,7 +530,8 @@ void CDaviNiRealDynamicShadowMap::Unk0x006043d0()
         reinterpret_cast<CUnkPaintedSurface*>(this)->Unk0x00605140();
     }
     if (!m_points) {
-        m_points = m_holder->m_caster->Take(m_effect);
+        CUnkShadowEffect* effect = m_effect;
+        m_points = m_holder->m_caster->Take(effect);
     }
     m_points->Unk0x004b6e90(reinterpret_cast<const CUnkPoint&>(m_light));
     {

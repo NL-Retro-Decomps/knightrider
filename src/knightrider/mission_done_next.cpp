@@ -1,5 +1,6 @@
 // Going on after a mission. CFormMissionCompleted is the game's name (from its RTTI); the other names are ours.
 
+#define DAVI_RC_CALLS_RELEASE
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -60,9 +61,12 @@ struct CUnkDoneGame {
 
     void Show(int p_unk) { m_list.Unk0x0053a5a0(p_unk); }
     void Read(const CUnkSlotLists* p_player) { Chapters()->m_list->Unk0x0043f7e0(p_player->m_chapter); }
-    int Count() { return Chapters()->Count(); }
     CUnkSlotLists* Current() { return reinterpret_cast<CUnkSlotLists*>(m_players.Unk0x00530ce0()); }
-    CFixedProperty* Chapters() { return m_tree->Unk0x0043fc60(0).Get(); }
+    CFixedProperty* Chapters()
+    {
+        CUnk0x0043fc60* tree = m_tree;
+        return tree->Unk0x0043fc60(0).Get();
+    }
 };
 
 struct CUnkDoneChoice {
@@ -92,7 +96,9 @@ void CUnkMissionDoneNext::Unk0x00544dc0(CUnkDoneChoice* p_choice)
 {
     CUnkSlotLists* player = m_game->Current();
     m_game->Read(player);
-    if (player->m_chapter + 1 >= m_game->Count()) {
+    CUnk0x0043fc60* tree = m_game->m_tree;
+    CFixedProperty* chapters = tree->Unk0x0043fc60(0).Get();
+    if (player->m_chapter + 1 >= chapters->Count()) {
         m_game->Show(2);
         m_game->Show(3);
         m_game->Show(4);

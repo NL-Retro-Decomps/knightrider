@@ -43,6 +43,7 @@ public:
 };
 
 struct CUnkTimeRow {
+    int Count() const { return m_count; }
     float* m_items;
     int m_count;
     int m_capacity;
@@ -115,9 +116,13 @@ void CUnkLapTimer::Unk0x00509180(float p_time)
         m_times.Add(p_time);
         m_laps.Add(*reinterpret_cast<CUnkWordsCopy*>(&m_current));
         m_current.Clear(true);
-        double fastest = -1.0f;
-        for (int i = 0; i < m_times.m_count; i++) {
-            if (fastest == -1.0f || fastest > m_times.m_items[i]) {
+        float fastest = -1.0f;
+        for (int i = 0; i < m_times.Count(); i++) {
+            if (fastest == -1.0f) {
+                fastest = m_times.m_items[i];
+                m_fastest = i;
+            }
+            else if (fastest > m_times.m_items[i]) {
                 fastest = m_times.m_items[i];
                 m_fastest = i;
             }

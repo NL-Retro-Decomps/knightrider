@@ -83,9 +83,11 @@ public:
 
 typedef CDaviObjectPtr<CDaviGameObject> (CDaviObjectWithRefProp::*CUnkGetRef)();
 
+class CUnkMarked;
+
 class CUnk0x004c5b50 {
 public:
-    void Unk0x004c5b50(CFixedProperty* p_value); // leaf_methods_assignments.cpp: holds it
+    void Unk0x004c5b50(CUnkMarked* p_value); // leaf_methods_assignments.cpp: holds it
 };
 
 struct CUnkTargetObject {
@@ -108,9 +110,9 @@ public:
     void Unk0x004eae50(); // effect_updates.cpp
 };
 
-class CUnkShownObject {
+class CUnkTreePart {
 public:
-    void Unk0x004b7d50(void* p_object);
+    void Unk0x004b7d50(CUnkTreePart* p_part); // part_tree.cpp
 };
 
 class CDaviGameObjectSPOSimWait {
@@ -160,6 +162,8 @@ public:
 
     char m_unk0x04[0x0c - 0x04];
     int m_number; // 0x0c
+
+    int Number() const { return m_number; }
 };
 
 // FUNCTION: KNIGHTRIDER 0x004eab60
@@ -167,7 +171,7 @@ CUnkAnimatedCorona* CEffectAnimatedCoronaType::Unk0x004eab60(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, void* p_level, int p_unk)
 {
     Unk0x004e9570(p_state.Get(), p_file);
-    CUnkAnimatedCorona* corona = Create(DaviString::Format("EffectAnimatedCorona%d", m_number));
+    CUnkAnimatedCorona* corona = Create(DaviString::Format("EffectAnimatedCorona%d", Number()));
     corona->Read(p_state.Get(), p_file);
     IniSection* section = p_file->FindSection("CoronaEnableAnimation");
     if (section) {
@@ -180,13 +184,16 @@ CUnkAnimatedCorona* CEffectAnimatedCoronaType::Unk0x004eab60(
         CUnkTargetObject* object = static_cast<CUnkTargetObject*>(maker->Unk0x004bded0(
             p_state, reinterpret_cast<int>(p_file), reinterpret_cast<int>(p_level), p_unk));
         if (object) {
-            CDaviRCPtr<CFixedProperty> found(
-                (reinterpret_cast<CDaviObjectWithRefProp*>(object)->*reinterpret_cast<CUnkGetRef>(
-                     &CDaviObjectWithRefProp::Unk0x004da710))()
-                    .m_object);
-            reinterpret_cast<CUnk0x004c5b50*>(&corona->m_target)->Unk0x004c5b50(found.m_object);
+            {
+                CUnk0x004c5b50* target = reinterpret_cast<CUnk0x004c5b50*>(&corona->m_target);
+                CDaviRCPtr<CFixedProperty> found(
+                    (reinterpret_cast<CDaviObjectWithRefProp*>(object)->*reinterpret_cast<CUnkGetRef>(
+                         &CDaviObjectWithRefProp::Unk0x004da710))()
+                        .m_object);
+                target->Unk0x004c5b50(reinterpret_cast<CUnkMarked*>(found.m_object));
+            }
             reinterpret_cast<CDaviGameObjectSPOSimWait*>(corona)->Unk0x004b7820(object->m_node, corona->m_unk0xcc);
-            reinterpret_cast<CUnkShownObject*>(corona)->Unk0x004b7d50(object);
+            reinterpret_cast<CUnkTreePart*>(corona)->Unk0x004b7d50(reinterpret_cast<CUnkTreePart*>(object));
             reinterpret_cast<CUnkCoronaEffect*>(corona)->Unk0x004eae50();
         }
     }

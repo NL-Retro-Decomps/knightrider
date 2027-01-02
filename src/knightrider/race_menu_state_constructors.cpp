@@ -19,13 +19,20 @@ public:
     void Unk0x0051da00();
 };
 
+// The flags of a state.
+struct CUnkStateFlags {
+    void Set(unsigned int p_flag) { m_bits |= p_flag; }
+
+    unsigned int m_bits; // 0x00
+};
+
 class CDaviGameState : public CDaviRC {
 public:
     CDaviGameState(int p_state, CDaviRCPtr<CUnkHeld> p_held); // game_state_constructors.cpp
     virtual ~CDaviGameState();
 
     char m_unk0x08[0x24 - 8];
-    unsigned int m_flags; // 0x24
+    CUnkStateFlags m_flags; // 0x24
 };
 
 class CRaceMenuStateBase : public CDaviGameState {
@@ -35,9 +42,8 @@ public:
 
     void Show()
     {
-        unsigned int flags = m_flags | 1;
-        m_flags = flags;
-        m_flags = flags | 2;
+        m_flags.Set(1);
+        m_flags.Set(2);
     }
 };
 
@@ -62,6 +68,7 @@ public:
     int m_unk0x30;
 };
 
+// VTABLE: KNIGHTRIDER 0x00615750
 class CRaceMenuStateRequester : public CRaceMenuStateBase {
 public:
     CRaceMenuStateRequester(CRaceMenuStateWindow* p_window, int p_unk);
