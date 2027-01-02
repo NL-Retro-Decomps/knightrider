@@ -10552,9 +10552,11 @@ void CUnkDeviceVendor::Unk0x00485f30()
     }
 }
 
+class CUnkTrianglePoints : public CDaviRC {};
+
 class CUnkChunkAdder {
 public:
-    void Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk);
+    void Unk0x004af700(CDaviRCPtr<CUnkTrianglePoints> p_points); // race_chunk_shadow_making.cpp
 };
 
 class CUnkChunkForwarder {
@@ -10565,17 +10567,11 @@ public:
     CUnkChunkAdder* m_adder; // 0x14
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004af700
-void CUnkChunkAdder::Unk0x004af700(CDaviRCPtr<CDaviRC> p_chunk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x004b0f60
 void CUnkChunkForwarder::Unk0x004b0f60(CDaviRCPtr<CDaviRC> p_chunk)
 {
-    m_adder->Unk0x004af700(p_chunk);
+    m_adder->Unk0x004af700(reinterpret_cast<CDaviRCPtr<CUnkTrianglePoints>&>(p_chunk));
 }
 
 struct CUnkExtraData;
