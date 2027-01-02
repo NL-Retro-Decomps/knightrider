@@ -105,7 +105,7 @@ struct CUnkNamedRecord {
 class CAppGameStateLoading : public CAppGameState {
 public:
     void Unk0x0040e8b0(CUnkPlayStep* p_step);
-    void Unk0x0040eb30(CUnkPlayStep* p_step); // not written yet
+    void Unk0x0040eb30(CUnkPlayStep* p_step); // loading_object_types.cpp
 
     // The table is 0x0060e7b8. Slot 0 is the destructor, and the slots without an address are declared only to give
     // 0x0040f740 its place.
