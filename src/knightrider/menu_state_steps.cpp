@@ -52,15 +52,15 @@ struct CUnkMenuWindow {
     bool m_shown;       // 0x209
 };
 
-class CUnkFreshNode : public CDaviRC {
+class CDaviMenuLevel : public CDaviRC {
 public:
-    CUnkFreshNode(); // leaf_methods_three.cpp
+    CDaviMenuLevel(); // menu_level_end.cpp
 
     char m_unk0x08[0xbc - 0x08];
 };
 
 // A counted pointer without a destructor: the constructor below has no unwinding frame.
-static inline void SetNode(CUnkFreshNode*& p_to, CUnkFreshNode* p_node)
+static inline void SetNode(CDaviMenuLevel*& p_to, CDaviMenuLevel* p_node)
 {
     if (p_node) {
         p_node->AddRef();
@@ -77,7 +77,7 @@ public:
     CRaceMenuManager();
     virtual ~CRaceMenuManager();
 
-    CUnkFreshNode* m_unk0x04;
+    CDaviMenuLevel* m_unk0x04;
     int m_unk0x08;
     int m_unk0x0c;
     int m_unk0x10;
@@ -137,7 +137,7 @@ CRaceMenuManager::CRaceMenuManager()
     : m_unk0x04(0), m_unk0x08(0), m_unk0x0c(0), m_unk0x10(0), m_unk0x14(0), m_unk0x18(0), m_unk0x1c(0),
       m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(0), m_unk0x34(0), m_unk0x38(0)
 {
-    SetNode(m_unk0x04, new CUnkFreshNode);
+    SetNode(m_unk0x04, new CDaviMenuLevel);
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053ad00

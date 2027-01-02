@@ -491,18 +491,10 @@ struct CUnkTextFont {
 
 class CUnkTextMaker {
 public:
+    // menu_control_making.cpp
     int Unk0x00491360(CDaviRCPtr<CDaviGameState> p_node, int p_unk0, int p_font, const int& p_unk1, CDaviRC* p_unk2,
                       int p_unk3);
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00491360
-int CUnkTextMaker::Unk0x00491360(CDaviRCPtr<CDaviGameState> p_node, int p_unk0, int p_font, const int& p_unk1,
-                                 CDaviRC* p_unk2, int p_unk3)
-{
-    return 0;
-}
-#pragma auto_inline(on)
 
 class CUnkTextPart {
 public:

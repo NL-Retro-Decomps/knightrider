@@ -119,10 +119,10 @@ public:
     char m_unk0x00[0x98];
 };
 
-// The class that object_factory_methods.cpp defines this method of the generator in.
+// The class that text_node_shape.cpp defines this method of the generator in.
 class CUnkTextNode {
 public:
-    void Unk0x004a3f20(CDaviGameState* p_node); // object_factory_methods.cpp
+    void Unk0x004a3f20(CDaviGameState* p_node); // text_node_shape.cpp
 };
 
 // This is CDaviMenuControlCarouselText too: 0x004956d0 reads its 0x498, 0x940 and 0x94c. text_style_apply.cpp defines
