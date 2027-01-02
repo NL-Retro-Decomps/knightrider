@@ -5555,30 +5555,23 @@ CUnkWideThing* CUnkWideOwner::Unk0x004f77c0(int p_value, int p_a, int p_b, int p
     return thing;
 }
 
-class CUnkSmallThing {
+class MasterPropertyAccumulator {
 public:
-    CUnkSmallThing();
+    MasterPropertyAccumulator(); // master_accumulator_start.cpp
 
     char m_unk0x00[0x10];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00609f20
-CUnkSmallThing::CUnkSmallThing()
-{
-}
-#pragma auto_inline(on)
-
 class CUnk0x0060a290 {
 public:
     void* Unk0x0060a290(void* p_unk); // method_forwards2.cpp
-    CUnkSmallThing* Unk0x0060a250();
+    MasterPropertyAccumulator* Unk0x0060a250();
 };
 
 // FUNCTION: KNIGHTRIDER 0x0060a250
-CUnkSmallThing* CUnk0x0060a290::Unk0x0060a250()
+MasterPropertyAccumulator* CUnk0x0060a290::Unk0x0060a250()
 {
-    CUnkSmallThing* thing = new CUnkSmallThing;
+    MasterPropertyAccumulator* thing = new MasterPropertyAccumulator;
     Unk0x0060a290(thing);
     return thing;
 }
@@ -6350,9 +6343,12 @@ public:
     char m_unk0x08[0x5c - 0x08];
 };
 
-class CUnkStartedSplit : public CUnkHeld {
+struct CUnkStepInfo;
+
+// The game's name (from its RTTI).
+class CAppGameStateSimGame : public CUnkHeld {
 public:
-    CUnkStartedSplit(void* p_unk) throw();
+    CAppGameStateSimGame(CUnkStepInfo* p_info) throw(); // sim_game_state_start.cpp
 
     char m_unk0x08[0x15c - 0x08];
 };
@@ -6371,7 +6367,7 @@ void CUnkStateScreen::Unk0x00414d10(void* p_unk)
         break;
     case 2:
         reinterpret_cast<CUnkCallee0x004be8a0*>(this)->Unk0x004be8a0(
-            0xc, CDaviRCPtr<CUnkHeld>(new CUnkStartedSplit(p_unk)));
+            0xc, CDaviRCPtr<CUnkHeld>(new CAppGameStateSimGame(static_cast<CUnkStepInfo*>(p_unk))));
         break;
     }
     Unk0x004190a0(app, static_cast<CUnkStateEvent*>(p_unk)->m_app->m_unk0x7c);
