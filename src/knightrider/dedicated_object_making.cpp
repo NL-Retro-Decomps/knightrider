@@ -841,9 +841,8 @@ CDaviGameObject* CAppGameObjectDedicatedType::Unk0x005282a0(
     if (physics->GetBool("RemoveGraphics", false)) {
         p_state->Update(-1.0f, 1);
         for (unsigned int i = 0; i < p_state->m_childCount; i++) {
-            CDaviGameState* child = p_state->m_children[i];
-            if (child) {
-                p_state->Detach(child);
+            if (p_state->m_children[i]) {
+                p_state->Detach(p_state->m_children[i]);
             }
         }
     }
