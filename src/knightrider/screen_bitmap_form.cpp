@@ -28,7 +28,25 @@ public:
 
 class CUnkCallee0x00488630 {
 public:
-    bool Unk0x00488630(const DaviString* p_unk); // leaf_methods_three.cpp: sets the text, here the one it has
+    void Unk0x00488230();                        // font_text_showing.cpp: makes what it is drawn in
+    bool Unk0x00488630(const DaviString* p_unk); // font_text_showing.cpp: sets the text, here the one it has
+};
+
+class CFixedProperty;
+
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    CDaviRCPtr(const CDaviRCPtr<CFixedProperty>& p_other) : m_object(p_other.m_object)
+    {
+        if (m_object) {
+            reinterpret_cast<CDaviRC*>(m_object)->AddRef();
+        }
+    }
+    ~CDaviRCPtr();                                             // 0x0043b940
+    void operator=(const CDaviRCPtr<CFixedProperty>& p_other); // 0x0043b5a0
+
+    CFixedProperty* m_object;
 };
 
 // A line of the window. The real class is CDaviNiFontText: 0x0048bf90 makes the lines with its constructor 0x004870d0
@@ -55,11 +73,40 @@ public:
         }
     }
 
-    char m_unk0x08[0x10 - 0x08];
-    CUnkScreenPoint m_place; // 0x10
-    char m_unk0x18[0x1c - 0x18];
-    DaviString m_text; // 0x1c
-    char m_unk0x20[0x4c - 0x20];
+    // 0x004875f0 (string_holders.cpp), put in place.
+    __forceinline void Set(const DaviString* p_text, const CDaviRCPtr<CFixedProperty>& p_font,
+                           const CUnkScreenPoint& p_place, int p_alignment, float p_size, CUnkColour p_colour,
+                           int p_unk0x28, const CUnkScreenPoint& p_tracking, const CUnkScreenRect& p_area,
+                           int p_clipping)
+    {
+        m_size = p_size;
+        reinterpret_cast<CDaviRCPtr<CFixedProperty>&>(m_font) = p_font;
+        m_alignment = p_alignment;
+        m_size = p_size;
+        m_unk0x28 = p_unk0x28;
+        m_tracking = p_tracking;
+        m_place = p_place;
+        m_area = p_area;
+        m_clipping = p_clipping;
+        m_colour = p_colour;
+        if (!m_camera) {
+            reinterpret_cast<CUnkCallee0x00488630*>(this)->Unk0x00488230();
+        }
+        reinterpret_cast<CUnkCallee0x00488630*>(this)->Unk0x00488630(p_text);
+    }
+
+    void* m_camera; // 0x08
+    char m_unk0x0c[0x10 - 0x0c];
+    CUnkScreenPoint m_place;    // 0x10
+    float m_size;               // 0x18
+    DaviString m_text;          // 0x1c
+    void* m_font;               // 0x20: counted
+    int m_alignment;            // 0x24
+    int m_unk0x28;              // 0x28
+    CUnkScreenPoint m_tracking; // 0x2c
+    CUnkScreenRect m_area;      // 0x34
+    int m_clipping;             // 0x44
+    char m_unk0x48[0x4c - 0x48];
     CUnkColour m_colour; // 0x4c
     char m_unk0x5c[0x68 - 0x5c];
     bool m_changed; // 0x68
@@ -81,17 +128,6 @@ public:
     CDaviRCPtr(NiNode* p_node); // 0x00490050
 
     NiNode* m_object;
-};
-
-class CFixedProperty;
-
-template <>
-class CDaviRCPtr<CFixedProperty> {
-public:
-    ~CDaviRCPtr();                                             // 0x0043b940
-    void operator=(const CDaviRCPtr<CFixedProperty>& p_other); // 0x0043b5a0
-
-    CFixedProperty* m_object;
 };
 
 struct CUnkFoundLine {
@@ -279,7 +315,8 @@ public:
         }
     }
 
-    char m_unk0x00[0x0c];                // a CDaviRC, and from 0x08 to 0x5c a CDaviNiFontTextMgr with the lines
+    char m_unk0x00[0x08];
+    char m_unk0x08[0x0c - 0x08];         // from 0x08 to 0x5c a CDaviNiFontTextMgr with the lines
     CDaviRCPtr<CDaviGameState>* m_lines; // 0x0c
     int m_lineCount;                     // 0x10
     char m_unk0x14[0x5c - 0x14];
@@ -295,7 +332,163 @@ public:
     DaviArray<int> m_order;      // 0x9c: the numbers of the lines
     int m_first;                 // 0xa8: the first line in view
     CUnkScreenRect m_rect;       // 0xac
+    int m_kind;                  // 0xbc: of the lines
 };
+
+// GLOBAL: KNIGHTRIDER 0x00610d88
+extern const float g_unk0x00610d88 = 0.0500000007f;
+
+// A line under the name that it is made with.
+class CUnkFontLine {
+public:
+    CUnkFontLine(int p_kind); // 0x004870d0, font_text_destructors.cpp
+
+    char m_unk0x00[0x74];
+};
+
+struct CUnkNewLine {
+    CUnkNewLine(CDaviGameState* p_line) : m_line(p_line)
+    {
+        if (m_line) {
+            m_line->AddRef();
+        }
+    }
+    ~CUnkNewLine() { reinterpret_cast<CDaviRCPtr<CFixedProperty>*>(this)->~CDaviRCPtr<CFixedProperty>(); }
+    CDaviGameState* operator->() const { return m_line; }
+
+    CDaviGameState* m_line;
+};
+
+// The lines, under the names of the files that have their functions.
+class CUnkNumberingList {
+public:
+    int Unk0x00488b30(CDaviRCPtr<CFixedProperty> p_line); // numbered_row_adding.cpp: gives the number of the line
+};
+
+class CUnkTimedList {
+public:
+    void Unk0x0048c3d0(int p_lines); // timed_item_update.cpp: the same as Move
+};
+
+class CUnkViewList {
+public:
+    void Unk0x0048c2e0(); // calls_and_marks.cpp: the same as Mark
+};
+
+class CUnkAddItemA;
+
+// The linker kept one copy of this too (davi_array_adds.cpp).
+template <>
+class DaviArray<CDaviRCPtr<CUnkAddItemA> > {
+public:
+    void Remove(int p_index, int p_count); // 0x0048ff90
+};
+
+void Unk0x004a8fc0(const int* p_first, const int* p_last, int* p_to); // tiny_methods.cpp
+
+class CUnkNumberRow : public DaviArray<int> {
+public:
+    void RemoveOne(int p_index)
+    {
+        Unk0x004a8fc0(m_items + p_index + 1, m_items + m_count, m_items + p_index);
+        DestroyItems(End() - 1, End());
+        m_count--;
+    }
+};
+
+// What a search gives, where the whole release is a call. The pointer to the member LIKELY only serves the match: it
+// keeps the compiler from putting the release in place (counted_constructors.cpp does the same).
+struct CUnkCalledLine {
+    CUnkCalledLine(const CUnkFoundLine& p_found)
+    {
+        reinterpret_cast<CDaviRCPtr<CDaviGameState>*>(this)->CDaviRCPtr<CDaviGameState>::CDaviRCPtr(
+            reinterpret_cast<const CDaviRCPtr<CDaviGameState>&>(p_found));
+    }
+    ~CUnkCalledLine()
+    {
+        if (m_line) {
+            (m_line->*(&CDaviRC::Release))();
+        }
+    }
+    CDaviGameState* operator->() const { return m_line; }
+
+    CDaviGameState* m_line;
+};
+
+// The lines of the window as an object of their own.
+class CUnkLineManager {
+public:
+    CUnkCalledLine Find(int p_id) const
+    {
+        CUnkFoundLine found;
+        int count = m_lineCount;
+        for (int i = 0; i < count; i++) {
+            if (m_lines[i]->m_id == p_id) {
+                found = m_lines[i];
+            }
+        }
+        return found;
+    }
+    void Remove(int p_id)
+    {
+        int count = m_lineCount;
+        for (int i = 0; i < count; i++) {
+            if (m_lines[i]->m_id == p_id) {
+                reinterpret_cast<DaviArray<CDaviRCPtr<CUnkAddItemA> >&>(m_lines).Remove(i, 1);
+                break;
+            }
+        }
+    }
+
+    char m_unk0x00[0x04];
+    CDaviRCPtr<CDaviGameState>* m_lines; // 0x04
+    int m_lineCount;                     // 0x08
+};
+
+class CUnkEventLines : public CDaviNiTextWindow {
+public:
+    void Unk0x0048bf90(const DaviString& p_line);
+};
+
+// Adds a line below the others. When the window is full the first line goes: out of view when the window scrolls, and out
+// of the window when it does not.
+// FUNCTION: KNIGHTRIDER 0x0048bf90
+void CUnkEventLines::Unk0x0048bf90(const DaviString& p_line)
+{
+    if (!m_ready) {
+        return;
+    }
+    int count = m_order.Count();
+    int visible = count - m_first;
+    CUnkScreenPoint place;
+    place.m_x = g_unk0x00610d88 + m_rect.m_left;
+    place.m_y = m_rect.m_top - g_unk0x00610d80 * m_size - visible * m_lineHeight - g_unk0x00610d88;
+    CUnkNewLine line(reinterpret_cast<CDaviGameState*>(new CUnkFontLine(m_kind)));
+    line->Set(&p_line, reinterpret_cast<const CDaviRCPtr<CFixedProperty>&>(m_font), place, 0, m_size, m_colour, 0,
+        CUnkScreenPoint(0.0f, 0.0f), CUnkScreenRect(0.0f, 1.0f, 1.0f, 0.0f), 0);
+    m_order.Add(reinterpret_cast<CUnkNumberingList&>(reinterpret_cast<CUnkLineManager&>(m_unk0x08)).Unk0x00488b30(
+        reinterpret_cast<const CDaviRCPtr<CFixedProperty>&>(line)));
+    if (m_first + m_shown < count && m_order.Count() && m_scrolls) {
+        int first = m_first;
+        m_first = m_order.Count() - m_shown;
+        if (m_first < 0) {
+            m_first = 0;
+        }
+        reinterpret_cast<CUnkTimedList*>(this)->Unk0x0048c3d0(first - m_first);
+        reinterpret_cast<CUnkViewList*>(this)->Unk0x0048c2e0();
+    }
+    if (visible >= m_shown && count > 0) {
+        if (m_scrolls) {
+            reinterpret_cast<CUnkLineManager&>(m_unk0x08).Find(m_order[m_first])->m_inView = false;
+            m_first++;
+        }
+        else {
+            reinterpret_cast<CUnkLineManager&>(m_unk0x08).Remove(m_order[m_first]);
+            reinterpret_cast<CUnkNumberRow&>(m_order).RemoveOne(m_first);
+        }
+        reinterpret_cast<CUnkTimedList*>(this)->Unk0x0048c3d0(-1);
+    }
+}
 
 // Sets the window up, with a bitmap behind it when a name is given.
 // FUNCTION: KNIGHTRIDER 0x0048bc60

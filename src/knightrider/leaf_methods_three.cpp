@@ -4426,16 +4426,8 @@ void CDaviGameObjectGraphicalVehicle::Unk0x00494820(void* p_unk)
 
 class CUnkCallee0x00488630 {
 public:
-    bool Unk0x00488630(const DaviString* p_unk);
+    bool Unk0x00488630(const DaviString* p_unk); // font_text_showing.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00488630
-bool CUnkCallee0x00488630::Unk0x00488630(const DaviString* p_unk)
-{
-    return false;
-}
-#pragma auto_inline(on)
 
 class CUnkColoured {
 public:

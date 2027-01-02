@@ -159,15 +159,8 @@ void CUnkChunkView::Unk0x00404350(void* p_unk)
 
 class CUnkEventLines {
 public:
-    void Unk0x0048bf90(const DaviString& p_line);
+    void Unk0x0048bf90(const DaviString& p_line); // screen_bitmap_form.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048bf90
-void CUnkEventLines::Unk0x0048bf90(const DaviString& p_line)
-{
-}
-#pragma auto_inline(on)
 
 struct CUnkEventState {
     char m_unk0x00[0x08];
