@@ -385,6 +385,17 @@ struct CUnkImpact {
     char m_unk0x00[0x3c];
 };
 
+// Three values of a vehicle that belong together. LIKELY one member: 0x005105c0 writes the three, 0x0050a400 uses them
+// together, and the next flag comes only after the padding of this. Found by trying: as loose members, the constructor of
+// CVehicle sets the flag at 0x310 and the one at 0x316 earlier than the original.
+struct CUnkVehicleTriple {
+    CUnkVehicleTriple() : m_unk0x00(false), m_unk0x04(-1), m_unk0x08(true) {}
+
+    bool m_unk0x00;
+    int m_unk0x04;
+    bool m_unk0x08;
+};
+
 // VTABLE: KNIGHTRIDER 0x00615270
 class CVehicle : public CVehicleBase {
 public:
@@ -410,10 +421,7 @@ public:
     int m_unk0x2fc;
     int m_unk0x300;
     int m_unk0x304;
-    bool m_unk0x308;
-    int m_unk0x30c;
-    bool m_unk0x310;
-    char m_unk0x311[0x314 - 0x311];
+    CUnkVehicleTriple m_unk0x308;
     bool m_unk0x314;
     bool m_unk0x315;
     bool m_unk0x316;
@@ -422,19 +430,9 @@ public:
 // FUNCTION: KNIGHTRIDER 0x0050f590
 CVehicle::CVehicle(void* p_unk, CVehicleType* p_type)
     : CVehicleBase(p_unk, p_type), m_extra(0), m_effect(0), m_unk0x294(0), m_unk0x298(false), m_unk0x29c(0),
-      m_unk0x2a0(false), m_name("")
+      m_unk0x2a0(false), m_name(""), m_unk0x2e4(-1.0f), m_unk0x2f8(0), m_unk0x2fc(0), m_unk0x300(0), m_unk0x304(0),
+      m_unk0x314(false), m_unk0x315(false), m_unk0x316(true)
 {
-    m_unk0x2e4 = -1.0f;
-    m_unk0x2f8 = 0;
-    m_unk0x2fc = 0;
-    m_unk0x300 = 0;
-    m_unk0x304 = 0;
-    m_unk0x308 = false;
-    m_unk0x30c = -1;
-    m_unk0x310 = true;
-    m_unk0x316 = true;
-    m_unk0x314 = false;
-    m_unk0x315 = false;
 }
 
 

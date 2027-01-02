@@ -66,6 +66,13 @@ CUnkNamed4996d0* CUnkNamedList0x004996d0::Unk0x004996d0(const DaviString& p_name
     return 0;
 }
 
+// Whether two characters are the same without regard to case. Found by trying: written out in the two functions below, or with
+// the two the other way round, the comparison has its operands swapped.
+static inline bool SameLetter(char p_a, char p_b)
+{
+    return toupper(p_a) == toupper(p_b);
+}
+
 class CUnkControl4992c0 {
 public:
     int Unk0x004992c0(char p_char);
@@ -79,7 +86,7 @@ int CUnkControl4992c0::Unk0x004992c0(char p_char)
 {
     DaviString text(m_text);
     for (unsigned int i = 0; i < text.Length(); i++) {
-        if (toupper(text.Text()[i]) == toupper(p_char)) {
+        if (SameLetter(p_char, text.Text()[i])) {
             return i;
         }
     }
@@ -99,7 +106,7 @@ int CUnkControl497470::Unk0x00497470(char p_char)
 {
     DaviString text(m_text);
     for (unsigned int i = 0; i < text.Length(); i++) {
-        if (toupper(text.Text()[i]) == toupper(p_char)) {
+        if (SameLetter(p_char, text.Text()[i])) {
             return i;
         }
     }
