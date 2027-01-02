@@ -2,6 +2,7 @@
 // when it is asked for the first time. CSoundDef2d, CSoundDef3d and CSoundDefMusic are the game's names
 // (from its RTTI); the store, its functions and the members are ours.
 
+#include "davi_array_insert.h"
 #include "davi_rc.h"
 #include "davi_memory.h"
 #include "davi_rc_ptr.h"
@@ -61,42 +62,53 @@ inline void FreeRow(T* p_items, int p_capacity)
     DaviMemory::Get()->Free(p_items, p_capacity * sizeof(T));
 }
 
-// Does not match yet: the registers of the two branches that do not take a new block differ.
-// Unlike the other rows, this one takes its block from the pools, and keeps the room that was given.
+// The row of davi_array_insert.h, but this one takes its block from the pools, and keeps the room that was given.
+class CUnkPooledRow : public CUnkInsertRow<CDaviRCPtr<CSoundDef2d> > {
+public:
+    typedef CDaviRCPtr<CSoundDef2d> Item;
+
+    __forceinline void InsertPooled(Item* p_where, int p_count, const Item& p_item)
+    {
+        Item* end = m_items + m_count;
+        if (m_count + p_count > m_capacity) {
+            int capacity = RoomFor(p_count);
+            Item* items = AllocateRow<Item>(capacity);
+            Item* to = CopyRow(m_items, p_where, items);
+            to = FillItems(p_item, p_count, to);
+            CopyRow(p_where, end, to);
+            DestroyItems(m_items, end);
+            FreeRow(m_items, m_capacity);
+            m_items = items;
+            m_count += p_count;
+            m_capacity = capacity;
+        }
+        else {
+            int tail = end - p_where;
+            if (tail < p_count) {
+                CopyRow(p_where, end, p_where + p_count);
+                FillItems(p_item, p_count - tail, end);
+                AssignItems(p_item, tail, p_where);
+                m_count += p_count;
+            }
+            else if (p_count > 0) {
+                CopyRow(end - p_count, end, end);
+                MoveItemsUp(p_where, end - p_count, end);
+                AssignItems(p_item, p_count, p_where);
+                m_count += p_count;
+            }
+        }
+    }
+};
+
+// Does not match yet: the original calls the copy of a pointer in the second of the three copies, where ours has it in place.
+#pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x004d9340
 template <>
 void CUnkInsert::Insert(CDaviRCPtr<CSoundDef2d>* p_where, int p_count, const CDaviRCPtr<CSoundDef2d>& p_item)
 {
-    CDaviRCPtr<CSoundDef2d>* end = m_items + m_count;
-    if (m_count + p_count > m_capacity) {
-        int capacity = NextCapacity(m_count + p_count);
-        CDaviRCPtr<CSoundDef2d>* items = AllocateRow<CDaviRCPtr<CSoundDef2d> >(capacity);
-        CDaviRCPtr<CSoundDef2d>* to = CopyItems(m_items, p_where, items);
-        to = FillItems(p_item, p_count, to);
-        CopyItems(p_where, end, to);
-        DestroyItems(m_items, end);
-        FreeRow(m_items, m_capacity);
-        m_items = items;
-        m_count += p_count;
-        m_capacity = capacity;
-        return;
-    }
-    else {
-        int after = end - p_where;
-        if (after < p_count) {
-            CopyItems(p_where, end, p_where + p_count);
-            FillItems(p_item, p_count - after, end);
-            AssignItems(p_item, after, p_where);
-        }
-        else if (p_count > 0) {
-            CopyItems(end - p_count, end, end);
-            MoveItemsUp(p_where, end - p_count, end);
-            AssignItems(p_item, p_count, p_where);
-        }
-    }
-    m_count += p_count;
+    static_cast<CUnkPooledRow*>(this)->InsertPooled(p_where, p_count, p_item);
 }
-
+#pragma auto_inline(on)
 // A store has the members of a DaviSortedArray.
 template <class T>
 class CUnkResourceStore : public DaviArray<CDaviRCPtr<T> > {

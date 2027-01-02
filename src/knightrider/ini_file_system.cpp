@@ -1,6 +1,17 @@
+#include "davi_array_insert.h"
 #include "ini_file.h"
 
 #include <string.h>
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x004ddb50
+template <>
+void DaviArray<CDaviRCPtr<CDaviIniRawTextEntry> >::Insert(
+    CDaviRCPtr<CDaviIniRawTextEntry>* p_where, int p_count, const CDaviRCPtr<CDaviIniRawTextEntry>& p_item)
+{
+    static_cast<CUnkInsertRow<CDaviRCPtr<CDaviIniRawTextEntry> >*>(this)->InsertHere(p_where, p_count, p_item);
+}
+#pragma auto_inline(on)
 
 // GLOBAL: KNIGHTRIDER 0x0065b610
 CDaviIniFileSystem* CDaviIniFileSystem::s_default;
@@ -156,9 +167,6 @@ bool CDaviIniFileSystem::Close(const char* p_name)
 // TEMPLATE: KNIGHTRIDER 0x00401c40
 // CDaviRC::Release
 
-// Does not match yet.
-// TEMPLATE: KNIGHTRIDER 0x004ddb50
-// DaviArray<CDaviRCPtr<CDaviIniRawTextEntry> >::Insert
 
 // TEMPLATE: KNIGHTRIDER 0x004a88d0
 // DaviArray<CDaviIniFile *>::Remove

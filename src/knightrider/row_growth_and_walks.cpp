@@ -1,7 +1,7 @@
 // Rows that grow or are copied, and two walks over lists. All names are ours unless noted.
 
 #include "davi_string.h"
-#include "davi_array.h"
+#include "davi_array_insert.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -31,8 +31,13 @@ inline int DaviArray<CUnkPair32>::NextCapacity(int p_needed) const
 // TEMPLATE: KNIGHTRIDER 0x005188e0
 // DaviArray<CUnkPair32>::Reserve
 
-// TEMPLATE: KNIGHTRIDER 0x0043cb40
-// DaviArray<CUnkPair32>::Insert
+// FUNCTION: KNIGHTRIDER 0x0043cb40
+template <>
+void DaviArray<CUnkPair32>::Insert(CUnkPair32* p_where, int p_count, const CUnkPair32& p_item)
+{
+    static_cast<CUnkInsertRow<CUnkPair32>*>(this)->InsertHere(p_where, p_count, p_item);
+}
+
 template class DaviArray<CUnkPair32>;
 
 // TEMPLATE: KNIGHTRIDER 0x004fb510
