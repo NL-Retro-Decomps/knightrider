@@ -93,7 +93,9 @@ class CUnkPhysicsSet {
 public:
     bool Unk0x004c26a0(const DaviString& p_name, CDaviIniFile* p_file);
     CUnkValueTable* Unk0x004c29c0(const DaviString& p_path);                 // physics_data_sets_reading.cpp: reads one table
-    void Unk0x004c38e0(int p_upgrade, CPhysicalVehicleTemplate* p_template); // declaration only: fills one template
+    bool Unk0x004c38e0(int p_upgrade, CPhysicalVehicleTemplate* p_template); // vehicle_template_reading.cpp
+
+    bool IsValid(int p_index) const { return p_index >= 0 && p_index <= m_tables.m_count; }
 
     bool m_unk0x00;
     CUnkSetRow<CUnkValueTable*> m_tables; // 0x04
