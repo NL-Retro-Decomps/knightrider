@@ -1018,13 +1018,8 @@ void Unk0x004b7f70(void* p_node)
 {
     CUnkWalkedNode* node = static_cast<CUnkWalkedNode*>(p_node);
     CUnk0x004820c0* named = static_cast<CUnk0x004820c0*>(p_node);
-    if (!named->Unk0x004820c0()) {
-        return;
-    }
-    if (!strcmp(reinterpret_cast<const char*>(named->Unk0x004820c0()), "Scene Root")) {
-        return;
-    }
-    if (CastGroup(node)) {
+    if (named->Unk0x004820c0() && strcmp(reinterpret_cast<const char*>(named->Unk0x004820c0()), "Scene Root")
+        && node && node->IsKindOf(&g_unk0x0065cdb0)) {
         CUnkNodeProperty* property = reinterpret_cast<CUnkPropertyHolder*>(node)->Unk0x0058c6f0(&g_unk0x00659fd8);
         if (property) {
             property->m_flags = property->m_flags & 0xfff8 | 8;
