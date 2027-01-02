@@ -5,18 +5,19 @@
 
 #include <string.h>
 
+struct CUnkHeldCount : public CDaviRC {
+    int Count() const { return m_refs; }
+};
+
 // What can be held: the reference to it counts the holders.
 class CUnkNamedHeld {
 public:
     virtual void Delete(int p_flags);
+    int Others() const { return static_cast<CUnkHeldCount*>(m_prop)->Count() - 1; }
 
     CDaviRC* m_prop;    // 0x04
     DaviString m_name;  // 0x08
     int m_value;        // 0x0c
-};
-
-struct CUnkHeldCount : public CDaviRC {
-    int Count() const { return m_refs; }
 };
 
 class CUnkHeldRef : public CDaviRC {
@@ -36,9 +37,8 @@ struct CUnkHeldPtr {
         if (m_ref && m_ref->m_object) {
             CUnkNamedHeld* object = m_ref->m_object;
             if (object->m_prop) {
-                int others = static_cast<CUnkHeldCount*>(object->m_prop)->Count() - 1;
-                if (others == 1) {
-                    object->Delete(others);
+                if (object->Others() == 1) {
+                    object->Delete(object->Others());
                 }
             }
         }
@@ -74,7 +74,12 @@ int CUnkNamedList::Unk0x00417d10(const DaviString& p_name)
 {
     for (int i = 0; i < m_first.Count(); i++) {
         CUnkHeldPtr item = m_first[i];
-        if (_strcmpi(p_name.Text(), DaviString(item.m_ref->m_object->m_name).Text()) == 0) {
+        int difference;
+        {
+            DaviString name(item.m_ref->m_object->m_name);
+            difference = p_name.CompareNoCase(name);
+        }
+        if (difference == 0) {
             return item.m_ref->m_object->m_value;
         }
     }
@@ -86,7 +91,12 @@ int CUnkNamedList::Unk0x00417f00(const DaviString& p_name)
 {
     for (int i = 0; i < m_second.Count(); i++) {
         CUnkHeldPtr item = m_second[i];
-        if (_strcmpi(p_name.Text(), DaviString(item.m_ref->m_object->m_name).Text()) == 0) {
+        int difference;
+        {
+            DaviString name(item.m_ref->m_object->m_name);
+            difference = p_name.CompareNoCase(name);
+        }
+        if (difference == 0) {
             return item.m_ref->m_object->m_value;
         }
     }
