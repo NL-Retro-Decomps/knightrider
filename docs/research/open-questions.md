@@ -9,4 +9,4 @@
 - **0x60a960 to 0x60ad90.** Two functions that only 0x568f20 uses. They count for now: SPECULATIVE.
 - **What were the source files called?** The program has only `.inl` files of NetImmerse by name.
 - **Other releases.** Only the American disc was looked at. Whether the European one has the same program is unknown.
-- **Why do two functions look up a sound without the check?** The list of sounds in the sound engine has an index check that leaves no instruction (see "A check that is gone" in [COMPILER.md](../COMPILER.md)). 0x424b30 and the first lookups in 0x4fcc20 only match without it (CONFIRMED). They may use another function of the sound engine: SPECULATIVE.
+- **Why do some functions look up a sound without the check?** The list of sounds in the sound engine has an index check that leaves no instruction (see "A check that is gone" in [COMPILER.md](../COMPILER.md)). 0x424b30 and the first lookups in 0x4fcc20 only match without it, and 0x40c300 and 0x430e40, which do not match yet, are closer without it (CONFIRMED). They may use another function of the sound engine: SPECULATIVE.

@@ -194,7 +194,9 @@ void CKittVehicle::Unk0x00430e40()
             kind = 0;
         }
         for (int j = 0; j < 8; j++) {
-            CUnkFormSound* sound = reinterpret_cast<CUnkSoundList*>(g_unk0x0065b5f4)->m_sounds[m_wheelSounds[i][j]];
+            // Without the test of the index: with it, this function is further from the original.
+            CUnkFormSound* sound =
+                reinterpret_cast<CUnkSoundList*>(g_unk0x0065b5f4)->m_sounds.m_items[m_wheelSounds[i][j]];
             if (j == kind && onGround) {
                 if (!reinterpret_cast<CUnkBankUser*>(sound)->Unk0x004d3700()) {
                     sound->Unk0x004d3680(1);

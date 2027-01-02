@@ -151,7 +151,8 @@ static inline CAppGameStatePlaying* PlayingOfState(CAppGameStateSubmission* p_st
 
 static inline bool Sounds(int p_sound)
 {
-    return reinterpret_cast<CUnkBankUser*>(g_unk0x0065b5f4->Sound(p_sound))->Unk0x004d3700();
+    // Without the test of the index: with it, 0x0040c300 is further from the original.
+    return reinterpret_cast<CUnkBankUser*>(g_unk0x0065b5f4->m_sounds.m_items[p_sound])->Unk0x004d3700();
 }
 
 // Starts the next briefing of the part and its sound. The time that it takes is divided over the lines of its text by their
@@ -211,7 +212,7 @@ void CAppGameStateBriefing::Unk0x0040c300(CUnkPlayStep* p_step)
             tables->m_speeches, briefings->Unk0x0043f280(m_next)));
         CUnk0x004d2870* sounds = g_unk0x0065b5f4;
         m_sound = sounds->Unk0x004d2b60(*static_cast<DaviString*>(speech->m_sound->Unk0x0043fcc0()), 0, 0).m_sound;
-        g_unk0x0065b5f4->Sound(m_sound)->Unk0x004d3680(0);
+        g_unk0x0065b5f4->m_sounds.m_items[m_sound]->Unk0x004d3680(0);
         m_next++;
         float left;
         switch (p_step->m_app->m_setup->m_unk0xc8) {
