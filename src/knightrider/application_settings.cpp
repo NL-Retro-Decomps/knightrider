@@ -142,7 +142,7 @@ class CUnkCardMessageState {
 public:
     void Unk0x0053ff40(void* p_context);
     void Unk0x00532500(void* p_context);
-    void Unk0x00540040(void* p_context);
+    void Unk0x00540040(void* p_context); // card_message_start.cpp
     void Unk0x0053fe10();
     float Unk0x005326c0(); // trivial_methods.cpp
 
@@ -164,11 +164,6 @@ void CUnkCardMessageState::Unk0x00532500(void* p_context)
     labels->Unk0x004de1f0();
     labels->Unk0x004ddfe0(file.Get());
     reinterpret_cast<CUnkMarkedState*>(this)->Unk0x005327d0();
-}
-
-// STUB: KNIGHTRIDER 0x00540040
-void CUnkCardMessageState::Unk0x00540040(void* p_context)
-{
 }
 
 // FUNCTION: KNIGHTRIDER 0x0053fe10

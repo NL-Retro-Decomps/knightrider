@@ -235,19 +235,12 @@ public:
     CAppGameStateLegalText(int p_unk);
     virtual ~CAppGameStateLegalText();
 
-    void Unk0x0040e5b0(int p_unk);
+    void Unk0x0040e5b0(int p_unk); // legal_text_start.cpp
 
     int m_unk0x2c;
     CDaviRCPtr<CDaviRC> m_text; // 0x30
     int m_unk0x34;
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0040e5b0
-void CAppGameStateLegalText::Unk0x0040e5b0(int p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0040e3e0
 CAppGameStateLegalText::CAppGameStateLegalText(int p_unk)
