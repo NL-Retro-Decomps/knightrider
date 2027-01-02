@@ -73,7 +73,10 @@ void CUnkPartEntry::Unk0x005074a0(
         CUnkTurn back;
         back.Unk0x005b2b60(-static_cast<float>(atan2(turn.m_entry[1][2], turn.m_entry[1][1])));
         turn = turn.Unk0x005b2c70(back);
-        m_angle = p_place->m_speed * reinterpret_cast<const CUnkPassedTime*>(p_unk3)->m_seconds * m_speedFactor + m_angle;
+        float delta = p_place->m_speed;
+        delta *= reinterpret_cast<const CUnkPassedTime*>(p_unk3)->m_seconds;
+        delta = delta * m_speedFactor;
+        m_angle = delta + m_angle;
         CUnkTurn own;
         own.Unk0x005b2b60(-m_angle);
         turn = turn.Unk0x005b2c70(own);
