@@ -1,5 +1,5 @@
-// The constructor of what updates a cheap traffic vehicle: it names the four wheels. CVehicleUpdateStateBase and
-// CAICheapTrafficVehicleUpdateState are the game's names (from its RTTI); the other names are ours.
+// The constructor of what updates a cheap traffic vehicle: it names the four wheels. CVehicleUpdateStateBase with
+// its CNodeCulling, and CAICheapTrafficVehicleUpdateState are the game's names (from its RTTI); the others are ours.
 
 #include "davi_array.h"
 #include "davi_string.h"
@@ -23,10 +23,10 @@ public:
     int m_refs; // 0x04
 };
 
-// The constructor that the program folded for all rows of pointers (0x004a8570, ini_statistics.cpp). That the row below
-// is one of IniUse pointers is SPECULATIVE: the type is borrowed from there, so that the call pairs. The local for the
-// zero is SPECULATIVE too. It was found by trying: with it the last wheel below calls the constructor, as the original
-// does, and without it all four have it in place. The code of the constructor itself is the same.
+// The constructor that the program folded for all rows of pointers (0x004a8570, ini_statistics.cpp). IniUse is only
+// borrowed from there, so that the call pairs: the row below holds counted pointers. The local for the zero is
+// SPECULATIVE. It was found by trying: with it the last wheel below calls the constructor, as the original does, and
+// without it all four have it in place. The code of the constructor itself is the same.
 struct IniUse;
 
 template <>
@@ -37,16 +37,6 @@ inline DaviArray<IniUse*>::DaviArray()
     m_count = none;
     m_capacity = none;
 }
-
-// A named part of a vehicle (leaf_methods_four.cpp has its constructor on its own).
-class CUnkNamed0x00515370 : public CDaviRC {
-public:
-    CUnkNamed0x00515370(int p_value, const DaviString& p_name) : m_unk0x14(p_value), m_name(p_name) {}
-
-    DaviArray<IniUse*> m_unk0x08; // the type of the items is not known
-    int m_unk0x14;
-    DaviString m_name; // 0x18
-};
 
 // This function exists only because the compiler writes it out here, for the last two wheels. Other files only declare
 // and call it (entity_factory.cpp and memory_card_manager.cpp are two of them), so they depend on this one.
@@ -62,6 +52,16 @@ public:
 
 class CVehicleUpdateStateBase : public CDaviRC {
 public:
+    // A named part of a vehicle (vehicle_update_state_making.cpp has its constructor on its own).
+    class CNodeCulling : public CDaviRC {
+    public:
+        CNodeCulling(int p_value, const DaviString& p_name) : m_unk0x14(p_value), m_name(p_name) {}
+
+        DaviArray<IniUse*> m_unk0x08; // CONFIRMED: counted pointers; 0x005153b0 releases every item
+        int m_unk0x14;
+        DaviString m_name; // 0x18
+    };
+
     CVehicleUpdateStateBase(void* p_vehicle, void* p_unk); // release_calls.cpp
     virtual ~CVehicleUpdateStateBase();
     virtual void Unk0x04(int p_unk);
@@ -108,8 +108,8 @@ CAICheapTrafficVehicleUpdateState::CAICheapTrafficVehicleUpdateState(
     : CVehicleUpdateStateBase(p_vehicle, p_set), m_cheapVehicle(p_vehicle),
       m_unk0x44(-1.0f), m_unk0x48(true), m_unk0x49(false)
 {
-    ADD_PART(new CUnkNamed0x00515370(1, "Wheel left front"));
-    ADD_PART(new CUnkNamed0x00515370(1, "Wheel left rear"));
-    ADD_PART(new CUnkNamed0x00515370(1, "Wheel right front"));
-    ADD_PART(new CUnkNamed0x00515370(1, "Wheel right rear"));
+    ADD_PART(new CNodeCulling(1, "Wheel left front"));
+    ADD_PART(new CNodeCulling(1, "Wheel left rear"));
+    ADD_PART(new CNodeCulling(1, "Wheel right front"));
+    ADD_PART(new CNodeCulling(1, "Wheel right rear"));
 }
