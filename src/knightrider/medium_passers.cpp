@@ -95,7 +95,7 @@ public:
 
 class CUnkParticleSettings {
 public:
-    void Unk0x004f6a00(CDaviIniFile* p_file, void* p_unk); // particle_animation_settings.cpp
+    void Unk0x004f6a00(void* p_unk, CDaviIniFile* p_file); // particle_animation_settings.cpp
 };
 
 class CUnkLaunchPads {
@@ -134,7 +134,7 @@ public:
 void CUnkParticleReader::Unk0x004f72b0(void* p_unk, CDaviIniFile* p_file, int p_last)
 {
     reinterpret_cast<CUnk0x004f6ca0*>(this)->Unk0x004f6ca0(p_unk, p_file);
-    reinterpret_cast<CUnkParticleSettings*>(this)->Unk0x004f6a00(reinterpret_cast<CDaviIniFile*>(p_unk), p_file);
+    reinterpret_cast<CUnkParticleSettings*>(this)->Unk0x004f6a00(p_unk, p_file);
     reinterpret_cast<CUnkLaunchPads*>(this)->Unk0x004f64e0(p_unk, p_file);
     reinterpret_cast<CUnkParticleColors*>(this)->Unk0x004f6e10(p_unk, p_file);
     reinterpret_cast<CUnkJitterOwner*>(this)->Unk0x004f6ed0(reinterpret_cast<int>(p_unk), p_file);
