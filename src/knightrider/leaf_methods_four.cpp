@@ -277,17 +277,17 @@ void CUnkTyreValues::Unk0x0050fee0()
 }
 
 struct CUnkTwoNames {
-    CUnkTwoNames(const DaviString& p_first, int p_second, int p_third, int p_fourth, const DaviString& p_fifth);
+    CUnkTwoNames(const DaviString& p_first, int p_second, float p_third, float p_fourth, const DaviString& p_fifth);
 
     DaviString m_unk0x00;
     DaviString m_unk0x04;
     int m_unk0x08;
-    int m_unk0x0c;
-    int m_unk0x10;
+    float m_unk0x0c;
+    float m_unk0x10;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00526650
-CUnkTwoNames::CUnkTwoNames(const DaviString& p_first, int p_second, int p_third, int p_fourth,
+CUnkTwoNames::CUnkTwoNames(const DaviString& p_first, int p_second, float p_third, float p_fourth,
                            const DaviString& p_fifth)
     : m_unk0x00(p_first), m_unk0x04(p_fifth)
 {

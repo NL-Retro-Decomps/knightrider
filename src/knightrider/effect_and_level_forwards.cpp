@@ -161,21 +161,15 @@ public:
 
 class CUnkBatchedSounds {
 public:
-    bool Unk0x004e8000(int p_unk0, int p_unk1, int p_unk2);
-    bool Unk0x004e8030(int p_unk0, int p_unk1, int p_unk2);
+    bool Unk0x004e8000(const DaviString& p_name, int p_kind, int p_unused);
+    bool Unk0x004e8030(const DaviString& p_name, int p_kind, int p_unused); // sound_group_reading.cpp
 };
 
-// STUB: KNIGHTRIDER 0x004e8030
-bool CUnkBatchedSounds::Unk0x004e8030(int p_unk0, int p_unk1, int p_unk2)
-{
-    return false;
-}
-
 // FUNCTION: KNIGHTRIDER 0x004e8000
-bool CUnkBatchedSounds::Unk0x004e8000(int p_unk0, int p_unk1, int p_unk2)
+bool CUnkBatchedSounds::Unk0x004e8000(const DaviString& p_name, int p_kind, int p_unused)
 {
     reinterpret_cast<CLeaf0x004e8a00*>(this)->Unk0x004e8a00();
-    bool result = Unk0x004e8030(p_unk0, p_unk1, p_unk2);
+    bool result = Unk0x004e8030(p_name, p_kind, p_unused);
     reinterpret_cast<CUnkBatch*>(this)->Unk0x004e8a10();
     return result;
 }

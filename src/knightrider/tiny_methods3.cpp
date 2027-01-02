@@ -466,14 +466,8 @@ public:
     virtual void v02();
     virtual void Unk0x0c(int p_unk); // vtable+0x0c, name guessed
 
-    void Unk0x00526750(int p_unk);
+    void Unk0x00526750(int p_unk); // traffic_settings_reading.cpp
 };
-
-#pragma auto_inline(off) // keep Unk0x00526750 out of line
-// STUB: KNIGHTRIDER 0x00526750
-void CAITrafficGeneratorBase::Unk0x00526750(int p_unk)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x00526df0
 void CAITrafficGeneratorBase::Unk0x00526df0(int p_first, int p_second)
@@ -481,7 +475,6 @@ void CAITrafficGeneratorBase::Unk0x00526df0(int p_first, int p_second)
     Unk0x00526750(p_first);
     Unk0x0c(p_second);
 }
-#pragma auto_inline(on)
 
 struct CUnkGridItem {
     int m_unk0x00[2];
