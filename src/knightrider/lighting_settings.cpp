@@ -1,5 +1,5 @@
 // The lighting settings of an object, and the shadow that they ask for. CDaviGameObjectLightingProperty,
-// CEffectParticleNiCache and the settings are the game's names; the other classes, the functions and the members are ours.
+// CDaviNiDynamicProjectedShadowQuad, CEffectParticleNiCache and the settings are the game's names; the other classes, the functions and the members are ours.
 
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
@@ -70,9 +70,9 @@ public:
     float m_height; // 0x50
 };
 
-class CUnkMapShadow : public CUnkShadow {
+class CDaviNiDynamicProjectedShadowQuad : public CUnkShadow {
 public:
-    CUnkMapShadow(void* p_bitmap, void* p_device);
+    CDaviNiDynamicProjectedShadowQuad(void* p_bitmap, void* p_device); // shadow_quad_construction.cpp
 
     char m_unk0x54[0xd8 - 0x54];
 };
@@ -174,7 +174,8 @@ void CDaviGameObjectLightingProperty::Unk0x004ba160(CDaviIniFile* p_file)
                 reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(url, "Bitmaps");
             bitmap = m_unk0x0c->Unk0x00605990()->Unk0x0048cbf0(path);
         }
-        CUnkShadow* shadow = new CUnkMapShadow(bitmap, !m_unk0x5c ? 0 : m_unk0x5c->m_unk0x08);
+        CUnkShadow* shadow = 
+            new CDaviNiDynamicProjectedShadowQuad(bitmap, !m_unk0x5c ? 0 : m_unk0x5c->m_unk0x08);
         shadow->m_width = width;
         shadow->m_height = height;
         m_shadow = shadow;
@@ -201,11 +202,6 @@ CUnkBitmaps* CUnkShadowOwner::Unk0x00605990()
         m_cache = new CDaviNiTextureCache;
     }
     return reinterpret_cast<CUnkBitmaps*>(m_cache.Get());
-}
-
-// STUB: KNIGHTRIDER 0x006003a0
-CUnkMapShadow::CUnkMapShadow(void* p_bitmap, void* p_device)
-{
 }
 
 // STUB: KNIGHTRIDER 0x00607be0
