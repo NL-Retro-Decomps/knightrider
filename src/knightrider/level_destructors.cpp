@@ -27,16 +27,31 @@ public:
 };
 
 // The same count, released in place.
-struct CUnkCountedPtr {
-    ~CUnkCountedPtr()
+// A counted object, as far as it is let go of here.
+class CUnkCounted {
+public:
+    virtual ~CUnkCounted();
+
+    void Drop()
     {
-        CDaviRC* object = m_object;
-        if (object) {
-            object->Drop();
+        if (--m_refs == 0) {
+            m_refs = -1;
+            delete this;
         }
     }
 
-    CDaviRC* m_object;
+    int m_refs; // 0x04
+};
+
+struct CUnkCountedPtr {
+    ~CUnkCountedPtr()
+    {
+        if (m_object) {
+            m_object->Drop();
+        }
+    }
+
+    CUnkCounted* m_object;
 };
 
 class CUnkAttached {
