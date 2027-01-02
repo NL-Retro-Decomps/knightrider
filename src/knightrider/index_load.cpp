@@ -1,6 +1,6 @@
 // Reads a counted row of numbers. The names are ours.
 
-#include "davi_array.h"
+#include "davi_array_insert.h"
 
 // The original takes the larger of the two as a ternary here, unlike davi_array.h.
 template <>
@@ -13,6 +13,15 @@ inline int DaviArray<int>::NextCapacity(int p_needed) const
     }
     return capacity;
 }
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0051ba20
+template <>
+void DaviArray<int>::Insert(int* p_where, int p_count, const int& p_item)
+{
+    static_cast<CUnkInsertRow<int>*>(this)->InsertHere(p_where, p_count, p_item);
+}
+#pragma auto_inline(on)
 
 class CUnkReader {
 public:
@@ -48,9 +57,6 @@ public:
     CUnkIndexRow m_indices; // 0x08
 };
 
-// Does not match yet: the loops after the room is checked differ.
-// TEMPLATE: KNIGHTRIDER 0x0051ba20
-// DaviArray<int>::Insert
 
 // FUNCTION: KNIGHTRIDER 0x004b3140
 void CUnkIndexed::Unk0x004b3140(CUnkLoadContext* p_context, int p_unk, int p_unk2)

@@ -1,11 +1,14 @@
 // The insert of two rows: names and counted parts. The names of the classes are ours.
 
-#include "davi_array.h"
+#include "davi_array_insert.h"
 #include "davi_string.h"
 
-// TEMPLATE: KNIGHTRIDER 0x004e1360
-// DaviArray<DaviString>::Insert
-void (DaviArray<DaviString>::*g_insertNames)(DaviString*, int, const DaviString&) = &DaviArray<DaviString>::Insert;
+// FUNCTION: KNIGHTRIDER 0x004e1360
+template <>
+void DaviArray<DaviString>::Insert(DaviString* p_where, int p_count, const DaviString& p_item)
+{
+    static_cast<CUnkInsertRow<DaviString>*>(this)->InsertHere(p_where, p_count, p_item);
+}
 
 // The counted pointer of target_settings.cpp, with its copy in place.
 struct CUnkPartCount {
@@ -27,7 +30,9 @@ public:
     CUnkPartCount* m_object;
 };
 
-// TEMPLATE: KNIGHTRIDER 0x004907d0
-// DaviArray<CUnkHullPartPtr>::Insert
-typedef DaviArray<CUnkHullPartPtr> CUnkHullParts;
-void (CUnkHullParts::*g_insertParts)(CUnkHullPartPtr*, int, const CUnkHullPartPtr&) = &CUnkHullParts::Insert;
+// FUNCTION: KNIGHTRIDER 0x004907d0
+template <>
+void DaviArray<CUnkHullPartPtr>::Insert(CUnkHullPartPtr* p_where, int p_count, const CUnkHullPartPtr& p_item)
+{
+    static_cast<CUnkInsertRow<CUnkHullPartPtr>*>(this)->InsertHere(p_where, p_count, p_item);
+}
