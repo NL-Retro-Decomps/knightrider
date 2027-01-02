@@ -295,10 +295,10 @@ public:
     char m_unk0x1b4[0x250 - 0x1b4];
 };
 
-// STRONGLY SUPPORTED: something counted, from the way in which it is held.
-class CUnkSmallThing {
+// The game's name (from its RTTI).
+class MasterPropertyAccumulator {
 public:
-    CUnkSmallThing(); // 0x00609f20
+    MasterPropertyAccumulator(); // 0x00609f20, master_accumulator_start.cpp
 
     char m_unk0x00[0x10];
 };
@@ -416,7 +416,7 @@ CDaviNiRealDynamicShadowMap::CDaviNiRealDynamicShadowMap(int p_width, int p_heig
             m_camera->m_renderer = p_renderer;
             m_camera->m_port = CUnkRect(0.0f, 1.0f, 1.0f, 0.0f);
             reinterpret_cast<CUnkSceneNode*>(m_camera.Get())->Unk0x0056af70(0.0f, true);
-            m_unk0xac = reinterpret_cast<CUnkPlainCounted*>(new CUnkSmallThing);
+            m_unk0xac = reinterpret_cast<CUnkPlainCounted*>(new MasterPropertyAccumulator);
         }
     }
     if (!m_drawn) {
