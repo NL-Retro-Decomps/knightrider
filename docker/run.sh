@@ -12,7 +12,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TOOLCHAIN="$(realpath "${TOOLCHAIN:-$ROOT/toolchain}")"
 ORIG="$(realpath "${ORIG:-$ROOT/orig}")"
 IMAGE="${IMAGE:-knightrider-build}"
-docker build -q -t "$IMAGE" -f "$ROOT/docker/Dockerfile" "$ROOT" > /dev/null
+# Run exactly what was built here: another build can give the name to its own image in the meantime.
+IMAGE_ID="$(docker build -q -t "$IMAGE" -f "$ROOT/docker/Dockerfile" "$ROOT")"
 # Rootless Docker (the CI runner) maps the container's root to the calling user, so root in the
 # container can write the checkout. Otherwise run as the caller.
 if docker info --format '{{join .SecurityOptions " "}}' 2> /dev/null | grep -q rootless; then
@@ -26,4 +27,4 @@ exec docker run --rm \
     -v "$ROOT:/work" \
     -v "$TOOLCHAIN:/toolchain:ro" \
     -v "$ORIG:/work/orig:ro" \
-    "$IMAGE" "$@"
+    "$IMAGE_ID" "$@"

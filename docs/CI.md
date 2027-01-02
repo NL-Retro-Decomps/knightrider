@@ -34,7 +34,7 @@ python3 -I tools/regressions.py old.json build/progress.json
 
 ## For maintainers
 
-The build needs two self-hosted runners, labelled `knightrider` (pull requests) and `knightrider-main` (`main` and the merge queue), and these repository variables:
+The build needs self-hosted runners, labelled `knightrider` (pull requests), `knightrider-queue` (the merge queue, as many as it builds at once) and `knightrider-main` (`main`, always one, so the website gets the builds in order), and these repository variables:
 
 | Variable | Meaning |
 |---|---|
