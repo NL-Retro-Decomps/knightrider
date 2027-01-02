@@ -1372,11 +1372,6 @@ Daemon::CArgument* MissionCommand0x00438cd0(CUnkScriptContext* p_context, int p_
     return Daemon::CArgument::s_unk0x0065c4a8.Get();
 }
 
-// STUB: KNIGHTRIDER 0x00553010
-CUnkScriptCompiler::CUnkScriptCompiler()
-{
-}
-
 // STUB: KNIGHTRIDER 0x005563b0
 void CUnkScriptCompiler::Unk0x005563b0(const DaviString& p_name, MissionCommand p_command)
 {
