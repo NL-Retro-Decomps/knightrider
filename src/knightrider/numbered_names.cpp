@@ -25,7 +25,7 @@ void CUnkNumberedNames::Unk0x0043c070(int p_capacity)
     CUnkNumberedName* items = (CUnkNumberedName*) operator new(p_capacity * sizeof(CUnkNumberedName));
     CUnkNumberedName* target = items;
     CUnkNumberedName* end = m_items + m_count;
-    for (CUnkNumberedName* source = m_items; source != end; source++, target++) {
+    for (CUnkNumberedName* source = m_items; source != end; target++, source++) {
         new (target) CUnkNumberedName(*source);
         source->~CUnkNumberedName();
     }
