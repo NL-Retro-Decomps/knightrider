@@ -376,14 +376,8 @@ int CLeaf0x004b5ea0::Unk0x004b5ea0(unsigned char p_unk)
     if (p_unk) m_unk0x04 = 0; return m_unk0x08;
 }
 
-class CLeaf0x004bb460 { // name guessed
-public:
-    void Unk0x004bb460(); // name guessed
-
-};
-
 // FUNCTION: KNIGHTRIDER 0x004bb460
-void CLeaf0x004bb460::Unk0x004bb460()
+void Unk0x004bb460()
 {
     g_unk0x0063b0b4 = 0x800;
 }
