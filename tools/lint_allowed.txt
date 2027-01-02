@@ -1,1 +1,1 @@
-# path: line    A maintainer adds a line here when the original really used assembly.
+# path: line    A maintainer adds a line here when the original really used assembly, or a number that only looks like an address.

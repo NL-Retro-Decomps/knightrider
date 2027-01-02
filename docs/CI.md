@@ -6,7 +6,7 @@ Every pull request is built and compared with the original game. That happens on
 
 The server never runs scripts from a fork. The workflow, the tools and the container come from `main`. CI takes only `src/` from a fork. It is compiled, never run, in a container without network access.
 
-1. `tools/lint.sh` refuses inline assembly and other ways to put bytes into the code by hand. Pasted machine code would score 100% without decompiling anything. If the original really used assembly somewhere, a maintainer adds that line to `tools/lint_allowed.txt`.
+1. `tools/lint.sh` refuses inline assembly and other ways to put bytes into the code by hand. Pasted machine code would score 100% without decompiling anything. If the original really used assembly somewhere, a maintainer adds that line to `tools/lint_allowed.txt`. It also refuses an address of the game that is written as a number.
 2. `tools/check.sh` builds the program and compares every function.
 3. `tools/regressions.py` compares the result with the build of the `main` that the pull request was merged with for the test. The merge queue does this again with the `main` it merges into. **The check fails when a function got worse.**
 4. The summary shows the progress.

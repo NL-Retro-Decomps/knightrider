@@ -208,26 +208,6 @@ CUnk0x004a6b10::CUnk0x004a6b10(const CUnk0x004a6b10& p_other) : m_object(p_other
 {
 }
 
-class CLeaf0x004c7860 { // name guessed
-public:
-    CLeaf0x004c7860* Unk0x004c7860(int p_unk1, int p_unk2); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-    int m_unk0x0c; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004c7860
-CLeaf0x004c7860* CLeaf0x004c7860::Unk0x004c7860(int p_unk1, int p_unk2)
-{
-    m_unk0x04 = 0;
-    m_unk0x08 = p_unk2;
-    m_unk0x0c = p_unk1;
-    *(int*)this = 0x6134ac;;
-    return this;
-}
-
 
 class CLeaf0x004c9a80 { // name guessed
 public:
@@ -269,24 +249,6 @@ void CLeaf0x004cd350::Unk0x004cd350(unsigned char p_unk)
     else m_unk0xb4--;;
 }
 
-class CLeaf0x004cd3d0 { // name guessed
-public:
-    CLeaf0x004cd3d0* Unk0x004cd3d0(int p_unk); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004cd3d0
-CLeaf0x004cd3d0* CLeaf0x004cd3d0::Unk0x004cd3d0(int p_unk)
-{
-    m_unk0x04 = 5;
-    *(int*)this = 0x613678;
-    m_unk0x08 = p_unk;;
-    return this;
-}
-
 class CLeaf0x004cec70 { // name guessed
 public:
     float Unk0x004cec70(float p_unk); // name guessed
@@ -298,24 +260,6 @@ float CLeaf0x004cec70::Unk0x004cec70(float p_unk)
 {
     float value = p_unk;
     return value / 3.6f;
-}
-
-class CLeaf0x004d1700 { // name guessed
-public:
-    CLeaf0x004d1700* Unk0x004d1700(int p_unk1, int p_unk2); // name guessed
-
-    char m_unk0x00[0x4];
-    int m_unk0x04; // name guessed
-    int m_unk0x08; // name guessed
-};
-
-// FUNCTION: KNIGHTRIDER 0x004d1700
-CLeaf0x004d1700* CLeaf0x004d1700::Unk0x004d1700(int p_unk1, int p_unk2)
-{
-    *(int*)this = 0x6137b8;
-    m_unk0x04 = p_unk1;
-    m_unk0x08 = p_unk2;;
-    return this;
 }
 
 class CLeaf0x004d1850 { // name guessed

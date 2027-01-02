@@ -31,25 +31,17 @@ CGOTogglePresence::CGOTogglePresence(void* p_unk, CGOTogglePresenceType* p_type)
 {
 }
 
-class CLeaf0x004d1700 {
+class CWheelInfo {
 public:
-    CLeaf0x004d1700* Unk0x004d1700(int p_unk1, int p_unk2);
-};
-
-class __declspec(novtable) CUnkWheelInfoBase {
-public:
-    CUnkWheelInfoBase(int p_unk1, int p_unk2)
-    {
-        reinterpret_cast<CLeaf0x004d1700*>(this)->Unk0x004d1700(p_unk1, p_unk2);
-    }
-    virtual ~CUnkWheelInfoBase();
+    CWheelInfo(int p_unk1, int p_unk2); // table_constructors.cpp, with its real functions
+    virtual ~CWheelInfo();
 
     int m_unk0x04;
     int m_unk0x08;
 };
 
 // VTABLE: KNIGHTRIDER 0x00613848
-class CRealWheelInfo : public CUnkWheelInfoBase {
+class CRealWheelInfo : public CWheelInfo {
 public:
     CRealWheelInfo(int p_unk1, int p_unk2);
     virtual ~CRealWheelInfo();
@@ -58,7 +50,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d1ab0
-CRealWheelInfo::CRealWheelInfo(int p_unk1, int p_unk2) : CUnkWheelInfoBase(p_unk1, p_unk2), m_unk0x0c(false)
+CRealWheelInfo::CRealWheelInfo(int p_unk1, int p_unk2) : CWheelInfo(p_unk1, p_unk2), m_unk0x0c(false)
 {
 }
 
@@ -115,7 +107,7 @@ void CUnkLateTimedFill::Unk0x00508450(const CUnkTimedEvent* p_event, float* p_sh
 }
 
 // VTABLE: KNIGHTRIDER 0x00613800
-class CRayCastWheelInfo : public CUnkWheelInfoBase {
+class CRayCastWheelInfo : public CWheelInfo {
 public:
     CRayCastWheelInfo(int p_unk1, int p_unk2);
     virtual ~CRayCastWheelInfo();
@@ -140,7 +132,7 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004d1720
 CRayCastWheelInfo::CRayCastWheelInfo(int p_unk1, int p_unk2)
-    : CUnkWheelInfoBase(p_unk1, p_unk2), m_unk0x0c(0), m_unk0x10(false), m_unk0x11(false), m_unk0x14(0),
+    : CWheelInfo(p_unk1, p_unk2), m_unk0x0c(0), m_unk0x10(false), m_unk0x11(false), m_unk0x14(0),
       m_unk0x18(0), m_unk0x1c(0), m_unk0x44(0), m_unk0x48(0), m_unk0x4c(0), m_unk0x50(0), m_unk0x54(0),
       m_unk0x58(0), m_unk0x5c(false)
 {
