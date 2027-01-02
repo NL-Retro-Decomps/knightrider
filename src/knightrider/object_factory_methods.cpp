@@ -84,7 +84,7 @@ public:
 };
 
 struct CUnkTextNode {
-    void Unk0x004a3f20(CDaviGameState* p_node);
+    void Unk0x004a3f20(CDaviGameState* p_node); // text_node_shape.cpp
 
     char m_unk0x00[4];
 };
@@ -229,11 +229,6 @@ CDGOOverlayElementAnimableText* CDGOOverlayElementAnimableTextType::Unk0x005526b
 }
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004a3f20
-void CUnkTextNode::Unk0x004a3f20(CDaviGameState* p_node)
-{
-}
-
 // Only for one virtual call of an element.
 class CUnkViewAt0x40 {
 public:

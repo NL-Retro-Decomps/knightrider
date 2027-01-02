@@ -20,15 +20,9 @@ public:
 
 class CUnkMenuPage : public CDaviRC {
 public:
-    bool Unk0x0049f770(int p_unk0, int p_unk1);
+    bool Unk0x0049f770(int p_unk0, int p_unk1); // menu_level_key_passing.cpp
     bool Unk0x0049fac0(int p_unk0, int p_unk1);
 };
-
-// STUB: KNIGHTRIDER 0x0049f770
-bool CUnkMenuPage::Unk0x0049f770(int p_unk0, int p_unk1)
-{
-    return false;
-}
 
 class CUnkWindowState {
 public:

@@ -2207,7 +2207,7 @@ class CDaviGameState;
 
 class CUnkTextNode {
 public:
-    void Unk0x004a3f20(CDaviGameState* p_node); // object_factory_methods.cpp
+    void Unk0x004a3f20(CDaviGameState* p_node); // text_node_shape.cpp
 };
 
 class CUnkShownThing {
@@ -8582,24 +8582,17 @@ public:
     CDaviRCPtr<CDaviRC> m_node; // 0x04
 };
 
-class CUnkFreshNode : public CDaviRC {
+class CDaviMenuLevel : public CDaviRC {
 public:
-    CUnkFreshNode();
+    CDaviMenuLevel(); // menu_level_end.cpp
 
     char m_unk0x08[0xbc - 0x08];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0049e5a0
-CUnkFreshNode::CUnkFreshNode()
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x0051c620
 void CUnkNodeSlot::Unk0x0051c620()
 {
-    m_node = new CUnkFreshNode;
+    m_node = new CDaviMenuLevel;
 }
 
 class CUnkDedicated {
