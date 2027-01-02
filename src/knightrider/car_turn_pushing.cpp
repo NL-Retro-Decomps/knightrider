@@ -9,8 +9,6 @@
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // The physics library's vectors have a fourth number.
 class CUnkEngineAxis {
 public:
@@ -138,7 +136,7 @@ void CUnkRevSound::Unk0x004295a0(int p_second, int p_third)
             m_core->Unk0x00443560(own, against * m_core->m_mass);
             return;
         }
-        direction = speed > 0.0f ? -1.0f : g_unk0x0060e420;
+        direction = speed > 0.0f ? -1.0f : 1.0f;
     }
     float limit = vehicle->m_topSpeed * m_speedPart;
     if (direction >= 0.0f) {

@@ -10,7 +10,6 @@ public:
 };
 
 extern CUnk0x00502af0* g_unk0x0065bcc8; // name_table_lookups.cpp
-extern const float g_unk0x0060e420;     // 1
 
 static inline CUnk0x00502af0* Options()
 {
@@ -53,12 +52,12 @@ float CUnkLightSpots::Unk0x00512840(const CUnkSpotPoint* p_point)
         if (m_spots[i].m_reach > distance) {
             float share;
             if (Options()->m_full) {
-                share = g_unk0x0060e420;
+                share = 1.0f;
             }
             else {
-                share = (g_unk0x0060e420 - distance / m_spots[i].m_reach) * 2.0f;
-                if (share > g_unk0x0060e420) {
-                    share = g_unk0x0060e420;
+                share = (1.0f - distance / m_spots[i].m_reach) * 2.0f;
+                if (share > 1.0f) {
+                    share = 1.0f;
                 }
                 else if (share < 0.0f) {
                     share = 0.0f;
@@ -67,8 +66,8 @@ float CUnkLightSpots::Unk0x00512840(const CUnkSpotPoint* p_point)
             total += m_spots[i].m_strength * share;
         }
     }
-    if (total > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (total > 1.0f) {
+        return 1.0f;
     }
     if (total < 0.0f) {
         return 0.0f;

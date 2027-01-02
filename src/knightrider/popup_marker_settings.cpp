@@ -22,8 +22,6 @@ const char* g_unk0x00631e30 = "ActiveChunkDistance";
 // GLOBAL: KNIGHTRIDER 0x00631e34
 const char* g_unk0x00631e34 = "HasAnimation";
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4; // small_calls.cpp: the sounds
 
@@ -183,7 +181,7 @@ bool CGOPopUpMarker::Unk0x004251f0(CDaviIniFile* p_file, void* p_level, CUnk0x00
         m_sound = new CDaviSoundProperty;
         m_sound->Read(p_file);
         CUnkPlace place = m_node.Get()->m_place;
-        place *= g_unk0x0060e420 / static_cast<CUnkMarkerLevel*>(p_level)->m_world->m_scale;
+        place *= 1.0f / static_cast<CUnkMarkerLevel*>(p_level)->m_world->m_scale;
         m_sound->SetPlace(CUnkSoundPlace(place.m_x, place.m_z, place.m_y));
     }
     m_node.Get()->m_flags |= 1;

@@ -63,8 +63,6 @@ public:
     float m_scale;       // 0x30
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // The fractions of square roots, by the first bits of a number.
 // GLOBAL: KNIGHTRIDER 0x0065c9ac
 unsigned int* g_unk0x0065c9ac;
@@ -86,7 +84,7 @@ inline float OneOverRoot(float p_value)
     }
     exponent >>= 1;
     bits = g_unk0x0065c9ac[bits >> 16] | ((exponent + 127) << 23);
-    return g_unk0x0060e420 / *reinterpret_cast<float*>(&bits);
+    return 1.0f / *reinterpret_cast<float*>(&bits);
 }
 
 inline CUnkThree Cross(const CUnkTriple3& p_a, const CUnkTriple3& p_b)
@@ -166,7 +164,7 @@ void CEffectParticleLaunchPadGeometry::Unk0x004f1900(
             total = weight;
         }
     }
-    CUnkTriple3 point = sum * (g_unk0x0060e420 / total);
+    CUnkTriple3 point = sum * (1.0f / total);
     CUnkTriple3 first = *corner[1] - *corner[0];
     CUnkTriple3 second = *corner[2] - *corner[1];
     CUnkTriple3 normal = Cross(first, second).Triple();

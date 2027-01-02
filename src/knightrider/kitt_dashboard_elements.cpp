@@ -11,7 +11,6 @@
 #include <stdlib.h>
 
 extern const float g_unk0x0060e360; // kitt_dashboard_numbers.cpp: 0.5, LIKELY how long the arrow takes to turn
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 extern float g_unk0x0065cca0;       // corona_quad_sizing.cpp: LIKELY pi
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
@@ -551,7 +550,7 @@ void CAppOverlayControllerKittInfo::Unk0x0041cf80(const CUnkStepInfo* p_info)
             reinterpret_cast<CUnkDialOwner*>(m_nose.operator->())->Unk0x00552ad0(m_noseAt);
             float at = p_info->Step() * m_noseSpeed + m_noseAt;
             m_noseAt = at;
-            if (at < 0.0f || at > g_unk0x0060e420) {
+            if (at < 0.0f || at > 1.0f) {
                 m_noseAt = Unk0x004cbad0(at, 0.0f, 1.0f);
                 m_noseMoves = false;
             }

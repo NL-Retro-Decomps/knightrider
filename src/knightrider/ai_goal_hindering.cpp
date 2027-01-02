@@ -3,8 +3,6 @@
 
 #include "ai_goal_driver.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // The goal itself.
 class CUnkHinderPart {
 public:
@@ -53,7 +51,7 @@ float CAIGoalHinder::Unk0x00525f20(CUnkGoalTick* p_tick)
             float side = (body->m_place - from->m_place).Dot(from->m_turn.Side());
             float ahead = (body->m_place - from->m_place).Dot(from->m_turn.Ahead());
             if (ahead > -m_rearRange && ahead < m_frontRange && side > -m_sideRange && side < m_sideRange) {
-                fitting = g_unk0x0060e420 - (float) fabs(allowed - speed) / m_speedRange;
+                fitting = 1.0f - (float) fabs(allowed - speed) / m_speedRange;
                 fitting = Unk0x004cbad0(fitting, 0.0f, 1.0f);
                 faster = (other->m_holder->m_body->Speed() - driver->m_holder->m_body->Speed() + m_minRelativeSpeed)
                     / m_maxRelativeSpeed;

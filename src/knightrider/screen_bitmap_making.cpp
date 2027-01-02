@@ -74,8 +74,6 @@ public:
 
 void Unk0x004a8fc0(const int* p_first, const int* p_last, int* p_to); // tiny_methods.cpp
 
-extern const float g_unk0x0060e420; // 1.0
-
 // Cuts a length into parts whose sizes are powers of two, the largest first and at most 256.
 static inline void Cut(unsigned int p_length, CUnkSizes& p_sizes)
 {
@@ -102,7 +100,7 @@ static inline void SetAlpha(CDaviNiScreenPolyBitmap* p_bitmap, float p_alpha)
     if (p_alpha < 0.0f) {
         p_alpha = 0.0f;
     }
-    else if (p_alpha > g_unk0x0060e420) {
+    else if (p_alpha > 1.0f) {
         p_alpha = 1.0f;
     }
     for (unsigned int row = 0; row < p_bitmap->m_rows; row++) {

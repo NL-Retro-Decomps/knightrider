@@ -85,8 +85,6 @@ struct CUnkFrameTime {
     float m_seconds; // 0x04
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkFadingEffect {
 public:
     void Unk0x00409a80(const CUnkFrameTime* p_time);
@@ -118,8 +116,8 @@ void CUnkFadingEffect::Unk0x00409a80(const CUnkFrameTime* p_time)
         if (m_turning) {
             m_animation->Unk0x0056af70(m_angle, true);
             m_angle = m_angle + p_time->m_seconds * 0.2f;
-            if (m_angle > g_unk0x0060e420) {
-                m_angle -= g_unk0x0060e420;
+            if (m_angle > 1.0f) {
+                m_angle -= 1.0f;
             }
         }
         else {
@@ -263,7 +261,7 @@ void CUnkPulse::Unk0x00436c00(const CUnkFrameTime* p_time)
         }
     }
     else {
-        wave = g_unk0x0060e420 - (static_cast<float>(cos(angle)) + g_unk0x0060e420) * 0.5f;
+        wave = 1.0f - (static_cast<float>(cos(angle)) + 1.0f) * 0.5f;
     }
     float value = (m_high - m_low) * wave + m_low;
     m_phase += p_time->m_seconds * m_speed;

@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 // These two only serve the match. Elsewhere the numbers at their addresses are literals (float_constants.cpp).
 extern const float g_unk0x0060e3cc; // float_constants.cpp: 0.0
 extern const float g_unk0x0060e45c; // float_constants.cpp: 0.5
@@ -29,7 +28,7 @@ inline float Level(CUnkTriple3& p_vector)
 {
     float length = static_cast<float>(sqrt(p_vector.m_x * p_vector.m_x + p_vector.m_y * p_vector.m_y));
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_vector.m_x *= scale;
         p_vector.m_y *= scale;
         p_vector.m_z = g_unk0x0060e3cc;
@@ -283,15 +282,15 @@ void CUnkRoadFollower::Unk0x004ae700(const CUnkFollowedVehicle* p_camera, CUnkFo
     if (part < 0.0f) {
         part = 0.0f;
     }
-    else if (part > g_unk0x0060e420) {
+    else if (part > 1.0f) {
         part = 1.0f;
     }
-    float rest = g_unk0x0060e420 - part;
+    float rest = 1.0f - part;
     if (rest < 0.0f) {
         rest = 0.0f;
     }
-    else if (rest > g_unk0x0060e420) {
-        rest = g_unk0x0060e420;
+    else if (rest > 1.0f) {
+        rest = 1.0f;
     }
     int ahead = static_cast<int>(most * part);
     int back = static_cast<int>(most * rest);

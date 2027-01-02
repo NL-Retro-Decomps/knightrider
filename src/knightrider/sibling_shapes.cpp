@@ -686,8 +686,6 @@ public:
 
 float Unk0x004de9a0(float p_from, float p_to); // driver_settings.cpp
 
-extern const float g_unk0x0060e420;
-
 class CAIGoalBackup {
 public:
     float Unk0x005224d0(int p_unk);
@@ -710,7 +708,7 @@ float CAIGoalBackup::Unk0x005224d0(int p_unk)
             return 0.0f;
         }
         m_phase = 1;
-        return g_unk0x0060e420;
+        return 1.0f;
     }
     if (m_driver->Unk0x0051e680()) {
         return Unk0x004de9a0(0.4f, 0.52f);
@@ -1930,8 +1928,6 @@ void CUnkBlinking::Unk0x00529f10()
     }
 }
 
-extern const float g_unk0x0060e420;
-
 // Goes through the phases of the effect: in, full, out and gone. It gives the time to the node at 0x98 when asked to.
 // FUNCTION: KNIGHTRIDER 0x004ea5d0
 void CEffectAnimationController::Unk0x004ea5d0(float p_time, float p_now, unsigned char p_show)
@@ -1965,7 +1961,7 @@ void CEffectAnimationController::Unk0x004ea450()
     if (time > 0.0f) {
         if (m_phase == c_phaseIn) {
             float left = m_countdown.m_left;
-            left = g_unk0x0060e420 - left;
+            left = 1.0f - left;
             time *= left;
         }
         if (time > 0.0f) {

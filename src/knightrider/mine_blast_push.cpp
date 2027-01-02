@@ -3,8 +3,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVector {
     CUnkVector() {}
     CUnkVector(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -149,13 +147,13 @@ void CGOMine::Unk0x004248b0(void* p_object, float p_time)
             return;
         }
         place.m_z = 10.0f;
-        push *= g_unk0x0060e420 / way.Length();
+        push *= 1.0f / way.Length();
         push *= (m_reach - distance) / m_reach * m_strength;
         push.m_z = static_cast<float>(fabs(push.m_z) * 0.003f);
         place.m_x = way.m_x * -20.0f;
         place.m_y *= -20.0f;
         place = place * entity->m_holder->m_body->Turn();
-        push *= g_unk0x0060e420 / p_time;
+        push *= 1.0f / p_time;
         CUnkVector pushed = push;
         CUnkVector3 at(place.m_x, place.m_y, place.m_z);
         reinterpret_cast<CUnkPushedObject*>(entity->m_holder->m_body)->Unk0x004cccb0(at, reinterpret_cast<const CUnkVector3&>(pushed));

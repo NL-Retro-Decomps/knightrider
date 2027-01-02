@@ -8,8 +8,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkOwner;
 
 class CUnkFirstBase {
@@ -158,7 +156,7 @@ CUnkVector CUnkNormalizer::Unk0x0050d890(const CUnkVector& p_vector) const
     CUnkVector result = p_vector;
     float length = static_cast<float>(sqrt(result.x * result.x + result.y * result.y + result.z * result.z));
     if (length > 1e-6f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         result.x = result.x * scale;
         result.y = result.y * scale;
         result.z = result.z * scale;

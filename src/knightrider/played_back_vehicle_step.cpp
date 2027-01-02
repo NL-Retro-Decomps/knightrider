@@ -76,7 +76,6 @@ public:
     char* m_script; // 0x414
 };
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 #pragma auto_inline(off)
 // STUB: KNIGHTRIDER 0x004225f0
 void* CBattleVehicle::Unk0x004225f0(void* p_unk)
@@ -92,7 +91,7 @@ void CPlayedBackVehicle::Unk0x0043a6d0(CUnkStepTime* p_time)
     if (m_driver) {
         reinterpret_cast<CUnkScriptCompilerBox*>(m_script + 0xc) ->Unk0x00556910(Daemon::CArgument(m_driver->m_place));
     }
-    float speed = g_unk0x0060e420;
+    float speed = 1.0f;
     if (m_follows) {
         CUnkOtherVehicle* player = p_time->m_level->m_player;
         if (m_driver && player && player->m_driver) {

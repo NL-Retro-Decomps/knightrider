@@ -5,8 +5,6 @@
 
 #include <string.h>
 
-extern const float g_unk0x0060e420; // 1.0
-
 // A colour that is put together in place.
 struct CUnkSkinTint {
     CUnkSkinTint() {}
@@ -145,7 +143,7 @@ void CEffectBolt::Unk0x004ed060(
             }
             else if (m_skins[i - 1].m_shown) {
                 m_skins[i].m_elapsed += p_time;
-                float interval = g_unk0x0060e420 / m_skins[i].m_frequency;
+                float interval = 1.0f / m_skins[i].m_frequency;
                 if (m_skins[i].m_elapsed > interval) {
                     m_skins[i].m_elapsed -= interval;
                     memcpy(m_skins[i].Shape()->m_mesh->m_places, m_skins[i - 1].Shape()->m_mesh->m_places,

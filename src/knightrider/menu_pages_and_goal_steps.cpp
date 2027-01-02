@@ -185,8 +185,6 @@ float CAIGoalCruise::Unk0x00523f90(int p_unk)
     return result;
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkMotion {
     CUnkMotion() {}
     CUnkMotion(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -212,7 +210,7 @@ static inline CUnkMotion Unit(CUnkMotion p_motion)
 {
     float length = p_motion.Length();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_motion.m_x *= scale;
         p_motion.m_y *= scale;
         p_motion.m_z *= scale;

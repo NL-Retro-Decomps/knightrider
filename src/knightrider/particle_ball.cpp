@@ -5,8 +5,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVector3 {
     CUnkVector3() {}
     CUnkVector3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -17,7 +15,7 @@ struct CUnkVector3 {
     }
     CUnkVector3 operator/(float p_by) const
     {
-        float scale = g_unk0x0060e420 / p_by;
+        float scale = 1.0f / p_by;
         return CUnkVector3(m_x * scale, m_y * scale, m_z * scale);
     }
     float Square() const { return m_x * m_x + m_y * m_y + m_z * m_z; }

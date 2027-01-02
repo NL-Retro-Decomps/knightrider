@@ -590,8 +590,6 @@ struct CUnkFrameTime {
     float m_delta; // 0x04
 };
 
-extern const float g_unk0x0060e420;
-
 // Lets two factors grow with time until one of them reaches one.
 // FUNCTION: KNIGHTRIDER 0x00509c20
 void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
@@ -604,7 +602,7 @@ void CUnkFading::Unk0x00509c20(const CUnkFrameTime* p_time)
         V1c(m_second);
         float first = m_first += step;
         float second = m_second += step;
-        if (first > g_unk0x0060e420 || second > g_unk0x0060e420) {
+        if (first > 1.0f || second > 1.0f) {
             m_fading = false;
             m_first = 1.0f;
             m_second = 1.0f;

@@ -32,15 +32,13 @@ public:
     CUnkQuadGeometry* m_geometry; // 0x270
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 inline float UnkWithinOne(float p_value)
 {
     if (p_value < 0.0f) {
         return 0.0f;
     }
-    if (p_value > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (p_value > 1.0f) {
+        return 1.0f;
     }
     return p_value;
 }

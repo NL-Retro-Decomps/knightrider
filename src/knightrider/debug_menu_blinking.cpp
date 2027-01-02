@@ -7,7 +7,6 @@
 #include "debug_menu.h"
 
 extern const float g_unk0x0060e374; // float_constants.cpp: 1.0, the time of one blink
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
 // What a step is told, with two members more than the caller gives.
 struct CUnkMenuStep : public CUnkStepInfo {
@@ -82,7 +81,7 @@ inline float Wave(float p_time, float p_period)
     if (p_time < half) {
         return p_time / half;
     }
-    return g_unk0x0060e420 - (p_time - half) / half;
+    return 1.0f - (p_time - half) / half;
 }
 
 // FUNCTION: KNIGHTRIDER 0x00421b20
@@ -112,7 +111,7 @@ void CUnkPlaceSaver::Unk0x00421b20(const CUnkPlaceRequest* p_request)
         if (colour.m_a < 0.0f) {
             colour.m_a = 0.0f;
         }
-        else if (colour.m_a > g_unk0x0060e420) {
+        else if (colour.m_a > 1.0f) {
             colour.m_a = 1.0f;
         }
         (text->*reinterpret_cast<CUnkSetColour>(&CUnkColoured::Unk0x004888b0))(colour);

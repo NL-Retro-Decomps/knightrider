@@ -4,8 +4,6 @@
 #include "davi_rc.h"
 #include "cheap_traffic_waypoint.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 inline CUnkTriple3 operator-(const CUnkTriple3& a, const CUnkTriple3& b)
 {
     return CUnkTriple3(a.m_x - b.m_x, a.m_y - b.m_y, a.m_z - b.m_z);
@@ -91,7 +89,7 @@ void CAICheapTrafficVehicle::Unk0x00520b40(CUnkTrafficTick* p_tick)
     CUnkTriple3 place = m_place;
     CUnkTriple3 velocity = m_velocity;
     if (m_sound.m_index != -1) {
-        float scale = g_unk0x0060e420 / p_tick->m_level->m_scale->m_unitsPerMeter;
+        float scale = 1.0f / p_tick->m_level->m_scale->m_unitsPerMeter;
         CUnkFormSound* sound = SOUND(m_sound.m_index);
         sound->SetPlace(ForSound(place, scale));
         sound->SetVelocity(ForSound(velocity, scale));
@@ -172,6 +170,6 @@ float CAICheapTrafficVehicle::Unk0x005216f0(const CUnkPlace* p_from, int p_count
         weight *= 0.8f;
         place = next;
     }
-    *p_middle *= g_unk0x0060e420 / total;
+    *p_middle *= 1.0f / total;
     return lowest;
 }

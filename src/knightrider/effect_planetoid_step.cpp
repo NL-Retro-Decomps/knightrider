@@ -1,7 +1,5 @@
 // How a planetoid is drawn to its target. CEffectPlanetoid is the game's name (from its RTTI); the others are ours.
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CLeaf0x004023f0 {
 public:
     float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
@@ -33,7 +31,7 @@ struct CUnkVector3 {
     {
         float length = reinterpret_cast<CLeaf0x004023f0*>(this)->Unk0x004023f0();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;

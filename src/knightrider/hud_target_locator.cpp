@@ -14,8 +14,6 @@
 
 void Unk0x00557ae7(const char* p_text, const char* p_file, unsigned int p_line); // the engine's: a check that failed
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkFloatPair {
     float m_a;
     float m_b;
@@ -288,8 +286,8 @@ CAppCameraPropertyStaticTargetView::CLocator::CLocator()
 
     CUnkPicturePlace bottomAdd(0.5f / Arrow()->Width(), 0.5f / Arrow()->Height());
     // As in the original, only this v is made with the double 1.0 (0x0060e638); the others use the float (0x0060e420).
-    CUnkPicturePlace topAdd(g_unk0x0060e420 - 0.5f / Arrow()->Width(), 1.0 - 0.5f / Arrow()->Height());
-    CUnkPicturePlace rightAdd(g_unk0x0060e420 - 0.5f / Arrow()->Width(), g_unk0x0060e420 - 0.5f / Arrow()->Height());
+    CUnkPicturePlace topAdd(1.0f - 0.5f / Arrow()->Width(), 1.0 - 0.5f / Arrow()->Height());
+    CUnkPicturePlace rightAdd(1.0f - 0.5f / Arrow()->Width(), 1.0f - 0.5f / Arrow()->Height());
     CUnkPicturePlace leftAdd(0.5f / Arrow()->Width(), 0.5f / Arrow()->Height());
     m_toLeft->SetPictures4(0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, leftAdd);
     m_toBottom->SetPictures4(1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, bottomAdd);
@@ -393,10 +391,10 @@ void CAppCameraPropertyStaticTargetView::CLocator::Unk0x00408d60(const CUnkPanel
             float down = y - 0.5f;
             float across = x - 0.5f;
             NiScreenPolygon* arrow;
-            if (static_cast<float>(fabs(down / across)) >= g_unk0x0060e420) {
+            if (static_cast<float>(fabs(down / across)) >= 1.0f) {
                 if (y >= 0.5f) {
                     x = across * 0.5f / down + 0.5f;
-                    y = g_unk0x0060e420 - halfHeight;
+                    y = 1.0f - halfHeight;
                     arrow = m_toBottom.Get();
                 }
                 else {
@@ -407,14 +405,14 @@ void CAppCameraPropertyStaticTargetView::CLocator::Unk0x00408d60(const CUnkPanel
                 if (x < halfWidth) {
                     x = halfWidth;
                 }
-                if (x > g_unk0x0060e420 - halfWidth) {
-                    x = g_unk0x0060e420 - halfWidth;
+                if (x > 1.0f - halfWidth) {
+                    x = 1.0f - halfWidth;
                 }
             }
             else {
                 if (x >= 0.5f) {
                     y = down * 0.5f / across + 0.5f;
-                    x = g_unk0x0060e420 - halfWidth;
+                    x = 1.0f - halfWidth;
                     arrow = m_toRight.Get();
                 }
                 else {
@@ -425,8 +423,8 @@ void CAppCameraPropertyStaticTargetView::CLocator::Unk0x00408d60(const CUnkPanel
                 if (y < halfHeight) {
                     y = halfHeight;
                 }
-                if (y > g_unk0x0060e420 - halfHeight) {
-                    y = g_unk0x0060e420 - halfHeight;
+                if (y > 1.0f - halfHeight) {
+                    y = 1.0f - halfHeight;
                 }
             }
             CUnkTriple3* places = arrow->m_places;

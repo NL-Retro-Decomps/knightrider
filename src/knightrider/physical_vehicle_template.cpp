@@ -3,8 +3,6 @@
 
 #include "davi_string.h"
 
-extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
-
 class CUnkPhysicsText {
 public:
     ~CUnkPhysicsText(); // 0x00464600
@@ -240,7 +238,7 @@ CPhysicalVehicleTemplate::CPhysicalVehicleTemplate()
         m_unk0x544[i].m_y = second;
     }
     for (i = 0; i < 10; i++) {
-        m_unk0x594[i].m_x = i * g_unk0x0060f730;
+        m_unk0x594[i].m_x = i / 10.0f;
         m_unk0x594[i].m_y = 0.5f;
     }
     m_unk0x594[9].m_x = 1.0f;

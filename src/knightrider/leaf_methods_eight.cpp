@@ -6,8 +6,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // 1.0
-
 struct CUnkDirection {
     float Unk0x00402ed0();
 
@@ -25,7 +23,7 @@ float CUnkDirection::Unk0x00402ed0()
     float x = m_x;
     float length = static_cast<float>(sqrt(x * x + y * y + z * z));
     if (length > 1e-6f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         m_x *= scale;
         m_y *= scale;
         m_z *= scale;
@@ -88,8 +86,8 @@ float CUnkBlend::Unk0x004c7710(float p_amount)
     if (value < 0.0f) {
         return 0.0f;
     }
-    if (value > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (value > 1.0f) {
+        return 1.0f;
     }
     return value;
 }

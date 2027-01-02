@@ -3,8 +3,6 @@
 
 #include "vehicle_controller_strategy.h"
 
-extern const float g_unk0x0060e420; // 1
-
 // One value for each wheel.
 struct CUnkWheelValues {
     float Get(int p_wheel) const { return m_values[p_wheel]; }
@@ -33,7 +31,7 @@ void CTCSDriveSystemStrategy::Unk0x04(int p_unk)
         if (!m_active && slips[i] > 0.25f) {
             m_active = true;
         }
-        float part = g_unk0x0060e420 - slips[i];
+        float part = 1.0f - slips[i];
         if (part < 0.125f) {
             part = 0.125f;
         }

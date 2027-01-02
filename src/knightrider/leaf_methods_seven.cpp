@@ -280,8 +280,6 @@ void CUnkControls::Unk0x0050b850()
     reinterpret_cast<CUnk0x0050b9d0*>(this)->Unk0x0050b9d0(0);
 }
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkRevs {
 public:
     void Unk0x004ca650(float p_unk, float p_value, float p_override, float p_step);
@@ -298,8 +296,8 @@ void CUnkRevs::Unk0x004ca650(float p_unk, float p_value, float p_override, float
     if (p_override == 0.0f) {
         Unk0x004ca6b0(p_value, p_step);
     }
-    else if (p_unk != g_unk0x0060e420) {
-        Unk0x004ca6b0((g_unk0x0060e420 - p_unk) * p_value, p_step);
+    else if (p_unk != 1.0f) {
+        Unk0x004ca6b0((1.0f - p_unk) * p_value, p_step);
     }
     else {
         m_unk0x04 = m_unk0x08;

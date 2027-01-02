@@ -94,8 +94,6 @@ struct CUnkTuningData;
 
 void __stdcall Unk0x004c1240(CUnkTuningData* p_data); // small_defaults.cpp: changes some of them for two wheels
 
-extern const float g_unk0x0060f730; // float_constants.cpp: 0.1
-
 // The same object as CGOPhysicalVehicle of physical_vehicle_making.cpp.
 class CUnkVehicleSetup {
 public:
@@ -176,7 +174,7 @@ void CUnkVehicleSetup::Unk0x004c0f90()
         value += 0.1f;
     }
     for (i = 0; i < 10; i++) {
-        data->m_third[i].x = i * g_unk0x0060f730;
+        data->m_third[i].x = i / 10.0f;
         data->m_third[i].y = 0.5f;
     }
     if (m_wheelCount == 2) {

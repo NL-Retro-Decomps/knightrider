@@ -1,9 +1,7 @@
 // Pushes KITT to the road, or off it. CKITTDownForceSystem is the game's name (from its RTTI), the others are ours.
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
-// float_constants.cpp: -1.0
 struct CUnkVector3 {
     CUnkVector3(float p_x, float p_y, float p_z) : x(p_x), y(p_y), z(p_z) {}
     CUnkVector3 operator*(float p_by) const { return CUnkVector3(x * p_by, y * p_by, z * p_by); }
@@ -77,11 +75,11 @@ void CKITTDownForceSystem::Unk0x004281b0()
     
     {
         float over = Unk0x004cbad0(car->Speed() * 3.6f / car->TopSpeed(), 0.0f, 1.0f) - m_from;
-        if (over > g_unk0x0060e420) {
+        if (over > 1.0f) {
             return;
         }
         if (over > 0.0f) {
-            factor = g_unk0x0060e420 - over / (g_unk0x0060e420 - m_from);
+            factor = 1.0f - over / (1.0f - m_from);
         }
         break;
     }

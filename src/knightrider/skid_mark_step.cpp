@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkMarkPoint {
     CUnkMarkPoint(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
 
@@ -60,7 +58,7 @@ bool CUnkSkidMarkPoints::Unk0x00500a90() const
         if (fabs(right - left) > step * 0.25f) {
             return true;
         }
-        if (static_cast<float>(fabs(right / left - g_unk0x0060e420)) > 0.1f) {
+        if (static_cast<float>(fabs(right / left - 1.0f)) > 0.1f) {
             return true;
         }
     }

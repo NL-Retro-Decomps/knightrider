@@ -1,7 +1,6 @@
 // A shadow that fades in, stays and fades out. The names are ours.
 
 extern const float g_unk0x0060e3cc; // float_constants.cpp: 0.0
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
 class CLeaf0x005ff3d0 {
 public:
@@ -77,7 +76,7 @@ void CUnkShadowLayer::Unk0x005ffb10(float p_delta)
     }
     if (m_state == 1) {
         m_strength += m_maker->FadeIn() * p_delta;
-        if (m_strength >= g_unk0x0060e420) {
+        if (m_strength >= 1.0f) {
             m_state = 2;
         }
     }

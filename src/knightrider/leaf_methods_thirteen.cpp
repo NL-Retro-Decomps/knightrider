@@ -6,8 +6,6 @@
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkOwner;
 
 class CUnkFirstBase {
@@ -140,8 +138,8 @@ float CVehicleLighting::Unk0x00510810(const float* p_colour) const
         value *= value;
     }
     value = (value * (m_maxDimmer - m_dimmer) + m_dimmer) * m_multiply;
-    if (value > g_unk0x0060e420) {
-        return g_unk0x0060e420;
+    if (value > 1.0f) {
+        return 1.0f;
     }
     if (value < 0.0f) {
         return 0.0f;

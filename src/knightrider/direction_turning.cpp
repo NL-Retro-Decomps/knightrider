@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkTurnVector {
     float m_x;
     float m_y;
@@ -26,7 +24,7 @@ struct CUnkTurnVector {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;

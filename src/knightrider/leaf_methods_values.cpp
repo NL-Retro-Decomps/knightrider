@@ -6,8 +6,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420;
-
 class CUnk0x00509280 {
 public:
     void Unk0x00509280(float p_used);
@@ -27,7 +25,7 @@ void CUnk0x00509280::Unk0x00509280(float p_used)
     if (left < 0.0f) {
         m_left = 0.0f;
     }
-    else if (left > g_unk0x0060e420) {
+    else if (left > 1.0f) {
         m_left = 1.0f;
     }
     else {

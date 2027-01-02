@@ -216,8 +216,6 @@ struct CUnkPoint0x004f4cd0 {
     }
 };
 
-extern const float g_unk0x0060e420;
-
 class CUnk0x004f4cd0 {
 public:
     void Unk0x004f4cd0(const CUnkPoint0x004f4cd0& p_move, float p_size);
@@ -232,7 +230,7 @@ void CUnk0x004f4cd0::Unk0x004f4cd0(const CUnkPoint0x004f4cd0& p_move, float p_si
 {
     m_position.Add(p_move);
     float count = m_count;
-    m_count = count + g_unk0x0060e420;
+    m_count = count + 1.0f;
     if (p_size > m_size) {
         m_size = p_size;
     }

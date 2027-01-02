@@ -1,8 +1,6 @@
 // The sounds of a vehicle in one step: they are switched on or off, and go where the vehicle is. CVehicle and CAudibleVehicle
 // are the game's names (from its RTTI), the others are ours.
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkTriple3 {
     CUnkTriple3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
 
@@ -134,7 +132,7 @@ void CVehicle::Unk0x0050eb50(bool p_heard, const CUnkVehicleTick* p_tick)
     reinterpret_cast<CUnkVehicleSounds*>(m_sounds)->Unk0x004fd150(true);
 
     CUnkPlacedNode* node = Node();
-    float scale = g_unk0x0060e420 / p_tick->m_level->m_scale->m_unitsPerMeter;
+    float scale = 1.0f / p_tick->m_level->m_scale->m_unitsPerMeter;
     CUnkTriple3 place = node->m_place;
     place = ForSound(place) * scale;
     CUnkTriple3 velocity = m_holder->m_body->Velocity();

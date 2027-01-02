@@ -52,8 +52,6 @@ public:
     CUnkCoronaMesh* m_mesh; // 0x270
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 // FUNCTION: KNIGHTRIDER 0x005ffe60
 void CUnkCoronaQuadPlaced::Unk0x005ffe60()
 {
@@ -66,7 +64,7 @@ void CUnkCoronaQuadPlaced::Unk0x005ffe60()
     CUnkCoronaPoint screen;
     float depth = worldX * view->m_toScreen[3][0] + worldY * view->m_toScreen[3][1] + worldZ * view->m_toScreen[3][2]
         + view->m_toScreen[3][3];
-    float inverse = g_unk0x0060e420 / depth;
+    float inverse = 1.0f / depth;
     screen.m_x = worldX * view->m_toScreen[0][0] + worldY * view->m_toScreen[0][1] + worldZ * view->m_toScreen[0][2]
         + view->m_toScreen[0][3];
     screen.m_y = worldX * view->m_toScreen[1][0] + worldY * view->m_toScreen[1][1] + worldZ * view->m_toScreen[1][2]

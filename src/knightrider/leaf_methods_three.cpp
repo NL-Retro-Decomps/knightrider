@@ -29,7 +29,6 @@ inline int DaviArray<int>::NextCapacity(int p_needed) const
 }
 
 extern const float g_unk0x00613b5c;
-extern const float g_unk0x0060e420;
 
 // The game calls it CVoiceManager (from its RTTI).
 // VTABLE: KNIGHTRIDER 0x00613a6c
@@ -465,7 +464,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f69c0
 int CUnk0x004f69c0::Unk0x004f69c0()
 {
-    if (m_ref && m_ref->Get()->Unk0x08() > g_unk0x0060e420) {
+    if (m_ref && m_ref->Get()->Unk0x08() > 1.0f) {
         return 1;
     }
     return 0;
@@ -2530,7 +2529,7 @@ struct CUnkAxis {
     {
         float length = Length();
         if (length > 0.000001f) {
-            float scale = g_unk0x0060e420 / length;
+            float scale = 1.0f / length;
             m_x *= scale;
             m_y *= scale;
             m_z *= scale;
@@ -2591,7 +2590,7 @@ void CUnkShownRows::Unk0x004e5f10()
     if (Unk0x004e72e0(&top.m_x, &axes->m_forward.m_x, 0.1f)) {
         top.m_x = 0.0f;
         top.m_y = 0.0f;
-        top.m_z = axes->m_forward.m_z < 0.0f ? -1.0f : g_unk0x0060e420;
+        top.m_z = axes->m_forward.m_z < 0.0f ? -1.0f : 1.0f;
     }
     axes->m_side = top.Cross(axes->m_forward);
     axes->m_up = axes->m_side.Cross(axes->m_forward);
@@ -6243,8 +6242,6 @@ void CUnkJitterOwner::Unk0x004f6ed0(int p_unused, CDaviIniFile* p_file)
     }
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp
-
 class CUnkFader {
 public:
     virtual void Unused00();
@@ -6271,7 +6268,7 @@ void CUnkFader::Unk0x00602110(float p_passed)
         m_level -= p_passed * m_fall;
     }
     if (m_level > 0.0f) {
-        if (m_level >= g_unk0x0060e420) {
+        if (m_level >= 1.0f) {
             m_state = 2;
             m_level = 1.0f;
         }
@@ -7491,9 +7488,9 @@ void CUnkViewLens::Unk0x004858c0(CUnkViewCamera* p_camera) const
     CUnkViewFrustum frustum;
     frustum.m_bottom = -upward;
     frustum.m_left = -across;
-    float nearest = g_unk0x0060e420;
+    float nearest = 1.0f;
     float limit = farthest / g_unk0x00648e40;
-    if (g_unk0x0060e420 < limit) {
+    if (1.0f < limit) {
         nearest = limit;
     }
     if (nearest < g_unk0x00648e3c) {
@@ -10287,7 +10284,7 @@ int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_dif
 
 static inline float LimitedTurn(float p_value)
 {
-    return p_value > g_unk0x0060e420 ? g_unk0x0060e420 : (p_value < 0.0001f ? 0.0001f : p_value);
+    return p_value > 1.0f ? 1.0f : (p_value < 0.0001f ? 0.0001f : p_value);
 }
 
 // Turns towards the angle whose cosine is given, and says when it is reached.

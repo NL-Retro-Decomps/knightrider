@@ -125,8 +125,8 @@ static __forceinline CUnk0x004ddfc0* Texts()
 
 // Moves the clock on and writes the label and the value. The clock is shown as minutes, seconds and hundredths. Only a clock
 // that runs back makes the sounds of 0x004356b0.
-// Does not match yet: only the address of the 0.1f differs. The original reads 0x0060f730 (g_unk0x0060f730 in float_constants.cpp),
-// but with that name the compiler loads the constant first and then multiplies by the clock.
+// STRONGLY SUPPORTED: the tens of seconds are a division. For `/ 10.0f` the compiler keeps a 1/10 of its own (0x0060f730),
+// apart from that of 0.1f.
 // FUNCTION: KNIGHTRIDER 0x004357a0
 void CKittBoardComputer::Unk0x004357a0(CUnkGoalTick* p_tick)
 {
@@ -143,8 +143,8 @@ void CKittBoardComputer::Unk0x004357a0(CUnkGoalTick* p_tick)
             m_label = Texts()->Unk0x004de250(0x17e) + ":";
             reinterpret_cast<CUnkCountdownSounds*>(this)->Unk0x004356b0();
         }
-        m_value = DaviString::Format("%d%d'%d%d''%d%d", static_cast<int>(m_tickFrom * (1.0f / 600.0f)) % 10,
-            static_cast<int>(m_tickFrom * (1.0f / 60.0f)) % 10, static_cast<int>(m_tickFrom * 0.1f) % 6,
+        m_value = DaviString::Format("%d%d'%d%d''%d%d", static_cast<int>(m_tickFrom / 600.0f) % 10,
+            static_cast<int>(m_tickFrom / 60.0f) % 10, static_cast<int>(m_tickFrom / 10.0f) % 6,
             static_cast<int>(m_tickFrom) % 10, static_cast<int>(m_tickFrom * 10.0f) % 10,
             static_cast<int>(m_tickFrom * 100.0f) % 10);
         break;

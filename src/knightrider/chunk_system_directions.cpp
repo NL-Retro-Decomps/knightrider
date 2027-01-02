@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkRoadVector {
     CUnkRoadVector() {}
     CUnkRoadVector(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -34,7 +32,7 @@ struct CUnkRoadVector {
     {
         float length = Length();
         if (length > 1e-06f) {
-            *this *= g_unk0x0060e420 / length;
+            *this *= 1.0f / length;
         }
         else {
             m_x = 0.0f;

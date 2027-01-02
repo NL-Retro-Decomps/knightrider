@@ -6,8 +6,6 @@
 float Unk0x004de9a0(float p_from, float p_to); // a random number in between
 int Unk0x004de960(int p_from, int p_to);       // menu_pages_and_goal_steps.cpp: the same, whole
 
-extern const float g_unk0x0060e420; // 1.0
-
 static inline float Clamp(float p_value, float p_low, float p_high)
 {
     if (p_value < p_low) {
@@ -25,7 +23,7 @@ static inline float Clamp(float p_value, float p_low, float p_high)
 void CEffectBolt::Unk0x004ecc40(float p_time, const CUnkVector3& p_from, const CUnkVector3& p_to,
     const CUnkVector3& p_line, const CUnkVector3& p_side)
 {
-    float interval = g_unk0x0060e420 / m_frequency;
+    float interval = 1.0f / m_frequency;
     m_elapsed += p_time;
     if (m_elapsed > interval) {
         m_elapsed = 0.0f;
@@ -57,11 +55,11 @@ void CEffectBolt::Unk0x004ecc40(float p_time, const CUnkVector3& p_from, const C
         }
     }
     if (m_smooth) {
-        float part = Clamp(p_time / interval, 0.0f, g_unk0x0060e420);
+        float part = Clamp(p_time / interval, 0.0f, 1.0f);
         for (int i = 1; i < m_points.Count() - 1; i++) {
             m_points[i].m_along += (m_targets[i].m_along - m_points[i].m_along) * part;
             m_points[i].m_aside += (m_targets[i].m_aside - m_points[i].m_aside) * part;
-            float share = g_unk0x0060e420 / (m_points.Count() - g_unk0x0060e420);
+            float share = 1.0f / (m_points.Count() - 1.0f);
             m_path[i] = p_side * m_points[i].m_aside
                 + (p_line * share * m_points[i].m_along + p_from);
         }
@@ -70,7 +68,7 @@ void CEffectBolt::Unk0x004ecc40(float p_time, const CUnkVector3& p_from, const C
         for (int i = 1; i < m_points.Count() - 1; i++) {
             m_points[i].m_along = m_targets[i].m_along;
             m_points[i].m_aside = m_targets[i].m_aside;
-            float share = g_unk0x0060e420 / (m_points.Count() - g_unk0x0060e420);
+            float share = 1.0f / (m_points.Count() - 1.0f);
             m_path[i] = p_side * m_points[i].m_aside
                 + (p_line * share * m_points[i].m_along + p_from);
         }

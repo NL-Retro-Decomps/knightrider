@@ -4,8 +4,6 @@
 
 #include <math.h>
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CLeaf0x004023f0 {
 public:
     float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
@@ -67,7 +65,7 @@ inline void Normalise(CUnkTriple3& p_way)
 {
     float length = p_way.Length();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_way.m_x *= scale;
         p_way.m_y *= scale;
         p_way.m_z *= scale;
@@ -100,7 +98,7 @@ inline CUnkTriple3 UnitCross(const CUnkTriple3& p_first, const CUnkTriple3& p_se
 // What lies a part of the way between the value at the start and that at the end.
 inline float Blend(float p_part, float p_start, float p_end)
 {
-    return (g_unk0x0060e420 - p_part) * p_start + p_part * p_end;
+    return (1.0f - p_part) * p_start + p_part * p_end;
 }
 
 struct CUnkFrameClock {
@@ -193,7 +191,7 @@ void CEffectParticle::Unk0x004f3440(
         CUnkTriple3 to = Sum(Times(sinf(m_nextAngle) * radius, side), Times(cosf(m_nextAngle) * radius, up));
         float across = cosf(m_angle) * radius;
         CUnkTriple3 from = Sum(Times(sinf(m_angle) * radius, side), Times(across, up));
-        m_offset = Sum(Times(g_unk0x0060e420 - m_left / m_duration, Difference(to, from)), from);
+        m_offset = Sum(Times(1.0f - m_left / m_duration, Difference(to, from)), from);
     }
     else {
         m_angle += speed * p_step->Elapsed();

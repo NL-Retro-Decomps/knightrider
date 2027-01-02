@@ -6,7 +6,6 @@
 #include <math.h>
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 
 struct CUnkVector {
     CUnkVector() {}
@@ -69,8 +68,6 @@ public:
     float m_aheadPart; // 0x3c: how much of each part works along the second axis, always ahead
 };
 
-// Does not match yet: the last 1.0 is written as a literal here, and the original reads the constant at 0x0060e420 there.
-// With the name of that constant the compiler moves the load below two stores. The instructions are the same otherwise.
 // The factor 3.6 makes kilometres per hour of metres per second.
 // FUNCTION: KNIGHTRIDER 0x00428060
 void CKITTDownForceSystem::Unk0x00428060()
@@ -91,9 +88,9 @@ void CKITTDownForceSystem::Unk0x00428060()
                 float weight = pushed->m_body->m_core->m_mass;
                 weight *= unk0xdc;
                 float push = turn * weight * factor * m_strength;
-                float front = (g_unk0x0060e420 - m_backPart) * push;
+                float front = (1.0f - m_backPart) * push;
                 float back = push * m_backPart;
-                force.m_x = (g_unk0x0060e420 - m_aheadPart) * front;
+                force.m_x = (1.0f - m_aheadPart) * front;
                 force.m_y = static_cast<float>(fabs(front * m_aheadPart));
                 m_forces->m_forces[1] = force;
                 force.m_x = (1.0f - m_aheadPart) * back;

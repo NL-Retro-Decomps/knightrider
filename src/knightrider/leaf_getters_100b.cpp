@@ -6,8 +6,6 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420;
-
 extern const float g_unk0x0060e3cc;
 
 extern const float g_unk0x0060e458;

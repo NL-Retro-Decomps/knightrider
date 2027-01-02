@@ -325,8 +325,6 @@ struct CUnkAmountRef {
     CUnkAmount* m_amount; // 0x08
 };
 
-extern const float g_unk0x0060e420; // 1.0
-
 // CEffectAnimatedCorona and CEffectAnimatedLight are the game's names.
 class CEffectAnimatedCorona {
 public:
@@ -341,7 +339,7 @@ public:
 int CEffectAnimatedCorona::Unk0x004eaed0()
 {
     if (reinterpret_cast<CUnkModeUser*>(this)->Unk0x004e9980()
-        || (m_source && m_source->m_amount && m_amount && m_amount->Get()->Unk0x08() > g_unk0x0060e420)) {
+        || (m_source && m_source->m_amount && m_amount && m_amount->Get()->Unk0x08() > 1.0f)) {
         return 1;
     }
     return 0;

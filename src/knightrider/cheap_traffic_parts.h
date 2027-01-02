@@ -173,8 +173,6 @@ inline CUnkThree Between(const CUnkTriple3& a, const CUnkTriple3& b)
     return CUnkThree(a.m_x - b.m_x, a.m_y - b.m_y, a.m_z - b.m_z);
 }
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 class CLeaf0x004023f0 {
 public:
     float Unk0x004023f0(); // leaf_getters_100c.cpp: the length
@@ -185,7 +183,7 @@ inline void Normalize(CUnkTriple3& p_vector)
 {
     float length = reinterpret_cast<CLeaf0x004023f0*>(&p_vector)->Unk0x004023f0();
     if (length > 0.000001f) {
-        float scale = g_unk0x0060e420 / length;
+        float scale = 1.0f / length;
         p_vector.m_x *= scale;
         float y = p_vector.m_y;
         p_vector.m_y = y * scale;

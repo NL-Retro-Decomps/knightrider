@@ -5,8 +5,6 @@
 
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkShownPlace {
     float m_values[13];
 };
@@ -175,7 +173,7 @@ void CGraphicalDriver::Unk0x00516f00(const CUnkDriverStep* p_step, CUnkDrivenVeh
     if (!m_body.m_top.Get() && !m_wheel.m_top.Get()) {
         return;
     }
-    float part = (g_unk0x0060e420 - p_vehicle->Steering()) * 0.5f;
+    float part = (1.0f - p_vehicle->Steering()) * 0.5f;
     int previous = m_state;
     float wheelTime = (m_ranges[0].m_to - m_ranges[0].m_from) * part;
     if (p_vehicle->m_speed < -0.25f && p_vehicle->m_throttle > 0.0f && p_vehicle->m_brake <= 0.0f) {

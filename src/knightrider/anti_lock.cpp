@@ -3,7 +3,6 @@
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp
 
-extern const float g_unk0x0060e420; // one
 extern const float g_unk0x00614928; // nothing
 extern const float g_unk0x0061492c; // all
 
@@ -54,11 +53,11 @@ void CUnkAntiLock::Unk0x004fb7e0(int p_unk)
             float slip = *reinterpret_cast<float*>(controller->m_holder->m_car->m_tyres->m_data + 0x1e0 + i * 4);
             if (slip < 0.0f) {
                 m_active = true;
-                brake *= slip + g_unk0x0060e420;
+                brake *= slip + 1.0f;
                 if (brake < least) {
                     brake = least;
                 }
-                if (brake > g_unk0x0060e420) {
+                if (brake > 1.0f) {
                     brake = 1.0f;
                 }
                 controller->m_brakes[i] = Unk0x004cbad0(brake, g_unk0x00614928, g_unk0x0061492c);

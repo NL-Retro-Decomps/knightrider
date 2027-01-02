@@ -25,7 +25,6 @@ public:
 
 struct IniUse;
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
 int CompareIniUse(IniUse* p_use, const DaviString& p_name); // ini_use_compare.cpp: compares names
 
 // Only the name under which the pointer to the manager of the level (+0x64) is passed: the callers make that pointer with
@@ -183,7 +182,7 @@ CDaviGameLevel::CDaviGameLevel(bool p_physics, CDaviRCPtr<NiNode> p_vizMgr, int 
 {
     if (p_physics) {
         m_physics = new CPhysicalWorldManager;
-        m_physics->Unk0x004d0560(g_unk0x0060e420 / World()->Scale());
+        m_physics->Unk0x004d0560(1.0f / World()->Scale());
         // The pull of the earth, in metres for each second squared (LIKELY: the value is -9.81).
         reinterpret_cast<CUnkPointSource*>(m_physics)->Unk0x004d0940(CUnkPointXyz(0.0f, 0.0f, -9.81f));
     }

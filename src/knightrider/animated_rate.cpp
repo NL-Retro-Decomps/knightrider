@@ -1,7 +1,5 @@
 // An effect that runs at a rate from a curve and keeps its last two placements. The names are ours.
 
-extern const float g_unk0x0060e420; // 1.0
-
 struct CUnkCurveData {
     char m_unk0x00[0x20];
     float* m_values; // 0x20
@@ -58,7 +56,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004f14a0
 void CUnkRatedEffect::Unk0x004f14a0(const CUnkStep* p_step)
 {
-    if (m_phase > g_unk0x0060e420) {
+    if (m_phase > 1.0f) {
         m_phase -= static_cast<int>(m_phase);
     }
     if (m_curve) {

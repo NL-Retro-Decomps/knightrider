@@ -7,8 +7,6 @@
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 // A vector whose constructor is called.
 struct CUnkThree {
     operator const CUnkVector&() const { return *reinterpret_cast<const CUnkVector*>(this); }
@@ -134,7 +132,7 @@ float CAIGoalCutoff::Unk0x00524ee0(CUnkGoalTick* p_tick)
             float score = 0.0f;
             if (ahead > m_frontOffset && ahead < m_horizontalRange && side > -m_verticalRange
                 && side < m_verticalRange) {
-                float nearness = g_unk0x0060e420 - (float) fabs(ahead - m_frontOffset) / m_horizontalRange;
+                float nearness = 1.0f - (float) fabs(ahead - m_frontOffset) / m_horizontalRange;
                 score = Unk0x004cbad0(nearness, 0.0f, 1.0f);
             }
             if (score > best) {

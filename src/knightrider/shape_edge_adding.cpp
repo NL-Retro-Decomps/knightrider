@@ -6,8 +6,6 @@
 
 #include "davi_array.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVector0x004825a0 {
     float m_x;
     float m_y;
@@ -70,7 +68,7 @@ struct CUnkShapeEdge {
             return false;
         }
         return IsNear(m_distance, p_other.m_distance)
-               || static_cast<float>(fabs(m_distance - p_other.m_distance)) < g_unk0x0060e420;
+               || static_cast<float>(fabs(m_distance - p_other.m_distance)) < 1.0f;
     }
 
     CUnkVector0x004825a0 m_normal; // 0x00

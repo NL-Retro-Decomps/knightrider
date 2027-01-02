@@ -13,7 +13,6 @@
 #include "davi_array.h"
 #include "screen_bitmap.h"
 
-extern const float g_unk0x0060e420; // 1.0
 extern const float g_unk0x00610d80; // 0.0333, screen_bitmap_finding.cpp
 
 class CUnkWholeRelease : public CDaviRC {
@@ -213,8 +212,8 @@ static inline void SetAlpha(CDaviNiScreenPolyBitmap* p_bitmap, float p_alpha)
     if (p_alpha < 0.0f) {
         p_alpha = 0.0f;
     }
-    else if (p_alpha > g_unk0x0060e420) {
-        p_alpha = g_unk0x0060e420;
+    else if (p_alpha > 1.0f) {
+        p_alpha = 1.0f;
     }
     for (unsigned int row = 0; row < p_bitmap->m_rows; row++) {
         for (unsigned int column = 0; column < p_bitmap->m_columns; column++) {

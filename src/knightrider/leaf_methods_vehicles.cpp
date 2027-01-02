@@ -58,8 +58,6 @@ void CAppAIVehicleCollisionHandler::Unk0x0051e1e0(CUnkCollision0x0051e1e0* p_col
     }
 }
 
-extern const float g_unk0x0060e420;
-
 class CUnk0x0050a740 {
 public:
     float Unk0x0050a760();
@@ -97,7 +95,7 @@ bool CUnk0x0050df10::Unk0x0050df10()
 bool CUnk0x0050df10::Unk0x0050d550(int p_unused)
 {
     if (m_unk0xdc) {
-        return reinterpret_cast<CUnk0x0050a740*>(m_unk0xdc->m_object)->Unk0x0050a760() >= g_unk0x0060e420;
+        return reinterpret_cast<CUnk0x0050a740*>(m_unk0xdc->m_object)->Unk0x0050a760() >= 1.0f;
     }
     return false;
 }

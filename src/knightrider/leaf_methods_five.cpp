@@ -290,8 +290,6 @@ void CUnkTurner::Unk0x004bd9e0(const CUnkMatrix& p_matrix)
     }
 }
 
-extern const float g_unk0x0060e420; // 1.0
-
 class CUnkFraction {
 public:
     void Unk0x00504dd0(float p_value);
@@ -307,7 +305,7 @@ void CUnkFraction::Unk0x00504dd0(float p_value)
     if (p_value < 0.0f) {
         m_value = 0.0f;
     }
-    if (m_value > g_unk0x0060e420) {
+    if (m_value > 1.0f) {
         m_value = 1.0f;
     }
 }

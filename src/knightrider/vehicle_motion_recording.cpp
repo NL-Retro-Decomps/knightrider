@@ -4,8 +4,6 @@
 #include "davi_array.h"
 #include "davi_list.h"
 
-extern const float g_unk0x0060e420; // float_constants.cpp: 1.0
-
 struct CUnkVec0x00439850 {
     float m_x; // 0x00
     float m_y; // 0x04
@@ -60,15 +58,15 @@ public:
         float yy = m_y * y2;
         float yz = m_y * z2;
         float zz = m_z * z2;
-        p_turn.m_entry[0][0] = g_unk0x0060e420 - (yy + zz);
+        p_turn.m_entry[0][0] = 1.0f - (yy + zz);
         p_turn.m_entry[1][0] = xy + wz;
         p_turn.m_entry[2][0] = xz - wy;
         p_turn.m_entry[0][1] = xy - wz;
-        p_turn.m_entry[1][1] = g_unk0x0060e420 - (xx + zz);
+        p_turn.m_entry[1][1] = 1.0f - (xx + zz);
         p_turn.m_entry[2][1] = yz + wx;
         p_turn.m_entry[0][2] = xz + wy;
         p_turn.m_entry[1][2] = yz - wx;
-        p_turn.m_entry[2][2] = g_unk0x0060e420 - (xx + yy);
+        p_turn.m_entry[2][2] = 1.0f - (xx + yy);
     }
 
     float m_w; // 0x00
@@ -249,7 +247,7 @@ void CVehicleMotionRecorder::Unk0x004394b0(const CUnkStepTime* p_time, CUnkRecor
         int last = m_buffer.Count() - 1;
         CUnkVec0x00439850 placeBefore = m_buffer.Pose(last)->m_place;
         CUnkTurn turnBefore = m_buffer.Pose(last)->m_matrix;
-        float part = g_unk0x0060e420 / (steps - last);
+        float part = 1.0f / (steps - last);
         Unk0x004398a0(part, turnBefore, turnThen);
         MovePlace(part, placeBefore, placeThen);
         m_buffer.Add(new CUnkPose(placeThen, turnThen));
@@ -301,7 +299,7 @@ void CVehicleMotionRecorder::Unk0x004398a0(float p_part, const CUnkTurn& p_from,
     if (p_part < 0.0f) {
         p_part = 0.0f;
     }
-    else if (p_part > g_unk0x0060e420) {
+    else if (p_part > 1.0f) {
         p_part = 1.0f;
     }
     CUnkFourTurn way = Unk0x005b2720(p_part, none, whole);
