@@ -174,13 +174,15 @@ class CAICheapTrafficGenerator {
 public:
     void* Unk0x0051f050(const CUnkTrafficNames* p_names, CUnkMakingWorld* p_world); // cheap_traffic_description.cpp
     void Unk0x0051f1d0(CUnkMakingWorld* p_world);                                   // vtable+0x0c
+    int Unk0x0051f3f0(int p_world, int p_most, int p_point);                        // cheap_traffic_starting.cpp
     void Unk0x0051f660(CUnkTrafficTick* p_tick);                                    // vtable+0x14
 
     char m_unk0x00[0x0c];
     // 0x0c: how many waypoints away a vehicle is taken off the road (0x0051f660), and the far limit for putting one on it
     // (m_to in spawn_point_choice.cpp). Not the m_to of this class in sibling_shapes.cpp, which is at 0x18.
     int m_farthest;
-    char m_unk0x10[0x20 - 0x10];
+    float m_height; // 0x10: how far above its waypoint a vehicle is put on the road (0x0051f3f0)
+    char m_unk0x14[0x20 - 0x14];
     CUnkTrafficKinds m_kinds; // 0x20
     char m_unk0x28[0x34 - 0x28];
     // The vehicles on the road and those that are not: 0x0051f3f0 puts one of m_waiting on the road (0x005203c0) and moves
