@@ -10,7 +10,7 @@ struct CUnkSizes {
 
 class CUnkBitmapTile {
 public:
-    CUnkBitmapTile(unsigned int p_x, unsigned int p_y, unsigned int p_width, unsigned int p_height);
+    CUnkBitmapTile(unsigned int p_x, unsigned int p_y, unsigned int p_width, unsigned int p_height); // bitmap_tile_making.cpp
 
     int m_unk0x00;
     CUnkSurface* m_surface; // 0x04
@@ -31,11 +31,6 @@ public:
     char m_unk0x1c[0x28 - 0x1c];
     CUnkSurface* m_source; // 0x28
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x0048a6a0
-CUnkBitmapTile::CUnkBitmapTile(unsigned int p_x, unsigned int p_y, unsigned int p_width, unsigned int p_height) {}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x0048b060
 void CUnkTiledBitmap::Unk0x0048b060(const CUnkSizes* p_widths, const CUnkSizes* p_heights)
