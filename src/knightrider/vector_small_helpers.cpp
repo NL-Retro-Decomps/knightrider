@@ -52,16 +52,16 @@ float Unk0x00513fd0(const CUnkMovingThing* p_thing)
 
 class CUnkDirected {
 public:
-    CUnkDirected(CUnkVec3 p_direction, int p_unk0x0c, int p_unk0x10);
+    CUnkDirected(CUnkVec3 p_direction, float p_unk0x0c, int p_unk0x10);
 
     CUnkVec3 m_direction; // 0x00
-    int m_unk0x0c;        // 0x0c
+    float m_unk0x0c;      // 0x0c
     int m_unk0x10;        // 0x10
     bool m_unk0x14;       // 0x14
 };
 
 // FUNCTION: KNIGHTRIDER 0x0050d940
-CUnkDirected::CUnkDirected(CUnkVec3 p_direction, int p_unk0x0c, int p_unk0x10)
+CUnkDirected::CUnkDirected(CUnkVec3 p_direction, float p_unk0x0c, int p_unk0x10)
 {
     CUnkVec3 direction = p_direction;
     float length
