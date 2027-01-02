@@ -137,7 +137,7 @@ public:
 
 class CDGOOverlayElementAnimableText {
 public:
-    IniSection* Unk0x004a12d0(CDaviIniFile*& p_file, DaviString p_section, bool& p_made); // object_factory_methods.cpp
+    IniSection* Unk0x004a12d0(CDaviIniFile*& p_file, DaviString p_section, bool& p_made); // overlay_element_section.cpp
 };
 
 __forceinline void CDaviMenuNode::ReadProperties(CDaviIniFile* p_file)
