@@ -46,9 +46,20 @@ A matching decompilation of the Windows game Knight Rider: The Game (Davilex, 20
 2. [docs/PLAN.md](docs/PLAN.md); for matching also [docs/MATCHING.md](docs/MATCHING.md).
 3. Search [docs/research/](docs/research/discoveries.md) first, and look at how Vakantie Racer solved it. Do not duplicate a finding; link to it.
 
+## Claims
+
+Others, and their assistants, work on this at the same time. [docs/CLAIMS.md](docs/CLAIMS.md) is the guide.
+
+1. **Claim before you start** on functions or a file, on your own branch: `python3 -I tools/claim.py take 0x4821e0`. Claim what you will do now, not what you may do later. Claim a header too when you are going to change it.
+2. **Refused because someone else has it?** Choose something else, or ask the person you help. Never work around it.
+3. **Release when you stop** without a pull request: `python3 -I tools/claim.py release <number>`. Only release claims that you made in this session.
+4. **No token?** Ask the person you help to run `python3 -I tools/claim.py login` in their own terminal. Never ask for the token, read its file or print it.
+5. **No token, or the website doesn't answer?** Claims are optional: say so, and go on.
+
 ## Commands
 
 ```sh
+python3 -I tools/claim.py list           # who is working on what
 tools/setup.sh                           # what is missing on this computer
 tools/check.sh                           # build, compare, progress
 tools/lint.sh                            # what CI checks
