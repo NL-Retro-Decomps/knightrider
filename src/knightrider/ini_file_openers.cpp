@@ -95,22 +95,15 @@ CDaviIniFile* Unk0x00519ee0()
 // LIBRARY: KNIGHTRIDER 0x00557f0a
 // __mkdir
 
-#pragma auto_inline(off)
 class CUnkShooter {
 public:
     void Unk0x0041a3d0();
     void Unk0x00484230(); // application_drawing.cpp
-    void Unk0x00484600();
+    bool Unk0x00484600(); // screenshot_saving.cpp
 
     char m_unk0x00[0x3f8];
     unsigned short m_frames; // 0x3f8
 };
-
-// STUB: KNIGHTRIDER 0x00484600
-void CUnkShooter::Unk0x00484600()
-{
-}
-#pragma auto_inline(on)
 
 // Counts down to the next screenshot, and makes the folder for it.
 // FUNCTION: KNIGHTRIDER 0x0041a3d0
