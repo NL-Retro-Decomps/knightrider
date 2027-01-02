@@ -6,6 +6,7 @@ struct CUnkVector {
     CUnkVector() {}
     CUnkVector(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
 
+    float& operator[](int p_index) { return (&m_x)[p_index]; }
     CUnkVector operator*(const float& p_scale) const { return CUnkVector(p_scale * m_x, p_scale * m_y, p_scale * m_z); }
 
     float m_x; // 0x00
@@ -19,6 +20,29 @@ struct CUnkTurn {
 
     float m_entry[3][3]; // 0x00
 };
+
+// How fast something turns, around each axis, and a fourth number.
+struct CUnkSpin {
+    CUnkSpin() {}
+    CUnkSpin(const CUnkVector& p_axes) : m_x(p_axes.m_x), m_y(p_axes.m_y), m_z(p_axes.m_z) {}
+
+    void SetAxes(const CUnkVector& p_axes)
+    {
+        m_x = p_axes.m_x;
+        m_y = p_axes.m_y;
+        m_z = p_axes.m_z;
+    }
+    float& operator[](int p_index) { return (&m_x)[p_index]; }
+
+    float m_x; // 0x00
+    float m_y; // 0x04
+    float m_z; // 0x08
+    float m_w; // 0x0c
+};
+
+CUnkVector Unk0x004cbc90(const CUnkVector& p_point, const CUnkTurn& p_rotation); // rotation_results.cpp
+// leaf_methods_eleven.cpp: -1, 0 or 1 for the second against the first, 0 when they differ less than the tolerance
+int Unk0x004c5070(float p_first, float p_second, float p_tolerance, float* p_difference);
 
 extern const float g_unk0x0061356c; // float_constants.cpp: 0.9
 
@@ -66,6 +90,8 @@ public:
 struct CUnkMassCore {
     char m_unk0x00[0x20];
     float m_mass; // 0x20
+    char m_unk0x24[0xc0 - 0x24];
+    CUnkSpin m_spin; // 0xc0
 
     float Mass() const { return m_mass; }
 };
@@ -85,6 +111,7 @@ struct CUnkBodyClock {
 class CUnkTwoWays {
 public:
     void Unk0x004ce7d0(int p_value);
+    void Unk0x004cea20(int p_value);
 
     const CUnkTurn& Turn()
     {
@@ -122,6 +149,10 @@ public:
     char m_unk0x1b8[0x2b0 - 0x1b8];
     float m_factor; // 0x2b0
     float m_push;   // 0x2b4
+    char m_unk0x2b8[0x2cc - 0x2b8];
+    CUnkSpin m_lastSpin;    // 0x2cc
+    CUnkVector m_maxSpin;   // 0x2dc
+    CUnkVector m_maxChange; // 0x2e8: in one second
 };
 
 // No wheel touches: no force, and a push of minus 5.4 times the mass (-6 times 0.9) along the turned third axis. Otherwise
@@ -161,4 +192,44 @@ void CUnkTwoWays::Unk0x004ce7d0(int p_value)
             m_system->Unk0x2c((m_wheelCount - touching) * push * mass);
         }
     }
+}
+
+// Keeps the turning of the body within limits, as seen from the vehicle: around each axis it changes no more than so much
+// in a second, and it is never faster than a largest value. p_value is the time of the step, a float.
+// FUNCTION: KNIGHTRIDER 0x004cea20
+void CUnkTwoWays::Unk0x004cea20(int p_value)
+{
+    CUnkSpin spin = m_body->m_core->m_spin;
+    CUnkSpin last = m_lastSpin;
+    CUnkTurn turn = Turn();
+    CUnkTurn back = turn.Unk0x005b3070();
+    CUnkVector axes(spin.m_x, spin.m_y, spin.m_z);
+    axes = Unk0x004cbc90(axes, back);
+    spin.SetAxes(axes);
+    float time = reinterpret_cast<float&>(p_value);
+    CUnkSpin change;
+    change.m_x = time * m_maxChange.m_x;
+    change.m_y = time * m_maxChange.m_y;
+    change.m_z = time * m_maxChange.m_z;
+    CUnkSpin most(m_maxSpin);
+    float difference = 0.0f;
+    for (int i = 0; i < 3; i++) {
+        int side = Unk0x004c5070(spin[i], last[i], change[i], &difference);
+        if (side) {
+            spin[i] = side * change[i] + last[i];
+        }
+        if (spin[i] > most[i]) {
+            spin[i] = most[i];
+        }
+        else if (-most[i] > spin[i]) {
+            spin[i] = -most[i];
+        }
+    }
+    m_lastSpin = spin;
+    axes.m_x = spin.m_x;
+    axes.m_y = spin.m_y;
+    axes.m_z = spin.m_z;
+    axes = Unk0x004cbc90(axes, turn);
+    spin.SetAxes(axes);
+    m_body->m_core->m_spin = spin;
 }

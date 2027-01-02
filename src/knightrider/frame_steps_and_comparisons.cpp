@@ -385,16 +385,11 @@ class CUnkTwoWays {
 public:
     void Unk0x004ce600(int p_value);
     void Unk0x004ce7d0(int p_value); // physvehicle_holding.cpp
-    void Unk0x004cea20(int p_value);
+    void Unk0x004cea20(int p_value); // physvehicle_holding.cpp
 
     char m_unk0x00[0x30c];
     bool m_off; // 0x30c
 };
-
-// STUB: KNIGHTRIDER 0x004cea20
-void CUnkTwoWays::Unk0x004cea20(int p_value)
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x004ce600
 void CUnkTwoWays::Unk0x004ce600(int p_value)
