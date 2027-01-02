@@ -56,7 +56,7 @@ jobs:
     runs-on: ${{ github.event_name == 'pull_request_target' && fromJSON('["self-hosted", "linux", "knightrider"]') || github.event_name == 'merge_group' && fromJSON('["self-hosted", "linux", "knightrider-queue"]') || fromJSON('["self-hosted", "linux", "knightrider-main"]') }}
     timeout-minutes: 30
     steps:
-      - uses: NL-Retro-Decomps/.github/actions/build@aad541518122312ddc3a423116c6374cff6e5112
+      - uses: NL-Retro-Decomps/.github/actions/build@e3390d7d56db6a8b7d3abce63934cda3315b9f7b
         with:
           toolchain: ${{ vars.KNIGHTRIDER_TOOLCHAIN }}
           orig: ${{ vars.KNIGHTRIDER_ORIG }}
