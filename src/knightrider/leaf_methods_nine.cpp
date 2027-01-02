@@ -436,6 +436,17 @@ public:
     float m_low;  // 0x3c0
 };
 
+static inline float Within(float p_value, float p_low, float p_high)
+{
+    if (p_value < p_low) {
+        return p_low;
+    }
+    if (p_value > p_high) {
+        return p_high;
+    }
+    return p_value;
+}
+
 // How far the speed is between the two ends of the gauge, from 0 to 1.
 // FUNCTION: KNIGHTRIDER 0x0042f260
 float CUnkGauge::Unk0x0042f260() const
@@ -446,13 +457,7 @@ float CUnkGauge::Unk0x0042f260() const
     case 3: {
         float low = m_low;
         float value = (m_owner->m_body->m_speed * 3.6f - low) / (m_high - low);
-        if (value < 0.0f) {
-            return 0.0f;
-        }
-        if (value > g_unk0x0060e420) {
-            return g_unk0x0060e420;
-        }
-        return value;
+        return Within(value, 0.0f, g_unk0x0060e420);
     }
     case 0:
     case 4:
