@@ -1966,8 +1966,6 @@ void CUnkWordList::Unk0x004d6770(const CUnkWordList& p_other)
     }
 }
 
-class CUnkBuiltPart;
-
 class CUnkPartHolder {
 public:
     void Unk0x0050fab0(int p_unused, int p_value);
@@ -1976,24 +1974,22 @@ public:
     CDaviRCPtr<CDaviRC> m_part; // 0x280
 };
 
-class CUnkBuiltPart : public CDaviRC {
+class CVehicle;
+struct CUnkRaceContext;
+
+// CUnkPartHolder is the vehicle that it updates.
+class CVehicleUpdateState : public CDaviRC {
 public:
-    CUnkBuiltPart(CUnkPartHolder* p_holder, int p_value);
+    CVehicleUpdateState(CVehicle* p_vehicle, CUnkRaceContext* p_context); // vehicle_update_state_making.cpp
 
     char m_unk0x08[0x70 - 0x08];
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00514cd0
-CUnkBuiltPart::CUnkBuiltPart(CUnkPartHolder* p_holder, int p_value)
-{
-}
-#pragma auto_inline(on)
-
 // FUNCTION: KNIGHTRIDER 0x0050fab0
 void CUnkPartHolder::Unk0x0050fab0(int p_unused, int p_value)
 {
-    CUnkBuiltPart* part = new CUnkBuiltPart(this, p_value);
+    CVehicleUpdateState* part =
+        new CVehicleUpdateState(reinterpret_cast<CVehicle*>(this), reinterpret_cast<CUnkRaceContext*>(p_value));
     m_part = part;
 }
 
@@ -6218,20 +6214,13 @@ public:
 
 class CUnkJitterSettings {
 public:
-    void Unk0x004f9a00(IniSection* p_section);
+    void Unk0x004f9a00(IniSection* p_section); // effect_texture_jitter_settings.cpp
 };
 
 class CUnk0x004f99e0 {
 public:
     void Unk0x004f99e0(); // small_forwards.cpp
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004f9a00
-void CUnkJitterSettings::Unk0x004f9a00(IniSection* p_section)
-{
-}
-#pragma auto_inline(on)
 
 class CUnkJitterOwner {
 public:
@@ -8487,20 +8476,13 @@ public:
     void Unk0x00504e10(CUnkLoadRequest* p_request, CUnkLoadContext* p_context);
     // vehicle_detail_settings.cpp
     void Unk0x00504e90(void* p_part, CDaviIniDiskFile* p_file, int* p_extra, int p_value);
-    void Unk0x00505030(CDaviIniDiskFile* p_file);
+    void Unk0x00505030(CDaviIniDiskFile* p_file); // vehicle_colour_sets.cpp
 
     char m_unk0x00[0xf4];
     char m_part[0x1f0 - 0xf4]; // 0xf4
     char m_settings[0x1fc - 0x1f0]; // 0x1f0
     int m_kind;                     // 0x1fc
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00505030
-void CUnkLoadedObject::Unk0x00505030(CDaviIniDiskFile* p_file)
-{
-}
-#pragma auto_inline(on)
 
 // Loads the object's settings, and writes back what was missing.
 // FUNCTION: KNIGHTRIDER 0x00504e10
