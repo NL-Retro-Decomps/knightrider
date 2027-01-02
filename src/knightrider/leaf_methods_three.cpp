@@ -9369,8 +9369,8 @@ struct CUnkCurveKey {
 
 class CUnkCurve {
 public:
-    void Unk0x004df0c0(float p_time, float p_value);
-    void Unk0x004dee20();
+    bool Unk0x004df0c0(float p_time, float p_value); // curve_through_points.cpp
+    void Unk0x004dee20();                             // curve_through_points.cpp
 };
 
 class CUnkCurveOwner {
@@ -9380,18 +9380,6 @@ public:
     char m_unk0x00[0x28];
     char m_curve[1]; // 0x28
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004df0c0
-void CUnkCurve::Unk0x004df0c0(float p_time, float p_value)
-{
-}
-
-// STUB: KNIGHTRIDER 0x004dee20
-void CUnkCurve::Unk0x004dee20()
-{
-}
-#pragma auto_inline(on)
 
 // Fills the curve with the keys given, or with two of its own.
 // FUNCTION: KNIGHTRIDER 0x004ca4c0
