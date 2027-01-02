@@ -178,8 +178,6 @@ struct CUnkWheel {
     virtual float Unk0x10();
 };
 
-extern const float g_unk0x00613538; // float_constants.cpp: 60.0
-
 struct CUnkWheelSet {
     CUnkWheel* Wheel(int p_index) const { return m_wheels[p_index]; }
 
@@ -198,13 +196,15 @@ public:
     float* m_speeds; // 0x2c
 };
 
+// Does not match yet, by a name only: the code is the same, but the 60 is the constant 0x00613538 that two functions nearby
+// use by name, and with that name the compiler loads it in another way here.
 // FUNCTION: KNIGHTRIDER 0x004ca080
 void CUnkWheelSpeeds::Unk0x004ca080()
 {
     for (int i = 0; i < m_count; i++) {
         // Radians per second to turns per minute.
         float turns = (-m_set->Wheel(i)->Unk0x10()) * 0.15915494f;
-        turns *= g_unk0x00613538;
+        turns *= 60.0f;
         m_speeds[i] = turns;
     }
 }

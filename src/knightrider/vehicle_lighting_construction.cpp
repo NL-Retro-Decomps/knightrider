@@ -36,7 +36,7 @@ void CUnkNamedParticles::Unk0x0058c460(const char* p_name)
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x005105e0
-CVehicleLighting::CVehicleLighting(CUnkEngineNode* p_node, const CUnkLevelEvent* p_event, CDaviIniFile* p_file)
+CVehicleLighting::CVehicleLighting(CUnkEngineNode* p_node, CDaviIniFile* p_file, const CUnkLevelEvent* p_event)
     : m_node(p_node), m_first(true), m_looks(true), m_unk0x0e(false), m_place(g_unk0x0065ce60), m_light(0),
       m_wanted(g_unk0x0065cff8), m_start(g_unk0x0065cff8), m_colour(g_unk0x0065cff8), m_wantedLevel(1.0f),
       m_startLevel(1.0f), m_fade(g_unk0x00613b5c), m_follows(true), m_fades(true), m_dimmer(0.5f), m_maxDimmer(0.9f),
@@ -45,7 +45,7 @@ CVehicleLighting::CVehicleLighting(CUnkEngineNode* p_node, const CUnkLevelEvent*
 {
     CUnkTriple3 darkest(0.25f, 0.25f, 0.25f);
     Unk0x005107e0(darkest);
-    Unk0x00511580(p_event, p_file);
+    Unk0x00511580(p_file, p_event);
 }
 
 // Makes a light like the sun of the level. LIKELY it shines on the vehicle only: the vehicle's node is the one thing that

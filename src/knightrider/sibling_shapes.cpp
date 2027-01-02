@@ -2129,6 +2129,9 @@ void CUnkAxisOwner::Unk0x004c7cb0(int p_object, long* p_min, long* p_max)
 
 // What the two functions below belong to is not known.
 struct CUnkDeviceRecord {
+    int First() const { return m_first; }
+    int Second() const { return m_second; }
+
     char m_unk0x00[8];
     int m_value;    // 0x08
     int m_first;    // 0x0c
@@ -2176,12 +2179,12 @@ public:
     bool m_second; // 0x44
 };
 
-// Does not match yet: the original keeps the table of the device in a register across the branch.
+// Does not match yet: the original loads the state of the device into a register before it compares it with -8 (0x0053320a).
 // FUNCTION: KNIGHTRIDER 0x005331e0
 void CUnkRecordSender::Unk0x005331e0()
 {
     if (m_second) {
-        if (!m_device->V10(&m_record->m_value, m_record->m_first, m_record->m_second) && m_device->State() == -8) {
+        if (!m_device->V10(&m_record->m_value, m_record->First(), m_record->Second()) && m_device->State() == -8) {
             Forms()->Unk0x00533c80();
         }
         else {
@@ -2189,7 +2192,7 @@ void CUnkRecordSender::Unk0x005331e0()
         }
     }
     else {
-        if (!m_device->V10(&m_record->m_value, m_record->m_first, m_record->m_second)) {
+        if (!m_device->V10(&m_record->m_value, m_record->First(), m_record->Second())) {
             Cards()->Unk0x00533d40();
         }
         else {

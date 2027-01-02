@@ -23,6 +23,8 @@ public:
 };
 
 struct CUnkLevelEvent {
+    CDaviGameLevel* Level() const { return m_level; }
+
     char m_unk0x00[0x0c];
     CDaviGameLevel* m_level; // 0x0c
 };
@@ -32,13 +34,11 @@ public:
     float Unk0x004dd880(int p_unk); // small_families.cpp
 };
 
-// Does not match yet: the original has other registers, and the two numbers of a colour that are kept on the stack are in
-// each other's places.
 // FUNCTION: KNIGHTRIDER 0x00511580
-void CVehicleLighting::Unk0x00511580(const CUnkLevelEvent* p_event, CDaviIniFile* p_file)
+void CVehicleLighting::Unk0x00511580(CDaviIniFile* p_file, const CUnkLevelEvent* p_event)
 {
     IniSection* section = 0;
-    CRaceGameLevel* level = dynamic_cast<CRaceGameLevel*>(p_event->m_level);
+    CRaceGameLevel* level = dynamic_cast<CRaceGameLevel*>(p_event->Level());
     if (level) {
         CUnkLevelEnvironment* environment = level->m_environment;
         DaviString name(environment->m_night ? "LightingNightTime" : "LightingDayTime");

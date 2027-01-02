@@ -59,6 +59,8 @@ public:
 
 class CUnkPropertyNode : public CUnkSceneNodeTimer {
 public:
+    void AddProperty(CUnkPlainCounted* p_item) { m_properties.Unk0x0043b270(p_item); }
+
     char m_unk0x00[0x18];
     CUnkSubNode* m_sub; // 0x18
     char m_unk0x1c[0xbc - 0x1c];
@@ -108,7 +110,7 @@ void CUnkPropertySwapper::Unk0x00501d20()
     CUnkPropertyRow* row = m_useFirst ? &m_first : &m_second;
     m_node->m_properties.Clear();
     for (int i = 0; i < row->m_count; i++) {
-        m_node->m_properties.Unk0x0043b270(CDaviRCPtr<CUnkPlainCounted>(row->m_items[i]));
+        m_node->AddProperty(row->m_items[i]);
     }
     m_node->Unk0x0056b1f0();
     if (m_updates) {
