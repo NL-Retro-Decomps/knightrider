@@ -197,14 +197,9 @@ CUnkCameraStateWithFlags::CUnkCameraStateWithFlags() : m_unk0x1c(0), m_unk0x20(f
 
 class CUnkShadowLayer {
 public:
-    void Unk0x005ffc10();
+    void Unk0x005ffc10(); // corona_drawing.cpp
     void Unk0x005ffb10(float p_delta); // shadow_layer_step.cpp
 };
-
-// STUB: KNIGHTRIDER 0x005ffc10
-void CUnkShadowLayer::Unk0x005ffc10()
-{
-}
 
 class CUnkShadowLayers {
 public:

@@ -1,9 +1,33 @@
 // Taking the triangles of a shape over. All names are ours.
 
 struct CUnkCorner {
+    CUnkCorner() {}
+    CUnkCorner(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    CUnkCorner operator+(const CUnkCorner& p_other) const
+    {
+        return CUnkCorner(m_x + p_other.m_x, m_y + p_other.m_y, m_z + p_other.m_z);
+    }
+    CUnkCorner operator-(const CUnkCorner& p_other) const
+    {
+        return CUnkCorner(m_x - p_other.m_x, m_y - p_other.m_y, m_z - p_other.m_z);
+    }
+    CUnkCorner operator*(float p_scale) const { return CUnkCorner(m_x * p_scale, m_y * p_scale, m_z * p_scale); }
+    float Dot(const CUnkCorner& p_other) const
+    {
+        return m_x * p_other.m_x + m_y * p_other.m_y + m_z * p_other.m_z;
+    }
+
     float m_x;
     float m_y;
     float m_z;
+};
+
+struct CUnkClipPlane {
+    float Above(const CUnkCorner& p_point) const { return m_normal.Dot(p_point) - m_distance; }
+
+    CUnkCorner m_normal;
+    float m_distance; // 0x0c
 };
 
 struct CUnkTriangleCorners {
@@ -38,16 +62,114 @@ public:
 class CUnkTriangleStore {
 public:
     void Unk0x00601690(CUnkShape* p_shape);
-    void Unk0x00601760(CUnkTriangleCorners& p_triangle, int p_unk);
+    void Unk0x00601760(CUnkTriangleCorners& p_triangle, int p_plane);
+    void Add(const CUnkCorner& p_corner)
+    {
+        m_corners[m_used] = p_corner;
+        m_used++;
+    }
 
     char m_unk0x00[0x84];
     unsigned short m_used; // 0x84
+    CUnkCorner* m_corners; // 0x88
+    char m_unk0x8c[0x98 - 0x8c];
+    CUnkClipPlane m_planes[4]; // 0x98
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00601760
-void CUnkTriangleStore::Unk0x00601760(CUnkTriangleCorners& p_triangle, int p_unk)
+// Keeps the part of a triangle that is below the four planes: cuts it at one plane and goes on with the next.
+// Does not match yet: the three products of the distance to the plane are worked out in another order.
+// FUNCTION: KNIGHTRIDER 0x00601760
+void CUnkTriangleStore::Unk0x00601760(CUnkTriangleCorners& p_triangle, int p_plane)
 {
+    float distance[3];
+    int side[3];
+    bool allAbove = true;
+    bool allBelow = true;
+    for (int i = 0; i < 3; i++) {
+        distance[i] = m_planes[p_plane].Above(p_triangle.m_corner[i]);
+        if (distance[i] < 0.0001f) {
+            if (distance[i] > -0.0001f) {
+                side[i] = 0;
+            }
+            else {
+                side[i] = -1;
+                allAbove = false;
+            }
+        }
+        else {
+            side[i] = 1;
+            allBelow = false;
+        }
+    }
+    if (allAbove) {
+        return;
+    }
+    if (allBelow) {
+        if (p_plane == 3) {
+            Add(p_triangle.m_corner[0]);
+            Add(p_triangle.m_corner[1]);
+            Add(p_triangle.m_corner[2]);
+        }
+        else {
+            Unk0x00601760(p_triangle, p_plane + 1);
+        }
+        return;
+    }
+    CUnkCorner cut[32];
+    unsigned int count = 0;
+    for (int j = 0; j < 3; j++) {
+        int next = (j + 1) % 3;
+        if (side[j] <= 0 && side[next] <= 0) {
+            cut[count] = p_triangle.m_corner[next];
+            count++;
+        }
+        else if (side[j] == 1 && side[next] == -1) {
+            float part = distance[j] / (distance[j] - distance[next]);
+            cut[count] = p_triangle.m_corner[j] + (p_triangle.m_corner[next] - p_triangle.m_corner[j]) * part;
+            cut[count + 1] = p_triangle.m_corner[next];
+            count += 2;
+        }
+        else if (side[j] == -1 && side[next] == 1) {
+            float part = distance[j] / (distance[j] - distance[next]);
+            cut[count] = p_triangle.m_corner[j] + (p_triangle.m_corner[next] - p_triangle.m_corner[j]) * part;
+            count++;
+        }
+        else if (side[j] > 0 && side[next] == 0) {
+            cut[count] = p_triangle.m_corner[next];
+            count++;
+        }
+        if (count >= 4) {
+            count = 4;
+            break;
+        }
+    }
+    if (p_plane == 3) {
+        if (count == 3) {
+            Add(cut[0]);
+            Add(cut[1]);
+            Add(cut[2]);
+        }
+        else {
+            Add(cut[0]);
+            Add(cut[1]);
+            Add(cut[2]);
+            Add(cut[0]);
+            Add(cut[2]);
+            Add(cut[3]);
+        }
+    }
+    else if (count == 3) {
+        Unk0x00601760(reinterpret_cast<CUnkTriangleCorners&>(cut), p_plane + 1);
+    }
+    else {
+        CUnkTriangleCorners rest;
+        rest.m_corner[0] = cut[0];
+        rest.m_corner[1] = cut[2];
+        rest.m_corner[2] = cut[3];
+        Unk0x00601760(reinterpret_cast<CUnkTriangleCorners&>(cut), p_plane + 1);
+        Unk0x00601760(rest, p_plane + 1);
+    }
 }
 #pragma auto_inline()
 
