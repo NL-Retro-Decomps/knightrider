@@ -49,7 +49,7 @@ public:
     char m_unk0x00[0x27c];
 };
 
-void Unk0x00606860(int p_unk) throw();
+void Unk0x00606860(int p_unk) throw(); // shared_pair_making.cpp
 
 class CUnkPageWindow {
 public:
@@ -74,13 +74,6 @@ public:
     char m_unk0xd8[0x258 - 0xd8];
     CUnkPicturePointer m_unk0x258; // 0x258
 };
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00606860
-void Unk0x00606860(int p_unk) throw()
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x006057f0
 CUnkPageWindow::CUnkPageWindow(int p_first, int p_second, int p_third) throw()
