@@ -37,7 +37,7 @@ A matching decompilation of the Windows game Knight Rider: The Game (Davilex, 20
 6. **A finding about another Davilex game is not a finding about this one.** It is at most LIKELY until it is checked here.
 7. **Never change the original** in `orig/`, and do not write or publish anything that removes its copy protection.
 8. **No code from the NetImmerse or Ipion SDK.** Write declarations from what the program shows.
-9. **Generated files are never edited by hand:** `data/knightrider.csv`, `data/classes.tsv`, `data/matched.txt` and the README's status block.
+9. **Generated files are never edited by hand:** `data/knightrider.csv`, `data/classes.tsv`, `data/matched.txt`, `data/fragile.txt` and the README's status block.
 10. **Say which names are ours.** Class names come from the program, nearly all others do not.
 
 ## Before you start
@@ -63,6 +63,7 @@ python3 -I tools/claim.py list           # who is working on what
 tools/setup.sh                           # what is missing on this computer
 tools/check.sh                           # build, compare, progress
 python3 -I tools/near_misses.py          # almost matching functions, grouped by what differs
+python3 -I tools/fragile.py              # functions that your header changes can break
 tools/lint.sh                            # what CI checks
 tools/reccmp.sh --verbose 0x4821e0       # how one function differs
 .venv/bin/python -I tools/analysis/disasm.py "orig/Knight Rider.exe" 0x4821e0
