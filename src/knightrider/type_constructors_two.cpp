@@ -135,7 +135,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00427120
-CGVDownForceSystemType::CGVDownForceSystemType() : CForceSystemType("GVDownForce")
+CGVDownForceSystemType::CGVDownForceSystemType() : CForceSystemType(DaviString("GVDownForce"))
 {
 }
 
@@ -146,7 +146,7 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x00427980
-CKITTDownForceSystemType::CKITTDownForceSystemType() : CForceSystemType("KITTDownForce")
+CKITTDownForceSystemType::CKITTDownForceSystemType() : CForceSystemType(DaviString("KITTDownForce"))
 {
 }
 
@@ -157,6 +157,6 @@ public:
 };
 
 // FUNCTION: KNIGHTRIDER 0x0042b240
-CKITTTurboBoostSystemType::CKITTTurboBoostSystemType() : CForceSystemType("KITTTurboBoost")
+CKITTTurboBoostSystemType::CKITTTurboBoostSystemType() : CForceSystemType(DaviString("KITTTurboBoost"))
 {
 }

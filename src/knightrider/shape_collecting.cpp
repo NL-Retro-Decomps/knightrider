@@ -97,9 +97,6 @@ public:
 void CUnkLazyLists::Unk0x004c56b0(int p_unk)
 {
     CUnkListedNode* node = reinterpret_cast<CUnkListedNode*>(p_unk);
-    if (!node) {
-        return;
-    }
     CUnkListedNode* shape = CastListed(&g_unk0x0065ca88, node);
     if (shape) {
         m_pending.Add(reinterpret_cast<IniEntry*>(shape));

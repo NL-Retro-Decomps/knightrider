@@ -573,6 +573,8 @@ void CUnk0x00411110::Unk0x00411110(int p_unk)
 }
 
 struct CUnkScaledValue {
+    CUnkScaledValue(class CUnkScaled0x005192a0* p_from, float p_value) : m_from(p_from), m_value(p_value) {}
+
     class CUnkScaled0x005192a0* m_from;
     float m_value;
 };
@@ -592,8 +594,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x005192a0
 CUnkScaledValue CUnkScaled0x005192a0::Unk0x005192a0(int p_unk)
 {
-    CUnkScaledValue result = {this, Unk0x0c(p_unk) * m_scale};
-    return result;
+    return CUnkScaledValue(this, Unk0x0c(p_unk) * m_scale);
 }
 
 #pragma auto_inline(off)
@@ -6150,23 +6151,17 @@ public:
     bool m_on; // 0x19e
 };
 
-// Does not match yet: the original returns separately after the failed start.
 // FUNCTION: KNIGHTRIDER 0x004fc2d0
 bool CUnkPlayedList::Unk0x004fc2d0(int p_unk)
 {
-    bool done = m_ready;
-    if (done) {
-        done = m_on;
-        if (done) {
-            CUnkSoundList* sounds = &m_sounds;
-            done = sounds->Unk0x004d6030(&m_first, p_unk, &m_second);
-            if (done) {
-                sounds->Unk0x004d62d0();
-                return true;
-            }
+    if (m_ready && m_on) {
+        CUnkSoundList* sounds = &m_sounds;
+        if (!sounds->Unk0x004d6030(&m_first, p_unk, &m_second)) {
+            return false;
         }
+        sounds->Unk0x004d62d0();
     }
-    return done;
+    return true;
 }
 
 // FUNCTION: KNIGHTRIDER 0x004977a0

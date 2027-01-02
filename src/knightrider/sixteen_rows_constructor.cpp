@@ -14,11 +14,11 @@ public:
 
     void Set(int p_first, int p_second)
     {
-        m_unk0xc8 = p_first;
-        m_unk0xd0 = p_first;
         m_unk0xc0 = 0x5a;
         m_unk0xc4 = p_second;
+        m_unk0xc8 = p_first;
         m_unk0xcc = p_second;
+        m_unk0xd0 = p_first;
         m_unk0xd4 = 0xa;
     }
 

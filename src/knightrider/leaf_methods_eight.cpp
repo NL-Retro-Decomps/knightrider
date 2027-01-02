@@ -1,6 +1,7 @@
 // Functions that had no stub yet: vector checks, a list, texts and a few state changes. The class names that
 // start with C and no CUnk are the game's (from its RTTI); member names and method names are ours.
 
+#include "davi_array.h"
 #include "davi_string.h"
 #include "object_types.h"
 
@@ -145,22 +146,15 @@ class CUnkPointerList {
 public:
     void Unk0x004a6b20(void* const& p_item);
 
-    void** m_items; // 0x00
-    int m_count;    // 0x04
+    DaviArray<void*> m_items; // 0x00
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a6b20
 void CUnkPointerList::Unk0x004a6b20(void* const& p_item)
 {
-    for (int i = 0; i < m_count; i++) {
+    for (int i = 0; i < m_items.Count(); i++) {
         if (m_items[i] == p_item) {
-            void** to = &m_items[i];
-            void** from = to + 1;
-            void** end = m_items + m_count;
-            while (from != end) {
-                *to++ = *from++;
-            }
-            m_count--;
+            m_items.Remove(i, 1);
             return;
         }
     }

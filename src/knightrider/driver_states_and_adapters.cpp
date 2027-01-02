@@ -251,17 +251,15 @@ void Unk0x005117f0(int p_unk, int* p_first, int* p_second)
     CUnkCountedGroup* group = reinterpret_cast<CUnkCountedGroup*>(p_unk);
     for (unsigned int i = 0; i < group->m_count; i++) {
         CUnkCountedNode* child = group->m_children[i];
-        if (child) {
-            CUnkCountedNode* found = AsCounted(&g_unk0x0065ce40, child);
-            if (found) {
-                ++*p_first;
-                *p_second += Unk0x005118d0(reinterpret_cast<CUnkLinkOwner*>(found));
-                reinterpret_cast<CUnkTextureNode*>(found)->Unk0x00578d40();
-            }
-            CUnkCountedNode* below = AsCounted(&g_unk0x0065cdb0, child);
-            if (below) {
-                Unk0x005117f0(reinterpret_cast<int>(below), p_first, p_second);
-            }
+        CUnkCountedNode* found = AsCounted(&g_unk0x0065ce40, child);
+        if (found) {
+            ++*p_first;
+            *p_second += Unk0x005118d0(reinterpret_cast<CUnkLinkOwner*>(found));
+            reinterpret_cast<CUnkTextureNode*>(found)->Unk0x00578d40();
+        }
+        CUnkCountedNode* below = AsCounted(&g_unk0x0065cdb0, child);
+        if (below) {
+            Unk0x005117f0(reinterpret_cast<int>(below), p_first, p_second);
         }
     }
 }
