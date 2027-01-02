@@ -1058,7 +1058,7 @@ public:
     virtual void Unk0x2c();
     virtual void SetPosition(CUnkScaledPoint* p_position); // 0x30
 
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkPlacedList {

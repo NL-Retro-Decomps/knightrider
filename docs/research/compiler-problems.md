@@ -128,3 +128,12 @@ void Owner::Set(Target* p_target, int p_unused)
     p_target->Register(this);
 }
 ```
+
+## Open: a zero that stays in a register in `DaviSortedArray::Search` (0x4e12a0 and four like it)
+
+0x43be20, 0x43bfb0, 0x4d9280 and 0x53a730 have the same difference; all five come from one template (`davi_sorted_array.h`).
+
+The original reads the count once, into `ebp`, where it stays as `last` (`dec ebp` follows later). It makes a zero in `eax` before the first test and uses it for four things: `cmp ebp, eax`, `p_found = false` and the result when the list is empty, and `first = 0` after that test. The second `p_found = false` writes a plain 0.
+
+- Reading the count once, as `int last = Count();` with `last--` later, puts `this` and `last` in the right registers: 65.84% becomes 72.50%. CONFIRMED on a copy, not put in the source because it does not match yet.
+- About 9,700 versions were compiled and none scored above 75.61%. In the last 4,824 the comparison with a zero in a register was looked for directly, and none had it. Tried were: other orders and types of the variables, results that return a variable, other loops, small inline functions, and an index check as in `checked_list.h`. Options of the compiler do not give it either (30 tried).

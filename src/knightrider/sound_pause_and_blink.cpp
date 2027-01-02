@@ -2,13 +2,14 @@
 
 #include <math.h>
 
+#include "checked_list.h"
 #include "davi_setting.h"
 #include "davi_string.h"
 
 class CUnkFormSound {
 public:
     void Unk0x004d36b0();         // window_button_handlers.cpp
-    void Unk0x004d3680(int p_unk); // leaf_methods_lookups.cpp
+    void Unk0x004d3680(bool p_unk); // leaf_methods_lookups.cpp
 };
 
 class CUnkSoundList {
@@ -39,7 +40,7 @@ public:
 class CUnk0x004d2870 {
 public:
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;

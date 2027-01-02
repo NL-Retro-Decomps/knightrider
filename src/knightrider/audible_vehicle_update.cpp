@@ -1,5 +1,6 @@
 // The update of the sounds of a vehicle. CAudibleVehicle is the game's name (from its RTTI); the other names are ours.
 
+#include "checked_list.h"
 struct CUnkSoundPosition {
     float m_axis[3];
 };
@@ -26,7 +27,7 @@ public:
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlayedSound** m_sounds; // 0x1c
+    CheckedList<CUnkPlayedSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;
@@ -68,9 +69,10 @@ public:
     void Unk0x004fcc20(const CUnkSoundPosition* p_position);
     void Unk0x004fcd80(int p_step);
 
+    // Without the test of the index: with it, 0x004fcc20 does not match.
     void Place(int p_sound, const CUnkSoundPosition* p_position)
     {
-        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds[p_sound]->Unk0x30(p_position);
+        reinterpret_cast<CUnkPlayedSounds*>(g_unk0x0065b5f4)->m_sounds.m_items[p_sound]->Unk0x30(p_position);
     }
 
     void Play(int p_sound, int p_step)

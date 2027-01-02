@@ -1,6 +1,7 @@
 // Three functions that follow a value: the sound of a level, a point given in hundredths and a timer with a
 // random start. The names are ours.
 
+#include "checked_list.h"
 #include <stdlib.h>
 
 class CUnkFormSound {
@@ -10,7 +11,7 @@ public:
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

@@ -4,6 +4,7 @@
 
 #define DAVI_RC_CALLS_RELEASE
 #define DAVI_RC_CALLS_DELETE_THIS
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -367,7 +368,7 @@ public:
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp
 };
 
 class CUnk0x004d2870 {
@@ -375,7 +376,7 @@ public:
     CUnkSoundHandle Unk0x004d2be0(const DaviString& p_name); // sound_bank_users.cpp
 
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;

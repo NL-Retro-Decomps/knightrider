@@ -1,6 +1,7 @@
 // The mission compiler's script commands. The class name is the game's (from its RTTI) and so are the
 // names of the commands; the other names are ours.
 
+#include "checked_list.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -446,12 +447,12 @@ public:
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkScriptSoundBank {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;

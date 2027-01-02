@@ -2,6 +2,7 @@
 // CSndSource3d are the game's names (from its RTTI); the other names and all members are ours. The sound library is
 // reached through one pointer (deleting_destructors.cpp declares it); what it takes differs by call.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 #pragma auto_inline(off)
@@ -397,13 +398,13 @@ void CSndSource3d::Unk0x004d43d0(const CUnkTriple& p_value)
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk);
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
     void Unk0x004d36b0();
 };
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

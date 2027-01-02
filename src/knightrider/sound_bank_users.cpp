@@ -1,5 +1,6 @@
 // Functions that start sounds of the sound bank. Names with Unk in them, the members and the functions are ours.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 struct CUnkSoundHandle {
@@ -19,7 +20,7 @@ public:
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 class CUnk0x004d2870 {
@@ -29,7 +30,7 @@ public:
     CUnkSoundHandle Unk0x004d2be0(const DaviString& p_name);
 
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4;
@@ -135,7 +136,6 @@ public:
 };
 
 // The sounds of a countdown that is running out.
-// Does not match yet: the last sound is read through other registers.
 // FUNCTION: KNIGHTRIDER 0x004356b0
 void CUnkCountdownSounds::Unk0x004356b0()
 {

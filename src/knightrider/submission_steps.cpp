@@ -70,8 +70,6 @@ inline CUnkSoundHandle SoundNamed(CUnk0x0043fcc0* p_name)
 }
 
 // Plays what is said at the end of the part, one sound after the other.
-// Does not match yet: only the scratch registers differ where the new sound is looked up in the list of sounds; the
-// original has the sound bank in edx and the number in eax.
 // FUNCTION: KNIGHTRIDER 0x004186f0
 void CAppGameStateSubmission::Unk0x004186f0(void* p_unk)
 {

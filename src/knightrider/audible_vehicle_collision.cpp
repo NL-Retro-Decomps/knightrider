@@ -1,6 +1,7 @@
 // The sound of a collision of a vehicle. CDaviGameObject, CVehicle and CRaceGameObjectEntity are the game's names (from
 // its RTTI).
 
+#include "checked_list.h"
 #include "audible_vehicle.h"
 
 #include <math.h>
@@ -91,7 +92,7 @@ struct CUnkCollision {
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp: starts it
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp: starts it
     void Unk0x004d36b0();          // window_button_handlers.cpp: stops it
 };
 
@@ -114,7 +115,7 @@ public:
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlayedSound** m_sounds; // 0x1c
+    CheckedList<CUnkPlayedSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

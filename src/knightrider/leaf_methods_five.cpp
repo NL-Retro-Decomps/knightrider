@@ -1,6 +1,7 @@
 // Small functions that had no stub yet: constructors and methods of small objects. The class names, member
 // names and method names are ours unless a comment says otherwise.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 #include <math.h>
@@ -456,7 +457,7 @@ struct CUnkPlayedSound {
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlayedSound** m_sounds; // 0x1c
+    CheckedList<CUnkPlayedSound*> m_sounds; // 0x1c
 };
 
 // CAudibleVehicleEngine is the game's name (from its RTTI).

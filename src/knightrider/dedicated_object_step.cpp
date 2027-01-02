@@ -1,6 +1,7 @@
 // The step of a dedicated object, and how it goes away. CAppGameObjectDedicated is the game's name (from its RTTI); the
 // other names are ours.
 
+#include "checked_list.h"
 #include "dedicated_object_parts.h"
 
 // Whether dedicated objects take their steps at all. Only 0x00529800 uses it, so in the original it is always set.
@@ -73,8 +74,8 @@ public:
 
 struct CUnkPlacedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlacedSound** m_sounds; // 0x1c
-    char m_unk0x20[0x38 - 0x20];
+    CheckedList<CUnkPlacedSound*> m_sounds; // 0x1c
+    char m_unk0x24[0x38 - 0x24];
     bool m_ready; // 0x38: name guessed
 };
 

@@ -1,6 +1,7 @@
 // A pair of sounds whose volumes follow a level, a fading effect and a load made of several steps. The names are
 // ours.
 
+#include "checked_list.h"
 #include "davi_rc_ptr.h"
 #include "davi_rc.h"
 #include "davi_string.h"
@@ -10,7 +11,7 @@
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_volume); // voice_controls.cpp
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
     void Unk0x004d36b0(); // window_button_handlers.cpp
 };
 
@@ -21,7 +22,7 @@ public:
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    void** m_sounds; // 0x1c
+    CheckedList<void*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;
@@ -49,7 +50,6 @@ public:
 };
 
 // Plays the loop above the threshold, with both volumes set by the level.
-// Does not match yet: the sound is looked up in another order.
 // FUNCTION: KNIGHTRIDER 0x004ff0c0
 void CUnkLevelPair::Unk0x004ff0c0(int p_unused)
 {

@@ -1,5 +1,6 @@
 // Stopping and forgetting all sounds of the scripts. CSndEngine is the game's name (from its RTTI), the others are ours.
 
+#include "checked_list.h"
 #include "davi_array.h"
 #include "davi_string.h"
 
@@ -21,7 +22,7 @@ extern CUnk0x004d2870* g_unk0x0065b5f4;
 
 struct CUnkSoundBankShape {
     char m_unk0x00[0x1c];
-    void** m_sounds; // 0x1c
+    CheckedList<void*> m_sounds; // 0x1c
 
     void* Sound(int p_index) const { return m_sounds[p_index]; }
 };
@@ -69,7 +70,6 @@ public:
     DaviArray<IniEntry*> m_queue; // 0x1c
 };
 
-// Does not match yet: the original swaps esi and edi.
 // FUNCTION: KNIGHTRIDER 0x004e83e0
 void CUnkScriptSpeaker::Unk0x004e83e0()
 {

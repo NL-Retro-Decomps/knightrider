@@ -1,6 +1,7 @@
 // Constructors of a few records and classes, and small methods. The class names that are not the game's RTTI names,
 // and all member names, are ours.
 
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_string.h"
 #include "zeroed.h"
@@ -72,12 +73,12 @@ float CUnk0x004c5e00::Unk0x004c5e00()
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkSoundBank0x004308a0 {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

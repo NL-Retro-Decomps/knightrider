@@ -3,6 +3,7 @@
 // "SUPER PURSUIT MODE ACTIVATED" (0x00635800) and "SUPER PURSUIT MODE DEACTIVATED" (0x006357e0), which are said here.
 
 #define DAVI_RC_CALLS_DELETE_THIS
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -24,13 +25,13 @@ public:
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk); // voice_controls.cpp: sets the volume
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp: starts it
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp: starts it
     void Unk0x004d36b0();          // window_button_handlers.cpp: stops it
 };
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;
@@ -242,10 +243,6 @@ public:
 // open also when the speed drops. Then the car brakes until its speed is the lower top speed, and the parts close. While it
 // brakes the mode can begin again; the parts are not closed yet then, and it is on at once (0x0042f034).
 // The `default` in the switch and the functions Speed, Highest and Step were found by trying.
-// Does not match yet: where the sounds of c_off and c_opening start, the original has the sounds in edx and the number of the
-// sound in eax; here it is the other way round (0x0042edd8, 0x0042eebb and 0x0042eed4). Other ways to write the sound (local
-// variables, inline functions, a row of the game) change nothing, and a class for the number with a copy constructor of its
-// own makes a copy on the stack (tried in 0x004fe220). 0x004fe220 and 0x004186f0 differ in the same way.
 // FUNCTION: KNIGHTRIDER 0x0042ec30
 void CKittVehicle::Unk0x0042ec30(const CUnkPursuitStep* p_step)
 {

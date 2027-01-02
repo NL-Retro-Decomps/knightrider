@@ -1,6 +1,7 @@
 // Small methods, most of which call one virtual method. The class names, member names and method names are
 // ours unless a comment says otherwise.
 
+#include "checked_list.h"
 class CUnk0x004d2870;
 extern CUnk0x004d2870* g_unk0x0065b5f4;
 
@@ -163,7 +164,7 @@ struct CUnkPlayedSound {
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlayedSound** m_sounds; // 0x1c
+    CheckedList<CUnkPlayedSound*> m_sounds; // 0x1c
 };
 
 class CUnkSoundSlot {
@@ -453,9 +454,9 @@ public:
     virtual void Unk0x08();
     virtual void Unk0x0c();
     virtual void Unk0x10();
-    virtual void Unk0x14(int p_unk);
+    virtual void Unk0x14(bool p_unk);
 
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkSoundOptions {
@@ -464,7 +465,7 @@ struct CUnkSoundOptions {
 };
 
 // FUNCTION: KNIGHTRIDER 0x004d3680
-void CUnkFormSound::Unk0x004d3680(int p_unk)
+void CUnkFormSound::Unk0x004d3680(bool p_unk)
 {
     if (reinterpret_cast<CUnkSoundOptions*>(g_unk0x0065b5f4)->m_checked
         && !reinterpret_cast<CUnkBankUser*>(this)->Unk0x004d3700()) {

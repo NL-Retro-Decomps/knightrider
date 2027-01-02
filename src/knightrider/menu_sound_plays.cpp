@@ -1,6 +1,7 @@
 // The sounds of the menus by name: one that plays on, one for a click and how far a fade has come. The names are
 // ours.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 #include <string.h>
@@ -10,12 +11,12 @@
 class CUnkFormSound {
 public:
     void Unk0x004d36b0();
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkFormSoundBank {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

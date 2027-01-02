@@ -2,6 +2,7 @@
 // CAppGameStatePlaying, CDebugMenuItem, CDebugMenuItemToggleList, CDaviGameState, CEffectEventTranslationList and
 // CBaseCreator are the game's names (from its RTTI); names with Unk in them, the members and the functions are ours.
 
+#include "checked_list.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -402,7 +403,7 @@ public:
 
 struct CUnkSoundBankShape {
     char m_unk0x00[0x1c];
-    void** m_sounds; // 0x1c
+    CheckedList<void*> m_sounds; // 0x1c
 
     void* Sound(int p_index) const { return m_sounds[p_index]; }
 };
@@ -434,7 +435,6 @@ public:
     int m_kind;  // 0x08
 };
 
-// Does not match yet: the original does not share the call between the three cases.
 // FUNCTION: KNIGHTRIDER 0x004e8a70
 void CUnkListedEntry::Unk0x004e8a70()
 {
