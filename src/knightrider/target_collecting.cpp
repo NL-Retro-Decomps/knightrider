@@ -89,8 +89,14 @@ struct CUnkTargetEvent {
     CUnkTargetLevel* m_level; // 0x0c
 };
 
+// CONFIRMED a method of CAppGameStateLoading: 0x00412e10 calls it with its own this pointer.
+class CAppGameStateLoading {
+public:
+    void Unk0x00413aa0(CUnkTargetEvent* p_event);
+};
+
 // FUNCTION: KNIGHTRIDER 0x00413aa0
-void __stdcall Unk0x00413aa0(CUnkTargetEvent* p_event)
+void CAppGameStateLoading::Unk0x00413aa0(CUnkTargetEvent* p_event)
 {
     CUnkTargetLevel* level = p_event->m_level;
     for (int i = 0; i < level->m_count; i++) {
