@@ -77,10 +77,10 @@ public:
     char m_unk0x54[0xd8 - 0x54];
 };
 
-class CUnkVolumeShadow : public CUnkShadow {
+class CDaviNiDynamicShadowVolume : public CUnkShadow {
 public:
-    CUnkVolumeShadow(const DaviString& p_nif, const DaviString& p_node, float p_minHeight, float p_maxHeight,
-        void* p_bitmap, void* p_device);
+    CDaviNiDynamicShadowVolume(const DaviString& p_nif, const DaviString& p_node, float p_minHeight, float p_maxHeight,
+        void* p_bitmap, void* p_device); // shadow_volume_construction.cpp
 
     char m_unk0x54[0x2e8 - 0x54];
 };
@@ -186,7 +186,7 @@ void CDaviGameObjectLightingProperty::Unk0x004ba160(CDaviIniFile* p_file)
                 reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(url, "Bitmaps");
             bitmap = m_unk0x0c->Unk0x00605990()->Unk0x0048cbf0(path);
         }
-        CUnkShadow* shadow = new CUnkVolumeShadow(
+        CUnkShadow* shadow = new CDaviNiDynamicShadowVolume(
             nif, node, minHeight, maxHeight, bitmap, !m_unk0x5c ? 0 : m_unk0x5c->m_unk0x08);
         shadow->m_width = width;
         shadow->m_height = height;
@@ -204,11 +204,6 @@ CUnkBitmaps* CUnkShadowOwner::Unk0x00605990()
     return reinterpret_cast<CUnkBitmaps*>(m_cache.Get());
 }
 
-// STUB: KNIGHTRIDER 0x00607be0
-CUnkVolumeShadow::CUnkVolumeShadow(const DaviString& p_nif, const DaviString& p_node, float p_minHeight,
-    float p_maxHeight, void* p_bitmap, void* p_device)
-{
-}
 #pragma auto_inline(on)
 
 // A counted bitmap; letting go of it does not mark it.
