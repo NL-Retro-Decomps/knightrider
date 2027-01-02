@@ -1,5 +1,6 @@
-// The change of a menu property as an item of a list. The class name CDaviPropertyChangeItem is the game's (from its
-// RTTI); the member names are ours.
+// The change of the texture of a shape in the scene, as an item of a list (0x00501e10 reads the section "TextureChange"). What
+// is called p_property here is a node. The class name CDaviPropertyChangeItem is the game's (from its RTTI); the member names
+// are ours.
 
 #include "davi_array.h"
 #include "davi_rc.h"
@@ -56,7 +57,7 @@ inline void DestroyItems(CUnkHullPartPtr* p_from, CUnkHullPartPtr* p_end)
 class CDaviPropertyChangeItem : public CDaviRC {
 public:
     CDaviPropertyChangeItem(CUnk0x004820c0* p_property, void* p_unk, bool p_unk0x48);
-    void Unk0x00501e10(CUnk0x004820c0* p_property, void* p_unk);
+    void Unk0x00501e10(CUnk0x004820c0* p_property, void* p_unk); // property_change_item_filling.cpp
 
     int m_unk0x08;
     float m_time; // 0x0c
@@ -73,13 +74,6 @@ public:
 
 // SYNTHETIC: KNIGHTRIDER 0x00501c40
 // CDaviPropertyChangeItem::`scalar deleting destructor'
-
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00501e10
-void CDaviPropertyChangeItem::Unk0x00501e10(CUnk0x004820c0* p_property, void* p_unk)
-{
-}
-#pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00501bb0
 CDaviPropertyChangeItem::CDaviPropertyChangeItem(CUnk0x004820c0* p_property, void* p_unk, bool p_unk0x48)
