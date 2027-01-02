@@ -2,6 +2,7 @@
 // slot 1 of its vtable (0x0060f680), calls it with its own this pointer. CKittVehicle and CDaviGameLevelVizMgr are the
 // game's names (from its RTTI), the others are ours.
 
+#include "checked_list.h"
 #include "davi_array.h"
 
 float Unk0x004cbad0(float p_value, float p_low, float p_high); // mission_compiler.cpp: keeps a value between two limits
@@ -81,7 +82,7 @@ public:
     virtual void SetVelocity(const CUnkTriple3& p_velocity); // vtable+0x3c
 
     void Unk0x004d3590(int p_unk); // voice_controls.cpp: sets the volume
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp: starts it
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp: starts it
     void Unk0x004d36b0();          // window_button_handlers.cpp: stops it
 };
 
@@ -92,7 +93,7 @@ public:
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

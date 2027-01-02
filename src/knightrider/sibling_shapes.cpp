@@ -2,6 +2,7 @@
 // a few forwards. CAICheapTrafficVehicleUpdateState, CHumanVehicleDriver, CVehicleSireneAdapter and the CForm classes
 // are the game's names (from its RTTI); the CUnk names and all members and functions are ours.
 
+#include "checked_list.h"
 #include "countdown.h"
 #include "davi_memory.h"
 #include <math.h>
@@ -1744,7 +1745,7 @@ public:
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkForwardSlot {
@@ -1764,8 +1765,8 @@ struct CUnkForwardRef {
 
 struct CUnkForwardBank {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
-    char m_unk0x20[0x38 - 0x20];
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
+    char m_unk0x24[0x38 - 0x24];
     bool m_on; // 0x38
 };
 

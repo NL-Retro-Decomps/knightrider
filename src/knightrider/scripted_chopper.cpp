@@ -8,6 +8,7 @@
 #define DAVI_RC_CALLS_RELEASE
 #define DAVI_RC_CALLS_DELETE_THIS
 #define DAVI_RC_CALLS_BASE_CONSTRUCTOR
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_setting.h"
@@ -140,7 +141,7 @@ public:
     virtual void V38();
     virtual void SetSpeed(const CUnkVector& p_speed); // vtable+0x3c
 
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp: starts it
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp: starts it
 };
 
 class CUnk0x004d2870 {
@@ -148,7 +149,7 @@ public:
     CUnkSoundHandle Unk0x004d2ba0(const DaviString& p_name, void* p_owner, int p_unk); // sound_settings.cpp
 
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4; // small_calls.cpp: the sounds
@@ -290,8 +291,6 @@ public:
 
 // Tells the script where the helicopter is, and moves its sound along. The second and third number of the place change places
 // for the sound: LIKELY its world has the height second. While 0xa4 is set the sound is started and its speed stays zero.
-// Does not match yet: where the sound is looked up (0x00435f41) eax and edx have changed places, and the sound itself is read
-// one instruction later.
 // FUNCTION: KNIGHTRIDER 0x00435e50
 void CGOControllerChopper::Unk0x00435e50(CUnkGoalTick* p_tick)
 {

@@ -1,6 +1,7 @@
 // Small methods of vehicles, forms, effects and others. The class names that are not the game's RTTI names, and
 // all member names, are ours.
 
+#include "checked_list.h"
 #include "effect_fader.h"
 
 class CUnkChoice {
@@ -131,12 +132,12 @@ void CFormSplash::Unk0x0054a420(RaceMenuResult* p_result)
 class CUnkFormSound {
 public:
     void Unk0x004d36b0();
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkSoundBank0x004ff340 {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 
     CUnkFormSound* Get(int p_index) const { return m_sounds[p_index]; }
 };

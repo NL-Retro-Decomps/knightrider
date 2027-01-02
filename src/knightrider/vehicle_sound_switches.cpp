@@ -2,6 +2,7 @@
 // CAudibleVehicleEngine and CAudibleVehicleEngineOnFire are the game's names (from its RTTI) and are not declared
 // here; the names below are ours.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 #include <math.h>
@@ -18,13 +19,13 @@ public:
 class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk);
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
     void Unk0x004d36b0();
 };
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

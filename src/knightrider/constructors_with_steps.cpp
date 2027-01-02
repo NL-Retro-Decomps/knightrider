@@ -2,6 +2,7 @@
 // CVehicleBase, CRaceGameObjectEntity, CRoadNode and C2DShape are the game's names (from its
 // RTTI); names with Unk in them, the members and the functions are ours.
 
+#include "checked_list.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -292,7 +293,7 @@ public:
 
 struct CUnkSoundTable {
     char m_unk0x00[0x1c];
-    void** m_sounds; // 0x1c
+    CheckedList<void*> m_sounds; // 0x1c
 
     void* At(int p_index) const { return m_sounds[p_index]; }
 };

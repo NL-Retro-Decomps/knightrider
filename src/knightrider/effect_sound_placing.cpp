@@ -1,6 +1,7 @@
 // Putting the sound of an effect where its node is. CEffectAnimatedSound is the game's name (from its RTTI); the
 // others are ours.
 
+#include "checked_list.h"
 struct CUnkVector3 {
     CUnkVector3() {}
     CUnkVector3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
@@ -37,7 +38,7 @@ public:
 
 struct CUnkPlacedSounds {
     char m_unk0x00[0x1c];
-    CUnkPlacedSound** m_sounds; // 0x1c
+    CheckedList<CUnkPlacedSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

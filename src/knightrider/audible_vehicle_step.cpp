@@ -1,5 +1,6 @@
 // One step of the sounds of a vehicle.
 
+#include "checked_list.h"
 #include "audible_vehicle.h"
 
 // GLOBAL: KNIGHTRIDER 0x0065bce0
@@ -12,7 +13,7 @@ public:
 
 struct CUnkPlayedSounds {
     char m_unk0x00[0x1c];
-    CUnkBankUser** m_sounds; // 0x1c
+    CheckedList<CUnkBankUser*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

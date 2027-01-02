@@ -6,6 +6,7 @@
 // this has a CDaviRC first. cheap_traffic_vehicle_steps.cpp and cheap_traffic_vehicle_setup.cpp are older and declare the
 // parts they need themselves; what is here follows them.
 
+#include "checked_list.h"
 #include "cheap_traffic_vehicle.h"
 
 inline CUnkTriple3 operator-(const CUnkTriple3& a, const CUnkTriple3& b)
@@ -37,12 +38,12 @@ public:
     virtual void V14();
     virtual void SetVelocity(const CUnkTriple3& p_velocity); // vtable+0x3c
 
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp
 };
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

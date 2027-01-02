@@ -10,6 +10,7 @@
 // and SUBMISSION_ENDS_POINTERS give the same classes other bodies in each of them, as the original needs. Not together
 // with fixed_record.h or form_texts.h, which describe some of the same classes in another way.
 
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 #include "davi_string.h"
@@ -386,7 +387,7 @@ struct CUnkSoundHandle {
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp: starts it
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp: starts it
 };
 
 class CUnkBankUser {
@@ -402,7 +403,7 @@ public:
     CUnkFormSound* Sound(int p_sound) const { return m_sounds[p_sound]; }
 
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 extern CUnk0x004d2870* g_unk0x0065b5f4; // small_calls.cpp

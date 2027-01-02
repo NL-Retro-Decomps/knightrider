@@ -2,6 +2,7 @@
 // CAppCameraPropertyFollowVehicle and CHumanVehicleDriver are the game's names (from its RTTI); the other names and
 // all member names are ours.
 
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
 
@@ -26,7 +27,7 @@ public:
     virtual void Unk0x38(int p_first, int p_second);
     virtual void Unk0x3c(int p_value); // name guessed
 
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 class CUnkBankUser {
@@ -36,7 +37,7 @@ public:
 
 struct CUnkSoundBank0x004ff3b0 {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 
     CUnkFormSound* Sound(int p_sound) const { return m_sounds[p_sound]; }
 };

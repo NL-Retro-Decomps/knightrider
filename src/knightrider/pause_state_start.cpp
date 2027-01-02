@@ -2,6 +2,7 @@
 // game's names (from its RTTI); the other names are ours.
 
 #define DAVI_RC_CALLS_DELETE_THIS
+#include "checked_list.h"
 #include "davi_memory.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -173,8 +174,8 @@ public:
 class CUnk0x004d2870 {
 public:
     char m_unk0x00[0x1c];
-    int* m_sounds; // 0x1c
-    char m_unk0x20[0x38 - 0x20];
+    CheckedList<int> m_sounds; // 0x1c
+    char m_unk0x24[0x38 - 0x24];
     bool m_ready; // 0x38
 };
 

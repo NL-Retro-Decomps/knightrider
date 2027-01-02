@@ -1,6 +1,7 @@
 // CGOMine: what a mine does in each of its states. CGOMine and the CDavi... classes are named by the game's
 // RTTI; names with Unk in them, the members and the functions are ours.
 
+#include "checked_list.h"
 #include "app_game_object_dedicated.h"
 #include "read_value.h"
 
@@ -192,12 +193,12 @@ struct CUnkMineSoundType {
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
 };
 
 struct CUnkMineSounds {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;
@@ -333,7 +334,8 @@ void CGOMine::Unk0x00424b30(CUnkMineEvent* p_event)
         }
     }
     if (m_unk0xd4 && m_unk0xd4->m_unk0x10 != -1) {
-        reinterpret_cast<CUnkMineSounds*>(g_unk0x0065b5f4)->m_sounds[m_unk0xd4->m_unk0x10]->Unk0x004d3680(0);
+        // Without the test of the index: with it, this function does not match.
+        reinterpret_cast<CUnkMineSounds*>(g_unk0x0065b5f4)->m_sounds.m_items[m_unk0xd4->m_unk0x10]->Unk0x004d3680(0);
     }
     Unk0x00423d30(3);
 }

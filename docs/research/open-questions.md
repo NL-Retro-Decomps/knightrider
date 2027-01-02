@@ -9,7 +9,4 @@
 - **0x60a960 to 0x60ad90.** Two functions that only 0x568f20 uses. They count for now: SPECULATIVE.
 - **What were the source files called?** The program has only `.inl` files of NetImmerse by name.
 - **Other releases.** Only the American disc was looked at. Whether the European one has the same program is unknown.
-- **What goes wrong around the sound system (`g_unk0x0065b5f4`)?** 39 of the 152 written functions that use it do not match (26%), against 5% of all functions. Under 100 bytes it is 18 of 71, against 1.4% (CONFIRMED, build of 2027-01-02). One cause for many of them is LIKELY. `tools/near_misses.py 0065b5f4` lists the ones that differ around it.
-  - In the small ones, such as 0x4ff1d0, 0x4c0430 and 0x4ff340, the original loads this variable first and the number of the sound after it, into the register that held `this`. Ours loads the number first, into another register (CONFIRMED).
-  - 28 functions with the original's order do match, such as 0x4307e0. There `this` is still needed afterwards; in the small failing ones it is not.
-  - Tried on a copy of 0x4ff1d0: 30 ways to write the lookup, with inline functions, references, a list class and a class for the number. All gave the same wrong order, so the cause is probably not the spelling of the lookup (LIKELY).
+- **Why do two functions look up a sound without the check?** The list of sounds in the sound engine has an index check that leaves no instruction (see "A check that is gone" in [COMPILER.md](../COMPILER.md)). 0x424b30 and the first lookups in 0x4fcc20 only match without it (CONFIRMED). They may use another function of the sound engine: SPECULATIVE.

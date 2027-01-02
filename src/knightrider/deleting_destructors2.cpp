@@ -3,6 +3,7 @@
 // their members and most of their bases are left out. A destructor marked STUB is not matched yet, its empty
 // body only carries the address.
 
+#include "checked_list.h"
 #include "davi_array.h"
 #include "davi_rc.h"
 #include "davi_rc_ptr.h"
@@ -62,7 +63,7 @@ struct CUnkHornSound { // name guessed
 
 struct CUnkHornBank { // name guessed
     char m_unk0x00[0x1c];
-    CUnkHornSound** m_sounds; // 0x1c
+    CheckedList<CUnkHornSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

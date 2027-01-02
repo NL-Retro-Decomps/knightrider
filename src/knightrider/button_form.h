@@ -77,7 +77,7 @@ public:
 // Objects the handlers call.
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
     void Unk0x004d36b0();
 };
 

@@ -1,5 +1,6 @@
 // Small lookups and sound methods. The class names are not known; they and the member names are ours.
 
+#include "checked_list.h"
 #include "davi_string.h"
 
 class CLeaf0x004cc090 {
@@ -111,7 +112,7 @@ int CUnk0x0043fc20::Unk0x0043fc20(int p_number)
 
 class CUnkFormSound {
 public:
-    void Unk0x004d3680(int p_unk);
+    void Unk0x004d3680(bool p_unk);
     void Unk0x004d36b0(); // window_button_handlers.cpp
 };
 
@@ -122,7 +123,7 @@ public:
 
 struct CUnkSoundBank0x00430000 {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

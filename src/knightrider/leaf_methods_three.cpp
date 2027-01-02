@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "checked_list.h"
 #include "effect_fader.h"
 #include "davi_array.h"
 #include "davi_memory.h"
@@ -2778,13 +2779,13 @@ class CUnkFormSound {
 public:
     void Unk0x004d3590(int p_unk); // voice_controls.cpp
     void Unk0x004d36b0(); // window_button_handlers.cpp
-    void Unk0x004d3680(int p_unk); // leaf_methods_lookups.cpp
+    void Unk0x004d3680(bool p_unk); // leaf_methods_lookups.cpp
 };
 
 struct CUnkSoundTable {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
-    char m_unk0x20[0x38 - 0x20];
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
+    char m_unk0x24[0x38 - 0x24];
     bool m_on; // 0x38
 };
 

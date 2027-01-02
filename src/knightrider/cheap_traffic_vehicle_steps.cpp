@@ -1,6 +1,7 @@
 // How a cheap traffic vehicle finds its way over the waypoints, and where its sounds are. CAICheapTrafficVehicle and
 // CDaviGameObjectWaypoint are the game's names (from its RTTI); the other names are ours.
 
+#include "checked_list.h"
 #include "davi_rc.h"
 #include "cheap_traffic_waypoint.h"
 
@@ -52,12 +53,12 @@ public:
     virtual void V14();
     virtual void SetVelocity(const CUnkTriple3& p_velocity); // vtable+0x3c
 
-    void Unk0x004d3680(int p_unk); // leaf_methods_two.cpp
+    void Unk0x004d3680(bool p_unk); // leaf_methods_two.cpp
 };
 
 struct CUnkSoundList {
     char m_unk0x00[0x1c];
-    CUnkFormSound** m_sounds; // 0x1c
+    CheckedList<CUnkFormSound*> m_sounds; // 0x1c
 };
 
 class CUnk0x004d2870;

@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "checked_list.h"
 #include "davi_array.h"
 #include "davi_string.h"
 #include "ini_raw_text.h"
@@ -26,8 +27,7 @@ public:
 
     char m_unk0x00[0x10];
     CUnkNamedValues m_values;     // 0x10
-    CUnkPair0x004d35a0** m_sounds; // 0x1c
-    int m_count;                  // 0x20
+    CheckedList<CUnkPair0x004d35a0*> m_sounds; // 0x1c
     char m_unk0x24[0x38 - 0x24];
     bool m_on; // 0x38
 };
@@ -290,7 +290,7 @@ void CUnkBatch::Unk0x004e8a10()
 void CUnk0x004d2870::Unk0x004d29f0(const char* p_name, int p_value)
 {
     m_values.Unk0x004d3400(p_name, p_value);
-    int count = m_count;
+    int count = m_sounds.m_count;
     for (int i = 0; i < count; i++) {
         m_sounds[i]->Unk0x004d35a0();
     }
