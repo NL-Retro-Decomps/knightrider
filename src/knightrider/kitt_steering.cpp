@@ -15,7 +15,7 @@ public:
 
 class CUnkRevCurve {
 public:
-    float Unk0x0042ab00() const; // sibling_shapes.cpp: a factor that depends on the speed of the engine
+    float Unk0x0042ab00() const; // sibling_shapes.cpp: a factor that depends on the speed of the car, as a part of its top speed
 };
 
 struct CUnkSteeringTick {

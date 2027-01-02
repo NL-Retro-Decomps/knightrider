@@ -3,7 +3,6 @@
 // names are ours.
 
 extern const float g_unk0x00613b5c; // -1.0f
-extern const float g_unk0x0060f610; // 0.2777778f, from km/h to m/s
 
 // A shift that is busy for a while (leaf_methods_nine.cpp).
 class CUnkSlide {
@@ -101,10 +100,10 @@ void CAutomaticGearboxStrategy::Unk0x004ff550(const float* p_time)
     int gears = data->m_gears;
     float shiftDown = data->m_shiftDown;
     float topSpeed = data->m_topSpeed;
-    topSpeed *= g_unk0x0060f610;
+    topSpeed /= 3.6f; // from km/h to m/s
     if (gear >= 2) {
         float wanted = car->m_speedWanted;
-        wanted *= g_unk0x0060f610;
+        wanted /= 3.6f;
         if (car->m_speed > wanted - 3.0f) {
             float throttle = (wanted - car->m_speed) / 3.0f * maxThrottle;
             if (throttle < 0.0f) {

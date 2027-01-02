@@ -20,7 +20,8 @@ bool Unk0x004c0d40(const DaviString& p_vehicle, int p_number, DaviString& p_temp
 {
     DaviString name = DaviString::Format("%s_%d.ini", p_vehicle.Text(), p_number);
     DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(name, "Vehicle");
-    IniSection* physics = CDaviIniFileSystem::OpenDefaultRaw(path)->FindSection("physics");
+    CDaviIniFile* file = CDaviIniFileSystem::OpenDefaultRaw(path);
+    IniSection* physics = file->FindSection("physics");
     if (!physics) {
         return false;
     }

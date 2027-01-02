@@ -6,8 +6,6 @@
 #include "davi_string.h"
 #include "ini_file.h"
 
-extern const float g_unk0x0060f610;
-
 // GLOBAL: KNIGHTRIDER 0x00631e50
 const char* g_unk0x00631e50 = "Target1";
 
@@ -38,7 +36,7 @@ bool CUnkHandbrake::Unk0x00519b90(CDaviIniFile* p_file)
         Unk0x004cbad0(category->Unk0x004dca10("DurationSecs", "0.3")->Unk0x004dd850().ToFloat(), 0.0f, 1.0f);
     float speed =
         Unk0x004cbad0(category->Unk0x004dca10("MinSpeedKmph", "30.0")->Unk0x004dd850().ToFloat(), 50.0f, 300.0f);
-    m_unk0x08 = speed * g_unk0x0060f610;
+    m_unk0x08 = speed / 3.6f;
     return created;
 }
 

@@ -9420,20 +9420,20 @@ void CUnkCurve::Unk0x004dee20()
 #pragma auto_inline(on)
 
 // Fills the curve with the keys given, or with two of its own.
-// Does not match yet: the original sets the two keys in another order.
 // FUNCTION: KNIGHTRIDER 0x004ca4c0
 void CUnkCurveOwner::Unk0x004ca4c0(int p_count, CUnkCurveKey* p_keys)
 {
     reinterpret_cast<CUnkPooled*>(m_curve)->Unk0x004df070();
     CUnkCurveKey keys[2];
+    CUnkCurveKey* from = p_keys; // found by trying: without the copy p_keys is read later
     keys[0].m_time = 1.0f;
     keys[0].m_value = 1.0f;
-    if (p_count < 2 || !p_keys) {
+    if (p_count < 2 || !from) {
         p_count = 2;
-        p_keys = keys;
+        from = keys;
     }
     for (int i = 0; i < p_count; i++) {
-        reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004df0c0(p_keys[i].m_time, p_keys[i].m_value);
+        reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004df0c0(from[i].m_time, from[i].m_value);
     }
     reinterpret_cast<CUnkCurve*>(m_curve)->Unk0x004dee20();
     reinterpret_cast<CUnkSixSet*>(m_curve)->Unk0x004dece0(0, 0x3f800000, 0, 0x3f800000, 1, 1);
@@ -10213,7 +10213,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004ce140
 void CUnkImpactReceiver::Unk0x004ce140(bool p_kind, int p_part, float p_amount)
 {
-    if (p_kind && m_topSpeed * 0.2777777910232544f > m_speed && m_touching >= m_wheelCount - 1) {
+    if (p_kind && m_topSpeed / 3.6f > m_speed && m_touching >= m_wheelCount - 1) {
         float speed = m_speed;
         if (speed < 0.0f) {
             speed = 0.0f;
