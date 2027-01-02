@@ -66,7 +66,7 @@ void CUnkButtonForm::Unk0x0041b210()
 // FUNCTION: KNIGHTRIDER 0x0041b920
 void CUnkButtonForm::Unk0x0041b920()
 {
-    CallList(0x190)->Add(new CDaviMenuEvent(this, &CUnkButtonForm::On0x0041b9c0));
+    CallList(0x190)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x0041b9c0));
     CallList(0x178)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x0041bdd0));
     CallList(0x184)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x0041bf00));
     Unk0x8c(1);
@@ -99,7 +99,7 @@ void CUnkButtonForm::Unk0x005405a0()
 // FUNCTION: KNIGHTRIDER 0x005414c0
 void CUnkButtonForm::Unk0x005414c0()
 {
-    CallList(0x190)->Add(new CDaviMenuEvent(this, &CUnkButtonForm::On0x00541570));
+    CallList(0x190)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x00541570));
     CallList(0x178)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x00541780));
     CallList(0x184)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
     Unk0x0053e5c0(0);
@@ -214,7 +214,7 @@ void CUnkButtonForm::Unk0x00548120()
     CallList(0x178)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x00541780));
     CallList(0x184)->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x00544d30));
     reinterpret_cast<CUnkCallList*>(reinterpret_cast<char*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4))) + 0x428)
-        ->Add(new CDaviMenuEvent(this, &CUnkButtonForm::On0x005483b0));
+        ->Add(new CDaviMenuEvent(this, (ButtonHandler) &CUnkButtonForm::On0x005483b0));
     reinterpret_cast<CUnkMissionChoice*>(this)->m_unk0x2cc =
         reinterpret_cast<CUnkMissionSlider*>(CastControl(reinterpret_cast<CUnkTypeRecord*>(&g_unk0x0065aa20), Control(0x4a4)))
             ->Value();
