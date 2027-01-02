@@ -46,7 +46,7 @@ class CDaviLzssCodec : public CDaviCodec {
 public:
     CDaviLzssCodec();
     virtual ~CDaviLzssCodec();
-    int Unk0x004e1d40(char* p_to, const char* p_from, int p_size);
+    int Unk0x004e1d40(char* p_to, const char* p_from, int p_size); // packed_bytes_reading.cpp
 
     int m_unk0x04;
     bool m_unk0x08;
@@ -55,12 +55,6 @@ public:
 // FUNCTION: KNIGHTRIDER 0x004e18c0
 CDaviLzssCodec::CDaviLzssCodec() : m_unk0x04(0x400), m_unk0x08(false)
 {
-}
-
-// STUB: KNIGHTRIDER 0x004e1d40
-int CDaviLzssCodec::Unk0x004e1d40(char* p_to, const char* p_from, int p_size)
-{
-    return 0;
 }
 
 // The deleting destructor has it put in place.

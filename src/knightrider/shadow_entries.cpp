@@ -99,40 +99,6 @@ struct CUnkShadowHolder {
     CDaviRCPtr<CUnkEntryUser> m_user;
 };
 
-class CUnkShadowHolders {
-public:
-    void Unk0x004ab780(CUnkEntryUsed* p_used);
-
-    char m_unk0x00[0x30];
-    DaviArray<CUnkShadowHolder> m_holders; // 0x30
-};
-
-// Does not match yet: registers, and the row is emptied by other code.
-// FUNCTION: KNIGHTRIDER 0x004ab780
-void CUnkShadowHolders::Unk0x004ab780(CUnkEntryUsed* p_used)
-{
-    int i;
-    for (i = 0; i < m_holders.Count(); i++) {
-        if (m_holders[i].Used() == p_used) {
-            break;
-        }
-    }
-    if (i < m_holders.Count()) {
-        m_holders.Remove(i, 1);
-    }
-}
-
-// Does not match yet: other calls are put in place.
-// TEMPLATE: KNIGHTRIDER 0x004a8df0
-// DaviArray<CUnkShadowHolder>::Remove
-
-void Unk0x004a8df0(DaviArray<CUnkShadowHolder>& p_row, int p_index, int p_count)
-{
-    p_row.Remove(p_index, p_count);
-}
-
-template class DaviArray<CUnkShadowHolder>;
-
 // VTABLE: KNIGHTRIDER 0x00612a04
 class CUnkShadowedPoint {
 public:
