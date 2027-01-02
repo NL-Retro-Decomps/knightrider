@@ -46,6 +46,8 @@ The build needs self-hosted runners, labelled `knightrider` (pull requests), `kn
 | `AUTO_APPROVE_USERS` | whose pull requests are approved automatically once `guard` passes |
 | `PROGRESS_URL` | where the website takes reports, `https://knightrider.retrodecomps.nl/api/ingest`. Without it nothing is sent |
 
+The steps of the build and of `guard` are shared with our other games. They are in [NL-Retro-Decomps/.github](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/CI.md), and the workflows here name the commit they use. Change them there.
+
 Automatic approval also needs the secrets `APPROVER_APP_CLIENT_ID` and `APPROVER_APP_KEY` of the project's GitHub App.
 
 The website also needs the secret `PROGRESS_TOKEN`, the same value as the site's ingest token. `tools/publish_progress.py` sends the progress after every build of `main`; `--print` shows what it sends.
