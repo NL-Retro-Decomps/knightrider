@@ -14,25 +14,21 @@ name: Build and compare
 #
 # The merge queue (merge_group) builds main with the queued pull requests merged
 # in, several at once, each on top of the ones before it. It can hold code from
-# forks, so it is treated like a fork: the scripts of the queue's base (main, or
-# the entry before it, whose changes outside src/ a maintainer has reviewed) and
-# only src/ from the queue commit. GitHub does take this
-# workflow file from the queue commit; CODEOWNERS makes a maintainer review any
-# change to .github/ before a pull request can enter the queue.
+# forks, so an entry is treated like a fork, unless it is exactly one branch of this
+# repository merged into the queue's base: source can need a compiler option that
+# only its own tools have. GitHub does take this workflow file from the queue
+# commit; CODEOWNERS makes a maintainer review any change to .github/ before a
+# pull request can enter the queue.
 #
 # The runners on the server have a label for what they build, so contributors'
 # pull requests never hold up the queue: `knightrider` for pull requests,
 # `knightrider-queue` for the merge queue and `knightrider-main` for main. Main has
 # a single runner, so its builds finish in order.
 #
-# Work CI can leave out (tools/ci_changes.py says what a change can affect):
-#  - A pull request or queue entry that changes no build input (the website,
-#    docs) passes at once, without a build.
-#  - A build of main doesn't build again what the merge queue just built: the
-#    queue entry's commit is the commit main moves to, so its report is main's.
-#    It builds when the pull request changed the tools (the queue builds with
-#    main's tools) or when there is no such report; without build inputs changed
-#    since the previous build of main, it takes that build's report.
+# The steps are shared by our games: actions/build in NL-Retro-Decomps/.github, where
+# docs/CI.md says how to change them. They leave out what they can: a change of only
+# documentation passes without a build, and main takes the report of the merge queue's
+# build of the same commit (tools/ci_changes.py says what a change can affect).
 
 on:
   push:
@@ -51,9 +47,8 @@ concurrency:
   group: build-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 
-# Actions are pinned to a commit, not a tag: a tag can be moved to other code,
-# and this job runs on the project's own server. Dependabot proposes updates
-# once a month (.github/dependabot.yml): it changes the hash and the comment.
+# Actions are pinned to a commit, not a tag or branch: those can be moved to other code,
+# and this job runs on the project's own server.
 
 jobs:
   build:
@@ -61,220 +56,10 @@ jobs:
     runs-on: ${{ github.event_name == 'pull_request_target' && fromJSON('["self-hosted", "linux", "knightrider"]') || github.event_name == 'merge_group' && fromJSON('["self-hosted", "linux", "knightrider-queue"]') || fromJSON('["self-hosted", "linux", "knightrider-main"]') }}
     timeout-minutes: 30
     steps:
-      # Temporary files go to the runner's own temp folder (cleaned after every
-      # job), not /tmp: the runner services have a private /tmp, which can vanish
-      # under a running service (gh run download then fails to create its zip).
-      - name: Use the runner's temp folder
-        run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
-
-      # The scripts that run on the server are always main's: the pushed commit
-      # for a push, the queue's base for the merge queue, and main as it is now
-      # for a pull request. Not pull_request.base.sha: GitHub can keep that at
-      # the main of the day the pull request was opened, and with those older
-      # tools the comparison with today's main shows regressions that are not
-      # the pull request's (#1119).
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: NL-Retro-Decomps/.github/actions/build@aad541518122312ddc3a423116c6374cff6e5112
         with:
-          ref: ${{ github.event_name == 'pull_request_target' && 'main' || github.event.merge_group.base_sha || github.sha }}
-          persist-credentials: false
-
-      - name: Check out the pull request
-        if: github.event_name == 'pull_request_target'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-          path: .pr
-          persist-credentials: false
-          # checkout refuses fork code in pull_request_target unless asked. It is
-          # safe here because nothing from .pr runs on the server: the next step
-          # copies only src/ out of it (from a fork), and src/ is only compiled,
-          # in a container without network, by main's scripts. The token the
-          # later steps use is read-only, and no secret reaches a pull request run.
-          allow-unsafe-pr-checkout: true
-
-      - name: Check out the merge queue commit
-        if: github.event_name == 'merge_group'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.merge_group.head_sha }}
-          path: .pr
-          persist-credentials: false
-
-      # The commit of main that this was built on, for the regression check. The test
-      # merge of a pull request has it as its first parent. The checkout is shallow, so
-      # HEAD^1 does not exist here; the commit itself still names its parents.
-      - name: Which main this is built on
-        id: base
-        if: github.event_name == 'pull_request_target' || github.event_name == 'merge_group'
-        env:
-          QUEUE_BASE: ${{ github.event.merge_group.base_sha }}
-        run: |
-          sha=${QUEUE_BASE:-$(git -C .pr cat-file commit HEAD | sed -n '/^$/q; s/^parent //p' | head -n 1)}
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "Built on ${sha:-an unknown commit}"
-
-      - name: Take the pull request's changes
-        if: github.event_name == 'pull_request_target' || github.event_name == 'merge_group'
-        env:
-          # The merge queue counts as a fork: it can hold fork code.
-          SAME_REPO: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository }}
-        run: |
-          if [ "$SAME_REPO" = true ]; then
-            # A branch of this repository: everything, including the tools.
-            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .pr -exec rm -rf {} +
-            (cd .pr && tar --exclude=./.git -cf - .) | tar -xf -
-          else
-            # A fork or the merge queue: only regular files under src/, no links out of it.
-            rm -rf src
-            (cd .pr && find src -type f -print0 | tar --null -T - -cf -) | tar -xf -
-          fi
-          rm -rf .pr
-
-      # The changed files' names come from the GitHub API, so the checkouts above
-      # can stay shallow. An answer cut off at 300 files (compare) means "build".
-      - name: What changed
-        id: changes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
-          BASE: ${{ github.event.merge_group.base_sha || github.event.before }}
-          HEAD: ${{ github.event.merge_group.head_sha || github.sha }}
-        run: |
-          if [ "$EVENT" = pull_request_target ]; then
-            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename' > changed.txt || : > changed.txt
-          else
-            gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$HEAD" \
-              --jq 'if (.files | length) >= 300 then empty else .files[].filename end' > changed.txt || : > changed.txt
-          fi
-          echo "build=$(python3 -I tools/ci_changes.py < changed.txt)" >> "$GITHUB_OUTPUT"
-          echo "tools=$(python3 -I tools/ci_changes.py --outside-src < changed.txt)" >> "$GITHUB_OUTPUT"
-          echo "$(wc -l < changed.txt) files changed; build inputs: $(python3 -I tools/ci_changes.py < changed.txt), outside src/: $(python3 -I tools/ci_changes.py --outside-src < changed.txt)"
-          rm changed.txt
-
-      - name: Nothing to build
-        if: github.event_name != 'push' && steps.changes.outputs.build == 'skip'
-        run: echo "This change touches no build input (website, docs), so it needs no build." >> "$GITHUB_STEP_SUMMARY"
-
-      # main: the merge queue built this very commit (with main's tools, which the
-      # pull request didn't change), or nothing that is built changed since the
-      # previous build of main. Either run's report is this commit's.
-      - name: Take the report of the build that already ran
-        id: reuse
-        if: github.event_name == 'push' && steps.changes.outputs.tools == 'skip'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUILT: ${{ steps.changes.outputs.build }}
-          BEFORE: ${{ github.event.before }}
-        run: |
-          if [ "$BUILT" = build ]; then
-            run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --event merge_group \
-                     --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          else
-            run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --branch main --event push \
-                     --commit "$BEFORE" --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-          fi
-          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name reccmp-report --dir build; then
-            echo "reused=true" >> "$GITHUB_OUTPUT"
-            echo "Report taken from run $run_id (${{ github.server_url }}/$GITHUB_REPOSITORY/actions/runs/$run_id): it built this code already." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "No report to take over (run '${run_id}'): building."
-            rm -rf build
-          fi
-
-      - name: Check sources
-        if: steps.changes.outputs.build == 'build' && steps.reuse.outputs.reused != 'true' || github.event_name == 'push' && steps.reuse.outputs.reused != 'true'
-        run: tools/lint.sh
-
-      - name: Build and compare
-        if: steps.changes.outputs.build == 'build' && steps.reuse.outputs.reused != 'true' || github.event_name == 'push' && steps.reuse.outputs.reused != 'true'
-        env:
-          TOOLCHAIN: ${{ vars.KNIGHTRIDER_TOOLCHAIN }}
-          ORIG: ${{ vars.KNIGHTRIDER_ORIG }}
-          DOCKER_NETWORK: none
-        run: docker/run.sh tools/check.sh
-
-      - name: Check for regressions against main
-        if: (github.event_name == 'pull_request_target' || github.event_name == 'merge_group') && steps.changes.outputs.build == 'build'
-        # bash (not the default shell) adds pipefail, so a regression fails the step through tee.
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ steps.base.outputs.sha }}
-          EVENT: ${{ github.event_name }}
-        # The baseline is the report of the main this was built on, not of the newest
-        # main: what another pull request matched in the meantime would look removed
-        # here. The merge queue checks again on the main that it merges into.
-        # That report comes from the push to main or, when that build is not ready or
-        # the queue stacked pull requests, from the merge queue's build of the same commit.
-        # In the queue that build can still be running. Wait for it: an older report lacks
-        # what the entry before this one matched, and losing that again would go unnoticed.
-        # A commit without a report (only documentation) is the same as the one before it.
-        # Without any of these, the newest build of main counts.
-        # Never a pull_request_target run: it can also be listed under main, and its
-        # report comes from the pull request.
-        run: |
-          # Download the report of the newest successful run that fits. Fails when there is
-          # none: a merge queue run of only documentation succeeds without a report.
-          baseline() {
-            local run_id
-            run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --status success --limit 1 \
-                     --json databaseId --jq '.[0].databaseId // empty' "$@")
-            [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name reccmp-report --dir baseline
-          }
-          # Wait until the queue has built this commit, 15 minutes at most.
-          queue_done() {
-            local status try
-            for try in $(seq 90); do
-              status=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --event merge_group \
-                       --commit "$1" --limit 1 --json status --jq '.[0].status // empty')
-              if [ -z "$status" ] || [ "$status" = completed ]; then return 0; fi
-              if [ "$try" = 1 ]; then echo "Waiting for the queue's build of $1."; fi
-              sleep 10
-            done
-            echo "::error::The queue's build of $1 is not ready, so there is nothing to compare with. Run this job again."
-            exit 1
-          }
-          # The report of the commit this was built on, or of the last one before it that has one.
-          report_of_base() {
-            local sha=$BASE try
-            for try in 1 2 3 4 5; do
-              [ -n "$sha" ] || return 1
-              if [ "$EVENT" = merge_group ]; then queue_done "$sha"; fi
-              if baseline --event push --branch main --commit "$sha" ||
-                 baseline --event merge_group --commit "$sha"; then used=$sha; return 0; fi
-              sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.parents[0].sha // empty') || return 1
-            done
-            return 1
-          }
-          if report_of_base; then
-            echo "Compared with main at $used. This was built on ${BASE}." | tee -a "$GITHUB_STEP_SUMMARY"
-          elif baseline --event push --branch main; then
-            echo "Compared with the newest build of main: no report of ${BASE:-the commit this was built on}." | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::error::No report of main could be downloaded, so nothing was compared. Run this job again."
-            exit 1
-          fi
-          python3 -I tools/regressions.py baseline/progress.json build/progress.json | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Summary
-        if: hashFiles('build/progress.json') != ''
-        run: |
-          python3 -I - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          p = json.load(open('build/progress.json'))
-          print('| Program | Functions that match | Bytes |\n|---|---|---|')
-          for v in p['programs'].values():
-              print(f"| {v['file']} | {v['matched_functions']} of {v['functions']} | {100 * v['matched_bytes'] / v['bytes']:.2f}% |")
-          PY
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: hashFiles('build/progress.json') != ''
-        with:
-          name: reccmp-report
-          path: |
-            build/progress.json
-          retention-days: 90
+          toolchain: ${{ vars.KNIGHTRIDER_TOOLCHAIN }}
+          orig: ${{ vars.KNIGHTRIDER_ORIG }}
 
       # For the website. Without the variable nothing is sent.
       - name: Publish progress to the website
