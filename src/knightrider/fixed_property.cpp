@@ -5,6 +5,11 @@
 
 #include <string.h>
 
+inline int CompareNoCase(const DaviString& p_text, const char* p_other)
+{
+    return _strcmpi(p_text.Text(), p_other);
+}
+
 // The rows grow here: through DaviArray's own Add the compiler does not inline the growing.
 class CUnkIntRow : public DaviArray<int> {
 public:
@@ -59,6 +64,10 @@ public:
 // GLOBAL: KNIGHTRIDER 0x00636c18
 // g_unk0x00636c18
 const char* g_unk0x00636c18 = "Empty";
+
+// GLOBAL: KNIGHTRIDER 0x00636c1c
+// g_unk0x00636c1c
+const char* g_unk0x00636c1c = "Empty";
 
 extern DaviString g_unk0x00659628;
 
@@ -122,13 +131,12 @@ int CFixedPropIntList::Unk0x0043f280(int p_index)
     return m_unk0x0c[p_index];
 }
 
-// Does not match yet: two argument loads go through other registers.
 // FUNCTION: KNIGHTRIDER 0x0043f290
 void CFixedPropIntList::Load(CDaviSettingCategory* p_category)
 {
     DaviString value =
         p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), g_unk0x00636c18)->Unk0x004dd930(0);
-    if (_strcmpi(value.Text(), g_unk0x00636c18) != 0 && _strcmpi(value.Text(), "") != 0) {
+    if (CompareNoCase(value, g_unk0x00636c18) != 0 && CompareNoCase(value, "") != 0) {
         unsigned int count = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd910();
         for (unsigned int i = 0; i < count; i++) {
             int item = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd930(i).ToInt();
@@ -153,16 +161,15 @@ float CFixedPropFloatList::Unk0x0043f4d0(int p_index)
     return m_unk0x0c[p_index];
 }
 
-// Does not match yet: two argument loads go through other registers.
 // FUNCTION: KNIGHTRIDER 0x0043f4e0
 void CFixedPropFloatList::Load(CDaviSettingCategory* p_category)
 {
     DaviString value =
-        p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), g_unk0x00636c18)->Unk0x004dd930(0);
-    if (_strcmpi(value.Text(), g_unk0x00636c18) != 0 && _strcmpi(value.Text(), "") != 0) {
-        unsigned int count = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0.0")->Unk0x004dd910();
+        p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), g_unk0x00636c1c)->Unk0x004dd930(0);
+    if (CompareNoCase(value, g_unk0x00636c1c) != 0 && CompareNoCase(value, "") != 0) {
+        unsigned int count = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd910();
         for (unsigned int i = 0; i < count; i++) {
-            float item = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0.0")->Unk0x004dd930(i).ToFloat();
+            float item = p_category->Unk0x004dca10(Unk0x0043fcb0()->Text(), "0")->Unk0x004dd930(i).ToFloat();
             static_cast<CUnkFloatRow&>(m_unk0x0c).Push(item);
         }
         return;

@@ -64,26 +64,21 @@ public:
     CDaviRCPtr<CDaviObjectRefProp> Unk0x004da710(); // object_ref_prop.cpp
 };
 
-typedef CDaviRCPtr<CFixedProperty> (CDaviObjectWithRefProp::*CUnkGetRef)();
-
 struct CUnkCarPtr {
-    CUnkCarPtr(CDaviObjectWithRefProp* p_object)
-        : m_ref((p_object->*reinterpret_cast<CUnkGetRef>(&CDaviObjectWithRefProp::Unk0x004da710))())
-    {
-    }
     __forceinline ~CUnkCarPtr()
     {
         if (m_ref.m_object && m_ref.m_object->m_object) {
             CUnkHeldCar* object = m_ref.m_object->m_object;
-            int others = reinterpret_cast<CLeaf0x00401c60*>(object)->Unk0x00401c60();
-            if (others == 1) {
-                object->Delete(others);
+            if (reinterpret_cast<CLeaf0x00401c60*>(object)->Unk0x00401c60() == 1) {
+                object->Delete(1);
             }
         }
     }
 
     CDaviRCPtr<CFixedProperty> m_ref;
 };
+
+typedef CUnkCarPtr (CDaviObjectWithRefProp::*CUnkGetRef)();
 
 class CVehicle {
 public:
@@ -113,9 +108,19 @@ struct CUnkDriverSlot {
     CVehicleDriver* m_driver; // 0x08
 };
 
+// The pointer to a driver, through what stands for it.
+struct CUnkDriverRef {
+    CVehicleDriver* Object() const { return m_slot->m_driver; }
+    CVehicleDriver* Get() const { return !m_slot ? 0 : Object(); }
+
+    CUnkDriverSlot* m_slot; // 0x00
+};
+
 struct CUnkDriverList {
+    const CUnkDriverRef& First() const { return m_first[0]; }
+
     char m_unk0x00[0x8c];
-    CUnkDriverSlot** m_first; // 0x8c
+    CUnkDriverRef* m_first; // 0x8c
 };
 
 struct CUnkCameraContext {
@@ -143,46 +148,58 @@ public:
 CameraTargetState* CDaviCameraPropertyStatic::Unk0x004076e0(void* p_context)
     {
     if (!m_car.m_object || !m_car.m_object->m_object) {
-        CUnkDriverSlot* slot = *static_cast<CUnkCameraContext*>(p_context)->m_drivers->m_first;
-        CHumanVehicleDriver* driver = dynamic_cast<CHumanVehicleDriver*>(slot ? slot->m_driver : 0);
+        CHumanVehicleDriver* driver
+            = dynamic_cast<CHumanVehicleDriver*>(static_cast<CUnkCameraContext*>(p_context)->m_drivers->First().Get());
         CKittVehicle* kitt = dynamic_cast<CKittVehicle*>(driver->m_car->m_vehicle);
         if (!kitt) {
-            if (m_car.m_object) {
-                if (--m_car.m_object->m_refs == 0) {
-                    m_car.m_object->DeleteThis();
+            CFixedProperty* car = m_car.m_object;
+            if (car) {
+                if (--car->m_refs == 0) {
+                    car->DeleteThis();
                 }
             }
             m_car.m_object = 0;
         }
         else {
-            CDaviRCPtr<CFixedProperty> found(CUnkCarPtr(reinterpret_cast<CDaviObjectWithRefProp*>(kitt)).m_ref);
+            CDaviRCPtr<CFixedProperty> found((reinterpret_cast<CDaviObjectWithRefProp*>(kitt)
+                                                  ->*reinterpret_cast<CUnkGetRef>(&CDaviObjectWithRefProp::Unk0x004da710))()
+                                                 .m_ref);
             m_car = found;
         }
     }
-    return m_car.m_object ? reinterpret_cast<CameraTargetState*>(m_car.m_object->m_object) : 0;
+    if (!m_car.m_object) {
+        return 0;
+    }
+    return reinterpret_cast<CameraTargetState*>(m_car.m_object->m_object);
 }
 
 // FUNCTION: KNIGHTRIDER 0x00406cb0
 CameraTargetState* CUnkCarCamera::Unk0x00406cb0(void* p_context)
     {
     if (!m_car.m_object || !m_car.m_object->m_object) {
-        CUnkDriverSlot* slot = *static_cast<CUnkCameraContext*>(p_context)->m_drivers->m_first;
-        CHumanVehicleDriver* driver = dynamic_cast<CHumanVehicleDriver*>(slot ? slot->m_driver : 0);
+        CHumanVehicleDriver* driver
+            = dynamic_cast<CHumanVehicleDriver*>(static_cast<CUnkCameraContext*>(p_context)->m_drivers->First().Get());
         CKittVehicle* kitt = dynamic_cast<CKittVehicle*>(driver->m_car->m_vehicle);
         if (!kitt) {
-            if (m_car.m_object) {
-                if (--m_car.m_object->m_refs == 0) {
-                    m_car.m_object->DeleteThis();
+            CFixedProperty* car = m_car.m_object;
+            if (car) {
+                if (--car->m_refs == 0) {
+                    car->DeleteThis();
                 }
             }
             m_car.m_object = 0;
         }
         else {
-            CDaviRCPtr<CFixedProperty> found(CUnkCarPtr(reinterpret_cast<CDaviObjectWithRefProp*>(kitt)).m_ref);
+            CDaviRCPtr<CFixedProperty> found((reinterpret_cast<CDaviObjectWithRefProp*>(kitt)
+                                                  ->*reinterpret_cast<CUnkGetRef>(&CDaviObjectWithRefProp::Unk0x004da710))()
+                                                 .m_ref);
             m_car = found;
         }
     }
-    return m_car.m_object ? reinterpret_cast<CameraTargetState*>(m_car.m_object->m_object) : 0;
+    if (!m_car.m_object) {
+        return 0;
+    }
+    return reinterpret_cast<CameraTargetState*>(m_car.m_object->m_object);
 }
 
 class CDaviGameState;
