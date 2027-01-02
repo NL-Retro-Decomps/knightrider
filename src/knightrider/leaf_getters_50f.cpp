@@ -212,18 +212,19 @@ void CLeaf0x00420e00::Unk0x00420e00(const DaviString& p_unk) {
     else m_unk0x18 = p_unk;
 }
 
-class CUnk0x0043fd30 { // name guessed
+// A table of the game, which application_tables_making.cpp gives the name of its file. CFixedTable is the game's name.
+class CFixedTable {
 public:
-    void Unk0x0043fd30(const DaviString& p_value);
+    void Unk0x0043fd30(const DaviString& p_file);
 
     char m_unk0x00[0x1c];
-    DaviString m_unk0x1c; // name guessed
+    DaviString m_file; // 0x1c
 };
 
 // FUNCTION: KNIGHTRIDER 0x0043fd30
-void CUnk0x0043fd30::Unk0x0043fd30(const DaviString& p_value)
+void CFixedTable::Unk0x0043fd30(const DaviString& p_file)
 {
-    m_unk0x1c = p_value;
+    m_file = p_file;
 }
 
 class CUnk0x0052be00 { // name guessed
