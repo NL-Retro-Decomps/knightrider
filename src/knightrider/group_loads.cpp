@@ -173,7 +173,7 @@ public:
 
 class CUnkModelLoader {
 public:
-    CDaviRCPtr<CUnkFreedItem> Unk0x004896a0(const DaviString& p_path, int p_mode);
+    CDaviRCPtr<CUnkFreedItem> Unk0x004896a0(const DaviString& p_path, bool p_drop); // model_cache.cpp
 };
 
 // A node that takes a loaded model.
@@ -221,14 +221,6 @@ public:
     virtual void Unk0x9c(CUnkFreedItem* p_item, int p_index);
 };
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x004896a0
-CDaviRCPtr<CUnkFreedItem> CUnkModelLoader::Unk0x004896a0(const DaviString& p_path, int p_mode)
-{
-    return 0;
-}
-#pragma auto_inline(on)
-
 // Loads the file of a model and hands it to the node.
 // FUNCTION: KNIGHTRIDER 0x0051daf0
 bool Unk0x0051daf0(CUnkModelNode* p_node, const DaviString& p_name, CUnkModelLoader* p_loader)
@@ -240,7 +232,7 @@ bool Unk0x0051daf0(CUnkModelNode* p_node, const DaviString& p_name, CUnkModelLoa
     DaviString path = reinterpret_cast<CUnk0x004844c0*>(Unk0x00484500())->Unk0x004844c0(p_name, "MenuNif");
     CDaviRCPtr<CUnkFreedItem> model;
     if (p_loader) {
-        model = p_loader->Unk0x004896a0(path, 0);
+        model = p_loader->Unk0x004896a0(path, false);
     }
     else {
         model = Unk0x00489070(path);
