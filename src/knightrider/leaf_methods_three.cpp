@@ -4085,8 +4085,10 @@ bool CMenuSoundManager::Unk0x0053b750()
     return true;
 }
 
-class CListenerObject;
-extern CListenerObject g_listenerObject; // listener_object.cpp
+class CListenerObject {
+public:
+    static CListenerObject s_object; // listener_object.cpp
+};
 
 class CUnkOwnedThing {
 public:
@@ -4132,7 +4134,7 @@ public:
 void CUnkBodyUser::Unk0x004cc770()
 {
     m_body->Unk0x00449ec0(m_thing);
-    m_body->Unk0x00449f00(&g_listenerObject);
+    m_body->Unk0x00449f00(&CListenerObject::s_object);
     if (m_thing) {
         m_thing->Unk0x10(1);
         m_thing = 0;
@@ -9939,7 +9941,10 @@ struct CUnkSetting16 {
     int m_unk0x08[2];
 };
 
-extern CUnkSetting16 g_unk0x0065ad68[]; // small_tables.cpp
+class CUnkKeyTable {
+public:
+    static CUnkSetting16 s_keys[106]; // keyboard_keys.cpp
+};
 
 class CUnkCoronaFiller {
 public:
@@ -9955,9 +9960,9 @@ void CUnkCoronaFiller::Unk0x004c8820()
 {
     m_count = 0x6a;
     for (int i = 0; i < m_count; i++) {
-        reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c6540(g_unk0x0065ad68[i].m_key);
-        reinterpret_cast<CDaviRCPtr<CUnkNumberedA>&>(g_unk0x0065ad68[i].m_unk0x08[1]) =
-            reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c68b0(g_unk0x0065ad68[i].m_key);
+        reinterpret_cast<CUnkSettingAdder*>(this)->Unk0x004c6540(CUnkKeyTable::s_keys[i].m_key);
+        reinterpret_cast<CDaviRCPtr<CUnkNumberedA>&>(CUnkKeyTable::s_keys[i].m_unk0x08[1]) =
+            reinterpret_cast<CUnkRoundRobinOwner*>(this)->Unk0x004c68b0(CUnkKeyTable::s_keys[i].m_key);
     }
 }
 

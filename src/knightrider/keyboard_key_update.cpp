@@ -50,7 +50,10 @@ struct CUnkSetting16 {
     CUnkKeyPointer m_item; // 0x0c
 };
 
-extern CUnkSetting16 g_unk0x0065ad68[]; // small_tables.cpp
+class CUnkKeyTable {
+public:
+    static CUnkSetting16 s_keys[106]; // keyboard_keys.cpp
+};
 
 // The growth is written here as the original has it in place.
 template <>
@@ -82,7 +85,7 @@ void CDaviKeyboardDevice::Unk0x004c8920()
 {
     for (int i = 0; i < m_count; i++) {
         float value = 1.0f;
-        CUnkSetting16& key = g_unk0x0065ad68[i];
+        CUnkSetting16& key = CUnkKeyTable::s_keys[i];
         if (!(m_state[key.m_code] & 0x80)) {
             value = 0.0f;
         }

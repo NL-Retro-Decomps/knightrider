@@ -50,8 +50,7 @@ public:
 extern void(__stdcall* g_unk0x006adec0)(void*);
 #define IMPORT_CALL(type) (reinterpret_cast<type>(g_unk0x006adec0))
 
-// GLOBAL: KNIGHTRIDER 0x0065b408
-BYTE g_unk0x0065b408[0x100];
+extern BYTE g_unk0x0065b408[0x100]; // keyboard_keys.cpp
 
 class CUnkKeyboard {
 public:
@@ -61,13 +60,22 @@ public:
     bool m_shift; // 0x184
 };
 
-// Does not match yet, only because the static layout (0x0065b50c) does not pair.
+// The keyboard layout of the program, asked for once. Inlined. GUESSED NAME.
+// GLOBAL: KNIGHTRIDER 0x0065b50c
+// ?s_layout@?1??KeyboardLayout@@YAAAPAUHKL__@@XZ@4PAU2@A
+// GLOBAL: KNIGHTRIDER 0x0065b508
+// ??_B?1??KeyboardLayout@@YAAAPAUHKL__@@XZ@51
+inline HKL& KeyboardLayout()
+{
+    static HKL s_layout = IMPORT_CALL(HKL(__stdcall*)(DWORD))(0);
+    return s_layout;
+}
+
 // FUNCTION: KNIGHTRIDER 0x004c8bc0
 char CUnkKeyboard::Unk0x004c8bc0(int p_key)
 {
     WORD code = reinterpret_cast<CUnkSettingTable*>(this)->Unk0x004c8b80(p_key);
-    // GLOBAL: KNIGHTRIDER 0x0065b50c
-    static HKL s_layout = IMPORT_CALL(HKL(__stdcall*)(DWORD))(0);
+    HKL& layout = KeyboardLayout();
     if (m_shift) {
         g_unk0x0065b408[VK_SHIFT] = 0x80;
         IMPORT_CALL(BOOL(__stdcall*)(BYTE*))(g_unk0x0065b408);
@@ -75,9 +83,9 @@ char CUnkKeyboard::Unk0x004c8bc0(int p_key)
     if (!IMPORT_CALL(BOOL(__stdcall*)(BYTE*))(g_unk0x0065b408)) {
         return 0;
     }
-    UINT key = IMPORT_CALL(UINT(__stdcall*)(UINT, UINT, HKL))(code, 1, s_layout);
+    UINT key = IMPORT_CALL(UINT(__stdcall*)(UINT, UINT, HKL))(code, 1, layout);
     int character;
     int count = IMPORT_CALL(int(__stdcall*)(UINT, UINT, const BYTE*, LPWORD, UINT, HKL))(
-        key, code, g_unk0x0065b408, reinterpret_cast<LPWORD>(&character), 0, s_layout);
+        key, code, g_unk0x0065b408, reinterpret_cast<LPWORD>(&character), 0, layout);
     return count > 0 ? static_cast<char>(character) : static_cast<char>(0);
 }

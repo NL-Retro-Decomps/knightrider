@@ -260,9 +260,6 @@ float g_unk0x0065bcb4 = g_unk0x0060f548 * g_unk0x00614968;
 // GLOBAL: KNIGHTRIDER 0x0065bc88
 float g_unk0x0065bc88 = g_unk0x0061496c / 10.0f;
 
-// GLOBAL: KNIGHTRIDER 0x0065bc54
-float g_unk0x0065bc54 = g_unk0x0060f548 * g_unk0x0061496c;
-
 // GLOBAL: KNIGHTRIDER 0x0065bc94
 float g_unk0x0065bc94 = 1.0f / g_unk0x0061497c;
 

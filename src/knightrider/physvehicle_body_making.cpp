@@ -76,8 +76,10 @@ public:
     float m_v[4];
 };
 
-class CListenerObject;
-extern CListenerObject g_listenerObject; // listener_object.cpp
+class CListenerObject {
+public:
+    static CListenerObject s_object; // listener_object.cpp
+};
 
 class CUnkPhantomBody {
 public:
@@ -291,7 +293,7 @@ void CPhysicalObject::Unk0x004cc7e0(int p_unk0, int p_unk1)
     if (from->m_unk0xa9) {
         m_body->Unk0x0044b1f0();
     }
-    m_body->Unk0x00449ee0(&g_listenerObject);
+    m_body->Unk0x00449ee0(&CListenerObject::s_object);
     m_unk0x28 = from->m_unk0x5c;
     m_unk0xa8 = from->m_unk0xb4;
     m_unk0xac = from->m_unk0xb8;
