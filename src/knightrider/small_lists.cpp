@@ -96,10 +96,18 @@ struct CUnkFrame {
     CUnkVector3 m_fourth; // 0x24
 };
 
+// The number of a frame. Its constructor is in table_lookups.cpp.
+class CUnk0x004cbf90 {
+public:
+    CUnk0x004cbf90(void* p_value);
+
+    int m_index; // 0x00
+};
+
 class CUnkFrames {
 public:
     void Unk0x004d2ae0(CUnkVector3* p_fourth, CUnkVector3* p_first, CUnkVector3* p_second, CUnkVector3* p_third,
-        int p_index);
+        CUnk0x004cbf90 p_index);
 
     char m_unk0x00[0x28];
     CUnkFrame* m_frames; // 0x28
@@ -107,12 +115,13 @@ public:
 
 // FUNCTION: KNIGHTRIDER 0x004d2ae0
 void CUnkFrames::Unk0x004d2ae0(
-    CUnkVector3* p_fourth, CUnkVector3* p_first, CUnkVector3* p_second, CUnkVector3* p_third, int p_index)
+    CUnkVector3* p_fourth, CUnkVector3* p_first, CUnkVector3* p_second, CUnkVector3* p_third,
+    CUnk0x004cbf90 p_index)
 {
-    *p_first = m_frames[p_index].m_first;
-    *p_fourth = m_frames[p_index].m_fourth;
-    *p_third = m_frames[p_index].m_third;
-    *p_second = m_frames[p_index].m_second;
+    *p_first = m_frames[p_index.m_index].m_first;
+    *p_fourth = m_frames[p_index.m_index].m_fourth;
+    *p_third = m_frames[p_index.m_index].m_third;
+    *p_second = m_frames[p_index.m_index].m_second;
 }
 
 class CUnkCorners {

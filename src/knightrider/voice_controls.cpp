@@ -362,24 +362,14 @@ class CSndSource3d {
 public:
     void Unk0x004d4340(const CUnkTriple& p_value);
     void Unk0x004d43d0(const CUnkTriple& p_value);
-    void Unk0x004d3c50();
-    void Unk0x004d3fb0();
+    void Unk0x004d3c50(); // sound_source_placing.cpp
+    void Unk0x004d3fb0(); // sound_source_placing.cpp
 
     char m_unk0x00[0x4c];
     CUnkTriple m_unk0x4c;
     char m_unk0x58[0x70 - 0x58];
     CUnkTriple m_unk0x70;
 };
-
-// STUB: KNIGHTRIDER 0x004d3c50
-void CSndSource3d::Unk0x004d3c50()
-{
-}
-
-// STUB: KNIGHTRIDER 0x004d3fb0
-void CSndSource3d::Unk0x004d3fb0()
-{
-}
 
 // FUNCTION: KNIGHTRIDER 0x004d4340
 void CSndSource3d::Unk0x004d4340(const CUnkTriple& p_value)
