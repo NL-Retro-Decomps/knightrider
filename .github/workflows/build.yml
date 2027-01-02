@@ -13,15 +13,17 @@ name: Build and compare
 # write access) are built with all of their changes.
 #
 # The merge queue (merge_group) builds main with the queued pull requests merged
-# in. It can hold code from forks, so it is treated like a fork: main's scripts
-# (the queue's base) and only src/ from the queue commit. GitHub does take this
+# in, several at once, each on top of the ones before it. It can hold code from
+# forks, so it is treated like a fork: the scripts of the queue's base (main, or
+# the entry before it, whose changes outside src/ a maintainer has reviewed) and
+# only src/ from the queue commit. GitHub does take this
 # workflow file from the queue commit; CODEOWNERS makes a maintainer review any
 # change to .github/ before a pull request can enter the queue.
 #
-# Two runners on the server: pull requests build on the one labelled `knightrider`,
-# the merge queue and main on the one labelled `knightrider-main`, so contributors'
-# pull requests never hold up the queue. Main has a single runner, so its builds
-# finish in order.
+# The runners on the server have a label for what they build, so contributors'
+# pull requests never hold up the queue: `knightrider` for pull requests,
+# `knightrider-queue` for the merge queue and `knightrider-main` for main. Main has
+# a single runner, so its builds finish in order.
 #
 # Work CI can leave out (tools/ci_changes.py says what a change can affect):
 #  - A pull request or queue entry that changes no build input (the website,
@@ -56,7 +58,7 @@ concurrency:
 jobs:
   build:
     if: vars.KNIGHTRIDER_TOOLCHAIN != ''
-    runs-on: ${{ github.event_name == 'pull_request_target' && fromJSON('["self-hosted", "linux", "knightrider"]') || fromJSON('["self-hosted", "linux", "knightrider-main"]') }}
+    runs-on: ${{ github.event_name == 'pull_request_target' && fromJSON('["self-hosted", "linux", "knightrider"]') || github.event_name == 'merge_group' && fromJSON('["self-hosted", "linux", "knightrider-queue"]') || fromJSON('["self-hosted", "linux", "knightrider-main"]') }}
     timeout-minutes: 30
     steps:
       # Temporary files go to the runner's own temp folder (cleaned after every
@@ -199,12 +201,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ steps.base.outputs.sha }}
+          EVENT: ${{ github.event_name }}
         # The baseline is the report of the main this was built on, not of the newest
         # main: what another pull request matched in the meantime would look removed
         # here. The merge queue checks again on the main that it merges into.
         # That report comes from the push to main or, when that build is not ready or
         # the queue stacked pull requests, from the merge queue's build of the same commit.
-        # Without either, the newest build of main counts.
+        # In the queue that build can still be running. Wait for it: an older report lacks
+        # what the entry before this one matched, and losing that again would go unnoticed.
+        # A commit without a report (only documentation) is the same as the one before it.
+        # Without any of these, the newest build of main counts.
         # Never a pull_request_target run: it can also be listed under main, and its
         # report comes from the pull request.
         run: |
@@ -216,9 +222,33 @@ jobs:
                      --json databaseId --jq '.[0].databaseId // empty' "$@")
             [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name reccmp-report --dir baseline
           }
-          if [ -n "$BASE" ] && { baseline --event push --branch main --commit "$BASE" ||
-                                 baseline --event merge_group --commit "$BASE"; }; then
-            echo "Compared with main at $BASE, which this was built on." | tee -a "$GITHUB_STEP_SUMMARY"
+          # Wait until the queue has built this commit, 15 minutes at most.
+          queue_done() {
+            local status try
+            for try in $(seq 90); do
+              status=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow build.yml --event merge_group \
+                       --commit "$1" --limit 1 --json status --jq '.[0].status // empty')
+              if [ -z "$status" ] || [ "$status" = completed ]; then return 0; fi
+              if [ "$try" = 1 ]; then echo "Waiting for the queue's build of $1."; fi
+              sleep 10
+            done
+            echo "::error::The queue's build of $1 is not ready, so there is nothing to compare with. Run this job again."
+            exit 1
+          }
+          # The report of the commit this was built on, or of the last one before it that has one.
+          report_of_base() {
+            local sha=$BASE try
+            for try in 1 2 3 4 5; do
+              [ -n "$sha" ] || return 1
+              if [ "$EVENT" = merge_group ]; then queue_done "$sha"; fi
+              if baseline --event push --branch main --commit "$sha" ||
+                 baseline --event merge_group --commit "$sha"; then used=$sha; return 0; fi
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '.parents[0].sha // empty') || return 1
+            done
+            return 1
+          }
+          if report_of_base; then
+            echo "Compared with main at $used. This was built on ${BASE}." | tee -a "$GITHUB_STEP_SUMMARY"
           elif baseline --event push --branch main; then
             echo "Compared with the newest build of main: no report of ${BASE:-the commit this was built on}." | tee -a "$GITHUB_STEP_SUMMARY"
           else
