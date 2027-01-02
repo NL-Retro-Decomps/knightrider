@@ -62,6 +62,22 @@ It groups the functions that are written and do not match yet, to find the ones 
 - **Only the stack or a jump differs:** that is a real difference, such as another variable. With other registers it mostly follows from them.
 - **Many with the same score:** look at the compiler options and at `reccmp` itself. In Vakantie Racer, 72 functions stood at 85.7% because `reccmp` did not pair a small function they all used. One fix there gave 144 matches.
 
+## Fragile functions
+
+```sh
+python3 -I tools/fragile.py                 # which fragile functions your changes reach
+```
+
+A few functions match, but stop matching when a file they include only gets a new declaration, such as a class that nothing in them uses (CONFIRMED by adding such declarations to every file). `data/fragile.txt` lists them. A pull request that changes such a file gets a comment, and when the build says that one got worse, it adds `(fragile: ...)`.
+
+When that happens, look at your new declarations, not at the function. In Vakantie Racer this helped:
+
+- a header of its own for a new class, so that fewer files include it
+- a function outside the class in place of a new member
+- merging in another order, when two pull requests only fail together
+
+The list comes from `python3 -I tools/fragile.py --measure`, and only has what its experiments found: a function that is not in it can be fragile too. A maintainer runs it again now and then.
+
 ## What the build and the other checks report
 
 - **`N unresolved externals`.** The linker found calls to functions that nobody has written yet, such as `WinMain` and the constructors of `NiFile` and `PackedText`. The number goes up and down as the work goes on. It is not an error.

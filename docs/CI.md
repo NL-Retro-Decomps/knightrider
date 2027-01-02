@@ -15,7 +15,7 @@ A pull request that only changes documentation passes without a build. Everythin
 
 A second check, `guard`, looks at the list of changed files. Contributors can change `src/`, `docs/` and `data/knightrider_names.txt`, and cannot delete or rename files. Ask a maintainer when you need more.
 
-A third, `notice`, writes a comment when you touch what someone else has [claimed](CLAIMS.md). It never blocks a pull request.
+A third, `notice`, writes a comment when you touch what someone else has [claimed](CLAIMS.md). It writes another one when you change a file that a [fragile function](MATCHING.md#fragile-functions) is in, or includes. It never blocks a pull request.
 
 The first time, a maintainer may have to start the checks for you. "Waiting for approval" is not an error.
 
