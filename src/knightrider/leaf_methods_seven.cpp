@@ -14,24 +14,20 @@ public:
     CAppCameraPropertyStaticSuperPursuitMode();
     virtual ~CAppCameraPropertyStaticSuperPursuitMode();
 
-    int m_unk0x0c;
+    // Counted pointers: the destructor releases them (0x004057b0, held_member_destructors.cpp). The one at 0x0c also deletes
+    // the object behind it when nothing else uses that: CUnkHeldRef there.
+    CDaviRCPtr<CDaviRC> m_unk0x0c;
     float m_unk0x10;
     float m_unk0x14;
     float m_unk0x18;
     float m_unk0x1c;
-    int m_unk0x20;
+    CDaviRCPtr<CDaviRC> m_unk0x20;
 };
 
 // FUNCTION: KNIGHTRIDER 0x00405730
 CAppCameraPropertyStaticSuperPursuitMode::CAppCameraPropertyStaticSuperPursuitMode()
-    : CDaviCameraPropertyStatic("")
+    : CDaviCameraPropertyStatic(""), m_unk0x10(80.0f), m_unk0x14(40.0f), m_unk0x18(130.0f), m_unk0x1c(0.3f)
 {
-    m_unk0x0c = 0;
-    m_unk0x10 = 80.0f;
-    m_unk0x14 = 40.0f;
-    m_unk0x18 = 130.0f;
-    m_unk0x1c = 0.3f;
-    m_unk0x20 = 0;
 }
 
 // GLOBAL: KNIGHTRIDER 0x00659394
@@ -93,23 +89,21 @@ public:
     CAppCameraPropertyStaticTargetView();
     virtual ~CAppCameraPropertyStaticTargetView();
 
-    int m_unk0x0c[7];
+    // Counted pointers and a row of them: the destructor releases them (0x00407560, camera_row_destructors.cpp). The one at
+    // 0x0c also deletes the object behind it when nothing else uses that: CUnkViewRef there.
+    CDaviRCPtr<CDaviRC> m_unk0x0c;
+    CDaviRCPtr<CDaviRC> m_unk0x10;
+    DaviArray<void*> m_unk0x14;
+    CDaviRCPtr<CDaviRC> m_unk0x20;
+    CDaviRCPtr<CDaviRC> m_unk0x24;
     int m_unk0x28;
     float m_unk0x2c;
 };
 
 // FUNCTION: KNIGHTRIDER 0x004074e0
-CAppCameraPropertyStaticTargetView::CAppCameraPropertyStaticTargetView() : CDaviCameraPropertyStatic("")
+CAppCameraPropertyStaticTargetView::CAppCameraPropertyStaticTargetView()
+    : CDaviCameraPropertyStatic(""), m_unk0x28(-1), m_unk0x2c(1.0f)
 {
-    m_unk0x0c[0] = 0;
-    m_unk0x0c[1] = 0;
-    m_unk0x0c[2] = 0;
-    m_unk0x0c[3] = 0;
-    m_unk0x0c[4] = 0;
-    m_unk0x0c[5] = 0;
-    m_unk0x0c[6] = 0;
-    m_unk0x28 = -1;
-    m_unk0x2c = 1.0f;
     g_unk0x00659394 = false;
 }
 

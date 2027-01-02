@@ -82,6 +82,20 @@ public:
     }
 };
 
+// A pointer that deletes the object behind it when only this pointer and the object's own reference are left, and then
+// releases. LIKELY the game's CDaviObjectPtr (batched_deleting_destructors_two.cpp has the same).
+class CUnkHeldPtr {
+public:
+    ~CUnkHeldPtr()
+    {
+        if (m_held.Get()) {
+            m_held->LetGo();
+        }
+    }
+
+    CDaviRCPtr<CUnkHeld> m_held;
+};
+
 // VTABLE: KNIGHTRIDER 0x0060fca4
 class CRecordedVehicle : public CKittVehicle {
 public:
@@ -125,7 +139,7 @@ public:
     virtual ~CAppCameraPropertyStaticDisableKitt();
 
     char m_unk0x04[8];
-    CDaviRCPtr<CUnkHeld> m_unk0x0c;
+    CUnkHeldPtr m_unk0x0c;
 };
 
 // VTABLE: KNIGHTRIDER 0x0060ee40
@@ -134,7 +148,7 @@ public:
     virtual ~CDaviCameraPropertyDynamicFollow();
 
     char m_unk0x04[8];
-    CDaviRCPtr<CUnkHeld> m_unk0x0c;
+    CUnkHeldPtr m_unk0x0c;
 };
 
 #pragma auto_inline(off) // keep this STUB out of line so the caller still calls it
@@ -262,15 +276,9 @@ CDaviGameObjectSPOSimWait::~CDaviGameObjectSPOSimWait()
 // FUNCTION: KNIGHTRIDER 0x00438df0
 CAppCameraPropertyStaticDisableKitt::~CAppCameraPropertyStaticDisableKitt()
 {
-    if (m_unk0x0c.Get()) {
-        m_unk0x0c->LetGo();
-    }
 }
 
 // FUNCTION: KNIGHTRIDER 0x0041e510
 CDaviCameraPropertyDynamicFollow::~CDaviCameraPropertyDynamicFollow()
 {
-    if (m_unk0x0c.Get()) {
-        m_unk0x0c->LetGo();
-    }
 }
