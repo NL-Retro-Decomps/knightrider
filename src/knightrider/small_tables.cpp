@@ -194,7 +194,10 @@ struct CUnkSetting16 {
     int m_unk0x08[2];
 };
 
-extern CUnkSetting16 g_unk0x0065ad68[]; // keyboard_keys.cpp
+class CUnkKeyTable {
+public:
+    static CUnkSetting16 s_keys[106]; // keyboard_keys.cpp
+};
 
 class CUnkSettingTable {
 public:
@@ -208,8 +211,8 @@ public:
 bool CUnkSettingTable::Unk0x004c8b80(int p_key)
 {
     for (int i = 0; i < m_count; i++) {
-        if (g_unk0x0065ad68[i].m_key == p_key) {
-            return g_unk0x0065ad68[i].m_value;
+        if (CUnkKeyTable::s_keys[i].m_key == p_key) {
+            return CUnkKeyTable::s_keys[i].m_value;
         }
     }
     return false;

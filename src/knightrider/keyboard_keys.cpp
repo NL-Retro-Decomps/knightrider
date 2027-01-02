@@ -26,8 +26,23 @@ struct CUnkSetting16 : public CUnkOptionRecord {
 
 #pragma auto_inline(off)
 
+// A static member, as the guard byte of its destruction shows (docs/COMPILER.md). The names are ours.
+class CUnkKeyTable {
+public:
+    static CUnkSetting16 s_keys[106];
+};
+
+// The state of every key, which 0x004c8bc0 asks Windows for. It lies directly behind the table.
+// GLOBAL: KNIGHTRIDER 0x0065b408
+unsigned char g_unk0x0065b408[0x100];
+
+// The guard byte that the function that destroys it tests. The compiler gives it this name.
+// GLOBAL: KNIGHTRIDER 0x0065b510
+// $S4
+
 // GLOBAL: KNIGHTRIDER 0x0065ad68
-CUnkSetting16 g_unk0x0065ad68[106] = {
+// CUnkKeyTable::s_keys
+CUnkSetting16 CUnkKeyTable::s_keys[106] = {
     CUnkSetting16(0x01, 0, 27, 27),
     CUnkSetting16(0x02, 1, '1', '!'),
     CUnkSetting16(0x03, 2, '2', '@'),

@@ -37,6 +37,8 @@ public:
     virtual void Unk0x04(CUnkListenerArgument* p_unk) {}
     virtual void Unk0x08(CUnkListenerArgument* p_unk);
     virtual void Unk0x0c(CUnkListenerArgument* p_unk);
+
+    static CListenerObject s_object; // name guessed
 };
 
 // SYNTHETIC: KNIGHTRIDER 0x004cbb10
@@ -79,6 +81,40 @@ void CUnkPhysicalObject::Unk0x004cd160(char p_unk)
 }
 
 // GLOBAL: KNIGHTRIDER 0x0065b52c
-// g_listenerObject
-CListenerObject g_listenerObject; // name guessed
+// CListenerObject::s_object
+CListenerObject CListenerObject::s_object;
+
+// The guard byte that the function that destroys it tests. The compiler gives it this name.
+// GLOBAL: KNIGHTRIDER 0x0065b528
+// $S4
+
+struct CUnkPoint3 {
+    __forceinline CUnkPoint3(float p_x, float p_y, float p_z) : m_x(p_x), m_y(p_y), m_z(p_z) {}
+
+    float m_x;
+    float m_y;
+    float m_z;
+};
+
+// The places around the centre of a body where a force can act (CONFIRMED: 0x004d23d0 in force_actuator_making.cpp adds
+// each to the centre and makes a force there). Nine different places, three by three in steps of 30 with z always 0; the
+// last four are the corners once more.
+// GLOBAL: KNIGHTRIDER 0x0065b530
+// g_unk0x0065b530
+CUnkPoint3 g_unk0x0065b530[13] = {
+    CUnkPoint3(-30.0f, 30.0f, 0.0f),
+    CUnkPoint3(0.0f, 30.0f, 0.0f),
+    CUnkPoint3(30.0f, 30.0f, 0.0f),
+    CUnkPoint3(-30.0f, 0.0f, 0.0f),
+    CUnkPoint3(0.0f, 0.0f, 0.0f),
+    CUnkPoint3(30.0f, 0.0f, 0.0f),
+    CUnkPoint3(-30.0f, -30.0f, 0.0f),
+    CUnkPoint3(0.0f, -30.0f, 0.0f),
+    CUnkPoint3(30.0f, -30.0f, 0.0f),
+    CUnkPoint3(-30.0f, 30.0f, 0.0f),
+    CUnkPoint3(30.0f, 30.0f, 0.0f),
+    CUnkPoint3(-30.0f, -30.0f, 0.0f),
+    CUnkPoint3(30.0f, -30.0f, 0.0f)
+};
+
 #pragma auto_inline(on)

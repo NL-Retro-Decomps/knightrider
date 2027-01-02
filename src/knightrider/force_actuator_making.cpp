@@ -99,7 +99,7 @@ struct CUnkPoint3 {
 
 // The places around the centre of a body where a force can act, at most 30 from it along x and y and with z always 0.
 // There are nine; the last four of the 13 are the corners once more.
-extern CUnkPoint3 g_unk0x0065b530[13]; // static_arrays.cpp
+extern CUnkPoint3 g_unk0x0065b530[13]; // listener_object.cpp
 
 // deleting_destructors.cpp has the destructor.
 class CForceSystemActuators {
@@ -119,9 +119,9 @@ public:
 // each axis.
 // Found by trying forms: the object is read through a function, its world is not.
 // Does not match yet, only because of where the table of places is: two instructions (0x004d2420 and 0x004d2434) have an
-// address just before it. There that is 0x0065b528, the byte that 0x004cc560 sets when it destroys g_listenerObject, and
+// address just before it. There that is 0x0065b528, the byte that 0x004cc560 sets when it destroys CListenerObject::s_object, and
 // 0x0065b52c, that object itself; here it is other data. The code is the same.
-// Tried without effect: the table in listener_object.cpp, directly after that object.
+// Tried without effect: the table in listener_object.cpp, directly after that object. Our compiler puts the byte last.
 // FUNCTION: KNIGHTRIDER 0x004d23d0
 void CForceSystemActuators::Unk0x004d23d0()
 {
