@@ -157,8 +157,8 @@ public:
     bool Unk0x00553560(const DaviString& p_path, DaviString* p_text); // file_stream_steps.cpp
     bool Unk0x005535d0(DaviString* p_text); // script_tokens.cpp
     bool Unk0x00553d10();
-    bool Unk0x00553da0(int p_first, CUnkLoadSession* p_session, int* p_failed);
-    bool Unk0x00555260();
+    bool Unk0x00553da0(int p_first, CUnkLoadSession* p_session, int* p_failed); // script_parsing.cpp
+    bool Unk0x00555260(); // script_monitor_making.cpp
 
     char m_unk0x00[0x08];
     CUnkStepMessage* m_messages; // 0x08
@@ -183,18 +183,6 @@ bool CUnkStepLoader::Unk0x00553d10()
     return loaded;
 }
 
-#pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00553da0
-bool CUnkStepLoader::Unk0x00553da0(int p_first, CUnkLoadSession* p_session, int* p_failed)
-{
-    return false;
-}
-
-// STUB: KNIGHTRIDER 0x00555260
-bool CUnkStepLoader::Unk0x00555260()
-{
-    return false;
-}
 #pragma auto_inline(on)
 
 // FUNCTION: KNIGHTRIDER 0x00553440
