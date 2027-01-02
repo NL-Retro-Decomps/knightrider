@@ -727,9 +727,18 @@ void CUnkTouchListener::Unk0x004cd510(CUnkWheelEvent* p_event)
     }
 }
 
+template <class T>
+inline void EndItems(T* p_from, T* p_end)
+{
+    for (; p_from != p_end; p_from++) {
+        p_from->~T();
+    }
+}
+
 struct CUnkPointerRow {
     void Clear()
     {
+        EndItems(m_items, m_items + m_count);
         void** items = m_items;
         int capacity = m_capacity;
         DaviMemory::Get()->Free(items, capacity * sizeof(void*));
@@ -753,7 +762,6 @@ public:
     CUnkPointerRow m_third;  // 0x1c
 };
 
-// Does not match yet.
 // FUNCTION: KNIGHTRIDER 0x004d7580
 bool CUnkThreeRows::Unk0x004d7580()
 {
