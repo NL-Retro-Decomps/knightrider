@@ -587,13 +587,12 @@ public:
     int m_unk0x30;
 };
 
-// Does not match yet: the order of the sum.
 // FUNCTION: KNIGHTRIDER 0x00530b30
 void CUnkTally::Unk0x00530b30()
 {
-    m_total += m_unk0x18 + m_unk0x1c;
     m_rounds++;
     m_unk0x24 = 0;
+    m_total += m_unk0x18 + m_unk0x1c;
     m_unk0x1c = 0;
     m_unk0x18 = 0;
     m_unk0x30 = 0;

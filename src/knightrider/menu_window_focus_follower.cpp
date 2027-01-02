@@ -129,8 +129,9 @@ inline DaviString CDaviMenuFocusFollower::FocusName() const
 {
     if (m_window) {
         CUnkFocusPointer focus = m_window->m_focus;
-        if (focus.Get()) {
-            return focus.Get()->m_name;
+        CUnkFocusControl* control = focus.Get();
+        if (control) {
+            return control->m_name;
         }
     }
     return "";
@@ -138,7 +139,8 @@ inline DaviString CDaviMenuFocusFollower::FocusName() const
 
 // The focus has moved: the animation of the move has to wait for those before it.
 // Does not match yet: the original keeps the focused control in esi while it reads its name, which gives the scratch
-// registers after it another order, and calls the deleting destructor of the names that the row moves.
+// registers after it another order, and calls the deleting destructor of the names that the row moves. An inline depth of
+// 3 gives that call, but makes the rest differ more.
 // FUNCTION: KNIGHTRIDER 0x0049e230
 void CDaviMenuFocusFollower::Unk0x0049e230(void*)
 {

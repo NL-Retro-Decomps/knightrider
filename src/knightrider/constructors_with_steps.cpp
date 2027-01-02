@@ -383,7 +383,7 @@ void CUnkFilterRows::Unk0x004d6240(int p_index, int p_value, bool p_up)
 
 struct CUnkSpot {
     CUnkSpot() {}
-    CUnkSpot(float p_x, float p_y, float p_z)
+    CUnkSpot(const float& p_x, const float& p_y, const float& p_z)
     {
         m_x = p_x;
         m_y = p_y;
@@ -417,13 +417,12 @@ public:
     int m_toNumber;     // 0x34
 };
 
-// Does not match yet: the original moves the two numbers over the floating-point stack.
 // FUNCTION: KNIGHTRIDER 0x00527880
 void CUnkRouteUser::Unk0x00527880(float p_to, float p_from)
 {
+    CUnkRoute* route = m_route;
     m_to = SpotAt(p_to);
     m_from = SpotAt(p_from);
-    CUnkRoute* route = m_route;
     m_toNumber = route->Unk0x004cd1c0(m_to);
     m_fromNumber = route->Unk0x004cd1c0(m_from);
 }

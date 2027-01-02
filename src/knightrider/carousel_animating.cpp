@@ -29,6 +29,13 @@ public:
     char m_unk0x08[0x2c - 8];
 };
 
+// A time that is read through a function: the original copies it through the floating-point unit.
+struct CUnkSeconds {
+    operator float() const { return m_value; }
+
+    float m_value;
+};
+
 struct CUnkCarouselShape {
     char m_unk0x00[0x474];
     int m_spacing; // 0x474
@@ -37,22 +44,27 @@ struct CUnkCarouselShape {
     char m_unk0x4b0[0x4de - 0x4b0];
     bool m_wraps; // 0x4de
     char m_unk0x4df[0x544 - 0x4df];
-    float m_duration; // 0x544
+    CUnkSeconds m_duration; // 0x544
 
     float Duration() const { return m_duration; }
+    int Spacing() const { return m_spacing; }
 };
 
-static inline void Keep(CDaviRCPtr<CDaviMenuAnimation>& p_slot, CDaviMenuAnimation* p_animation)
-{
-    if (p_animation) {
-        p_animation->AddRef();
+// The same release, for the place where the carousel keeps its animation.
+struct CUnkAnimationHold {
+    void Set(CDaviMenuAnimation* p_animation)
+    {
+        if (p_animation) {
+            p_animation->AddRef();
+        }
+        if (m_object) {
+            m_object->Drop();
+        }
+        m_object = p_animation;
     }
-    CDaviMenuAnimation*& slot = reinterpret_cast<CDaviMenuAnimation*&>(p_slot);
-    if (slot) {
-        slot->Drop();
-    }
-    slot = p_animation;
-}
+
+    CDaviMenuAnimation* m_object;
+};
 
 class CDaviMenuAnimationCarouselRef {
 public:
@@ -78,10 +90,10 @@ CDaviMenuAnimation* CDaviMenuAnimationCarouselRef::Unk0x00493c90()
                 m_to = m_carousel->m_count;
             }
         }
+        int first = m_from * m_carousel->Spacing();
+        int last = m_to * m_carousel->Spacing();
         float duration = m_carousel->Duration();
-        int first = m_from * m_carousel->m_spacing;
-        int last = m_to * m_carousel->m_spacing;
-        Keep(m_animation, new CDaviMenuAnimation("", first, last, duration));
+        reinterpret_cast<CUnkAnimationHold&>(m_animation).Set(new CDaviMenuAnimation("", first, last, duration));
     }
     return m_animation.Get();
 }
