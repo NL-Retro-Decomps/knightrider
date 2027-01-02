@@ -4,6 +4,8 @@
 #include "camera_property_static_base.h"
 #include "davi_rc_ptr.h"
 
+#include <math.h>
+
 extern float g_unk0x0063d6f4; // the scale of the engine: 0.1
 
 class CLeaf0x004023f0 {
@@ -26,6 +28,12 @@ struct CUnkTriple3 {
     float Dot(const CUnkTriple3& p_other) const
     {
         return m_x * p_other.m_x + m_y * p_other.m_y + m_z * p_other.m_z;
+    }
+    void operator+=(const CUnkTriple3& p_other)
+    {
+        m_x = p_other.m_x + m_x;
+        m_y = p_other.m_y + m_y;
+        m_z = p_other.m_z + m_z;
     }
     float Length() { return reinterpret_cast<CLeaf0x004023f0*>(this)->Unk0x004023f0(); }
     // Makes the length one and gives what it was. LIKELY 0x00402ed0, put in place.
@@ -106,6 +114,11 @@ inline void FromEngine(CUnkTriple3& p_vector)
 inline float ToEngine(float p_length)
 {
     return g_unk0x0063d6f4 * p_length;
+}
+
+inline float Root(float p_value)
+{
+    return (float) sqrt(fabs(p_value));
 }
 
 inline float FromEngine(float p_length)
@@ -327,7 +340,8 @@ class CAppCameraPropertyFollowVehicle : public CDaviCameraPropertyDynamicFollowO
 public:
     CAppCameraPropertyFollowVehicle();
     virtual ~CAppCameraPropertyFollowVehicle();
-    void Unk0x00402530(const CUnkCameraStep* p_step); // vtable+0x24 of 0x0060e3d4
+    void Unk0x00401dc0(const CUnkCameraStep* p_step); // vtable+0x1c of 0x0060e3d4
+    void Unk0x00402530(const CUnkCameraStep* p_step); // vtable+0x24
     void Unk0x00402980(const CUnkCameraStep* p_step); // vtable+0x28
 
     int m_first;                             // 0x28
@@ -341,7 +355,12 @@ public:
     float m_unk0x60; // 0x60: 0x00403250 puts a copy of 0x58 here
     bool m_unk0x64;  // 0x64: "TakeEvasiveAction"
     float m_unk0x68; // 0x68: "EvasiveActionRadius", how much further than the camera it looks for a wall
+    float m_unk0x6c;       // 0x6c: how fast the step aside changes
+    CUnkTriple3 m_unk0x70; // 0x70: the step aside
+    CUnkTriple3 m_unk0x7c; // 0x7c: the step aside that is wanted
 };
+
+extern CUnkTriple3 g_unk0x0065ce60; // three zeroes
 
 #pragma auto_inline(off)
 // LIBRARY: KNIGHTRIDER 0x00440cd0
@@ -358,6 +377,66 @@ void IVP_Ray_Solver::Unk0x00441090(void* p_world)
 {
 }
 #pragma auto_inline(on)
+
+// Looks from the vehicle to where the camera wants to be. When something is in the way the camera steps aside: to before
+// what the ray hit, and as much higher as keeps its distance to what it looks at. The step changes slowly.
+// FUNCTION: KNIGHTRIDER 0x00401dc0
+void CAppCameraPropertyFollowVehicle::Unk0x00401dc0(const CUnkCameraStep* p_step)
+{
+    if (m_unk0x64) {
+        CPhysicalWorldManager* physics = p_step->m_world->m_physics;
+        CUnkTriple3 eye = m_unk0x48;
+        CUnkTriple3 target = m_unk0x30;
+        ToEngine(eye);
+        ToEngine(target);
+        CUnkTriple3 direction = Difference(target, eye);
+        CUnkRay ray;
+        ray.m_length = direction.Normalise();
+        ray.m_start.Set(eye.m_x, eye.m_y, eye.m_z);
+        ray.m_direction.Set(direction.m_x, direction.m_y, direction.m_z);
+        ray.m_flags = 1;
+        IVP_Ray_Solver_Min first(&ray);
+        first.Unk0x00440cd0(m_second->m_object->Node());
+        CUnkTriple3 from;
+        CUnkRayHit* hit = first.Hit();
+        if (hit) {
+            float distance = hit->m_distance;
+            from = Sum(eye, Times(direction, distance - ToEngine(2.5f)));
+        }
+        else {
+            from = target;
+        }
+        direction = Difference(eye, from);
+        ray.m_length = direction.Normalise() + ToEngine(m_unk0x68);
+        ray.m_start.Set(from.m_x, from.m_y, from.m_z);
+        ray.m_direction.Set(direction.m_x, direction.m_y, direction.m_z);
+        ray.m_flags = 1;
+        IVP_Ray_Solver_Min second(&ray);
+        second.Unk0x00441090(physics->m_sink);
+        hit = second.Hit();
+        if (hit) {
+            FromEngine(from);
+            float distance = FromEngine(hit->m_distance) - m_unk0x68;
+            CUnkTriple3 place;
+            place.m_x = direction.m_x * distance + from.m_x;
+            place.m_y = direction.m_y * distance + from.m_y;
+            place.m_z = m_unk0x30.m_z;
+            CUnkTriple3 wanted = Difference(m_unk0x48, m_unk0x30);
+            CUnkTriple3 found = Difference(place, m_unk0x30);
+            place.m_z += Root(wanted.Dot(wanted) - found.Dot(found));
+            m_unk0x7c = place - m_unk0x48;
+        }
+        else {
+            m_unk0x7c = g_unk0x0065ce60;
+        }
+        float part = p_step->Time() * m_unk0x6c;
+        if (part > 1.0f) {
+            part = 1.0f;
+        }
+        m_unk0x70 = Sum(Times(m_unk0x70, 1.0f - part), Times(m_unk0x7c, part));
+        m_unk0x48 += m_unk0x70;
+    }
+}
 
 // Looks from the vehicle to the camera, and puts the camera where that ray hits something. The first ray goes from the
 // camera to what it looks at and finds the outside of the vehicle; the second one starts a little before that, or at what
