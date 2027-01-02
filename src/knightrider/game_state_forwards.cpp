@@ -243,7 +243,7 @@ public:
 
 class CUnkShooter {
 public:
-    void Unk0x00484600(); // ini_file_openers.cpp
+    bool Unk0x00484600(); // screenshot_saving.cpp
 };
 
 class CUnkWindowCloser {

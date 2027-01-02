@@ -156,7 +156,7 @@ public:
     C2DShape(); // leaf_constructors.cpp
     virtual ~C2DShape();
     bool Unk0x00482e30(CUnkMesh* p_mesh, bool p_unk);
-    bool Unk0x00482c10(CDaviIniFile* p_file);
+    bool Unk0x00482c10(CDaviIniFile* p_file); // shape_planes_reading.cpp
     void Unk0x00482b10(bool p_free);
     void Unk0x00482640();
 
@@ -167,12 +167,6 @@ public:
 };
 
 #pragma auto_inline(off)
-// STUB: KNIGHTRIDER 0x00482c10
-bool C2DShape::Unk0x00482c10(CDaviIniFile* p_file)
-{
-    return false;
-}
-
 // STUB: KNIGHTRIDER 0x00482640
 void C2DShape::Unk0x00482640()
 {
