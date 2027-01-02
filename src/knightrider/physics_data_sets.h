@@ -10,6 +10,7 @@
 #include <stdio.h>
 
 class CDaviIniFile;
+class CDaviSettingList;
 class CPhysicalVehicleTemplate;
 class CUnkValueTable;
 
@@ -93,6 +94,8 @@ class CUnkPhysicsSet {
 public:
     bool Unk0x004c26a0(const DaviString& p_name, CDaviIniFile* p_file);
     CUnkValueTable* Unk0x004c29c0(const DaviString& p_path);                 // physics_data_sets_reading.cpp: reads one table
+    bool Unk0x004c3480(CUnkValueTable* p_table, CDaviSettingList* p_settings, const DaviString& p_group,
+                       const DaviString& p_key); // physics_element_loading.cpp: adds one value to a table
     bool Unk0x004c38e0(int p_upgrade, CPhysicalVehicleTemplate* p_template); // vehicle_template_reading.cpp
 
     bool IsValid(int p_index) const { return p_index >= 0 && p_index <= m_tables.m_count; }
