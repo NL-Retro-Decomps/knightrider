@@ -150,6 +150,11 @@ bool CDaviMenuControlCarouselSimple::Unk0x004943e0(int p_first, int p_second, in
     return false;
 }
 
+class CUnkTextForm {
+public:
+    void Unk0x004956d0(); // text_style_apply.cpp
+};
+
 class CDaviMenuControlCarouselText {
 public:
     virtual void V00();
@@ -202,13 +207,11 @@ public:
     char m_unk0x49c[0x4d0 - 0x464 - sizeof(CUnkChoiceWidget)];
     int m_count; // 0x4d0
 
-    void Unk0x004956d0();
-
     void Choose(int p_value)
     {
         if (p_value >= 0 && p_value < m_count) {
             m_widget.Set(p_value);
-            Unk0x004956d0();
+            reinterpret_cast<CUnkTextForm*>(this)->Unk0x004956d0();
         }
     }
 };

@@ -61,6 +61,7 @@ public:
     bool m_shift; // 0x184
 };
 
+// Does not match yet, only because the static layout (0x0065b50c) does not pair.
 // FUNCTION: KNIGHTRIDER 0x004c8bc0
 char CUnkKeyboard::Unk0x004c8bc0(int p_key)
 {
