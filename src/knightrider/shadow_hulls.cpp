@@ -1,6 +1,8 @@
 // The convex hull of a shape, made by the physics engine, and the row in which the hulls are kept by size. The names are
 // ours.
 
+#include "davi_array_insert.h"
+#include "davi_memory.h"
 #include "davi_sorted_array.h"
 
 struct CUnkHullPoint {
@@ -222,6 +224,71 @@ CUnkHullShape* Unk0x006071b0(CUnkHullShape* p_shape)
 }
 #pragma auto_inline(on)
 
+template <class T>
+inline T* AllocateRow(int& p_capacity)
+{
+    int size = p_capacity * sizeof(T);
+    int given;
+    T* items = (T*) DaviMemory::Get()->Allocate(size, &given);
+    if (items && given != size) {
+        p_capacity = (unsigned int) given / sizeof(T);
+    }
+    return items;
+}
+
+template <class T>
+inline void FreeRow(T* p_items, int p_capacity)
+{
+    DaviMemory::Get()->Free(p_items, p_capacity * sizeof(T));
+}
+
+// The row of davi_array_insert.h, but this one takes its block from the pools, as in sorted_resources.cpp.
+class CUnkPooledHulls : public CUnkInsertRow<CUnkHullShape*> {
+public:
+    typedef CUnkHullShape* Item;
+
+    __forceinline void InsertPooled(Item* p_where, int p_count, const Item& p_item)
+    {
+        Item* end = m_items + m_count;
+        if (m_count + p_count > m_capacity) {
+            int capacity = RoomFor(p_count);
+            Item* items = AllocateRow<Item>(capacity);
+            Item* to = CopyRow(m_items, p_where, items);
+            to = FillItems(p_item, p_count, to);
+            CopyRow(p_where, end, to);
+            DestroyItems(m_items, end);
+            FreeRow(m_items, m_capacity);
+            m_items = items;
+            m_count += p_count;
+            m_capacity = capacity;
+        }
+        else {
+            int tail = end - p_where;
+            if (tail < p_count) {
+                CopyRow(p_where, end, p_where + p_count);
+                FillItems(p_item, p_count - tail, end);
+                AssignItems(p_item, tail, p_where);
+                m_count += p_count;
+            }
+            else if (p_count > 0) {
+                CopyRow(end - p_count, end, end);
+                MoveItemsUp(p_where, end - p_count, end);
+                AssignItems(p_item, p_count, p_where);
+                m_count += p_count;
+            }
+        }
+    }
+};
+
+#pragma auto_inline(off)
+// FUNCTION: KNIGHTRIDER 0x0060a320
+template <>
+void DaviArray<CUnkHullShape*>::Insert(CUnkHullShape** p_where, int p_count, CUnkHullShape* const& p_item)
+{
+    static_cast<CUnkPooledHulls*>(this)->InsertPooled(p_where, p_count, p_item);
+}
+#pragma auto_inline(on)
+
 // As in davi_sorted_array.h, but the found mark is cleared after the last place is known. Found by trying.
 template <>
 inline int DaviSortedArray<CUnkHullShape*, float>::Search(const float& p_key, bool& p_found) const
@@ -257,10 +324,6 @@ inline int DaviSortedArray<CUnkHullShape*, float>::Search(const float& p_key, bo
     }
     return middle;
 }
-
-// Does not match yet: about half, from the shared davi_array.h.
-// TEMPLATE: KNIGHTRIDER 0x0060a320
-// DaviArray<CUnkHullShape *>::Insert
 
 // FUNCTION: KNIGHTRIDER 0x00607720
 void Unk0x00607720(CUnkHullShape* p_shape, DaviSortedArray<CUnkHullShape*, float>& p_hulls)
