@@ -89,9 +89,12 @@ bool Unk0x00430400(CDaviGameObject* p_object)
     return dynamic_cast<CAICheapTrafficVehicle*>(p_object) != 0;
 }
 
+struct CUnkScreenPart;
+
 class CUnkForwardedTo {
 public:
-    void Unk0x00483110(int p_unk0, int p_unk1, int p_unk2, int p_unk3);
+    // frame_graph_picture.cpp
+    void Unk0x00483110(const CUnkScreenPart* p_part, float p_limit, int p_height, int p_goal);
 };
 
 class CUnkForwarder {
@@ -106,13 +109,9 @@ public:
 void CUnkForwarder::Unk0x004840c0(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
 {
     if (m_target) {
-        m_target->Unk0x00483110(p_unk0, p_unk1, p_unk2, p_unk3);
+        m_target->Unk0x00483110(
+            reinterpret_cast<const CUnkScreenPart*>(p_unk0), reinterpret_cast<const float&>(p_unk1), p_unk2, p_unk3);
     }
-}
-
-// STUB: KNIGHTRIDER 0x00483110
-void CUnkForwardedTo::Unk0x00483110(int p_unk0, int p_unk1, int p_unk2, int p_unk3)
-{
 }
 
 class CDaviNiApplication {
