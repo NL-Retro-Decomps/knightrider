@@ -93,6 +93,8 @@ It is not in `davi_array.h` yet. The template is put in place in other functions
 
 `CDaviIniFile::~CDaviIniFile` matches with `#pragma inline_depth(3)`. In `ini_file.cpp` the deleting destructor of `CDaviIniDiskFile` (0x4db200), which matches now, then drops to 90.9%. No standalone example yet: it takes the classes of the file.
 
+A file of its own for `CDaviIniFile::~CDaviIniFile` does not help. CONFIRMED by trying: the deleting destructors 0x4daed0 and 0x4db200 put this destructor in place and drop to 11.0% and 27.0% without it, and the destructor itself drops to 36.7% away from the rest of `ini_file.cpp`.
+
 ## Open: `CCommonDifficultySettings` (0x539e80)
 
 Its deleting destructor calls `DaviArray::Clear`, ours calls what `Clear` calls: 223 bytes against 192. No inline depth from 2 to 8 gives it, while its two neighbours match with one ([COMPILER.md](../COMPILER.md)).
