@@ -30,6 +30,23 @@ struct CUnkLevelPointer {
         }
     }
 
+    // Both let go of the object and empty the pointer. The original calls Release for some members and has it in place for
+    // others; that there are two functions for it is ours.
+    void Clear()
+    {
+        if (m_object) {
+            m_object->Release();
+        }
+        m_object = 0;
+    }
+    __forceinline void Drop()
+    {
+        if (m_object) {
+            m_object->Drop();
+        }
+        m_object = 0;
+    }
+
     CDaviRC* m_object;
 };
 
@@ -123,34 +140,16 @@ CDaviMenuLevel::~CDaviMenuLevel()
 {
     m_current = CDaviRCPtr<CFixedProperty>();
     m_attached.Clear(false);
-    if (m_target.m_object) {
-        m_target.m_object->Drop();
-    }
-    m_target.m_object = 0;
+    m_target.Drop();
     if (m_scene) {
         delete m_scene;
     }
     m_scene = 0;
-    if (m_third.m_object) {
-        m_third.m_object->Drop();
-    }
-    m_third.m_object = 0;
-    if (m_fourth.m_object) {
-        m_fourth.m_object->Release();
-    }
-    m_fourth.m_object = 0;
-    if (m_fifth.m_object) {
-        m_fifth.m_object->Release();
-    }
-    m_fifth.m_object = 0;
-    if (m_sixth.m_object) {
-        m_sixth.m_object->Release();
-    }
-    m_sixth.m_object = 0;
-    if (m_seventh.m_object) {
-        m_seventh.m_object->Release();
-    }
-    m_seventh.m_object = 0;
+    m_third.Drop();
+    m_fourth.Clear();
+    m_fifth.Clear();
+    m_sixth.Clear();
+    m_seventh.Clear();
 }
 
 // SYNTHETIC: KNIGHTRIDER 0x0049e9d0

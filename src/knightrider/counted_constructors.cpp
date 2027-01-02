@@ -157,11 +157,18 @@ CBatch::CBatch(const int& p_unk0, int p_unk1)
 {
 }
 
-// An object that counts its own references and goes without the -1.
+// Two flags and numbers that the constructor sets (0x00526610).
 struct CUnkDefaults0x00526610 {
     CUnkDefaults0x00526610();
 
     int m_unk0x00[7];
+};
+
+// As in deleting_destructors3.cpp, which has the destructor of CAITrafficGeneratorBase.
+struct CUnkTrafficName {
+    DaviString m_unk0x00;
+    DaviString m_unk0x04;
+    char m_unk0x08[0xc];
 };
 
 // VTABLE: KNIGHTRIDER 0x00615e18
@@ -169,8 +176,6 @@ class CTrafficGenerator {
 public:
     CTrafficGenerator() {}
     virtual ~CTrafficGenerator();
-
-    CUnkDefaults0x00526610 m_unk0x04;
 };
 
 // VTABLE: KNIGHTRIDER 0x00615df8
@@ -179,18 +184,18 @@ public:
     CAITrafficGeneratorBase(bool p_unk);
     virtual ~CAITrafficGeneratorBase();
 
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28;
-    int m_unk0x2c;
+    CUnkDefaults0x00526610 m_unk0x04;
+    DaviArray<CUnkTrafficName> m_unk0x20;
+    float m_wait; // 0x2c: as in sibling_shapes.cpp
     bool m_unk0x30;
 };
 
 #pragma auto_inline(off)
 // FUNCTION: KNIGHTRIDER 0x00526690
 CAITrafficGeneratorBase::CAITrafficGeneratorBase(bool p_unk)
-    : m_unk0x20(0), m_unk0x24(0), m_unk0x28(0), m_unk0x2c(0), m_unk0x30(p_unk)
+    : m_wait(0.0f)
 {
+    m_unk0x30 = p_unk;
 }
 #pragma auto_inline(on)
 

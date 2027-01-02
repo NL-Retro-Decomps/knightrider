@@ -4,8 +4,8 @@
 #include "davi_array.h"
 #include "menu_control_field.h"
 
-// Constructors of four classes of menu objects that hold a value. The class names are not known; these and
-// the member names are ours.
+// Constructors of six classes of menu properties that hold a value. In the game they are CDaviMenuProperty<T> (from its RTTI, see
+// data/classes.tsv); the names CUnkValue0x... and the member names are ours.
 
 // The value, its default and the value before it.
 template <class T>
@@ -17,24 +17,26 @@ struct CUnkHeldValue {
     T m_previous;
 };
 
+// The elements of the rows below. Their destructor is called, not put in place.
+class CFixedProperty;
+
+template <>
+class CDaviRCPtr<CFixedProperty> {
+public:
+    ~CDaviRCPtr();
+
+    CFixedProperty* m_object;
+};
+
+// CDaviMenuPropertyBase is the game's name (from its RTTI, table 0x006111a8), and so is CDaviMenuProperty<T> for the classes
+// below it. CONFIRMED by its own constructor 0x004a16d0 and by 0x004a78e0: it has
+// only these two members, its table is stored right after them.
 class CDaviMenuPropertyBase : public CDaviMenuObject {
 public:
-    CDaviMenuPropertyBase(const DaviString& p_name, bool p_flag)
-        : m_unk0x08(0), m_name(p_name), m_unk0x10(p_flag), m_unk0x11(false), m_unk0x14(0), m_unk0x18(0),
-          m_unk0x1c(0), m_unk0x20(0), m_unk0x24(0), m_unk0x28(0)
-    {
-    }
+    CDaviMenuPropertyBase(const DaviString& p_name) : m_unk0x08(0), m_name(p_name) {}
 
     int m_unk0x08;     // 0x08
     DaviString m_name; // 0x0c
-    bool m_unk0x10;    // 0x10
-    bool m_unk0x11;    // 0x11
-    int m_unk0x14;
-    int m_unk0x18;
-    int m_unk0x1c;
-    int m_unk0x20;
-    int m_unk0x24;
-    int m_unk0x28; // 0x28
 };
 
 // VTABLE: KNIGHTRIDER 0x00611850
@@ -44,12 +46,16 @@ class CUnkValue0x004a6ce0 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a6ce0(const DaviString& p_name, bool p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     CUnkHeldValue<bool> m_held; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a6ce0
 CUnkValue0x004a6ce0::CUnkValue0x004a6ce0(const DaviString& p_name, bool p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag), m_held(p_value)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false), m_held(p_value)
 {
 }
 
@@ -60,12 +66,16 @@ class CUnkValue0x004a6f90 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a6f90(const DaviString& p_name, int p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     CUnkHeldValue<int> m_held; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a6f90
 CUnkValue0x004a6f90::CUnkValue0x004a6f90(const DaviString& p_name, int p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag), m_held(p_value)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false), m_held(p_value)
 {
 }
 
@@ -76,12 +86,16 @@ class CUnkValue0x004a7150 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a7150(const DaviString& p_name, char p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     CUnkHeldValue<char> m_held; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a7150
 CUnkValue0x004a7150::CUnkValue0x004a7150(const DaviString& p_name, char p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag), m_held(p_value)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false), m_held(p_value)
 {
 }
 
@@ -92,12 +106,16 @@ class CUnkValue0x004a81b0 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a81b0(const DaviString& p_name, int p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     CUnkHeldValue<int> m_held; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a81b0
 CUnkValue0x004a81b0::CUnkValue0x004a81b0(const DaviString& p_name, int p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag), m_held(p_value)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false), m_held(p_value)
 {
 }
 
@@ -118,13 +136,16 @@ class CUnkValue0x004a78e0 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a78e0(const DaviString& p_name, CUnkQuad p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     CUnkQuad m_values[3]; // 0x2c
 };
 
-// Does not match yet: the store of the table is scheduled differently (also 0x004a7bf0).
 // FUNCTION: KNIGHTRIDER 0x004a78e0
 CUnkValue0x004a78e0::CUnkValue0x004a78e0(const DaviString& p_name, CUnkQuad p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false)
 {
     m_values[0] = p_value;
     m_values[1] = p_value;
@@ -138,28 +159,21 @@ class CUnkValue0x004a7bf0 : public CDaviMenuPropertyBase {
 public:
     CUnkValue0x004a7bf0(const DaviString& p_name, DaviString p_value, bool p_flag);
 
+    bool m_unk0x10;
+    bool m_unk0x11;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x20;
     DaviString m_values[3]; // 0x2c
 };
 
 // FUNCTION: KNIGHTRIDER 0x004a7bf0
 CUnkValue0x004a7bf0::CUnkValue0x004a7bf0(const DaviString& p_name, DaviString p_value, bool p_flag)
-    : CDaviMenuPropertyBase(p_name, p_flag)
+    : CDaviMenuPropertyBase(p_name), m_unk0x10(p_flag), m_unk0x11(false)
 {
     m_values[0] = p_value;
     m_values[1] = p_value;
     m_values[2] = p_value;
 }
-
-// The elements' destructor is called, not put in place.
-class CFixedProperty;
-
-template <>
-class CDaviRCPtr<CFixedProperty> {
-public:
-    ~CDaviRCPtr();
-
-    CFixedProperty* m_object;
-};
 
 // Two of the menu properties (CDaviMenuProperty<T> in the game), only as far as their destructors go.
 // VTABLE: KNIGHTRIDER 0x006110f4

@@ -51,6 +51,14 @@ struct CUnkParticlePtr {
         }
     }
 
+    void Clear()
+    {
+        if (m_system) {
+            m_system->Release();
+        }
+        m_system = 0;
+    }
+
     CUnkParticleSystem* m_system;
 };
 
@@ -107,10 +115,7 @@ public:
 // FUNCTION: KNIGHTRIDER 0x00513860
 CVehicleParticleSystemAdapter::~CVehicleParticleSystemAdapter()
 {
-    if (m_unk0x1c.m_ptr.m_system) {
-        m_unk0x1c.m_ptr.m_system->Release();
-    }
-    m_unk0x1c.m_ptr.m_system = 0;
+    m_unk0x1c.m_ptr.Clear();
     if (m_unk0x20.m_target) {
         m_unk0x20.m_target->m_unk0x0c = 0;
         if (m_unk0x20.m_target) {

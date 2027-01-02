@@ -415,6 +415,24 @@ public:
     int m_refs; // 0x04
 };
 
+// As CUnkNodeUser in ni_scene.h: 0x00485c40 gets the address of it.
+struct CUnkSceneUser {
+    CUnkSceneUser() : m_unk0x00(0), m_used(false) {}
+
+    int m_unk0x00;
+    bool m_used;
+    DaviArray<CDaviRCPtr<CFixedProperty> > m_cameras;
+};
+
+// SPECULATIVE: found by trying. ni_scene.h has two loose flags; with these the constructor of CDaviNiScene takes the address of the
+// text behind them too early.
+struct CUnkSceneFlags {
+    CUnkSceneFlags() : m_first(true), m_second(true) {}
+
+    bool m_first;
+    bool m_second;
+};
+
 // VTABLE: KNIGHTRIDER 0x00610ef0
 class CDaviNiScene : public CDaviRC {
 public:
@@ -422,12 +440,9 @@ public:
     virtual ~CDaviNiScene();
 
     CDaviRCPtr<CUnkScenePart> m_unk0x08;
-    int m_unk0x0c;
-    bool m_unk0x10;
-    DaviArray<CDaviRCPtr<CFixedProperty> > m_unk0x14;
+    CUnkSceneUser m_user; // 0x0c
     CDaviRCPtr<CUnkScenePart> m_unk0x20;
-    bool m_unk0x24;
-    bool m_unk0x25;
+    CUnkSceneFlags m_unk0x24;
     float m_unk0x28;
     DaviString m_unk0x2c;
 };
@@ -442,7 +457,7 @@ CDaviNiScene::~CDaviNiScene()
 
 // FUNCTION: KNIGHTRIDER 0x00489f40
 CDaviNiScene::CDaviNiScene()
-    : m_unk0x08(0), m_unk0x0c(0), m_unk0x10(false), m_unk0x20(0), m_unk0x24(true), m_unk0x25(true), m_unk0x28(10.0f)
+    : m_unk0x08(0), m_unk0x20(0), m_unk0x28(10.0f)
 {
 }
 
