@@ -159,15 +159,15 @@ public:
 };
 
 // The camera looks from its own place at the object, or at a fixed place, and sways a little round two of its axes.
-// Does not match yet: the first length reads z before y in the original, and here y before z; the second squares copies of
-// y and z on the floating-point stack, and here z is squared in its own place.
+// Does not match yet: in both lengths the original loads the y and z that it squares in the other order. Writing the sum in
+// another order does not change that.
 // FUNCTION: KNIGHTRIDER 0x0041f5e0
 void CDaviCameraPropertyDynamicFollowStatic::Unk0x0041f5e0(const CUnkCameraStep* p_step)
 {
     if (Followed()) {
         CUnkCameraNode* camera = reinterpret_cast<CUnkCameraNode*>(g_unk0x00659444);
         CUnkTriple3 target = Followed()->Node()->m_worldPlace;
-        target = target + m_target;
+        target = m_target + target;
         if (m_hasFixedTarget) {
             target = m_fixedTarget;
         }

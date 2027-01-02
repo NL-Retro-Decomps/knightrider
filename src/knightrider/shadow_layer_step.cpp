@@ -1,7 +1,5 @@
 // A shadow that fades in, stays and fades out. The names are ours.
 
-extern const float g_unk0x0060e3cc; // float_constants.cpp: 0.0
-
 class CLeaf0x005ff3d0 {
 public:
     int Unk0x005ff3d0(); // leaf_getters_50.cpp: what is shown now
@@ -47,7 +45,6 @@ public:
     bool m_visible; // 0x274
 };
 
-// Does not match yet: two instructions of the arguments stand in another order.
 // FUNCTION: KNIGHTRIDER 0x005ffb10
 void CUnkShadowLayer::Unk0x005ffb10(float p_delta)
 {
@@ -59,8 +56,8 @@ void CUnkShadowLayer::Unk0x005ffb10(float p_delta)
         return;
     }
     if (m_maker->m_tested && m_maker->m_kind == 2) {
-        float reach = m_maker->m_reach;
         void* node = m_node;
+        float reach = m_maker->m_reach;
         m_visible = g_unk0x00675754->Unk0x00606d30(m_maker->m_light, reach, node, m_maker->m_place);
     }
     else {
@@ -82,7 +79,7 @@ void CUnkShadowLayer::Unk0x005ffb10(float p_delta)
     }
     else if (m_state == 3) {
         m_strength -= m_maker->FadeOut() * p_delta;
-        if (m_strength <= g_unk0x0060e3cc) {
+        if (m_strength <= 0.0f) {
             reinterpret_cast<CUnkCoronaPart*>(this)->Unk0x005ffe20();
         }
     }

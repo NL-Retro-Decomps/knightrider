@@ -1592,14 +1592,14 @@ public:
     int m_used;          // 0x10
 };
 
-// Does not match yet: the room asked for and the old places are in each other's registers.
+// Does not match yet: the original compares the room asked for with m_size in memory (0x00490603).
 // FUNCTION: KNIGHTRIDER 0x004905f0
 void CUnkSlots::Unk0x004905f0(unsigned int p_room)
 {
     if (p_room == m_room) {
         return;
     }
-    if (p_room < m_size) {
+    if (m_size > p_room) {
         for (unsigned int i = p_room; i < m_size; i++) {
             if (m_items[i]) {
                 m_items[i] = 0;
@@ -4444,17 +4444,16 @@ public:
     bool m_changed; // 0x68
 };
 
-// Does not match yet: two registers are swapped.
 // FUNCTION: KNIGHTRIDER 0x004888b0
 bool CUnkColoured::Unk0x004888b0(float p_a, float p_b, float p_c, float p_d)
 {
     bool result = true;
     if (p_a != m_a || p_b != m_b || p_c != m_c || p_d != m_d) {
-        m_changed = result;
         m_a = p_a;
         m_b = p_b;
         m_c = p_c;
         m_d = p_d;
+        m_changed = true;
         result = reinterpret_cast<CUnkCallee0x00488630*>(this)->Unk0x00488630(&m_text);
     }
     return result;
@@ -7352,6 +7351,11 @@ public:
         m_frustum.m_near = p_frustum.m_near;
         m_frustum.m_far = p_frustum.m_far;
     }
+    void ShowFrustum(const CUnkViewFrustum& p_frustum)
+    {
+        SetFrustum(p_frustum);
+        Unk0x00571270();
+    }
 
     char m_unk0x00[0x154];
     CUnkViewFrustum m_frustum; // 0x154
@@ -7488,25 +7492,25 @@ void CUnkViewLens::Unk0x004858c0(CUnkViewCamera* p_camera) const
 // FUNCTION: KNIGHTRIDER 0x00485710
 void CUnkPreFovPlayer::Unk0x00485710(float p_value, float p_time)
 {
-    p_value = static_cast<float>(tan(p_value * 0.008726646f));
     CUnkViewFrustum frustum = m_camera->m_frustum;
-    frustum.m_bottom = -(frustum.m_top = p_value / p_time);
-    frustum.m_left = -p_value;
+    p_value = static_cast<float>(tan(p_value * 0.008726646f));
+    frustum.m_top = p_value / p_time;
+    frustum.m_bottom = -frustum.m_top;
     frustum.m_right = p_value;
-    p_time = frustum.m_far / g_unk0x00648e40;
+    frustum.m_left = -p_value;
     float nearest = frustum.m_near;
-    if (frustum.m_near < p_time) {
-        nearest = p_time;
+    float limit = frustum.m_far / g_unk0x00648e40;
+    if (nearest < limit) {
+        nearest = limit;
     }
     if (nearest < g_unk0x00648e3c) {
         nearest = g_unk0x00648e3c;
     }
     frustum.m_near = nearest;
-    m_camera->m_frustum = frustum;
-    m_camera->Unk0x00571270();
+    m_camera->ShowFrustum(frustum);
     const CUnkViewFrustum& now = m_camera->m_frustum;
-    m_across = static_cast<float>(atan2(fabs(now.m_right - now.m_left), 2.0) * 114.59155f);
-    m_upward = static_cast<float>(atan2(fabs(now.m_bottom - now.m_top), 2.0) * 114.59155f);
+    m_across = static_cast<float>(atan2(fabs(now.m_right - now.m_left), 2.0)) * 114.59155f;
+    m_upward = static_cast<float>(atan2(fabs(now.m_bottom - now.m_top), 2.0)) * 114.59155f;
 }
 
 extern const float g_unk0x00610d6c;

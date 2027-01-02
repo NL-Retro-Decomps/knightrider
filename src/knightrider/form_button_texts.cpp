@@ -708,18 +708,21 @@ DaviString CFormMissionInfo::Unk0x00546740(int p_index)
         break;
     }
     CUnkMissionTexts* mission = reinterpret_cast<CUnkMissionTexts*>(form->m_unk0x2c4->Mission(id));
-    CUnkTextRow* row;
     switch (form->m_unk0x28c) {
     case 0:
-    case 2:
-        row = reinterpret_cast<CUnkTextRow*>(mission->m_first->Unk0x0043f7e0(p_index));
+    case 2: {
+        CFixedPropFKList* list = mission->m_first;
+        CUnkTextRow* row = reinterpret_cast<CUnkTextRow*>(list->Unk0x0043f7e0(p_index));
         text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
         break;
+    }
     case 1:
-    case 3:
-        row = reinterpret_cast<CUnkTextRow*>(mission->m_second->Unk0x0043f7e0(p_index));
+    case 3: {
+        CFixedPropFKList* list = mission->m_second;
+        CUnkTextRow* row = reinterpret_cast<CUnkTextRow*>(list->Unk0x0043f7e0(p_index));
         text = *static_cast<DaviString*>(row->m_value->Unk0x0043fcc0());
         break;
+    }
     }
     return text;
 }

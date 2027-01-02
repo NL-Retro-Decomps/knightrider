@@ -81,6 +81,8 @@ public:
 };
 
 struct CUnkFrameTime {
+    float Seconds() const { return m_seconds; }
+
     int m_unk0x00;
     float m_seconds; // 0x04
 };
@@ -245,7 +247,6 @@ public:
 extern float g_unk0x0065cca0; // LIKELY pi
 
 // The property follows either the upper half of a sine or a whole, raised cosine.
-// Does not match yet: the phase is moved on at another point.
 // FUNCTION: KNIGHTRIDER 0x00436c00
 void CUnkPulse::Unk0x00436c00(const CUnkFrameTime* p_time)
 {
@@ -264,9 +265,10 @@ void CUnkPulse::Unk0x00436c00(const CUnkFrameTime* p_time)
         wave = 1.0f - (static_cast<float>(cos(angle)) + 1.0f) * 0.5f;
     }
     float value = (m_high - m_low) * wave + m_low;
-    m_phase += p_time->m_seconds * m_speed;
-    m_property->m_value = value;
-    m_property->m_changes++;
+    m_phase += p_time->Seconds() * m_speed;
+    CUnkPulsedProperty* property = m_property;
+    property->m_changes++;
+    property->m_value = value;
     Node()->Unk0x0056af70(-1.0f, true);
 }
 

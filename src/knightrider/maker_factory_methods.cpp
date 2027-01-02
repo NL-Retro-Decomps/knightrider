@@ -889,7 +889,12 @@ CUnkEffectObject* CEffectRealTimeEnvMapType::Unk0x004f95e0(
     return object;
 }
 
-// Does not match yet: the section and the animation are kept in each other's registers.
+// The animation that an effect holds at 0xd4.
+inline CDaviRCPtr<CDaviGameObjectFloatAnimationProperty>& AnimationOf(CUnkEffectObject* p_object)
+{
+    return *reinterpret_cast<CDaviRCPtr<CDaviGameObjectFloatAnimationProperty>*>(&p_object->m_unk0xd4);
+}
+
 // FUNCTION: KNIGHTRIDER 0x004f0980
 CUnkEffectObject* CEffectGlowableTextureType::Unk0x004f0980(
     CDaviRCPtr<CDaviGameState> p_state, CDaviIniFile* p_file, int p_a, int p_b)
@@ -901,12 +906,11 @@ CUnkEffectObject* CEffectGlowableTextureType::Unk0x004f0980(
     reinterpret_cast<CDaviGameObjectSPOSimWait*>(object)->Unk0x004b7820(p_state.Get(), object->m_unk0xcc);
     IniSection* section = p_file->FindSection("GlowAnimation");
     if (section) {
-        CDaviGameObjectFloatAnimationProperty* animation = new CDaviGameObjectFloatAnimationProperty;
-        *reinterpret_cast<CDaviRCPtr<CDaviGameObjectFloatAnimationProperty>*>(&object->m_unk0xd4) = animation;
-        reinterpret_cast<CUnkReadThenDone*>(animation)->Unk0x004b8340(section, p_state.Get());
-        object->Unk0x004f0bf0(p_state.Get());
-        reinterpret_cast<CUnkGlowEffect*>(object)->Unk0x004f0f00();
+        AnimationOf(object) = new CDaviGameObjectFloatAnimationProperty;
+        reinterpret_cast<CUnkReadThenDone*>(AnimationOf(object).Get())->Unk0x004b8340(section, p_state.Get());
     }
+    object->Unk0x004f0bf0(p_state.Get());
+    reinterpret_cast<CUnkGlowEffect*>(object)->Unk0x004f0f00();
     reinterpret_cast<CAppGameObjectDedicated*>(object)->Unk0x004b7b40(object->Unk0x44());
     return object;
 }

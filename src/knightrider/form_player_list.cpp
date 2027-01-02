@@ -157,13 +157,13 @@ void CUnkPlayerForm::Unk0x00548f10()
 {
     CUnkPlayerListForm* form = static_cast<CUnkPlayerListForm*>(this);
     DaviString names;
-    DaviString mission;
     DaviString title;
+    DaviString mission;
     DaviString unused;
     int selected = 0;
 
-    CFixedProperty* property =
-        reinterpret_cast<CUnk0x0043fc60*>(reinterpret_cast<void**>(m_unk0x2c4)[0x3c / 4])->Unk0x0043fc60(0).Get();
+    CUnk0x0043fc60* tree = reinterpret_cast<CUnk0x0043fc60*>(reinterpret_cast<void**>(m_unk0x2c4)[0x3c / 4]);
+    CFixedProperty* property = tree->Unk0x0043fc60(0).Get();
     int count = property->m_list->Unk0x00556ea0();
     CUnkIdArray ids;
     for (int i = 0; i < count; i++) {
@@ -189,13 +189,14 @@ void CUnkPlayerForm::Unk0x00548f10()
         int id = m_unk0x2c4->Current()->Unk0x00530a30();
         CUnk0x00530cd0* name = m_unk0x2c4->Mission(id)->Name();
         mission = TextTable()->Unk0x004de250(name->Unk0x00530cd0());
+        int number = slot->m_unk0x14;
         title = DaviString::Format("%s", slot->m_name.Text());
         names = DaviString::Format(
             "%s: %s~~%s: %d",
             TextTable()->Unk0x004de250(0x73).Text(),
             mission.Text(),
             TextTable()->Unk0x004de250(0xdf).Text(),
-            slot->m_unk0x14
+            number
         );
         for (int j = 0; j < ids.m_count; j++) {
             if (ids.m_items[j] == id) {
